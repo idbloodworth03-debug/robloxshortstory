@@ -326,4 +326,32 @@ export function sliverSampler(spot, { width = 0.2, soft = 0.6, angle = -0.1, len
   };
 }
 
+// ---------------------------------------------------------------- film grain (stand-in for animate.html's)
+// The shared grain in animate.html steps `s = (s * 1103515245 + 12345) & 0x7fffffff` in doubles: the product
+// passes 2^53 and loses its low bits, so every seed falls into one shared orbit and frame 31's seed lands in a
+// 313-value cycle (diagonal stripes, mean +0.5 code values for that frame). G3 may not edit that file, so its
+// scenes return post.grain = 0 and draw the same grain here, in overlay() (which animate.html calls right after
+// its vignette, where its own grain would have gone): uniform mono noise of +-amount/2 x 255 added to R, G and B
+// (the canvas clamps), from mulberry32, which is exact in 32-bit integer maths. A new pattern on every frame,
+// seeded by the frame number and a per-segment seed (so cuts between G3 clips never repeat a pattern).
+// Usage: return { ..., post: { grain: 0, vignette }, overlay: grainOverlay(0.06, { seed: params.segment }) }.
+export function grainOverlay(amount = 0.06, { seed = 0, fps = 30 } = {}) {
+  let sd = 0;
+  for (const ch of String(seed)) sd = (Math.imul(sd, 31) + ch.charCodeAt(0)) | 0;
+  const amp = 255 * amount;
+  return (g, W, H, t) => {
+    const frame = Math.round(t * fps);
+    const img = g.getImageData(0, 0, W, H), d = img.data;
+    let a = (0x9e3779b9 ^ Math.imul(sd + 1, 0x85ebca6b) ^ Math.imul(frame + 1, 0xc2b2ae35)) >>> 0;
+    for (let i = 0; i < d.length; i += 4) {
+      a = (a + 0x6d2b79f5) | 0;
+      let z = Math.imul(a ^ (a >>> 15), 1 | a);
+      z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z;
+      const n = (((z ^ (z >>> 14)) >>> 0) / 4294967296 - 0.5) * amp;
+      d[i] += n; d[i + 1] += n; d[i + 2] += n;
+    }
+    g.putImageData(img, 0, 0);
+  };
+}
+
 export { THREE };

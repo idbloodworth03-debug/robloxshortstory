@@ -25,8 +25,8 @@ SEG_IDS = {('S01', 0): 'S01a', ('S01', 1): 'S01b', ('S10', 0): 'S10a', ('S10', 1
 
 # Where the edit's freeze punch-in (100 -> 120% at 54.0 s) is centred, as fractions of width/height of the S20 clip's
 # LAST frame: put it on the closet knob / Brody's hand. The edit also circles the glint there: GLINT_XY, in pixels.
-FREEZE_FOCUS = (0.78, 0.465)  # S20 last frame: Brody's hand (812, 872) px and the brass knob (860, 899) px
-GLINT_XY = (854, 568)  # the brass glint between the slats in S20's last frame; None = no circle
+FREEZE_FOCUS = (0.79, 0.584)  # S20 last frame: knob (857, 848) px, hand (785-870, 775-895); y at the crop's bottom clamp (y0 320) so knob, hand and glint sit above the CTA card
+GLINT_XY = (857, 522)  # the brass glint between the slats in S20's last frame; None = no circle
 
 # (id, time anchor, picture, sound). The anchor is a number (seconds) or ('B03', 'tenant', +offset) = that word's start.
 EVENTS = [

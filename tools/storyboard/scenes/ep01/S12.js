@@ -24,7 +24,7 @@ import * as THREE from 'three';
 import { makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { LAYOUT } from '../../lib/set.js';
 import { nightHall, aimLimb, sitOnFloor, blankPhone, phoneGlow, wildWallRight, limbPoint } from '../../lib/helpers-g3.js';
-import { liveBake, aimQuat, slerpLimb, impact, noise1, smooth, remap, blinking, motes, pointScale } from '../../lib/anim-g3.js';
+import { liveBake, aimQuat, slerpLimb, impact, noise1, smooth, remap, blinking, motes, pointScale, grainOverlay } from '../../lib/anim-g3.js';
 import { track } from '../../lib/anim.js';
 
 export default async function ({ W, H, params, renderer }) {
@@ -142,5 +142,5 @@ export default async function ({ W, H, params, renderer }) {
   const blurAt = (t) => (t > 0.57 && t < 0.76 ? 5 : t >= 0.76 && t < 0.95 ? 4 : t >= 0.95 && t < 1.25 ? 3 : 1);
   const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? (params.t != null ? params.t * (DUR - 1 / 30) : 0));
-  return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.55 }, exposure: 1.25 };
+  return { scene: live.scene, camera: live.camera, update, post: { grain: 0, vignette: 0.55 }, overlay: grainOverlay(0.06, { seed: params.segment ?? 'S12' }), exposure: 1.25 };
 }

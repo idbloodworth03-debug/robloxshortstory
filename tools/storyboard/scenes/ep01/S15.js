@@ -26,7 +26,7 @@ import * as THREE from 'three';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { brass } from '../../lib/materials.js';
 import { nightBase, nightEnv, metalEnv, closetVoid, doorGap, floorPool, gapHalo, darkenCeiling, entryProps, floors, sliverTexture } from '../../lib/helpers-g3.js';
-import { liveBake, impact, flare, noise1, doorLeaf, keep, reset, motes, knockDust, burst, pointScale, sliverSampler } from '../../lib/anim-g3.js';
+import { liveBake, impact, flare, noise1, doorLeaf, keep, reset, motes, knockDust, burst, pointScale, sliverSampler, grainOverlay } from '../../lib/anim-g3.js';
 
 export default async function ({ W, H, params, renderer }) {
   const scene = new THREE.Scene();
@@ -44,9 +44,11 @@ export default async function ({ W, H, params, renderer }) {
   });
 
   // the light under the front door, with the two still foot shadows far apart in it (the right one where it shifted
-  // its weight in S14a: 0.09 outward, 6 % broader)
-  const feet = [{ x: -1.42, w: 0.62 }, { x: 1.54, w: 0.73 }]; // the right foot as S14a leaves it (x 1.4 + 0.14, w 0.66 x 1.1)
+  // its weight in S14a: rolled in toward the middle and spread, inner edge 1.07 -> 0.85, outer edge 1.73 -> 1.62)
+  const feet = [{ x: -1.42, w: 0.62 }, { x: 1.235, w: 0.77 }]; // the right foot exactly as S14a leaves it
   const gap = doorGap(scene, apt, { level: 1, feet, glow: 4.5, rect: 7 });
+  // its penumbra on the sill stays a touch deeper after the weight came down (as S14a / S14b: opacity 0.65)
+  for (const o of gap.group.children) if (o.geometry && o.geometry.type === 'PlaneGeometry' && o.material.opacity === 0.55 && o.position.x > 0) { o.material = o.material.clone(); o.material.opacity = 0.65; }
   const pool = floorPool(scene, { strength: 0.85, length: 7.5, width: 7.2, soft: 0.16, notches: feet, notchDepth: 0.9 });
   const halo = gapHalo(scene, { strength: 0.6, width: 5.4, height: 0.8, feet });
   const bounce = new THREE.RectAreaLight(0xff8a3a, 0.6, 3.6, 1.6);
@@ -147,5 +149,5 @@ export default async function ({ W, H, params, renderer }) {
   const blurAt = (t) => ((t >= 0 && t < 0.31) || (t >= 0.53 && t < 0.86) ? 2 : 1);
   const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? 0);
-  return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.6 }, exposure: 1.25 };
+  return { scene: live.scene, camera: live.camera, update, post: { grain: 0, vignette: 0.6 }, overlay: grainOverlay(0.06, { seed: params.segment ?? 'S15' + (params.seg ?? '') }), exposure: 1.25 };
 }

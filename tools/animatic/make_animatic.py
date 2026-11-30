@@ -105,7 +105,7 @@ RULES = [
 # ----------------------------------------------------------------------------- caption and overlay layout
 SAFE = (80, 160, 920, 1420)  # x0, y0, x1, y1: every caption stays inside (PRODUCTION_GUIDE 6.2, SCRIPT.md 5.13)
 CAP_SIZE, CAP_MAX_W, CAP_STROKE, CAP_SHADOW = 116, 760, 10, 5  # Inter Black, capitals ~84 px; shrunk to fit 760 px
-CAP_Y, CAP_Y_RULES, CAP_Y_CTA = 1210, 1360, 1345  # caption centre: normal / during the rules note / below the CTA card
+CAP_Y, CAP_Y_RULES, CAP_Y_CTA = 1210, 1360, 1344  # caption centre: normal / during the rules note / below the CTA card
 POP = (0.8, 0.93, 1.05, 1.0)  # caption pop-in scale on its first 4 frames (80% -> 105% -> 100%)
 SPEAKER_STYLE = {  # colour, italic, 2-frame jitter, size factor (SCRIPT.md section 3)
     'NARRATOR': (WHITE, False, False, 1.0), 'BRODY': (GREEN, False, False, 1.0),
@@ -123,7 +123,8 @@ KNOCK_SHAKES = {'knock-1': (8, 10, 0.03), 'knock-2': (8, 10, 0.03), 'knock-3': (
                 'knock-5': (9, 14, 0.03), 'knock-6': (9, 14, 0.03), 'knock-7': (9, 14, 0.03), 'knock-8': (9, 14, 0.03),
                 'closet-knock': (12, 24, 0.06), 'rule2-stamp': (6, 8, 0.02)}  # event -> (frames, px, scale bump)
 CTA_SIZE = 174  # the biggest text in the video (the closet KNOCK. is 172): capitals 127 px; '= PART 2' is ~780 px wide
-CTA_XY, CTA_CARD = (500, 975), (830, 560)  # card centre (the safe zone's centre) and size: x 85-915, 80-920 at its pulse
+CTA_XY, CTA_CARD = (500, 995), (830, 560)  # card centre (the safe zone's centre) and size: x 85-915, 80-920 at its pulse;
+# y 715-1275, so the frozen S20 frame's hand and wristband (down to y ~690 after the freeze punch-in) stay clear of it
 LABEL = ("DON'T OPEN THE DOOR - PART 1", 200)  # top label text and caps centre y (inside y 160-240)
 CLOCK_XY = (84, 300)  # corner clock: left edge, caps centre (top-left safe zone, under the label)
 TALLY_XY = (920, 284)  # 'RULES BROKEN: 1': right edge, caps centre (top-right, under the label)

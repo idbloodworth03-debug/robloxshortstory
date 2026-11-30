@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { nightBase, nightEnv, metalEnv, closetVoid, doorGap, floorPool, gapHalo, darkenCeiling, entryProps, floors, aimLimb, blankPhone, phoneGlow, miloHairWrap } from '../../lib/helpers-g3.js';
-import { liveBake, settle, sine, remap, smooth, noise1, motes, pointScale, blinking } from '../../lib/anim-g3.js';
+import { liveBake, settle, sine, remap, smooth, noise1, motes, pointScale, blinking, grainOverlay } from '../../lib/anim-g3.js';
 
 export default async function ({ W, H, params, renderer }) {
   const DUR = 63 / 30;
@@ -136,5 +136,5 @@ export default async function ({ W, H, params, renderer }) {
   const blurAt = (t) => (t > 0.85 && t < 1.65 ? 2 : 1);
   const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? (params.t != null ? params.t * (DUR - 1 / 30) : 0));
-  return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.55 }, exposure: 1.25 };
+  return { scene: live.scene, camera: live.camera, update, post: { grain: 0, vignette: 0.55 }, overlay: grainOverlay(0.06, { seed: params.segment ?? 'S11' }), exposure: 1.25 };
 }

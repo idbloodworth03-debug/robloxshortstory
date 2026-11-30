@@ -13,13 +13,17 @@
 //    light and drift toward the lens; the Guest's two foot shadows never move except for the one weight shift.
 //  S14a (81 f, 2.7 s; "Under the door, two shadows. Way too far apart."):
 //    f 0-53   the two shadows hold dead still in the strip.
-//    f 54     floor-creak: the RIGHT shadow shifts its weight ON this frame: it slides 0.14 outward (toward the door's
-//             right edge, ~35 px on the 1080 frame, a quarter of it by f 55) and broadens 10 % (heel down), easing
-//             out with a small overshoot, settled by f ~65; the gap light dips 6 % for 3 frames as the threshold
-//             board flexes under it. Motion blur 2 while it slides (f 54-59).
+//    f 54     floor-creak: the RIGHT shadow shifts its weight ON this frame (f 53 is identical to f 52): it rolls IN
+//             toward the middle of the door and spreads (heel down): its inner edge, the one that stays visible,
+//             slides 0.22 inward (~60 px on the 1080 frame, a third of it by f 55) while its outer edge comes in only
+//             0.11 (the lit sliver at the door's right edge sits under the platform's right-edge UI, so the beat must
+//             not rely on it); easing out with a small overshoot, settled by f ~65. As the weight comes down the
+//             shadow deepens (its penumbra on the sill pulses darker and stays a touch deeper), the floor-light wedge
+//             it casts into the room slides with it, and the gap light dips 6 % for 3 frames as the threshold board
+//             flexes under it. Motion blur 2 while it slides (f 54-59).
 //    f 65-80  hold (shifted).
-//  S14b (42 f, 1.4 s; "Then... the knocking stops."): the right shadow keeps its shifted place (continuity S14a ->
-//    S15 -> S14b).
+//  S14b (42 f, 1.4 s; "Then... the knocking stops."): the right shadow keeps its shifted place and width (x 1.235,
+//    w 0.77; continuity S14a -> S15 -> S14b).
 //    f 0-24   hold, strip on.
 //    f 25     light-off ON this frame (step at 0.821 s, a hair before 25/30 so the whole frame is off): the strip,
 //             the floor fan, the halo, the warm bounce on the lower door and the warm env reflections all go out; the
@@ -31,7 +35,7 @@ import * as THREE from 'three';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { nightBase, nightEnv, metalEnv, closetVoid, doorGap, floorPool, gapHalo, darkenCeiling, entryProps, floors } from '../../lib/helpers-g3.js';
 import { brass } from '../../lib/materials.js';
-import { liveBake, motes, pointScale, settle, remap, smooth, lerp, noise1, flare, clamp01 } from '../../lib/anim-g3.js';
+import { liveBake, motes, pointScale, settle, remap, smooth, lerp, noise1, flare, clamp01, grainOverlay } from '../../lib/anim-g3.js';
 
 export default async function ({ W, H, params, renderer }) {
   // static storyboard renders (render.html): params.t 0 = S14a start, 1 = S14b end
@@ -53,7 +57,9 @@ export default async function ({ W, H, params, renderer }) {
 
   // the gap under the door + the two foot shadows, too far apart (each right at a far edge of the door)
   const feet = [{ x: -1.42, w: 0.62 }, { x: 1.4, w: 0.66 }];
-  const SHIFT = 0.14; // the right foot's weight shift (S14a f54), kept in S15 (foot x 1.54) and S14b
+  // the right foot's weight shift (S14a f54): inner edge 1.07 -> 0.85, outer edge 1.73 -> 1.62, i.e. x 1.4 -> 1.235,
+  // w 0.66 -> 0.77; kept in S15 (feet[1] = { x: 1.235, w: 0.77 }) and S14b
+  const R0 = { x: 1.4, w: 0.66 }, R1 = { x: 1.235, w: 0.77 };
   const gap = doorGap(scene, apt, { level: 1, residual: 0, feet, glow: params.glow ?? 2.6, rect: 5 });
   gap.group.scale.y = 1.6; // storyboard cheat: the slot drawn 1.6x taller so the lit gap and the feet read on a phone
   for (const o of apt.userData.door.children) if (Math.abs(o.position.x) < LAYOUT.door.w / 2) o.position.y += 0.08;
@@ -65,9 +71,16 @@ export default async function ({ W, H, params, renderer }) {
   const penR = gap.group.children.filter((o) => o.geometry && o.geometry.type === 'PlaneGeometry' && o.material.opacity === 0.55 && o.position.x > 0)[0];
   const footX0 = footR.position.x;
   const lineBase = gap.lines.map((l) => ({ l, i: l.intensity, x: l.position.x, w: l.width }));
+  const segMid = lineBase.find((b) => b.x > -1 && b.x < 1), segRight = lineBase.find((b) => b.x > 1.5); // around the right foot
+  const segMidL = segMid.x - segMid.w / 2, segRightR = segRight.x + segRight.w / 2;
+  const penMat = penR.material.clone(); penR.material = penMat; // its own material: the right penumbra deepens alone
 
-  const pool = floorPool(scene, { strength: 0.75, length: 6.5, width: 7.2, soft: 0.16, notches: [feet[0], { x: feet[1].x + SHIFT * 0.6, w: feet[1].w }], notchDepth: 0.95 });
-  const halo = gapHalo(scene, { strength: params.halo ?? 0.4, width: 5.4, height: 0.7, feet: [feet[0], { x: feet[1].x + SHIFT * 0.6, w: feet[1].w }] });
+  // the floor-light wedge and the lens halo, built for the right foot before (A) and after (B) the shift and
+  // cross-faded while it moves, so their notches follow the shadow (S14b: B only)
+  const pool = floorPool(scene, { strength: 0.75, length: 6.5, width: 7.2, soft: 0.16, notches: [feet[0], R0], notchDepth: 0.95 });
+  const poolB = floorPool(scene, { strength: 0.75, length: 6.5, width: 7.2, soft: 0.16, notches: [feet[0], R1], notchDepth: 0.95 });
+  const halo = gapHalo(scene, { strength: params.halo ?? 0.4, width: 5.4, height: 0.7, feet: [feet[0], R0] });
+  const haloB = gapHalo(scene, { strength: params.halo ?? 0.4, width: 5.4, height: 0.7, feet: [feet[0], R1] });
   const poolBase = pool.material.color.clone(), haloBase = halo.material.color.clone();
   const bounce = new THREE.RectAreaLight(0xff8a3a, 0.45, 3.6, 1.4);
   bounce.position.set(0, 0.05, LAYOUT.door.z + 1.0); bounce.lookAt(0, 1.0, LAYOUT.door.z);
@@ -125,8 +138,12 @@ export default async function ({ W, H, params, renderer }) {
     gap.back.material.color.copy(off ? emberBack : backBase).multiplyScalar(off ? ember : level);
     gap.sill.material.color.copy(off ? emberSill : sillBase).multiplyScalar(off ? ember : level);
     for (const b of lineBase) b.l.intensity = b.i * level;
-    pool.material.color.copy(poolBase).multiplyScalar(level);
-    halo.material.color.copy(haloBase).multiplyScalar(off ? ember * 0.6 : level);
+    const kc = clamp01(shiftK); // the notches' cross-fade A -> B
+    pool.material.color.copy(poolBase).multiplyScalar(level * (1 - kc));
+    poolB.material.color.copy(poolBase).multiplyScalar(level * kc);
+    const hk = off ? ember * 0.6 : level;
+    halo.material.color.copy(haloBase).multiplyScalar(hk * (1 - kc));
+    haloB.material.color.copy(haloBase).multiplyScalar(hk * kc);
     bounce.intensity = 0.45 * level; kiss.intensity = 0.7 * level;
     // env reflections: the warm corridor glow in the brass and the waxed boards goes with the light
     const env = off ? envOff : envOn;
@@ -140,12 +157,17 @@ export default async function ({ W, H, params, renderer }) {
     sheen.intensity = (off ? 0.6 : 0.4) * darkK;
     hemi.intensity = (off ? 0.16 : 0.22) * darkK;
     for (const f of fl) f.material.emissiveIntensity = (off ? 0.42 : 0.25) * darkK;
-    // ---- the right foot shadow: weight shift (S14a f54), shifted from then on
-    const dx = SHIFT * shiftK;
-    footR.position.x = footX0 + dx; footR.scale.x = 1 + 0.1 * clamp01(shiftK);
-    penR.position.x = footX0 + dx; penR.scale.x = 1 + 0.1 * clamp01(shiftK);
-    // the line light segment right of the foot narrows as the shadow moves out (keeps the strip's light consistent)
-    for (const b of lineBase) if (b.x > footX0) { const right = b.x + b.w / 2, left = b.x - b.w / 2 + dx + 0.02 * clamp01(shiftK); b.l.width = Math.max(0.02, right - left); b.l.position.x = (left + right) / 2; }
+    // ---- the right foot shadow: weight shift (S14a f54), shifted from then on (shiftK overshoots a hair past 1)
+    const fx = lerp(R0.x, R1.x, shiftK), fw = lerp(R0.w, R1.w, shiftK);
+    footR.position.x = footX0 + (fx - R0.x); footR.scale.x = fw / R0.w;
+    penR.position.x = footR.position.x; penR.scale.x = (fw + 0.18) / (R0.w + 0.18);
+    // the weight coming down: the penumbra pulses darker (peak ~f 57), then stays a touch deeper than before
+    const press = seg === 'a' ? flare(t, [1.8], { decay: 0.22, attack: 0.1 }) : 0;
+    penMat.opacity = Math.min(0.95, 0.55 + 0.1 * kc + 0.25 * press);
+    // the line light either side of the foot follows its edges (keeps the strip's light consistent)
+    const inner = fx - fw / 2, outer = fx + fw / 2;
+    const setSeg = (b, l, r) => { b.l.width = Math.max(0.02, r - l); b.l.position.x = (l + r) / 2; }; // (RectAreaLight power scales with its area)
+    setSeg(segMid, segMidL, inner); setSeg(segRight, outer, segRightR);
     dust.update(t, 1);
     // ---- POV breathing drift (someone lying on the boards): ~2 px, slow
     const br = Math.sin(2 * Math.PI * t / 3.6 + (seg === 'b' ? 1.7 : 0));
@@ -156,5 +178,5 @@ export default async function ({ W, H, params, renderer }) {
   const blurAt = (t) => (seg === 'a' && t > 1.78 && t < 1.98 ? 2 : 1); // the weight shift (f 54-59)
   const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? (params.t != null ? (seg === 'b' ? 1.39 : 0) : 0));
-  return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.6 }, exposure: 1.25 };
+  return { scene: live.scene, camera: live.camera, update, post: { grain: 0, vignette: 0.6 }, overlay: grainOverlay(0.06, { seed: params.segment ?? 'S14' + (params.seg ?? '') }), exposure: 1.25 };
 }
