@@ -460,8 +460,11 @@ def main():
                 pn = pn.resize((int(pn.width * 1.05), int(pn.height * 1.05)))
             ov.alpha_composite(pn, (int((W - pn.width) / 2), 270))
         if 9.8 <= t < 12.5:
-            d.rounded_rectangle((300, 560, 980, 660), 20, fill=(0, 0, 0, 200))
-            draw_text_center(d, 640, 612, 'BRODY - SURVIVAL SKILLS: 0', 40, GREEN, stroke=0, shadow=False)
+            # name tag beside Brody's head (S05 framing), with a little arrow pointing at him
+            d.rounded_rectangle((760, 330, 1060, 470), 20, fill=(0, 0, 0, 200))
+            d.polygon([(760, 380), (728, 400), (760, 420)], fill=(0, 0, 0, 200))
+            draw_text_center(d, 910, 372, 'BRODY', 40, GREEN, stroke=0, shadow=False)
+            draw_text_center(d, 910, 428, 'SURVIVAL SKILLS: 0', 30, GREEN, stroke=0, shadow=False)
         if 18.4 <= t < 19.7:
             s = 1.6 - 0.6 * ease((t - 18.4) / 0.12)
             stamp = Image.new('RGBA', (900, 260), (0, 0, 0, 0)); sd = ImageDraw.Draw(stamp)
