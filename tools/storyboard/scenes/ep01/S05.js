@@ -1,123 +1,125 @@
-// S05 (0:09.8-0:12.5): medium-wide, static, the living-room couch at night; the entry hallway is out of frame.
-// Brody lies on his back along the worn beige couch, head and shoulders propped on a pillow at the far (+x) end, legs
-// up on the near armrest (one blue, one green slide sandal), holding his glowing phone above his face with both
-// hands. Orange beanie, orange wristband on his RIGHT wrist (toward camera). Light: the cold blue phone glow on his
-// grin is the key; faint moonlight slats through the blinds; the room is dim but reads as a lived-in living room:
-// coffee table with the empty snack box and mug on the round blue rug, side table, TV, Brody's bedroom door, plant,
-// framed pictures.
-// S05.png is the sheet's own FALLBACK START FRAME (Brody sits upright on the couch holding the phone in both hands, legs
-// straight out over the seat edge Roblox-style, both sandals showing): a medium-wide, high front three-quarter with the
-// coffee table (mug, snack box) on the round rug in the foreground, the framed picture, Brody's bedroom door at left
-// and the switched-off ceiling light at the top. The lying-down main-prompt pose (params.fallback = 0) could not be
-// framed readably for 9:16: from every front angle his raised near arm crosses his face (reviewed and dropped).
+// S05 (0:09.8-0:12.5, 81 frames, 2.7 s): medium-wide, static, the living-room couch at night; the entry hallway is
+// out of frame. The approved frame (S05.png) is the sheet's own FALLBACK START FRAME: Brody sits upright on the worn
+// beige couch holding his glowing phone in both hands, legs straight out over the seat edge Roblox-style, both
+// sandals showing (blue on his right foot, green on his left), orange beanie, orange wristband on his RIGHT wrist.
+// A high front three-quarter with the coffee table (mug, snack box) on the round rug in the foreground, the framed
+// picture, Brody's bedroom door at left and the switched-off ceiling light at the top. Key: the cold blue phone
+// glow on his grin; faint moonlight slats through the blinds.
+//
+// ANIMATION PLAN (local time; frame = t * 30)
+//   f0-f63       grinning at his phone, he ROCKS happily side to side about his hips (period ~0.95 s, leaning
+//                more to screen left so his head never enters the name-tag area x 728-1060 y 330-470), head
+//                bobbing a beat behind the torso, the sandals wiggling (feet kick up alternately), the phone riding
+//                in both hands; phone glow breathing; one blink at f36-f38.
+//   f64 (2.150)  SLIDE-WHISTLE: he SLUMPS lower into the couch through the whistle (~0.55 s to the last frame):
+//                hips slide forward, he sinks into the cushion, the torso reclines, legs lift a touch, the head
+//                tips forward so he keeps grinning at the phone, which follows his face down. Slight settle bounce.
+//   camera       static (as SHOTS.md).
 import * as THREE from 'three';
-import { makeBrody } from '../../lib/figures.js';
+import { makeBrody, setFace, FACE_VARIANTS as FV } from '../../lib/figures.js';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
-import { nightBase, nightEnv, metalEnv, aimLimb, handPos, blankPhone, phoneGlow, blindsTexture, bake } from '../../lib/helpers-g1.js';
-import { plastic, rbox } from '../../lib/materials.js';
+import { nightBase, nightEnv, metalEnv, aimLimb, handPos, blankPhone, phoneGlow, blindsTexture } from '../../lib/helpers-g1.js';
+import { liveBake, drift, remap, smooth, inOut, clamp01, lerp, blinking } from '../../lib/anim-g1.js';
 
 export default async function ({ W, H, params, renderer }) {
-  const fallback = !!(params.fallback ?? 1);
   const scene = new THREE.Scene();
   nightBase(scene, { hemi: params.hemi ?? 0.55, sky: 0x223864, ground: 0x0c0806, fog: 0.01, fogColor: 0x050912 });
   const env = nightEnv(renderer, scene, { intensity: 0.25, warm: 0.2, cold: 1.0, coldDir: [-1, 0.5, 0.4] });
   const apt = makeApartment({ closetOpen: 0.06, doorStrip: true });
   scene.add(apt);
   const cx = LAYOUT.couch.x, cz = LAYOUT.couch.z;
-  // the small plant at the near (-x) end of the couch blocks a camera from the foot end: shift it back toward the window
-  if (params.plant) { const living = apt.children.find((o) => o.name === 'LIVING');
-    const p2 = living && living.children.find((o) => Math.abs(o.position.x - (cx - 5.2)) < 0.05 && Math.abs(o.position.z - (cz + 0.6)) < 0.05);
-    if (p2) p2.position.set(...params.plant); }
-  const seatY = 2.5, midZ = cz - 0.25; // seat-cushion top, body centre line
 
   const brody = makeBrody({ sandals: true });
   const rig = brody.userData.rig;
-  const S = 1.08; // makeBrody's vertical scale
-  const face = new THREE.Vector3();
-  let phoneAt, phoneUp;
-  if (!fallback) {
-    // lying on his back, head toward +x, front facing up, upper body propped up by th radians on a pillow
-    const th = params.th ?? 0.3;
-    const lie = new THREE.Group(); scene.add(lie);
-    const X = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(Math.cos(th), Math.sin(th), 0), Z = new THREE.Vector3().crossVectors(X, Y);
-    lie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
-    const hipX = params.hipX ?? -1.35;
-    lie.position.set(hipX, seatY + 0.58, midZ);
-    brody.position.y = -2 * S; lie.add(brody);
-    // legs: raised from the hip so the calves rest on the near (-x) armrest, sandals hanging over it
-    rig.legR.rotation.x = params.leg ?? -0.6; rig.legL.rotation.x = (params.leg ?? -0.6) - 0.05; // negative = up, here
-    rig.legR.rotation.z = 0.04; rig.legL.rotation.z = -0.04;
-    // a big pillow under his head and shoulders against the far armrest
-    const pillow = rbox(2.0, 1.25, 2.3, plastic(0x5f6672, { roughness: 0.85, clearcoat: 0.05 }), 0.45);
-    pillow.position.set(cx + 2.45, seatY + 0.55, midZ); pillow.rotation.z = 0.35; scene.add(pillow);
-    rig.head.rotation.set(params.hx ?? 0.4, params.hry ?? 0.15, 0); // here: +x tucks the chin toward his feet, -y turns the face toward -z
-    scene.updateMatrixWorld(true);
-    rig.head.getWorldPosition(face);
-    // arms straight up from the shoulders (perpendicular to his propped torso), the phone held between the hands
-    // above his chest, screen tipped down toward his face: from the foot end his face shows between his arms
-    const sh = new THREE.Vector3(); rig.torso.getWorldPosition(sh); sh.addScaledVector(Y, 0.95 * S);
-    phoneAt = params.overFace === 1
-      ? face.clone().addScaledVector(Z, params.pd ?? 2.0).add(new THREE.Vector3(...(params.po || [-0.2, 0, -0.3])))
-      : sh.clone().addScaledVector(Z, params.pd ?? 2.25).addScaledVector(Y, params.py ?? -0.3);
-    phoneUp = Y.clone();
-    aimLimb(rig.armR, phoneAt.clone().add(new THREE.Vector3(0, -0.2, -0.55)));
-    aimLimb(rig.armL, phoneAt.clone().add(new THREE.Vector3(0, -0.2, 0.55)));
-  } else {
-    // fallback: sits upright on the couch, facing the door (-z), phone in both hands at chest height
-    brody.position.set(cx - 0.2, 0.75, cz - 0.15);
-    brody.rotation.y = Math.PI;
-    // legs straight out over the seat edge, Roblox-style (negative x swings a leg forward), the sandals past the cushion
-    rig.legR.rotation.x = params.sitLeg ?? -1.38; rig.legL.rotation.x = (params.sitLeg ?? -1.38) + 0.06;
-    scene.add(brody);
-    scene.updateMatrixWorld(true);
-    rig.head.getWorldPosition(face);
-    phoneAt = face.clone().add(new THREE.Vector3(0, -1.8, -1.6));
-    phoneUp = new THREE.Vector3(0, 1, 0);
-    aimLimb(rig.armR, phoneAt.clone().add(new THREE.Vector3(0.48, -0.2, 0)));
-    aimLimb(rig.armL, phoneAt.clone().add(new THREE.Vector3(-0.48, -0.2, 0)));
-    rig.head.rotation.x = 0.3;
-    scene.updateMatrixWorld(true);
-    rig.head.getWorldPosition(face);
-  }
-  // the phone between his hands, blank screen facing his face
-  const hp = handPos(rig.armR).add(handPos(rig.armL)).multiplyScalar(0.5);
+  const S = 1.08;
+  // fallback: sits upright on the couch, facing the door (-z), phone in both hands at chest height
+  const ROOT = new THREE.Vector3(cx - 0.2, 0.75, cz - 0.15);
+  brody.position.copy(ROOT);
+  brody.rotation.y = Math.PI;
+  const SIT = params.sitLeg ?? -1.38;
+  scene.add(brody);
+  rig.legR.rotation.x = SIT; rig.legL.rotation.x = SIT + 0.06;
+  rig.head.rotation.x = 0.3;
+  scene.updateMatrixWorld(true);
+  const face = new THREE.Vector3(); rig.head.getWorldPosition(face);
+  const PHONE_OFF = new THREE.Vector3(0, -1.8, -1.6); // phone hold point relative to the face (approved)
   const phone = blankPhone({ scale: 1.3, intensity: params.si ?? 1.8 });
-  phone.position.copy(hp).add(fallback ? new THREE.Vector3(0, 0.3, 0) : new THREE.Vector3(...(params.pp || [0, 0.15, 0])));
-  phone.up.copy(phoneUp); phone.lookAt(face);
   scene.add(phone);
-  await phoneGlow(scene, phone, { color: 0xa8c4ff, rect: params.rect ?? 2, point: 1.0, dist: 4, offset: 0.35, scale: 1.3 });
+  const SCREEN_I = params.si ?? 1.8;
+  const glow = await phoneGlow(scene, phone, { color: 0xa8c4ff, rect: params.rect ?? 2, point: 1.0, dist: 4, offset: 0.35, scale: 1.3 });
+  const RECT_I = glow.rect.intensity, PT_I = glow.point.intensity;
   const faceKey = new THREE.SpotLight(0xb4ccff, params.key ?? 6.5, 7, 0.4, 0.85, 1.7);
-  faceKey.position.copy(phone.position); faceKey.target.position.copy(face); scene.add(faceKey, faceKey.target);
+  scene.add(faceKey, faceKey.target);
+  const KEY_I = faceKey.intensity;
 
-  // faint cold moonlight through the blinds of the left-wall window, raking across the couch
   const moon = new THREE.SpotLight(0xa9c6ff, params.moon ?? 260, 40, 0.24, 0.35, 1.0);
   moon.position.set(LAYOUT.room.x0 + 0.3, 6.6, 6.4);
   moon.target.position.set(cx + 0.5, 2.8, cz - 0.6);
   moon.map = blindsTexture({ slats: 8, duty: 0.45 });
   moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); moon.shadow.bias = -0.001;
   scene.add(moon, moon.target);
-  // deep blue night fill so the room (walls, doors, furniture) reads as shapes, never a void
   const fill = new THREE.PointLight(0x4664a8, params.fill ?? 38, 22, 1.3); fill.position.set(cx + 2, 8.6, cz - 3); scene.add(fill);
   const back = new THREE.PointLight(0x3a5490, params.backf ?? 24, 16, 1.3); back.position.set(4.5, 7.5, 7.5); scene.add(back);
-  // a second moon slat across the coffee table and rug, so the snack box, mug and table read as a lived-in room
-  if (!fallback) { const m2 = new THREE.SpotLight(0xa9c6ff, params.moon2 ?? 160, 40, 0.2, 0.5, 1.0); m2.position.set(LAYOUT.room.x0 + 0.3, 6.6, 6.4); m2.target.position.set(cx + 0.2, 1.4, -0.5); m2.map = blindsTexture({ slats: 8, duty: 0.45 }); m2.castShadow = true; m2.shadow.mapSize.set(1024, 1024); m2.shadow.bias = -0.001; scene.add(m2, m2.target); }
-  // a cold sliver of the moonlight on the near armrest so the blue and green sandals read
-  if (!fallback) { const feet = new THREE.SpotLight(0xa9c6ff, params.feet ?? 40, 14, 0.16, 0.6, 1.2); feet.position.set(-5.5, 8.5, 6.0); feet.target.position.set(cx - 3.7, 3.0, midZ); scene.add(feet, feet.target); }
   metalEnv(scene, env, 2.0);
 
-  // camera (fallback, the default): medium-wide, high front three-quarter from the hallway side, the couch across the
-  // frame, Brody's phone-lit grin in the upper middle, his sandals past the seat edge, the coffee table on the rug in
-  // the lower foreground; the hallway is behind the camera, out of frame.
-  // camera (lying, params.fallback = 0): the old high overhead, his head at the top of frame.
-  const camera = new THREE.PerspectiveCamera(params.fov || (fallback ? 56 : 47), W / H, 0.1, 100);
-  const look = new THREE.Vector3(...(params.look || (fallback ? [cx + 0.1, 2.9, cz - 0.6] : [0.2, 2.5, 2.25])));
-  camera.position.set(...(params.cam || (fallback ? [cx - 3.5, 7.0, cz - 10.6] : [0.2, 15.5, -0.75])));
-  if (params.up || !fallback) camera.up.set(...(params.up || [1, 0, 0])); // overhead: his head at the top of frame
+  const camera = new THREE.PerspectiveCamera(params.fov || 56, W / H, 0.1, 100);
+  const look = new THREE.Vector3(...(params.look || [cx + 0.1, 2.9, cz - 0.6]));
+  camera.position.set(...(params.cam || [cx - 3.5, 7.0, cz - 10.6]));
   camera.lookAt(look);
-  const noceil = params.noceil ?? !fallback;
-  // storyboard cheat for the high overhead: lift the ceiling and its (switched-off) light out of the way
-  if (noceil) apt.traverse((o) => { if (o.isMesh && o.position.y > LAYOUT.wallH - 0.8 && o.position.y < LAYOUT.wallH + 0.05 && (o.geometry.type === 'PlaneGeometry' || o.geometry.type === 'SphereGeometry')) o.visible = false; });
-  if (params.lit) scene.add(new THREE.AmbientLight(0xffffff, 1.0));
-  const out = bake(renderer, scene, camera, W, H, { bokeh: params.nob ? null : { focus: camera.position.distanceTo(face), aperture: 0.0007, maxblur: 0.006 }, bloom: { strength: 0.4, radius: 0.5, threshold: 0.95 } });
-  return { ...out, post: { grain: 0.06, vignette: 0.5 }, exposure: params.exp || 1.2 };
+  const live = liveBake(renderer, scene, camera, W, H, { scale: params.scale ?? 0.75, bokeh: { focus: camera.position.distanceTo(face), aperture: 0.0007, maxblur: 0.006 }, bloom: { strength: 0.4, radius: 0.5, threshold: 0.95 } });
+
+  // rig constants: rock/recline about the hips (body-local y = 2, the leg pivots)
+  const HIP = new THREE.Vector3(0, 2, 0);
+  const BODY0 = rig.body.position.clone();
+  const SLUMP = 2.15 - 0.0125;
+  const q = new THREE.Quaternion(), e = new THREE.Euler(), tmp = new THREE.Vector3();
+  const phonePos = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  function pose(t) {
+    // the slump: 0 -> 1 from the whistle to the last frame, with a small settle bounce
+    const sk = remap(t, SLUMP, SLUMP + 0.5);
+    const sl = t < SLUMP ? 0 : 1 - Math.pow(1 - sk, 2.4) + 0.05 * Math.sin(sk * Math.PI) * (1 - sk);
+    // rocking side to side about the hips, leaning more to screen left (his right, -x local... facing -z: his
+    // right is world +x = screen left); it calms as he slumps
+    const ph = t * 2 * Math.PI / 0.95;
+    const rock = (0.045 * Math.sin(ph) + 0.04) * (1 - 0.7 * sl); // never right of the approved pose
+    const bob = Math.abs(Math.sin(ph)) * (1 - sl);
+    const lean = -0.3 * sl + 0.02 * Math.sin(ph * 2) * (1 - sl);             // recline (negative = back)
+    e.set(lean, 0.03 * Math.sin(ph * 0.5) * (1 - sl), rock); q.setFromEuler(e);
+    rig.body.quaternion.copy(q);
+    // pivot about the hips: body.position = BODY0 + HIP - R * HIP
+    tmp.copy(HIP).applyQuaternion(q);
+    rig.body.position.copy(BODY0).add(HIP).sub(tmp).add(new THREE.Vector3(0, 0.03 * bob, 0));
+    // the whole figure: hips slide forward (his +z = world -z) and sink into the cushion on the slump
+    brody.position.copy(ROOT).add(new THREE.Vector3(0, -0.32 * sl, -0.5 * sl));
+    // legs: straight out, feet kicking up alternately (only upward, so the calves never dig into the cushion);
+    // they lift a touch as he slides down
+    const kick = (p) => 0.5 + 0.5 * Math.sin(p);
+    rig.legR.rotation.set(SIT - 0.11 * kick(ph * 2) * (1 - 0.6 * sl) - 0.18 * sl, 0, -0.03 * Math.sin(ph * 2));
+    rig.legL.rotation.set(SIT + 0.06 - 0.11 * kick(ph * 2 + Math.PI) * (1 - 0.6 * sl) - 0.18 * sl, 0, 0.03 * Math.sin(ph * 2 + Math.PI));
+    // legs are children of the body: counter the body's recline/rock so the legs stay on the seat line
+    rig.legR.rotation.x -= lean; rig.legL.rotation.x -= lean;
+    rig.legR.rotation.z -= rock; rig.legL.rotation.z -= rock;
+    // head: looks down at the phone, bobs a beat behind the rock, tips forward on the slump to keep looking at it
+    rig.head.rotation.set(0.3 + 0.04 * Math.sin(ph * 2 - 0.8) * (1 - sl) + 0.28 * sl, 0.05 * Math.sin(ph - 0.9) * (1 - sl), -0.6 * rock + 0.02 * drift(t, 3));
+    brody.updateMatrixWorld(true);
+    rig.head.getWorldPosition(face);
+    // phone: in both hands in front of his face, riding the rock; follows the face down on the slump
+    phonePos.copy(face).add(PHONE_OFF).add(new THREE.Vector3(0, 0.55 * sl, 0.35 * sl - 0.05 * Math.sin(ph))).add(new THREE.Vector3(0.18 * (rock - 0.04) / 0.045, 0.03 * bob, 0));
+    aimLimb(rig.armR, phonePos.clone().add(new THREE.Vector3(0.48, -0.2, 0)));
+    aimLimb(rig.armL, phonePos.clone().add(new THREE.Vector3(-0.48, -0.2, 0)));
+    const hp = handPos(rig.armR).add(handPos(rig.armL)).multiplyScalar(0.5);
+    phone.position.copy(hp).add(new THREE.Vector3(0, 0.3, 0));
+    phone.up.copy(up); phone.lookAt(face);
+    // glow breathing + the face key following the phone
+    const gb = 1 + 0.04 * Math.sin(t * 2 * Math.PI / 1.7) + 0.02 * drift(t, 9, 2);
+    phone.userData.screen.material.emissiveIntensity = SCREEN_I * gb; glow.rect.intensity = RECT_I * gb; glow.point.intensity = PT_I * gb;
+    faceKey.intensity = KEY_I * gb; faceKey.position.copy(phone.position); faceKey.target.position.copy(face);
+    setFace(brody, blinking(t, [1.2], 0.1) ? FV.brodyBlink : FV.brody);
+    live.bokehPass.uniforms.focus.value = camera.position.distanceTo(face);
+  }
+  // sub-frames: 1 while rocking, 2 through the slump
+  const subs = (t) => params.mb ?? (t > 2.1 ? 2 : 1);
+  const update = (t) => live.frame(t, pose, subs(t));
+  update(0);
+  return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.5 }, exposure: params.exp || 1.2 };
 }

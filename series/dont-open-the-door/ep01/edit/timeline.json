@@ -249,8 +249,8 @@
    "events": [
     {
      "id": "coming",
-     "local": 0.067,
-     "local_frame": 2,
+     "local": 0.036,
+     "local_frame": 1,
      "picture": "Brody springs off the couch toward the door",
      "sound": "\"Coming!\""
     },
@@ -450,8 +450,8 @@
     },
     {
      "id": "flap-down-1",
-     "local": 2.27,
-     "local_frame": 68,
+     "local": 2.31,
+     "local_frame": 69,
      "picture": "the flap drops shut",
      "sound": "metal CLACK"
     }
@@ -942,12 +942,12 @@
   },
   {
    "id": "coming",
-   "t": 16.667,
+   "t": 16.636,
    "segment": "S08",
    "picture": "Brody springs off the couch toward the door",
    "sound": "\"Coming!\"",
-   "local": 0.067,
-   "local_frame": 2
+   "local": 0.036,
+   "local_frame": 1
   },
   {
    "id": "step-1",
@@ -1113,12 +1113,12 @@
   },
   {
    "id": "flap-down-1",
-   "t": 25.47,
+   "t": 25.51,
    "segment": "S10a",
    "picture": "the flap drops shut",
    "sound": "metal CLACK",
-   "local": 2.27,
-   "local_frame": 68
+   "local": 2.31,
+   "local_frame": 69
   },
   {
    "id": "bwomp",

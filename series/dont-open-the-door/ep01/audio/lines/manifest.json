@@ -44,7 +44,7 @@
   "speaker": "NARRATOR",
   "file": "B06_NARRATOR.wav",
   "t0": 9.83,
-  "t1": 12.4219,
+  "t1": 12.4243,
   "text": "My roommate Brody doesn't read rules. He reads menus."
  },
  {
@@ -60,7 +60,7 @@
   "speaker": "BRODY",
   "file": "B09_BRODY.wav",
   "t0": 16.63,
-  "t1": 17.9497,
+  "t1": 17.9279,
   "text": "Coming! Bro, that's my nuggets!"
  },
  {
@@ -92,7 +92,7 @@
   "speaker": "DOOR-MOM",
   "file": "B13_DOOR-MOM.wav",
   "t0": 23.23,
-  "t1": 25.6748,
+  "t1": 25.59,
   "text": "Milo, sweetie, it's Mom. Open the door."
  },
  {
@@ -108,7 +108,7 @@
   "speaker": "BRODY",
   "file": "B15_BRODY.wav",
   "t0": 27.73,
-  "t1": 28.9927,
+  "t1": 28.8907,
   "text": "Bro, is your mom my driver?"
  },
  {
@@ -156,7 +156,7 @@
   "speaker": "BRODY",
   "file": "B22_BRODY.wav",
   "t0": 40.13,
-  "t1": 41.439,
+  "t1": 41.5137,
   "text": "Bro. It left with my nuggets."
  },
  {

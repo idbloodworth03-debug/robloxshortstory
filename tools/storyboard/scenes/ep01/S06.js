@@ -1,12 +1,25 @@
-// S06 (0:12.5-0:14.6): close-up on Brody's hand and phone from just behind it, looking down at the screen, static.
-// Brody's RIGHT hand (pale peach, bright orange wristband) holds a plain black phone, the block hand cupping its right
-// edge from behind, his blocky thumb resting just above the screen. The screen is a plain, evenly glowing blank
-// rectangle (white-blue, unclipped, square-on enough to track the app card onto it). Only his hand and the phone are
-// in frame, against the dark, out-of-focus beige couch seat cushions and the couch back. Key: the screen glow.
+// S06 (0:12.5-0:14.6, 63 frames, 2.1 s): close-up on Brody's hand and phone from just behind it, looking down at
+// the screen, static. Brody's RIGHT hand (pale peach, bright orange wristband) holds a plain black phone, the block
+// hand cupping its right edge from behind, his blocky thumb resting just above the screen. The screen is a plain,
+// evenly glowing blank rectangle (the edit tracks the app card onto it). Only his hand and the phone are in frame,
+// against the dark, out-of-focus beige couch seat cushions and the couch back. Key: the screen glow.
+//
+// ANIMATION PLAN (local time; frame = t * 30). Hand, phone and the lights riding on them move as one rig.
+//   f0-f20       idle: the phone floats a little in his hand (breathing), the thumb hovers just above the lower
+//                right of the screen, drifting as if choosing; screen glow breathing.
+//   f22-f27      anticipation: the thumb lifts higher.
+//   f29 (0.950)  TAP-1: the thumb pad meets the glass ON this frame (the phone dips a hair under the press);
+//                screen brightens for 2 frames (f29-f30); thumb springs back up.
+//   f35 (1.167)  TAP-2: second contact on this frame, a little lower right; screen brightens f35-f36.
+//   f38 (1.267)  CHA-CHING: the screen flashes much brighter and decays over ~0.3 s (order placed; the card is an
+//                edit overlay); the hand gives a pleased little wiggle (f40-f55); thumb lifts clear.
+//   f56-f62      settles.
+//   camera       static. Taps are fast: 3 motion-blur sub-frames around them, 2 on the wiggle.
 import * as THREE from 'three';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { C, plastic, rbox } from '../../lib/materials.js';
-import { nightBase, nightEnv, metalEnv, makeForearm, blankPhone, rectLights, blindsTexture, bake } from '../../lib/helpers-g1.js';
+import { nightBase, nightEnv, metalEnv, makeForearm, blankPhone, rectLights, blindsTexture } from '../../lib/helpers-g1.js';
+import { liveBake, drift, remap, smooth, inOut, clamp01, lerp, flare, windowPulse } from '../../lib/anim-g1.js';
 
 export default async function ({ W, H, params, renderer }) {
   const scene = new THREE.Scene();
@@ -20,56 +33,49 @@ export default async function ({ W, H, params, renderer }) {
   const CAM = new THREE.Vector3(...(params.cam || [cx + 0.9, 8.6, cz - 3.6]));
   const P = new THREE.Vector3(...(params.pp || [cx + 0.3, 3.9, cz + 0.2]));
   const sc = params.ps ?? 1.65;
-  const phone = blankPhone({ scale: sc, glow: 0xb4ceff, intensity: params.si ?? 0.95 });
-  phone.position.copy(P);
+  const SCREEN_I = params.si ?? 0.95;
+  const phone = blankPhone({ scale: sc, glow: 0xb4ceff, intensity: SCREEN_I });
   let PX, PY, PZ;
-  { // screen normal toward the camera (a little off-axis so the slab reads as a phone), long axis away from him
+  {
     PZ = CAM.clone().sub(P).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), params.yaw ?? 0.12);
     const hint = new THREE.Vector3(0, 0, 1);
     PY = hint.clone().addScaledVector(PZ, -PZ.dot(hint)).normalize();
     PX = new THREE.Vector3().crossVectors(PY, PZ);
-    phone.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(PX, PY, PZ));
   }
-  scene.add(phone);
-  const hw = 0.25 * sc, hh = 0.475 * sc; // phone half-width / half-height
-  const L = (x, y, z) => P.clone().addScaledVector(PX, x).addScaledVector(PY, y).addScaledVector(PZ, z); // phone-local -> world
+  // the rig: a pivot in the phone's own frame (origin = phone centre); everything that moves with the hand lives in it
+  const rig = new THREE.Group(); rig.position.copy(P); rig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(PX, PY, PZ));
+  scene.add(rig); rig.add(phone); rig.updateMatrixWorld(true);
+  const hw = 0.25 * sc, hh = 0.475 * sc;
+  const L = (x, y, z) => P.clone().addScaledVector(PX, x).addScaledVector(PY, y).addScaledVector(PZ, z); // phone-local -> world (build pose)
 
-  // ---- Brody's right hand + forearm: the block hand cups the phone's right edge from behind, the forearm runs back
-  // toward his elbow (down, toward camera, screen right) and out of frame; orange wristband on this RIGHT wrist.
+  // ---- Brody's right hand + forearm (built in world as approved, then attached to the rig)
   const k = 1.1;
   const arm = makeForearm({ skin: C.brodySkin, skinLen: 3.0, wristband: C.beanie });
   arm.scale.setScalar(k);
   const handC = L(...(params.hc || [hw - 0.02, -hh + 0.12, -0.3]));
-  const dir = new THREE.Vector3(...(params.dir || [-0.45, -0.55, -0.7])).normalize(); // hand -> elbow (world)
+  const dir = new THREE.Vector3(...(params.dir || [-0.45, -0.55, -0.7])).normalize();
   arm.position.copy(handC).addScaledVector(dir, (arm.userData.length - 0.19) * k);
-  { // local +y back along the forearm; local z (one flat face) as close to the phone's normal as possible
-    const y = dir.clone(), z = PZ.clone().addScaledVector(y, -PZ.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z);
-    arm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
-  }
-  scene.add(arm);
-  // the thumb: from the hand round the phone's right edge, hovering just above the lower right of the screen
+  { const y = dir.clone(), z = PZ.clone().addScaledVector(y, -PZ.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z);
+    arm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }
+  scene.add(arm); rig.attach(arm);
   const skin = plastic(C.brodySkin);
-  const tRoot = L(hw + 0.12, -hh + 0.4, 0.04), tTip = L(...(params.tt || [0.0, -0.2, 0.19]));
-  const tLen = tRoot.distanceTo(tTip) + 0.12;
-  const thumb = rbox(0.26 * k, tLen, 0.24 * k, skin, 0.1);
-  thumb.position.copy(tRoot).lerp(tTip, 0.5);
-  { const y = tTip.clone().sub(tRoot).normalize(), z = PZ.clone().addScaledVector(y, -PZ.dot(y)).normalize(), x = new THREE.Vector3().crossVectors(y, z);
-    thumb.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); }
-  scene.add(thumb);
-  // fingertips curling round the phone's left edge from behind (a sliver, so the grip reads)
+  // thumb (phone-local): root at the hand round the phone's right edge, tip over the lower right of the screen
+  const T_ROOT = new THREE.Vector3(hw + 0.12, -hh + 0.4, 0.04);
+  const T_TIP = new THREE.Vector3(...(params.tt || [0.0, -0.2, 0.19]));
+  const T_LEN = T_ROOT.distanceTo(T_TIP) + 0.12;
+  const thumb = rbox(0.26 * k, T_LEN, 0.24 * k, skin, 0.1);
+  rig.add(thumb);
   const fingers = rbox(0.24 * k, 0.75 * k, 0.3 * k, skin, 0.1);
-  fingers.position.copy(L(-hw - 0.06, -0.25, -0.1)); fingers.quaternion.copy(phone.quaternion); scene.add(fingers);
+  fingers.position.set(-hw - 0.06, -0.25, -0.1); rig.add(fingers);
 
-  // ---- LIGHT: the blank screen is the key (soft area light off the glass + a small point for falloff)
+  // ---- LIGHT: the blank screen is the key (soft area light off the glass + a small point for falloff), riding the rig
   await rectLights();
   const rect = new THREE.RectAreaLight(0xcfe0ff, params.rect ?? 1.4, 0.44 * sc, 0.86 * sc);
-  rect.position.copy(L(0, 0, 0.07)); rect.lookAt(L(0, 0, 2)); scene.add(rect);
-  const glow = new THREE.PointLight(0xb8d0ff, params.glow ?? 0.5, 4.5, 1.8); glow.position.copy(L(0, 0, 0.45)); scene.add(glow);
-  // the screen's spill onto the thumb and the back of the hand (neutral cold white, so the peach skin stays peach)
-  const spill = new THREE.PointLight(0xe6ecff, params.spill ?? 0.9, 3.0, 1.6); spill.position.copy(L(hw * 0.2, -hh * 0.3, 1.3)); scene.add(spill);
-  // the glow bouncing back off the beige seat cushion: a faint warm lift under the hand and wrist
-  const warm = new THREE.PointLight(0xffc89a, params.warm ?? 0.7, 1.7, 1.8); warm.position.copy(handC).add(new THREE.Vector3(0.1, -0.75, -0.1)); scene.add(warm);
-  // faint cold moonlight slats from the window raking across the seat cushions behind (so they read, out of focus)
+  rect.position.set(0, 0, 0.07); rect.lookAt(0, 0, 2); rig.add(rect);
+  const glow = new THREE.PointLight(0xb8d0ff, params.glow ?? 0.5, 4.5, 1.8); glow.position.set(0, 0, 0.45); rig.add(glow);
+  const spill = new THREE.PointLight(0xe6ecff, params.spill ?? 0.9, 3.0, 1.6); spill.position.set(hw * 0.2, -hh * 0.3, 1.3); rig.add(spill);
+  const warm = new THREE.PointLight(0xffc89a, params.warm ?? 0.7, 1.7, 1.8); warm.position.copy(handC).add(new THREE.Vector3(0.1, -0.75, -0.1)); scene.add(warm); rig.attach(warm);
+  const I0 = { rect: rect.intensity, glow: glow.intensity, spill: spill.intensity, warm: warm.intensity };
   const moon = new THREE.SpotLight(0xa9c6ff, params.moon ?? 110, 40, 0.2, 0.4, 1.0);
   moon.position.set(LAYOUT.room.x0 + 0.3, 6.6, 6.4); moon.target.position.set(cx - 1.6, 2.6, cz + 0.6);
   moon.map = blindsTexture({ slats: 8, duty: 0.45 }); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); moon.shadow.bias = -0.001;
@@ -82,7 +88,57 @@ export default async function ({ W, H, params, renderer }) {
   const look = L(...(params.look || [0.18, -0.25, 0]));
   camera.position.copy(CAM);
   camera.lookAt(look);
-  if (params.lit) scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-  const out = bake(renderer, scene, camera, W, H, { bokeh: params.nob ? null : { focus: camera.position.distanceTo(P), aperture: params.ap ?? 0.004, maxblur: 0.014 }, bloom: { strength: 0.35, radius: 0.5, threshold: 1.0 } });
-  return { ...out, post: { grain: 0.06, vignette: 0.5 }, exposure: params.exp || 1.15 };
+  const live = liveBake(renderer, scene, camera, W, H, { scale: params.scale ?? 0.75, bokeh: { focus: CAM.distanceTo(P), aperture: params.ap ?? 0.004, maxblur: 0.014 }, bloom: { strength: 0.35, radius: 0.5, threshold: 1.0 } });
+
+  const TAPS = [0.96, 1.1667], CHING = 1.2667; // contacts on f29 and f35, the flash on f38
+  const tapSpots = [new THREE.Vector3(0.02, -0.2, 0), new THREE.Vector3(0.1, -0.27, 0)];
+  // thumb height above its resting (touching) pose, and its spot on the screen, as functions of t
+  const thumbAt = (t) => {
+    // hover: lifted ~0.2, drifting; anticipation lift before the first tap; lifts clear after the ching
+    let h = 0.2 + 0.03 * drift(t, 2, 1.3) + 0.12 * smooth(remap(t, 0.7, 0.86)) * (1 - smooth(remap(t, 0.86, 0.95)));
+    for (const tp of TAPS) { // each tap: down in ~0.07 s to contact ON the frame, back up in ~0.12 s
+      const dn = remap(t, tp - 0.075, tp - 0.0125), upk = remap(t, tp - 0.0125, tp + 0.13);
+      if (t > tp - 0.075 && t < tp + 0.13) h *= t < tp - 0.0125 ? 1 - inOut(dn) : inOut(upk);
+    }
+    h += 0.16 * smooth(remap(t, 1.3, 1.6));
+    const spot = new THREE.Vector3(0.0 + 0.03 * drift(t, 4, 0.9), -0.2 + 0.03 * drift(t, 5, 0.8), 0);
+    const toward = (s, a) => spot.lerp(s, a);
+    toward(tapSpots[0], smooth(remap(t, 0.72, 0.92)) * (1 - smooth(remap(t, 1.0, 1.12))));
+    toward(tapSpots[1], smooth(remap(t, 1.0, 1.14)));
+    return { h, spot };
+  };
+  const yAxis = new THREE.Vector3(), zAxis = new THREE.Vector3(), xAxis = new THREE.Vector3(), m4 = new THREE.Matrix4();
+  function pose(t) {
+    const th = thumbAt(t);
+    // the press: the phone dips a hair under each tap
+    const press = TAPS.reduce((a, tp) => a + Math.exp(-Math.max(0, t - (tp - 0.0125)) / 0.06) * (t >= tp - 0.0125 ? 1 : 0), 0);
+    // pleased wiggle after the ching: two quick side-to-side rolls, damped
+    const wd = t - (CHING + 0.1);
+    const wig = wd > 0 ? 0.06 * Math.sin(wd * 2 * Math.PI * 3.2) * Math.exp(-wd / 0.25) : 0;
+    rig.position.copy(P).addScaledVector(PY, 0.015 * Math.sin(t * 2 * Math.PI / 2.4) + 0.008 * drift(t, 7, 0.8))
+      .addScaledVector(PX, 0.01 * drift(t, 8, 0.7)).addScaledVector(PZ, -0.018 * press);
+    rig.quaternion.setFromRotationMatrix(m4.makeBasis(PX, PY, PZ));
+    rig.rotateY(wig + 0.012 * drift(t, 9, 0.6)); rig.rotateX(0.01 * drift(t, 10, 0.5) + 0.02 * press); rig.rotateZ(0.5 * wig);
+    // thumb from its root to its tip, fixed length (it pivots at the hand)
+    // lifting = up off the glass AND curling back toward the knuckle, so the jab reads from the lens (which looks
+    // straight down the screen normal)
+    const hn = th.h / 0.2;
+    const tip = new THREE.Vector3(lerp(th.spot.x, T_ROOT.x, 0.22 * hn), lerp(th.spot.y, T_ROOT.y, 0.22 * hn), T_TIP.z + 1.6 * th.h);
+    yAxis.copy(tip).sub(T_ROOT).normalize();
+    const tipFixed = T_ROOT.clone().addScaledVector(yAxis, T_LEN - 0.12);
+    thumb.position.copy(T_ROOT).lerp(tipFixed, 0.5);
+    zAxis.set(0, 0, 1).addScaledVector(yAxis, -yAxis.z).normalize(); xAxis.crossVectors(yAxis, zAxis);
+    thumb.quaternion.setFromRotationMatrix(m4.makeBasis(xAxis, yAxis, zAxis));
+    // the screen: breathing glow, 2-frame brightening on each tap, a big flash on the ching
+    let b = 1 + 0.03 * Math.sin(t * 2 * Math.PI / 1.9);
+    for (const tp of TAPS) b += 0.35 * windowPulse(t, tp - 0.0125, 2 / 30);
+    b += 1.3 * flare(t, [CHING], { decay: 0.16 });
+    phone.userData.screen.material.emissiveIntensity = SCREEN_I * b;
+    rect.intensity = I0.rect * b; glow.intensity = I0.glow * b; spill.intensity = I0.spill * b; warm.intensity = I0.warm * (0.6 + 0.4 * b);
+  }
+  // sub-frames: 3 around the taps, 2 through the wiggle, 1 on the hover
+  const subs = (t) => params.mb ?? ((t > 0.84 && t < 1.32) ? 3 : (t >= 1.32 && t < 1.9) ? 2 : 1);
+  const update = (t) => live.frame(t, pose, subs(t));
+  update(0);
+  return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.5 }, exposure: params.exp || 1.15 };
 }
