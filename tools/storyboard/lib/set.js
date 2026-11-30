@@ -282,6 +282,85 @@ function solidWall(g, mat, { x0, x1, z0, z1, h, t = 0.35, out = 1 }) {
   return m;
 }
 
+// Furnished side rooms for the open-top overview (floor-plan) render: Milo's bedroom (left of the hallway),
+// the bathroom with the hall closet (right of the hallway), Brody's bedroom (off the living room's right wall).
+// Shot renders never see inside these rooms, so the normal (non-cutaway) apartment keeps them as closed blocks.
+export const SIDE_ROOMS = {
+  milo: { x0: -12, x1: -3.95, z0: -14, z1: -4.35 },
+  bath: { x0: 3.95, x1: 7, z0: -14, z1: -4.35 },
+  closetBox: { x0: 3.95, x1: 5.7, z0: -10.3, z1: -6.9 },
+  brody: { x0: 7.35, x1: 13.15, z0: 1.35, z1: 10 },
+};
+function floorPlane(x0, x1, z0, z1, mat, y = 0.002) {
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat);
+  f.rotation.x = -Math.PI / 2; f.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); f.receiveShadow = true;
+  return f;
+}
+function bed(blanketColor, len = 6.0) {
+  const g = new THREE.Group();
+  const wood = plastic(0x6e4a2c, { roughness: 0.55, clearcoat: 0.2 });
+  const frame = rbox(3.4, 1.0, len, wood, 0.06); frame.position.y = 0.5; g.add(frame);
+  const mat = rbox(3.2, 0.6, len - 0.2, plastic(0xf1efe9, { roughness: 0.8 }), 0.12); mat.position.y = 1.3; g.add(mat);
+  const blanket = rbox(3.35, 0.3, len * 0.62, plastic(blanketColor, { roughness: 0.85, clearcoat: 0.05 }), 0.1); blanket.position.set(0, 1.62, len * 0.17); g.add(blanket);
+  const pillow = rbox(2.3, 0.45, 1.0, plastic(0xffffff, { roughness: 0.8 }), 0.18); pillow.position.set(0, 1.85, -len / 2 + 0.9); g.add(pillow);
+  const head = rbox(3.4, 2.8, 0.25, wood, 0.06); head.position.set(0, 1.4, -len / 2 - 0.05); g.add(head);
+  return g; // headboard at local -z
+}
+function sideRooms(L, cutaway) {
+  const g = new THREE.Group(); g.name = 'SIDE_ROOMS';
+  const R = SIDE_ROOMS, H = L.wallH;
+  const wallMat = matte(C.wall, 0.92), outerMat = matte(0xcfc9be, 0.95);
+  const wood = plastic(0x7a4b2a, { roughness: 0.5, clearcoat: 0.3 });
+  const white = plastic(0xf4f4f2, { roughness: 0.3, clearcoat: 0.6 });
+  // ---- Milo's bedroom
+  const m = R.milo;
+  g.add(floorPlane(m.x0, m.x1, m.z0, m.z1, new THREE.MeshStandardMaterial({ map: woodTexture(4, 5), roughness: 0.55 })));
+  solidWall(g, wallMat, { x0: m.x0, x1: m.x0, z0: m.z0 - 0.35, z1: m.z1, h: H, out: -1 });
+  solidWall(g, outerMat, { x0: m.x0 - 0.35, x1: m.x1, z0: m.z0, z1: m.z0, h: H, out: -1 });
+  const b1 = bed(0x2f3b55); b1.position.set(m.x0 + 2.0, 0, m.z0 + 3.4); g.add(b1);
+  const rug1 = rbox(4.2, 0.04, 3.0, matte(0x5d6b5a, 0.95), 0.02); rug1.position.set(-7.6, 0.03, -7.4); g.add(rug1);
+  const desk = rbox(1.9, 0.2, 3.8, wood, 0.04); desk.position.set(m.x1 - 1.0, 3.0, -7.2); g.add(desk);
+  for (const dz of [-1.7, 1.7]) { const lg = rbox(1.7, 2.9, 0.15, wood, 0.03); lg.position.set(m.x1 - 1.0, 1.45, -7.2 + dz); g.add(lg); }
+  const mon = rbox(0.2, 1.4, 2.3, plastic(0x111114, { roughness: 0.2, clearcoat: 1 }), 0.04); mon.position.set(m.x1 - 0.45, 4.0, -7.2); g.add(mon);
+  const chair = rbox(1.5, 0.3, 1.5, plastic(0x2b2f3a), 0.1); chair.position.set(m.x1 - 2.7, 1.9, -7.2); g.add(chair);
+  const cback = rbox(0.3, 2.0, 1.5, plastic(0x2b2f3a), 0.1); cback.position.set(m.x1 - 3.5, 2.9, -7.2); g.add(cback);
+  const dresser = rbox(3.0, 3.0, 1.4, wood, 0.06); dresser.position.set(-6.6, 1.5, m.z0 + 0.75); g.add(dresser);
+  const ball = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), plastic(0xd8572a))); ball.position.set(-9.0, 0.45, -5.4); g.add(ball);
+  // ---- bathroom + the hall closet's depth
+  const b = R.bath, cb = R.closetBox;
+  g.add(floorPlane(b.x0, b.x1, b.z0, b.z1, matte(0xc4ccd2, 0.6)));
+  solidWall(g, wallMat, { x0: b.x1, x1: b.x1, z0: b.z0 - 0.35, z1: b.z1, h: H, out: 1 });
+  solidWall(g, outerMat, { x0: b.x0, x1: b.x1 + 0.35, z0: b.z0, z1: b.z0, h: H, out: -1 });
+  g.add(floorPlane(cb.x0, cb.x1, cb.z0, cb.z1, matte(0x2a2522, 0.9), 0.004));
+  solidWall(g, wallMat, { x0: cb.x0, x1: cb.x1 + 0.2, z0: cb.z0, z1: cb.z0, h: H, t: 0.2, out: -1 });
+  solidWall(g, wallMat, { x0: cb.x0, x1: cb.x1 + 0.2, z0: cb.z1, z1: cb.z1, h: H, t: 0.2, out: 1 });
+  solidWall(g, wallMat, { x0: cb.x1, x1: cb.x1, z0: cb.z0, z1: cb.z1, h: H, t: 0.2, out: 1 });
+  const rail = rbox(0.1, 0.1, 3.2, plastic(0x9a9a9a), 0.02); rail.position.set(cb.x0 + 0.9, 6.4, -8.6); g.add(rail);
+  for (const [z, col] of [[-9.4, 0x3d4a5e], [-8.4, 0x6b5a45], [-7.6, 0x4f6b4a]]) { const c = rbox(0.9, 3.0, 0.5, plastic(col, { roughness: 0.85, clearcoat: 0.05 }), 0.15); c.position.set(cb.x0 + 0.9, 4.8, z); g.add(c); }
+  const tub = rbox(2.9, 1.8, 2.0, white, 0.25); tub.position.set((b.x0 + b.x1) / 2, 0.9, b.z0 + 1.05); g.add(tub);
+  const water = rbox(2.4, 0.08, 1.5, plastic(0x9cc7e0, { roughness: 0.1, clearcoat: 1 }), 0.03); water.position.set((b.x0 + b.x1) / 2, 1.78, b.z0 + 1.05); g.add(water);
+  const tBase = rbox(1.0, 1.2, 1.2, white, 0.2); tBase.position.set(b.x1 - 0.55, 0.6, -5.4); g.add(tBase);
+  const tTank = rbox(0.5, 1.4, 1.3, white, 0.1); tTank.position.set(b.x1 - 0.27, 1.7, -5.4); g.add(tTank);
+  const vanity = rbox(1.2, 2.8, 1.5, plastic(0xe9e4da, { roughness: 0.5 }), 0.06); vanity.position.set(b.x1 - 0.6, 1.4, -11.2); g.add(vanity);
+  const basin = rbox(0.9, 0.12, 1.0, plastic(0xdfe8ee, { roughness: 0.1, clearcoat: 1 }), 0.04); basin.position.set(b.x1 - 0.6, 2.86, -11.2); g.add(basin);
+  const mirror = rbox(0.06, 2.2, 1.3, plastic(0xb8c8d6, { roughness: 0.05, clearcoat: 1 }), 0.02); mirror.position.set(b.x1 - 0.03, 5.2, -11.2); g.add(mirror);
+  const bmat = rbox(1.4, 0.04, 1.2, matte(0x3f6fb5, 0.95), 0.02); bmat.position.set(b.x0 + 0.9, 0.03, -11.2); g.add(bmat);
+  // ---- Brody's bedroom
+  const r = R.brody;
+  g.add(floorPlane(r.x0, r.x1, r.z0, r.z1, new THREE.MeshStandardMaterial({ map: woodTexture(3, 5), roughness: 0.55 })));
+  solidWall(g, outerMat, { x0: r.x0, x1: r.x1 + 0.35, z0: r.z0, z1: r.z0, h: H, out: -1 });
+  solidWall(g, outerMat, { x0: r.x1, x1: r.x1, z0: r.z0 - 0.35, z1: r.z1 + 0.35, h: H, out: 1 });
+  solidWall(g, outerMat, { x0: r.x0 - 0.35, x1: r.x1, z0: r.z1, z1: r.z1, h: cutaway ? 1.2 : H, out: 1 });
+  const b2 = bed(0xe0662a, 5.6); b2.rotation.y = Math.PI; b2.position.set(r.x1 - 1.9, 0, r.z1 - 3.0); g.add(b2);
+  const bean = shadowed(new THREE.Mesh(new THREE.SphereGeometry(1.0, 20, 14), plastic(0x3e9a4a, { roughness: 0.7 }))); bean.scale.set(1, 0.7, 1); bean.position.set(r.x0 + 1.4, 0.7, r.z1 - 1.6); g.add(bean);
+  const dr2 = rbox(2.8, 2.6, 1.3, wood, 0.06); dr2.position.set(r.x0 + 2.4, 1.3, r.z0 + 0.7); g.add(dr2);
+  const gtv = rbox(1.8, 1.1, 0.15, plastic(0x0c0c0e, { roughness: 0.2, clearcoat: 1 }), 0.03); gtv.position.set(r.x0 + 2.4, 3.2, r.z0 + 0.6); g.add(gtv);
+  const rug2 = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), matte(0xc79a3a, 0.95)); rug2.rotation.x = -Math.PI / 2; rug2.position.set(r.x0 + 2.4, 0.02, 4.4); g.add(rug2);
+  const bball = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), plastic(0xe07a2a))); bball.position.set(r.x0 + 0.9, 0.5, r.z0 + 2.4); g.add(bball);
+  for (const [x, z, ry, col] of [[r.x0 + 1.2, 6.0, 0.4, 0xd23a3a], [r.x0 + 1.6, 6.8, -0.3, 0xe8c840]]) { const s = rbox(1.2, 0.18, 0.9, plastic(col, { roughness: 0.85 }), 0.08); s.position.set(x, 0.1, z); s.rotation.y = ry; g.add(s); } // clothes on the floor
+  return g;
+}
+
 // The full apartment: a complete, enclosed, lived-in home.
 // Options: closetOpen (radians, 0 = shut, 0.06 = "open a crack"), doorStrip (hallway light under the door on/off),
 // flapOpen, fridgeNote, cutaway (true = no ceilings, for overview shots).
@@ -310,18 +389,23 @@ export function makeApartment({ closetOpen = 0.06, doorStrip = true, flapOpen = 
   solidWall(g, wallMat, { x0: L.room.x0 - 0.35, x1: L.room.x1 + 0.35, z0: L.room.z1, z1: L.room.z1, h: cutaway ? 1.2 : H, out: 1 });
   // the rooms we never enter, as closed blocks so the plan reads as one home:
   // Milo's bedroom (left of the hallway), the bathroom + closet space (right of the hallway), Brody's bedroom (right of the living room)
-  const roofMat = matte(0x9a958c, 0.95);
-  for (const [x0, x1, z0, z1] of [[L.room.x0 - 0.35, L.hall.x0 - 0.35, L.hall.zDoor - 0.35, L.room.z0 - 0.35],
-                                  [L.hall.x1 + 0.35, L.room.x1 + 0.35, L.hall.zDoor - 0.35, L.room.z0 - 0.35],
-                                  [L.room.x1 + 0.35, L.room.x1 + 6.5, 1.0, L.room.z1 + 0.35]]) {
-    const blk = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, H, z1 - z0), outerMat); blk.position.set((x0 + x1) / 2, H / 2, (z0 + z1) / 2); blk.receiveShadow = true; g.add(blk);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + 0.02, 0.3, z1 - z0 + 0.02), roofMat); roof.position.set((x0 + x1) / 2, H + 0.15, (z0 + z1) / 2); g.add(roof);
+  if (cutaway) g.add(sideRooms(L, cutaway)); // open-top overview: furnished rooms
+  else {
+    const roofMat = matte(0x9a958c, 0.95);
+    for (const [x0, x1, z0, z1] of [[L.room.x0 - 0.35, L.hall.x0 - 0.35, L.hall.zDoor - 0.35, L.room.z0 - 0.35],
+                                    [L.hall.x1 + 0.35, L.room.x1 + 0.35, L.hall.zDoor - 0.35, L.room.z0 - 0.35],
+                                    [L.room.x1 + 0.35, L.room.x1 + 6.5, 1.0, L.room.z1 + 0.35]]) {
+      const blk = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, H, z1 - z0), outerMat); blk.position.set((x0 + x1) / 2, H / 2, (z0 + z1) / 2); blk.receiveShadow = true; g.add(blk);
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + 0.02, 0.3, z1 - z0 + 0.02), roofMat); roof.position.set((x0 + x1) / 2, H + 0.15, (z0 + z1) / 2); g.add(roof);
+    }
   }
+  const ceilingLights = [];
   if (!cutaway) {
     const ceilMat = matte(0xdcd7cd, 0.95);
     const c1 = new THREE.Mesh(new THREE.PlaneGeometry(L.room.x1 - L.room.x0, L.room.z1 - L.room.z0), ceilMat); c1.rotation.x = Math.PI / 2; c1.position.set((L.room.x0 + L.room.x1) / 2, H, (L.room.z0 + L.room.z1) / 2); g.add(c1);
     const c2 = new THREE.Mesh(new THREE.PlaneGeometry(L.hall.x1 - L.hall.x0, L.hall.zOpen - L.hall.zDoor), ceilMat); c2.rotation.x = Math.PI / 2; c2.position.set(0, H, (L.hall.zOpen + L.hall.zDoor) / 2); g.add(c2);
-    g.add(ceilingLight(L.couch.x, H - 0.02, 2.5), ceilingLight(0, H - 0.02, -9.5));
+    ceilingLights.push(ceilingLight(L.couch.x, H - 0.02, 2.5), ceilingLight(0, H - 0.02, -9.5)); // [living room, hallway]
+    g.add(...ceilingLights);
   }
   // baseboards everywhere
   const bb = plastic(0xf6f3ec, { roughness: 0.5, clearcoat: 0.2 });
@@ -374,6 +458,6 @@ export function makeApartment({ closetOpen = 0.06, doorStrip = true, flapOpen = 
   for (const [dy, dz, h, d] of [[1.85, 0, 0.2, 4.4], [-1.85, 0, 0.3, 4.6], [0, 2.1, 3.9, 0.2], [0, -2.1, 3.9, 0.2]]) { const f = rbox(0.2, h, d, wf, 0.03); f.position.set(L.room.x0 + 0.1, 5.2 + dy, 6.4 + dz); g.add(f); }
   for (let i = 0; i < 10; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 4), matte(0xe8ebee)); s.position.set(L.room.x0 + 0.12, 5.0 + i * 0.19, 6.4); g.add(s); }
   for (const s of [-1, 1]) { const cu = rbox(0.25, 5.2, 1.0, plastic(0x55657a, { roughness: 0.9, clearcoat: 0 }), 0.12); cu.position.set(L.room.x0 + 0.3, 4.6, 6.4 + s * 2.6); g.add(cu); }
-  g.userData = { door, closet, couch, fridge, strip, stripLight };
+  g.userData = { door, closet, couch, fridge, strip, stripLight, ceilingLights };
   return g;
 }

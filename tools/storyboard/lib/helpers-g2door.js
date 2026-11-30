@@ -229,4 +229,53 @@ export function dust(scene, { n = 60, x0 = -2.2, x1 = 2.2, y0 = 6.5, y1 = 8.3, z
   return g;
 }
 
+// ---------------------------------------------------------------- additions for the complete, lived-in set
+// Find the dressing meshes of a makeApartment() group by their sub-group name (KITCHEN, LIVING, ENTRY, CORRIDOR).
+export function subGroup(apt, name) { return apt.children.find((c) => c.name === name) || null; }
+
+// The ENTRY dressing's shoe mat and its four sneakers (in creation order: mat, white, white, black, black).
+export function entryProps(apt) {
+  const e = subGroup(apt, 'ENTRY');
+  const boxes = e ? e.children.filter((c) => c.isMesh && c.position.y < 0.5) : [];
+  const mat = boxes.find((c) => c.position.y < 0.1) || null;
+  const shoes = boxes.filter((c) => c !== mat);
+  return { mat, shoes, jackets: e ? e.children.filter((c) => c.isMesh && c.position.y > 4) : [] };
+}
+
+// Moonlight through half-closed blinds: a soft-edged slatted pattern for SpotLight.map (needs castShadow = true).
+export function blindsTexture({ slats = 9, duty = 0.5, soft = 0.3, frame = 0.1 } = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+  const x0 = 256 * frame, x1 = 256 * (1 - frame), y0 = 256 * frame, y1 = 256 * (1 - frame), step = (y1 - y0) / slats;
+  for (let i = 0; i < slats; i++) {
+    const top = y0 + i * step, bh = step * duty;
+    const gr = g.createLinearGradient(0, top, 0, top + bh);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(soft, '#fff'); gr.addColorStop(1 - soft, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(x0, top, x1 - x0, bh);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Render through our own HDR chain (MSAA, optional bokeh, bloom) and hand render.html a full-screen quad, so its
+// ACES tone mapping + sRGB output run exactly once and its grain/vignette still apply. Bloom makes the strip glow.
+export async function bake(renderer, scene, camera, W, H, { bokeh = null, bloom = { strength: 0.45, radius: 0.5, threshold: 0.9 } } = {}) {
+  const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+  const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+  const { BokehPass } = await import('three/addons/postprocessing/BokehPass.js');
+  const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.renderToScreen = false; composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, camera));
+  if (bokeh) composer.addPass(new BokehPass(scene, camera, { focus: bokeh.focus, aperture: bokeh.aperture ?? 0.001, maxblur: bokeh.maxblur ?? 0.006 }));
+  if (bloom) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), bloom.strength, bloom.radius, bloom.threshold));
+  composer.render();
+  const quad = new THREE.Scene();
+  quad.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: composer.readBuffer.texture })));
+  return { scene: quad, camera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
+}
+
 export { C, plastic, matte, rbox, shadowed, woodTexture };
