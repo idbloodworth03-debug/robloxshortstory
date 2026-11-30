@@ -219,6 +219,8 @@ Its START FRAME text would be: "Vertical 9:16 medium close-up. [CHARACTER LOCK: 
 
 ## 3. TTS narrator
 
+> **Decision (2026-11-30): the narrator is Kokoro `am_adam`** (voice F in `series/dont-open-the-door/voices/narrator-audition.mp4`), picked by the creator. Kokoro is a free, open-weights TTS model (Apache-2.0 license, so commercial use is allowed, with no subscription). The repo generates it for you: `tools/animatic/setup.sh` once, then `tools/animatic/.venv/bin/python tools/animatic/make_animatic.py series/dont-open-the-door/ep01`. That writes every line, already fitted to its beat, to `ep01/audio/lines/`, and the placed voice track to `ep01/audio/voice-track.wav`. Brody's voice and the Mom voice are still temporary Kokoro voices (`am_puck`, `af_heart`) until they are auditioned. The ElevenLabs notes below remain the option for any voice you want to upgrade later.
+
 ### 3.1 Which tool
 
 **Use ElevenLabs Starter ($6/month, 30,000 credits, commercial license)** (verified 2026-11-29, [pricing](https://elevenlabs.io/pricing)).

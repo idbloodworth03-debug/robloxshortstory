@@ -256,7 +256,7 @@ The map is **drawn as seen from behind the couch, facing the front door** (the f
 **SET LOCK** (apartment master, paste verbatim into wide and medium shots):
 
 ```text
-SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs.
+SET: a small, cheap but lived-in city apartment at night, a complete home built like a toy-scale video-game set, with walls on every side, a ceiling and a ceiling light that is switched off. A worn beige couch with a gray throw blanket faces the front door at the end of a short entry hallway; in front of it are a low wooden coffee table on a round dark-blue rug, and a small TV on a stand beside the hallway opening. On the hallway's right wall, between the couch and the front door, is a white slatted closet door; on the hallway's left wall, coat hooks with two jackets above a shoe mat. To the left of the couch is a kitchen corner: an old cream-colored fridge, wooden cabinets, a counter, a sink and a small stove. Closed bedroom and bathroom doors, a window with half-closed white blinds, a floor lamp, a potted plant and framed abstract pictures. Dark wooden floor, off-white walls, white baseboards, no posters, signs or writing anywhere.
 ```
 
 **SET LOCK: FRONT DOOR**

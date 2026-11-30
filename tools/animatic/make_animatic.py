@@ -39,7 +39,7 @@ DISPLAY_SUBS = [  # captions show digits even though the TTS text spells numbers
 ]
 
 VOICES = {  # speaker -> (kokoro voice, base speed, fx)
-    'NARRATOR': ('am_liam', 1.0, None),
+    'NARRATOR': ('am_adam', 1.09, None),  # voice F, chosen by the creator
     'BRODY': ('am_puck', 1.15, 'bright'),
     'DOOR-MOM': ('af_heart', 0.95, 'door'),
     'DOOR-BRODY': ('am_puck', 1.0, 'door_deep'),
@@ -246,6 +246,7 @@ def main():
 
     # ------------------------------------------------ voices, fitted to their beats
     tts = TTS()
+    lines_dir = ep / 'audio' / 'lines'
     mix = Mix(total)
     spoken = []  # (beat, t0, t1, speaker)
     for b in beats:
@@ -256,16 +257,23 @@ def main():
         voice, speed, fx = VOICES.get(spk, VOICES['NARRATOR'])
         room = b['end'] - b['start'] - 0.08
         x = tts.say(b['narration'], voice, speed)
-        tries = 0
-        while len(x) / SR > room and tries < 6:
-            speed = min(1.6, speed * (len(x) / SR) / room * 1.02)
+        if len(x) / SR > room:  # bisect for the SLOWEST speed that still fits the beat (natural delivery)
+            lo, hi = speed, 1.6
+            for _ in range(6):
+                mid = round((lo + hi) / 2, 3)
+                if len(tts.say(b['narration'], voice, mid)) / SR > room:
+                    lo = mid
+                else:
+                    hi = mid
+            speed = hi
             x = tts.say(b['narration'], voice, speed)
-            tries += 1
         if len(x) / SR > room:  # last resort: time-stretch
             x = ffmpeg_filter(x, SR, f'atempo={min(2.0, len(x) / SR / room):.4f}')
         x = apply_fx(x, fx)
         t0 = b['start'] + 0.03
         mix.add('voice', t0, x, 1.0 if spk != 'INSIDE-MOM' else 1.1)
+        lines_dir.mkdir(parents=True, exist_ok=True)
+        sf.write(lines_dir / f"{b['id']}_{spk}.wav", x, SR)
         spoken.append((b, t0, t0 + len(x) / SR, spk))
         print(f"{b['id']} {spk:10s} {voice} x{speed:.2f} {len(x) / SR:.2f}s / {b['end'] - b['start']:.2f}s")
 
@@ -318,8 +326,7 @@ def main():
     audio = mix.render()[: int(total * SR)]
     wav = sb / 'animatic-audio.wav'
     sf.write(wav, audio, SR)
-    vo = sb / 'animatic-voices.wav'
-    sf.write(vo, mix.voice[: int(total * SR)], SR)
+    sf.write(ep / 'audio' / 'voice-track.wav', mix.voice[: int(total * SR)], SR)  # all voices placed on the timeline
 
     # ------------------------------------------------ captions (timed to the real voice clips)
     caps = []  # (t0, t1, text, style, emph)
