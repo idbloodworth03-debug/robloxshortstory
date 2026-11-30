@@ -1,0 +1,403 @@
+# Don't Open The Door: Series Bible
+
+Vertical horror-comedy shorts for YouTube Shorts and TikTok. The characters are blocky toy figures made with AI video, there's a fast AI narrator, burned-in captions, and every episode ends with a like goal for the next part.
+
+---
+
+## 1. Logline and premise
+
+**Logline:** Every night at 3 AM, something knocks on Milo's apartment door in the voice of someone he loves. The last tenant left a list of rules on the fridge. Milo's roommate thinks every knock is his food delivery.
+
+**Premise:** Milo and his roommate Brody move into a cheap apartment. The last tenant, who signed only "H.", left eight handwritten rules taped to the fridge. The bottom one is torn in half.
+
+At exactly 3 AM the **Late Guest** knocks: KNOCK... KNOCK... ......KNOCK, with the third knock always a beat late. Then it talks through the door in borrowed voices: Mom, the delivery driver, Brody himself.
+
+The engine of the series:
+- **Each episode is one night and one rule.** The rule gets tested or broken (episodes 1-2 share the first night).
+- **The rules** are the plot.
+- **Brody** is the comedy.
+- **Sound** is the horror: the knock count, the voices, the fridge hum.
+
+The long mystery is what happened to H.
+
+---
+
+## 2. Tone
+
+**Horror-comedy brainrot, at roughly 60:40 scare to laugh.** In practice that's a joke every 6-10 seconds in the first two thirds, and almost none in the last 12 seconds.
+
+- **Laughs are pressure valves.** A joke lands right *before* an escalation, never on top of a scare. The last laugh comes just before the drop (Ep 1: "Bro. It left with my nuggets.").
+- **The humans are funny. The monster never is.** The Late Guest never jokes, runs, yells or does anything goofy.
+- **Brainrot means absurd specificity and deadpan,** not slang soup:
+  - Forty nuggets ordered at 2:59.
+  - "Two knocks. Two is legal."
+  - "Real moms don't knock. They text 'outside.'"
+  - At most one "bro" per Brody line.
+  - No dated memes ("Ohio", "skibidi", "rizz", "gyatt"), no slurs, nothing sexual, no punching down.
+- **Genuine stakes.** Somebody could actually get taken. When it happens (Ep 4), it isn't played for laughs.
+- **Platform-safe for 13+.** No gore, no blood, no weapons used on anyone, nothing dangerous kids could copy. Danger is implied: the lights cut out, someone is pulled out of frame, a door slams, a shadow moves.
+
+---
+
+## 3. Episode format spec
+
+**Length:** 50-60 s (target 56-59 s).
+- 150-180 spoken words, with numbers written as words for the TTS.
+- 2-5 s of sound-only beats (knocks, silence, stinger).
+- Narrator at about 3.3 words per second (195-205 wpm). Door voices slower (about 2.9).
+
+**Beat skeleton** (fill this in for every episode):
+
+| # | Beat | Target time | Spoken words | Job | Episode 1 |
+|---|---|---|---|---|---|
+| 1 | **HOOK** | 0.0-1.5 | 4-8 | A claim or threat that raises an instant question. A knock on frame 1. No intro, no channel name | "That's not my mom knocking." over Brody's hand turning the front knob (a flash-forward) |
+| 2 | **HOOK 2** | 1.5-3.5 | 5-7 | Sharpen the question | "It just sounds exactly like her." |
+| 3 | **SETUP + RULE** | 3.5-10 | 18-24 | Say tonight's rule out loud. Show the rules overlay for at least 4 s (pause-bait). Plant one hidden thing | Rule two, the torn rule eight, the glint in the cracked closet |
+| 4 | **BRODY** | 10-15 | 12-18 | Brody's dumb plan for the night, which will break the rule | "He reads menus." Forty nuggets at 2:59 |
+| 5 | **3 AM TEST** | 15-20 | 8-12 plus 2 s of knocks | The signature knock. The rule is tested or broken. A "RULE X: BROKEN" stamp | "Coming!" Rule two broken in one second |
+| 6 | **ESCALATION** | 20-36 | 45-55 | Voice mimicry and the threat getting closer, with a joke every 3-5 s between scares | Tackle, Mom's voice, "text 'outside'", Brody's copied voice, shadows too far apart |
+| 7 | **TURN** | 36-42 | 12-16 plus 1 s | The pattern breaks (a missing knock, a light going out, silence). The last laugh | "Two is legal." The knocking stops. "It left with my nuggets." |
+| 8 | **CLIFFHANGER** | 42-53.5 | 25-32 plus 1-1.5 s | The planted thing pays off, then the consequence, then someone in danger, then a freeze-frame | The rule-eight half, the inside knock, "Sweetie... you let me in.", the knob |
+| 9 | **CTA** | last 4-5 s | 10-12 | "Hit [goal] likes for part [N+1]." plus a stakes line, over the freeze and the end card. It must flow back into the hook on replay | "Hit one thousand likes for part two. Before Brody opens it." |
+
+**Writing rules:**
+- Sentences of 9 words or fewer, with the key word last.
+- At most 3 "..." pauses per episode.
+- Narrate in the present tense; use the past tense only for backstory.
+- The narrator never reads door voices or Brody's lines. Each has its own TTS voice and caption color.
+- Every borrowed voice must be motivated: the Late Guest only uses voices it has heard near a door.
+
+**Production rules:**
+- 16-20 shots of 1.5-6 s each, with one action per shot and one light source per shot.
+- At most two characters in a shot, and **never contact between characters in one generation**. Show the aftermath instead.
+- No AI-rendered text: all readable text is an edit overlay.
+- The monster is mostly unseen (see section 6).
+- Each episode gets a new plot, a new rule and freshly generated shots (YouTube's inauthentic-content policy). Reusing a shot inside one episode as a callback is fine. Never recycle clips across episodes.
+
+**Cliffhanger variety:** rotate the type of cliffhanger. In Season 1: a hand on a knob (1), a voice on the phone (2), "don't turn around" (3), someone missing (4), the wrong door (5), a laugh you didn't make (6), a text message (7), the impossible text (8).
+
+---
+
+## 4. Narrator
+
+- **Who:** Milo, in first person. He is telling you about his worst night like he's roasting it.
+- **Tense:** present tense, storytime style ("He grabs the knob. I tackle him."). Past tense only for backstory ("The last tenant left rules on the fridge.").
+- **Personality:**
+  - Anxious but deadpan and sarcastic. He's the straight man.
+  - He never screams. He speeds up on jokes and drops to a near-whisper on the scary lines.
+  - He makes the smart call one second too late, and he roasts Brody while protecting him.
+- **Signature constructions:**
+  - "[Thing]. [Flat verdict]." ("Rule two. Broken in one second.")
+  - "Real [X] don't [Y]." ("Real moms don't knock.")
+  - "Of course, [Brody doing the worst thing]."
+- **TTS:** one narrator voice for the whole series (ElevenLabs Multilingual v2, Speed 1.15-1.20, Stability 45%, Similarity 75%, Style 0). Never switch it. Avoid voices that expire on Dec 31, 2026. Episode 1's SCRIPT.md has the full voice cast.
+
+**Voice cast for the series:**
+
+| Voice | Use | Treatment |
+|---|---|---|
+| NARRATOR | Milo | Dry, the loudest steady element |
+| BRODY | Brody's real lines | Its own upbeat voice, dry and close. Green captions |
+| DOOR-[NAME] | The Late Guest wearing someone's voice through a door | The same TTS voice as that person (or a stock voice for new people), Speed 1.0, Stability 75-85%, pitched down 1-3 semitones, muffled through wood. Purple jitter captions |
+| INSIDE-[NAME] | The Late Guest wearing a voice inside the room | The same voice with no muffle and no reverb, close and centered. Red italic captions |
+
+---
+
+## 5. Characters
+
+### Milo, narrator and main character
+
+- **Role:** the only one who reads the rules. He narrates every episode.
+- **Personality:** anxious, hyper-observant and dry. He protects Brody while roasting him, and keeps a running tally of Brody's rule-breaks.
+- **Running gag:** his flat verdicts. He treats each catastrophe like a minor admin problem.
+- **Catchphrase:** "Real moms don't knock. They text 'outside.'"
+- **Props:** always his phone. Its glow is his key light, and its flashlight is the boys' only weapon against the dark.
+
+**CHARACTER LOCK: MILO** (paste verbatim):
+
+```text
+MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes.
+```
+
+### Brody, roommate and comic relief
+
+- **Role:** he causes most of the trouble, and he's who the audience is scared for.
+- **Personality:** a lovable, fearless, golden-retriever idiot. Food is his only priority. He trusts every voice and has never read a rule. He says the dumbest possible thing at the scariest possible moment, and he's somehow loyal to the bone.
+- **Running gags:**
+  - Every knock is his food order from SnackSprint, the made-up delivery app.
+  - Forty nuggets, every time.
+  - He answers everything.
+  - His mismatched slides (one blue, one green) fly off whenever Milo tackles him.
+- **Catchphrases:** "Bro." / "That's my nuggets!"
+- **Visual key:** the **bright orange wristband**. A hand-only close-up on a knob reads as Brody instantly at phone size, and every Brody cliffhanger uses it.
+
+**CHARACTER LOCK: BRODY** (paste verbatim):
+
+```text
+BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal.
+```
+
+### Mom, Milo's mom
+
+- **Role:** the voice the Late Guest borrows most. She is voice-only in Episode 1. She's on the phone in Episode 2 and appears in Episodes 7-8.
+- **Personality:** warm, sleepy and practical. She calls Milo "sweetie", which is why the fake is so convincing. She never knocks: she texts "outside" from the car. That tell pays off in the season finale.
+
+**CHARACTER LOCK: MOM** (paste verbatim, from Episode 2 on):
+
+```text
+MOM: a middle-aged woman as a blocky toy figure. Warm tan skin like Milo's. Short curly auburn molded hair and round black glasses. Face decal: kind tired smile, soft oval eyes. Beige chunky-knit cardigan over a white tee, light-wash jeans, a tan shoulder purse.
+```
+
+### H., the last tenant
+
+- **Role:** never seen until Episode 7. He wrote the rules and signed them "H.".
+- **Personality:** comes through in the rules alone. Terse, terrified and oddly specific. The delivery rule means something already happened here.
+- **Look:** none until Episode 7. In Episode 7 a photo shows him in a neat dark-navy blazer with tiny brass buttons, the same blazer the Late Guest wears, now one size too small. Build his lock then, from the monster's blazer.
+
+---
+
+## 6. The monster: The Late Guest
+
+**Name:** the back of the torn rule-eight scrap names it, in H.'s handwriting: "THE LATE GUEST" (revealed in Ep 3). It arrives at exactly 3:00 AM, and its third knock always comes late.
+
+**How it works** (the writers' rules; never break these):
+1. It arrives at exactly **3:00 AM** and always knocks in threes: **KNOCK... KNOCK... ......KNOCK**, with the third about half a second late. Any change to the count means something.
+2. It **keeps every voice ever spoken near a door** and plays voices back too calm, too even and a beat too slow. It only uses voices it has heard near a door, so a borrowed voice has to be motivated on screen. It can make new sentences in a borrowed voice.
+3. **It can't come in unless invited.** Answering a three-knock counts as an invitation ("Answering lets it in"). Opening the door is worse.
+4. Once it's invited, it can use **any door in the home**: closets, bedrooms, the bathroom, cabinets, even the fridge. **When the knocking stops, it's already inside.**
+5. **It sees through doors.** Its face is a peephole. Anywhere it has been, a small brass peephole appears where there wasn't one. Looking through a peephole after 3 AM lets it look back.
+6. **It only moves in the dark.** It's never seen moving in light, so the boys' phone flashlights are their one tool, and lights going out is always bad.
+7. **It takes whoever says the count out loud or opens a door for it after 3 AM**, and keeps them "behind the doors". Anyone it keeps long enough becomes the next guest. That's what happened to H. (revealed in Ep 7).
+8. **It can't laugh.** It wants to learn a laugh (rule 7).
+
+**What we're allowed to show:**
+
+| Episodes | Allowed |
+|---|---|
+| 1 | Foot shadows under the door (too far apart), the mail-slot flap lifting, one long gray fingertip, one brass lens glint between the closet slats |
+| 2-3 | The brass peephole lens through a peephole (it blinks), a peephole appearing in a wall, one hand curling around a door frame |
+| 4-6 | A stooped silhouette in a dark doorway, backlit and still. A shape under a blanket. The navy blazer sleeve |
+| 7-8 | The cube head and blazer in shadow for one or two frames at most |
+| Never | Its full body in clear light, a mouth or teeth, gore, it touching anyone on screen, it moving while lit |
+
+**Signature sound:**
+- **The knock.** Heavy knuckles on hollow wood with a sub-bass thump; the third knock is late.
+- **When it talks through the front door:** a mail-slot squeak, then a metal CLACK.
+- **Its presence kills appliance hum:** the fridge hum cuts out right before it's close.
+- **Borrowed voices are muffled through wood.** When it's inside the room the voice turns dry, close and centered.
+
+**Voice mimicry, for writers:**
+- It's polite: "sweetie", "let me in", "open the door".
+- It never says its own name and never laughs.
+- It can copy a line within seconds of hearing it (Ep 1: Brody speaks, then the door says "Yo, it's Brody").
+- Each copy is a little deeper than the original, so Brody always notices.
+
+**MONSTER LOCK: THE LATE GUEST** (paste verbatim, and only into prompts where part of it is visible. Add "show only ..." to the action):
+
+```text
+THE LATE GUEST: a towering blocky figure twice the roommates' height, stooping, with a broad flat torso shaped like a door. Matte putty-gray plastic skin like an unpainted toy. Dark-navy blazer one size too small, tiny brass buttons. Extra-long gray fingers with one joint too many. Head: a smooth featureless cube, one round brass peephole lens in its center.
+```
+
+---
+
+## 7. The fridge rules
+
+These are written in H.'s marker handwriting, which gets shakier down the page, and the sheet is signed "- H.". The readable text is always an edit overlay. The AI renders the paper blank.
+
+| # | Rule (exact overlay text) | Pays off in |
+|---|---|---|
+| 1 | NEVER OPEN THE DOOR AFTER 3 AM. NO MATTER WHO. | Ep 8 (the finale: Mom is really outside) |
+| 2 | IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN. | Ep 1 (Brody yells "Coming!") |
+| 3 | NEVER LOOK THROUGH THE PEEPHOLE. IT LOOKS BACK. | Ep 3 |
+| 4 | IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER. | Ep 2 |
+| 5 | COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT. | Ep 4 (Brody is taken) |
+| 6 | NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE. | Ep 1 (setup and joke: Brody orders at 2:59), Ep 5 (Milo turns it into bait) |
+| 7 | NEVER LET IT HEAR YOU LAUGH. | Ep 6 |
+| 8 | IF THE KNOCKING STOPS- (torn). The bottom half: ...IT'S ALREADY INSIDE. | Ep 1 (the bottom half slides out from under the closet). The back of the scrap names the Late Guest in Ep 3 |
+
+---
+
+## 8. Setting: the apartment
+
+A small, cheap, one-floor city apartment, always at night. Keep the geography fixed. Every wide shot is generated from the REF-SET master image.
+
+```text
++------------------------+------------------------+
+|      MILO'S ROOM       |        BATHROOM        |
++----------+-------------+-------------+----------+
+| KITCHEN  |                           | BRODY'S  |
+| CORNER   |        LIVING ROOM        |  ROOM    |
+|          |                           |          |
+| [FRIDGE] |   [ COUCH ]  faces the    |          |
+|          |   front door, below       |          |
++----------+-----+               +-----+----------+
+                 |  ENTRY HALL   |
+                 |               [CLOSET] <- white slatted door
+                 |               |           on the hall's right wall
+                 +-[FRONT DOOR]--+
+      peephole (eye height), deadbolt, round knob,
+      mail-slot flap (waist height), light gap at the bottom
+```
+
+**Continuity rules:**
+- The couch faces straight down the entry hallway to the front door.
+- The closet is on the hallway's right wall, between the couch and the front door. It's visible from the couch and, diagonally, from the fridge.
+- The front door has a peephole, a deadbolt, a round knob, a mail slot and a gap at the bottom.
+- Outside the front door is a building hallway with one warm, buzzing light that leaks under the door. When that light goes out, the Late Guest has left the hallway.
+- **The light sources we use:** the light leaking under the door, phone glow and phone flashlights, the fridge's interior light, the stove light, and moonlight through the living-room blinds. Use one per shot.
+
+**SET LOCK** (apartment master, paste verbatim into wide and medium shots):
+
+```text
+SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs.
+```
+
+**SET LOCK: FRONT DOOR**
+
+```text
+FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in.
+```
+
+**SET LOCK: CLOSET DOOR**
+
+```text
+CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall.
+```
+
+**PROP LOCK: FRIDGE NOTE**
+
+```text
+FRIDGE NOTE: one sheet of yellowed lined notebook paper with no writing on it, taped crookedly to the door of an old cream-colored fridge with two strips of yellowed tape. Its bottom edge is torn off in a jagged line; the torn-off strip is the same blank yellowed paper.
+```
+
+**PROP LOCK: TORN STRIP** (the bottom half of the note, used once it is off the fridge):
+
+```text
+TORN STRIP: the torn-off bottom strip of the fridge note, a narrow strip of blank yellowed lined notebook paper with a jagged top edge and no writing on it.
+```
+
+---
+
+## 9. Style lock
+
+Paste this verbatim into **every** prompt, and end every prompt with the Avoid line.
+
+**STYLE LOCK:**
+
+```text
+STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing.
+```
+
+**AVOID line:**
+
+```text
+Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.
+```
+
+**Prompt formula:** [SHOT + CAMERA] + [CHARACTER LOCKS] + ACTION + [SET / PROP / MONSTER LOCKS] + LIGHT + [STYLE LOCK] + Audio line + [AVOID line].
+
+**Brand-term rules** (from the Production Guide, section 2.4):
+- Never type "Roblox", "LEGO", "minifigure" or "Minecraft" in a prompt.
+- Describe the look instead: blocky toy figure, cylindrical head, flat face decal, glossy plastic, game-engine render, "smooth plastic, not voxel".
+- No default-avatar color scheme (yellow head, blue torso, green legs), no classic smiley decal, no catalog items, no "R" logo, no game UI.
+- Keep "Roblox" out of titles and hashtags. If it is ever used, add "Not affiliated with Roblox." to the description.
+
+**Palette:**
+- Deep blue-black shadows.
+- Warm orange hallway light (`#FF9A3C`-ish).
+- Cold blue phone glow (`#7FB8FF`-ish).
+- The characters' saturated base colors: Milo's charcoal, Brody's orange, mustard and red, the Guest's putty-gray and navy.
+- Captions: white, with yellow `#FFE600`, red `#FF2E2E` and green `#3DFF6E`, plus purple `#B58CFF` for door voices.
+
+---
+
+## 10. Running gags and callbacks
+
+1. **Count the knocks.** The signature knock always comes in threes, with the third late. Every change to the count is a story beat. Ep 1: two at the door, then the third from inside the closet. Pinned-comment ritual: "count the knocks".
+2. **"That's my nuggets!"** Brody thinks every knock is his SnackSprint order. It's always forty nuggets.
+3. **"RULE X: BROKEN" stamp,** plus a small corner tally of Brody's rule-breaks that carries over between episodes (Ep 1 ends with 1).
+4. **Brody's name tag** updates every episode:
+   - "SURVIVAL SKILLS: 0", then "-1", then "STILL 0".
+   - "MISSING" in Ep 5.
+   - "HONEY MUSTARD" in Ep 6.
+5. **The mismatched slides** fly off at every tackle. In Ep 4, one green slide is all that's left of him.
+6. **The orange wristband on a knob** is the image every Brody cliffhanger is built on. In Ep 1 it opens the episode (front door) and closes it (closet).
+7. **The mail-slot squeak and CLACK** every time the front door talks.
+8. **The fridge hum cutting out** means it's inside. This is a sound-only callback; never explain it.
+9. **"Real moms don't knock. They text 'outside.'"** In Ep 1 it's a joke. In Ep 7 it becomes the scare, and in Ep 8 it's the season-ending twist.
+10. **The copy is always deeper.** Brody: "Is my voice that deep?" (Ep 1), then "Bro, why do I sound so calm?" (later).
+11. **Milo's flat verdicts:** "Two knocks. Two is legal." / "Rule two. Broken in one second."
+12. **The loop:** the CTA line always flows into that episode's hook on replay. Ep 1: "...Before Brody opens it." flows into "That's not my mom knocking." over a hand on a knob.
+
+---
+
+## 11. Season 1 arc (Episodes 1-8)
+
+**Ep 1, "Three Knocks"** (Night 1; rule 2: never answer three knocks). At 2:59 Brody orders forty nuggets. At 3:00 the late third knock lands, and Brody yells "Coming!" before Milo can stop him. Milo tackles him before the door opens, but answering was enough. The door tries Mom's voice, then Brody's own, deeper. Two more knocks come, and the third never does. Instead, the torn half of rule eight slides out from under the closet: "If the knocking stops... it's already inside." **Cliffhanger:** the missing third knock lands inside the closet, Mom's voice whispers "Sweetie... you let me in," and Brody is already turning the closet knob.
+
+**Ep 2, "Your Own Voice"** (Night 1, continued; rule 4: if you hear your own voice, don't answer). Brody opens the closet. It's just coats, except for a small brass peephole in the back wall that wasn't there this morning. It blinks. Milo's own voice comes out of the coats: "Milo. Your turn." He can't answer, and Brody keeps trying to answer for him. They shove the couch against the closet, and Milo calls his real mom to make sure she's safe. She picks up: "Sweetie? It's three in the morning." Behind the couch, the closet says it with her, word for word, in perfect sync. **Cliffhanger:** Mom yawns, "Hold on, sweetie, someone's at my door," and through the phone they hear KNOCK... KNOCK... ......KNOCK.
+
+**Ep 3, "It Looks Back"** (Night 2; rule 3: never look through the peephole). Cold open: Mom's fine. She didn't answer, and texted "who knocks at 3am lol". But she's coming to visit this weekend. The back of the torn scrap finally names it: THE LATE GUEST. Tonight the boys agree on no answering and no peeking. At 3:00 the late knocks come, then a soft tapping right on the peephole glass. Brody bets Milo forty nuggets he can look for one second. He looks: "Pitch black. Until the black blinked." **Cliffhanger:** Brody stumbles back, pale. Through the peephole he didn't see the building hallway. He saw their own living room, from outside, with Milo standing in it and something tall standing right behind him. "Bro. Don't turn around."
+
+**Ep 4, "One Extra"** (Night 3; rule 5: count everyone, and if there's one extra, don't say it). Too scared to sleep apart, they camp on the couch with every lamp on, until the bulbs die one by one at 2:58. Milo counts everyone before bed: him, Brody... and a third shape under a blanket at the end of the couch. Don't say it out loud. Milo texts Brody instead. Brody, who reads everything out loud, reads the text: "There's three of us—" The lights cut out. **Cliffhanger (mid-season, real danger):** when the phone flashlight comes back on, there are two shapes on the couch: Milo, and the blanket. Brody is gone. One green slide sandal sits on the floor. The grab is never shown.
+
+**Ep 5, "Every Door Is Brody"** (Night 4; rule 6: no deliveries after midnight, it learns the driver's voice). Milo, alone, flips rule six into bait. The Late Guest can't resist a new voice at the front door, so he orders forty nuggets after midnight on purpose, to pull it to the real driver while the inside doors are unguarded. It works. Then every door in the apartment starts talking in Brody's voice at once (the closet, the bathroom, Brody's bedroom, even the fridge): "Bro? I'm in here." **Cliffhanger:** Milo gets one try. He reaches for Brody's bedroom door, and behind him the fridge whispers, in Brody's voice, "Bro. Wrong door."
+
+**Ep 6, "Honey Mustard"** (Night 4, continued; rule 7: never let it hear you laugh). Every door claims to be Brody, so Milo asks the one thing the Late Guest never heard near a door: "What sauce?" Every voice says "Ketchup." One small voice from under the bathroom door says, "Bro. Honey mustard. Obviously." Milo yanks that door open (cut to black, a slam), and Brody tumbles out, freezing, clutching forty cold nuggets. But the Guest is now hunting them through the dark apartment, and rule seven says never let it hear you laugh. Brody, giddy to be alive, starts losing it at Milo's terrified face. **Cliffhanger:** Brody clamps both hands over his mouth and holds it... and his laugh plays anyway, slow and too calm, from inside the kitchen cabinet.
+
+**Ep 7, "The Last Tenant"** (Night 5; rule 8 and H.). Searching the closet for anything H. left behind, Milo finds an old coat with a photo in the pocket. It's H., smiling, in a neat dark-navy blazer with tiny brass buttons: the same blazer the Late Guest wears, now one size too small. Rule one wasn't a warning. It was a confession: H. opened the door after 3 AM, and now he's the one who knocks. **Cliffhanger:** at 3:00 Milo's phone buzzes with a text from Mom: "outside." Real moms don't knock. They text "outside." Then KNOCK... KNOCK... ......KNOCK.
+
+**Ep 8, "No Matter Who"** (Night 5, continued; rule 1: never open the door after 3 AM, no matter who). It really is Mom. She drove all night after the phone call. Under the door are her two feet, and behind them, two shadows way too far apart. Rule one says no matter who. For the first time ever, Brody reads a rule out loud: "Bro... no matter who." Milo opens the door anyway and pulls her inside (cut to black, a slam). Morning: Mom is safe on the couch, Brody is cooking her nuggets, and nobody got taken. **Season cliffhanger:** KNOCK... KNOCK... ......KNOCK. Milo's phone buzzes: a text from Mom, "outside." On the couch, Mom smiles. "Sweetie... don't answer that." (Season 2 seed: Milo opened the door after 3 AM, and we know what happened to H.)
+
+**How the stakes escalate:** it gets in (1), then it's in the walls and near Mom (2), then it's watching from inside (3), then it takes Brody (4). Milo has to fight back (5-6), learns the truth about H. (7), and has to break rule one for Mom (8).
+
+---
+
+## 12. Like-goal strategy
+
+Asking for likes is allowed. Offering rewards for likes, "like-for-like", or a false promise is not: YouTube treats it as engagement manipulation, and TikTok's For You feed standards make it ineligible. So every goal must be **real, reachable and backed by a deadline**.
+
+**The rules:**
+1. **Part N+1 is written, and ideally generated, before Part N posts.** Only promise what you'll deliver.
+2. **Every goal has a deadline:** "PART 2 at 1K likes or [day], whichever comes first." The default is 72 hours.
+3. **Likes on either platform count** (TikTok and YouTube separately; the first one to hit the goal wins). Say so in the pinned comment.
+4. **Report honestly.** If the goal is hit: "You hit 1K. Here's Part 2." If not: "We didn't hit it, but you waited long enough." Never claim a goal was hit when it wasn't. Never buy likes. Never offer anything in exchange for likes.
+
+**Setting Episode 1's goal:** the creator default is **1,000** (overlay "1K LIKES = PART 2").
+- If the account is brand new (under about 1,000 followers, or recent videos under about 5,000 views), use **250 or 500**. SCRIPT.md has replacement CTA lines that keep the same timing.
+- A good goal is about **3-5% of the views you realistically expect** in 48-72 hours.
+
+**Rule of thumb for each next episode** (use the better platform's numbers):
+
+```text
+L48  = likes the previous episode got in its first 48 hours
+next = L48 x 1.25, rounded DOWN to the nearest tier:
+       100 / 250 / 500 / 1K / 2.5K / 5K / 10K / 25K / 50K / 100K
+```
+
+- **Goal missed last time:** keep the same goal, or drop one tier.
+- **Goal hit in under 24 hours:** go up one tier at most. Never more than double the goal.
+- **Never set a goal above the previous episode's total likes x 2.**
+- Change the end-card number and the spoken CTA line every episode, and keep the CTA's stakes line tied to the cliffhanger ("Before Brody opens it.").
+
+---
+
+## 13. Do not copy
+
+The series is original IP. Use film and game influences as **vibes and tropes only**, never their names, designs, signature mechanics, scenes or lines.
+
+- **DOORS** (Roblox game): no Rush, Seek, Figure, Screech, Ambush or Halt. No numbered rooms or door-number plaques, no eyes on walls, no "hide in the closet while something rushes past", no guiding light. Our closet is a threat, never a hiding spot.
+- **That's Not My Neighbor:** no doorman or front desk, no checking visitors' IDs, papers or appointment lists, no "doppelgänger" vocabulary, no spot-the-difference visitor checks.
+- **The Mandela Catalogue:** no "alternates", no analog emergency-broadcast style, no "intruder alert". No phrasing like "it is not them" or "they are not who they say they are", and no religious framing.
+- **FNAF:** no night shifts, security cameras, animatronics, power meters or office jumpscares.
+- **Piggy:** no animal-headed characters, chapter maps or bat weapons.
+- **Rainbow Friends:** no colored mascot monsters, hiding in boxes or color-coding.
+- **The Mimic:** none of its entities, names, chapters or folklore.
+- **Skibidi Toilet:** none of its characters or imagery.
+- **Slender Man:** the Late Guest is never a tall thin figure in a black suit and tie with a blank white face. No tentacles. Ours is putty-gray, with a door-shaped torso, a too-small navy blazer and a brass peephole face.
+- **Coraline / Narnia:** no small secret doors into another world, no button eyes, no "other mother", no world at the back of the closet. Our closet gets a peephole, never a portal.
+- **The Strangers:** no masks and no "Is Tamara home?". **Bird Box:** no blindfolds. **Us:** no red jumpsuits, scissors or tethered doubles. **A Quiet Place:** no sound-hunting creature designs, sand paths or red-light signals. **Barbarian:** no double-booked rental and no basement tunnels. **Scary Movie:** no spoofs of specific scenes.
+- **Roblox branding:** no logo, no "R" mark, no default-avatar color scheme, no classic smiley decal, no catalog items, no game UI (chat bubbles, health bars, leaderboards). No "Roblox" in prompts, and preferably none in metadata.
+- **Real brands:** never show a real delivery app's name or interface. Ours is SnackSprint (search the name before posting; the backup name is GrubGoblin). A real brand may appear in a spoken joke at most.
+- **Culture:** don't use the word "skinwalker" or other sacred or cultural terms for the monster.
+- **Audio:** no copyrighted songs and no ripped meme sounds (make or license your own boom, scratch and "bwomp").

@@ -1,0 +1,853 @@
+{
+  "series": "Don't Open The Door",
+  "episode": 1,
+  "title": "Three Knocks",
+  "like_goal": 1000,
+  "target_wps": 3.3,
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.0,
+      "end": 1.4,
+      "narration": "That's not my mom knocking.",
+      "shots": [
+        "S01"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Narrator starts on the first knock (by 0.1 s). The Late Guest's signature knock under the line: KNOCK on frame 1 (0.00), KNOCK (0.50), and the late third ......KNOCK landing exactly on the cut at 1.40, each with a sub-bass thump. Doorknob creak as the hand turns.",
+      "music": "Low dark-ambient drone fades in from 0.0 (no melody).",
+      "onscreen_text": "Only overlay in the first 1.4 s: small red corner clock '3:00 AM' (top-left safe zone; nothing covers the knob). Captions: THAT'S NOT / MY MOM (yellow) / KNOCKING (red).",
+      "emphasis": [
+        "mom",
+        "knocking"
+      ]
+    },
+    {
+      "id": "B02",
+      "start": 1.4,
+      "end": 3.2,
+      "narration": "It just sounds exactly like her.",
+      "shots": [
+        "S02"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Tail of the late third knock. Wordless warm humming muffled through wood (DOOR-MOM: an original four-note hum, not a known song). Faint building HVAC hum.",
+      "music": "Drone swells slightly.",
+      "onscreen_text": "Top label fades in at 1.4 s and stays until 53.5 s: 'DON'T OPEN THE DOOR - PART 1' (small, white, top safe zone). Captions: IT JUST SOUNDS / EXACTLY / LIKE HER (yellow).",
+      "emphasis": [
+        "exactly",
+        "her"
+      ]
+    },
+    {
+      "id": "B03",
+      "start": 3.2,
+      "end": 5.6,
+      "narration": "The last tenant left rules on the fridge.",
+      "shots": [
+        "S03"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Flashlight click on 'tenant'. The fridge hum is established clearly here; it keeps running under every quiet moment until it cuts out at 48.5 s. Soft tape crinkle.",
+      "music": "Drone continues; a slow, soft pulse starts.",
+      "onscreen_text": "REWATCH BAIT: composite a tiny round brass glint in the gap of the cracked-open closet in the background for 10 frames, 4.20-4.53 s. No arrows, no circles. Captions: THE LAST / TENANT LEFT / RULES (yellow) / ON THE FRIDGE.",
+      "emphasis": [
+        "rules"
+      ]
+    },
+    {
+      "id": "B04",
+      "start": 5.6,
+      "end": 8.3,
+      "narration": "Rule two. If it knocks three times, never answer.",
+      "shots": [
+        "S04"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Paper rustle. Three faint knocks buried in the drone on 'three times'. A single low piano note on 'never answer'.",
+      "music": "Pulse continues.",
+      "onscreen_text": "PAUSE-BAIT: the handwritten rules overlay (full text: SCRIPT.md, section 4) is tracked onto the paper and held 5.6-9.8 s (4.2 s). A red marker circle draws around rule 2 on 'Rule two'. Captions: RULE 2 / IF IT KNOCKS / 3 TIMES (red) / NEVER ANSWER (red).",
+      "emphasis": [
+        "three",
+        "never",
+        "answer"
+      ]
+    },
+    {
+      "id": "B05",
+      "start": 8.3,
+      "end": 9.8,
+      "narration": "Rule eight? Ripped in half.",
+      "shots": [
+        "S04"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Sharp paper rip on 'Ripped', then a low 'dun' stinger.",
+      "music": "Pulse holds, then drops out on the stinger.",
+      "onscreen_text": "Rules overlay still held; rule 8's half-line 'IF THE KNOCKING STOPS-' pulses red at the torn edge. Captions: RULE 8? (red) / RIPPED / IN HALF.",
+      "emphasis": [
+        "eight",
+        "ripped"
+      ]
+    },
+    {
+      "id": "B06",
+      "start": 9.8,
+      "end": 12.5,
+      "narration": "My roommate Brody doesn't read rules. He reads menus.",
+      "shots": [
+        "S05"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Cartoon slide-whistle down on 'menus'.",
+      "music": "Hard switch to a goofy bouncy beat (royalty-free) for this beat and the next only.",
+      "onscreen_text": "Name-tag pop-up with an arrow to Brody: 'BRODY - SURVIVAL SKILLS: 0'. Captions: MY ROOMMATE / BRODY (green) / DOESN'T READ / RULES / HE READS / MENUS (green).",
+      "emphasis": [
+        "Brody",
+        "menus"
+      ]
+    },
+    {
+      "id": "B07",
+      "start": 12.5,
+      "end": 14.6,
+      "narration": "At two fifty-nine, he orders forty nuggets.",
+      "shots": [
+        "S06"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Rapid phone taps, an original app ding, a cash-register cha-ching on 'forty nuggets'.",
+      "music": "Goofy beat continues, then stops dead at 14.6 s.",
+      "onscreen_text": "Phone overlay tracked onto the blank screen: made-up app card 'SNACKSPRINT - 40 PC NUGGETS - ORDER PLACED 2:59 AM' (no real logos). Corner clock reads '2:59 AM'. Captions: AT 2:59 / HE ORDERS / 40 NUGGETS (green).",
+      "emphasis": [
+        "forty",
+        "nuggets"
+      ]
+    },
+    {
+      "id": "B08",
+      "start": 14.6,
+      "end": 16.6,
+      "narration": "",
+      "shots": [
+        "S07"
+      ],
+      "sfx": "NO VOICE. One clock tick at 14.60, then the signature knock: KNOCK (14.90) ... KNOCK (15.45) ...... KNOCK (16.55, a beat late). Heavy, hollow, with a sub-bass thump on each.",
+      "music": "Total music cut. Room tone and fridge hum only.",
+      "onscreen_text": "Corner clock flips 2:59 to '3:00 AM' in red on the tick. Sound captions pop in sync with each knock: KNOCK. / KNOCK. / KNOCK. (third bigger, red). No other captions.",
+      "emphasis": []
+    },
+    {
+      "id": "B09",
+      "start": 16.6,
+      "end": 18.0,
+      "narration": "Coming! Bro, that's my nuggets!",
+      "shots": [
+        "S08"
+      ],
+      "sfx": "VOICE: BRODY. 'Coming!' lands right on the tail of the late third knock. Couch springs, fast heavy footsteps.",
+      "music": "A fast panic string stab starts under him.",
+      "onscreen_text": "Brody captions, all green: COMING! / BRO, THAT'S / MY NUGGETS!",
+      "emphasis": [
+        "Coming",
+        "nuggets"
+      ]
+    },
+    {
+      "id": "B10",
+      "start": 18.0,
+      "end": 19.7,
+      "narration": "Rule two. Broken in one second.",
+      "shots": [
+        "S08"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Wrong-answer buzzer on 'Broken'. Footsteps continue.",
+      "music": "String stab rising.",
+      "onscreen_text": "Red stamp slams on screen at 18.4 s with a small shake: 'RULE 2: BROKEN'. Captions: RULE 2 / BROKEN (red) / IN 1 SECOND.",
+      "emphasis": [
+        "broken"
+      ]
+    },
+    {
+      "id": "B11",
+      "start": 19.7,
+      "end": 20.8,
+      "narration": "He grabs the knob.",
+      "shots": [
+        "S01"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). The exact same doorknob-creak file as the hook, plus a deadbolt rattle.",
+      "music": "Riser builds.",
+      "onscreen_text": "Captions: HE GRABS / THE KNOB (red). Small corner pop: 'DON'T.'",
+      "emphasis": [
+        "knob"
+      ]
+    },
+    {
+      "id": "B12",
+      "start": 20.8,
+      "end": 23.2,
+      "narration": "I tackle him like he owes me money.",
+      "shots": [
+        "S09"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Whoosh on the hard cut, a heavy body thud, two rubbery sandal bounces.",
+      "music": "Slow-motion bass drop on the cut, then the drone returns low.",
+      "onscreen_text": "Captions: I TACKLE HIM / LIKE HE OWES / ME MONEY (yellow).",
+      "emphasis": [
+        "owes",
+        "money"
+      ]
+    },
+    {
+      "id": "B13",
+      "start": 23.2,
+      "end": 25.6,
+      "narration": "Milo, sweetie, it's Mom. Open the door.",
+      "shots": [
+        "S10"
+      ],
+      "sfx": "VOICE: DOOR-MOM. Mail-slot squeak as the flap lifts at the start; a metal CLACK as it drops at the end of the line.",
+      "music": "Everything drops to a faint high whine under the voice.",
+      "onscreen_text": "Door-voice captions: purple italic with a slight jitter: MILO, SWEETIE / IT'S MOM / OPEN THE DOOR (DOOR in red).",
+      "emphasis": [
+        "door"
+      ]
+    },
+    {
+      "id": "B14",
+      "start": 25.6,
+      "end": 27.7,
+      "narration": "Real moms don't knock. They text \"outside.\"",
+      "shots": [
+        "S11"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Tiny comedic 'bwomp' right after 'outside'.",
+      "music": "Drone low.",
+      "onscreen_text": "Captions: REAL MOMS / DON'T KNOCK / THEY TEXT / \"OUTSIDE\" (yellow).",
+      "emphasis": [
+        "knock",
+        "outside"
+      ]
+    },
+    {
+      "id": "B15",
+      "start": 27.7,
+      "end": 29.5,
+      "narration": "Bro, is your mom my driver?",
+      "shots": [
+        "S12"
+      ],
+      "sfx": "VOICE: BRODY. No SFX. Brody is loud-whispering, genuinely confused.",
+      "music": "Drone low.",
+      "onscreen_text": "Brody captions, all green: BRO, IS / YOUR MOM / MY DRIVER?",
+      "emphasis": [
+        "driver"
+      ]
+    },
+    {
+      "id": "B16",
+      "start": 29.5,
+      "end": 31.5,
+      "narration": "Yo, it's Brody. Let me in.",
+      "shots": [
+        "S10"
+      ],
+      "sfx": "VOICE: DOOR-BRODY. Mail-slot squeak, then CLACK. It heard Brody one second ago and is already wearing his voice.",
+      "music": "Sub-bass swell.",
+      "onscreen_text": "Purple jitter captions: YO, IT'S BRODY (BRODY in red) / LET ME IN.",
+      "emphasis": [
+        "Brody"
+      ]
+    },
+    {
+      "id": "B17",
+      "start": 31.5,
+      "end": 33.3,
+      "narration": "Wait. Is my voice that deep?",
+      "shots": [
+        "S13"
+      ],
+      "sfx": "VOICE: BRODY. Quick record scratch on 'Wait'.",
+      "music": "Music stops for the scratch, then a low heartbeat starts.",
+      "onscreen_text": "Brody captions, all green: WAIT. / IS MY VOICE / THAT DEEP?",
+      "emphasis": [
+        "deep"
+      ]
+    },
+    {
+      "id": "B18",
+      "start": 33.3,
+      "end": 36.0,
+      "narration": "Under the door, two shadows. Way too far apart.",
+      "shots": [
+        "S14"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Heartbeat louder. A faint floorboard creak from outside the door.",
+      "music": "Deep drone.",
+      "onscreen_text": "Captions: UNDER THE DOOR / TWO SHADOWS / WAY TOO / FAR APART (red).",
+      "emphasis": [
+        "shadows",
+        "far",
+        "apart"
+      ]
+    },
+    {
+      "id": "B19",
+      "start": 36.0,
+      "end": 37.2,
+      "narration": "",
+      "shots": [
+        "S15"
+      ],
+      "sfx": "NO VOICE. Two signature knocks: KNOCK (36.00) ... KNOCK (36.55), each with a shake. Then nothing where the late third knock should be.",
+      "music": "Music and heartbeat cut completely. Only the fridge hum.",
+      "onscreen_text": "Sound captions: KNOCK. / KNOCK. A knock counter appears top-center under the label: two filled white dots and one empty ring (o o _).",
+      "emphasis": []
+    },
+    {
+      "id": "B20",
+      "start": 37.2,
+      "end": 38.7,
+      "narration": "Two knocks. Two is legal.",
+      "shots": [
+        "S15"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Whispered, hopeful. Fridge hum only: this is exactly where the third knock should land, and it never does.",
+      "music": "None.",
+      "onscreen_text": "Knock counter holds at two of three. Captions: TWO KNOCKS / TWO IS LEGAL (yellow).",
+      "emphasis": [
+        "legal"
+      ]
+    },
+    {
+      "id": "B21",
+      "start": 38.7,
+      "end": 40.1,
+      "narration": "Then... the knocking stops.",
+      "shots": [
+        "S14"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). A light-switch click as the hallway light under the door goes out. Fridge hum.",
+      "music": "None.",
+      "onscreen_text": "Captions: THEN... / THE KNOCKING / STOPS (red).",
+      "emphasis": [
+        "stops"
+      ]
+    },
+    {
+      "id": "B22",
+      "start": 40.1,
+      "end": 41.9,
+      "narration": "Bro. It left with my nuggets.",
+      "shots": [
+        "S16"
+      ],
+      "sfx": "VOICE: BRODY. Whispering, devastated. A tiny low comedic 'womp'. Fridge hum.",
+      "music": "None (last laugh before the drop).",
+      "onscreen_text": "Brody captions, all green: BRO. / IT LEFT WITH / MY NUGGETS.",
+      "emphasis": [
+        "nuggets"
+      ]
+    },
+    {
+      "id": "B23",
+      "start": 41.9,
+      "end": 44.6,
+      "narration": "Then something slides out from under the closet door.",
+      "shots": [
+        "S17"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Slow paper scraping over wood. Fridge hum.",
+      "music": "A thin, high, rising tone returns.",
+      "onscreen_text": "Captions: THEN SOMETHING / SLIDES OUT / FROM UNDER THE / CLOSET DOOR (red).",
+      "emphasis": [
+        "closet"
+      ]
+    },
+    {
+      "id": "B24",
+      "start": 44.6,
+      "end": 46.4,
+      "narration": "The other half of rule eight.",
+      "shots": [
+        "S17"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Paper flutter. Fridge hum.",
+      "music": "Rising tone climbs.",
+      "onscreen_text": "Handwriting overlay tracked onto the scrap; on 'rule eight' the complete rule assembles across the screen: '8. IF THE KNOCKING STOPS... IT'S ALREADY INSIDE.' Captions: THE OTHER HALF / OF RULE 8 (red).",
+      "emphasis": [
+        "eight"
+      ]
+    },
+    {
+      "id": "B25",
+      "start": 46.4,
+      "end": 48.7,
+      "narration": "If the knocking stops... it's already inside.",
+      "shots": [
+        "S18"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Near-whisper. The fridge hum cuts out abruptly on 'inside' (about 48.5 s), leaving dead silence.",
+      "music": "Rising tone hard-stops with the fridge hum.",
+      "onscreen_text": "Rule-eight overlay stays up with INSIDE in red. Captions: IF THE / KNOCKING STOPS / IT'S ALREADY / INSIDE (red, punch-zoom).",
+      "emphasis": [
+        "already",
+        "inside"
+      ]
+    },
+    {
+      "id": "B26",
+      "start": 48.7,
+      "end": 49.7,
+      "narration": "",
+      "shots": [
+        "S19"
+      ],
+      "sfx": "NO VOICE. 0.5 s of total dead silence, then THE MISSING THIRD KNOCK at 49.20: one huge, dry, close KNOCK from inside the closet with no reverb, slats rattling, a sub-bass drop ringing about 1 s.",
+      "music": "None.",
+      "onscreen_text": "Huge sound caption 'KNOCK.' (red, hard screen shake). The knock counter's third dot fills red, then the counter disappears.",
+      "emphasis": []
+    },
+    {
+      "id": "B27",
+      "start": 49.7,
+      "end": 51.4,
+      "narration": "Sweetie... you let me in.",
+      "shots": [
+        "S19"
+      ],
+      "sfx": "VOICE: CLOSET-MOM. A tiny brass 'tick' as the glint appears.",
+      "music": "None; a faint high tone fades up.",
+      "onscreen_text": "VFX: one small round brass lens glint appears between two slats, high up, at the height of something very tall, and blinks once (3-frame dip). Captions in red italic: SWEETIE... / YOU LET / ME IN.",
+      "emphasis": [
+        "sweetie",
+        "in"
+      ]
+    },
+    {
+      "id": "B28",
+      "start": 51.4,
+      "end": 53.5,
+      "narration": "Of course, Brody's already turning the knob.",
+      "shots": [
+        "S20"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Exasperated and fast. Slow knob creak; Milo's heartbeat pounding.",
+      "music": "High violin tremolo rising.",
+      "onscreen_text": "Captions: OF COURSE / BRODY'S / ALREADY / TURNING / THE KNOB (red). Small corner pop: 'BRODY NO.'",
+      "emphasis": [
+        "Brody's",
+        "knob"
+      ]
+    },
+    {
+      "id": "B29",
+      "start": 53.5,
+      "end": 54.0,
+      "narration": "",
+      "shots": [
+        "S20"
+      ],
+      "sfx": "NO VOICE. FREEZE STINGER on the freeze frame: a sharp string screech plus a deep boom, then silence except one slow heartbeat.",
+      "music": "Stinger only.",
+      "onscreen_text": "FREEZE-FRAME on the last frame of S20 (knob half-turned, glint between the slats). Red flash for 2-4 frames at 60%, settling to a 15-20% red tint plus vignette; quick 100 to 120% punch-in on the knob; small red circle around the glint. Top label and captions off.",
+      "emphasis": []
+    },
+    {
+      "id": "B30",
+      "start": 54.0,
+      "end": 57.6,
+      "narration": "Hit one thousand likes for part two. Before Brody opens it.",
+      "shots": [
+        "S20"
+      ],
+      "sfx": "VOICE: NARRATOR (Milo). Same narrator speed, a touch lower. Slow heartbeat under the line. Hard cut to silence at 57.6 s so the loop drops straight into the opening knock.",
+      "music": "Low drone under the CTA, cut clean at the end.",
+      "onscreen_text": "CTA END CARD over the freeze, darkened (brightness -40) and slightly blurred: big center overlay '1K LIKES = PART 2' ('1K' in yellow) pops in with a bounce at 54.0 s and pulses gently, with a small generic heart icon. Captions: HIT / 1,000 LIKES (yellow) / FOR PART 2 / BEFORE BRODY / OPENS IT (red).",
+      "emphasis": [
+        "thousand",
+        "likes",
+        "two"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beats": [
+        "B01",
+        "B11"
+      ],
+      "use_seconds": 2.5,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY",
+        "REF-DOOR"
+      ],
+      "camera": "Extreme close-up on the front doorknob, locked-off, very slow push-in.",
+      "prompt": "Vertical 9:16 extreme close-up of a front doorknob in near-darkness, static locked-off camera with a very slow push-in. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Show only Brody's right hand and forearm, with the bright orange wristband clearly visible. His simple blocky toy hand enters from the right, grabs the round brass doorknob and slowly starts to turn it. Slow, minimal movement. Do not show his face. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. LIGHT: The only light is the thin strip of warm orange hallway light leaking under the door, rim-lighting the hand and the brass; everything else is near-black. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: one heavy knock on a wooden door, then a slow doorknob creak; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, face, full body, a second hand",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY, REF-DOOR; max 3 images). Used twice with the SAME take: 0:00.0-0:01.4 (hook flash-forward) and 0:19.7-0:20.8 (the real moment), starting from the same frame so viewers recognize it. Cut out of the hook exactly on the late third knock. Never show Brody's face. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S02",
+      "beats": [
+        "B02"
+      ],
+      "use_seconds": 1.8,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-MILO"
+      ],
+      "camera": "Close-up, slow push-in.",
+      "prompt": "Vertical 9:16 close-up of Milo's face in a pitch-dark room, slow push-in. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. ACTION: Milo stands frozen, holding his phone low at chest height. He does not move; only his eyes slide slowly toward the front door just off-camera left. Background: a dark, out-of-focus apartment living room. Slow, minimal movement. LIGHT: Cold blue phone glow from below on his face is the only light; deep black background with a faint warm orange glow far behind him. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: quiet room tone; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-MILO; max 3 images). Cut in on the late third knock. If the eyes do not move, the slow push-in alone is enough. Creep zoom 100 to 108%."
+    },
+    {
+      "id": "S03",
+      "beats": [
+        "B03"
+      ],
+      "use_seconds": 2.4,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-MILO",
+        "REF-SET",
+        "REF-NOTE"
+      ],
+      "camera": "Medium shot over Milo's right shoulder, slow push-in toward the fridge.",
+      "prompt": "Vertical 9:16 medium shot over Milo's right shoulder in a dark kitchen corner, slow push-in toward the fridge. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. ACTION: Milo raises his phone and shines its flashlight at the fridge; the white beam lands on the taped note. Deep in the out-of-focus background, across the dark living room, the white slatted closet door in the entry hallway stands open a few centimeters, with pure darkness in the gap. Slow, minimal movement. FRIDGE NOTE: one sheet of yellowed lined notebook paper with no writing on it, taped crookedly to the door of an old cream-colored fridge with two strips of yellowed tape. Its bottom edge is torn off in a jagged line; the torn-off strip is the same blank yellowed paper. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. LIGHT: The phone flashlight beam is the only light source; the rest of the apartment falls into blue-black darkness. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: a fridge hum and a flashlight click; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, writing on the paper",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-MILO, REF-SET, REF-NOTE; max 3 images). REWATCH BAIT: composite a tiny round brass glint in the closet gap for exactly 10 frames at 0:04.2-0:04.5. Keep it small: no arrows, no circles. The closet must read as OPEN a crack here; it is shut from 0:36.0 on (comment bait: who closed it?)."
+    },
+    {
+      "id": "S04",
+      "beats": [
+        "B04",
+        "B05"
+      ],
+      "use_seconds": 4.2,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-NOTE",
+        "REF-MILO"
+      ],
+      "camera": "Insert close-up on the note, slow tilt down from the top line to the torn edge.",
+      "prompt": "Vertical 9:16 insert close-up of a note taped to a fridge door, slow tilt down. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. ACTION: The note fills the frame under a slightly trembling white phone-flashlight beam. The camera tilts slowly down from the top line to the jagged torn bottom edge, where Milo's tan blocky thumb and the cuff of his charcoal hoodie sleeve rest on the rip. Only the thumb and cuff are visible. Slow, minimal movement. FRIDGE NOTE: one sheet of yellowed lined notebook paper with no writing on it, taped crookedly to the door of an old cream-colored fridge with two strips of yellowed tape. Its bottom edge is torn off in a jagged line; the torn-off strip is the same blank yellowed paper. LIGHT: Only the white flashlight beam; the kitchen around it is dark. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: soft paper rustle; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, writing on the paper, handwriting, face",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-NOTE, REF-MILO; Veo takes the start frame only). The paper must stay blank. Track the rules overlay onto it for 0:05.6-0:09.8 (4.2 s). Red marker circle draws around rule 2 on 'Rule two'; the rule 8 half-line pulses red on 'Rule eight'. If the AI scribbles fake writing, keep it faint and cover it with the overlay."
+    },
+    {
+      "id": "S05",
+      "beats": [
+        "B06"
+      ],
+      "use_seconds": 2.7,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY",
+        "REF-SET"
+      ],
+      "camera": "Medium-wide, static.",
+      "prompt": "Vertical 9:16 medium-wide shot of the living-room couch at night, static camera. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Brody lies on his back along the worn beige couch with his legs up on the armrest, holding his glowing phone above his face with both hands, grinning and happily wiggling his feet. Slow, minimal movement. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. LIGHT: The cold blue glow of his phone screen on his face is the only light; the room around him is dark. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: soft phone taps; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY, REF-SET; max 3 images). Name-tag pop-up 'BRODY - SURVIVAL SKILLS: 0' with an arrow. Snap zoom 100 to 125% on 'menus'. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S06",
+      "beats": [
+        "B07"
+      ],
+      "use_seconds": 2.1,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY"
+      ],
+      "camera": "Close-up over the shoulder onto the phone, static.",
+      "prompt": "Vertical 9:16 close-up over Brody's shoulder onto a phone screen, static camera. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Show only Brody's right hand with the bright orange wristband holding a plain black phone; his blocky thumb taps the bright, completely blank glowing screen several times, fast. The screen shows no interface, no text and no icons. Background: a dark, out-of-focus couch cushion. LIGHT: The blank white-blue screen glow is the only light. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: rapid phone taps; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, app interface, icons, face",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-BRODY; Veo takes the start frame only). Track the made-up app card onto the blank screen: 'SNACKSPRINT - 40 PC NUGGETS - ORDER PLACED 2:59 AM'. Corner clock 2:59 AM."
+    },
+    {
+      "id": "S07",
+      "beats": [
+        "B08"
+      ],
+      "use_seconds": 2.0,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-SET",
+        "REF-DOOR"
+      ],
+      "camera": "Wide, locked-off, from behind the couch down the entry hallway.",
+      "prompt": "Vertical 9:16 wide static locked-off shot from behind the couch, looking down the short entry hallway at the front door. ACTION: The dark room is empty and still. The front door shudders slightly in its frame three separate times, as if struck from outside, and a little dust drifts down from the top of the door frame; the strip of light under the door flickers with each hit. Nothing else moves. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. LIGHT: The only light is the warm orange strip leaking under the front door. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: three slow, heavy knocks on a wooden door, the third one late; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, people, characters",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-SET, REF-DOOR; Veo takes the start frame only). The AI's knock timing will not match: use the signature knock SFX and add a 6-10 frame shake plus a 100 to 103% scale bump on each knock. Clock overlay flips 2:59 to 3:00 AM (red) on the tick at 0:14.6."
+    },
+    {
+      "id": "S08",
+      "beats": [
+        "B09",
+        "B10"
+      ],
+      "use_seconds": 3.1,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY",
+        "REF-SET",
+        "REF-DOOR"
+      ],
+      "camera": "Medium-wide, static, from behind the couch.",
+      "prompt": "Vertical 9:16 medium-wide static shot from behind the couch, looking toward the front door. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Brody springs up from the couch with both arms raised in joy and runs away from the camera down the short entry hallway toward the front door, seen from behind. Do not show his face. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. LIGHT: The warm orange strip under the front door silhouettes him; the rest of the room is dark. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: fast footsteps on a wooden floor; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, face",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY, REF-SET, REF-DOOR; max 3 images). Cut in on the late third knock; 'Coming!' starts on the cut. Red stamp 'RULE 2: BROKEN' slams in at 0:18.4. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S09",
+      "beats": [
+        "B12"
+      ],
+      "use_seconds": 2.4,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-MILO",
+        "REF-BRODY",
+        "REF-SET"
+      ],
+      "camera": "Overhead, looking straight down at the hallway floor, static.",
+      "prompt": "Vertical 9:16 overhead shot looking straight down at the dark wooden floor of the entry hallway, static camera. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Milo and Brody lie on their backs side by side on the floor, an arm's length apart and not touching, dazed. Brody is barefoot. His blue slide sandal and his green slide sandal drop into frame from above and bounce on the floor between them. Slow, minimal movement from the two of them. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. LIGHT: The warm orange light from the gap under the nearby front door glows along the floorboards at the top of the frame; everything else is dark. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: a soft thud and two rubbery sandal bounces; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, characters touching, hugging, fighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-MILO, REF-BRODY, REF-SET; max 3 images). NEVER generate the tackle itself. Hard cut from S01 to this aftermath with a whoosh, a heavy thud and a 2-frame speed ramp. Snap zoom on 'owes me money'. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S10",
+      "beats": [
+        "B13",
+        "B16"
+      ],
+      "use_seconds": 4.4,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-DOOR"
+      ],
+      "camera": "Low angle from the hallway floor up at the mail slot, static.",
+      "prompt": "Vertical 9:16 low-angle shot from the floor of the entry hallway up at the front door's mail slot, static camera. ACTION: The brass mail-slot flap at waist height slowly lifts open a few centimeters by itself, showing only darkness behind it, and stays open. Nothing else moves. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. LIGHT: Warm orange hallway light leaking under the door; everything else is dark. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: a slow, squeaky metal hinge; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, hands, fingers, eyes in the slot, characters",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-DOOR; Veo takes the start frame only). Used twice: 0:23.2-0:25.6 (Mom's voice) and 0:29.5-0:31.5 (Brody's copied voice), the second time punched in to 115% so it reads as a new angle. The flap is its mouth: squeak on the lift, metal CLACK at the end of each line. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S11",
+      "beats": [
+        "B14"
+      ],
+      "use_seconds": 2.1,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-MILO"
+      ],
+      "camera": "Close-up at floor level, static.",
+      "prompt": "Vertical 9:16 close-up at floor level, static camera. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. ACTION: Milo lies on the dark wooden floor propped up on one elbow, holding his phone. He slowly turns his head to look straight into the camera with a flat, unimpressed, deadpan expression. Slow, minimal movement. LIGHT: Cold blue phone glow from below is the only light. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: quiet room tone; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-MILO; max 3 images). Hold on the deadpan stare. Tiny 'bwomp' after 'outside'."
+    },
+    {
+      "id": "S12",
+      "beats": [
+        "B15"
+      ],
+      "use_seconds": 1.8,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY"
+      ],
+      "camera": "Medium close-up at floor level, static.",
+      "prompt": "Vertical 9:16 medium close-up at floor level, static camera. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Brody sits up on the dark wooden floor, tilts his head in confusion and slowly points toward the front door off-camera right. Slow, minimal movement. LIGHT: Cold blue glow from the phone in his other hand is the only light. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: quiet room tone; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY; max 3 images). Straight cut, no zoom: let the confusion play."
+    },
+    {
+      "id": "S13",
+      "beats": [
+        "B17"
+      ],
+      "use_seconds": 1.8,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY"
+      ],
+      "camera": "Medium close-up at floor level, slow push-in.",
+      "prompt": "Vertical 9:16 medium close-up at floor level, slow push-in. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Brody sits on the dark wooden floor and slowly touches his own throat with one blocky hand, stunned and weirdly impressed. Slow, minimal movement. LIGHT: Cold blue glow from the phone in his lap is the only light. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: quiet room tone; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY; max 3 images). Record scratch on 'Wait' with a 2-frame freeze; snap zoom 100 to 125% on 'deep'."
+    },
+    {
+      "id": "S14",
+      "beats": [
+        "B18",
+        "B21"
+      ],
+      "use_seconds": 4.1,
+      "generate_seconds": 8,
+      "mode": "image-to-video",
+      "references": [
+        "REF-DOOR"
+      ],
+      "camera": "Extreme low-angle POV flat on the floor, looking at the gap under the front door, static.",
+      "prompt": "Vertical 9:16 extreme low-angle POV lying flat on the floor, looking along the floorboards at the gap under the front door, static camera. ACTION: The warm orange light in the gap under the door is blocked by two dark foot shadows, one at each far edge of the door, impossibly far apart. They hold perfectly still for a few seconds, then both slide sideways out of the light, and the light under the door clicks off to black. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. LIGHT: Only the warm orange strip of hallway light under the door. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: a faint floorboard creak outside, then a light-switch click; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, feet, legs, creature, characters",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-DOOR; Veo takes the start frame only). Used twice: the still shadows at 0:33.3-0:36.0, then the slide-away and light-off at 0:38.7-0:40.1. If the AI will not do both, generate the still version and fake the exit in CapCut: feather-mask the shadows out and keyframe the light strip's brightness to zero on the click. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S15",
+      "beats": [
+        "B19",
+        "B20"
+      ],
+      "use_seconds": 2.7,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-SET",
+        "REF-DOOR",
+        "REF-CLOSET"
+      ],
+      "camera": "Wide low angle from the hallway floor, locked-off, closet in the right foreground.",
+      "prompt": "Vertical 9:16 wide low-angle shot from the floor of the entry hallway, static locked-off camera. ACTION: The front door is at the end of the hallway and the white slatted closet door is close by on the right wall in the foreground, fully shut. The front door shudders twice in its frame, as if struck from outside, then everything goes completely still. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. LIGHT: Only the warm orange strip under the front door; the closet slats catch a faint edge of it. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: two slow, heavy knocks on a wooden door, then silence; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, people, characters, open closet",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-SET, REF-DOOR, REF-CLOSET; Veo takes the start frame only). This shot ESTABLISHES THE CLOSET right next to the boys before the payoff (and shows it shut). Shake on both knocks, then hold dead still while 'Two knocks. Two is legal.' plays and the third knock never comes."
+    },
+    {
+      "id": "S16",
+      "beats": [
+        "B22"
+      ],
+      "use_seconds": 1.8,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY"
+      ],
+      "camera": "Medium close-up at floor level, static.",
+      "prompt": "Vertical 9:16 medium close-up at floor level, static camera. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. ACTION: Brody sits slumped on the dark wooden floor, hugging his glowing phone to his chest with both arms, devastated, head drooping. Slow, minimal movement. LIGHT: Cold blue phone glow under his chin is the only light; the light under the front door is now off. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: silence with a faint fridge hum; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY; max 3 images). Tiny low 'womp'. Last laugh before the drop: no zoom."
+    },
+    {
+      "id": "S17",
+      "beats": [
+        "B23",
+        "B24"
+      ],
+      "use_seconds": 4.5,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-CLOSET",
+        "REF-GUEST",
+        "REF-NOTE"
+      ],
+      "camera": "Low close-up at floor level on the bottom of the closet door, static.",
+      "prompt": "Vertical 9:16 low close-up at floor level on the bottom edge of the closet door, static camera. THE LATE GUEST: a towering blocky figure twice the roommates' height, stooping, with a broad flat torso shaped like a door. Matte putty-gray plastic skin like an unpainted toy. Dark-navy blazer one size too small, tiny brass buttons. Extra-long gray fingers with one joint too many. Head: a smooth featureless cube, one round brass peephole lens in its center. ACTION: The closet door is fully shut. Show only the tip of one extra-long putty-gray blocky finger: from the black gap under the closet door it slowly pushes the torn strip of yellowed lined paper out across the wooden floor toward the camera, then pulls back into the dark. The rest of the creature stays completely hidden inside the closet. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. TORN STRIP: the torn-off bottom strip of the fridge note, a narrow strip of blank yellowed lined notebook paper with a jagged top edge and no writing on it. LIGHT: A white phone-flashlight beam from off-camera lights the floor and the paper; the gap under the door stays black. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: slow paper scraping over wood; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, photorealism, voxel cubes, pixel art, blood, gore, weapons, the creature's body, head, face, eyes or mouth, more than one finger, human finger, fingernails, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-CLOSET, REF-GUEST, REF-NOTE; max 3 images). Budget 4-6 takes. Use 0:41.9-0:44.6 for the push and withdraw, then 0:44.6-0:46.4 punched in to 125% on the scrap lying still, with the rule-eight overlay tracked onto it. If the finger looks human, use a take where it is only a gray silhouette, or use the fallback (paper slides alone). Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S18",
+      "beats": [
+        "B25"
+      ],
+      "use_seconds": 2.3,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-MILO"
+      ],
+      "camera": "Close-up, static.",
+      "prompt": "Vertical 9:16 close-up, static camera. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. ACTION: Milo kneels on the dark floor holding his phone; its glow lights his face from below. His eyes widen and he slowly turns his head over his shoulder toward the closet door beside him. Slow, minimal movement. LIGHT: Cold blue phone glow is the only light. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: dead silence; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-MILO; max 3 images). The fridge hum cuts out on 'inside' (about 0:48.5): that is the cue for 0.5 s of dead silence before the closet knock. Punch-zoom on 'inside'."
+    },
+    {
+      "id": "S19",
+      "beats": [
+        "B26",
+        "B27"
+      ],
+      "use_seconds": 2.7,
+      "generate_seconds": 4,
+      "mode": "image-to-video",
+      "references": [
+        "REF-CLOSET"
+      ],
+      "camera": "Medium shot of the shut closet door, very slow push-in toward the slats.",
+      "prompt": "Vertical 9:16 medium shot of the shut closet door in a pitch-dark hallway, static camera with a very slow push-in toward the slats. ACTION: The white slatted closet door is fully shut, with thin black gaps between the slats. The slats rattle hard once, as if struck from inside, then everything goes perfectly still. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. LIGHT: A low, slightly shaky white phone-flashlight beam from off-camera is the only light. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: one huge, dry knock on hollow wood, slats rattling; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, eyes, faces, creature, hands, open closet",
+      "edit_note": "Model: Veo 3.1 Lite (start frame made from REF-CLOSET; Veo takes the start frame only). 0:48.7-0:51.4. Dead silence 0:48.7-0:49.2, then THE knock at 0:49.2 with the hardest shake of the episode. On the mom whisper, composite ONE small round brass lens glint between two slats, high up at the height of something very tall, and fake one blink with a 3-frame dip. Never generate the creature here. If you use the static fallback, create the rattle in the edit with a 6-frame shake on the knock. Risky shot: a fallback prompt is in SHOTS.md."
+    },
+    {
+      "id": "S20",
+      "beats": [
+        "B28",
+        "B29",
+        "B30"
+      ],
+      "use_seconds": 2.1,
+      "generate_seconds": 6,
+      "mode": "image-to-video",
+      "references": [
+        "REF-BRODY",
+        "REF-MILO",
+        "REF-CLOSET"
+      ],
+      "camera": "Medium-wide, static, down the dark entry hallway.",
+      "prompt": "Vertical 9:16 medium-wide static shot down the dark entry hallway. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. ACTION: Brody stands at the shut white slatted closet door, seen from behind at a three-quarter angle, with his right hand and bright orange wristband on its small round brass knob, slowly turning it. A few steps behind him, Milo kneels on the floor frozen mid-reach, one arm stretched toward Brody, not touching him. Slow, minimal movement. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. LIGHT: The cold white beam of the phone in Milo's other hand is the only light, throwing long shadows across the closet slats. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Audio: a slow doorknob creak; no music, no speech. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons.",
+      "negative_prompt": "text, letters, numbers, subtitles, captions, signs, labels, logos, brand marks, watermark, realistic humans, realistic skin, photorealism, voxel cubes, pixel art, studded heads, blood, gore, weapons, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting, characters touching, open closet, creature",
+      "edit_note": "Model: Omni Flash 1.2 (start frame plus REF-BRODY, REF-MILO, REF-CLOSET; max 3 images). Budget 3-5 takes. Use 2.1 s (0:51.4-0:53.5), then FREEZE the last frame (knob half-turned) for the stinger and the CTA (0:53.5-0:57.6): red flash, tint, vignette, 100 to 120% punch-in on the knob, the brass glint composited between the slats, then darken -40 and blur slightly under the '1K LIKES = PART 2' card. Risky shot: a fallback prompt is in SHOTS.md."
+    }
+  ],
+  "references": [
+    {
+      "id": "REF-MILO",
+      "purpose": "Milo's canonical look (front + 3/4). Attach to every shot that shows Milo or his hands.",
+      "prompt": "Character reference sheet on a vertical 9:16 canvas: the same character shown twice side by side, full body, front view on the left and three-quarter view on the right, neutral standing pose, arms relaxed, no props, plain mid-gray studio background, one soft even key light so every color reads clearly. MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print, black joggers, white socks, no shoes. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    },
+    {
+      "id": "REF-BRODY",
+      "purpose": "Brody's canonical look (front + 3/4), with the orange wristband and mismatched slides clearly visible. Attach to every shot that shows Brody or his hand.",
+      "prompt": "Character reference sheet on a vertical 9:16 canvas: the same character shown twice side by side, full body, front view on the left and three-quarter view on the right, neutral standing pose, arms relaxed, no props, plain mid-gray studio background, one soft even key light so every color reads clearly. BRODY: a young adult man as a blocky toy figure, a little taller and wider than Milo. Pale peach skin. Bright orange molded beanie and a matching bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic, red basketball shorts, one blue and one green slide sandal. Make sure the bright orange wristband on his right wrist is clearly visible in both views, and that the left slide sandal is blue and the right one is green. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    },
+    {
+      "id": "REF-GUEST",
+      "purpose": "The Late Guest's canonical design. Never shown whole in Episode 1: used only so the single finger in S17 matches, and as canon for later episodes. Keep this image private.",
+      "prompt": "Creature reference sheet on a vertical 9:16 canvas: one full-body front view, standing stooped as if under a low ceiling, long arms hanging at its sides, plain dark-gray studio background, one soft cold key light from above. THE LATE GUEST: a towering blocky figure twice the roommates' height, stooping, with a broad flat torso shaped like a door. Matte putty-gray plastic skin like an unpainted toy. Dark-navy blazer one size too small, tiny brass buttons. Extra-long gray fingers with one joint too many. Head: a smooth featureless cube, one round brass peephole lens in its center. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    },
+    {
+      "id": "REF-SET",
+      "purpose": "Apartment master: locks the geography (couch faces the front door, closet on the hallway's right wall, fridge to the left). Attach to every wide shot.",
+      "prompt": "Wide establishing master shot of an empty apartment, vertical 9:16, camera at standing height behind the couch looking down the short entry hallway to the front door, with the kitchen corner and fridge visible at the left edge of the frame and the closet door clearly visible on the hallway's right wall. No characters. Night: lit only by the warm orange light leaking under the front door and a faint cold glow from the kitchen. SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    },
+    {
+      "id": "REF-DOOR",
+      "purpose": "Front-door hardware (knob, deadbolt, peephole, mail slot, light gap). Attach to every door shot.",
+      "prompt": "Prop reference, vertical 9:16: the front door seen straight on from inside, the whole door visible from the floor to the top of the frame, closed. A dim neutral light lets the brass hardware read clearly, and the warm orange strip of light glows in the gap under the door. FRONT DOOR: a plain off-white wooden apartment door with a round brass knob, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    },
+    {
+      "id": "REF-CLOSET",
+      "purpose": "The white slatted closet door (shut). Attach to every closet shot.",
+      "prompt": "Prop reference, vertical 9:16: the closet door seen straight on, the whole door visible, fully shut, in a dim hallway, lit by a soft white light from the left so the slats and their black gaps read clearly. CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob, set into the hallway's off-white wall. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    },
+    {
+      "id": "REF-NOTE",
+      "purpose": "The blank fridge note and its torn-off strip. Readable rules are ALWAYS an edit overlay.",
+      "prompt": "Prop reference, vertical 9:16: close-up of the fridge note on the fridge door, lit by a white flashlight beam. In the lower part of the frame, lying on a dark wooden floor, is the torn-off bottom strip of the same paper, blank, with a jagged top edge that matches the tear. FRIDGE NOTE: one sheet of yellowed lined notebook paper with no writing on it, taped crookedly to the door of an old cream-colored fridge with two strips of yellowed tape. Its bottom edge is torn off in a jagged line; the torn-off strip is the same blank yellowed paper. STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Avoid: any text, letters, numbers, subtitles, signs or labels; logos, brand marks or watermarks; realistic humans; voxel or pixel cubes; blood, gore or weapons."
+    }
+  ]
+}
