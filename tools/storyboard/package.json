@@ -1,0 +1,6 @@
+{
+  "name": "storyboard",
+  "private": true,
+  "description": "Local 3D storyboard mockups (three.js in headless Chromium) for the blocky toy-figure series",
+  "dependencies": { "three": "0.170.0" }
+}
