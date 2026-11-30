@@ -1,0 +1,1311 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 58.5,
+ "rendered_frames": 1620,
+ "freeze_focus": [
+  0.5,
+  0.55
+ ],
+ "glint_xy": null,
+ "how": "Build edit/timeline.json: the picture cut list (one rendered clip per segment) plus every SYNC EVENT, i.e. each\nmoment where picture and sound must land together (knocks, the mail-slot flap, the light going out, the glint...).\n\n    python3 series/dont-open-the-door/ep01/src/timeline.py\n\nInputs: ../beats.json (beats + shot cuts) and ../audio/word_times.json (word times of the voice lines, from\ntools/animatic/align_words.py). Word-anchored events follow the voice track automatically: re-run this after the\nvoices change, then re-check the shots whose events moved.\n\nEvery segment is rendered by tools/storyboard/animate.js as its own clip, frame-exact:\n  frames = round(end*30) - round(start*30); local time of frame i is i/30 (0 = first frame of the segment).\nThe sound design (tools/animatic/make_animatic.py) places its effects at the SAME event times, so picture and sound\nstay in sync by construction. The last 4.5 s (54.0-58.5) is a freeze of the S20 clip's last frame, made in the edit.",
+ "segments": [
+  {
+   "id": "S01a",
+   "shot": "S01",
+   "seg": "a",
+   "start": 0.0,
+   "end": 1.45,
+   "frame0": 0,
+   "frames": 44,
+   "dur": 1.4667,
+   "beats": [
+    "B01"
+   ],
+   "clip": "render/clips/S01a.mp4",
+   "scene": "scenes/ep01/S01.js",
+   "events": [
+    {
+     "id": "knock-1",
+     "local": 0.0,
+     "local_frame": 0,
+     "picture": "the front door shudders faintly in its frame (a knock from outside); Brody's hand tenses on the knob",
+     "sound": "KNOCK 1 (quiet, ducked under the narrator)"
+    },
+    {
+     "id": "knob-turn",
+     "local": 0.1,
+     "local_frame": 3,
+     "picture": "the knob starts turning, slowly, through the whole segment (about a quarter turn by 1.45)",
+     "sound": "slow doorknob creak"
+    },
+    {
+     "id": "knock-2",
+     "local": 0.5,
+     "local_frame": 15,
+     "picture": "second faint shudder of the door",
+     "sound": "KNOCK 2 (quiet)"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "shot": "S02",
+   "seg": null,
+   "start": 1.45,
+   "end": 3.2,
+   "frame0": 44,
+   "frames": 52,
+   "dur": 1.7333,
+   "beats": [
+    "B02"
+   ],
+   "clip": "render/clips/S02.mp4",
+   "scene": "scenes/ep01/S02.js",
+   "events": [
+    {
+     "id": "knock-3",
+     "local": 0.0,
+     "local_frame": 0,
+     "picture": "the late third knock lands ON the cut to S02: the door behind Milo jolts, Milo flinches",
+     "sound": "KNOCK 3, full level, sub-bass thump"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "shot": "S03",
+   "seg": null,
+   "start": 3.2,
+   "end": 5.6,
+   "frame0": 96,
+   "frames": 72,
+   "dur": 2.4,
+   "beats": [
+    "B03"
+   ],
+   "clip": "render/clips/S03.mp4",
+   "scene": "scenes/ep01/S03.js",
+   "events": [
+    {
+     "id": "flashlight-on",
+     "local": 0.31,
+     "local_frame": 9,
+     "picture": "Milo switches on his phone's flashlight: a cold white beam appears",
+     "sound": "flashlight click"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "shot": "S04",
+   "seg": null,
+   "start": 5.6,
+   "end": 9.8,
+   "frame0": 168,
+   "frames": 126,
+   "dur": 4.2,
+   "beats": [
+    "B04",
+    "B05"
+   ],
+   "clip": "render/clips/S04.mp4",
+   "scene": "scenes/ep01/S04.js",
+   "events": [
+    {
+     "id": "rip",
+     "local": 3.25,
+     "local_frame": 98,
+     "picture": "snap punch-in on the torn edge of the note (done in the edit); the torn corner flutters",
+     "sound": "sharp paper rip + low \"dun\""
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "shot": "S05",
+   "seg": null,
+   "start": 9.8,
+   "end": 12.5,
+   "frame0": 294,
+   "frames": 81,
+   "dur": 2.7,
+   "beats": [
+    "B06"
+   ],
+   "clip": "render/clips/S05.mp4",
+   "scene": "scenes/ep01/S05.js",
+   "events": [
+    {
+     "id": "slide-whistle",
+     "local": 2.15,
+     "local_frame": 64,
+     "picture": "Brody slumps lower into the couch, grinning at his phone, through the slide-whistle (about 0.6 s)",
+     "sound": "cartoon slide-whistle down"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "shot": "S06",
+   "seg": null,
+   "start": 12.5,
+   "end": 14.6,
+   "frame0": 375,
+   "frames": 63,
+   "dur": 2.1,
+   "beats": [
+    "B07"
+   ],
+   "clip": "render/clips/S06.mp4",
+   "scene": "scenes/ep01/S06.js",
+   "events": [
+    {
+     "id": "tap-1",
+     "local": 0.95,
+     "local_frame": 29,
+     "picture": "Brody's thumb taps the screen (screen brightens for 2 frames)",
+     "sound": "phone tap"
+    },
+    {
+     "id": "tap-2",
+     "local": 1.17,
+     "local_frame": 35,
+     "picture": "second thumb tap",
+     "sound": "phone tap"
+    },
+    {
+     "id": "cha-ching",
+     "local": 1.27,
+     "local_frame": 38,
+     "picture": "the screen flashes brighter (order placed; the app card is an edit overlay)",
+     "sound": "app ding + cash-register cha-ching"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "shot": "S07",
+   "seg": null,
+   "start": 14.6,
+   "end": 16.6,
+   "frame0": 438,
+   "frames": 60,
+   "dur": 2.0,
+   "beats": [
+    "B08"
+   ],
+   "clip": "render/clips/S07.mp4",
+   "scene": "scenes/ep01/S07.js",
+   "events": [
+    {
+     "id": "clock-tick",
+     "local": 0.0,
+     "local_frame": 0,
+     "picture": "the corner clock flips to 3:00 AM (edit overlay)",
+     "sound": "one clock tick"
+    },
+    {
+     "id": "knock-4",
+     "local": 0.3,
+     "local_frame": 9,
+     "picture": "door jolts in its frame, dust drifts down, the strip light under the door flares",
+     "sound": "KNOCK (full, sub)"
+    },
+    {
+     "id": "knock-5",
+     "local": 0.85,
+     "local_frame": 26,
+     "picture": "door jolts, dust, strip flare",
+     "sound": "KNOCK (full, sub)"
+    },
+    {
+     "id": "knock-6",
+     "local": 1.95,
+     "local_frame": 58,
+     "picture": "door jolts, dust, strip flare (a beat late)",
+     "sound": "KNOCK (full, sub)"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "shot": "S08",
+   "seg": null,
+   "start": 16.6,
+   "end": 19.7,
+   "frame0": 498,
+   "frames": 93,
+   "dur": 3.1,
+   "beats": [
+    "B09",
+    "B10"
+   ],
+   "clip": "render/clips/S08.mp4",
+   "scene": "scenes/ep01/S08.js",
+   "events": [
+    {
+     "id": "coming",
+     "local": 0.067,
+     "local_frame": 2,
+     "picture": "Brody springs off the couch toward the door",
+     "sound": "\"Coming!\""
+    },
+    {
+     "id": "step-1",
+     "local": 0.35,
+     "local_frame": 10,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-2",
+     "local": 0.65,
+     "local_frame": 20,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-3",
+     "local": 0.95,
+     "local_frame": 28,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-4",
+     "local": 1.25,
+     "local_frame": 38,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-5",
+     "local": 1.55,
+     "local_frame": 46,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-6",
+     "local": 1.85,
+     "local_frame": 56,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-7",
+     "local": 2.15,
+     "local_frame": 64,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-8",
+     "local": 2.45,
+     "local_frame": 74,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "step-9",
+     "local": 2.75,
+     "local_frame": 82,
+     "picture": "one of Brody's running foot contacts (heavy footstep)",
+     "sound": "footstep"
+    },
+    {
+     "id": "rule2-stamp",
+     "local": 1.8,
+     "local_frame": 54,
+     "picture": "RULE 2: BROKEN stamp slams on (edit overlay, small screen shake)",
+     "sound": "stamp slam"
+    },
+    {
+     "id": "buzzer",
+     "local": 1.91,
+     "local_frame": 57,
+     "picture": "(edit only)",
+     "sound": "wrong-answer buzzer"
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "shot": "S01",
+   "seg": "b",
+   "start": 19.7,
+   "end": 20.8,
+   "frame0": 591,
+   "frames": 33,
+   "dur": 1.1,
+   "beats": [
+    "B11"
+   ],
+   "clip": "render/clips/S01b.mp4",
+   "scene": "scenes/ep01/S01.js",
+   "events": [
+    {
+     "id": "grab-knob",
+     "local": 0.21,
+     "local_frame": 6,
+     "picture": "Brody's hand slaps onto the knob and grips it",
+     "sound": "doorknob creak (same as the hook)"
+    },
+    {
+     "id": "deadbolt",
+     "local": 0.63,
+     "local_frame": 19,
+     "picture": "the deadbolt thumb-turn rattles as he yanks",
+     "sound": "deadbolt rattle"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "shot": "S09",
+   "seg": null,
+   "start": 20.8,
+   "end": 22.6,
+   "frame0": 624,
+   "frames": 54,
+   "dur": 1.8,
+   "beats": [
+    "B12"
+   ],
+   "clip": "render/clips/S09.mp4",
+   "scene": "scenes/ep01/S09.js",
+   "events": [
+    {
+     "id": "whoosh",
+     "local": 0.0,
+     "local_frame": 0,
+     "picture": "hard cut to the overhead: both boys are already falling flat onto the floor",
+     "sound": "whoosh"
+    },
+    {
+     "id": "thud",
+     "local": 0.15,
+     "local_frame": 4,
+     "picture": "both bodies hit the floor (small bounce, dust puff, camera shake)",
+     "sound": "heavy body thud"
+    }
+   ]
+  },
+  {
+   "id": "S09B",
+   "shot": "S09B",
+   "seg": null,
+   "start": 22.6,
+   "end": 23.2,
+   "frame0": 678,
+   "frames": 18,
+   "dur": 0.6,
+   "beats": [
+    "B12"
+   ],
+   "clip": "render/clips/S09B.mp4",
+   "scene": "scenes/ep01/S09B.js",
+   "events": [
+    {
+     "id": "sandal-1",
+     "local": 0.0,
+     "local_frame": 0,
+     "picture": "a sandal hits the floor and bounces",
+     "sound": "rubbery sandal bounce"
+    },
+    {
+     "id": "sandal-2",
+     "local": 0.22,
+     "local_frame": 7,
+     "picture": "the second sandal hits the floor and bounces",
+     "sound": "rubbery sandal bounce"
+    }
+   ]
+  },
+  {
+   "id": "S10a",
+   "shot": "S10",
+   "seg": "a",
+   "start": 23.2,
+   "end": 25.6,
+   "frame0": 696,
+   "frames": 72,
+   "dur": 2.4,
+   "beats": [
+    "B13"
+   ],
+   "clip": "render/clips/S10a.mp4",
+   "scene": "scenes/ep01/S10.js",
+   "events": [
+    {
+     "id": "flap-up-1",
+     "local": 0.06,
+     "local_frame": 2,
+     "picture": "the mail-slot flap lifts open (warm light spills through)",
+     "sound": "mail-slot squeak"
+    },
+    {
+     "id": "flap-down-1",
+     "local": 2.27,
+     "local_frame": 68,
+     "picture": "the flap drops shut",
+     "sound": "metal CLACK"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "shot": "S11",
+   "seg": null,
+   "start": 25.6,
+   "end": 27.7,
+   "frame0": 768,
+   "frames": 63,
+   "dur": 2.1,
+   "beats": [
+    "B14"
+   ],
+   "clip": "render/clips/S11.mp4",
+   "scene": "scenes/ep01/S11.js",
+   "events": [
+    {
+     "id": "bwomp",
+     "local": 2.06,
+     "local_frame": 62,
+     "picture": "Milo's deadpan look lands (head-turn to camera finishes)",
+     "sound": "tiny comedic bwomp"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "shot": "S12",
+   "seg": null,
+   "start": 27.7,
+   "end": 29.5,
+   "frame0": 831,
+   "frames": 54,
+   "dur": 1.8,
+   "beats": [
+    "B15"
+   ],
+   "clip": "render/clips/S12.mp4",
+   "scene": "scenes/ep01/S12.js",
+   "events": [
+    {
+     "id": "point",
+     "local": 0.79,
+     "local_frame": 24,
+     "picture": "Brody jabs a finger toward the front door",
+     "sound": "(none)"
+    }
+   ]
+  },
+  {
+   "id": "S10b",
+   "shot": "S10",
+   "seg": "b",
+   "start": 29.5,
+   "end": 31.5,
+   "frame0": 885,
+   "frames": 60,
+   "dur": 2.0,
+   "beats": [
+    "B16"
+   ],
+   "clip": "render/clips/S10b.mp4",
+   "scene": "scenes/ep01/S10.js",
+   "events": [
+    {
+     "id": "flap-up-2",
+     "local": 0.06,
+     "local_frame": 2,
+     "picture": "the mail-slot flap lifts open again",
+     "sound": "mail-slot squeak"
+    },
+    {
+     "id": "flap-down-2",
+     "local": 1.52,
+     "local_frame": 46,
+     "picture": "the flap drops shut",
+     "sound": "metal CLACK"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "shot": "S13",
+   "seg": null,
+   "start": 31.5,
+   "end": 33.3,
+   "frame0": 945,
+   "frames": 54,
+   "dur": 1.8,
+   "beats": [
+    "B17"
+   ],
+   "clip": "render/clips/S13.mp4",
+   "scene": "scenes/ep01/S13.js",
+   "events": [
+    {
+     "id": "record-scratch",
+     "local": 0.055,
+     "local_frame": 2,
+     "picture": "Brody freezes mid-motion",
+     "sound": "record scratch"
+    }
+   ]
+  },
+  {
+   "id": "S14a",
+   "shot": "S14",
+   "seg": "a",
+   "start": 33.3,
+   "end": 36.0,
+   "frame0": 999,
+   "frames": 81,
+   "dur": 2.7,
+   "beats": [
+    "B18"
+   ],
+   "clip": "render/clips/S14a.mp4",
+   "scene": "scenes/ep01/S14.js",
+   "events": [
+    {
+     "id": "floor-creak",
+     "local": 1.8,
+     "local_frame": 54,
+     "picture": "one shadow under the door shifts its weight",
+     "sound": "faint floorboard creak outside"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "shot": "S15",
+   "seg": null,
+   "start": 36.0,
+   "end": 38.7,
+   "frame0": 1080,
+   "frames": 81,
+   "dur": 2.7,
+   "beats": [
+    "B19",
+    "B20"
+   ],
+   "clip": "render/clips/S15.mp4",
+   "scene": "scenes/ep01/S15.js",
+   "events": [
+    {
+     "id": "knock-7",
+     "local": 0.0,
+     "local_frame": 0,
+     "picture": "the front door jolts, dust; the closet in the foreground stays open a crack",
+     "sound": "KNOCK (full, sub)"
+    },
+    {
+     "id": "knock-8",
+     "local": 0.55,
+     "local_frame": 16,
+     "picture": "the front door jolts, dust",
+     "sound": "KNOCK (full, sub)"
+    }
+   ]
+  },
+  {
+   "id": "S14b",
+   "shot": "S14",
+   "seg": "b",
+   "start": 38.7,
+   "end": 40.1,
+   "frame0": 1161,
+   "frames": 42,
+   "dur": 1.4,
+   "beats": [
+    "B21"
+   ],
+   "clip": "render/clips/S14b.mp4",
+   "scene": "scenes/ep01/S14.js",
+   "events": [
+    {
+     "id": "light-off",
+     "local": 0.83,
+     "local_frame": 25,
+     "picture": "the hallway light under the front door clicks OFF: the strip and both shadows vanish into black",
+     "sound": "light-switch click"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "shot": "S16",
+   "seg": null,
+   "start": 40.1,
+   "end": 41.9,
+   "frame0": 1203,
+   "frames": 54,
+   "dur": 1.8,
+   "beats": [
+    "B22"
+   ],
+   "clip": "render/clips/S16.mp4",
+   "scene": "scenes/ep01/S16.js",
+   "events": [
+    {
+     "id": "glint-1",
+     "local": 0.5,
+     "local_frame": 15,
+     "picture": "a tiny brass glint between the closet slats (shut closet), gone at 40.93",
+     "sound": "(none)"
+    },
+    {
+     "id": "womp",
+     "local": 0.9,
+     "local_frame": 27,
+     "picture": "(edit only)",
+     "sound": "low comedic womp"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "shot": "S17",
+   "seg": null,
+   "start": 41.9,
+   "end": 46.4,
+   "frame0": 1257,
+   "frames": 135,
+   "dur": 4.5,
+   "beats": [
+    "B23",
+    "B24"
+   ],
+   "clip": "render/clips/S17.mp4",
+   "scene": "scenes/ep01/S17.js",
+   "events": [
+    {
+     "id": "paper-starts",
+     "local": 0.55,
+     "local_frame": 17,
+     "picture": "the torn strip of paper starts sliding out from under the closet door, pushed by one long gray fingertip",
+     "sound": "slow paper scrape over wood (until paper-stops)"
+    },
+    {
+     "id": "paper-stops",
+     "local": 2.5,
+     "local_frame": 75,
+     "picture": "the paper stops; the fingertip withdraws into the black gap",
+     "sound": "scrape ends"
+    },
+    {
+     "id": "paper-flutter",
+     "local": 2.755,
+     "local_frame": 83,
+     "picture": "the paper strip settles with a small flutter",
+     "sound": "paper flutter"
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "shot": "S18",
+   "seg": null,
+   "start": 46.4,
+   "end": 48.7,
+   "frame0": 1392,
+   "frames": 69,
+   "dur": 2.3,
+   "beats": [
+    "B25"
+   ],
+   "clip": "render/clips/S18.mp4",
+   "scene": "scenes/ep01/S18.js",
+   "events": [
+    {
+     "id": "inside",
+     "local": 1.75,
+     "local_frame": 52,
+     "picture": "Milo's eyes widen; edit punch-zoom",
+     "sound": "whispered \"inside\""
+    },
+    {
+     "id": "hum-cut",
+     "local": 2.1,
+     "local_frame": 63,
+     "picture": "(sound only: the fridge hum cuts out)",
+     "sound": "fridge hum stops dead"
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "shot": "S19",
+   "seg": null,
+   "start": 48.7,
+   "end": 51.9,
+   "frame0": 1461,
+   "frames": 96,
+   "dur": 3.2,
+   "beats": [
+    "B26",
+    "B27"
+   ],
+   "clip": "render/clips/S19.mp4",
+   "scene": "scenes/ep01/S19.js",
+   "events": [
+    {
+     "id": "closet-knock",
+     "local": 1.0,
+     "local_frame": 30,
+     "picture": "the shut closet door jolts hard in its frame, slats rattle, dust falls (from INSIDE the closet)",
+     "sound": "THE closet knock: huge, dry, close, slat rattle, sub drop"
+    },
+    {
+     "id": "glint-2",
+     "local": 1.7,
+     "local_frame": 51,
+     "picture": "a round brass glint appears high between two slats (at the height of something very tall)",
+     "sound": "tiny brass tick"
+    },
+    {
+     "id": "glint-blink",
+     "local": 2.6,
+     "local_frame": 78,
+     "picture": "the glint blinks once (3-frame dip)",
+     "sound": "(none)"
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "shot": "S20",
+   "seg": null,
+   "start": 51.9,
+   "end": 54.0,
+   "frame0": 1557,
+   "frames": 63,
+   "dur": 2.1,
+   "beats": [
+    "B28"
+   ],
+   "clip": "render/clips/S20.mp4",
+   "scene": "scenes/ep01/S20.js",
+   "events": [
+    {
+     "id": "knob-creak-2",
+     "local": 1.31,
+     "local_frame": 39,
+     "picture": "Brody's hand is slowly turning the closet knob; Milo lunges/reaches to stop him",
+     "sound": "slow knob creak"
+    }
+   ]
+  },
+  {
+   "id": "FREEZE",
+   "shot": "S20",
+   "start": 54.0,
+   "end": 58.5,
+   "frozen": true,
+   "note": "freeze of the last frame of the S20 clip, made in the edit"
+  }
+ ],
+ "events": [
+  {
+   "id": "knock-1",
+   "t": 0.0,
+   "segment": "S01a",
+   "picture": "the front door shudders faintly in its frame (a knock from outside); Brody's hand tenses on the knob",
+   "sound": "KNOCK 1 (quiet, ducked under the narrator)",
+   "local": 0.0,
+   "local_frame": 0
+  },
+  {
+   "id": "knob-turn",
+   "t": 0.1,
+   "segment": "S01a",
+   "picture": "the knob starts turning, slowly, through the whole segment (about a quarter turn by 1.45)",
+   "sound": "slow doorknob creak",
+   "local": 0.1,
+   "local_frame": 3
+  },
+  {
+   "id": "knock-2",
+   "t": 0.5,
+   "segment": "S01a",
+   "picture": "second faint shudder of the door",
+   "sound": "KNOCK 2 (quiet)",
+   "local": 0.5,
+   "local_frame": 15
+  },
+  {
+   "id": "knock-3",
+   "t": 1.45,
+   "segment": "S02",
+   "picture": "the late third knock lands ON the cut to S02: the door behind Milo jolts, Milo flinches",
+   "sound": "KNOCK 3, full level, sub-bass thump",
+   "local": 0.0,
+   "local_frame": 0
+  },
+  {
+   "id": "flashlight-on",
+   "t": 3.51,
+   "segment": "S03",
+   "picture": "Milo switches on his phone's flashlight: a cold white beam appears",
+   "sound": "flashlight click",
+   "local": 0.31,
+   "local_frame": 9
+  },
+  {
+   "id": "rip",
+   "t": 8.85,
+   "segment": "S04",
+   "picture": "snap punch-in on the torn edge of the note (done in the edit); the torn corner flutters",
+   "sound": "sharp paper rip + low \"dun\"",
+   "local": 3.25,
+   "local_frame": 98
+  },
+  {
+   "id": "slide-whistle",
+   "t": 11.95,
+   "segment": "S05",
+   "picture": "Brody slumps lower into the couch, grinning at his phone, through the slide-whistle (about 0.6 s)",
+   "sound": "cartoon slide-whistle down",
+   "local": 2.15,
+   "local_frame": 64
+  },
+  {
+   "id": "tap-1",
+   "t": 13.45,
+   "segment": "S06",
+   "picture": "Brody's thumb taps the screen (screen brightens for 2 frames)",
+   "sound": "phone tap",
+   "local": 0.95,
+   "local_frame": 29
+  },
+  {
+   "id": "tap-2",
+   "t": 13.67,
+   "segment": "S06",
+   "picture": "second thumb tap",
+   "sound": "phone tap",
+   "local": 1.17,
+   "local_frame": 35
+  },
+  {
+   "id": "cha-ching",
+   "t": 13.77,
+   "segment": "S06",
+   "picture": "the screen flashes brighter (order placed; the app card is an edit overlay)",
+   "sound": "app ding + cash-register cha-ching",
+   "local": 1.27,
+   "local_frame": 38
+  },
+  {
+   "id": "clock-tick",
+   "t": 14.6,
+   "segment": "S07",
+   "picture": "the corner clock flips to 3:00 AM (edit overlay)",
+   "sound": "one clock tick",
+   "local": 0.0,
+   "local_frame": 0
+  },
+  {
+   "id": "knock-4",
+   "t": 14.9,
+   "segment": "S07",
+   "picture": "door jolts in its frame, dust drifts down, the strip light under the door flares",
+   "sound": "KNOCK (full, sub)",
+   "local": 0.3,
+   "local_frame": 9
+  },
+  {
+   "id": "knock-5",
+   "t": 15.45,
+   "segment": "S07",
+   "picture": "door jolts, dust, strip flare",
+   "sound": "KNOCK (full, sub)",
+   "local": 0.85,
+   "local_frame": 26
+  },
+  {
+   "id": "knock-6",
+   "t": 16.55,
+   "segment": "S07",
+   "picture": "door jolts, dust, strip flare (a beat late)",
+   "sound": "KNOCK (full, sub)",
+   "local": 1.95,
+   "local_frame": 58
+  },
+  {
+   "id": "coming",
+   "t": 16.667,
+   "segment": "S08",
+   "picture": "Brody springs off the couch toward the door",
+   "sound": "\"Coming!\"",
+   "local": 0.067,
+   "local_frame": 2
+  },
+  {
+   "id": "step-1",
+   "t": 16.95,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 0.35,
+   "local_frame": 10
+  },
+  {
+   "id": "step-2",
+   "t": 17.25,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 0.65,
+   "local_frame": 20
+  },
+  {
+   "id": "step-3",
+   "t": 17.55,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 0.95,
+   "local_frame": 28
+  },
+  {
+   "id": "step-4",
+   "t": 17.85,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 1.25,
+   "local_frame": 38
+  },
+  {
+   "id": "step-5",
+   "t": 18.15,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 1.55,
+   "local_frame": 46
+  },
+  {
+   "id": "step-6",
+   "t": 18.45,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 1.85,
+   "local_frame": 56
+  },
+  {
+   "id": "step-7",
+   "t": 18.75,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 2.15,
+   "local_frame": 64
+  },
+  {
+   "id": "step-8",
+   "t": 19.05,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 2.45,
+   "local_frame": 74
+  },
+  {
+   "id": "step-9",
+   "t": 19.35,
+   "segment": "S08",
+   "picture": "one of Brody's running foot contacts (heavy footstep)",
+   "sound": "footstep",
+   "local": 2.75,
+   "local_frame": 82
+  },
+  {
+   "id": "rule2-stamp",
+   "t": 18.4,
+   "segment": "S08",
+   "picture": "RULE 2: BROKEN stamp slams on (edit overlay, small screen shake)",
+   "sound": "stamp slam",
+   "local": 1.8,
+   "local_frame": 54
+  },
+  {
+   "id": "buzzer",
+   "t": 18.51,
+   "segment": "S08",
+   "picture": "(edit only)",
+   "sound": "wrong-answer buzzer",
+   "local": 1.91,
+   "local_frame": 57
+  },
+  {
+   "id": "grab-knob",
+   "t": 19.91,
+   "segment": "S01b",
+   "picture": "Brody's hand slaps onto the knob and grips it",
+   "sound": "doorknob creak (same as the hook)",
+   "local": 0.21,
+   "local_frame": 6
+  },
+  {
+   "id": "deadbolt",
+   "t": 20.33,
+   "segment": "S01b",
+   "picture": "the deadbolt thumb-turn rattles as he yanks",
+   "sound": "deadbolt rattle",
+   "local": 0.63,
+   "local_frame": 19
+  },
+  {
+   "id": "whoosh",
+   "t": 20.8,
+   "segment": "S09",
+   "picture": "hard cut to the overhead: both boys are already falling flat onto the floor",
+   "sound": "whoosh",
+   "local": 0.0,
+   "local_frame": 0
+  },
+  {
+   "id": "thud",
+   "t": 20.95,
+   "segment": "S09",
+   "picture": "both bodies hit the floor (small bounce, dust puff, camera shake)",
+   "sound": "heavy body thud",
+   "local": 0.15,
+   "local_frame": 4
+  },
+  {
+   "id": "sandal-1",
+   "t": 22.6,
+   "segment": "S09B",
+   "picture": "a sandal hits the floor and bounces",
+   "sound": "rubbery sandal bounce",
+   "local": 0.0,
+   "local_frame": 0
+  },
+  {
+   "id": "sandal-2",
+   "t": 22.82,
+   "segment": "S09B",
+   "picture": "the second sandal hits the floor and bounces",
+   "sound": "rubbery sandal bounce",
+   "local": 0.22,
+   "local_frame": 7
+  },
+  {
+   "id": "flap-up-1",
+   "t": 23.26,
+   "segment": "S10a",
+   "picture": "the mail-slot flap lifts open (warm light spills through)",
+   "sound": "mail-slot squeak",
+   "local": 0.06,
+   "local_frame": 2
+  },
+  {
+   "id": "flap-down-1",
+   "t": 25.47,
+   "segment": "S10a",
+   "picture": "the flap drops shut",
+   "sound": "metal CLACK",
+   "local": 2.27,
+   "local_frame": 68
+  },
+  {
+   "id": "bwomp",
+   "t": 27.66,
+   "segment": "S11",
+   "picture": "Milo's deadpan look lands (head-turn to camera finishes)",
+   "sound": "tiny comedic bwomp",
+   "local": 2.06,
+   "local_frame": 62
+  },
+  {
+   "id": "point",
+   "t": 28.49,
+   "segment": "S12",
+   "picture": "Brody jabs a finger toward the front door",
+   "sound": "(none)",
+   "local": 0.79,
+   "local_frame": 24
+  },
+  {
+   "id": "flap-up-2",
+   "t": 29.56,
+   "segment": "S10b",
+   "picture": "the mail-slot flap lifts open again",
+   "sound": "mail-slot squeak",
+   "local": 0.06,
+   "local_frame": 2
+  },
+  {
+   "id": "flap-down-2",
+   "t": 31.02,
+   "segment": "S10b",
+   "picture": "the flap drops shut",
+   "sound": "metal CLACK",
+   "local": 1.52,
+   "local_frame": 46
+  },
+  {
+   "id": "record-scratch",
+   "t": 31.555,
+   "segment": "S13",
+   "picture": "Brody freezes mid-motion",
+   "sound": "record scratch",
+   "local": 0.055,
+   "local_frame": 2
+  },
+  {
+   "id": "floor-creak",
+   "t": 35.1,
+   "segment": "S14a",
+   "picture": "one shadow under the door shifts its weight",
+   "sound": "faint floorboard creak outside",
+   "local": 1.8,
+   "local_frame": 54
+  },
+  {
+   "id": "knock-7",
+   "t": 36.0,
+   "segment": "S15",
+   "picture": "the front door jolts, dust; the closet in the foreground stays open a crack",
+   "sound": "KNOCK (full, sub)",
+   "local": 0.0,
+   "local_frame": 0
+  },
+  {
+   "id": "knock-8",
+   "t": 36.55,
+   "segment": "S15",
+   "picture": "the front door jolts, dust",
+   "sound": "KNOCK (full, sub)",
+   "local": 0.55,
+   "local_frame": 16
+  },
+  {
+   "id": "light-off",
+   "t": 39.53,
+   "segment": "S14b",
+   "picture": "the hallway light under the front door clicks OFF: the strip and both shadows vanish into black",
+   "sound": "light-switch click",
+   "local": 0.83,
+   "local_frame": 25
+  },
+  {
+   "id": "glint-1",
+   "t": 40.6,
+   "segment": "S16",
+   "picture": "a tiny brass glint between the closet slats (shut closet), gone at 40.93",
+   "sound": "(none)",
+   "local": 0.5,
+   "local_frame": 15
+  },
+  {
+   "id": "womp",
+   "t": 41.0,
+   "segment": "S16",
+   "picture": "(edit only)",
+   "sound": "low comedic womp",
+   "local": 0.9,
+   "local_frame": 27
+  },
+  {
+   "id": "paper-starts",
+   "t": 42.45,
+   "segment": "S17",
+   "picture": "the torn strip of paper starts sliding out from under the closet door, pushed by one long gray fingertip",
+   "sound": "slow paper scrape over wood (until paper-stops)",
+   "local": 0.55,
+   "local_frame": 17
+  },
+  {
+   "id": "paper-stops",
+   "t": 44.4,
+   "segment": "S17",
+   "picture": "the paper stops; the fingertip withdraws into the black gap",
+   "sound": "scrape ends",
+   "local": 2.5,
+   "local_frame": 75
+  },
+  {
+   "id": "paper-flutter",
+   "t": 44.655,
+   "segment": "S17",
+   "picture": "the paper strip settles with a small flutter",
+   "sound": "paper flutter",
+   "local": 2.755,
+   "local_frame": 83
+  },
+  {
+   "id": "inside",
+   "t": 48.15,
+   "segment": "S18",
+   "picture": "Milo's eyes widen; edit punch-zoom",
+   "sound": "whispered \"inside\"",
+   "local": 1.75,
+   "local_frame": 52
+  },
+  {
+   "id": "hum-cut",
+   "t": 48.5,
+   "segment": "S18",
+   "picture": "(sound only: the fridge hum cuts out)",
+   "sound": "fridge hum stops dead",
+   "local": 2.1,
+   "local_frame": 63
+  },
+  {
+   "id": "closet-knock",
+   "t": 49.7,
+   "segment": "S19",
+   "picture": "the shut closet door jolts hard in its frame, slats rattle, dust falls (from INSIDE the closet)",
+   "sound": "THE closet knock: huge, dry, close, slat rattle, sub drop",
+   "local": 1.0,
+   "local_frame": 30
+  },
+  {
+   "id": "glint-2",
+   "t": 50.4,
+   "segment": "S19",
+   "picture": "a round brass glint appears high between two slats (at the height of something very tall)",
+   "sound": "tiny brass tick",
+   "local": 1.7,
+   "local_frame": 51
+  },
+  {
+   "id": "glint-blink",
+   "t": 51.3,
+   "segment": "S19",
+   "picture": "the glint blinks once (3-frame dip)",
+   "sound": "(none)",
+   "local": 2.6,
+   "local_frame": 78
+  },
+  {
+   "id": "knob-creak-2",
+   "t": 53.21,
+   "segment": "S20",
+   "picture": "Brody's hand is slowly turning the closet knob; Milo lunges/reaches to stop him",
+   "sound": "slow knob creak",
+   "local": 1.31,
+   "local_frame": 39
+  },
+  {
+   "id": "freeze",
+   "t": 54.0,
+   "segment": "FREEZE",
+   "picture": "FREEZE on the S20 clip's last frame (knob half-turned, glint between the slats); red flash in the edit",
+   "sound": "string screech + deep boom"
+  }
+ ]
+}

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build a narrated, captioned ANIMATIC (rough cut) of an episode from its storyboard frames.
+"""Build a narrated, captioned episode: the ANIMATIC from storyboard stills, or (with --clips) the FINAL video from the
+animated 3D clips listed in edit/timeline.json.
 
-    tools/animatic/.venv/bin/python tools/animatic/make_animatic.py series/dont-open-the-door/ep01 [--narrator am_liam]
+    tools/animatic/.venv/bin/python tools/animatic/make_animatic.py series/dont-open-the-door/ep01            # animatic
+    tools/animatic/.venv/bin/python tools/animatic/make_animatic.py series/dont-open-the-door/ep01 --clips    # final
 
-Inputs (in the episode folder): beats.json, storyboard/<SHOT>.png (+ optional <SHOT>-end.png).
-Output: storyboard/animatic.mp4 (1080x1920, 30 fps, AAC) and storyboard/animatic-voices.wav.
+Inputs (in the episode folder): beats.json, storyboard/<SHOT>.png (+ optional <SHOT>-end.png); with --clips,
+edit/timeline.json and the rendered clips it lists (render/clips/<SEG>.mp4).
+Output: storyboard/animatic.mp4, or with --clips final/<episode>.mp4 (1080x1920, 30 fps, AAC) + final/mix.wav.
 
 The voices are Kokoro TTS (open weights, Apache-2.0) as stand-ins for the final ElevenLabs cast; the music and
 sound effects are synthesized placeholders. Captions and overlays follow SCRIPT.md sections 3-4.
@@ -235,6 +238,7 @@ def main():
     ap.add_argument('episode_dir')
     ap.add_argument('--narrator', default=None, help='Kokoro voice for the narrator, e.g. am_puck')
     ap.add_argument('--out', default=None)
+    ap.add_argument('--clips', action='store_true', help='build the final video from the rendered clips in edit/timeline.json')
     a = ap.parse_args()
     ep = Path(a.episode_dir)
     data = json.loads((ep / 'beats.json').read_text())
@@ -276,6 +280,10 @@ def main():
         sf.write(lines_dir / f"{b['id']}_{spk}.wav", x, SR)
         spoken.append((b, t0, t0 + len(x) / SR, spk))
         print(f"{b['id']} {spk:10s} {voice} x{speed:.2f} {len(x) / SR:.2f}s / {b['end'] - b['start']:.2f}s")
+
+    (lines_dir / 'manifest.json').write_text(json.dumps([  # where every line sits on the timeline (align_words.py reads this)
+        {'beat': b['id'], 'speaker': spk, 'file': f"{b['id']}_{spk}.wav", 't0': round(t0, 4), 't1': round(t1, 4), 'text': b['narration']}
+        for b, t0, t1, spk in spoken], indent=1))
 
     # ------------------------------------------------ sound design (synth placeholders, SCRIPT.md section 6)
     for t, lvl, sub in [(0.0, 0.3, False), (0.5, 0.3, False), (1.45, 1.0, True), (14.9, 1.0, True), (15.45, 1.0, True),
@@ -324,7 +332,10 @@ def main():
     mix.add('music', 51.9, tr2.astype(np.float32))
 
     audio = mix.render()[: int(total * SR)]
-    wav = sb / 'animatic-audio.wav'
+    final_dir = ep / 'final'
+    if a.clips:
+        final_dir.mkdir(exist_ok=True)
+    wav = (final_dir / 'mix.wav') if a.clips else (sb / 'animatic-audio.wav')
     sf.write(wav, audio, SR)
     sf.write(ep / 'audio' / 'voice-track.wav', mix.voice[: int(total * SR)], SR)  # all voices placed on the timeline
 
@@ -402,9 +413,49 @@ def main():
 
     panels = {k: rules_panel(*k) for k in [(False, False), (True, False), (False, True)]}
 
-    out = Path(a.out) if a.out else sb / 'animatic.mp4'
+    # ------------------------------------------------ rendered clips (--clips): one decoder per timeline segment
+    clip_segs, readers, freeze_cache = {}, {}, {}
+    if a.clips:
+        tl = json.loads((ep / 'edit' / 'timeline.json').read_text())
+        clip_segs = {round(s_['start'], 3): s_ for s_ in tl['segments']}
+        FREEZE_FOCUS = tuple(tl.get('freeze_focus', (0.5, 0.55)))
+
+    class ClipReader:
+        def __init__(self, path, frames):
+            if not Path(path).exists():
+                raise SystemExit(f'missing clip {path}: render it with tools/storyboard/animate.js (see edit/timeline.json)')
+            self.p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', str(path), '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                                       '-s', f'{W}x{H}', '-'], stdout=subprocess.PIPE)
+            self.last, self.n, self.want = None, 0, frames
+
+        def next(self):
+            buf = self.p.stdout.read(W * H * 3)
+            if len(buf) == W * H * 3:
+                self.last = Image.frombytes('RGB', (W, H), buf); self.n += 1
+            elif self.last is None:
+                raise SystemExit('empty clip')
+            return self.last
+
+    def clip_frame(seg):
+        key = round(seg['start'], 3)
+        if key not in readers:
+            cs = clip_segs[key]
+            readers[key] = ClipReader(ep / cs['clip'], cs['frames'])
+        return readers[key].next()
+
+    def freeze_frame():  # the last frame of the clip that plays right before the freeze
+        if 'img' not in freeze_cache:
+            prev = max((s_ for s_ in clip_segs.values() if not s_.get('frozen')), key=lambda s_: s_['start'])
+            p = subprocess.run(['ffmpeg', '-loglevel', 'error', '-sseof', '-0.2', '-i', str(ep / prev['clip']), '-f', 'rawvideo',
+                                '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-'], capture_output=True, check=True).stdout
+            freeze_cache['img'] = Image.frombytes('RGB', (W, H), p[-W * H * 3:])
+        return freeze_cache['img']
+
+    slug = re.sub(r'[^a-z0-9]+', '-', str(data.get('series', 'episode')).lower().replace("'", '')).strip('-') + f"-ep{int(data.get('episode', 1)):02d}"
+    out = Path(a.out) if a.out else ((final_dir / f'{slug}.mp4') if a.clips else sb / 'animatic.mp4')
     proc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                             '-i', '-', '-i', str(wav), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+                             '-i', '-', '-i', str(wav), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '11M', '-bufsize', '22M',
+                             '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
                              '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)
     nframes = int(round(total * FPS))
     for fi in range(nframes):
@@ -412,9 +463,16 @@ def main():
         seg = next(s for s in segs if s['start'] - 1e-6 <= t < s['end'] + 1e-6)
         p = (t - seg['start']) / max(1e-6, seg['end'] - seg['start'])
         if seg['frozen']:  # freeze on S20's last frame
-            base = frame_img(seg['shot'], 'end') or frame_img(seg['shot'], 'start')
+            base = freeze_frame() if a.clips else (frame_img(seg['shot'], 'end') or frame_img(seg['shot'], 'start'))
             zoom = 1.0 + 0.2 * ease((t - 54.0) / 0.6)
-            focus = (0.5, 0.55)
+            focus = FREEZE_FOCUS if a.clips else (0.5, 0.55)
+        elif a.clips:  # real motion comes from the clip; only the edit's snap punch-ins are added here
+            base = clip_frame(seg)
+            zoom, focus = 1.0, (0.5, 0.5)
+            if 8.3 <= t < 9.8:  # snap punch-in onto the torn edge of the note
+                zoom, focus = 1.25, (0.5, 0.68)
+            if 48.4 <= t < 48.7:
+                zoom = 1.08
         else:
             a0 = frame_img(seg['shot'], 'start')
             a1 = frame_img(seg['shot'], 'end')

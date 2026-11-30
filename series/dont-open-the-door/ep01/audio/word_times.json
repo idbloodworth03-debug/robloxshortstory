@@ -1,0 +1,1360 @@
+{
+ "lines": [
+  {
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "file": "B01_NARRATOR.wav",
+   "t0": 0.03,
+   "t1": 1.3875,
+   "text": "It's using my mom's voice.",
+   "heard": "I IT'S USING MY MAM'S VOICE",
+   "match": 0.8,
+   "words": [
+    {
+     "w": "It's",
+     "start": 0.108,
+     "end": 0.236,
+     "heard": "IT'S"
+    },
+    {
+     "w": "using",
+     "start": 0.236,
+     "end": 0.39,
+     "heard": "USING"
+    },
+    {
+     "w": "my",
+     "start": 0.39,
+     "end": 0.617,
+     "heard": "MY"
+    },
+    {
+     "w": "mom's",
+     "start": 0.617,
+     "end": 1.07,
+     "heard": null
+    },
+    {
+     "w": "voice.",
+     "start": 1.07,
+     "end": 1.387,
+     "heard": "VOICE"
+    }
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "file": "B02_NARRATOR.wav",
+   "t0": 1.48,
+   "t1": 3.1448,
+   "text": "My mom lives four hours away.",
+   "heard": "MY MOM LIVES FOUR HOURS AWAY",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "My",
+     "start": 1.497,
+     "end": 1.577,
+     "heard": "MY"
+    },
+    {
+     "w": "mom",
+     "start": 1.56,
+     "end": 1.84,
+     "heard": "MOM"
+    },
+    {
+     "w": "lives",
+     "start": 1.84,
+     "end": 2.24,
+     "heard": "LIVES"
+    },
+    {
+     "w": "four",
+     "start": 2.24,
+     "end": 2.48,
+     "heard": "FOUR"
+    },
+    {
+     "w": "hours",
+     "start": 2.48,
+     "end": 2.88,
+     "heard": "HOURS"
+    },
+    {
+     "w": "away.",
+     "start": 2.88,
+     "end": 3.145,
+     "heard": "AWAY"
+    }
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "file": "B03_NARRATOR.wav",
+   "t0": 3.23,
+   "t1": 5.4882,
+   "text": "The last tenant left rules. Then he vanished.",
+   "heard": "THEN THE LAST TENANT LEFT RULES THEN HE VANISHED",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 3.26,
+     "end": 3.371,
+     "heard": "THE"
+    },
+    {
+     "w": "last",
+     "start": 3.371,
+     "end": 3.51,
+     "heard": "LAST"
+    },
+    {
+     "w": "tenant",
+     "start": 3.51,
+     "end": 3.87,
+     "heard": "TENANT"
+    },
+    {
+     "w": "left",
+     "start": 3.87,
+     "end": 4.11,
+     "heard": "LEFT"
+    },
+    {
+     "w": "rules.",
+     "start": 4.11,
+     "end": 4.63,
+     "heard": "RULES"
+    },
+    {
+     "w": "Then",
+     "start": 4.63,
+     "end": 4.79,
+     "heard": "THEN"
+    },
+    {
+     "w": "he",
+     "start": 4.79,
+     "end": 4.95,
+     "heard": "HE"
+    },
+    {
+     "w": "vanished.",
+     "start": 4.95,
+     "end": 5.488,
+     "heard": "VANISHED"
+    }
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "file": "B04_NARRATOR.wav",
+   "t0": 5.63,
+   "t1": 8.2273,
+   "text": "Rule two. If it knocks three times, never answer.",
+   "heard": "NO RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 5.653,
+     "end": 5.83,
+     "heard": "RULE"
+    },
+    {
+     "w": "two.",
+     "start": 5.83,
+     "end": 6.11,
+     "heard": "TWO"
+    },
+    {
+     "w": "If",
+     "start": 6.11,
+     "end": 6.31,
+     "heard": "IF"
+    },
+    {
+     "w": "it",
+     "start": 6.31,
+     "end": 6.47,
+     "heard": "IT"
+    },
+    {
+     "w": "knocks",
+     "start": 6.47,
+     "end": 6.83,
+     "heard": "KNOCKS"
+    },
+    {
+     "w": "three",
+     "start": 6.83,
+     "end": 7.11,
+     "heard": "THREE"
+    },
+    {
+     "w": "times,",
+     "start": 7.11,
+     "end": 7.51,
+     "heard": "TIMES"
+    },
+    {
+     "w": "never",
+     "start": 7.51,
+     "end": 7.87,
+     "heard": "NEVER"
+    },
+    {
+     "w": "answer.",
+     "start": 7.87,
+     "end": 8.227,
+     "heard": "ANSWER"
+    }
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "file": "B05_NARRATOR.wav",
+   "t0": 8.33,
+   "t1": 9.6832,
+   "text": "Rule eight? Ripped in half.",
+   "heard": "THREE RULE EIGHT RIPPED IN HALF AND",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 8.349,
+     "end": 8.53,
+     "heard": "RULE"
+    },
+    {
+     "w": "eight?",
+     "start": 8.53,
+     "end": 8.85,
+     "heard": "EIGHT"
+    },
+    {
+     "w": "Ripped",
+     "start": 8.85,
+     "end": 9.17,
+     "heard": "RIPPED"
+    },
+    {
+     "w": "in",
+     "start": 9.17,
+     "end": 9.33,
+     "heard": "IN"
+    },
+    {
+     "w": "half.",
+     "start": 9.33,
+     "end": 9.683,
+     "heard": "HALF"
+    }
+   ]
+  },
+  {
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "file": "B06_NARRATOR.wav",
+   "t0": 9.83,
+   "t1": 12.4219,
+   "text": "My roommate Brody doesn't read rules. He reads menus.",
+   "heard": "WELL I RUM IT BRODIE DOESN'T READ RULES HE READS MENUS",
+   "match": 0.78,
+   "words": [
+    {
+     "w": "My",
+     "start": 9.859,
+     "end": 9.941,
+     "heard": null
+    },
+    {
+     "w": "roommate",
+     "start": 9.941,
+     "end": 10.19,
+     "heard": null
+    },
+    {
+     "w": "Brody",
+     "start": 10.19,
+     "end": 10.55,
+     "heard": "BRODIE"
+    },
+    {
+     "w": "doesn't",
+     "start": 10.55,
+     "end": 10.79,
+     "heard": "DOESN'T"
+    },
+    {
+     "w": "read",
+     "start": 10.79,
+     "end": 11.03,
+     "heard": "READ"
+    },
+    {
+     "w": "rules.",
+     "start": 11.03,
+     "end": 11.39,
+     "heard": "RULES"
+    },
+    {
+     "w": "He",
+     "start": 11.39,
+     "end": 11.55,
+     "heard": "HE"
+    },
+    {
+     "w": "reads",
+     "start": 11.55,
+     "end": 11.95,
+     "heard": "READS"
+    },
+    {
+     "w": "menus.",
+     "start": 11.95,
+     "end": 12.422,
+     "heard": "MENUS"
+    }
+   ]
+  },
+  {
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "file": "B07_NARRATOR.wav",
+   "t0": 12.53,
+   "t1": 14.5332,
+   "text": "At two fifty-nine, he orders forty nuggets.",
+   "heard": "AT TWO FIFTY NINE HE ORDERS FORTY NUGGETS",
+   "match": 0.86,
+   "words": [
+    {
+     "w": "At",
+     "start": 12.552,
+     "end": 12.669,
+     "heard": "AT"
+    },
+    {
+     "w": "two",
+     "start": 12.669,
+     "end": 12.824,
+     "heard": "TWO"
+    },
+    {
+     "w": "fifty-nine,",
+     "start": 12.824,
+     "end": 13.29,
+     "heard": null
+    },
+    {
+     "w": "he",
+     "start": 13.29,
+     "end": 13.45,
+     "heard": "HE"
+    },
+    {
+     "w": "orders",
+     "start": 13.45,
+     "end": 13.77,
+     "heard": "ORDERS"
+    },
+    {
+     "w": "forty",
+     "start": 13.77,
+     "end": 14.05,
+     "heard": "FORTY"
+    },
+    {
+     "w": "nuggets.",
+     "start": 14.05,
+     "end": 14.533,
+     "heard": "NUGGETS"
+    }
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "BRODY",
+   "file": "B09_BRODY.wav",
+   "t0": 16.63,
+   "t1": 17.9497,
+   "text": "Coming! Bro, that's my nuggets!",
+   "heard": "I MING BROUGH THAT'S MY NUGGETS",
+   "match": 0.6,
+   "words": [
+    {
+     "w": "Coming!",
+     "start": 16.667,
+     "end": 16.915,
+     "heard": null
+    },
+    {
+     "w": "Bro,",
+     "start": 16.915,
+     "end": 17.07,
+     "heard": null
+    },
+    {
+     "w": "that's",
+     "start": 17.07,
+     "end": 17.31,
+     "heard": "THAT'S"
+    },
+    {
+     "w": "my",
+     "start": 17.31,
+     "end": 17.43,
+     "heard": "MY"
+    },
+    {
+     "w": "nuggets!",
+     "start": 17.43,
+     "end": 17.95,
+     "heard": "NUGGETS"
+    }
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "NARRATOR",
+   "file": "B10_NARRATOR.wav",
+   "t0": 18.03,
+   "t1": 19.6398,
+   "text": "Rule two. Broken in one second.",
+   "heard": "SEVEN RULE TWO BROKEN IN ONE SECOND",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 18.049,
+     "end": 18.23,
+     "heard": "RULE"
+    },
+    {
+     "w": "two.",
+     "start": 18.23,
+     "end": 18.51,
+     "heard": "TWO"
+    },
+    {
+     "w": "Broken",
+     "start": 18.51,
+     "end": 18.91,
+     "heard": "BROKEN"
+    },
+    {
+     "w": "in",
+     "start": 18.91,
+     "end": 19.03,
+     "heard": "IN"
+    },
+    {
+     "w": "one",
+     "start": 19.03,
+     "end": 19.23,
+     "heard": "ONE"
+    },
+    {
+     "w": "second.",
+     "start": 19.23,
+     "end": 19.64,
+     "heard": "SECOND"
+    }
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "file": "B11_NARRATOR.wav",
+   "t0": 19.73,
+   "t1": 20.7465,
+   "text": "He grabs the knob.",
+   "heard": "HE GRABS THE KNOB SAYS",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "He",
+     "start": 19.761,
+     "end": 19.91,
+     "heard": "HE"
+    },
+    {
+     "w": "grabs",
+     "start": 19.91,
+     "end": 20.21,
+     "heard": "GRABS"
+    },
+    {
+     "w": "the",
+     "start": 20.21,
+     "end": 20.33,
+     "heard": "THE"
+    },
+    {
+     "w": "knob.",
+     "start": 20.33,
+     "end": 20.747,
+     "heard": "KNOB"
+    }
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "NARRATOR",
+   "file": "B12_NARRATOR.wav",
+   "t0": 20.83,
+   "t1": 22.4615,
+   "text": "I tackle him like he owes me money.",
+   "heard": "I TACKLE HIM LIKE HE OWES ME MONEY",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "I",
+     "start": 20.853,
+     "end": 20.937,
+     "heard": "I"
+    },
+    {
+     "w": "tackle",
+     "start": 20.937,
+     "end": 21.23,
+     "heard": "TACKLE"
+    },
+    {
+     "w": "him",
+     "start": 21.23,
+     "end": 21.35,
+     "heard": "HIM"
+    },
+    {
+     "w": "like",
+     "start": 21.35,
+     "end": 21.55,
+     "heard": "LIKE"
+    },
+    {
+     "w": "he",
+     "start": 21.55,
+     "end": 21.67,
+     "heard": "HE"
+    },
+    {
+     "w": "owes",
+     "start": 21.67,
+     "end": 21.99,
+     "heard": "OWES"
+    },
+    {
+     "w": "me",
+     "start": 21.99,
+     "end": 22.15,
+     "heard": "ME"
+    },
+    {
+     "w": "money.",
+     "start": 22.15,
+     "end": 22.462,
+     "heard": "MONEY"
+    }
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "DOOR-MOM",
+   "file": "B13_DOOR-MOM.wav",
+   "t0": 23.23,
+   "t1": 25.6748,
+   "text": "Milo, sweetie, it's Mom. Open the door.",
+   "heard": "MYLO SWEDY ITS MA OPEN THE DOOR AND SAID",
+   "match": 0.57,
+   "words": [
+    {
+     "w": "Milo,",
+     "start": 23.244,
+     "end": 23.596,
+     "heard": "MYLO"
+    },
+    {
+     "w": "sweetie,",
+     "start": 23.596,
+     "end": 24.124,
+     "heard": null
+    },
+    {
+     "w": "it's",
+     "start": 24.124,
+     "end": 24.417,
+     "heard": null
+    },
+    {
+     "w": "Mom.",
+     "start": 24.417,
+     "end": 24.71,
+     "heard": null
+    },
+    {
+     "w": "Open",
+     "start": 24.71,
+     "end": 25.03,
+     "heard": "OPEN"
+    },
+    {
+     "w": "the",
+     "start": 25.03,
+     "end": 25.19,
+     "heard": "THE"
+    },
+    {
+     "w": "door.",
+     "start": 25.19,
+     "end": 25.675,
+     "heard": "DOOR"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR.wav",
+   "t0": 25.63,
+   "t1": 27.6204,
+   "text": "Real moms don't knock. They text \"outside.\"",
+   "heard": "WELL REAL MOMS DON'T KNOCK THEY TEXT OUTSIDE",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Real",
+     "start": 25.652,
+     "end": 25.75,
+     "heard": "REAL"
+    },
+    {
+     "w": "moms",
+     "start": 25.75,
+     "end": 26.07,
+     "heard": "MOMS"
+    },
+    {
+     "w": "don't",
+     "start": 26.07,
+     "end": 26.27,
+     "heard": "DON'T"
+    },
+    {
+     "w": "knock.",
+     "start": 26.27,
+     "end": 26.55,
+     "heard": "KNOCK"
+    },
+    {
+     "w": "They",
+     "start": 26.55,
+     "end": 26.71,
+     "heard": "THEY"
+    },
+    {
+     "w": "text",
+     "start": 26.71,
+     "end": 27.11,
+     "heard": "TEXT"
+    },
+    {
+     "w": "\"outside.\"",
+     "start": 27.11,
+     "end": 27.62,
+     "heard": "OUTSIDE"
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "speaker": "BRODY",
+   "file": "B15_BRODY.wav",
+   "t0": 27.73,
+   "t1": 28.9927,
+   "text": "Bro, is your mom my driver?",
+   "heard": "THEN ROSE YOU MAW MY DRIVER SAID",
+   "match": 0.33,
+   "words": [
+    {
+     "w": "Bro,",
+     "start": 27.757,
+     "end": 27.925,
+     "heard": null
+    },
+    {
+     "w": "is",
+     "start": 27.925,
+     "end": 28.026,
+     "heard": null
+    },
+    {
+     "w": "your",
+     "start": 28.026,
+     "end": 28.195,
+     "heard": null
+    },
+    {
+     "w": "mom",
+     "start": 28.195,
+     "end": 28.33,
+     "heard": null
+    },
+    {
+     "w": "my",
+     "start": 28.33,
+     "end": 28.49,
+     "heard": "MY"
+    },
+    {
+     "w": "driver?",
+     "start": 28.49,
+     "end": 28.993,
+     "heard": "DRIVER"
+    }
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "DOOR-BRODY",
+   "file": "B16_DOOR-BRODY.wav",
+   "t0": 29.53,
+   "t1": 30.9332,
+   "text": "Yo, it's Brody. Let me in.",
+   "heard": "OH GO IT'S BRODIE LET ME IN SAID",
+   "match": 0.83,
+   "words": [
+    {
+     "w": "Yo,",
+     "start": 29.556,
+     "end": 29.636,
+     "heard": null
+    },
+    {
+     "w": "it's",
+     "start": 29.61,
+     "end": 29.89,
+     "heard": "IT'S"
+    },
+    {
+     "w": "Brody.",
+     "start": 29.89,
+     "end": 30.25,
+     "heard": "BRODIE"
+    },
+    {
+     "w": "Let",
+     "start": 30.25,
+     "end": 30.41,
+     "heard": "LET"
+    },
+    {
+     "w": "me",
+     "start": 30.41,
+     "end": 30.57,
+     "heard": "ME"
+    },
+    {
+     "w": "in.",
+     "start": 30.57,
+     "end": 30.933,
+     "heard": "IN"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "BRODY",
+   "file": "B17_BRODY.wav",
+   "t0": 31.53,
+   "t1": 32.8518,
+   "text": "Wait. Is my voice that deep?",
+   "heard": "WAIT WAIT IS MY VOICE THAT DEEP",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Wait.",
+     "start": 31.555,
+     "end": 31.69,
+     "heard": "WAIT"
+    },
+    {
+     "w": "Is",
+     "start": 31.69,
+     "end": 31.81,
+     "heard": "IS"
+    },
+    {
+     "w": "my",
+     "start": 31.81,
+     "end": 31.97,
+     "heard": "MY"
+    },
+    {
+     "w": "voice",
+     "start": 31.97,
+     "end": 32.25,
+     "heard": "VOICE"
+    },
+    {
+     "w": "that",
+     "start": 32.25,
+     "end": 32.49,
+     "heard": "THAT"
+    },
+    {
+     "w": "deep?",
+     "start": 32.49,
+     "end": 32.852,
+     "heard": "DEEP"
+    }
+   ]
+  },
+  {
+   "beat": "B18",
+   "speaker": "NARRATOR",
+   "file": "B18_NARRATOR.wav",
+   "t0": 33.33,
+   "t1": 35.866,
+   "text": "Under the door, two shadows. Way too far apart.",
+   "heard": "AND UNDER THE DOOR TWO SHADOWS WEIGH TOO FAR APART AND",
+   "match": 0.89,
+   "words": [
+    {
+     "w": "Under",
+     "start": 33.348,
+     "end": 33.428,
+     "heard": "UNDER"
+    },
+    {
+     "w": "the",
+     "start": 33.41,
+     "end": 33.53,
+     "heard": "THE"
+    },
+    {
+     "w": "door,",
+     "start": 33.53,
+     "end": 33.85,
+     "heard": "DOOR"
+    },
+    {
+     "w": "two",
+     "start": 33.85,
+     "end": 34.09,
+     "heard": "TWO"
+    },
+    {
+     "w": "shadows.",
+     "start": 34.09,
+     "end": 34.672,
+     "heard": "SHADOWS"
+    },
+    {
+     "w": "Way",
+     "start": 34.672,
+     "end": 34.93,
+     "heard": null
+    },
+    {
+     "w": "too",
+     "start": 34.93,
+     "end": 35.17,
+     "heard": "TOO"
+    },
+    {
+     "w": "far",
+     "start": 35.17,
+     "end": 35.41,
+     "heard": "FAR"
+    },
+    {
+     "w": "apart.",
+     "start": 35.41,
+     "end": 35.866,
+     "heard": "APART"
+    }
+   ]
+  },
+  {
+   "beat": "B20",
+   "speaker": "NARRATOR",
+   "file": "B20_NARRATOR.wav",
+   "t0": 37.23,
+   "t1": 38.6146,
+   "text": "Two knocks. Two is legal.",
+   "heard": "AND TWO KNOCKS TOO IS LEGAL AND",
+   "match": 0.8,
+   "words": [
+    {
+     "w": "Two",
+     "start": 37.25,
+     "end": 37.35,
+     "heard": "TWO"
+    },
+    {
+     "w": "knocks.",
+     "start": 37.35,
+     "end": 37.803,
+     "heard": "KNOCKS"
+    },
+    {
+     "w": "Two",
+     "start": 37.803,
+     "end": 38.03,
+     "heard": null
+    },
+    {
+     "w": "is",
+     "start": 38.03,
+     "end": 38.19,
+     "heard": "IS"
+    },
+    {
+     "w": "legal.",
+     "start": 38.19,
+     "end": 38.615,
+     "heard": "LEGAL"
+    }
+   ]
+  },
+  {
+   "beat": "B21",
+   "speaker": "NARRATOR",
+   "file": "B21_NARRATOR.wav",
+   "t0": 38.73,
+   "t1": 40.0419,
+   "text": "Then... the knocking stops.",
+   "heard": "THEN THE KNOCKING STOPS",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Then...",
+     "start": 38.753,
+     "end": 38.833,
+     "heard": "THEN"
+    },
+    {
+     "w": "the",
+     "start": 38.77,
+     "end": 39.01,
+     "heard": "THE"
+    },
+    {
+     "w": "knocking",
+     "start": 39.01,
+     "end": 39.53,
+     "heard": "KNOCKING"
+    },
+    {
+     "w": "stops.",
+     "start": 39.53,
+     "end": 40.042,
+     "heard": "STOPS"
+    }
+   ]
+  },
+  {
+   "beat": "B22",
+   "speaker": "BRODY",
+   "file": "B22_BRODY.wav",
+   "t0": 40.13,
+   "t1": 41.439,
+   "text": "Bro. It left with my nuggets.",
+   "heard": "WELL ROW AND LEFT WITH MY NUGGETS",
+   "match": 0.67,
+   "words": [
+    {
+     "w": "Bro.",
+     "start": 40.156,
+     "end": 40.34,
+     "heard": null
+    },
+    {
+     "w": "It",
+     "start": 40.34,
+     "end": 40.45,
+     "heard": null
+    },
+    {
+     "w": "left",
+     "start": 40.45,
+     "end": 40.65,
+     "heard": "LEFT"
+    },
+    {
+     "w": "with",
+     "start": 40.65,
+     "end": 40.77,
+     "heard": "WITH"
+    },
+    {
+     "w": "my",
+     "start": 40.77,
+     "end": 40.93,
+     "heard": "MY"
+    },
+    {
+     "w": "nuggets.",
+     "start": 40.93,
+     "end": 41.439,
+     "heard": "NUGGETS"
+    }
+   ]
+  },
+  {
+   "beat": "B23",
+   "speaker": "NARRATOR",
+   "file": "B23_NARRATOR.wav",
+   "t0": 41.93,
+   "t1": 44.5358,
+   "text": "Now something slides out from under the closet door.",
+   "heard": "NOW SOMETHING SLIDES OUT FROM UNDER THE CLOSET DOOR",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Now",
+     "start": 41.949,
+     "end": 42.05,
+     "heard": "NOW"
+    },
+    {
+     "w": "something",
+     "start": 42.05,
+     "end": 42.45,
+     "heard": "SOMETHING"
+    },
+    {
+     "w": "slides",
+     "start": 42.45,
+     "end": 43.01,
+     "heard": "SLIDES"
+    },
+    {
+     "w": "out",
+     "start": 43.01,
+     "end": 43.21,
+     "heard": "OUT"
+    },
+    {
+     "w": "from",
+     "start": 43.21,
+     "end": 43.41,
+     "heard": "FROM"
+    },
+    {
+     "w": "under",
+     "start": 43.41,
+     "end": 43.57,
+     "heard": "UNDER"
+    },
+    {
+     "w": "the",
+     "start": 43.57,
+     "end": 43.69,
+     "heard": "THE"
+    },
+    {
+     "w": "closet",
+     "start": 43.69,
+     "end": 44.29,
+     "heard": "CLOSET"
+    },
+    {
+     "w": "door.",
+     "start": 44.29,
+     "end": 44.536,
+     "heard": "DOOR"
+    }
+   ]
+  },
+  {
+   "beat": "B24",
+   "speaker": "NARRATOR",
+   "file": "B24_NARRATOR.wav",
+   "t0": 44.63,
+   "t1": 46.0062,
+   "text": "The other half of rule eight.",
+   "heard": "ONE THE OTHER HALF OF RULE EIGHT ONE",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 44.655,
+     "end": 44.735,
+     "heard": "THE"
+    },
+    {
+     "w": "other",
+     "start": 44.67,
+     "end": 44.91,
+     "heard": "OTHER"
+    },
+    {
+     "w": "half",
+     "start": 44.91,
+     "end": 45.15,
+     "heard": "HALF"
+    },
+    {
+     "w": "of",
+     "start": 45.15,
+     "end": 45.31,
+     "heard": "OF"
+    },
+    {
+     "w": "rule",
+     "start": 45.31,
+     "end": 45.67,
+     "heard": "RULE"
+    },
+    {
+     "w": "eight.",
+     "start": 45.67,
+     "end": 46.006,
+     "heard": "EIGHT"
+    }
+   ]
+  },
+  {
+   "beat": "B25",
+   "speaker": "NARRATOR",
+   "file": "B25_NARRATOR.wav",
+   "t0": 46.43,
+   "t1": 48.648,
+   "text": "If the knocking stops... it's already inside.",
+   "heard": "YES IF THE KNOCKING STOPS IT'S ALREADY INSIDE",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 46.449,
+     "end": 46.529,
+     "heard": "IF"
+    },
+    {
+     "w": "the",
+     "start": 46.493,
+     "end": 46.573,
+     "heard": "THE"
+    },
+    {
+     "w": "knocking",
+     "start": 46.55,
+     "end": 46.99,
+     "heard": "KNOCKING"
+    },
+    {
+     "w": "stops...",
+     "start": 46.99,
+     "end": 47.43,
+     "heard": "STOPS"
+    },
+    {
+     "w": "it's",
+     "start": 47.43,
+     "end": 47.71,
+     "heard": "IT'S"
+    },
+    {
+     "w": "already",
+     "start": 47.71,
+     "end": 48.15,
+     "heard": "ALREADY"
+    },
+    {
+     "w": "inside.",
+     "start": 48.15,
+     "end": 48.648,
+     "heard": "INSIDE"
+    }
+   ]
+  },
+  {
+   "beat": "B27",
+   "speaker": "INSIDE-MOM",
+   "file": "B27_INSIDE-MOM.wav",
+   "t0": 50.23,
+   "t1": 51.7027,
+   "text": "Sweetie... you let me in.",
+   "heard": "WELL SWEETY YOU LET ME IN SAID",
+   "match": 0.8,
+   "words": [
+    {
+     "w": "Sweetie...",
+     "start": 50.264,
+     "end": 50.79,
+     "heard": null
+    },
+    {
+     "w": "you",
+     "start": 50.79,
+     "end": 51.03,
+     "heard": "YOU"
+    },
+    {
+     "w": "let",
+     "start": 51.03,
+     "end": 51.23,
+     "heard": "LET"
+    },
+    {
+     "w": "me",
+     "start": 51.23,
+     "end": 51.43,
+     "heard": "ME"
+    },
+    {
+     "w": "in.",
+     "start": 51.43,
+     "end": 51.703,
+     "heard": "IN"
+    }
+   ]
+  },
+  {
+   "beat": "B28",
+   "speaker": "NARRATOR",
+   "file": "B28_NARRATOR.wav",
+   "t0": 51.93,
+   "t1": 53.9447,
+   "text": "Of course, Brody's already turning the knob.",
+   "heard": "YES OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Of",
+     "start": 51.948,
+     "end": 52.028,
+     "heard": "OF"
+    },
+    {
+     "w": "course,",
+     "start": 51.97,
+     "end": 52.33,
+     "heard": "COURSE"
+    },
+    {
+     "w": "Brody's",
+     "start": 52.33,
+     "end": 52.85,
+     "heard": "BRODIE'S"
+    },
+    {
+     "w": "already",
+     "start": 52.85,
+     "end": 53.21,
+     "heard": "ALREADY"
+    },
+    {
+     "w": "turning",
+     "start": 53.21,
+     "end": 53.49,
+     "heard": "TURNING"
+    },
+    {
+     "w": "the",
+     "start": 53.49,
+     "end": 53.65,
+     "heard": "THE"
+    },
+    {
+     "w": "knob.",
+     "start": 53.65,
+     "end": 53.945,
+     "heard": "KNOB"
+    }
+   ]
+  },
+  {
+   "beat": "B30",
+   "speaker": "NARRATOR",
+   "file": "B30_NARRATOR.wav",
+   "t0": 54.53,
+   "t1": 58.2093,
+   "text": "Hit one thousand likes for part two. Before Brody opens that door.",
+   "heard": "I HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Hit",
+     "start": 54.563,
+     "end": 54.65,
+     "heard": "HIT"
+    },
+    {
+     "w": "one",
+     "start": 54.65,
+     "end": 54.85,
+     "heard": "ONE"
+    },
+    {
+     "w": "thousand",
+     "start": 54.85,
+     "end": 55.33,
+     "heard": "THOUSAND"
+    },
+    {
+     "w": "likes",
+     "start": 55.33,
+     "end": 55.61,
+     "heard": "LIKES"
+    },
+    {
+     "w": "for",
+     "start": 55.61,
+     "end": 55.81,
+     "heard": "FOR"
+    },
+    {
+     "w": "part",
+     "start": 55.81,
+     "end": 56.09,
+     "heard": "PART"
+    },
+    {
+     "w": "two.",
+     "start": 56.09,
+     "end": 56.49,
+     "heard": "TWO"
+    },
+    {
+     "w": "Before",
+     "start": 56.49,
+     "end": 56.81,
+     "heard": "BEFORE"
+    },
+    {
+     "w": "Brody",
+     "start": 56.81,
+     "end": 57.33,
+     "heard": "BRODIE"
+    },
+    {
+     "w": "opens",
+     "start": 57.33,
+     "end": 57.69,
+     "heard": "OPENS"
+    },
+    {
+     "w": "that",
+     "start": 57.69,
+     "end": 57.97,
+     "heard": "THAT"
+    },
+    {
+     "w": "door.",
+     "start": 57.97,
+     "end": 58.209,
+     "heard": "DOOR"
+    }
+   ]
+  }
+ ]
+}

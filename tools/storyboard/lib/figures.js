@@ -54,13 +54,94 @@ export const FACES = {
 
 function faceDecal(drawFn) {
   const tex = canvasTexture(1024, 512, (g, w, h) => { g.clearRect(0, 0, w, h); drawFn(g, w, h); });
+  tex.userData = { draw: drawFn };
   const theta = Math.PI * 0.95;
   const geo = new THREE.CylinderGeometry(HEAD_R + 0.004, HEAD_R + 0.004, HEAD_H * 0.78, 48, 1, true, -theta / 2, theta);
   const mat = new THREE.MeshPhysicalMaterial({ map: tex, transparent: true, roughness: 0.36, clearcoat: 0.7, depthWrite: false });
   const m = new THREE.Mesh(geo, mat);
   m.renderOrder = 2;
+  m.name = 'FACE';
   return m;
 }
+
+// Swap a figure's printed face (for blinks and expressions in animated shots). drawFn(g, w, h) paints the decal,
+// like the FACES entries; FACE_VARIANTS has ready-made blinks and expressions. Cheap: only redraws when it changes.
+export function setFace(fig, drawFn) {
+  const r = fig.userData.rig;
+  const m = r && r.head.getObjectByName('FACE');
+  if (!m) return fig;
+  const tex = m.material.map;
+  if (tex.userData.current === drawFn) return fig;
+  const c = tex.image, g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height); drawFn(g, c.width, c.height);
+  tex.userData.current = drawFn; tex.needsUpdate = true;
+  return fig;
+}
+
+function closedEyes(g, w, h, cy, dx, lw = 0.03) { // two flat closed-eye lines
+  g.strokeStyle = '#111'; g.lineWidth = h * lw; g.lineCap = 'round';
+  for (const s of [-1, 1]) { const x = w / 2 + s * w * dx; g.beginPath(); g.moveTo(x - w * 0.035, cy); g.lineTo(x + w * 0.035, cy); g.stroke(); }
+}
+function strip(draw, keep) { // run a FACES painter, then wipe everything above or below a line (keep: 'mouth' | 'eyes')
+  return (g, w, h, cut) => {
+    draw(g, w, h);
+    g.save(); g.globalCompositeOperation = 'destination-out';
+    if (keep === 'mouth') g.fillRect(0, 0, w, h * cut); else g.fillRect(0, h * cut, w, h);
+    g.restore();
+  };
+}
+export const FACE_VARIANTS = {
+  miloBlink(g, w, h) { strip(FACES.milo, 'mouth')(g, w, h, 0.6); closedEyes(g, w, h, h * 0.49, 0.085);
+    g.strokeStyle = '#111'; g.lineWidth = h * 0.028; g.lineCap = 'round';
+    for (const s of [-1, 1]) { const x = w / 2 + s * w * 0.085; g.beginPath(); g.moveTo(x - s * w * 0.045, h * 0.305); g.lineTo(x + s * w * 0.04, h * 0.245); g.stroke(); } },
+  miloScared(g, w, h) { // eyes wider, brows higher, small open 'o' mouth
+    const cy = h * 0.46;
+    for (const s of [-1, 1]) {
+      const x = w / 2 + s * w * 0.085;
+      oval(g, x, cy, w * 0.036, h * 0.13, '#111'); oval(g, x - w * 0.009, cy - h * 0.05, w * 0.011, h * 0.033, '#fff');
+      g.strokeStyle = '#111'; g.lineWidth = h * 0.028; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x - s * w * 0.045, cy - h * 0.25 + h * 0.04); g.lineTo(x + s * w * 0.04, cy - h * 0.25 - h * 0.02); g.stroke();
+    }
+    oval(g, w / 2, h * 0.76, w * 0.022, h * 0.05, '#111');
+  },
+  miloDeadpan(g, w, h) { // half-lidded unimpressed eyes, flat mouth
+    const cy = h * 0.47;
+    for (const s of [-1, 1]) {
+      const x = w / 2 + s * w * 0.085;
+      g.fillStyle = '#111'; g.beginPath(); g.ellipse(x, cy, w * 0.03, h * 0.08, 0, 0, Math.PI); g.closePath(); g.fill();
+      g.strokeStyle = '#111'; g.lineWidth = h * 0.03; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - w * 0.04, cy); g.lineTo(x + w * 0.04, cy); g.stroke();
+    }
+    g.lineWidth = h * 0.03; g.beginPath(); g.moveTo(w / 2 - w * 0.04, h * 0.74); g.lineTo(w / 2 + w * 0.04, h * 0.74); g.stroke();
+  },
+  brodyBlink(g, w, h) { strip(FACES.brody, 'mouth')(g, w, h, 0.55); closedEyes(g, w, h, h * 0.42, 0.09); },
+  brodyConfused(g, w, h) { // one brow up, small flat 'o' mouth
+    const cy = h * 0.42;
+    for (const s of [-1, 1]) {
+      const x = w / 2 + s * w * 0.09;
+      oval(g, x, cy, w * 0.028, h * 0.085, '#111');
+      g.strokeStyle = '#111'; g.lineWidth = h * 0.028; g.lineCap = 'round';
+      const up = s > 0 ? h * 0.06 : 0;
+      g.beginPath(); g.moveTo(x - w * 0.04, cy - h * 0.15 - up); g.lineTo(x + w * 0.04, cy - h * 0.17 - up); g.stroke();
+    }
+    oval(g, w / 2, h * 0.75, w * 0.035, h * 0.06, '#1a0d0d');
+  },
+  brodyShock(g, w, h) { // wide round eyes, open mouth
+    const cy = h * 0.42;
+    for (const s of [-1, 1]) { const x = w / 2 + s * w * 0.09; oval(g, x, cy, w * 0.034, h * 0.1, '#111'); oval(g, x - w * 0.009, cy - h * 0.04, w * 0.01, h * 0.03, '#fff'); }
+    g.fillStyle = '#1a0d0d'; g.beginPath(); g.ellipse(w / 2, h * 0.76, w * 0.07, h * 0.13, 0, 0, Math.PI * 2); g.fill();
+  },
+  brodySad(g, w, h) { // devastated: droopy eyes, frown
+    const cy = h * 0.43;
+    for (const s of [-1, 1]) {
+      const x = w / 2 + s * w * 0.09;
+      oval(g, x, cy, w * 0.026, h * 0.07, '#111');
+      g.strokeStyle = '#111'; g.lineWidth = h * 0.028; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x - s * w * 0.04, cy - h * 0.13); g.lineTo(x + s * w * 0.04, cy - h * 0.18); g.stroke();
+    }
+    g.strokeStyle = '#1a0d0d'; g.lineWidth = h * 0.035; g.beginPath(); g.arc(w / 2, h * 0.86, w * 0.06, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke();
+  },
+};
+FACE_VARIANTS.milo = FACES.milo; FACE_VARIANTS.brody = FACES.brody; FACE_VARIANTS.mom = FACES.mom;
 
 // ---------- limbs ----------
 // A limb hangs from a pivot at its top. segs: [{h, color, mat?}] from top to bottom. Optional block hand / foot.
@@ -263,7 +344,9 @@ export function makeGuest() {
   return root;
 }
 
-// Pose helpers (radians). Positive x rotation swings a limb forward (toward +z).
+// Pose helpers (radians). Rigs face +z. A NEGATIVE x rotation swings a hanging limb FORWARD (toward +z, e.g. raising
+// an arm in front of the chest or lifting a leg to sit); positive x swings it backward. Negative head x tips the chin up.
+// z rotation swings a limb out to the side. For animation, see lib/anim.js (poseAt, walk, breathe, blinks).
 export function pose(fig, p = {}) {
   const r = fig.userData.rig;
   const set = (o, v) => { if (o && v) o.rotation.set(v[0] || 0, v[1] || 0, v[2] || 0); };

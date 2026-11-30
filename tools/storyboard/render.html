@@ -38,6 +38,7 @@ try {
   const { scene, camera } = job;
   camera.aspect = W / H; camera.updateProjectionMatrix();
   if (job.exposure) renderer.toneMappingExposure = job.exposure;
+  if (job.update) job.update(params.time ?? 0, { dur: params.dur ?? 1, fps: 30, frame: 0, job, renderer, params }); // animated scenes: still at params.time
 
   if (job.bokeh) {
     const composer = new EffectComposer(renderer);

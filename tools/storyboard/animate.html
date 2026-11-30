@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+// Animation host for animate.js. Builds the scene ONCE, then window.__frame(t) renders local time t (seconds).
+// Scene contract (same as render.html, plus animation):
+//   export default async ({THREE, W, H, params, renderer}) => ({
+//     scene, camera, bokeh?, post?, overlay?(g, W, H, t), exposure?,
+//     update?(t, info),   // called before every frame; info = {dur, fps, frame, job, renderer, params}
+//     motionBlur?: 1..8,  // sub-frames averaged per output frame (shutter = 0.5 frame)
+//   })
+// After build, job.bokehPass is the live BokehPass (animate focus via job.bokehPass.uniforms.focus.value).
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1080, H = +q.get('h') || 1920;
+const FPS = +q.get('fps') || 30, DUR = +q.get('dur') || 1;
+const params = Object.assign(JSON.parse(q.get('params') || '{}'), { dur: DUR, fps: FPS });
+
+try {
+  const mod = await import('/' + q.get('scene'));
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(renderer.domElement);
+
+  const job = await mod.default({ THREE, W, H, params, renderer });
+  const { scene, camera } = job;
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  if (job.exposure) renderer.toneMappingExposure = job.exposure;
+  let composer = null;
+  if (job.bokeh) {
+    composer = new EffectComposer(renderer);
+    composer.setSize(W, H);
+    composer.addPass(new RenderPass(scene, camera));
+    job.bokehPass = new BokehPass(scene, camera, { focus: job.bokeh.focus, aperture: job.bokeh.aperture ?? 0.002, maxblur: job.bokeh.maxblur ?? 0.006 });
+    composer.addPass(job.bokehPass);
+    composer.addPass(new OutputPass());
+  }
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const g = out.getContext('2d', { willReadFrequently: true });
+  const post = Object.assign({ grain: 0.05, vignette: 0.5 }, job.post || {});
+  const vig = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) / 2);
+  vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, `rgba(0,0,0,${post.vignette})`);
+
+  function draw(t, frame) {
+    if (job.update) job.update(t, { dur: DUR, fps: FPS, frame, job, renderer, params });
+    camera.updateProjectionMatrix();
+    if (composer) composer.render(); else renderer.render(scene, camera);
+  }
+
+  window.__frame = (t, frame = 0, type = 'image/jpeg', quality = 0.95) => {
+    const mb = Math.max(1, Math.min(8, job.motionBlur | 0 || 1));
+    g.globalAlpha = 1;
+    for (let k = 0; k < mb; k++) {  // running average of sub-frames across half a frame (180-degree shutter)
+      draw(mb > 1 ? t + (k / mb - 0.5) * 0.5 / FPS : t, frame);
+      g.globalAlpha = 1 / (k + 1);
+      g.drawImage(renderer.domElement, 0, 0);
+    }
+    g.globalAlpha = 1;
+    if (post.vignette > 0) { g.fillStyle = vig; g.fillRect(0, 0, W, H); }
+    if (post.grain > 0) {  // animated film grain: new seed every frame
+      const img = g.getImageData(0, 0, W, H), d = img.data;
+      let s = (1234567 + frame * 7919) & 0x7fffffff;
+      const amp = 255 * post.grain;
+      for (let i = 0; i < d.length; i += 4) {
+        s = (s * 1103515245 + 12345) & 0x7fffffff;
+        const n = ((s / 0x7fffffff) - 0.5) * amp;
+        d[i] += n; d[i + 1] += n; d[i + 2] += n;  // Uint8ClampedArray clamps
+      }
+      g.putImageData(img, 0, 0);
+    }
+    if (job.overlay) job.overlay(g, W, H, t);
+    return out.toDataURL(type, quality);
+  };
+  window.__ready = true;
+} catch (e) {
+  window.__error = String(e && e.stack || e);
+}
+</script>
+</body>
+</html>
