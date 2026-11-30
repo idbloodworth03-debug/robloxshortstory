@@ -23,14 +23,14 @@ export function nightBase(scene, { bg = 0x03050b, fog = 0.016, fogColor = 0x0407
 
 // Small procedural night environment: dark blue room, a warm strip low on one side, a cold window panel high
 // on the other, a cold phone-glow patch. Brass and clearcoat pick up night reflections instead of going black.
-export function nightEnv(renderer, scene, { intensity = 0.35, warm = 1, cold = 1, warmDir = [0, 0.1, -1], coldDir = [-1, 0.6, 0.6] } = {}) {
+export function nightEnv(renderer, scene, { intensity = 0.35, warm = 1, cold = 1, warmDir = [0, 0.1, -1], coldDir = [-1, 0.6, 0.6], floor = 0x0c0806 } = {}) {
   const env = new THREE.Scene();
   env.add(new THREE.Mesh(new THREE.BoxGeometry(40, 40, 40), new THREE.MeshBasicMaterial({ color: 0x060a14, side: THREE.BackSide })));
   const place = (m, dir, d = 18) => { const v = new THREE.Vector3(...dir).normalize().multiplyScalar(d); m.position.copy(v); m.lookAt(0, 0, 0); env.add(m); };
   if (warm > 0) place(new THREE.Mesh(new THREE.PlaneGeometry(16, 1.6), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff8a2a).multiplyScalar(5 * warm), side: THREE.DoubleSide })), warmDir);
   if (cold > 0) place(new THREE.Mesh(new THREE.PlaneGeometry(9, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x7090d0).multiplyScalar(1.4 * cold), side: THREE.DoubleSide })), coldDir);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: 0x0c0806, side: THREE.DoubleSide }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -12; env.add(floor);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: floor, side: THREE.DoubleSide }));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -12; env.add(fl);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const tex = pmrem.fromScene(env, 0.035).texture;
   scene.environment = tex;
@@ -179,3 +179,39 @@ export function bake(renderer, scene, camera, W, H, { bokeh = null, bloom = { st
 }
 
 export { THREE };
+
+// ---------- props ----------
+// The fridge note for close inserts: one sheet of yellowed lined notebook paper, BLANK (faint ruled lines and a
+// faint margin only), with a clearly jagged torn bottom edge and a pale fibrous tear line. Same 1.5 x 2.0 footprint
+// and two crooked tape strips as set.js makeNote(), so it drops in at the same transform.
+export function makeTornNote({ tearAt = 0.84, amp = 16, seed = 11 } = {}) {
+  let s = seed; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const pts = [];
+  let drift = 0;
+  for (let x = 0; x <= 512; x += 6 + Math.floor(rnd() * 10)) { drift = drift * 0.7 + (rnd() - 0.5) * amp; pts.push([x, 680 * tearAt + drift + (rnd() - 0.5) * amp * 0.6]); }
+  pts.push([512, 680 * tearAt + (rnd() - 0.5) * amp]);
+  const tex = canvasTexture(512, 680, (g, w, h) => {
+    g.fillStyle = '#e6d6a0'; g.fillRect(0, 0, w, h);
+    const grd = g.createRadialGradient(w * 0.5, h * 0.45, 50, w * 0.5, h * 0.45, w * 0.8);
+    grd.addColorStop(0, 'rgba(255,250,225,0.25)'); grd.addColorStop(1, 'rgba(150,115,50,0.28)'); g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(95,125,175,0.42)'; g.lineWidth = 2;
+    for (let y = 78; y < h; y += 34) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.strokeStyle = 'rgba(205,95,95,0.4)'; g.beginPath(); g.moveTo(64, 0); g.lineTo(64, h); g.stroke();
+    for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(150,115,55,${0.03 + rnd() * 0.05})`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 12 + rnd() * 40, 0, Math.PI * 2); g.fill(); }
+    // pale fibrous band just above the tear
+    g.strokeStyle = 'rgba(250,244,222,0.9)'; g.lineWidth = 6; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y - 3) : g.moveTo(x, y - 3))); g.stroke();
+    // cut away everything below the jagged tear
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.beginPath(); g.moveTo(0, h);
+    pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(w, h); g.closePath(); g.fill();
+    g.globalCompositeOperation = 'source-over';
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0), new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.5, roughness: 0.9, side: THREE.DoubleSide }));
+  m.receiveShadow = true; m.castShadow = true;
+  const g = new THREE.Group(); g.add(m); g.name = 'NOTE';
+  const tapeMat = new THREE.MeshStandardMaterial({ color: 0xe2d08c, transparent: true, opacity: 0.85, roughness: 0.5 });
+  for (const sgn of [-1, 1]) { const t = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.17), tapeMat); t.position.set(sgn * 0.55, 0.95, 0.006); t.rotation.z = sgn * 0.5; g.add(t); }
+  g.rotation.z = 0.06; // taped crookedly
+  g.userData.tearY = (u) => 1.0 - 2.0 * tearAt; // approx local y of the tear line
+  return g;
+}

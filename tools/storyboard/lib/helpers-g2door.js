@@ -22,8 +22,8 @@ export function nightEnvironment(renderer, scene, { intensity = 0.6, warm = 1.0,
   const strip = new THREE.Mesh(new THREE.BoxGeometry(18, 0.8, 0.5), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff8a2a).multiplyScalar(4 * warm) }));
   strip.position.set(0, 0.2, -19); env.add(strip);
   // the warm pool on the floorboards in front of the door (what brass facing the room reflects when it looks down)
-  const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x7a3810).multiplyScalar(warm) }));
-  floorGlow.rotation.x = -Math.PI / 2; floorGlow.position.set(0, -1.9, 4); env.add(floorGlow);
+  const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(16, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x7a3810).multiplyScalar(warm) }));
+  floorGlow.rotation.x = -Math.PI / 2; floorGlow.position.set(0, -1.9, 5); env.add(floorGlow);
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x6f8fd0).multiplyScalar(1.2 * cold) }));
   panel.position.set(-12, 10, 10); panel.lookAt(0, 4, 0); env.add(panel);
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -68,7 +68,7 @@ export async function stripLine(scene, apt, { intensity = 14, spot = 25, stripGl
 
 // A soft additive pool of warm light fanning out over the floorboards from the gap under the door
 // (game-style light decal; the real lights still do the shading on figures).
-export function floorPool(scene, { strength = 1.0, length = 5.5, width = 7.0, color = 0xff7a22, z0 = LAYOUT.door.z + 0.32 } = {}) {
+export function floorPool(scene, { strength = 1.0, length = 5.5, width = 7.0, color = 0xff7a22, z0 = LAYOUT.door.z + 0.32, soft = 0.1 } = {}) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const g = c.getContext('2d');
   const img = g.createImageData(512, 512);
@@ -78,7 +78,7 @@ export function floorPool(scene, { strength = 1.0, length = 5.5, width = 7.0, co
     const fall = Math.exp(-v * 4.2) * (1 - v);
     for (let i = 0; i < 512; i++) {
       const u = Math.abs(i / 511 - 0.5);
-      const edge = Math.max(0, Math.min(1, (half - u) / (0.1 + v * 0.25)));
+      const edge = Math.max(0, Math.min(1, (half - u) / (soft + v * 0.35)));
       const a = fall * edge * edge * (3 - 2 * edge);
       const k = (j * 512 + i) * 4;
       img.data[k] = img.data[k + 1] = img.data[k + 2] = Math.round(255 * Math.min(1, a));
@@ -96,30 +96,104 @@ export function floorPool(scene, { strength = 1.0, length = 5.5, width = 7.0, co
   return m;
 }
 
+// A soft additive halo hugging the gap under the door (fakes the bloom/scatter a real camera would see).
+export function stripHalo(scene, { strength = 0.6, width = 6.0, height = 1.6, color = 0xff8a30, z = LAYOUT.door.z + 0.45 } = {}) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d');
+  const img = g.createImageData(256, 128);
+  for (let j = 0; j < 128; j++) for (let i = 0; i < 256; i++) {
+    const u = (i / 255 - 0.5) * 2, v = (j / 127 - 0.5) * 2; // -1..1
+    const du = Math.max(0, Math.abs(u) - 0.45) / 0.55; // flat across the door width, soft ends
+    const d = Math.sqrt(du * du + v * v);
+    const a = Math.max(0, 1 - d); const k = (j * 256 + i) * 4;
+    img.data[k] = img.data[k + 1] = img.data[k + 2] = Math.round(255 * a * a); img.data[k + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(strength), map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  m.position.set(0, 0.06, z); m.renderOrder = 3;
+  scene.add(m);
+  return m;
+}
+
 // Boost reflections on metal (brass) so it reads in the dark. scene.environmentIntensity overrides a material's
 // envMapIntensity unless the material carries its own envMap, so metals get the env texture explicitly.
-export function tuneMaterials(root, { metalEnv = 2.5, env = null } = {}) {
+// Optional metalness/roughness overrides let brass pick up warm diffuse light where a pure mirror would only show the
+// dark ceiling (e.g. a low camera looking up at a vertical brass plate).
+export function tuneMaterials(root, { metalEnv = 2.5, env = null, metalness = null, roughness = null } = {}) {
   const tex = env || root.environment;
   root.traverse((o) => {
     if (!o.isMesh || !o.material) return;
     const ms = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of ms) if (m.isMeshStandardMaterial && m.metalness > 0.5 && tex) { m.envMap = tex; m.envMapIntensity = metalEnv; m.needsUpdate = true; }
+    for (const m of ms) if (m.isMeshStandardMaterial && m.metalness > 0.5) {
+      if (tex) { m.envMap = tex; m.envMapIntensity = metalEnv; }
+      if (metalness !== null) m.metalness = metalness;
+      if (roughness !== null) m.roughness = roughness;
+      m.needsUpdate = true;
+    }
   });
 }
 
-// A slide sandal: a foot-shaped sole with a wide arched strap. Built at Brody's foot scale (about 1.15 x 1.6).
+// A slide sandal: a rounded foot-shaped sole (toe and heel fully round) with one wide arched strap over the front half.
+// Built at Brody's foot scale (about 1.1 x 1.8); origin on the floor under the sole's centre, toe toward +z.
+function roundedRectShape(w, h, r) {
+  const s = new THREE.Shape(); const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
 export function makeSandal(color, { scale = 1 } = {}) {
   const g = new THREE.Group(); g.name = 'SANDAL';
-  const mat = plastic(color, { roughness: 0.38, clearcoat: 0.8 });
-  const dark = plastic(new THREE.Color(color).multiplyScalar(0.62).getHex(), { roughness: 0.5, clearcoat: 0.4 });
-  const sole = rbox(1.15, 0.2, 1.75, mat, 0.09); sole.position.y = 0.1; g.add(sole);
-  const bed = rbox(1.0, 0.05, 1.6, dark, 0.02); bed.position.y = 0.205; g.add(bed); // footbed, a shade darker
-  // arched strap over the front half: two side walls + a rounded top band
-  for (const s of [-1, 1]) { const w = rbox(0.16, 0.36, 0.72, mat, 0.06); w.position.set(s * 0.5, 0.36, 0.28); g.add(w); }
-  const top = rbox(1.16, 0.18, 0.74, mat, 0.08); top.position.set(0, 0.56, 0.28); g.add(top);
-  const under = rbox(0.86, 0.04, 0.6, new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 1 }), 0.01); under.position.set(0, 0.46, 0.28); g.add(under);
+  const mat = plastic(color, { roughness: 0.34, clearcoat: 0.85 });
+  const dark = plastic(new THREE.Color(color).multiplyScalar(0.6).getHex(), { roughness: 0.5, clearcoat: 0.4 });
+  const soleGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.06, 1.76, 0.44), { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3, curveSegments: 16 });
+  soleGeo.rotateX(Math.PI / 2); // shape xy -> xz, extrusion goes down
+  const sole = shadowed(new THREE.Mesh(soleGeo, mat)); sole.position.y = 0.2; g.add(sole);
+  const bedGeo = new THREE.ShapeGeometry(roundedRectShape(0.9, 1.6, 0.38), 16); bedGeo.rotateX(-Math.PI / 2);
+  const bed = new THREE.Mesh(bedGeo, dark); bed.position.y = 0.245; bed.receiveShadow = true; g.add(bed); // footbed, a shade darker
+  // the arched strap: a half-annulus extruded across the foot, rounded by a bevel
+  const arch = new THREE.Shape();
+  arch.absarc(0, 0, 0.6, 0, Math.PI, false); arch.absarc(0, 0, 0.47, Math.PI, 0, true);
+  const strapGeo = new THREE.ExtrudeGeometry(arch, { depth: 0.56, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 3, curveSegments: 24 });
+  strapGeo.translate(0, 0, -0.28);
+  const strap = shadowed(new THREE.Mesh(strapGeo, mat)); strap.position.set(0, 0.2, 0.3); strap.scale.set(0.98, 0.72, 1); g.add(strap);
   g.scale.setScalar(scale);
   return g;
+}
+
+// set.js's hallway right wall is one plane over the closet opening, so the closet's black interior box sits behind
+// it and the "dark gap" / slat gaps show off-white wall. This black void card, a hair in front of that wall plane and
+// behind the slats, restores "pure darkness" inside the closet. Use a NEGATIVE closetOpen with it: in set.js a
+// positive value swings the leaf into the closet (behind the wall), a negative one swings it out into the hallway.
+export function closetVoid(scene) {
+  const L = LAYOUT.closet;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(L.w - 0.02, L.h - 0.02), new THREE.MeshBasicMaterial({ color: 0x010101 }));
+  m.rotation.y = -Math.PI / 2; // faces -x, into the hallway
+  m.position.set(L.x - 0.004, L.h / 2, L.z);
+  m.name = 'CLOSET_VOID';
+  scene.add(m);
+  return m;
+}
+
+// Scene-local cheat: a darker ceiling so the warm floor bounce doesn't read as a lit ceiling band at the top of frame.
+export function darkenCeiling(apt, color = 0x5a5650) {
+  apt.traverse((o) => { if (o.isMesh && Math.abs(o.position.y - LAYOUT.wallH) < 1e-3 && o.geometry.type === 'PlaneGeometry') o.material = new THREE.MeshStandardMaterial({ color, roughness: 0.95 }); });
+}
+
+// A soft blob shadow decal on the floor (multiplied darkening), for objects in mid-air: bigger + softer = higher.
+let blobTex = null;
+export function blobShadow(scene, { x = 0, z = 0, w = 1.4, d = 2.0, opacity = 0.55, rot = 0 } = {}) {
+  if (!blobTex) {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(0,0,0,1)'); r.addColorStop(0.55, 'rgba(0,0,0,0.6)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128); blobTex = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity, depthWrite: false, color: 0x000000, polygonOffset: true, polygonOffsetFactor: -3 }));
+  m.rotation.set(-Math.PI / 2, 0, rot); m.position.set(x, 0.008, z); m.renderOrder = 2;
+  scene.add(m);
+  return m;
 }
 
 // Lay a figure flat on its back. Returns a wrapper group; head points toward `headDir` (radians around y, 0 = -z).
