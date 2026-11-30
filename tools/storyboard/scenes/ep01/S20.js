@@ -1,20 +1,46 @@
-// S20 (0:51.9-0:54.0, then the FREEZE 0:54.0-0:58.5): medium-wide static shot down the dark entry hallway.
-// START FRAME (t=0): Brody stands at the SHUT white slatted closet door, seen from behind at a three-quarter angle,
-// barefoot, his right hand with the bright orange wristband on the small round brass knob (not yet turned). A few
-// steps behind him Milo kneels on the floor, frozen mid-reach, one arm stretched toward Brody, an arm's length of
-// empty air between them (no contact). LIGHT: the cold white beam of the phone in Milo's other hand is the key,
-// throwing long shadows across the closet slats; faint cold night fill; the light under the front door is OFF.
-// END FRAME (params.t=1, tag "end"): the knob half-turned (Brody's wrist twisted) = the freeze-frame and cover image;
-// the brass glint between the slats, high up (same size as S19), as composited in the edit.
+// S20 (0:51.9-0:54.0, 2.1 s = 63 frames; its LAST frame is frozen by the edit for 0:54.0-0:58.5 and is the cover):
+// medium-wide static shot down the dark entry hallway.
+// Approved storyboard frames: START: Brody stands at the SHUT white slatted closet door, seen from behind at a
+// three-quarter angle, barefoot, his right hand with the bright orange wristband on the small round brass knob (not yet
+// turned). A few steps behind him Milo kneels on the floor, frozen mid-reach, one arm stretched toward Brody, an arm's
+// length of empty air between them (no contact). END: the knob half-turned (Brody's wrist twisted) = the freeze-frame
+// and cover image, the brass glint between the slats high up (same size as S19). LIGHT: the cold white beam of the
+// phone in Milo's other hand is the key, throwing long shadows across the closet slats; faint cold night fill; the
+// light under the front door is OFF. Closet: SHUT (it never opens: only the latch gives a hair).
 // Screen direction as from the couch: the hallway runs away from camera toward the front door; the closet is on the
 // hallway's RIGHT wall; the knob is on the closet's right edge (the living-room side).
+//
+// MOTION PLAN (local time / frame; B28 "Of course, Brody's already turning the knob." fast and exasperated; event
+// knob-creak-2 at 1.31 s = f39):
+//   0.00-2.10  the glint stays on between the slats high up (it never left after S19), a faint shimmer, slowly
+//              swelling a touch toward the end. Camera static (the freeze needs a clean frame).
+//   Brody (seen from behind):
+//   0.00-0.20  his hand on the knob, still; slow breathing, his head tilted toward the slats (listening).
+//   0.20-1.00  the wrist starts to turn the knob: the forearm, hand and wristband twist about the arm (the sleeve
+//              stays), slowly, a first ~20 degrees.
+//   1.00-1.28  it catches (the latch resists): the turn stalls, his shoulders tense and he leans in a hair.
+//   1.31 f39   KNOB-CREAK-2: the latch gives: the turn starts again on this frame (a small kick), the leaf gives 3 mm in
+//              its frame (it stays shut), then the slow turn on to "half-turned" by 2.05 (ease out).
+//   Milo (kneeling a few steps behind, 3/4 to the lens):
+//   0.00-0.90  frozen mid-reach, his reaching hand and the phone trembling (the beam and Brody's shadow on the slats
+//              shiver with it); one blink at 0.45-0.56 (f14-16).
+//   0.90-1.28  he gathers himself: a small draw-back of the arm and torso (anticipation, an inhale).
+//   1.31 f39   he LUNGES on the creak: the torso pitches forward, the arm shoots out toward Brody (eyes wide:
+//              miloScared), peaking ~1.50 with a small overshoot; the phone hand swings with him so the beam jerks.
+//   1.55-2.10  he freezes mid-reach, at full stretch, an arm's length of empty air short of Brody (never touching).
+//   last frame: knob half-turned, wristband turned with it, Milo at full stretch, the glint high in the slats.
+// Motion blur: 7 sub-frames on the snap of the lunge (f39-f42), 4 through the rest of it (to f50), 2 during the slow
+// turn, 1 on the held end frames.
 import * as THREE from 'three';
-import { makeMilo, makeBrody, pose } from '../../lib/figures.js';
+import { makeMilo, makeBrody, pose, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
-import { report, beamCone, nightBase, nightEnv, metalEnv, bake, closetVoid, closetGlint, slatGapY, darkenCeiling, floors, softSpot, aimLimb, handPos, kneel, blankPhone, phoneGlow, phoneLed, debugCamera } from '../../lib/helpers-g4.js';
+import { report, beamCone, nightBase, nightEnv, metalEnv, closetVoid, slatGapY, darkenCeiling, floors, softSpot, aimLimb, handPos, kneel, blankPhone, phoneGlow, phoneLed, debugCamera } from '../../lib/helpers-g4.js';
+import { liveBake, wobble, envelope, impact, remap, clamp01, EASE, lerp, frameOf, breath, settleTo, splitWrist, glint } from '../../lib/anim-g4.js';
+
+const F_CREAK = 39, T_CREAK = F_CREAK / 30;
 
 export default async function ({ W, H, params, renderer }) {
-  const t = Math.max(0, Math.min(1, params.t ?? 0));
+  const fps = params.fps || 30;
   const scene = new THREE.Scene();
   nightBase(scene, { sky: 0x1f3158, ground: 0x0a0705, hemi: 0.25, fog: 0.012 });
   const env = nightEnv(renderer, scene, { intensity: 0.2, warm: 0, cold: 1.0 });
@@ -24,116 +50,176 @@ export default async function ({ W, H, params, renderer }) {
   darkenCeiling(apt, 0x4a4844);
   const CL = LAYOUT.closet;
   scene.updateMatrixWorld(true);
-  const knob = apt.userData.closet.userData.knob;
+  const { leaf, knob } = apt.userData.closet.userData;
+  const leafBase = leaf.position.clone();
   knob.material = new THREE.MeshPhysicalMaterial({ color: 0xc29a45, metalness: 0.55, roughness: 0.38, clearcoat: 0.4 }); // reads brass under direct light
-  knob.scale.setScalar(params.ks ?? 1.8); // storyboard cheat: a slightly bigger knob so the brass reads around the hand
+  knob.scale.setScalar(1.8); // storyboard cheat: a slightly bigger knob so the brass reads around the hand
   const kp = new THREE.Vector3(); knob.getWorldPosition(kp);
 
   // ---- Brody at the closet, angled 25 deg toward the front door, barefoot; his RIGHT arm (rig.armR) on the knob.
-  // Rigid toy arms: he stands an arm's length from the knob.
-  const yaw = 0.44; // facing (cos, -sin): mostly +x (the closet), a little toward the front door
+  const yaw = 0.44;
   const f = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), rgt = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
   const brody = makeBrody({ sandals: false });
-  const bc = kp.clone().addScaledVector(f, -1.72).addScaledVector(rgt, -1.62); bc.y = 0;
-  brody.position.copy(bc);
-  brody.rotation.y = Math.PI / 2 + yaw;
   scene.add(brody);
   const br = brody.userData.rig;
-  pose(brody, { armL: params.bal || [-0.3, 0, -0.14], head: [0.14, -0.1, 0], body: [0.03, 0, 0], legR: [-0.06, 0, 0], legL: [0.08, 0, 0] });
-  scene.updateMatrixWorld(true);
-  // solve his stance so the block hand lands on the knob (the hand's palm face just touching the brass)
-  const grip = kp.clone().add(new THREE.Vector3(...(params.grip || [-0.22, 0.05, -0.85]))); // the brass peeks out on the camera side of the block hand
-  for (let i = 0; i < 6; i++) {
-    aimLimb(br.armR, grip, -0.35 - 1.0 * t);
+  const wrist = splitWrist(br.armR, -0.6); // forearm + hand + wristband twist about the arm; the tee sleeve stays
+  brody.rotation.y = Math.PI / 2 + yaw;
+  const grip = kp.clone().add(new THREE.Vector3(-0.22, 0.05, -0.85)); // the brass peeks out on the camera side of the hand
+  const SLEEVE_TWIST = -0.35;
+  function poseBrodyBase(t, k) { // k: the turn 0..1; everything but the root position
+    const lean = 0.03 + 0.025 * k.tense + 0.012 * k.lean;
+    pose(brody, { armL: [-0.3 + 0.025 * wobble(t, 3, 0.9), 0, -0.14 - 0.01 * k.tense], head: [0.14 + 0.03 * k.tense, -0.1 - 0.05 * k.listen, 0.05 * k.listen], body: [lean, 0, 0], legR: [-0.06, 0, 0], legL: [0.08, 0, 0] });
+    br.body.position.set(0, 0, 0);
+    breath(brody, t, { amt: 0.5 * (1 - 0.6 * k.tense), rate: 3.0, seed: 2.2 });
+  }
+  // solve the stance once (base pose): the block hand lands on the knob
+  const bc = kp.clone().addScaledVector(f, -1.72).addScaledVector(rgt, -1.62); bc.y = 0;
+  brody.position.copy(bc);
+  const K0 = { tense: 0, lean: 0, listen: 0 };
+  poseBrodyBase(0, K0); scene.updateMatrixWorld(true);
+  for (let i = 0; i < 8; i++) {
+    aimLimb(br.armR, grip, SLEEVE_TWIST);
     const d = grip.clone().sub(handPos(br.armR, 0.19)); d.y = 0;
     brody.position.add(d); scene.updateMatrixWorld(true);
   }
-  aimLimb(br.armR, grip, -0.35 - 1.0 * t);
   bc.copy(brody.position);
 
-  // ---- Milo kneeling a few steps behind Brody (Brody faces the closet, so behind him is toward the hallway's left
-  // wall), turned 3/4 toward the lens so his worried face decal reads, frozen mid-reach: his LEFT arm (the side nearer
-  // Brody) stretched toward Brody's back with an arm's length of empty air (a clear dark gap on screen, no contact);
-  // the phone in his right hand, held low, its flashlight on Brody and the slats
+  // ---- Milo kneeling a few steps behind Brody, 3/4 toward the lens, frozen mid-reach (LEFT arm toward Brody's back,
+  // an arm's length of empty air); the phone in his right hand, held low, its flashlight on Brody and the slats
   const milo = makeMilo();
-  kneel(milo, { lean: params.lean ?? -0.12 });
-  const mc = new THREE.Vector3(params.mx ?? -2.8, 0, params.mz ?? -4.8);
-  milo.position.x = mc.x; milo.position.z = mc.z;
-  milo.rotation.y = params.my ?? 0.7; // faces (sin, cos): 3/4 toward the lens, so his worried face decal reads
+  const mc = new THREE.Vector3(-2.8, 0, -4.8);
   scene.add(milo);
   const mr = milo.userData.rig;
-  pose(milo, { head: [0.0, params.mhy ?? 0.25, 0] }); // head turned a little further toward Brody
-  scene.updateMatrixWorld(true);
-  const reachArm = (params.reach ?? 'L') === 'R' ? mr.armR : mr.armL, phoneArm = reachArm === mr.armR ? mr.armL : mr.armR;
-  aimLimb(reachArm, new THREE.Vector3(...(params.rt || [bc.x - 1.95, 2.6, bc.z + 0.95]))); // his LEFT arm (the Brody side) stretched toward Brody's back, ending in clear air
-  // the phone hand (his right, on the camera side): forward and low, the flashlight on the back of the phone aimed
-  // past Brody at the closet leaf
-  aimLimb(phoneArm, mc.clone().add(new THREE.Vector3(...(params.pa || [1.0, 1.7, 0.3])))); // held low, so the beam passes under the reaching arm
+  const reachArm = mr.armL, phoneArm = mr.armR;
+  const reachBase = new THREE.Vector3(bc.x - 1.95, 2.6, bc.z + 0.95); // the storyboard reach (ends in clear air)
+  const reachDir = new THREE.Vector3(bc.x, 2.6, bc.z).sub(reachBase).setY(0).normalize();
+  const phoneBase = mc.clone().add(new THREE.Vector3(1.0, 1.7, 0.3));
   const phone = blankPhone({ glow: 0xbcd6ff, intensity: 1.6 });
   scene.add(phone);
-  const ph = handPos(phoneArm, params.pal ?? -0.2); // the slab sticks out past the block hand so it reads (the hand grips its lower end)
-  phone.position.copy(ph);
-  phone.lookAt(ph.clone().sub(new THREE.Vector3(CL.x - ph.x, 3.4 - ph.y, CL.z - ph.z))); // screen toward Milo, LED toward the closet
   phoneLed(phone);
   phoneGlow(phone, { rect: 2, point: 1.5, dist: 4 });
+  const screenMat = phone.userData.screen.material;
+  const ledPos = new THREE.Vector3(), ph = new THREE.Vector3(), aim = new THREE.Vector3(), tgt = new THREE.Vector3();
+  function poseMilo(t) {
+    // the lunge: draw back (anticipation), pitch forward on the creak with an overshoot, freeze at full stretch
+    const gather = EASE.inOut(remap(t, 0.9, 1.28)) * (1 - EASE.out(remap(t, T_CREAK - 0.3 / fps, T_CREAK + 0.1)));
+    const lunge = settleTo(t, T_CREAK - 0.3 / fps, T_CREAK + 0.2, { over: 0.22, settle: 0.32, ease: EASE.out });
+    const lean = -0.12 + 0.06 * gather - (params.ll ?? 0.13) * lunge;
+    kneel(milo, { lean });
+    milo.position.x = mc.x; milo.position.z = mc.z;
+    milo.rotation.y = 0.7;
+    mr.body.rotation.set(-lean, 0.06 * lunge, 0);
+    const trem = 0.5 + 0.5 * clamp01(lunge);
+    mr.head.rotation.set(-(params.lh ?? 0.17) * lunge + 0.02 * gather, 0.25 + 0.06 * lunge, 0.012 * wobble(t, 4, 6) * trem);
+    breath(milo, t, { amt: 1.1 * (1 - 0.7 * clamp01(lunge)), rate: 1.6, seed: 0.4 });
+    milo.updateMatrixWorld(true);
+    // the reaching arm: trembling at full stretch, drawn back on the gather, shooting out on the lunge
+    aim.copy(reachBase).addScaledVector(reachDir, -0.35 * gather + (params.lr ?? 0.12) * lunge).add(new THREE.Vector3(
+      0.025 * wobble(t, 1, 9) * trem, -0.25 * gather + (params.ly ?? 0.1) * lunge + 0.02 * wobble(t, 2, 10) * trem, 0.02 * wobble(t, 3, 8.5) * trem));
+    aimLimb(reachArm, aim);
+    // the phone hand: held low, trembling, swung forward by the lunge (the beam jerks with it)
+    tgt.copy(phoneBase).add(new THREE.Vector3(0.012 * wobble(t, 5, 12) + 0.12 * lunge - 0.08 * gather, 0.01 * wobble(t, 6, 11) + 0.1 * lunge, 0.012 * wobble(t, 7, 10.5)));
+    aimLimb(phoneArm, tgt);
+    ph.copy(handPos(phoneArm, -0.2));
+    phone.position.copy(ph);
+    phone.lookAt(ph.clone().sub(new THREE.Vector3(CL.x - ph.x, 3.4 - ph.y, CL.z - ph.z))); // screen toward Milo, LED toward the closet
+    phone.updateMatrixWorld(true);
+    phone.localToWorld(ledPos.set(0.14, 0.36, -0.12));
+    // face: one blink; eyes wide from the lunge on
+    const fr = frameOf(t, fps);
+    setFace(milo, fr >= F_CREAK ? FACE_VARIANTS.miloScared : (t >= 0.45 && t < 0.56 ? FACE_VARIANTS.miloBlink : FACE_VARIANTS.milo));
+    return lunge;
+  }
+  poseMilo(0);
   scene.updateMatrixWorld(true);
-  const ledPos = new THREE.Vector3(); phone.localToWorld(ledPos.set(0.14, 0.36, -0.12));
 
   // ---- light: Milo's flashlight is the key, throwing Brody's long shadow across the slats
-  // aimed past Brody's right side at the knob: his body sits in the beam's soft edge, the wristband hand in its core,
-  // and his shadow falls long across the slats toward the hinge side
-  const beamTarget = new THREE.Vector3(CL.x, params.bty ?? 3.8, CL.z + (params.btz ?? -0.2)); // the whole leaf in the beam
-  const flash = softSpot(scene, { intensity: params.fi ?? 20, distance: 30, angle: params.fa ?? 0.5, penumbra: 0.85, decay: 1.4,
-    pos: ledPos, target: beamTarget, mapSize: 2048 });
-  beamCone(scene, ledPos, beamTarget, { radius: 0.4, strength: params.bs ?? 0.08, length: 1.1 }); // the near part of the beam in the air
-  // a soft wide spill of the same beam so the closet slats around Brody's shadow catch some light
-  const spill = softSpot(scene, { intensity: params.fsp ?? 9, distance: 30, angle: 0.7, penumbra: 1.0, decay: 1.4,
-    pos: ledPos, target: new THREE.Vector3(CL.x, 3.6, CL.z), mapSize: 1024 });
-  // the phone screen's cold glow catching Milo's face and reaching sleeve
-  const miloHead = mr.head.getWorldPosition(new THREE.Vector3());
-  const screenGlow = new THREE.PointLight(0x9fc4ff, params.sg ?? 4, 2.8, 2);
-  screenGlow.position.copy(miloHead).add(new THREE.Vector3(1.0, -0.6, 0.6)); scene.add(screenGlow);
-  // a cold kiss along Milo's outstretched arm and hand so the reach (and the empty air past it) reads
-  const reachHand = handPos(reachArm);
-  const armGlow = new THREE.PointLight(0xaec4ff, params.ag ?? 7, 3.0, 2); armGlow.position.copy(reachHand).add(new THREE.Vector3(-0.4, 1.1, 0.9)); scene.add(armGlow);
-  // the flashlight's spill on Brody's wristband hand and the brass knob (the hero detail of the freeze-frame)
-  const handKick = new THREE.SpotLight(0xe8eeff, params.hkk ?? 9, 7, 0.34, 1.0, 1.6);
+  const beamTarget = new THREE.Vector3(CL.x, 3.8, CL.z - 0.2);
+  const flash = softSpot(scene, { intensity: 20, distance: 30, angle: 0.5, penumbra: 0.85, decay: 1.4, pos: ledPos.clone(), target: beamTarget.clone(), mapSize: 2048 });
+  const cone = beamCone(scene, ledPos.clone(), beamTarget, { radius: 0.4, strength: 0.08, length: 1.1 });
+  const spillTarget = new THREE.Vector3(CL.x, 3.6, CL.z);
+  const spill = softSpot(scene, { intensity: 9, distance: 30, angle: 0.7, penumbra: 1.0, decay: 1.4, pos: ledPos.clone(), target: spillTarget.clone(), mapSize: 1024 });
+  const miloHead = new THREE.Vector3();
+  const screenGlow = new THREE.PointLight(0x9fc4ff, 4, 2.8, 2); scene.add(screenGlow);
+  const armGlow = new THREE.PointLight(0xaec4ff, 7, 3.0, 2); scene.add(armGlow);
+  const handKick = new THREE.SpotLight(0xe8eeff, 9, 7, 0.34, 1.0, 1.6);
   handKick.position.copy(kp).add(new THREE.Vector3(-1.6, 1.6, 2.2)); handKick.target.position.copy(kp); scene.add(handKick, handKick.target);
-  // cold night fill from the living-room window (behind camera, left) so walls, doors and coats read blue-black
-  const cold = new THREE.RectAreaLight(0x5a6c9e, params.cf ?? 2.2, 8, 6);
+  const cold = new THREE.RectAreaLight(0x5a6c9e, 2.2, 8, 6);
   cold.position.set(-4.0, 7.0, 5.0); cold.lookAt(0.5, 2.0, -8); scene.add(cold);
-  // a dim cold kick down the hall so the front door and the coats separate from the dark
-  const hallKick = new THREE.PointLight(0x4a6aa8, params.hk ?? 6, 9, 1.6); hallKick.position.set(-1.2, 7.2, -10.5); scene.add(hallKick);
-  // cold rim from deep in the hall on Brody's beanie and shoulders and on Milo's hair, so both silhouettes separate
-  const rim = new THREE.SpotLight(0x8fa8e0, params.rim ?? 22, 16, 0.6, 0.9, 1.5);
+  const hallKick = new THREE.PointLight(0x4a6aa8, 6, 9, 1.6); hallKick.position.set(-1.2, 7.2, -10.5); scene.add(hallKick);
+  const rim = new THREE.SpotLight(0x8fa8e0, 22, 16, 0.6, 0.9, 1.5);
   rim.position.set(-0.6, 8.6, -11.5); rim.target.position.set(-0.6, 3.5, -6.8); scene.add(rim, rim.target);
-  // a cold rim from down the hall on Milo (3/4 to camera) so his kneeling, reaching silhouette separates from the wall
-  const miloRim = new THREE.SpotLight(0x8fa8e0, params.mrim ?? 10, 14, 0.35, 0.9, 1.5);
+  const miloRim = new THREE.SpotLight(0x8fa8e0, 10, 14, 0.35, 0.9, 1.5);
   miloRim.position.set(-2.6, 6.5, -12); miloRim.target.position.copy(mc).setY(2.5); scene.add(miloRim, miloRim.target);
-  // a soft neutral top kick on Brody's beanie (the beam's spill bouncing off the white closet and ceiling), so the
-  // beanie reads bright orange under the cold light instead of maroon
   const bh = br.head.getWorldPosition(new THREE.Vector3());
-  const beanieKick = new THREE.SpotLight(0xfff0e0, params.bk ?? 25, 9, 0.12, 0.7, 1.5);
+  const beanieKick = new THREE.SpotLight(0xfff0e0, 25, 9, 0.12, 0.7, 1.5);
   beanieKick.position.copy(bh).add(new THREE.Vector3(-1.6, 4.5, 3.0)); beanieKick.target.position.copy(bh).add(new THREE.Vector3(0, 0.5, 0)); scene.add(beanieKick, beanieKick.target);
-  // (no separate slat-bounce light: any small point light here reflects as a hot spot in the clearcoat and the boards)
 
-  // the brass glint between two slats, high up (same as S19); present in the end frame (the freeze composite)
-  let glint = null;
-  if (t > 0.5 || params.glint) glint = closetGlint(scene, { y: slatGapY(26) + 0.02, z: CL.z + 0.15, core: params.gc ?? 0.16, halo: params.gh ?? 1.3, strength: 8, haloStrength: 0.9 });
+  // the brass glint between two slats, high up (same placement as S19), billboarded so it reads round
+  const glintPos = new THREE.Vector3(CL.x - 0.012, slatGapY(26) + 0.02, CL.z + 0.15);
+  const gl = glint(scene, glintPos, { core: 0.16, halo: 1.3, strength: 8, haloStrength: 0.9, billboard: true });
 
   metalEnv(scene, env, 2.5);
-  for (const f of floors(apt)) { f.material.roughness = 0.35; f.material.envMapIntensity = 0.5; }
+  for (const fl of floors(apt)) { fl.material.roughness = 0.35; fl.material.envMapIntensity = 0.5; }
 
-  const camera = new THREE.PerspectiveCamera(params.fov ?? 59, W / H, 0.05, 200);
-  camera.position.set(...(params.cp || [-1.8, 7.6, 7.0]));
-  camera.lookAt(...(params.cl || [0.3, 3.0, -7.0]));
+  const camera = new THREE.PerspectiveCamera(59, W / H, 0.05, 200);
+  camera.position.set(-1.8, 7.6, 7.0);
+  camera.lookAt(0.3, 3.0, -7.0);
   camera.updateMatrixWorld(true);
-  // billboard the glint so it reads as a round brass glint (as in S19), not a flat disc seen edge-on on the closet plane
-  if (glint) glint.children.forEach((m) => m.lookAt(camera.position));
-  report(params, camera, W, H, { brodyHead: br.head.getWorldPosition(new THREE.Vector3()), brodyFeet: brody.position.clone(), knob: kp, brodyHand: handPos(br.armR), miloHead: mr.head.getWorldPosition(new THREE.Vector3()), miloHand: handPos(reachArm), miloBase: milo.position.clone().setY(0), closetTop: new THREE.Vector3(CL.x, CL.h, CL.z), glint: new THREE.Vector3(CL.x, slatGapY(26), CL.z + 0.15) });
   const dbg = debugCamera(scene, params, W, H, new THREE.Vector3(1, 2, -7), camera);
+
+  // ---- the state for time t (pure)
+  const d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), coneDir = new THREE.Vector3();
+  function setState(t) {
+    // the knob turn: a slow first twist, the stall, the give on the creak, on to half-turned
+    const t1 = 0.34 * EASE.inOut(remap(t, 0.2, 1.05));
+    const kick = 0.06 * EASE.out(remap(t, T_CREAK - 0.3 / fps, T_CREAK + 0.08));
+    const t2 = 0.6 * EASE.out(remap(t, T_CREAK + 0.02, 2.05));
+    const turn = t1 + kick + t2; // 0..1.0 rad
+    const tense = EASE.inOut(remap(t, 0.95, 1.2)) * (1 - 0.6 * EASE.inOut(remap(t, T_CREAK, T_CREAK + 0.4)));
+    const k = { tense, lean: EASE.inOut(remap(t, 0.3, 2.0)), listen: EASE.inOut(remap(t, 0.0, 1.6)) };
+    brody.position.copy(bc);
+    poseBrodyBase(t, k);
+    scene.updateMatrixWorld(true);
+    for (let i = 0; i < 2; i++) { // keep the hand ON the knob while the torso breathes and leans
+      aimLimb(br.armR, grip, SLEEVE_TWIST);
+      d.copy(grip).sub(handPos(br.armR, 0.19)); d.y = 0;
+      brody.position.add(d); brody.updateMatrixWorld(true);
+    }
+    aimLimb(br.armR, grip, SLEEVE_TWIST);
+    wrist.rotation.set(0, -turn, 0);
+    // the leaf gives a hair in its frame as the latch is worked (it stays shut)
+    leaf.position.copy(leafBase);
+    leaf.position.z += 0.004 * EASE.out(remap(t, T_CREAK - 0.3 / fps, T_CREAK + 0.1)) + 0.0025 * impact(t, T_CREAK, { amp: 1, freq: 14, decay: 0.05 });
+
+    const lunge = poseMilo(t);
+    scene.updateMatrixWorld(true);
+    // lights that ride with Milo and his phone
+    flash.position.copy(ledPos); flash.target.position.copy(beamTarget).add(new THREE.Vector3(0, 0.03 * wobble(t, 8, 7), 0.03 * wobble(t, 9, 6))); flash.target.updateMatrixWorld();
+    spill.position.copy(ledPos); spill.target.updateMatrixWorld();
+    cone.position.copy(ledPos);
+    coneDir.copy(flash.target.position).sub(ledPos).normalize();
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), coneDir);
+    const glow = 1 + 0.04 * Math.sin(2 * Math.PI * t / 1.2) + 0.015 * wobble(t, 12, 3);
+    screenMat.emissiveIntensity = 1.6 * glow;
+    mr.head.getWorldPosition(miloHead);
+    screenGlow.position.copy(miloHead).add(new THREE.Vector3(1.0, -0.6, 0.6)); screenGlow.intensity = 4 * glow;
+    armGlow.position.copy(handPos(reachArm)).add(new THREE.Vector3(-0.4, 1.1, 0.9));
+    // the glint: steady, a faint shimmer, swelling a touch toward the end
+    gl.set(1 + 0.05 * Math.sin(t * 9.3) * Math.sin(t * 5.1) + 0.12 * EASE.inOut(remap(t, 0.8, 2.1)), camera);
+  }
+  setState(params.at ?? 0);
+  report(params, camera, W, H, { knob: kp, brodyHand: handPos(br.armR), miloHand: handPos(reachArm), brodyLegL: handPos(br.legL, 0.1), brodyLegR: handPos(br.legR, 0.1), brodyHip: br.legL.getWorldPosition(new THREE.Vector3()), brodyBack: new THREE.Vector3(brody.position.x, 2.6, brody.position.z), glint: glintPos });
   if (dbg) return { scene, camera: dbg, post: { grain: 0, vignette: 0 } };
-  const focus = camera.position.distanceTo(new THREE.Vector3(brody.position.x, 3.5, brody.position.z));
-  const out = bake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: 0.0005, maxblur: 0.004 }, bloom: { strength: 0.55, radius: 0.5, threshold: 0.85 } });
-  return { ...out, post: { grain: 0.06, vignette: 0.6 }, exposure: params.ex ?? 1.28 };
+  const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(new THREE.Vector3(bc.x, 3.5, bc.z)), aperture: 0.0005, maxblur: 0.004 }, bloom: { strength: 0.55, radius: 0.5, threshold: 0.85 }, fps });
+
+  return {
+    scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.6 }, exposure: 1.28,
+    update(t) {
+      const snap = t > T_CREAK - 0.5 / fps && t < T_CREAK + 3.5 / fps; // the first frames of the lunge move fastest
+      const fast = t > T_CREAK - 2.5 / fps && t < T_CREAK + 0.38;
+      const slow = t > 0.15 && t < 2.0;
+      live.frame(t, setState, params.mb ?? (snap ? 7 : fast ? 4 : slow ? 2 : 1));
+    },
+  };
 }
