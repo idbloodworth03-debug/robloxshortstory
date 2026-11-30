@@ -1,0 +1,107 @@
+# production/locks.txt
+# GENERATED FILE: do not edit by hand. It is generated from series/dont-open-the-door/ep01/src/data.py
+# by series/dont-open-the-door/ep01/src/build.py, together with SERIES_BIBLE.md, SCRIPT.md and SHOTS.md,
+# so the lock text here always equals the bible's lock blocks and every SHOTS.md prompt.
+# To change a lock or a voice setting: edit data.py, then run
+#   python3 series/dont-open-the-door/ep01/src/build.py
+# Paste every block verbatim. Never paraphrase.
+
+=== STYLE LOCK ===
+(every shot prompt and every START FRAME text)
+STYLE: Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, arms ending in simple square block hands, heads smooth on top, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against a muted palette of deep blue-black shadows, warm orange practical light and cold blue phone glow. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing.
+
+=== STYLE (REFERENCE) ===
+(reference sheets only, in place of the STYLE LOCK)
+STYLE (REFERENCE): Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, arms ending in simple square block hands, heads smooth on top, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors. Clean CG game-engine render, flat neutral white studio light, everything in sharp focus, no film grain.
+
+=== AVOID LINE (positive) ===
+(ends every prompt, every START FRAME text and every reference prompt)
+Every surface, screen and prop is blank and unlabeled, and the image is clean. The only characters are smooth plastic toy figures. The mood is spooky, clean and family-safe.
+
+=== NEGATIVE PROMPT BASE ===
+(only for tools with a negative-prompt box; each shot adds its own exclusions in SHOTS.md)
+text, letters, numbers, subtitles, signs, labels, logos, brand marks, watermarks, realistic humans, voxel or pixel cubes, blood, gore, weapons, captions, realistic skin, photorealism, claw-shaped hands, stud on top of the head, hip piece, extra limbs, extra fingers, melting or morphing faces, daylight, bright even lighting
+
+=== NEGATIVE PROMPT BASE: MONSTER SHOTS ===
+(only for tools with a negative-prompt box)
+text, letters, numbers, subtitles, signs, labels, logos, brand marks, watermarks, realistic humans, voxel or pixel cubes, blood, gore, weapons, captions, photorealism, claw-shaped hands, stud on top of the head, hip piece, the creature's body, head, face, eyes or mouth, more than one finger, human finger, fingernails, daylight, bright even lighting
+
+=== CHARACTER LOCK: MILO ===
+MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain charcoal-gray hoodie with the hood down and no print. Black joggers, white socks, no shoes.
+
+=== CHARACTER LOCK: BRODY ===
+BRODY: a young adult man as a tall, broad blocky toy figure. Pale peach skin. Bright orange molded beanie. A bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic and red basketball shorts. One blue and one green slide sandal.
+
+=== CHARACTER LOCK: MOM ===
+MOM: a middle-aged woman as a blocky toy figure. Warm tan skin like Milo's. Short curly auburn molded hair and round black glasses. Face decal: kind tired smile, soft oval eyes. Beige chunky-knit cardigan over a white tee, light-wash jeans, a tan shoulder purse.
+
+=== MONSTER LOCK: THE LATE GUEST ===
+THE LATE GUEST: a towering blocky figure about twice a normal toy figure's height, stooping, with a broad flat torso shaped like a door. Matte putty-gray plastic skin like an unpainted toy. Dark-navy blazer one size too small, tiny brass buttons. Extra-long gray fingers with one joint too many. Head: a blank putty-gray cylinder like a toy figure's head with the face decal missing, and one small round brass door peephole sunk into it where the face should be.
+
+=== SET LOCK (apartment master) ===
+SET: a small, cheap city apartment at night, built like a toy-scale video-game set. A worn beige couch faces the front door at the end of a short entry hallway. On the hallway's right wall, between the couch and the front door, is a white slatted closet door. A kitchen corner with an old cream-colored fridge sits to the left of the couch. Dark wooden floor, bare off-white walls, no posters or signs.
+
+=== SET LOCK: FRONT DOOR ===
+FRONT DOOR: a plain off-white wooden apartment door with a round brass knob on the right side, a brass deadbolt just above it, a small round brass peephole at eye height, a brass mail-slot flap at waist height, and a thin gap at the bottom where warm orange hallway light leaks in.
+
+=== SET LOCK: CLOSET DOOR ===
+CLOSET DOOR: a tall white slatted closet door with horizontal louvered slats, thin black gaps between the slats and a small round brass knob on the right edge, set into the hallway's off-white wall.
+
+=== PROP LOCK: FRIDGE NOTE ===
+FRIDGE NOTE: one sheet of yellowed lined notebook paper with no writing on it, taped crookedly with two strips of yellowed tape to an old cream-colored fridge with a plain, blank door. Its bottom edge is torn off in a jagged line; the torn-off strip is the same blank yellowed paper.
+
+=== PROP LOCK: TORN STRIP ===
+TORN STRIP: the torn-off bottom strip of the fridge note, a narrow strip of blank yellowed lined notebook paper with a jagged top edge and no writing on it.
+
+=== PROP LOCK: PHONE ===
+PHONE: a plain featureless black slab phone with a smooth, blank front and back.
+
+--- Partial locks: in partial-reveal shots, paste only the lock sentences for what is visible ---
+
+=== PARTIAL LOCK: BRODY, hand only ===
+(Episode 1: S01, S06)
+BRODY: Pale peach skin. A bright orange wristband on his right wrist.
+
+=== PARTIAL LOCK: BRODY after the tackle (his slides have flown off) ===
+(Episode 1: S09, S12, S13, S16, S20)
+BRODY: a young adult man as a tall, broad blocky toy figure. Pale peach skin. Bright orange molded beanie. A bright orange wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic and red basketball shorts.
+
+=== PARTIAL LOCK: MILO, thumb and sleeve cuff only ===
+(Episode 1: S04)
+MILO: Warm tan skin. Oversized plain charcoal-gray hoodie with the hood down and no print.
+
+=== PARTIAL LOCK: THE LATE GUEST, one fingertip only ===
+(Episode 1: S17)
+THE LATE GUEST: Matte putty-gray plastic skin like an unpainted toy. Extra-long gray fingers with one joint too many.
+
+--- TTS voice settings (identical to SCRIPT.md, section 1) ---
+
+=== VOICE: NARRATOR ===
+Who: Milo, first person. Bright, dry, fast storytime voice
+Chosen voice: Not picked yet (after the audition, record the name and voice ID in VOICE_CAST in ep01/src/data.py)
+Settings: Audition Lawrence, Darian and Sawyer, plus 2-3 energetic young-adult male voices from the Voice Library. Don't lock the series to an expiring Default voice. Speed 1.15 (up to 1.20), Stability 45%, Similarity 75%, Style 0, Speaker boost on. Calibrate with the guide's 30-word test line: it must run 8.7-9.3 s. Add up to 1.12x in CapCut if needed, and never go past about 1.35x total
+Mix: Dry, the loudest steady element, peaking around -6 to -3 dB
+
+=== VOICE: BRODY ===
+Who: Brody's own voice. Mandatory and different from the narrator: the voice-copy joke only works if he has his own voice
+Chosen voice: Not picked yet
+Settings: An upbeat, goofy young-male Voice Library voice. Speed 1.10-1.20 so his lines hit about 3.3 w/s. Stability 35-40% for more bounce
+Mix: Dry, close, a little brighter than the narrator
+
+=== VOICE: DOOR-MOM ===
+Who: The Late Guest wearing Mom's voice through the door
+Chosen voice: Not picked yet (this is also Mom's own voice from Episode 2 on)
+Settings: A warm middle-aged female voice. Speed 1.0, so it lands about 2.9 w/s and sounds slightly too slow next to everyone else. Stability 75-85%, so it's too even
+Mix: In CapCut: pitch -1 semitone, a low-pass "muffled" filter (cut highs above about 1.5 kHz), light hallway reverb. It should sound like it's coming through wood
+
+=== VOICE: DOOR-BRODY ===
+Who: The Late Guest wearing Brody's voice
+Chosen voice: Brody's voice
+Settings: Brody's own voice, rendered at Speed 1.0 with Stability 85% so it's flat and calm
+Mix: Pitch -3 semitones, then the same muffle and reverb as DOOR-MOM. That's why Brody asks "Is my voice that deep?"
+
+=== VOICE: INSIDE-MOM ===
+Who: The same Mom voice, now inside the room
+Chosen voice: The DOOR-MOM voice
+Settings: The DOOR-MOM voice with whispery delivery. If Multilingual v2 won't whisper, generate this one line in Eleven v3 with a whisper tag (v3 has no speed slider, so trim the pause after "Sweetie..." to fit 1.7 s)
+Mix: No muffle and no reverb. Dry, centered and close, as if it's right at the viewer's ear. The contrast with the muffled door voice is the scare

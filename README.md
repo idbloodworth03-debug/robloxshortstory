@@ -10,7 +10,7 @@ Every night at 3 AM something knocks on the door, using the voice of someone you
 |---|---|
 | [`series/dont-open-the-door/SERIES_BIBLE.md`](series/dont-open-the-door/SERIES_BIBLE.md) | The whole show: characters, the monster's rules, the fridge rules, the apartment, the visual "locks", running gags, the Season 1 arc and the like-goal strategy. |
 | [`series/dont-open-the-door/ep01/SCRIPT.md`](series/dont-open-the-door/ep01/SCRIPT.md) | Episode 1, second by second: narration, on-screen text, which shot goes where, sound effects and edit notes. |
-| [`series/dont-open-the-door/ep01/narration.txt`](series/dont-open-the-door/ep01/narration.txt) | Paste-ready text for the TTS narrator. |
+| [`series/dont-open-the-door/ep01/narration.txt`](series/dont-open-the-door/ep01/narration.txt) | Every spoken line in timeline order, with no voice tags. Paste it into YouTube Auto-sync; for the TTS, use the per-voice lists in `SCRIPT.md` section 1. |
 | [`series/dont-open-the-door/ep01/SHOTS.md`](series/dont-open-the-door/ep01/SHOTS.md) | Copy-paste AI prompts: reference images first, then one start frame and one video prompt per shot. |
 | [`series/dont-open-the-door/ep01/captions.srt`](series/dont-open-the-door/ep01/captions.srt) | Backup captions. CapCut auto-captions on your real audio sync better. |
 | [`series/dont-open-the-door/ep01/POST.md`](series/dont-open-the-door/ep01/POST.md) | Upload kit: TikTok caption, YouTube title and description, hashtags, pinned comment, cover frame, checklist. |
@@ -22,7 +22,7 @@ Every night at 3 AM something knocks on the door, using the voice of someone you
 1. Read `production/PRODUCTION_GUIDE.md` sections 1-3 once.
 2. Generate the reference images in `SHOTS.md`. They become canon, so get them right before anything else.
 3. For each shot in `SHOTS.md`, make the start frame, then the video clip. Generate 2-3 takes per shot and keep the best one.
-4. Paste `narration.txt` into your TTS tool, using the voice and speed settings in `SCRIPT.md` (section 1). Make Brody's and the door voices as separate clips.
+4. Generate each voice's lines as separate clips from the per-voice lists in `SCRIPT.md` section 1, with the voice and speed settings there (narration.txt mixes all five voices with no tags; paste it only into YouTube Auto-sync).
 5. Edit in CapCut following the timeline in `SCRIPT.md`. Add auto-captions styled as in the guide, section 6.
 6. Post using `POST.md`. Have Part 2 written before Part 1 goes up.
 
