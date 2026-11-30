@@ -14,6 +14,8 @@
 //   f64 (2.150)  SLIDE-WHISTLE: he SLUMPS lower into the couch through the whistle (~0.55 s to the last frame):
 //                hips slide forward, he sinks into the cushion, the torso reclines, legs lift a touch, the head
 //                tips forward so he keeps grinning at the phone, which follows his face down. Slight settle bounce.
+//                The sandals swing into the moonlight that lights the coffee-table mug: their shadow fades in
+//                over the mug across ~14 frames (a twin moon light, crossfaded) instead of snapping across it.
 //   camera       static (as SHOTS.md).
 import * as THREE from 'three';
 import { makeBrody, setFace, FACE_VARIANTS as FV } from '../../lib/figures.js';
@@ -58,6 +60,15 @@ export default async function ({ W, H, params, renderer }) {
   moon.map = blindsTexture({ slats: 8, duty: 0.45 });
   moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); moon.shadow.bias = -0.001;
   scene.add(moon, moon.target);
+  // a twin of the moon whose shadow map sees Brody's legs frozen in their pose at the slump's start (see pose()):
+  // the slump swings his sandals into the moonlight that falls on the coffee-table mug, and that hard shadow edge
+  // crossed the bright mug in 2 frames; crossfading moon -> twin -> moon spreads it over ~14 frames
+  const MOON_I = moon.intensity;
+  const moonB = new THREE.SpotLight(0xa9c6ff, 0, 40, 0.24, 0.35, 1.0);
+  moonB.position.copy(moon.position); moonB.target.position.copy(moon.target.position);
+  moonB.map = moon.map; moonB.castShadow = true; moonB.shadow.mapSize.set(1024, 1024); moonB.shadow.bias = -0.001;
+  moonB.visible = false;
+  scene.add(moonB, moonB.target);
   const fill = new THREE.PointLight(0x4664a8, params.fill ?? 38, 22, 1.3); fill.position.set(cx + 2, 8.6, cz - 3); scene.add(fill);
   const back = new THREE.PointLight(0x3a5490, params.backf ?? 24, 16, 1.3); back.position.set(4.5, 7.5, 7.5); scene.add(back);
   metalEnv(scene, env, 2.0);
@@ -91,6 +102,9 @@ export default async function ({ W, H, params, renderer }) {
     rig.body.position.copy(BODY0).add(HIP).sub(tmp).add(new THREE.Vector3(0, 0.03 * bob, 0));
     // the whole figure: hips slide forward (his +z = world -z) and sink into the cushion on the slump
     brody.position.copy(ROOT).add(new THREE.Vector3(0, -0.32 * sl, -0.5 * sl));
+    // moonlight: the slump's leg shadow fades in over the mug instead of snapping across it
+    const mw = t < SLUMP ? 1 : smooth(remap(t, SLUMP, SLUMP + 0.45));
+    moon.intensity = MOON_I * mw; moonB.intensity = MOON_I * (1 - mw); moonB.visible = mw < 1;
     // legs: straight out, feet kicking up alternately (only upward, so the calves never dig into the cushion);
     // they lift a touch as he slides down
     const kick = (p) => 0.5 + 0.5 * Math.sin(p);
@@ -117,6 +131,15 @@ export default async function ({ W, H, params, renderer }) {
     setFace(brody, blinking(t, [1.2], 0.1) ? FV.brodyBlink : FV.brody);
     live.bokehPass.uniforms.focus.value = camera.position.distanceTo(face);
   }
+  // the twin moon's shadow casters: the leg meshes as they are at the slump's start (pose is pure, so pose it there,
+  // keep their world matrices, and let update() reset everything)
+  pose(SLUMP); brody.updateMatrixWorld(true);
+  const SH_B = moonB.shadow.camera;
+  for (const leg of [rig.legR, rig.legL]) leg.traverse((o) => {
+    if (!o.isMesh || !o.castShadow) return;
+    const frozen = o.matrixWorld.clone();
+    o.onBeforeShadow = (r, obj, cam, shadowCam) => { if (shadowCam === SH_B) obj.modelViewMatrix.multiplyMatrices(shadowCam.matrixWorldInverse, frozen); };
+  });
   // sub-frames: 1 while rocking, 2 through the slump
   const subs = (t) => params.mb ?? (t > 2.1 ? 2 : 1);
   const update = (t) => live.frame(t, pose, subs(t));

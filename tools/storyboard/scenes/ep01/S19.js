@@ -37,9 +37,13 @@ export default async function ({ W, H, params, renderer }) {
   const CL = LAYOUT.closet;
   const closet = apt.userData.closet, { hinge, leaf, knob } = closet.userData;
   const leafBase = leaf.position.clone();
-  const slats = leaf.children.filter((c) => c.isMesh && c.geometry.type === 'BoxGeometry');
+  // the louvers only: the stiles and rails are RoundedBoxGeometry, whose .type is ALSO 'BoxGeometry' (it extends it),
+  // so pick the slats by their real size (2.5 x 0.17 x 0.06); the stiles and rails never rattle in their own leaf.
+  const slats = leaf.children.filter((c) => c.isMesh && c.geometry.type === 'BoxGeometry' && c.geometry.parameters.width > 2 && c.geometry.parameters.height < 0.2);
   const r = rng(7);
-  const slatK = slats.map((s) => ({ s, x0: s.rotation.x, y0: s.position.y, amp: 0.12 + r() * 0.12, f: 7 + r() * 4, ph: (r() - 0.5) * 1.2, dec: 0.1 + r() * 0.08, dl: r() * 0.02 }));
+  // amplitude capped at 0.12 rad: about -0.6 +- 0.12 the slat's rotated section (0.17 x 0.06) stays inside the 0.16-deep
+  // stiles it is housed in (half-depth 0.085 sin r + 0.03 cos r <= 0.079 < 0.08), so the ends never poke out of them
+  const slatK = slats.map((s) => ({ s, x0: s.rotation.x, y0: s.position.y, amp: 0.07 + r() * 0.05, f: 7 + r() * 4, ph: (r() - 0.5) * 1.2, dec: 0.1 + r() * 0.08, dl: r() * 0.02 }));
   const knobBase = knob.position.clone();
 
   // the flashlight: low, from Milo kneeling off-camera left, a little tilted (the "shaky" beam)
@@ -63,8 +67,6 @@ export default async function ({ W, H, params, renderer }) {
   const pushDir = look.clone().sub(camBase).normalize();
   camera.position.copy(camBase); camera.lookAt(look);
   const dbg = debugCamera(scene, params, W, H, new THREE.Vector3(CL.x, 3, CL.z), camera);
-  if (dbg) return { scene, camera: dbg, post: { grain: 0, vignette: 0 } };
-
   // dust shaken off the closet header and the louvers by the knock, pushed out into the hallway, lit by the beam
   const beamLight = coneLight(flashPos, flashTgt, { angle: 0.55, penumbra: 0.9, range: 16 });
   const lit = (x, y, z) => 0.07 + 0.93 * beamLight(x, y, z);
@@ -76,7 +78,7 @@ export default async function ({ W, H, params, renderer }) {
   const floatMotes = motes(scene, 40, { box: [[0.0, 3.2], [0.6, 4.2], [CL.z - 1.8, CL.z + 2.6]], size: [0.008, 0.018], opacity: 0.45, drift: 0.09, speed: 0.3, camera, H, seed: 4,
     light: beamLight, kick: (t) => ({ x: -0.12 * envelope(t, T_KNOCK, 0.5) * (t > T_KNOCK ? 1 - Math.exp(-(t - T_KNOCK) * 6) : 0), y: 0, z: 0 }) });
 
-  const live = liveBake(renderer, scene, camera, W, H, { bokeh: params.nobokeh ? null : { focus: camBase.distanceTo(new THREE.Vector3(CL.x, 4, CL.z)), aperture: 0.0005, maxblur: 0.004 }, bloom: params.nobloom ? null : { strength: 0.6, radius: 0.5, threshold: 0.85 }, fps, samples: params.samples ?? 4 });
+  const live = dbg ? null : liveBake(renderer, scene, camera, W, H, { bokeh: params.nobokeh ? null : { focus: camBase.distanceTo(new THREE.Vector3(CL.x, 4, CL.z)), aperture: 0.0005, maxblur: 0.004 }, bloom: params.nobloom ? null : { strength: 0.6, radius: 0.5, threshold: 0.85 }, fps, samples: params.samples ?? 4 });
   if (params.noshadow) renderer.shadowMap.enabled = false;
 
   function setState(t) {
@@ -85,7 +87,7 @@ export default async function ({ W, H, params, renderer }) {
     camera.position.copy(camBase).addScaledVector(pushDir, push)
       .add(new THREE.Vector3(0.006 * wobble(t, 3, 0.9), 0.005 * wobble(t, 8, 0.7), 0.004 * wobble(t, 13, 0.8)));
     camera.lookAt(look);
-    if (live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(new THREE.Vector3(CL.x, 4, CL.z));
+    if (live && live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(new THREE.Vector3(CL.x, 4, CL.z));
 
     // ---- the knock from inside: the leaf shoved out into the hallway in its frame, ringing out
     const kn = impact(t, T_KNOCK, { amp: 1, freq: 7.5, decay: 0.075 });
@@ -97,7 +99,7 @@ export default async function ({ W, H, params, renderer }) {
     leaf.rotation.z = 0.004 * kn2;                    // racks in its frame
     for (const k of slatK) {
       k.s.rotation.x = k.x0 + impact(t, T_KNOCK + k.dl, { amp: k.amp, freq: k.f, decay: k.dec, phase: k.ph });
-      k.s.position.y = k.y0 + 0.006 * impact(t, T_KNOCK + k.dl, { amp: 1, freq: k.f * 1.3, decay: k.dec * 0.8, phase: k.ph + 1 });
+      k.s.position.y = k.y0 + 0.004 * impact(t, T_KNOCK + k.dl, { amp: 1, freq: k.f * 1.3, decay: k.dec * 0.8, phase: k.ph + 1 });
     }
     knob.position.copy(knobBase); knob.position.z += 0.02 * impact(t, T_KNOCK, { amp: 1, freq: 13, decay: 0.06, phase: 0.4 });
 
@@ -122,6 +124,7 @@ export default async function ({ W, H, params, renderer }) {
     dustTop(t); dustSlats(t); floatMotes(t);
   }
 
+  if (dbg) return { scene, camera: dbg, post: { grain: 0, vignette: 0 }, update(t) { setState(t); } };
   return {
     scene: live.scene, camera: live.camera, post: { grain: params.nograin ? 0 : 0.06, vignette: 0.6 }, exposure: 1.2,
     update(t) {

@@ -45,7 +45,7 @@ export default async function ({ W, H, params, renderer }) {
 
   // the light under the front door, with the two still foot shadows far apart in it (the right one where it shifted
   // its weight in S14a: 0.09 outward, 6 % broader)
-  const feet = [{ x: -1.42, w: 0.62 }, { x: 1.49, w: 0.70 }];
+  const feet = [{ x: -1.42, w: 0.62 }, { x: 1.54, w: 0.73 }]; // the right foot as S14a leaves it (x 1.4 + 0.14, w 0.66 x 1.1)
   const gap = doorGap(scene, apt, { level: 1, feet, glow: 4.5, rect: 7 });
   const pool = floorPool(scene, { strength: 0.85, length: 7.5, width: 7.2, soft: 0.16, notches: feet, notchDepth: 0.9 });
   const halo = gapHalo(scene, { strength: 0.6, width: 5.4, height: 0.8, feet });

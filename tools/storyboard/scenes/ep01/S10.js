@@ -8,14 +8,16 @@
 // The flap is the door's MOUTH. MOTION PLAN (local frames; ev(f) keys a beat 0.3 frame early so it is fully in on f):
 //  a  f0-1   flap shut, still.             b  f0-1   flap shut, still.
 //     f2     FLAP-UP-1: it starts to lift     f2     FLAP-UP-2: it starts to lift
-//            by itself (the squeak): the latch lets go and it cracks open ~9 deg ON that frame (dark gap, warm lip),
-//            hangs a beat, then lifts slowly, open a few cm by ~f19, a small settle;
+//            by itself (the squeak): the latch lets go and it POPS open ~15 deg between f1 and f2 (an instant
+//            unlatch, so f2 shows a crisp dark gap + warm lip and f1 shows nothing), settles back a little, hangs a beat
+//            (the rusty hitch), then lifts slowly, open a few cm by ~f19, a small settle;
 //            darkness behind it, a thin warm rim of corridor light leaking around the edges of the slot, a dim warm
 //            spill on the mat below. While the voice talks, the flap trembles very slightly with each word (it
 //            breathes the words) and a few warm motes puff out of the slot on each word.
 //     f66    it lifts a hair (released),  b  f43    the same,
 //     f69    FLAP-DOWN-1: it SLAMS shut:      f46    FLAP-DOWN-2: it slams shut (CLACK on that frame),
-//            two little metal rebounds over ~4 frames, then still; the rim light and the spill die with it.
+//            two little metal rebounds over ~4 frames, then still; the rim light and the spill die with it, and the
+//            last breathed motes fade out as it drops (none left hanging on the shut flap).
 // Word times (audio/word_times.json as of the 15:59 timeline, local to each segment) drive the tremble and the puffs;
 // re-copy them (and the up/down frames) here if the voices change again.
 // Idle life: warm motes drift low in the strip's glow. Camera static (b: a slow 4% creep in). motionBlur 3 only on
@@ -98,7 +100,7 @@ export default async function ({ W, H, params, renderer }) {
     drift: 0.12, speed: 0.35, camera, H, seed: seg === 'b' ? 4 : 3 });
   const R = rng(seg === 'b' ? 91 : 19), BREATH = [];
   for (const [w0] of S.words) for (let i = 0; i < 3; i++) BREATH.push({ t0: w0 + R() * 0.08, x: (R() - 0.5) * 0.8, y: 2.36 + R() * 0.05, vz: 0.4 + R() * 0.5, vy: -0.08 - R() * 0.14, vx: (R() - 0.5) * 0.25, s: 0.01 + R() * 0.008, life: 0.9 + R() * 0.7, a: 0.3 + R() * 0.35 });
-  const breath = specks(scene, BREATH.length, { color: 0xffb070, opacity: 0.45, camera, H, additive: true });
+  const breath = specks(scene, BREATH.length, { color: 0xff9a4c, opacity: 0.4, camera, H, additive: true, soft: 1.0 });
 
   const chain = await liveBake(renderer, scene, camera, W, H, { bokeh: { focus: 5.2, aperture: 0.0006, maxblur: 0.004 }, bloom: { strength: 0.5, radius: 0.5, threshold: 0.85 }, freezeShadows: true, tune: params.tune || {} });
   const focus = camera.position.distanceTo(new THREE.Vector3(0, 2.55, LAYOUT.door.z + 0.2));
@@ -107,7 +109,8 @@ export default async function ({ W, H, params, renderer }) {
   // the flap angle (0 shut .. OPEN): lift with one rusty hitch + settle; word tremble; release, slam, two rebounds
   // the latch lets go: the flap CRACKS open ~9 degrees on the up frame itself (dark gap + warm lip visible on that frame),
   // hangs there a beat (the rusty hitch), then lifts slowly the rest of the way and settles
-  const lift = [[T_UP, 0], [T_UP + 0.045, 0.32, 'snap'], [T_UP + 0.17, 0.37, 'inOut'], [T_UP + 0.52, 1.035, 'inOut'], [T_UP + 0.68, 1.0, 'inOut']];
+  // (the pop completes 0.05 frame after T_UP, before f2's first motion-blur sub-frame at -0.25 frame: crisp on f2)
+  const lift = [[T_UP, 0], [T_UP + 0.0015, 0.42, 'linear'], [T_UP + 0.05, 0.355, 'out'], [T_UP + 0.17, 0.37, 'inOut'], [T_UP + 0.52, 1.035, 'inOut'], [T_UP + 0.68, 1.0, 'inOut']];
   const words = (t) => S.words.reduce((v, [a, b]) => v + (t < a ? 0 : t < a + 0.05 ? (t - a) / 0.05 : Math.exp(-(t - a - 0.05) / Math.max(0.08, (b - a) * 0.6))), 0);
   function flapAt(t) {
     if (t < T_UP) return 0;
@@ -136,7 +139,8 @@ export default async function ({ W, H, params, renderer }) {
       const u = t - p.t0;
       if (u < 0 || u > p.life || t > T_DOWN + 0.6) { breath.set(i, 0, -50, 0, 0, 0.001); return; }
       const kk = 1 - Math.exp(-u / 0.35);
-      breath.set(i, p.x + p.vx * kk, p.y + p.vy * u, DZ + 0.24 + p.vz * kk, p.a * Math.min(1, u / 0.06) * Math.pow(1 - u / p.life, 1.5), p.s);
+      const hush = 1 - EASE.smooth(clamp01((t - (T_DOWN - 0.14)) / 0.16)); // the mouth shuts: the breath is gone
+      breath.set(i, p.x + p.vx * kk, p.y + p.vy * u, DZ + 0.24 + p.vz * kk, hush * p.a * Math.min(1, u / 0.06) * Math.pow(1 - u / p.life, 1.5), p.s * 1.3);
     });
     breath.commit();
     chain.render();

@@ -24,7 +24,8 @@
 //   2.75-4.50  B24, "the other half of rule eight": a slow push-in onto the scrap lying still (about 125%, the edit
 //              note's punch-in done in camera), the focus easing onto the scrap: faint pencil scribble along its ruled
 //              line shows there is writing, soft and far too small to read. The beam keeps its tremble.
-//   camera: static until 2.75, then the eased push-in. No shake.
+//   camera: static until 2.75, then the eased push-in. No shake. Framed ~160 px higher than the storyboard aim (a
+//              0.1 rad tilt down) so the strip slides above the caption band; the push-in ends with the scrap above it.
 // Motion blur: 2 sub-frames during the slide, the stop and the flutter; 1 elsewhere.
 import * as THREE from 'three';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
@@ -154,6 +155,11 @@ export default async function ({ W, H, params, renderer }) {
   metalEnv(scene, env, 2.5);
   for (const f of floors(apt)) { f.material.roughness = 0.4; f.material.envMapIntensity = 0.4; }
 
+  // The storyboard aim, then tilted 0.1 rad down and 0.05 rad right (everything ~160 px higher, ~80 px left) so the
+  // sliding strip and the fingertip play ABOVE the edit's caption band (y 1150-1270) and mostly clear of the right
+  // platform-UI column; the B24 push-in adds 0.05 rad more tilt and 0.06 more yaw so it ends with the scrap centred
+  // above the band (paper centroid y ~960 on the last frame).
+  const CAM_TILT = params.ct ?? 0.1, CAM_TILT_END = params.ct2 ?? 0.05, CAM_YAW = params.cy ?? 0.05, CAM_YAW_END = params.cy2 ?? 0.06;
   const camera = new THREE.PerspectiveCamera(62, W / H, 0.02, 200);
   const camBase = new THREE.Vector3(1.3, 0.45, -7.35), lookBase = new THREE.Vector3(3.4, 0.15, -7.55);
   camera.position.copy(camBase); camera.lookAt(lookBase);
@@ -216,6 +222,8 @@ export default async function ({ W, H, params, renderer }) {
     look.copy(lookBase).lerp(new THREE.Vector3(centerEnd.x + 0.25, 0.06, centerEnd.z - 0.05), 0.55 * pk);
     camera.fov = lerp(62, 55, pk);
     camera.lookAt(look);
+    camera.rotateY(-(CAM_YAW + CAM_YAW_END * pk));
+    camera.rotateX(-(CAM_TILT + CAM_TILT_END * pk));
     if (live && live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(center.clone().addScaledVector(dir, lerp(0, -0.25, pk)));
     dust(t);
   }

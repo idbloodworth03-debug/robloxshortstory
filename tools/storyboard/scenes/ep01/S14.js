@@ -13,10 +13,11 @@
 //    light and drift toward the lens; the Guest's two foot shadows never move except for the one weight shift.
 //  S14a (81 f, 2.7 s; "Under the door, two shadows. Way too far apart."):
 //    f 0-53   the two shadows hold dead still in the strip.
-//    f 54     floor-creak: the RIGHT shadow shifts its weight ON this frame: it slides 0.09 outward (toward the door's
-//             right edge) and broadens a touch (heel down), easing out with a small overshoot, settled by f ~63;
-//             the gap light dips 4 % for 3 frames as the threshold board flexes under it.
-//    f 63-80  hold (shifted).
+//    f 54     floor-creak: the RIGHT shadow shifts its weight ON this frame: it slides 0.14 outward (toward the door's
+//             right edge, ~35 px on the 1080 frame, a quarter of it by f 55) and broadens 10 % (heel down), easing
+//             out with a small overshoot, settled by f ~65; the gap light dips 6 % for 3 frames as the threshold
+//             board flexes under it. Motion blur 2 while it slides (f 54-59).
+//    f 65-80  hold (shifted).
 //  S14b (42 f, 1.4 s; "Then... the knocking stops."): the right shadow keeps its shifted place (continuity S14a ->
 //    S15 -> S14b).
 //    f 0-24   hold, strip on.
@@ -52,7 +53,7 @@ export default async function ({ W, H, params, renderer }) {
 
   // the gap under the door + the two foot shadows, too far apart (each right at a far edge of the door)
   const feet = [{ x: -1.42, w: 0.62 }, { x: 1.4, w: 0.66 }];
-  const SHIFT = 0.09; // the right foot's weight shift (S14a f54), kept in S15 and S14b
+  const SHIFT = 0.14; // the right foot's weight shift (S14a f54), kept in S15 (foot x 1.54) and S14b
   const gap = doorGap(scene, apt, { level: 1, residual: 0, feet, glow: params.glow ?? 2.6, rect: 5 });
   gap.group.scale.y = 1.6; // storyboard cheat: the slot drawn 1.6x taller so the lit gap and the feet read on a phone
   for (const o of apt.userData.door.children) if (Math.abs(o.position.x) < LAYOUT.door.w / 2) o.position.y += 0.08;
@@ -117,8 +118,8 @@ export default async function ({ W, H, params, renderer }) {
     const flick = 1 - 0.025 * (0.5 + 0.5 * noise1(t, 3, 7)) - 0.012 * Math.max(0, noise1(t, 8, 19));
     const off = seg === 'b' && t >= T_OFF;
     const dOff = t - T_OFF;
-    const shiftK = seg === 'a' ? settle(t, T_SHIFT, T_SHIFT + 0.22, { overshoot: 0.18, settleTime: 0.18 }) : 1;
-    const creakDip = seg === 'a' ? 1 - 0.04 * flare(t, [1.8], { decay: 0.05 }) : 1;
+    const shiftK = seg === 'a' ? settle(t, T_SHIFT, T_SHIFT + 0.18, { overshoot: 0.15, settleTime: 0.18 }) : 1;
+    const creakDip = seg === 'a' ? 1 - 0.06 * flare(t, [1.8], { decay: 0.05 }) : 1;
     level = off ? 0 : flick * creakDip;
     const ember = off ? 0.024 + 0.02 * Math.exp(-dOff / 0.12) : 0;
     gap.back.material.color.copy(off ? emberBack : backBase).multiplyScalar(off ? ember : level);
@@ -141,8 +142,8 @@ export default async function ({ W, H, params, renderer }) {
     for (const f of fl) f.material.emissiveIntensity = (off ? 0.42 : 0.25) * darkK;
     // ---- the right foot shadow: weight shift (S14a f54), shifted from then on
     const dx = SHIFT * shiftK;
-    footR.position.x = footX0 + dx; footR.scale.x = 1 + 0.06 * clamp01(shiftK);
-    penR.position.x = footX0 + dx; penR.scale.x = 1 + 0.06 * clamp01(shiftK);
+    footR.position.x = footX0 + dx; footR.scale.x = 1 + 0.1 * clamp01(shiftK);
+    penR.position.x = footX0 + dx; penR.scale.x = 1 + 0.1 * clamp01(shiftK);
     // the line light segment right of the foot narrows as the shadow moves out (keeps the strip's light consistent)
     for (const b of lineBase) if (b.x > footX0) { const right = b.x + b.w / 2, left = b.x - b.w / 2 + dx + 0.02 * clamp01(shiftK); b.l.width = Math.max(0.02, right - left); b.l.position.x = (left + right) / 2; }
     dust.update(t, 1);
@@ -152,7 +153,8 @@ export default async function ({ W, H, params, renderer }) {
     camera.lookAt(lookBase.x + 0.01 * noise1(t, 22, 0.4), lookBase.y + 0.008 * br, lookBase.z);
   }
 
-  const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, 1); };
+  const blurAt = (t) => (seg === 'a' && t > 1.78 && t < 1.98 ? 2 : 1); // the weight shift (f 54-59)
+  const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? (params.t != null ? (seg === 'b' ? 1.39 : 0) : 0));
   return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.6 }, exposure: 1.25 };
 }

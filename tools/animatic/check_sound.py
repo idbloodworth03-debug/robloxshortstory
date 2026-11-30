@@ -5,8 +5,9 @@
 
 Reads edit/timeline.json, edit/sound_cues.json, final/stems/*.wav, final/mix.wav, audio/lines/manifest.json and
 audio/word_times.json (all written by make_animatic.py / sound_design.py / align_words.py). Checks:
-  events     every sync event's cue sits on the event time (cue sheet), and an onset is DETECTED in the fx stem
-             within +-1 frame of it (multi-band energy rise); offset events (the scrape stopping, the hum cut) are
+  events     every sync event's cue sits on the event time (cue sheet), its own audio is audible within 1 frame of it
+             (first sample within 20 dB of the cue's peak, 'onset_ms' in the cue sheet: no slow swell starting on a sync
+             point), and an onset is DETECTED in the fx stem within +-1 frame of it (multi-band energy rise); offset events (the scrape stopping, the hum cut) are
              detected as a drop; voice events as the line's onset in the voice stem
   silence    nothing at all on fx/music from hum-cut to the closet knock; the whole mix silent from the end of the
              last voice line before it
@@ -301,8 +302,10 @@ def main():
         else:
             det, strength = onset_near(mono['fx'], sr, t)
             err = None if det is None else det - t
-            row.update(kind='onset', detected=det, err_ms=None if err is None else round(err * 1000, 1),
-                       rise_db=round(strength, 1), ok=bool(cs) and row['placed_err_ms'] < 0.5 and err is not None and abs(err) <= TOL)
+            own = max([c['onset_ms'] for c in cs if c.get('onset_ms') is not None] or [None], key=lambda v: -1 if v is None else v)
+            row.update(kind='onset', detected=det, err_ms=None if err is None else round(err * 1000, 1), own_onset_ms=own,
+                       rise_db=round(strength, 1), ok=bool(cs) and row['placed_err_ms'] < 0.5 and err is not None and abs(err) <= TOL
+                       and own is not None and own <= 1000 * TOL)
         ok_all &= row['ok']
         rows.append(row)
 
@@ -407,7 +410,7 @@ def main():
     for r in rows:
         print(f"{r['event']:15s} {r['t']:7.3f}  {r['kind']:6s} {'OK ' if r['ok'] else 'BAD'}  "
               + (f"detected {r['detected']:.3f} ({r['err_ms']:+.1f} ms)" if r.get('detected') is not None else r.get('detail', 'NOT DETECTED'))
-              + (f"  rise {r['rise_db']} dB" if 'rise_db' in r else '') + (f"  drop {r['drop_db']} dB" if 'drop_db' in r else ''))
+              + (f"  rise {r['rise_db']} dB, own onset +{r['own_onset_ms']} ms" if 'rise_db' in r else '') + (f"  drop {r['drop_db']} dB" if 'drop_db' in r else ''))
     for r in crow:
         print(f"  cue {r['cue']:34s} {r['stem']:5s} {r['t']:7.3f}  {'OK ' if r['ok'] else 'BAD'}  onset "
               + (f"{r['onset_err_ms']:+.1f} ms" if isinstance(r['onset'], float) else str(r['onset']))

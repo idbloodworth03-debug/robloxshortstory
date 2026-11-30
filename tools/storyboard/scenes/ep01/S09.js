@@ -14,12 +14,18 @@
 //   f9-12   blinks out of the shock faces (Brody f9-11, Milo f11-13), back to their printed faces: dazed.
 //   f13-53  dazed idle: slow breathing (chests rise), Brody's head lolls, his bare feet wiggle, Milo's head
 //           rolls a little toward the lens, one more blink each (Brody f33, Milo f44), the phone glow breathes.
-//   f26     "owes": a quick 7% snap zoom-in (SHOTS.md edit note; the edit does not add it), held to the end.
+//   f26     "owes": a SNAP punch-in to 120% (SCRIPT edit rule 5 / SHOTS.md edit note; the edit does not add one): it
+//           starts on f26 and is fully in on f27 (2-frame snap, a 5% overshoot settling by f30), held to the end.
+// Framing: the approved overhead, panned 90 px (of 1920) so the composition sits lower: Milo's face clears the caption
+// band (y 1150-1270) and Brody's raised arm clears the top label (y 190-230) and the tally before the punch-in; the
+// 120% punch-in is centred on the frame, so after it Milo's head sits at y ~1326-1524 (between the captions and the
+// platform UI) and Brody's face at y ~456+. Pan and punch-in are a lens shift (camera view offset): no re-perspective.
 import * as THREE from 'three';
 import { makeMilo, makeBrody, pose, setFace, FACES, FACE_VARIANTS } from '../../lib/figures.js';
 import { makeApartment, makePhone, LAYOUT } from '../../lib/set.js';
 import { nightBase, nightEnvironment, stripLine, floorPool, stripHalo, tuneMaterials, closetVoid, layOnBack, entryProps } from '../../lib/helpers-g2door.js';
 import { ev, liveBake, specks, rng, lerp, clamp01, EASE, wobble, blurGate } from '../../lib/anim-g2.js';
+import { track } from '../../lib/anim.js';
 
 export default async function ({ W, H, params, renderer }) {
   const fps = params.fps || 30;
@@ -97,6 +103,15 @@ export default async function ({ W, H, params, renderer }) {
   };
   const rebound = (d, amp, T = 0.17, decay = 0.13) => d < 0 ? 0 : amp * Math.exp(-d / decay) * Math.abs(Math.sin(Math.PI * d / T));
 
+  // pan + punch-in as a view offset of the full frame (zoom about the frame centre, then the 90 px pan)
+  const PAN = 90 / 1920 * H, ZOOM = 1.2, T_OWES = ev(26, fps);
+  const SNAP = [[T_OWES, 0], [T_OWES + 0.05, 1.05, 'out'], [T_OWES + 0.15, 1, 'inOut']];
+  const dustScale = dust.material.uniforms.scale.value;
+  function frame(z) {
+    camera.setViewOffset(W, H, (W / 2) * (1 - 1 / z), (H / 2) * (1 - 1 / z) - PAN, W / z, H / z);
+    camera.updateProjectionMatrix();
+  }
+  frame(1);
   const gate = blurGate(); // full motion blur through the fall, the slap and the rebounds; the dazed idle needs none
   function update(t, info) {
     if (!gate(t, info, t < ev(15, fps) || Math.abs(t - ev(26, fps)) < 0.12)) return;
@@ -148,9 +163,10 @@ export default async function ({ W, H, params, renderer }) {
       dust.set(i, p.x + p.vx * 0.22 * k, 0.05 + p.up * (1 - Math.exp(-u / 0.2)), p.z + p.vz * 0.22 * k, a, p.s * (1 + 1.2 * u));
     });
     dust.commit();
-    // "owes": a quick snap zoom-in, held
-    const z = EASE.snap(clamp01((t - ev(26, fps)) / 0.1));
-    camera.fov = lerp(33.5, 31.3, z); camera.updateProjectionMatrix();
+    // "owes": a snap punch-in to 120% (2 frames, small overshoot), held; the dust specks scale with it
+    const z = 1 + (ZOOM - 1) * track(SNAP, t);
+    frame(z);
+    dust.material.uniforms.scale.value = dustScale * z;
     chain.render();
   }
   // shadow maps are drawn ONCE, from the settled pose (the long warm shadows are already waiting on the boards at the

@@ -11,6 +11,7 @@
    "kind": "onset",
    "detected": -0.009,
    "err_ms": -9.0,
+   "own_onset_ms": 0.0,
    "rise_db": 74.0,
    "ok": true
   },
@@ -25,6 +26,7 @@
    "kind": "onset",
    "detected": 0.09902083333333334,
    "err_ms": -1.0,
+   "own_onset_ms": 0.02,
    "rise_db": 22.1,
    "ok": true
   },
@@ -39,6 +41,7 @@
    "kind": "onset",
    "detected": 0.494,
    "err_ms": -6.0,
+   "own_onset_ms": 0.0,
    "rise_db": 10.8,
    "ok": true
   },
@@ -53,6 +56,7 @@
    "kind": "onset",
    "detected": 1.441,
    "err_ms": -9.0,
+   "own_onset_ms": 0.06,
    "rise_db": 9.7,
    "ok": true
   },
@@ -67,6 +71,7 @@
    "kind": "onset",
    "detected": 3.508,
    "err_ms": -2.0,
+   "own_onset_ms": 0.02,
    "rise_db": 13.8,
    "ok": true
   },
@@ -81,6 +86,7 @@
    "kind": "onset",
    "detected": 8.85,
    "err_ms": 0.0,
+   "own_onset_ms": 1.77,
    "rise_db": 18.4,
    "ok": true
   },
@@ -95,7 +101,8 @@
    "kind": "onset",
    "detected": 11.95,
    "err_ms": 0.0,
-   "rise_db": 19.9,
+   "own_onset_ms": 1.44,
+   "rise_db": 19.8,
    "ok": true
   },
   {
@@ -109,6 +116,7 @@
    "kind": "onset",
    "detected": 13.445,
    "err_ms": -5.0,
+   "own_onset_ms": 0.0,
    "rise_db": 9.3,
    "ok": true
   },
@@ -123,6 +131,7 @@
    "kind": "onset",
    "detected": 13.667,
    "err_ms": -3.0,
+   "own_onset_ms": 0.0,
    "rise_db": 10.7,
    "ok": true
   },
@@ -137,6 +146,7 @@
    "kind": "onset",
    "detected": 13.77,
    "err_ms": 0.0,
+   "own_onset_ms": 0.94,
    "rise_db": 19.2,
    "ok": true
   },
@@ -151,6 +161,7 @@
    "kind": "onset",
    "detected": 14.598,
    "err_ms": -2.0,
+   "own_onset_ms": 0.0,
    "rise_db": 17.1,
    "ok": true
   },
@@ -165,6 +176,7 @@
    "kind": "onset",
    "detected": 14.893,
    "err_ms": -7.0,
+   "own_onset_ms": 0.02,
    "rise_db": 14.5,
    "ok": true
   },
@@ -179,6 +191,7 @@
    "kind": "onset",
    "detected": 15.443,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 9.7,
    "ok": true
   },
@@ -193,6 +206,7 @@
    "kind": "onset",
    "detected": 16.543,
    "err_ms": -7.0,
+   "own_onset_ms": 0.08,
    "rise_db": 12.3,
    "ok": true
   },
@@ -219,6 +233,7 @@
    "kind": "onset",
    "detected": 16.946979166666665,
    "err_ms": -3.0,
+   "own_onset_ms": 0.12,
    "rise_db": 10.3,
    "ok": true
   },
@@ -233,6 +248,7 @@
    "kind": "onset",
    "detected": 17.242979166666668,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 9.6,
    "ok": true
   },
@@ -247,6 +263,7 @@
    "kind": "onset",
    "detected": 17.544,
    "err_ms": -6.0,
+   "own_onset_ms": 0.12,
    "rise_db": 11.7,
    "ok": true
   },
@@ -261,6 +278,7 @@
    "kind": "onset",
    "detected": 17.843,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 9.0,
    "ok": true
   },
@@ -275,6 +293,7 @@
    "kind": "onset",
    "detected": 18.143979166666668,
    "err_ms": -6.0,
+   "own_onset_ms": 0.0,
    "rise_db": 12.5,
    "ok": true
   },
@@ -289,6 +308,7 @@
    "kind": "onset",
    "detected": 18.448979166666668,
    "err_ms": -1.0,
+   "own_onset_ms": 0.0,
    "rise_db": 11.3,
    "ok": true
   },
@@ -301,9 +321,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 18.744979166666667,
-   "err_ms": -5.0,
-   "rise_db": 9.7,
+   "detected": 18.74897916666667,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.0,
+   "rise_db": 9.6,
    "ok": true
   },
   {
@@ -315,9 +336,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 19.044,
-   "err_ms": -6.0,
-   "rise_db": 12.5,
+   "detected": 19.045,
+   "err_ms": -5.0,
+   "own_onset_ms": 0.17,
+   "rise_db": 11.2,
    "ok": true
   },
   {
@@ -331,6 +353,7 @@
    "kind": "onset",
    "detected": 19.343,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 11.7,
    "ok": true
   },
@@ -345,21 +368,23 @@
    "kind": "onset",
    "detected": 18.392979166666667,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 11.2,
    "ok": true
   },
   {
    "event": "buzzer",
-   "t": 18.51,
+   "t": 18.65,
    "sound": "wrong-answer buzzer",
    "cues": [
     "buzzer"
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 18.511,
-   "err_ms": 1.0,
-   "rise_db": 11.4,
+   "detected": 18.649979166666668,
+   "err_ms": -0.0,
+   "own_onset_ms": 2.1,
+   "rise_db": 13.3,
    "ok": true
   },
   {
@@ -373,6 +398,7 @@
    "kind": "onset",
    "detected": 19.908979166666665,
    "err_ms": -1.0,
+   "own_onset_ms": 0.02,
    "rise_db": 24.9,
    "ok": true
   },
@@ -387,6 +413,7 @@
    "kind": "onset",
    "detected": 20.324979166666665,
    "err_ms": -5.0,
+   "own_onset_ms": 0.0,
    "rise_db": 10.6,
    "ok": true
   },
@@ -401,6 +428,7 @@
    "kind": "onset",
    "detected": 20.802,
    "err_ms": 2.0,
+   "own_onset_ms": 2.5,
    "rise_db": 10.5,
    "ok": true
   },
@@ -415,6 +443,7 @@
    "kind": "onset",
    "detected": 20.942979166666667,
    "err_ms": -7.0,
+   "own_onset_ms": 0.06,
    "rise_db": 9.2,
    "ok": true
   },
@@ -429,6 +458,7 @@
    "kind": "onset",
    "detected": 22.594,
    "err_ms": -6.0,
+   "own_onset_ms": 0.17,
    "rise_db": 9.8,
    "ok": true
   },
@@ -443,6 +473,7 @@
    "kind": "onset",
    "detected": 22.817,
    "err_ms": -3.0,
+   "own_onset_ms": 0.27,
    "rise_db": 11.2,
    "ok": true
   },
@@ -457,6 +488,7 @@
    "kind": "onset",
    "detected": 23.259,
    "err_ms": -1.0,
+   "own_onset_ms": 0.02,
    "rise_db": 21.3,
    "ok": true
   },
@@ -471,6 +503,7 @@
    "kind": "onset",
    "detected": 25.504,
    "err_ms": -6.0,
+   "own_onset_ms": 0.02,
    "rise_db": 11.8,
    "ok": true
   },
@@ -485,7 +518,8 @@
    "kind": "onset",
    "detected": 27.66,
    "err_ms": 0.0,
-   "rise_db": 13.1,
+   "own_onset_ms": 3.35,
+   "rise_db": 11.4,
    "ok": true
   },
   {
@@ -509,6 +543,7 @@
    "kind": "onset",
    "detected": 29.558979166666667,
    "err_ms": -1.0,
+   "own_onset_ms": 0.02,
    "rise_db": 23.1,
    "ok": true
   },
@@ -523,6 +558,7 @@
    "kind": "onset",
    "detected": 31.013,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 10.7,
    "ok": true
   },
@@ -537,6 +573,7 @@
    "kind": "onset",
    "detected": 31.556,
    "err_ms": 1.0,
+   "own_onset_ms": 1.17,
    "rise_db": 16.1,
    "ok": true
   },
@@ -549,9 +586,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 35.103,
-   "err_ms": 3.0,
-   "rise_db": 9.0,
+   "detected": 35.099,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.15,
+   "rise_db": 12.8,
    "ok": true
   },
   {
@@ -565,6 +603,7 @@
    "kind": "onset",
    "detected": 35.994,
    "err_ms": -6.0,
+   "own_onset_ms": 0.02,
    "rise_db": 9.3,
    "ok": true
   },
@@ -579,6 +618,7 @@
    "kind": "onset",
    "detected": 36.54297916666667,
    "err_ms": -7.0,
+   "own_onset_ms": 0.0,
    "rise_db": 9.4,
    "ok": true
   },
@@ -593,6 +633,7 @@
    "kind": "onset",
    "detected": 39.528,
    "err_ms": -2.0,
+   "own_onset_ms": 0.04,
    "rise_db": 12.9,
    "ok": true
   },
@@ -617,6 +658,7 @@
    "kind": "onset",
    "detected": 41.001,
    "err_ms": 1.0,
+   "own_onset_ms": 1.58,
    "rise_db": 11.7,
    "ok": true
   },
@@ -631,6 +673,7 @@
    "kind": "onset",
    "detected": 42.449,
    "err_ms": -1.0,
+   "own_onset_ms": 0.1,
    "rise_db": 11.2,
    "ok": true
   },
@@ -657,6 +700,7 @@
    "kind": "onset",
    "detected": 44.655,
    "err_ms": 0.0,
+   "own_onset_ms": 1.29,
    "rise_db": 18.9,
    "ok": true
   },
@@ -695,6 +739,7 @@
    "kind": "onset",
    "detected": 49.691,
    "err_ms": -9.0,
+   "own_onset_ms": 0.06,
    "rise_db": 83.7,
    "ok": true
   },
@@ -709,6 +754,7 @@
    "kind": "onset",
    "detected": 50.398,
    "err_ms": -2.0,
+   "own_onset_ms": 0.02,
    "rise_db": 14.6,
    "ok": true
   },
@@ -733,6 +779,7 @@
    "kind": "onset",
    "detected": 53.208,
    "err_ms": -2.0,
+   "own_onset_ms": 0.0,
    "rise_db": 11.5,
    "ok": true
   },
@@ -746,9 +793,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 53.998,
-   "err_ms": -2.0,
-   "rise_db": 10.7,
+   "detected": 53.999,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.6,
+   "rise_db": 15.9,
    "ok": true
   }
  ],
@@ -827,8 +875,8 @@
   {
    "cue": "tape crinkle",
    "stem": "fx",
-   "t": 4.38,
-   "end": 4.8,
+   "t": 4.495,
+   "end": 4.915,
    "anchor": "word B03 'Then' - 0.25 (the pause after 'rules.')",
    "onset": "fades in",
    "onset_ok": true,
@@ -1241,8 +1289,8 @@
    "t": 54.9,
    "end": 55.5544,
    "anchor": "event freeze + 0.9 -> end",
-   "onset": 54.903,
-   "onset_err_ms": 3.0,
+   "onset": 54.901,
+   "onset_err_ms": 1.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1295,20 +1343,31 @@
   "ok": true
  },
  "end": {
-  "rms_last_100ms_dbfs": -31.8,
+  "rms_last_100ms_dbfs": -31.3,
   "last_sample_dbfs": -240.0,
   "length_s": 58.5
  },
  "loudness": {
   "mix.wav": {
    "I_LUFS": -14.0,
-   "LRA_LU": 2.6,
+   "LRA_LU": 2.9,
    "TP_dBTP": -1.5,
    "loudnorm": {
-    "input_i": -14.11,
-    "input_tp": -1.47,
-    "input_lra": 2.0,
-    "input_thresh": -24.37
+    "input_i": -14.03,
+    "input_tp": -1.5,
+    "input_lra": 2.8,
+    "input_thresh": -24.27
+   }
+  },
+  "dont-open-the-door-ep01.mp4": {
+   "I_LUFS": -14.0,
+   "LRA_LU": 2.9,
+   "TP_dBTP": -1.4,
+   "loudnorm": {
+    "input_i": -14.05,
+    "input_tp": -1.41,
+    "input_lra": 2.9,
+    "input_thresh": -24.29
    }
   }
  },
@@ -1376,7 +1435,7 @@
    "sii_ok": true,
    "heard_voice": "ONE RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
    "match_voice": 1.0,
-   "heard_mix": "NINE RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
+   "heard_mix": "ONE RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1401,12 +1460,12 @@
   {
    "beat": "B06",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 17.9,
-   "speech_band_db_worst100ms": -15.9,
+   "speech_band_db_median": 19.3,
+   "speech_band_db_worst100ms": 0.7,
    "music_under_voice_db": 16.3,
-   "sii_mix": 0.958,
+   "sii_mix": 0.984,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.042,
+   "sii_loss": 0.016,
    "sii_ok": true,
    "heard_voice": "WELL MY ROOMMATE PROTEY DOESN'T READ RULES HE READS MENUS",
    "match_voice": 0.89,
@@ -1427,7 +1486,7 @@
    "sii_ok": true,
    "heard_voice": "AND AT TWO FIFTY NINE HE ORDERS FORTY NUGGETS",
    "match_voice": 0.86,
-   "heard_mix": "AT LAST AT TWO FIFTY NINE HE ORDERS FORTY NUGGETS",
+   "heard_mix": "AT LAST AT TWO FIFTY NINE HE ORDERS FORTY NUGGETS AND HERE",
    "match_mix": 0.86,
    "dry_match": 0.86,
    "masked": false
@@ -1452,16 +1511,16 @@
   {
    "beat": "B10",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 17.5,
-   "speech_band_db_worst100ms": -2.2,
+   "speech_band_db_median": 15.9,
+   "speech_band_db_worst100ms": 3.7,
    "music_under_voice_db": 23.5,
-   "sii_mix": 0.947,
+   "sii_mix": 0.941,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.053,
+   "sii_loss": 0.059,
    "sii_ok": true,
    "heard_voice": "ONE RULE TWO BROKEN IN ONE SECOND",
    "match_voice": 1.0,
-   "heard_mix": "SEVEN RULE TWO BROKEN IN ONE SECOND",
+   "heard_mix": "ONE RULE TWO BROKEN IN ONE SECOND TWO",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1478,7 +1537,7 @@
    "sii_ok": true,
    "heard_voice": "YES HE GRABS THE KNOB SAYS IT",
    "match_voice": 1.0,
-   "heard_mix": "HERE HE GRABS THE KNOB AND",
+   "heard_mix": "HERE HE GRABS THE KNOB SAYS",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1495,7 +1554,7 @@
    "sii_ok": true,
    "heard_voice": "I TACKLE HIM LIKE HE OWES ME MONEY",
    "match_voice": 1.0,
-   "heard_mix": "YES I TACKLE HIM LIKE HE OWES ME MONEY",
+   "heard_mix": "I TACKLE HIM LIKE HE OWES ME MONEY",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1507,7 +1566,7 @@
    "speech_band_db_worst100ms": -11.3,
    "music_under_voice_db": 27.4,
    "sii_mix": 0.893,
-   "sii_voice_alone": 0.996,
+   "sii_voice_alone": 0.997,
    "sii_loss": 0.104,
    "sii_ok": true,
    "heard_voice": "I MYLO SWEETY IT'S MAM OPENED THE DOOR AND SAID",
@@ -1537,17 +1596,17 @@
   {
    "beat": "B15",
    "speaker": "BRODY",
-   "speech_band_db_median": 26.5,
-   "speech_band_db_worst100ms": 9.4,
-   "music_under_voice_db": 25.8,
-   "sii_mix": 0.983,
+   "speech_band_db_median": 30.6,
+   "speech_band_db_worst100ms": 21.6,
+   "music_under_voice_db": 23.8,
+   "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.017,
+   "sii_loss": 0.0,
    "sii_ok": true,
-   "heard_voice": "THE BOROUGH IS YOU MAU MY DRIVER HE",
-   "match_voice": 0.5,
-   "heard_mix": "I BROUGH IS YOU MAM MY DRIVER SAID",
-   "match_mix": 0.83,
+   "heard_voice": "ABRO IS YOUR MAM MY DRIVER SAID",
+   "match_voice": 0.83,
+   "heard_mix": "AH BROUGH IS YOUR MAM MY DRIVER SAID",
+   "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
   },
@@ -1558,12 +1617,12 @@
    "speech_band_db_worst100ms": 10.6,
    "music_under_voice_db": 14.6,
    "sii_mix": 0.91,
-   "sii_voice_alone": 0.996,
+   "sii_voice_alone": 0.997,
    "sii_loss": 0.086,
    "sii_ok": true,
    "heard_voice": "YO IT'S BROADIE LET ME IN",
    "match_voice": 1.0,
-   "heard_mix": "GOET BROADIE LANYA",
+   "heard_mix": "YOU GO WITH BRODIE LANYA",
    "match_mix": 0.17,
    "dry_match": 0.83,
    "masked": true
@@ -1588,8 +1647,8 @@
   {
    "beat": "B18",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 29.7,
-   "speech_band_db_worst100ms": 14.2,
+   "speech_band_db_median": 29.6,
+   "speech_band_db_worst100ms": 13.8,
    "music_under_voice_db": 26.0,
    "sii_mix": 0.999,
    "sii_voice_alone": 1.0,
@@ -1597,7 +1656,7 @@
    "sii_ok": true,
    "heard_voice": "AND UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART",
    "match_voice": 1.0,
-   "heard_mix": "AND UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART AND",
+   "heard_mix": "THEN UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART AND",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1605,14 +1664,14 @@
   {
    "beat": "B20",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 37.0,
-   "speech_band_db_worst100ms": 21.2,
+   "speech_band_db_median": 33.6,
+   "speech_band_db_worst100ms": 17.4,
    "music_under_voice_db": null,
    "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
    "sii_loss": 0.0,
    "sii_ok": true,
-   "heard_voice": "TWO KNOCKS TOO IS LEGAL",
+   "heard_voice": "AND TWO KNOCKS TOO IS LEGAL",
    "match_voice": 1.0,
    "heard_mix": "TWO KNOCKS TOO IS LEGAL",
    "match_mix": 1.0,
@@ -1622,14 +1681,14 @@
   {
    "beat": "B21",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 34.9,
-   "speech_band_db_worst100ms": 1.6,
+   "speech_band_db_median": 36.1,
+   "speech_band_db_worst100ms": -1.6,
    "music_under_voice_db": null,
-   "sii_mix": 0.995,
+   "sii_mix": 0.994,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.005,
+   "sii_loss": 0.006,
    "sii_ok": true,
-   "heard_voice": "THEN THE KNOCKING STOPS AND",
+   "heard_voice": "THEN THE KNOCKING STOPS",
    "match_voice": 1.0,
    "heard_mix": "THEN THE KNOCKING STOPS",
    "match_mix": 1.0,
@@ -1639,16 +1698,16 @@
   {
    "beat": "B22",
    "speaker": "BRODY",
-   "speech_band_db_median": 34.1,
-   "speech_band_db_worst100ms": 5.7,
+   "speech_band_db_median": 30.4,
+   "speech_band_db_worst100ms": 2.7,
    "music_under_voice_db": null,
-   "sii_mix": 0.994,
+   "sii_mix": 0.988,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.006,
+   "sii_loss": 0.012,
    "sii_ok": true,
-   "heard_voice": "I'LL BROUGH IT LEFT WITH MY NUGGETS",
+   "heard_voice": "I BROUGH IT LEFT WITH MY NUGGETS",
    "match_voice": 1.0,
-   "heard_mix": "I MUST BROUGH IT LEFT WITH MY NUGGETS",
+   "heard_mix": "I BROUGH IT LEFT WITH MY NUGGETS",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1690,12 +1749,12 @@
   {
    "beat": "B25",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 21.0,
-   "speech_band_db_worst100ms": 7.3,
-   "music_under_voice_db": 22.3,
-   "sii_mix": 0.969,
+   "speech_band_db_median": 16.4,
+   "speech_band_db_worst100ms": 0.7,
+   "music_under_voice_db": 17.8,
+   "sii_mix": 0.965,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.031,
+   "sii_loss": 0.035,
    "sii_ok": true,
    "heard_voice": "WELL IF THE KNOCKING STOPS IT'S ALREADY INSIDE",
    "match_voice": 1.0,
@@ -1707,16 +1766,16 @@
   {
    "beat": "B27",
    "speaker": "INSIDE-MOM",
-   "speech_band_db_median": 25.7,
-   "speech_band_db_worst100ms": -1.4,
-   "music_under_voice_db": 31.7,
-   "sii_mix": 0.981,
+   "speech_band_db_median": 27.5,
+   "speech_band_db_worst100ms": 0.6,
+   "music_under_voice_db": 31.4,
+   "sii_mix": 0.986,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.019,
+   "sii_loss": 0.014,
    "sii_ok": true,
    "heard_voice": "SO SWEETY YOU LET ME IN SAID",
    "match_voice": 1.0,
-   "heard_mix": "SO SWEETY YOU LET ME IN SAID",
+   "heard_mix": "SAID SWEETY YOU LET ME IN SAID",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1733,7 +1792,7 @@
    "sii_ok": true,
    "heard_voice": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
    "match_voice": 1.0,
-   "heard_mix": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
+   "heard_mix": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1741,16 +1800,16 @@
   {
    "beat": "B30",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 32.6,
-   "speech_band_db_worst100ms": 4.9,
+   "speech_band_db_median": 33.0,
+   "speech_band_db_worst100ms": 6.4,
    "music_under_voice_db": 24.4,
-   "sii_mix": 0.991,
+   "sii_mix": 0.993,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.009,
+   "sii_loss": 0.007,
    "sii_ok": true,
    "heard_voice": "HE HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
    "match_voice": 1.0,
-   "heard_mix": "HE HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
+   "heard_mix": "HE DID HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1792,6 +1851,13 @@
     "at_s": 0.11
    },
    {
+    "cue": "tape crinkle",
+    "t": 4.495,
+    "audible_db": 19.9,
+    "band_hz": 8000,
+    "at_s": 0.235
+   },
+   {
     "cue": "soft pulse",
     "t": 4.7,
     "audible_db": 20.5,
@@ -1806,13 +1872,6 @@
     "at_s": 0.58
    },
    {
-    "cue": "tape crinkle",
-    "t": 4.38,
-    "audible_db": 21.0,
-    "band_hz": 8000,
-    "at_s": 0.195
-   },
-   {
     "cue": "soft pulse",
     "t": 7.7,
     "audible_db": 21.2,
@@ -1822,5 +1881,17 @@
   ]
  },
  "all_voices_sii_ok": true,
+ "mp4": {
+  "offset_ms_at": {
+   "0.00": 0.0,
+   "14.90": 0.0,
+   "49.70": 0.0,
+   "54.00": 0.0
+  },
+  "audio_stream_s": 58.5,
+  "video_stream_s": 58.5,
+  "decoded_audio_s": 58.5173,
+  "ok": true
+ },
  "music_under_voice_db_median": 22.4
 }

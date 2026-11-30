@@ -19,7 +19,7 @@
 //  f 24-32  recoil and settle onto the point; a small second jab on "-ver?" (f 31-35).
 //  f 30-45  the confused tilt: the head cants ~7 degrees and turns a touch more to Milo, held.
 //  f 42-45  one blink (not on a sync frame). Grin decal otherwise.
-//  Camera locked off. Motion blur 3 through the jab (f 18-27), 2 on the second jab, else 1.
+//  Camera locked off. Motion blur 5 on the jab (f 18-22), 4 on the recoil (f 23-28), 3 on the second jab, else 1.
 import * as THREE from 'three';
 import { makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { LAYOUT } from '../../lib/set.js';
@@ -137,7 +137,9 @@ export default async function ({ W, H, params, renderer }) {
     glow.rect.intensity = 1.4 * pb; glow.point.intensity = 0.45 * pb; faceKey.intensity = (params.key ?? 16) * pb;
     dust.update(t);
   }
-  const blurAt = (t) => (t > 0.58 && t < 0.92 ? 3 : t >= 0.92 && t < 1.25 ? 2 : 1);
+  // sub-frames follow the arm speed: 5 on the snap of the jab (f 18-22; 3 left visible ghost steps), 4 on the
+  // recoil (f 23-28), 3 on the second jab (f 29-37), 1 on the holds
+  const blurAt = (t) => (t > 0.57 && t < 0.76 ? 5 : t >= 0.76 && t < 0.95 ? 4 : t >= 0.95 && t < 1.25 ? 3 : 1);
   const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? (params.t != null ? params.t * (DUR - 1 / 30) : 0));
   return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.55 }, exposure: 1.25 };

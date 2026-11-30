@@ -27,7 +27,8 @@
 //           does not add it), ~88 % of the way in ON f 30, landed by f 32, held to the end. It zooms about a fixed screen
 //           point (x 0.3, y 0.3), so the raised hand never leaves frame and the head stays clear of the right-edge UI;
 //           the slow push-in is eased back to 6 % to make room, so the end frame keeps the approved framing.
-//  Motion blur 3 on f 0-1, 2 on the arm raise and the snap, else 1.
+//  Motion blur 3 on f 0-1; on the arm raise 3, 5 at its fastest (f 15-27), 3; 4 on the snap (f 29-32), 2 on the
+//  settle, else 1.
 import * as THREE from 'three';
 import { makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { LAYOUT } from '../../lib/set.js';
@@ -165,7 +166,9 @@ export default async function ({ W, H, params, renderer }) {
   }
   const focusTo = (d) => { if (bokehPass) bokehPass.uniforms.focus.value = d; };
   const bokehPass = live.bokehPass;
-  const blurAt = (t) => (t < T_FREEZE ? 3 : t > 0.45 && t < 1.15 ? 2 : 1); // (covers the snap, f 30-32)
+  // sub-frames follow the speed: 3 on the pre-scratch bob (f 0-1); the arm raise 3 -> 5 at its fastest (f 15-27: 2 left
+  // visible ghost steps on the hand) -> 3; 4 on the snap zoom (f 29-32); 1 on the freeze and the held end pose
+  const blurAt = (t) => (t < T_FREEZE ? 3 : t > 0.32 && t < 0.49 ? 3 : t >= 0.49 && t < 0.91 ? 5 : t >= 0.91 && t < 0.955 ? 3 : t >= 0.955 && t < 1.09 ? 4 : t >= 1.09 && t < 1.25 ? 2 : 1);
   const update = (t, info) => { if (info && info.renderer) info.renderer.toneMappingExposure = 1.25; live.frame(t, setState, blurAt(t)); };
   update(params.time ?? (params.t != null ? params.t * (DUR - 1 / 30) : 0));
   return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.55 }, exposure: 1.25 };

@@ -145,6 +145,44 @@ export function spring(t, t0, { freq = 3, damp = 6 } = {}) {
 // Blink weight: 1 while the eyes are closed (dur seconds) at each time in `times`.
 export const blinking = (t, times, dur = 0.1) => times.some((b) => t >= b && t < b + dur);
 
+// ---------------------------------------------------------------- face decals derived from figures.js FACE_VARIANTS
+// miloScared with the eyes shut: the same brows (hidden under the fringe) and the same small 'o' mouth, so a blink
+// changes nothing but the eyes (FACE_VARIANTS.miloBlink is built from the default face: flat mouth, low brows).
+export function miloScaredBlink(g, w, h) {
+  const cy = h * 0.46;
+  g.strokeStyle = '#111'; g.lineCap = 'round';
+  for (const s of [-1, 1]) {
+    const x = w / 2 + s * w * 0.085;
+    g.lineWidth = h * 0.028;
+    g.beginPath(); g.moveTo(x - s * w * 0.045, cy - h * 0.25 + h * 0.04); g.lineTo(x + s * w * 0.04, cy - h * 0.25 - h * 0.02); g.stroke();
+    g.lineWidth = h * 0.032; // closed lid: a flat line across the scared eye's width, a hair below its centre
+    g.beginPath(); g.moveTo(x - w * 0.036, cy + h * 0.02); g.lineTo(x + w * 0.036, cy + h * 0.02); g.stroke();
+  }
+  g.fillStyle = '#111'; g.beginPath(); g.ellipse(w / 2, h * 0.76, w * 0.022, h * 0.05, 0, 0, Math.PI * 2); g.fill();
+}
+
+// ---------------------------------------------------------------- glow halo
+// A soft additive glow card that sits BEHIND a light source (e.g. a phone), depth-tested, so the source's own body
+// hides its middle and only the halo round its silhouette shows. Brightness is set per frame (k = 0 hides it).
+let haloTex = null;
+export function haloCard(parent, { w = 1, h = 1, color = 0xc8dcff, z = -0.1 } = {}) {
+  if (!haloTex) {
+    const s = 256, c = document.createElement('canvas'); c.width = c.height = s;
+    const g = c.getContext('2d'); const img = g.createImageData(s, s);
+    for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) {
+      const u = (i / (s - 1) - 0.5) * 2, v = (j / (s - 1) - 0.5) * 2;
+      const d = Math.min(1, Math.hypot(u, v)); const a = Math.pow(1 - d, 2.2);
+      const k = (j * s + i) * 4; img.data[k] = img.data[k + 1] = img.data[k + 2] = Math.round(255 * a); img.data[k + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); haloTex = new THREE.CanvasTexture(c);
+  }
+  const base = new THREE.Color(color);
+  const mat = new THREE.MeshBasicMaterial({ map: haloTex, color: base.clone(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, fog: false, toneMapped: true });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.z = z; m.renderOrder = 3; m.name = 'HALO';
+  parent.add(m);
+  return { mesh: m, set(k) { m.visible = k > 1e-4; mat.color.copy(base).multiplyScalar(Math.max(0, k)); } };
+}
+
 // ---------------------------------------------------------------- set pieces
 // Split a makeFrontDoor() group into fixed trim and a moving LEAF group (slab, panels, knob, deadbolt, peephole,
 // mail slot). The leaf pivots at the latch side bottom so a small rotation reads as the door shifting in its frame.

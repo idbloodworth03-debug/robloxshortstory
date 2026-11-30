@@ -11,15 +11,22 @@
 //   f29 (0.950)  TAP-1: the thumb pad meets the glass ON this frame (the phone dips a hair under the press);
 //                screen brightens for 2 frames (f29-f30); thumb springs back up.
 //   f35 (1.167)  TAP-2: second contact on this frame, a little lower right; screen brightens f35-f36.
-//   f38 (1.267)  CHA-CHING: the screen flashes much brighter and decays over ~0.3 s (order placed; the card is an
-//                edit overlay); the hand gives a pleased little wiggle (f40-f55); thumb lifts clear.
+//   f38 (1.267)  CHA-CHING: a flash of light bursts OFF the phone and decays smoothly over ~0.35 s (f38-f49): a soft
+//                halo round the phone's silhouette, the screen light flaring on the hand, thumb and couch. The screen
+//                surface itself only brightens a little and turns a touch bluer (+25 %), because the edit keys its
+//                SNACKSPRINT card onto the screen pixels (make_animatic.py PhoneApp: B > 150, B - R > 8, G > 140):
+//                a near-white screen would punch holes in the card. Nothing crosses the bloom threshold, so nothing
+//                pops off when the flash fades. The hand gives a pleased little wiggle (f40-f55); the thumb drifts
+//                up and aside, clear of the button.
 //   f56-f62      settles.
-//   camera       static. Taps are fast: 3 motion-blur sub-frames around them, 2 on the wiggle.
+//   thumb        its pitch toward the lens is capped (~45 deg): seen end-on, the block thumb's unlit sides read as
+//                black-white-black stripes. The lift reads as the thumb cocking back toward the knuckle instead.
+//   camera       static. Taps are fast: 3 motion-blur sub-frames around them, 2 on the ching and the wiggle.
 import * as THREE from 'three';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { C, plastic, rbox } from '../../lib/materials.js';
 import { nightBase, nightEnv, metalEnv, makeForearm, blankPhone, rectLights, blindsTexture } from '../../lib/helpers-g1.js';
-import { liveBake, drift, remap, smooth, inOut, clamp01, lerp, flare, windowPulse } from '../../lib/anim-g1.js';
+import { liveBake, drift, remap, smooth, inOut, clamp01, lerp, flare, windowPulse, haloCard } from '../../lib/anim-g1.js';
 
 export default async function ({ W, H, params, renderer }) {
   const scene = new THREE.Scene();
@@ -76,6 +83,10 @@ export default async function ({ W, H, params, renderer }) {
   const spill = new THREE.PointLight(0xe6ecff, params.spill ?? 0.9, 3.0, 1.6); spill.position.set(hw * 0.2, -hh * 0.3, 1.3); rig.add(spill);
   const warm = new THREE.PointLight(0xffc89a, params.warm ?? 0.7, 1.7, 1.8); warm.position.copy(handC).add(new THREE.Vector3(0.1, -0.75, -0.1)); scene.add(warm); rig.attach(warm);
   const I0 = { rect: rect.intensity, glow: glow.intensity, spill: spill.intensity, warm: warm.intensity };
+  // the cha-ching halo: a soft glow card just behind the phone (the phone body hides its middle, so the screen
+  // pixels the edit keys on stay untouched); kept under the bloom threshold so it fades without popping
+  const halo = haloCard(rig, { w: 3.4 * hw * 2, h: 2.5 * hh * 2, color: 0xbcd4ff, z: -0.09 * sc });
+  const SCR = phone.userData.screen.material, SCR_C = SCR.emissive.clone();
   const moon = new THREE.SpotLight(0xa9c6ff, params.moon ?? 110, 40, 0.2, 0.4, 1.0);
   moon.position.set(LAYOUT.room.x0 + 0.3, 6.6, 6.4); moon.target.position.set(cx - 1.6, 2.6, cz + 0.6);
   moon.map = blindsTexture({ slats: 8, duty: 0.45 }); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); moon.shadow.bias = -0.001;
@@ -91,20 +102,21 @@ export default async function ({ W, H, params, renderer }) {
   const live = liveBake(renderer, scene, camera, W, H, { scale: params.scale ?? 0.75, bokeh: { focus: CAM.distanceTo(P), aperture: params.ap ?? 0.004, maxblur: 0.014 }, bloom: { strength: 0.35, radius: 0.5, threshold: 1.0 } });
 
   const TAPS = [0.96, 1.1667], CHING = 1.2667; // contacts on f29 and f35, the flash on f38
-  const tapSpots = [new THREE.Vector3(0.02, -0.2, 0), new THREE.Vector3(0.1, -0.27, 0)];
+  const tapSpots = [new THREE.Vector3(0.02, -0.2, 0), new THREE.Vector3(0.1, -0.27, 0), new THREE.Vector3(0.12, -0.12, 0)];
   // thumb height above its resting (touching) pose, and its spot on the screen, as functions of t
   const thumbAt = (t) => {
     // hover: lifted ~0.2, drifting; anticipation lift before the first tap; lifts clear after the ching
-    let h = 0.2 + 0.03 * drift(t, 2, 1.3) + 0.12 * smooth(remap(t, 0.7, 0.86)) * (1 - smooth(remap(t, 0.86, 0.95)));
+    let h = 0.2 + 0.03 * drift(t, 2, 1.3) + 0.1 * smooth(remap(t, 0.7, 0.86)) * (1 - smooth(remap(t, 0.86, 0.95)));
     for (const tp of TAPS) { // each tap: down in ~0.07 s to contact ON the frame, back up in ~0.12 s
       const dn = remap(t, tp - 0.075, tp - 0.0125), upk = remap(t, tp - 0.0125, tp + 0.13);
       if (t > tp - 0.075 && t < tp + 0.13) h *= t < tp - 0.0125 ? 1 - inOut(dn) : inOut(upk);
     }
-    h += 0.16 * smooth(remap(t, 1.3, 1.6));
+    h += 0.05 * smooth(remap(t, 1.3, 1.6));
     const spot = new THREE.Vector3(0.0 + 0.03 * drift(t, 4, 0.9), -0.2 + 0.03 * drift(t, 5, 0.8), 0);
     const toward = (s, a) => spot.lerp(s, a);
     toward(tapSpots[0], smooth(remap(t, 0.72, 0.92)) * (1 - smooth(remap(t, 1.0, 1.12))));
     toward(tapSpots[1], smooth(remap(t, 1.0, 1.14)));
+    toward(tapSpots[2], smooth(remap(t, 1.32, 1.7))); // order placed: the thumb drifts up and aside, off the button
     return { h, spot };
   };
   const yAxis = new THREE.Vector3(), zAxis = new THREE.Vector3(), xAxis = new THREE.Vector3(), m4 = new THREE.Matrix4();
@@ -123,21 +135,35 @@ export default async function ({ W, H, params, renderer }) {
     // lifting = up off the glass AND curling back toward the knuckle, so the jab reads from the lens (which looks
     // straight down the screen normal)
     const hn = th.h / 0.2;
-    const tip = new THREE.Vector3(lerp(th.spot.x, T_ROOT.x, 0.22 * hn), lerp(th.spot.y, T_ROOT.y, 0.22 * hn), T_TIP.z + 1.6 * th.h);
-    yAxis.copy(tip).sub(T_ROOT).normalize();
+    const tip = new THREE.Vector3(lerp(th.spot.x, T_ROOT.x, 0.25 * hn), lerp(th.spot.y, T_ROOT.y, 0.25 * hn), T_TIP.z + 1.6 * th.h);
+    yAxis.copy(tip).sub(T_ROOT);
+    { // cap the pitch toward the lens (soft knee from 38 deg to a 46 deg ceiling): never seen end-on
+      const hl = Math.hypot(yAxis.x, yAxis.y), el = Math.atan2(yAxis.z, hl), E0 = 0.66, E1 = 0.8;
+      const elc = el <= E0 ? el : E0 + (E1 - E0) * Math.tanh((el - E0) / (E1 - E0));
+      yAxis.z = hl * Math.tan(elc);
+    }
+    yAxis.normalize();
     const tipFixed = T_ROOT.clone().addScaledVector(yAxis, T_LEN - 0.12);
     thumb.position.copy(T_ROOT).lerp(tipFixed, 0.5);
     zAxis.set(0, 0, 1).addScaledVector(yAxis, -yAxis.z).normalize(); xAxis.crossVectors(yAxis, zAxis);
     thumb.quaternion.setFromRotationMatrix(m4.makeBasis(xAxis, yAxis, zAxis));
-    // the screen: breathing glow, 2-frame brightening on each tap, a big flash on the ching
-    let b = 1 + 0.03 * Math.sin(t * 2 * Math.PI / 1.9);
-    for (const tp of TAPS) b += 0.35 * windowPulse(t, tp - 0.0125, 2 / 30);
-    b += 1.3 * flare(t, [CHING], { decay: 0.16 });
-    phone.userData.screen.material.emissiveIntensity = SCREEN_I * b;
-    rect.intensity = I0.rect * b; glow.intensity = I0.glow * b; spill.intensity = I0.spill * b; warm.intensity = I0.warm * (0.6 + 0.4 * b);
+    // the screen: breathing glow, 2-frame brightening on each tap, a light flash off the phone on the ching
+    let b = 1 + 0.03 * Math.sin(t * 2 * Math.PI / 1.9), tap = 0;
+    for (const tp of TAPS) tap += windowPulse(t, tp - 0.0125, 2 / 30);
+    b += 0.35 * tap;
+    const fl = flare(t, [CHING], { decay: 0.16 });
+    // the screen surface: only +25 % and a touch bluer at the ching (the edit keys its app card on these pixels);
+    // the tap brightening gets the same blue lean so it keys with margin too
+    SCR.emissiveIntensity = SCREEN_I * (b + 0.25 * fl);
+    const blue = Math.min(1, fl + 0.6 * tap);
+    SCR.emissive.setRGB(SCR_C.r * (1 - 0.22 * blue), SCR_C.g * (1 - 0.08 * blue), SCR_C.b * (1 + 0.05 * blue));
+    // the light it throws: the flash lives here (hand, thumb, couch) and in the halo round the phone
+    const L = b + 1.3 * fl;
+    rect.intensity = I0.rect * L; glow.intensity = I0.glow * (b + 0.6 * fl); spill.intensity = I0.spill * L; warm.intensity = I0.warm * (0.6 + 0.4 * L);
+    halo.set((params.halo ?? 1.5) * fl);
   }
-  // sub-frames: 3 around the taps, 2 through the wiggle, 1 on the hover
-  const subs = (t) => params.mb ?? ((t > 0.84 && t < 1.32) ? 3 : (t >= 1.32 && t < 1.9) ? 2 : 1);
+  // sub-frames: 3 around the taps, 2 on the ching and through the wiggle, 1 on the hover
+  const subs = (t) => params.mb ?? ((t > 0.86 && t < 1.24) ? 3 : (t >= 1.24 && t < 1.85) ? 2 : 1);
   const update = (t) => live.frame(t, pose, subs(t));
   update(0);
   return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.5 }, exposure: params.exp || 1.15 };

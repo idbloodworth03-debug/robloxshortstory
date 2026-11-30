@@ -75,7 +75,21 @@ TTS_FIX = {
     'B15': {'lead': 'Oh,', 'text': 'Bro. Iz your mom my driver?', 'speed': 1.2, 'tempo': 1.14},
     # "Bro, is your mom" was heard as "ROSE YOU MAW" (dry TTS too); tempo keeps "driver?" on the point event
     'B22': {'lead': 'Right.', 'speed': 1.0},  # "Bro. It left" was heard as "ROW I LEFT"; a touch slower (whisper)
+    'B21': {'split': ('Then...', 0.22, 0.15, 'the knocking stops.', 1.25)},
+    # Kokoro says no pause at all at "Then..." (nor at "Then.", "Then. ...": the energy never dips), but SCRIPT.md 1
+    # keeps the deliberate '...' pauses: the line is cut after "Then" (0.22 s into the fitted render, 30 ms fade; cut
+    # earlier, its 'n' goes and the ASR hears "SO THAT"), 0.15 s of silence, then "the knocking stops." rendered on its
+    # own at speed 1.25, so "stops." stays on the light-off event (39.53) and the line still ends inside the beat
 }
+# split: (first part, cut (s into the fitted full line), pause (s), rest, rest speed)
+
+# Whispered lines (beats.json sfx: B15 'loud-whispering', B20 'Whispered', B22 'Whispering', B25 'Near-whisper';
+# SCRIPT.md 1: INSIDE-MOM 'whispery delivery'). Kokoro cannot whisper, so the line is blended with a whisperized copy
+# of itself (whisper()), then a lighter low end and a breathy top; the mix also sets it a few dB under its speaker's level.
+#   beat: (share of the whisperized copy 0..1, level re the speaker's level in dB)
+# The shares are the most the offline ASR still hears every word at (B15 not at all, B22 only lightly: both lines were
+# hard to understand already).
+WHISPER = {'B15': (0.0, -2.0), 'B20': (0.3, -4.0), 'B22': (0.2, -4.0), 'B25': (0.55, -4.0), 'B27': (0.4, 0.0)}
 
 RULES = [
     "1. NEVER OPEN THE DOOR AFTER 3 AM. NO MATTER WHO.",
@@ -98,18 +112,25 @@ SPEAKER_STYLE = {  # colour, italic, 2-frame jitter, size factor (SCRIPT.md sect
     'DOOR-MOM': (PURPLE, True, True, 1.0), 'DOOR-BRODY': (PURPLE, True, True, 1.0), 'INSIDE-MOM': (RED, True, False, 0.9),
 }
 JITTER = [(3, -2), (-3, 2), (2, 2), (-2, -2)]  # door-voice caption offset, changed every 2 frames
-KNOCK_CAPS = [('knock-4', 130), ('knock-5', 130), ('knock-6', 146), ('knock-7', 130), ('knock-8', 130), ('closet-knock', 156)]
-KNOCK_CAP_Y = 940
+# 'KNOCK.' sound captions (SCRIPT.md 3: red, 1.5x the normal size; the third of B08 bigger, the closet one the biggest).
+# Normal captions are size 116 (capitals 84 px); these are 1.34x / 1.41x / 1.48x (capitals 113 / 119 / 125 px), as
+# close to 1.5x as the CTA allows: the CTA must stay the biggest text (SCRIPT.md 4) and its widest line ('= PART 2')
+# must fit its card inside x 80-920. They are centred on the shared safe zone (x 80-920, centre 500).
+KNOCK_CAPS = [('knock-4', 156), ('knock-5', 156), ('knock-6', 164), ('knock-7', 156), ('knock-8', 156), ('closet-knock', 172)]
+KNOCK_CAP_XY = (500, 940)
+KNOCK_HOLD = 0.5  # s a KNOCK. stays up (the closet one: to the end of B26); never once a spoken caption is up
 KNOCK_SHAKES = {'knock-1': (8, 10, 0.03), 'knock-2': (8, 10, 0.03), 'knock-3': (9, 14, 0.03), 'knock-4': (9, 14, 0.03),
                 'knock-5': (9, 14, 0.03), 'knock-6': (9, 14, 0.03), 'knock-7': (9, 14, 0.03), 'knock-8': (9, 14, 0.03),
                 'closet-knock': (12, 24, 0.06), 'rule2-stamp': (6, 8, 0.02)}  # event -> (frames, px, scale bump)
-CTA_SIZE = 162  # the biggest text in the video (the closet KNOCK. is 156)
+CTA_SIZE = 174  # the biggest text in the video (the closet KNOCK. is 172): capitals 127 px; '= PART 2' is ~780 px wide
+CTA_XY, CTA_CARD = (500, 975), (830, 560)  # card centre (the safe zone's centre) and size: x 85-915, 80-920 at its pulse
 LABEL = ("DON'T OPEN THE DOOR - PART 1", 200)  # top label text and caps centre y (inside y 160-240)
 CLOCK_XY = (84, 300)  # corner clock: left edge, caps centre (top-left safe zone, under the label)
 TALLY_XY = (920, 284)  # 'RULES BROKEN: 1': right edge, caps centre (top-right, under the label)
 COUNTER_Y = 352  # knock counter (top centre, under the label and the tally)
 POP_XY = (920, 1040)  # corner pops 'DON'T.' / 'BRODY NO.': right edge, caps centre (top-right of the caption area)
-NAME_TAG = (760, 330, 1060, 470)  # beside Brody's head in S05 (box with an arrow pointing at him)
+NAME_TAG = (720, 330, 920, 470)  # beside Brody's head in S05: the box ends on the safe zone's right edge (x 920), its
+#   arrow (34 px, to x 686) points at the right side of his beanie (x ~700 in the S05 clip)
 # Tracked overlays, measured on the storyboard frames (the 3D clips use the same locked-off cameras):
 PAPER = {'x': 240, 'y0': 430.0, 'x_ref': 250, 'pitch': 55.0, 'slope': -0.06, 'width': 675}  # S04 fridge paper: text left
 #   edge, baseline of ruled line 0 at x_ref, line pitch, line slope (dy/dx); rule 8 lands on line 13, at the torn edge
@@ -140,6 +161,26 @@ def apply_fx(x, fx):
     if fx == 'bright':
         return ffmpeg_filter(x, SR, 'highpass=f=120,treble=g=3')
     return x
+
+
+def whisper(x, amount, n=64, hop=16):
+    """A whisper-like voice: the line blended with a 'whisperized' copy (2.7 ms STFT frames with random phase: the
+    formants stay, the pitch goes), then a lighter low end (high-pass 200 Hz) and more breath (+4 dB shelf at 3 kHz)."""
+    y = x.astype(np.float64)
+    if amount > 0:
+        rng = np.random.default_rng(len(x))
+        w = np.hanning(n + 1)[:-1]
+        pad = np.concatenate([np.zeros(n), y, np.zeros(n)])
+        idx = np.arange(n)[None, :] + hop * np.arange((len(pad) - n) // hop + 1)[:, None]
+        X = np.fft.rfft(pad[idx] * w, axis=1)
+        z = np.fft.irfft(np.abs(X) * np.exp(2j * np.pi * rng.random(X.shape)), n, axis=1) * w
+        out, wsum = np.zeros(len(pad)), np.zeros(len(pad))
+        np.add.at(out, idx, z)
+        np.add.at(wsum, idx, np.broadcast_to(w ** 2, idx.shape))
+        z = (out / np.maximum(wsum, 1e-3))[n:n + len(y)]
+        z *= np.sqrt(np.mean(y ** 2) / (np.mean(z ** 2) + 1e-20))
+        y = (1 - amount) * y + amount * z
+    return ffmpeg_filter(y, SR, 'highpass=f=200,highshelf=f=3000:g=4')
 
 
 def frame_energy(x, ms=5):
@@ -261,6 +302,16 @@ def fit_line(tts, b, voice, speed):
                 hi = mid
         speed = hi
         x = render(speed)
+    if 'split' in fix:  # a real pause where Kokoro says none (TTS_FIX 'split')
+        first, cut, pause, rest, rest_speed = fix['split']
+        assert text.startswith(first), (b['id'], first)
+        k, f = int(cut * SR), int(0.03 * SR)
+        a = x[:k].copy()
+        a[-f:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, f))).astype(np.float32)
+        r = tts.say(rest, voice, rest_speed).copy()
+        f = int(0.004 * SR)
+        r[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+        x = np.concatenate([a, np.zeros(int(pause * SR), np.float32), r])
     if len(x) / SR > room:  # last resort: time-stretch
         x = ffmpeg_filter(x, SR, f'atempo={min(2.0, len(x) / SR / room):.4f}')
     return x, speed
@@ -660,6 +711,8 @@ def main():
         spk = m.group(1) if m else 'NARRATOR'
         voice, speed, fx = VOICES.get(spk, VOICES['NARRATOR'])
         x, speed = fit_line(tts, b, voice, speed)
+        if b['id'] in WHISPER:
+            x = whisper(x, WHISPER[b['id']][0])
         x = apply_fx(x, fx)
         t0, end = b['start'] + 0.03, b['end'] - 0.01
         if t0 + len(x) / SR > end:  # a reverb tail (door voices) running past the beat: fade it out inside the beat
@@ -672,7 +725,8 @@ def main():
         lines_dir.mkdir(parents=True, exist_ok=True)
         sf.write(lines_dir / f"{b['id']}_{spk}.wav", x, SR)
         spoken.append((b, t0, t0 + len(x) / SR, spk))
-        print(f"{b['id']} {spk:10s} {voice} x{speed:.3f} {len(x) / SR:.2f}s / {b['end'] - b['start']:.2f}s" + ('  (TTS_FIX)' if b['id'] in TTS_FIX else ''))
+        print(f"{b['id']} {spk:10s} {voice} x{speed:.3f} {len(x) / SR:.2f}s / {b['end'] - b['start']:.2f}s" + ('  (TTS_FIX)' if b['id'] in TTS_FIX else '')
+              + (f'  (whisper {WHISPER[b["id"]][0]:.2f}, {WHISPER[b["id"]][1]:+.0f} dB)' if b['id'] in WHISPER else ''))
 
     (lines_dir / 'manifest.json').write_text(json.dumps([  # where every line sits on the timeline (align_words.py reads this)
         {'beat': b['id'], 'speaker': spk, 'file': f"{b['id']}_{spk}.wav", 't0': round(t0, 4), 't1': round(t1, 4), 'text': b['narration']}
@@ -685,7 +739,8 @@ def main():
     if not a.frames:
         sys.path.insert(0, str(HERE))
         import sound_design
-        master_mix, stems, cues, stats = sound_design.build(ep, beats, tl['events'], WT, line_audio, total)
+        master_mix, stems, cues, stats = sound_design.build(ep, beats, tl['events'], WT, line_audio, total,
+                                                            line_gain_db={k: v[1] for k, v in WHISPER.items()})
         sound_design.write(ep, master_mix, stems, cues, stats, extra_wavs=() if wav == final_dir / 'mix.wav' else (wav,))
         sf.write(ep / 'audio' / 'voice-track.wav', voice_track[: int(total * SR)], SR)
         print(f"sound: {len(cues)} cues; master {stats['I']:.1f} LUFS, true peak {stats['TP']:.1f} dBTP, LRA {stats['LRA']:.1f} LU, "
@@ -726,12 +781,23 @@ def main():
         'pulse8': word_t('B05', 0),  # "Rule eight": rule 8's half-line starts pulsing
         'r8_1': word_t('B25', 0), 'r8_2': word_find('B25', "it's"), 'r8_3': word_find('B25', 'inside.'),
     }
-    knock_caps = []  # (f0, f1, size, event)
-    for k, (eid, size) in enumerate(KNOCK_CAPS):
+    # what is on screen as a caption, frame by frame: the spoken captions and B25's rule-eight overlay (its caption)
+    said = [(c['f0'], c['f1'], f"{c['beat']} {' '.join(w for w, _ in c['parts'])!r}") for c in caps]
+    said.append((fr(T['r8_1']), fr(B['B25']['end']), "B25 rule-eight overlay"))
+    knock_caps = []  # (f0, f1, size, event): each KNOCK. ends at the next knock, after KNOCK_HOLD, or when the next
+    for k, (eid, size) in enumerate(KNOCK_CAPS):  # caption appears (knock-6's would run into 'COMING!'), whichever is first
         t = EV[eid]
-        nxt = [EV[e] for e, _ in KNOCK_CAPS[k + 1:] if 0 < EV[e] - t < 1.0]
-        hold = 0.5 if eid != 'closet-knock' else B['B26']['end'] - t
-        knock_caps.append((fr(t), fr(min([t + hold] + nxt)), size, eid))
+        nxt = [fr(EV[e]) for e, _ in KNOCK_CAPS[k + 1:] if 0 < EV[e] - t < 1.0]
+        hold = KNOCK_HOLD if eid != 'closet-knock' else B['B26']['end'] - t
+        f0 = fr(t)
+        knock_caps.append((f0, min([fr(t + hold)] + nxt + [s0 for s0, _, _ in said if s0 > f0]), size, eid))
+    # never two captions on screen at once (PRODUCTION_GUIDE 6.1; B08 'No other captions')
+    shown = sorted(said + [(f0, f1, f'{eid} KNOCK.') for f0, f1, _, eid in knock_caps])
+    clash = [(a, b) for i, a in enumerate(shown) for b in shown[i + 1:] if b[0] < a[1] and a[0] < b[1]]
+    if clash:
+        raise SystemExit('CAPTION CHECK: two captions on screen at once: ' + '; '.join(
+            f"{a[2]} (f{a[0]}-{a[1] - 1}) and {b[2]} (f{b[0]}-{b[1] - 1})" for a, b in clash))
+    print(f'CAPTION CHECK: OK ({len(caps)} spoken captions, {len(knock_caps)} KNOCK. captions, the rule-eight overlay; never two at once)')
     shakes = [(fr(EV[e]), n_, px, bump) for e, (n_, px, bump) in KNOCK_SHAKES.items()]
     if not a.clips:  # the 3D clips shake their own camera on the thud; the stills need it from the edit
         shakes.append((fr(EV['thud']), 8, 12, 0.03))
@@ -930,8 +996,10 @@ def main():
             dt.text((tx, 82), 'SURVIVAL', font=font(30), fill=GREEN, anchor='mm')
             dt.text((tx, 114), 'SKILLS: 0', font=font(30), fill=GREEN, anchor='mm')
             tag = tag.resize((max(1, int(tag.width * s)), max(1, int(tag.height * s))), Image.BICUBIC)
-            put(ov, tag, NAME_TAG[0] - 40 * s, (NAME_TAG[1] + NAME_TAG[3]) / 2 - tag.height / 2)
-            boxes.append(('name tag', NAME_TAG[0] - 34, NAME_TAG[1], NAME_TAG[2], NAME_TAG[3], False))
+            tx0 = min(NAME_TAG[0] - 40 * s, NAME_TAG[2] - tag.width)  # the bounce grows it leftwards: never past x 920
+            ty0 = (NAME_TAG[1] + NAME_TAG[3]) / 2 - tag.height / 2
+            put(ov, tag, tx0, ty0)
+            boxes.append(('name tag', tx0 + 6 * s, ty0, tx0 + tag.width, ty0 + tag.height, True))
         t_stamp, t_tally = EV['rule2-stamp'], B['B11']['start']
         if t_stamp <= t < t_tally:  # RULE 2: BROKEN slams on, then shrinks into the corner tally
             stamp = Image.new('RGBA', (900, 250), (0, 0, 0, 0))
@@ -980,25 +1048,28 @@ def main():
                         text_at(ov, text(row, sz), W / 2, y + (22 if row[0][0] == 'INSIDE.' else 0), 'center', 'rule eight', boxes,
                                 check=t - tt > 0.18)
                     y += size * 1.26 if row[0][0] != "IT'S ALREADY" else size * 1.36
-        for f0, f1, size, eid in knock_caps:  # KNOCK. sound captions, with a shake
+        for f0, f1, size, eid in knock_caps:  # KNOCK. sound captions: a punch (112% -> 100% in 3 frames), with a shake
             if f0 <= fi < f1:
                 k = fi - f0
-                s = 1 + 0.3 * max(0.0, 1 - k / 3)
+                s = 1 + 0.12 * max(0.0, 1 - k / 3)
                 n_ = 12 if eid == 'closet-knock' else 8
                 amp = (16 if eid == 'closet-knock' else 9) * max(0.0, 1 - k / n_)
                 jx, jy = int(amp * math.sin(fi * 2.7)), int(amp * math.cos(fi * 2.3))
-                text_at(ov, text([('KNOCK.', RED)], size * s, stroke=12, shadow=6), W / 2 + jx, KNOCK_CAP_Y + jy, 'center', 'KNOCK.', boxes, check=k >= 3)
+                text_at(ov, text([('KNOCK.', RED)], size * s, stroke=12, shadow=6), KNOCK_CAP_XY[0] + jx, KNOCK_CAP_XY[1] + jy, 'center',
+                        'KNOCK.', boxes, check=k >= 3)
         if fi >= f_freeze:  # CTA card: pops on the stinger frame with a bounce, then pulses gently; small heart icon
             age = t - EV['freeze']
             s = bounce(age, 0.32) * (1 + (0.012 * math.sin(2 * math.pi * 1.25 * (age - 0.32)) if age > 0.32 else 0))
-            cw_, ch_ = 800 * s, 540 * s
-            d.rounded_rectangle((W / 2 - cw_ / 2, 975 - ch_ / 2, W / 2 + cw_ / 2, 975 + ch_ / 2), int(44 * s), fill=(0, 0, 0, 150),
+            (ccx, ccy), (cw_, ch_) = CTA_XY, (CTA_CARD[0] * s, CTA_CARD[1] * s)
+            d.rounded_rectangle((ccx - cw_ / 2, ccy - ch_ / 2, ccx + cw_ / 2, ccy + ch_ / 2), int(44 * s), fill=(0, 0, 0, 150),
                                 outline=(255, 255, 255, 70), width=3)
             hb = 1 + (0.12 * max(0.0, math.sin(2 * math.pi * 1.25 * (age - 0.32))) ** 4 if age > 0.32 else 0)
             hs = int(96 * s * hb)
-            put(ov, heart(max(8, hs)), W / 2 - hs / 2, 975 - 205 * s - hs / 2)
-            text_at(ov, text([('1K', YELLOW), ('LIKES', WHITE)], CTA_SIZE * s, stroke=12, shadow=6), W / 2, 975 - 20 * s, 'center', 'CTA', boxes, check=age > 0.32)
-            text_at(ov, text([('= PART 2', WHITE)], CTA_SIZE * s, stroke=12, shadow=6), W / 2, 975 + 165 * s, 'center', 'CTA', boxes, check=age > 0.32)
+            put(ov, heart(max(8, hs)), ccx - hs / 2, ccy - 210 * s - hs / 2)
+            text_at(ov, text([('1K', YELLOW), ('LIKES', WHITE)], CTA_SIZE * s, stroke=12, shadow=6), ccx, ccy - 22 * s, 'center', 'CTA', boxes, check=age > 0.32)
+            text_at(ov, text([('= PART 2', WHITE)], CTA_SIZE * s, stroke=12, shadow=6), ccx, ccy + 172 * s, 'center', 'CTA', boxes, check=age > 0.32)
+            if age > 0.32 and not (SAFE[0] - 1 <= ccx - cw_ / 2 and ccx + cw_ / 2 <= SAFE[2] + 1):
+                layout_issues.setdefault(('CTA card', 'outside the safe zone'), []).append((round(t, 2), round(max(SAFE[0] - ccx + cw_ / 2, ccx + cw_ / 2 - SAFE[2]))))
             if GLINT_XY:  # small red circle around the glint, following the punch-in
                 gx, gy = (GLINT_XY[0] - x0) * W / cw, (GLINT_XY[1] - y0) * H / chh
                 d.ellipse((gx - 46, gy - 46, gx + 46, gy + 46), outline=RED + (255,), width=6)
@@ -1009,13 +1080,14 @@ def main():
                 size = fit_size(c['parts'], CAP_SIZE * c['scale'], CAP_MAX_W - (8 if c['jitter'] else 0), c['italic'])
                 size = size * (POP[age] if age < len(POP) else 1.0)
                 cy = CAP_Y_RULES if c['beat'] in ('B04', 'B05') else (CAP_Y_CTA if c['beat'] == 'B30' else CAP_Y)
+                cx = CTA_XY[0] if c['beat'] == 'B30' else W / 2  # under the CTA card: centred on it
                 jx, jy = JITTER[(fi // 2) % 4] if c['jitter'] else (0, 0)
-                text_at(ov, text(c['parts'], size, c['italic']), W / 2 + jx, cy + jy, 'center', 'caption', boxes, check=age >= len(POP) - 1)
+                text_at(ov, text(c['parts'], size, c['italic']), cx + jx, cy + jy, 'center', 'caption', boxes, check=age >= len(POP) - 1)
         frame = img.convert('RGBA'); frame.alpha_composite(ov)
         # layout check: captions and text overlays inside the safe zone and never on top of each other
         live = [b_ for b_ in boxes if b_[5]]
         for i, (n1, *r1, _) in enumerate(live):
-            if n1 not in ('name tag',) and (r1[0] < SAFE[0] - 1 or r1[2] > SAFE[2] + 1 or r1[1] < SAFE[1] - 1 or r1[3] > SAFE[3] + 1):
+            if r1[0] < SAFE[0] - 1 or r1[2] > SAFE[2] + 1 or r1[1] < SAFE[1] - 1 or r1[3] > SAFE[3] + 1:
                 over = max(SAFE[0] - r1[0], r1[2] - SAFE[2], SAFE[1] - r1[1], r1[3] - SAFE[3])
                 layout_issues.setdefault((n1, 'outside the safe zone'), []).append((round(t, 2), round(over)))
             for n2, *r2, _ in live[i + 1:]:

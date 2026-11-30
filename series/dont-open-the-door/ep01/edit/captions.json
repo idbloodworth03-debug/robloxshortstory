@@ -91,7 +91,7 @@
   "speaker": "NARRATOR",
   "text": "RULES",
   "t0": 4.1,
-  "t1": 4.633,
+  "t1": 4.733,
   "colours": [
    "#FFE600"
   ]
@@ -100,7 +100,7 @@
   "beat": "B03",
   "speaker": "NARRATOR",
   "text": "THEN HE",
-  "t0": 4.633,
+  "t0": 4.733,
   "t1": 4.933,
   "colours": [
    "#FFFFFF",
@@ -122,7 +122,7 @@
   "speaker": "NARRATOR",
   "text": "RULE 2",
   "t0": 5.667,
-  "t1": 6.1,
+  "t1": 6.333,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -132,7 +132,7 @@
   "beat": "B04",
   "speaker": "NARRATOR",
   "text": "IF IT KNOCKS",
-  "t0": 6.1,
+  "t0": 6.333,
   "t1": 6.833,
   "colours": [
    "#FFFFFF",
@@ -231,7 +231,7 @@
   "speaker": "NARRATOR",
   "text": "RULES",
   "t0": 11.0,
-  "t1": 11.4,
+  "t1": 11.567,
   "colours": [
    "#FFFFFF"
   ]
@@ -240,7 +240,7 @@
   "beat": "B06",
   "speaker": "NARRATOR",
   "text": "HE READS",
-  "t0": 11.4,
+  "t0": 11.567,
   "t1": 11.933,
   "colours": [
    "#FFFFFF",
@@ -327,7 +327,7 @@
   "speaker": "NARRATOR",
   "text": "RULE 2",
   "t0": 18.033,
-  "t1": 18.5,
+  "t1": 18.667,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -337,7 +337,7 @@
   "beat": "B10",
   "speaker": "NARRATOR",
   "text": "BROKEN",
-  "t0": 18.5,
+  "t0": 18.667,
   "t1": 18.9,
   "colours": [
    "#FF2E2E"
@@ -428,7 +428,7 @@
   "speaker": "DOOR-MOM",
   "text": "IT'S MOM",
   "t0": 24.1,
-  "t1": 24.7,
+  "t1": 24.767,
   "colours": [
    "#B58CFF",
    "#B58CFF"
@@ -438,7 +438,7 @@
   "beat": "B13",
   "speaker": "DOOR-MOM",
   "text": "OPEN THE DOOR",
-  "t0": 24.7,
+  "t0": 24.767,
   "t1": 25.6,
   "colours": [
    "#B58CFF",
@@ -462,7 +462,7 @@
   "speaker": "NARRATOR",
   "text": "DON'T KNOCK",
   "t0": 26.067,
-  "t1": 26.533,
+  "t1": 26.6,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -472,7 +472,7 @@
   "beat": "B14",
   "speaker": "NARRATOR",
   "text": "THEY TEXT",
-  "t0": 26.533,
+  "t0": 26.6,
   "t1": 27.1,
   "colours": [
    "#FFFFFF",
@@ -493,7 +493,7 @@
   "beat": "B15",
   "speaker": "BRODY",
   "text": "BRO, IS",
-  "t0": 27.767,
+  "t0": 27.733,
   "t1": 28.067,
   "colours": [
    "#3DFF6E",
@@ -584,7 +584,7 @@
   "speaker": "NARRATOR",
   "text": "UNDER THE DOOR",
   "t0": 33.333,
-  "t1": 33.867,
+  "t1": 33.933,
   "colours": [
    "#FFFFFF",
    "#FFFFFF",
@@ -595,8 +595,8 @@
   "beat": "B18",
   "speaker": "NARRATOR",
   "text": "TWO SHADOWS",
-  "t0": 33.867,
-  "t1": 34.733,
+  "t0": 33.933,
+  "t1": 34.833,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -606,7 +606,7 @@
   "beat": "B18",
   "speaker": "NARRATOR",
   "text": "WAY TOO",
-  "t0": 34.733,
+  "t0": 34.833,
   "t1": 35.167,
   "colours": [
    "#FFFFFF",
@@ -629,7 +629,7 @@
   "speaker": "NARRATOR",
   "text": "TWO KNOCKS",
   "t0": 37.267,
-  "t1": 37.8,
+  "t1": 37.867,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -639,7 +639,7 @@
   "beat": "B20",
   "speaker": "NARRATOR",
   "text": "TWO IS LEGAL",
-  "t0": 37.8,
+  "t0": 37.867,
   "t1": 38.7,
   "colours": [
    "#FFE600",
@@ -652,7 +652,7 @@
   "speaker": "NARRATOR",
   "text": "THEN...",
   "t0": 38.767,
-  "t1": 38.933,
+  "t1": 39.133,
   "colours": [
    "#FFFFFF"
   ]
@@ -661,7 +661,7 @@
   "beat": "B21",
   "speaker": "NARRATOR",
   "text": "THE KNOCKING",
-  "t0": 38.933,
+  "t0": 39.133,
   "t1": 39.533,
   "colours": [
    "#FFFFFF",
@@ -785,7 +785,7 @@
   "speaker": "INSIDE-MOM",
   "text": "SWEETIE...",
   "t0": 50.267,
-  "t1": 50.8,
+  "t1": 50.967,
   "colours": [
    "#FF2E2E"
   ]
@@ -794,7 +794,7 @@
   "beat": "B27",
   "speaker": "INSIDE-MOM",
   "text": "YOU LET",
-  "t0": 50.8,
+  "t0": 50.967,
   "t1": 51.233,
   "colours": [
    "#FF2E2E",
@@ -817,7 +817,7 @@
   "speaker": "NARRATOR",
   "text": "OF COURSE",
   "t0": 51.933,
-  "t1": 52.333,
+  "t1": 52.467,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -827,7 +827,7 @@
   "beat": "B28",
   "speaker": "NARRATOR",
   "text": "BRODY'S",
-  "t0": 52.333,
+  "t0": 52.467,
   "t1": 52.867,
   "colours": [
    "#FFFFFF"
@@ -890,7 +890,7 @@
   "speaker": "NARRATOR",
   "text": "FOR PART 2",
   "t0": 55.6,
-  "t1": 56.5,
+  "t1": 56.667,
   "colours": [
    "#FFFFFF",
    "#FFFFFF",
@@ -901,7 +901,7 @@
   "beat": "B30",
   "speaker": "NARRATOR",
   "text": "BEFORE BRODY",
-  "t0": 56.5,
+  "t0": 56.667,
   "t1": 57.333,
   "colours": [
    "#FFFFFF",

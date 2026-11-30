@@ -7,10 +7,13 @@
  "duration": 58.5,
  "rendered_frames": 1620,
  "freeze_focus": [
-  0.5,
-  0.55
+  0.78,
+  0.465
  ],
- "glint_xy": null,
+ "glint_xy": [
+  854,
+  568
+ ],
  "how": "Build edit/timeline.json: the picture cut list (one rendered clip per segment) plus every SYNC EVENT, i.e. each\nmoment where picture and sound must land together (knocks, the mail-slot flap, the light going out, the glint...).\n\n    python3 series/dont-open-the-door/ep01/src/timeline.py\n\nInputs: ../beats.json (beats + shot cuts) and ../audio/word_times.json (word times of the voice lines, from\ntools/animatic/align_words.py). Word-anchored events follow the voice track automatically: re-run this after the\nvoices change, then re-check the shots whose events moved.\n\nEvery segment is rendered by tools/storyboard/animate.js as its own clip, frame-exact:\n  frames = round(end*30) - round(start*30); local time of frame i is i/30 (0 = first frame of the segment).\nThe sound design (tools/animatic/make_animatic.py) places its effects at the SAME event times, so picture and sound\nstay in sync by construction. The last 4.5 s (54.0-58.5) is a freeze of the S20 clip's last frame, made in the edit.",
  "segments": [
   {
@@ -326,8 +329,8 @@
     },
     {
      "id": "buzzer",
-     "local": 1.91,
-     "local_frame": 57,
+     "local": 2.05,
+     "local_frame": 62,
      "picture": "(edit only)",
      "sound": "wrong-answer buzzer"
     }
@@ -1041,12 +1044,12 @@
   },
   {
    "id": "buzzer",
-   "t": 18.51,
+   "t": 18.65,
    "segment": "S08",
    "picture": "(edit only)",
    "sound": "wrong-answer buzzer",
-   "local": 1.91,
-   "local_frame": 57
+   "local": 2.05,
+   "local_frame": 62
   },
   {
    "id": "grab-knob",

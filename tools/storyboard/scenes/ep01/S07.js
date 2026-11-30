@@ -5,18 +5,22 @@
 //
 // MOTION PLAN (local frames, 30 fps; ev(f) keys an impact 0.3 frame early so it is fully in on frame f):
 //   f0      clock-tick (edit overlay only). The door is still; warm motes drift slowly in the strip's glow.
-//   f9      KNOCK-4: the door LEAF jolts 8 cm in toward us inside its fixed trim (damped 7 Hz ring, ~6 frames),
-//           with a hair of twist; the strip flares (+75%) then dips and settles; the mail-slot flap clatters out and
-//           drops back; the deadbolt thumb-turn rattles; ~45 dust specks shake loose under the head trim and drift
-//           down for 1.6-3 s; the coats on the hooks start a slow damped swing; the floor motes get a puff of air.
-//   f26     KNOCK-5: the same physical hit (dust adds up, the coats swing on).
-//   f27-57  the long wait: everything settles, dust keeps falling, motes drift. Nothing else moves.
+//   f9      KNOCK-4: the door LEAF jolts in its fixed trim, pivoting on its hinge corner (bottom-left): the latch
+//           side gives toward us (~2.3 deg about the hinge), the free top tips in, and the leaf racks and hops on its
+//           hinges so the latch edge, knob and deadbolt jump ~8-12 px on the event frame (in-plane motion: from this
+//           camera a push straight at the lens barely moves the knob, which sits near the vanishing point of the
+//           push); a damped 7 Hz ring, ~4 frames. The loose knob and the deadbolt thumb-turn rattle a beat longer;
+//           the strip flares (+75%) then dips and settles; the mail-slot flap clatters out and drops back; a few soft
+//           warm specks of dust (12) sift down under the head trim, each fading out within 1-1.5 s (no build-up); the
+//           coats swing; the warm floor motes get a puff of air.
+//   f26     KNOCK-5: the same physical hit (the coats swing on).
+//   f27-57  the long wait: everything settles, the last dust fades, motes drift. Nothing else moves.
 //   f58     KNOCK-6 (the late one), the same hit, a touch harder; f59 is the first frame of its ring.
 // No camera shake (the edit shakes the whole frame on each knock). Camera locked off.
 import * as THREE from 'three';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { nightBase, nightEnvironment, stripBounce, stripLine, stripHalo, floorPool, tuneMaterials, darkenCeiling, entryProps } from '../../lib/helpers-g2door.js';
-import { ev, impulse, swing, liveBake, splitDoor, jacketPivots, fallingDust, floatingMotes } from '../../lib/anim-g2.js';
+import { ev, impulse, swing, liveBake, splitDoor, jacketPivots, dustBurst, floatingMotes } from '../../lib/anim-g2.js';
 
 export default async function ({ W, H, params, renderer }) {
   const fps = params.fps || 30;
@@ -49,7 +53,16 @@ export default async function ({ W, H, params, renderer }) {
   const door = apt.userData.door;
   const leaf = splitDoor(door);
   const { flapPivot, knob } = door.userData;
-  const boltTurn = leaf.children.find((o) => o.isMesh && Math.abs(o.position.y - 4.15) < 1e-3 && Math.abs(o.position.z - 0.26) < 1e-3);
+  const findLeaf = (y, z) => leaf.children.find((o) => o.isMesh && Math.abs(o.position.y - y) < 1e-3 && Math.abs(o.position.z - z) < 1e-3);
+  const boltTurn = findLeaf(4.15, 0.26);
+  const knob0 = knob.position.clone();
+  // the leaf pivots on its bottom hinge corner (door-local: hinge edge x -1.9, slab bottom y 0.12, room face z 0.15)
+  const HINGE = new THREE.Vector3(-LAYOUT.door.w / 2, 0.12, 0.15);
+  const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _h = new THREE.Vector3();
+  function placeLeaf(yaw, pitch, rack, dy, dz) {
+    _e.set(pitch, yaw, rack); leaf.quaternion.setFromEuler(_e);
+    leaf.position.copy(HINGE).sub(_h.copy(HINGE).applyQuaternion(leaf.quaternion)); leaf.position.y += dy; leaf.position.z += dz;
+  }
   const jackets = jacketPivots(apt);
   const strip = apt.userData.strip, stripLight = apt.userData.stripLight;
   const base = { strip: strip.material.emissiveIntensity, rect: rect.intensity, spot: stripLight.intensity, bounce: bounce.intensity,
@@ -59,25 +72,38 @@ export default async function ({ W, H, params, renderer }) {
   camera.position.set(1.2, 3.5, -4.6);
   camera.lookAt(-0.45, 3.7, LAYOUT.door.z);
 
-  // dust shaken loose under the head trim on every knock; warm motes floating low in the strip's glow
+  // dust: a few soft warm specks sift down under the head trim (dim: only the cold fill reaches them up there; they
+  // warm a little as they fall toward the strip's glow) and fade out in 1-1.5 s, so knocks never pile them up.
   const dz = LAYOUT.door.z + 0.16;
-  const dustFall = fallingDust(scene, K, { perEvent: 56, x0: -2.0, x1: 2.0, y: 8.18, yJit: 0.12, z: dz + 0.42, zJit: 0.3, vt: 0.7, v0: 2.3,
-    life: [1.6, 3.0], size: [0.014, 0.038], color: 0xcdb497, opacity: 0.8, out: 0.3, camera, H, seed: 21 });
+  const dustTop = dustBurst(scene, K, { perEvent: 12, box: [[-1.9, 1.9], [8.0, 8.12], [dz + 0.32, dz + 0.6]], v0: [[-0.08, 0.08], [-1.5, -0.7], [0.05, 0.3]],
+    vt: [0, -0.45, 0.04], drag: 3.2, sway: 0.07, life: [1.0, 1.5], size: [0.026, 0.04], color: 0xb39370, opacity: 0.62, amp: KAMP,
+    light: (x, y) => 0.75 + 0.25 * Math.min(1, (8.1 - y) / 1.2), camera, H, seed: 21 });
   const puff = (t) => { let z = 0; for (const k of K) { const d = t - k; if (d > 0) z += 0.14 * (1 - Math.exp(-d / 0.28)); } return { x: 0, y: 0.02 * z, z }; };
   const motes = floatingMotes(scene, 46, { box: [[-2.3, 2.3], [0.12, 2.4], [dz + 0.3, dz + 3.0]], color: 0xffa860, opacity: 0.32,
     size: [0.008, 0.018], drift: 0.16, speed: 0.4, camera, H, seed: 9, kick: puff });
 
   const chain = await liveBake(renderer, scene, camera, W, H, { bokeh: { focus: 9.3, aperture: 0.0005, maxblur: 0.004 }, bloom: { strength: 0.55, radius: 0.5, threshold: 0.85 }, freezeShadows: true, tune: params.tune || {} });
 
+  // report mode: projected pixel positions of door landmarks (to measure the jolt)
+  const LM = { knob: () => knob.getWorldPosition(new THREE.Vector3()), peep: () => leaf.localToWorld(new THREE.Vector3(0, 5.55, 0.2)),
+    latchMid: () => leaf.localToWorld(new THREE.Vector3(1.9, 4.0, 0.15)), topR: () => leaf.localToWorld(new THREE.Vector3(1.9, 7.92, 0.15)),
+    topL: () => leaf.localToWorld(new THREE.Vector3(-1.9, 7.92, 0.15)), slot: () => leaf.localToWorld(new THREE.Vector3(0, 2.55, 0.2)) };
+  function report(t) {
+    scene.updateMatrixWorld(true);
+    const out = Object.entries(LM).map(([k, f]) => { const v = f().project(camera); return `${k}=(${((v.x + 1) / 2 * W).toFixed(1)},${((1 - v.y) / 2 * H).toFixed(1)})`; });
+    console.error(`t=${t.toFixed(4)} ${out.join(' ')}`);
+  }
   function update(t) {
     const hit = (o) => K.reduce((v, k, i) => v + KAMP[i] * impulse(t, [k], o), 0);
-    // the leaf jolts in toward the room inside its fixed trim, rings and settles
-    leaf.position.z = 0.085 * hit({ freq: 7, decay: 0.05 });
-    leaf.rotation.y = 0.0075 * hit({ freq: 7, decay: 0.05, delay: 0.008 });
-    leaf.rotation.x = -0.0025 * hit({ freq: 9, decay: 0.04 });
-    // loose hardware rattles a beat longer than the slab
-    if (boltTurn) boltTurn.rotation.z = 0.16 * hit({ freq: 9, decay: 0.08, delay: 0.01 });
+    // the leaf jolts in its fixed trim: latch side gives toward us about the hinge, the free top tips in, and the
+    // leaf racks + hops on its hinges (the in-plane part is what reads from this camera); rings and settles in ~4 frames
+    const h = hit({ freq: 7, decay: 0.055 }), h2 = hit({ freq: 7, decay: 0.055, delay: 0.006 });
+    placeLeaf(-0.04 * h, 0.011 * h2, 0.0115 * h, 0.02 * h, 0.035 * h);
+    // loose hardware rattles a beat longer than the slab: the knob jiggles on its spindle, the thumb-turn flicks
+    const kn = hit({ freq: 10, decay: 0.075, delay: 0.003 });
+    knob.position.set(knob0.x - 0.008 * kn, knob0.y + 0.026 * kn, knob0.z);
     knob.rotation.z = 0.05 * hit({ freq: 8, decay: 0.06 });
+    if (boltTurn) boltTurn.rotation.z = 0.38 * hit({ freq: 9, decay: 0.08, delay: 0.01 });
     // the flap is hung loose: it clatters OUT (toward us) and drops back onto the slot frame
     const fl = Math.max(0, hit({ freq: 6, decay: 0.07, delay: 0.012 }));
     flapPivot.rotation.x = -0.09 * fl;
@@ -92,8 +118,9 @@ export default async function ({ W, H, params, renderer }) {
       j.rotation.x = swing(t, K, { amp: 0.022 - i * 0.006, freq: 1.05 + i * 0.12, decay: 0.75, delay: 0.035 + i * 0.02 });
       j.rotation.z = -swing(t, K, { amp: 0.007, freq: 1.3, decay: 0.5, delay: 0.05 });
     });
-    dustFall(t);
+    dustTop(t);
     motes(t);
+    if (params.report) report(t);
     chain.render();
   }
   update(0);

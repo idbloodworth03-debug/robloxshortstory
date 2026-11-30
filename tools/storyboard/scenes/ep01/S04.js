@@ -12,9 +12,19 @@
 //   f10-f95      the thumb SLIDES slowly along the rip toward the middle (eased, slightly stick-slip), riding the
 //                jagged edge; the hand and sleeve travel with it, the wrist rolling a touch.
 //   f90-f97      the thumb's edge meets a small torn corner hanging from the rip and bends it outward.
-//   f98 (3.250)  RIP: the corner slips free and FLUTTERS (two-segment flap, damped, ~0.7 s), casting a moving shadow
-//                on the fridge; the thumb lifts a hair off the paper, then rests. (The edit snap-punches in here.)
-//   f99-f125     hold: thumb resting, small tremor; the corner settles slightly curled.
+//   f98 (3.250)  RIP: the corner slips free and FLUTTERS, always facing the lens and never edge-on (the edit
+//                snap-punches in here, so it must read on a phone):
+//                  - it snaps back flat against the fridge in 2 frames (f98-f99, already moving on f98), then
+//                    bounces off it twice, smaller each time (|sin| bounces, period ~8 frames, decay 0.3 s); it only
+//                    ever swings OUT toward the lens, never into the fridge door;
+//                  - at the same time it swings side to side in the paper's own plane like a pendulum (first to
+//                    the right, away from the thumb; ~19 frames per swing, damped over ~1 s): a big, slow, fully
+//                    visible motion instead of a fast flap that strobes;
+//                  - its lower half lags and curls (whip), and its shadow on the fridge slides with it.
+//                The thumb lifts a hair off the paper, then rests.
+//   f99-f125     hold: thumb resting, small tremor; the corner settles slightly curled outward.
+//   sub-frames   8 on f98 and 6 on f99 (the snap), 4 through the bounces (to f109), 3 while the swing dies out,
+//                1 elsewhere.
 //   Everything that matters stays inside the edit's 125 % punch-in crop (x 108-972, y 260-1800).
 import * as THREE from 'three';
 import { makeApartment } from '../../lib/set.js';
@@ -48,6 +58,10 @@ function cornerFlap({ w = 0.2, h = 0.15, seed = 5 } = {}) {
   };
   const hinge1 = new THREE.Group(), top = seg(0, 0.5), hinge2 = new THREE.Group(), bot = seg(0.5, 1);
   hinge1.add(top); hinge2.position.y = -h * 0.5; hinge1.add(hinge2); hinge2.add(bot);
+  // a hidden tab above the hinge, tucked behind the paper: when the corner swings in the paper's plane, its top edge
+  // slides under the tear instead of opening a dark gap below it
+  const tab = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, 0.08), new THREE.MeshStandardMaterial({ color: 0xe4d39c, roughness: 0.9, side: THREE.DoubleSide }));
+  tab.position.y = 0.04; tab.receiveShadow = true; hinge1.add(tab);
   hinge1.name = 'TORN_CORNER';
   return { root: hinge1, hinge1, hinge2 };
 }
@@ -165,17 +179,28 @@ export default async function ({ W, H, params, renderer }) {
     thumb.position.copy(root).lerp(tip, 0.5); thumb.position.x = surfX + 0.11 + lift;
     thumb.rotation.set(Math.atan2(tip.y - root.y, -(tip.z - root.z)), Math.PI / 2, 0);
     // the torn corner: bent outward as the thumb pushes into it, slips free at the rip and flutters
+    // (negative x rotation = out of the paper toward the lens; z rotation = a pendulum swing in the paper's plane)
     const d = t - (RIP - 0.0125);
-    let a1, a2;
+    let a1, a2, sw = 0;
+    const A0 = -0.87, B0 = -0.45, T1 = 0.06; // bent out under the thumb; the snap back to the fridge takes T1
     if (d < 0) { const push = smooth(remap(t, RIP - 0.3, RIP - 0.0125)); a1 = -0.12 - 0.75 * push; a2 = -0.05 - 0.4 * push; }
-    else { const e1 = Math.exp(-d / 0.3), e2 = Math.exp(-d / 0.24); a1 = -0.16 - 0.75 * e1 * Math.cos(2 * Math.PI * 5.5 * d); a2 = -0.06 - 0.6 * e2 * Math.cos(2 * Math.PI * 7.5 * d - 0.9); }
-    flap.hinge1.rotation.set(a1, 0.06 * Math.sin(t * 1.3), 0); flap.hinge2.rotation.set(a2, 0, 0);
+    else {
+      const k = Math.min(1, d / T1), e = Math.max(0, d - T1);
+      const curl = 0.08 * smooth(remap(d, 0.2, 1.0)); // settles slightly curled outward
+      a1 = d < T1 ? lerp(A0, -0.04, k * k) : -0.04 - 0.42 * Math.exp(-e / 0.3) * Math.abs(Math.sin(Math.PI * e / 0.26)) - curl;
+      a2 = d < T1 ? lerp(B0, -0.2, k) : -0.06 - (0.14 + 0.2 * Math.abs(Math.sin(Math.PI * e / 0.26 + 0.7))) * Math.exp(-e / 0.28) - 0.5 * curl;
+      sw = 0.34 * Math.exp(-d / 0.5) * Math.sin(2 * Math.PI * 1.6 * d);
+    }
+    a1 = Math.min(a1, -0.035); a2 = Math.min(a2, -0.03); // never into the fridge door
+    flap.hinge1.rotation.set(a1, 0.03 * Math.sin(t * 1.3), sw); flap.hinge2.rotation.set(a2, 0, 0);
     // the beam: steady, a hair of hand drift
     flash.target.position.copy(FT).add(new THREE.Vector3(0, 0.012 * drift(t, 11, 0.6), 0.012 * drift(t, 12, 0.6)));
     dustM.update(t);
   }
-  // sub-frames: 3 through the flutter, 1 on the slow slide
-  const subs = (t) => params.mb ?? (t > RIP - 0.05 && t < RIP + 0.45 ? 3 : 1);
+  // sub-frames: 4 through the snap and the bounces, 3 while the swing dies out, 1 on the slow slide
+  // (the snap frames f98-f99 get 8 and 6, so the fast first move merges into a blur instead of stepped copies)
+  const subs = (t) => params.mb ?? (Math.abs(t - 98 / 30) < 0.01 ? 8 : Math.abs(t - 99 / 30) < 0.01 ? 6
+    : t > RIP - 0.03 && t < RIP + 0.4 ? 4 : t >= RIP + 0.4 && t < RIP + 0.75 ? 3 : 1);
   const update = (t) => live.frame(t, pose, subs(t));
   update(0);
   return { scene: live.scene, camera: live.camera, update, post: { grain: 0.05, vignette: 0.5 }, exposure: 1.0 };

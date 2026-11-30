@@ -11,14 +11,16 @@
 //                torso jerks back, chin lifts, both hands (and the phone) jump toward his chest; peak f3.
 //   f3-f18       releases to a tense hold (35 % of the flinch kept: shoulders still raised), small overshoot.
 //   f14-f28      head turns a few degrees toward the door behind his left shoulder (listening), eases in/out.
-//   f28-f51      frozen: fast shallow breathing, tiny weight drift, phone glow breathing; one blink f38-f40.
+//   f28-f51      frozen: fast shallow breathing, tiny weight drift, phone glow breathing; one blink f38-f40 (a
+//                closed-eye version of the scared face: same 'o' mouth, nothing else changes).
+//   face print   lower gloss than the default decal, so the phone key cannot white out an eye on the chin-up.
 //   camera       slow continuous push-in (12 % of the way to his face) + very subtle handheld drift (tense shot).
 //                No camera shake on the knock (the edit shakes the whole frame at 1.45 s).
 import * as THREE from 'three';
 import { makeMilo, setFace, FACE_VARIANTS as FV } from '../../lib/figures.js';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
 import { nightBase, nightEnv, metalEnv, aimLimb, handPos, blankPhone, phoneGlow, blindsTexture } from '../../lib/helpers-g1.js';
-import { liveBake, impact, flare, drift, settle, remap, smooth, inOut, blinking, doorLeaf } from '../../lib/anim-g1.js';
+import { liveBake, impact, flare, drift, settle, remap, smooth, inOut, blinking, doorLeaf, miloScaredBlink } from '../../lib/anim-g1.js';
 
 export default async function ({ W, H, params, renderer }) {
   const scene = new THREE.Scene();
@@ -41,6 +43,10 @@ export default async function ({ W, H, params, renderer }) {
   const rig = milo.userData.rig;
   const BODY_Y = rig.body.position.y;
   rig.head.rotation.set(0.08, 0, 0);
+  // the printed face: a softer, lower-gloss print, so the phone key's highlight cannot white out an eye when the
+  // flinch lifts his chin into it (the head's own glossy plastic is untouched)
+  { const fm = rig.head.getObjectByName('FACE').material;
+    fm.clearcoat = params.faceCC ?? 0; fm.roughness = params.faceR ?? 0.85; fm.specularIntensity = params.faceS ?? 0.3; fm.needsUpdate = true; }
   milo.updateMatrixWorld(true);
   const chest0 = new THREE.Vector3(); rig.torso.getWorldPosition(chest0);
   const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(milo.quaternion);
@@ -108,8 +114,8 @@ export default async function ({ W, H, params, renderer }) {
     phone.userData.screen.material.emissiveIntensity = SCREEN_I * gb; glow.rect.intensity = RECT_I * gb; faceKey.intensity = KEY_I * gb;
     faceKey.position.copy(phone.position).add(new THREE.Vector3(0, 0.1, 0)).addScaledVector(fwd, 0.1);
     faceKey.target.position.copy(head).add(new THREE.Vector3(0, 0.2, 0));
-    // face: default on the knock frame, scared from the flinch on; one blink
-    setFace(milo, t < 0.025 ? FV.milo : blinking(t, [1.25], 0.1) ? FV.miloBlink : FV.miloScared);
+    // face: default on the knock frame, scared from the flinch on; one blink (eyes only: the scared 'o' mouth stays)
+    setFace(milo, t < 0.025 ? FV.milo : blinking(t, [1.25], 0.1) ? miloScaredBlink : FV.miloScared);
     // ---- the front door behind him: jolts inward in its frame on the knock, strip flares
     const j = impact(t, KNOCK, { amp: 0.07, freq: 9, decay: 0.06 });
     // the lens looks down the hallway almost along the door normal, so the jolt must read sideways: the leaf

@@ -8,16 +8,20 @@
 //
 // MOTION PLAN (local frames; ev(f) keys a beat 0.3 frame early so it is fully in on frame f):
 //   f0      the approved start pose (mid-stride, arms up), both soles down.
-//   f1      COMING!: he SPRINGS: a little forward hop (f1-f10, ~0.3 high), legs scissoring under him.
-//   f10, f20, f28, f38, f46, f56, f64, f74, f82  STEP-1..9: an over-excited, bouncy nugget-scurry toward the door.
-//           On every one of those frames a sole slaps flat onto the boards (stance foot pinned: no sliding) while
-//           the other heel kicks up behind him (blue / green sole flashes at camera); a small flight hop between
-//           steps, weight rolls side to side, arms pump overhead in his "Coming!" V. Steps shorten toward the door.
+//   f1      COMING!: he SPRINGS: a long, low forward leap (f1-f10) that covers ~40% of the run, legs scissoring
+//           under him; from f2 he pitches into a strong forward lean (the rush posture).
+//   f10, f20, f28, f38, f46, f56, f64, f74, f82  STEP-1..9: an over-excited nugget-dash at the door (the shoe mat
+//           and sneakers stop him ~2 m short, so the run is short: the travel goes into flat, fast forward strides,
+//           not bounce). On every one of those frames a sole slaps flat onto the boards (stance foot pinned: no
+//           sliding) while the other heel kicks up behind him (blue / green sole flashes at camera); a low flight
+//           between steps, weight rolls side to side, arms pump overhead in his "Coming!" V. Steps shorten at the end.
+//           A kicked-back leg pivots about its top-BACK edge (rigid shorts block would otherwise rise past the back of
+//           the torso: no interpenetration seen from behind).
 //   f54/57  RULE-2 stamp + buzzer (edit only; nothing special in picture).
 //   f82-92  the last step: he plants his right foot right at the door, leans in, left heel up behind, arms
 //           tipping forward over the door (he is one grab from the knob: S01b's hand slap).
 // Secondary: his contact + cast shadows follow him, the phone on the table breathes its glow, cold motes drift in
-// the moonlight over the table. Camera static (bokeh focus follows him). motionBlur 2.
+// the moonlight over the table. Camera static (bokeh focus follows him). motionBlur 3 (a run).
 import * as THREE from 'three';
 import { makeBrody } from '../../lib/figures.js';
 import { makeApartment, makePhone, LAYOUT } from '../../lib/set.js';
@@ -55,11 +59,11 @@ export default async function ({ W, H, params, renderer }) {
   const C = [10, 20, 28, 38, 46, 56, 64, 74, 82].map((f) => ev(f, fps)); // contacts: R, L, R, L, ... (first = right)
   const T_SPRING = ev(1, fps), T_END = 92 / fps;
   const ST = 0.13;                                   // stance time per step (s); the rest of the step is a hop
-  const LEAN0 = 0.08, LEAN_RUN = 0.14, LEAN_END = 0.12;
-  const KICK = 0.95;                                 // heel-kick angle behind him (sole toward camera)
+  const LEAN0 = 0.08, LEAN_RUN = 0.24, LEAN_END = 0.18;
+  const KICK = 0.88;                                 // heel-kick angle behind him (sole toward camera)
   // planted foot positions along his forward axis (relative to START): the hop, then steps that shorten
-  const STEP = [0.22, 0.2, 0.18, 0.16, 0.14, 0.12, 0.1, 0.07];
-  const P = [0.55]; for (const s of STEP) P.push(P[P.length - 1] + s); // P[i] = plant of contact i
+  const STEP = [0.17, 0.16, 0.15, 0.14, 0.13, 0.11, 0.1, 0.08];
+  const P = [0.7]; for (const s of STEP) P.push(P[P.length - 1] + s); // P[i] = plant of contact i
   const SWAY = 0.05;
 
   // world angle of a leg (relative to vertical; negative = foot forward) as a function of time, both legs
@@ -97,10 +101,23 @@ export default async function ({ W, H, params, renderer }) {
   C.forEach((c, i) => stances.push({ leg: i % 2 === 0 ? 'R' : 'L', t0: c, t1: i === C.length - 1 ? 99 : c + ST, plant: P[i] }));
   const stanceAt = (t) => stances.find((s) => t >= s.t0 && t <= s.t1) || null;
 
+  // a leg rotated back (theta > 0) would lift the top-back corner of its rigid shorts block out past the torso's
+  // rounded back face (seen from behind). Lowering the leg would drag the toe of a kicked-back rigid leg through the
+  // boards, so instead the kicked leg tucks FORWARD under the torso by the minimum shift that keeps the block inside
+  // the torso's silhouette (table per 0.1 rad, measured on the rbox cross-sections: torso r 0.12, leg r 0.1; <= 1 px
+  // left). Off in the approved f0 pose, blended in from the spring (airborne, nothing planted) over f1-f3.
+  const legBase = { R: rig.legR.position.clone(), L: rig.legL.position.clone() };
+  const TUCK = [0, 0.05, 0.08, 0.08, 0.1, 0.13, 0.155, 0.205, 0.27, 0.35, 0.465, 0.645, 0.795].map((v, i) => (i ? v * 1.08 + 0.01 : 0));
+  const tuck = (th) => { if (th <= 0) return 0; const x = Math.min(th, 1.19) / 0.1, i = Math.floor(x); return lerp(TUCK[i], TUCK[i + 1], x - i); };
+  function setLeg(leg, base, th, rz, t) {
+    const g = EASE.smooth(clamp01((t - T_SPRING) / 0.07));
+    leg.rotation.set(th, 0, rz);
+    leg.position.set(base.x, base.y, base.z + g * tuck(th));
+  }
   // pose (everything but the root position) at time t
   function setPose(t) {
     const run = clamp01((t - T_SPRING) / 0.2) * (1 - clamp01((t - C[8]) / 0.3));
-    const lean = t < C[8] ? lerp(LEAN0, LEAN_RUN, EASE.smooth(clamp01((t - T_SPRING + 0.05) / 0.25))) - 0.05 * EASE.smooth(clamp01((T_SPRING - t) / 0.066)) * (t < T_SPRING ? 1 : 0)
+    const lean = t < C[8] ? lerp(LEAN0, LEAN_RUN, EASE.smooth(clamp01((t - T_SPRING) / 0.2))) - 0.05 * EASE.smooth(clamp01((T_SPRING - t) / 0.066)) * (t < T_SPRING ? 1 : 0)
       : lerp(LEAN_RUN, LEAN_END, EASE.inOut(clamp01((t - C[8]) / 0.3)));
     // step phase for arm pumping / weight roll (0 at each contact, 1 at the next)
     let k = C.findIndex((c) => c > t); if (k === -1) k = C.length;
@@ -109,8 +126,8 @@ export default async function ({ W, H, params, renderer }) {
     const side = Math.cos(Math.PI * ph);                           // +1 on right contacts, -1 on left
     rig.body.rotation.set(lean, 0.015 * side * run, -0.05 * side * run);
     // legs: world angle minus the body lean (the legs hang from the leaning body)
-    rig.legR.rotation.set(track(KR, t) - lean, 0, 0.02);
-    rig.legL.rotation.set(track(KL, t) - lean, 0, -0.02);
+    setLeg(rig.legR, legBase.R, track(KR, t) - lean, 0.02, t);
+    setLeg(rig.legL, legBase.L, track(KL, t) - lean, -0.02, t);
     // arms: the approved "Coming!" V, pumping alternately overhead with the steps; at the end both swing down and
     // forward toward the door (anticipating the grab in S01b)
     const pump = Math.sin(Math.PI * ph) * run, flap = Math.sin(Math.PI * 2 * ph + 0.6) * run;
@@ -118,8 +135,11 @@ export default async function ({ W, H, params, renderer }) {
     const reach = EASE.inOut(clamp01((t - (C[8] - 0.04)) / 0.3));
     const armR = [-2.75 + 0.24 * pump + 0.12 * crouch, 0, -0.24 - 0.08 * flap];
     const armL = [-2.7 - 0.24 * pump + 0.12 * crouch, 0, 0.2 - 0.08 * flap];
-    rig.armR.rotation.set(lerp(armR[0], -2.55, reach), 0, lerp(armR[2], -0.12, reach));
-    rig.armL.rotation.set(lerp(armL[0], -2.5, reach), 0, lerp(armL[2], 0.14, reach));
+    // the arms counter-rotate the extra rush lean (beyond the approved 0.14 / 0.12), so the V keeps its world angle and
+    // the hands stay clear of the door slab at the end
+    const comp = Math.max(0, lean - lerp(0.14, 0.12, reach));
+    rig.armR.rotation.set(lerp(armR[0], -2.55, reach) - comp, 0, lerp(armR[2], -0.12, reach));
+    rig.armL.rotation.set(lerp(armL[0], -2.5, reach) - comp, 0, lerp(armL[2], 0.14, reach));
     // head: bobs a beat behind the bounce, tips toward the door at the end
     rig.head.rotation.set(-0.06 + 0.05 * Math.sin(Math.PI * 2 * ph - 0.9) * run + 0.08 * reach, 0.04 * side * run, 0.03 * side * run);
   }
@@ -148,7 +168,7 @@ export default async function ({ W, H, params, renderer }) {
     const a = pinned(prev.t1, prev); if (prev.leg === 'both') a.y += crouchY(prev.t1);
     const b = pinned(next.t0, next);
     const k = (t - prev.t1) / (next.t0 - prev.t1);
-    const hop = prev.leg === 'both' ? 0.32 : 0.17 + 0.05 * (next.t0 - prev.t1 > 0.19 ? 1 : 0);
+    const hop = prev.leg === 'both' ? 0.2 : 0.07 + 0.02 * (next.t0 - prev.t1 > 0.19 ? 1 : 0);
     return { s: lerp(a.s, b.s, EASE.smooth(k) * 0.5 + k * 0.5), y: lerp(a.y, b.y, k) + hop * Math.sin(Math.PI * k) };
   }
 
@@ -226,7 +246,7 @@ export default async function ({ W, H, params, renderer }) {
     chain.render();
   }
   update(0);
-  return { scene: chain.scene, camera: chain.camera, update, motionBlur: params.mb ?? 2, post: { grain: 0.06, vignette: 0.5 }, exposure: 1.4 };
+  return { scene: chain.scene, camera: chain.camera, update, motionBlur: params.mb ?? 3, post: { grain: 0.06, vignette: 0.5 }, exposure: 1.4 };
 }
 
 // A floor shadow decal that is darkest at its near end (z0, at the feet) and fades and widens toward +z (the camera):

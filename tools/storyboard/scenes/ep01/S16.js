@@ -24,7 +24,7 @@
 import * as THREE from 'three';
 import { makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { makeApartment, LAYOUT } from '../../lib/set.js';
-import { glowSprite, nightBase, nightEnv, metalEnv, closetVoid, slatGapY, darkenCeiling, floors, sitOnFloor, aimLimb, blankPhone, phoneGlow, debugCamera } from '../../lib/helpers-g4.js';
+import { report, glowSprite, nightBase, nightEnv, metalEnv, closetVoid, slatGapY, darkenCeiling, floors, sitOnFloor, aimLimb, blankPhone, phoneGlow, debugCamera } from '../../lib/helpers-g4.js';
 import { liveBake, track, breath, glint, frameOf, motes, wobble, remap, EASE, clamp01 } from '../../lib/anim-g4.js';
 
 const F_GLINT0 = 15, F_GLINT1 = 24;
@@ -61,7 +61,8 @@ export default async function ({ W, H, params, renderer }) {
   cold.position.set(-3.0, 7.5, -4.5); cold.lookAt(3.6, 2.5, -9.0); scene.add(cold);
 
   // the tiny brass glint between two slats, high up (10 frames only)
-  const gl = glint(scene, new THREE.Vector3(CL.x - 0.012, slatGapY(25) + 0.02, CL.z - 0.45), { core: 0.035, halo: 0, strength: 6 });
+  // core 0.018 / strength 4: a ~8 px core and a soft bloom under ~20 px at 1080 wide (SHOTS.md: a 6-10 px glint)
+  const gl = glint(scene, new THREE.Vector3(CL.x - 0.012, slatGapY(params.gi ?? 23) + 0.02, CL.z - 0.45), { core: params.gc ?? 0.018, halo: 0, strength: params.gs ?? 4 });
 
   metalEnv(scene, env, 2.5);
   for (const f of floors(apt)) { f.material.roughness = 0.35; f.material.envMapIntensity = 0.5; }
@@ -116,6 +117,7 @@ export default async function ({ W, H, params, renderer }) {
     setFace(brody, t >= 1.2 && t < 1.3 ? FACE_VARIANTS.brodyBlink : FACE_VARIANTS.brody);
   }
   poseBrody(0);
+  report(params, camera, W, H, { phone: pp.clone(), head: r.head.getWorldPosition(new THREE.Vector3()), glint: gl.group.position.clone() });
   if (dbg) return { scene, camera: dbg, post: { grain: 0, vignette: 0 } };
 
   // a few dust motes drifting through the cold glow in front of his chest

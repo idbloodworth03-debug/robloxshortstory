@@ -19,7 +19,9 @@
 //  S01b (33 frames, 1.1 s)
 //   f0-f5        the open hand drives in fast along its own forearm from off-frame right (accelerating, mb 4).
 //   f6  (0.210)  GRAB-KNOB: the hand SLAPS onto the knob: hard stop, 2-frame squash, the knob and door leaf jolt;
-//                fingers and thumb snap closed round the brass by f9.
+//                fingers and thumb snap closed round the brass f5-f9 (already wrapping as the palm lands).
+//   f0-f5        a shadow-only stand-in of the resting hand (plus a blocker over the latch-side trim) keeps the
+//                area the hand will cover as dark as in S01a, switched off per sub-frame as the real hand lands.
 //   f9-f18       he twists hard and fast (half the turn by f18).
 //   f19 (0.630)  DEADBOLT: he YANKS: hand, knob and leaf pull toward the room until the deadbolt stops them (hard
 //                stop + rattle), the deadbolt thumb-turn rattles back and forth, the forearm jerks.
@@ -136,7 +138,9 @@ export default async function ({ W, H, params, renderer }) {
     const G = 0.195, Y = 0.63; // contact lands inside frame 6 (0.2 s), the yank on frame 19
     const p = clamp01(t / G);
     const approach = t < G ? 3.4 * (1 - p * p) : 0;                    // accelerating in along the forearm
-    const open = t < G ? 1 : 1 - inOut(remap(t, G, G + 0.1));          // fingers snap closed f6-f9
+    // fingers snap closed f5-f9: the grip starts wrapping just before the palm lands, so on the slap frame (f6) the
+    // thumb is already coming down over the knob instead of sticking up into the dark above it
+    const open = 1 - inOut(remap(t, G - 0.045, G + 0.085));
     const squash = t >= G - 0.0125 ? Math.exp(-(t - G) / 0.04) * (t < G + 0.15 ? 1 : 0) : 0;
     let turn = 0.5 * inOut(remap(t, G + 0.08, Y - 0.02)) + 0.42 * smooth(remap(t, Y + 0.06, 1.15));
     turn += 0.03 * impact(t, [Y], { amp: 1, freq: 9, decay: 0.05 });
@@ -169,8 +173,8 @@ export default async function ({ W, H, params, renderer }) {
     grip.rotation.set(0, 0, roll);
     grip.scale.set(1 + 0.05 * c.squash, 1 + 0.05 * c.squash, 1 - 0.1 * c.squash);
     // thumb: over the top of the knob; lifted + swung open while the hand comes in; pressed in on the squeeze
-    thumb.position.copy(TH).add(new THREE.Vector3(0.12 * c.open, 0.22 * c.open - 0.02 * c.sq, 0.1 * c.open - 0.015 * c.sq));
-    thumb.rotation.set(0.1 - 0.5 * c.open, -0.15, -0.22 - 0.35 * c.open);
+    thumb.position.copy(TH).add(new THREE.Vector3(0.1 * c.open, 0.14 * c.open - 0.02 * c.sq, 0.1 * c.open - 0.015 * c.sq));
+    thumb.rotation.set(0.1 - 0.4 * c.open, -0.15, -0.22 - 0.3 * c.open);
     // fingers curling round under the front of the knob: open = swung down and out
     curl.position.copy(CU).add(new THREE.Vector3(0.1 * c.open, -0.18 * c.open + 0.012 * c.sq, 0.18 * c.open - 0.01 * c.sq));
     curl.rotation.set(-0.15 + 0.6 * c.open, 0.1, 0.3 - 0.4 * c.open + 0.05 * c.sq);
@@ -217,9 +221,18 @@ export default async function ({ W, H, params, renderer }) {
     }
     { const fillBox = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.2, 0.9), ghost); // closes the gap between knob and palm
       fillBox.position.copy(knobW).add(new THREE.Vector3(0.55, 0.0, 0.25)); fillBox.castShadow = true; stand.add(fillBox); }
+    { // the latch-side trim edge beside the knob: the uplight still reached it UNDER the boxes above and lit a pale
+      // wedge there (with no hand in front of it yet, it read as a stray shard). A blocker low in the uplight's path,
+      // below and in front of the knob, keeps the trim edge as dark as the hand keeps it in S01a; the knob's own
+      // light is unchanged (checked: only the wedge and the glow under it change).
+      const trimBox = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.2, 0.4), ghost);
+      trimBox.position.set(knobW.x + 0.27, knobW.y - 0.7, LAYOUT.door.z + 1.1); trimBox.castShadow = true; stand.add(trimBox); }
     scene.add(stand);
   }
-  const update = (t) => { if (stand) stand.visible = curves(t).approach > 1e-3; live.frame(t, pose, subs(t)); };
+  // the stand-in is switched per motion-blur sub-frame (pose gets the sub-frame time), so it is gone exactly when the
+  // real hand is in place
+  const poseB = (t) => { if (stand) stand.visible = curves(t).approach > 1e-3; pose(t); };
+  const update = (t) => live.frame(t, poseB, subs(t));
   update(0);
   return { scene: live.scene, camera: live.camera, update, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp || 1.05 };
 }

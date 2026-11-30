@@ -259,15 +259,17 @@ def shaped_noise(dur, rng, mag_t, size=2048, hop=256):
     return out[size // 2: size // 2 + n]
 
 
-def friction(dur, rng, rate, amp, modes, squeal=None, jitter=0.2):
+def friction(dur, rng, rate, amp, modes, squeal=None, jitter=0.2, first_slip=0.0):
     """Stick-slip friction (creaks, squeaks): an irregular pulse train (rate: pulses/s, per-sample array) whose
-    pulses excite resonant modes, plus an optional squeal: (freq array, level), a pitch-modulated tone."""
+    pulses excite resonant modes, plus an optional squeal: (freq array, level), a pitch-modulated tone.
+    first_slip: the amplitude of a slip at t = 0 (static friction breaking: the first slip is the biggest)."""
     n = n_(dur)
     r = rate * (1 + jitter * smooth_rand(n, 45, rng))
     ph = np.cumsum(r) / SR
     idx = np.nonzero(np.diff(np.floor(ph)) > 0)[0] + 1
     train = np.zeros(n)
     train[idx] = amp[idx] * rng.lognormal(0, 0.3, len(idx))
+    train[0] += first_slip
     x = norm(fft_conv(train, modal(modes, 0.12, rng=rng, jitter=(0.01, 0.05, 0.5)))[:n])
     if squeal is not None:
         fq, lev = squeal
@@ -434,14 +436,15 @@ def knob_creak_closet():
 
 
 def floor_creak():
-    """One floorboard creaking under a weight outside the door: slow stick-slip through a board's modes."""
+    """One floorboard creaking under a weight outside the door: the board gives with one sharper slip on the event
+    (static friction breaking), then slow stick-slip through the board's modes."""
     rng = seeded('floor-creak')
     dur = 0.65
     n = n_(dur)
     t = t_(n)
     rate = 16 + 26 * np.sin(np.pi * np.clip(t / 0.4, 0, 1)) ** 2 + 6 * smooth_rand(n, 4, rng)
-    amp = smoothstep(t / 0.05) * (1 - smoothstep((t - 0.45) / 0.2))
-    x = friction(dur, rng, rate, amp, BOARD, squeal=(420 * (1 + 0.03 * smooth_rand(n, 3, rng)), 0.08))
+    amp = smoothstep(t / 0.03) * (1 - smoothstep((t - 0.45) / 0.2))
+    x = friction(dur, rng, rate, amp, BOARD, squeal=(420 * (1 + 0.03 * smooth_rand(n, 3, rng)), 0.08), first_slip=1.1)
     return x
 
 
@@ -585,14 +588,17 @@ def brassy(f, fc, rng, kmax_hz=6000.0, slope=0.7):
     return additive(f, lambda k, fk: k ** -slope / np.sqrt(1 + (fk / fc) ** 4), kmax_hz, rng)
 
 
-def bwomp():
-    """Tiny comedic 'bwomp': a muted-brass note that opens and closes ('b-wo-mp') while its pitch drops."""
+def bwomp(dur=0.36):
+    """Tiny comedic 'bwomp': a muted-brass note that opens and closes ('b-wo-mp') while its pitch drops. A short one
+    (dur < 0.2 s, 'bwop') opens and closes faster, so it is over before the next line starts."""
     rng = seeded('bwomp')
-    n = n_(0.36)
+    n = n_(dur)
     t = t_(n)
-    f = 155 + (207 - 155) * np.exp(-t / 0.09)
-    fc = 300 + 1200 * np.exp(-((t - 0.06) / 0.07) ** 2) + 100 * (t < 0.06)
-    return brassy(f, fc, rng) * np.minimum(1, t / 0.01) * np.clip((0.36 - t) / 0.12, 0, 1)
+    k = min(1.0, dur / 0.36 * 1.6)  # time scale of the pitch drop and the formant (1 = the full 0.36 s bwomp)
+    f = 155 + (207 - 155) * np.exp(-t / (0.09 * k))
+    fc = 300 + 1200 * np.exp(-((t - 0.06 * k) / (0.07 * k)) ** 2) + 100 * (t < 0.06 * k)
+    rel = min(0.12, dur / 3)
+    return brassy(f, fc, rng) * np.minimum(1, t / 0.01) * smoothstep(np.clip((dur - t) / rel, 0, 1))
 
 
 def womp():
@@ -605,16 +611,23 @@ def womp():
     return brassy(f, fc, rng, 4000) * np.minimum(1, t / 0.012) * np.clip((0.34 - t) / 0.14, 0, 1)
 
 
-def slide_whistle():
-    """A cartoon slide whistle down (about 0.6 s): a flute-like tone gliding 1.9 kHz -> 520 Hz, with breath."""
+def slide_whistle(glide_at=0.0):
+    """A cartoon slide whistle down (about 0.6 s): a flute-like tone gliding 1.9 kHz -> 520 Hz, with breath.
+    glide_at: hold the top note until then (s) and slide down in the rest ('fweee-oop'), so the slide itself can
+    come right after a word the whistle is ducked under."""
     rng = seeded('slide-whistle')
     dur = 0.6
     n = n_(dur)
     t = t_(n)
-    s = smoothstep(t / dur) * 0.7 + 0.3 * t / dur
+
+    def shape(tt):
+        p = np.clip((tt - glide_at) / (dur - glide_at), 0, 1)
+        return smoothstep(p) * 0.7 + 0.3 * p + 0.04 * np.minimum(1, tt / max(glide_at, 1e-3)) * (glide_at > 0)
+
+    s = shape(t)
     f = 1900 * (520 / 1900) ** s * (1 + 0.025 * np.exp(-t / 0.02)) * (1 + 0.008 * np.sin(2 * np.pi * 6 * t))
     tone = additive(f, lambda k, fk: [1.0, 0.12, 0.05][k - 1] if k <= 3 else 0.0, 6000, rng)
-    breath = shaped_noise(dur, rng, lambda tt, ff: np.exp(-0.5 * (np.log2(np.maximum(ff, 20) / (1900 * (520 / 1900) ** (smoothstep(tt / dur) * 0.7 + 0.3 * tt / dur))) / 0.15) ** 2))
+    breath = shaped_noise(dur, rng, lambda tt, ff: np.exp(-0.5 * (np.log2(np.maximum(ff, 20) / (1900 * (520 / 1900) ** shape(tt))) / 0.15) ** 2))
     x = norm(tone) + 0.08 * norm(breath)
     return x * np.minimum(1, t / 0.012) * np.clip((dur - t) / 0.05, 0, 1)
 
@@ -989,6 +1002,7 @@ class Mixer:
         self.bus = {k: np.zeros((self.n, 2)) for k in STEMS}
         self.cues = []
         self.duck = np.zeros(self.n)  # voice activity 0..1, from the voice stem (set_duck)
+        self.fast_duck = np.zeros(self.n)  # the same with a fast attack and release (set_duck)
         self._irs = {}
         self.keep = None  # a list: keep every placed cue (name, stem, first sample, audio), for checking what masks what
 
@@ -997,10 +1011,11 @@ class Mixer:
             self._irs[kind] = make_ir(seeded('ir-' + kind), **IRS[kind])
         return self._irs[kind]
 
-    def place(self, bus, t, x, name, *, peak=None, rms=None, gain=0.0, pan=0.0, duck=0.0, duck_after=0.0, room=None, end=None,
-              fade_out=0.004, event=None, anchor=None, note=''):
+    def place(self, bus, t, x, name, *, peak=None, rms=None, gain=0.0, pan=0.0, duck=0.0, duck_after=0.0, duck_env=None, room=None,
+              end=None, fade_out=0.004, event=None, anchor=None, note=''):
         """Add a cue. peak/rms: level of the dry cue in dBFS; room: (space, wet dB); end: hard cut time (s);
         duck: dB of ducking under the voices, from duck_after seconds into the cue (a hit stays full, its tail ducks);
+        duck_env: the voice-activity curve to duck with (default: self.duck; see fast_duck for one that lets go at once);
         event/anchor: what places it (for the cue sheet)."""
         x = np.asarray(x, float)
         if peak is not None:
@@ -1022,19 +1037,28 @@ class Mixer:
         i1 = min(self.n, i0 + len(y))
         y = y[: i1 - i0]
         if duck:
-            d = self.duck[i0:i1] * np.clip((t_(i1 - i0) - duck_after) / 0.03, 0, 1) if duck_after else self.duck[i0:i1]
+            env = self.duck if duck_env is None else duck_env
+            d = env[i0:i1] * np.clip((t_(i1 - i0) - duck_after) / 0.03, 0, 1) if duck_after else env[i0:i1]
             y = y * undb(-duck * d)[:, None]
         self.bus[bus][i0:i1] += y
         if self.keep is not None:
             self.keep.append((name, bus, i0, y))
         a = np.abs(mono(y)) if len(y) else np.zeros(1)
         attack = float(np.argmax(a >= a.max() * undb(-10)) / SR * 1000) if a.max() > 0 else None
+        onset = float(np.argmax(a >= a.max() * undb(-20)) / SR * 1000) if a.max() > 0 else None  # its own first audible sample
         self.cues.append({'id': name, 'stem': bus, 't': round(t, 4), 'end': round(i1 / SR, 4), 'event': event, 'anchor': anchor,
                           'peak_dbfs': round(peak_db(y), 1) if len(y) else None, 'attack_ms': None if attack is None else round(attack, 1),
+                          'onset_ms': None if onset is None else round(onset, 2),
                           'hard_end': bool(cut and fade_out <= 0.01 and i1 < self.n), 'note': note})
         return y
 
     def set_duck(self, attack=0.02, release=0.25, hold=0.1, look=0.03):
+        """The ducking curve for the beds and most cues (self.duck); see voice_activity."""
+        self.duck = self.voice_activity(attack, release, hold, look)
+        self.fast_duck = self.voice_activity(0.005, 0.04, 0.06, 0.012)  # for an effect that must stay out of ONE word:
+        #   in fast, held through the word's own dips (a nasal, a stop), out 40 ms after it
+
+    def voice_activity(self, attack, release, hold, look):
         """Voice activity for ducking: 10 ms RMS of the voice stem mapped -48..-34 dBFS -> 0..1, with lookahead,
         attack, hold and release (at a 1 kHz control rate)."""
         v = mono(self.bus['voice'])
@@ -1057,7 +1081,7 @@ class Mixer:
             else:
                 g += (x - g) * kr
             out[i] = g
-        self.duck = np.interp(np.arange(self.n), idx, out)
+        return np.interp(np.arange(self.n), idx, out)
 
     def mute(self, t0, t1, buses):
         """Hard silence: nothing at all on these stems from t0 to t1 (a 2 ms fade into it, no click)."""
@@ -1206,9 +1230,11 @@ def active_rms_db(x, floor_db=25.0):
     return float(10 * np.log10(p[keep].mean() + 1e-20))
 
 
-def build(ep, beats, events, word_times, lines, total, keep=None):
-    """Place the voices, every cue and the music; mix and master. lines: [(beat dict, t0, mono 24 kHz array, speaker)].
+def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=None):
+    """Place the voices, every cue and the music; mix and master. lines: [(beat dict, t0, mono 24 kHz array, speaker)];
+    line_gain_db: {beat: dB} a line's level re its speaker's level (the whispered lines sit a few dB under).
     Returns (mastered mix, stems dict, cue list, master stats)."""
+    line_gain_db = line_gain_db or {}
     ep = Path(ep)
     B = {b['id']: b for b in beats}
     EV = {e['id']: e['t'] for e in events}
@@ -1229,9 +1255,10 @@ def build(ep, beats, events, word_times, lines, total, keep=None):
     for b, t0, x, spk in lines:
         y = minphase(resample_2x(x), hp(75, 2))
         y = compress(y, active_rms_db(y) + 4.0)  # only the syllables more than 4 dB over the line's average
-        target = VOICE_RMS.get(spk, VOICE_RMS['NARRATOR'])
+        target = VOICE_RMS.get(spk, VOICE_RMS['NARRATOR']) + line_gain_db.get(b['id'], 0.0)
         y, _ = true_peak_limit(y * undb(target - active_rms_db(y)), target + 12.5, release=0.05)  # peaks at most 12.5 dB over the RMS
-        mx.place('voice', t0, y, f"{b['id']} {spk}", anchor=f"beat {b['id']} start + 0.03", note=f'{spk} line, {target} dBFS RMS')
+        mx.place('voice', t0, y, f"{b['id']} {spk}", anchor=f"beat {b['id']} start + 0.03", note=f'{spk} line, {target} dBFS RMS'
+                 + (' (whispered)' if b['id'] in line_gain_db else ''))
     mx.set_duck()
     v = mono(mx.bus['voice'])
     narr_peak_b01 = peak_db(v[n_(start('B01')):n_(stop('B01'))])
@@ -1293,7 +1320,13 @@ def build(ep, beats, events, word_times, lines, total, keep=None):
     t_dun = EV['rip'] + 0.10
     mx.place('fx', t_dun, dun(), "low 'dun' stinger", peak=-10, duck=3, duck_after=0.05, room=('room', -14), anchor='event rip + 0.10', note="the 'dun' after the rip")
     # ------------------------------------------------ B06-B07: Brody's intro
-    ev('slide-whistle', 'fx', slide_whistle(), peak=-16, note="cartoon slide-whistle down on 'menus' (~0.6 s)")
+    b06 = next((t0, x) for b, t0, x, _ in lines if b['id'] == 'B06')  # where 'menus.' (the line's last word) ends
+    a06 = np.abs(b06[1])
+    menus_end = b06[0] + np.nonzero(a06 >= a06.max() * undb(-30))[0][-1] / 24000 + 0.02  # (lines are 24 kHz)
+    ev('slide-whistle', 'fx', slide_whistle(glide_at=float(np.clip(menus_end - EV['slide-whistle'], 0.0, 0.42))), peak=-16, duck=30,
+       duck_after=0.03, duck_env=mx.fast_duck,
+       note="cartoon slide-whistle down on 'menus' (~0.6 s): a 30 ms 'bip' on the 'm', the top note ducked 30 dB under the word "
+            "(unducked it covered the word's formants by up to 17 dB), the slide down right after the word")
     ev('tap-1', 'fx', phone_tap('tap-1'), peak=-11.5, room=('room', -24), note='fingertip tap on the phone glass, in sync with the thumb')
     ev('tap-2', 'fx', phone_tap('tap-2'), peak=-14, room=('room', -24), note='fingertip tap on the phone glass, in sync with the thumb')
     ev('cha-ching', 'fx', lay((0, norm(app_ding()), 0.6), (0.11, norm(cha_ching()), 1.0)), peak=-15, room=('room', -20),
@@ -1321,7 +1354,9 @@ def build(ep, beats, events, word_times, lines, total, keep=None):
         ev(f'flap-up-{k}', 'fx', flap_squeak(f'flap-up-{k}'), peak=-19, room=('room', -14), duck=6, duck_after=0.04,
            note='mail-slot squeak as the flap lifts; the latch tick and the start of the squeal full, the rest ducked under the door voice')
         ev(f'flap-down-{k}', 'fx', flap_clack(f'flap-down-{k}'), peak=-8, room=('room', -13), note='metal CLACK as the flap drops, with ring')
-    ev('bwomp', 'fx', bwomp(), peak=-15, note="tiny comedic 'bwomp' after 'outside'")
+    b15 = min(t0 for b, t0, _, _ in lines if b['id'] == 'B15')  # B15: 'No SFX'; Brody's 'Bro' starts on the line start
+    ev('bwomp', 'fx', bwomp(max(0.08, b15 - EV['bwomp'] + 0.01)), peak=-15, duck=18, duck_env=mx.fast_duck,
+       note="tiny comedic 'bwop' after 'outside', on Milo's look; short, so it is over by B15's line start (B15: 'No SFX')")
     # ------------------------------------------------ B17-B18: Wait. / the shadows
     scratch_src = lay(*[(0, norm(tuba(f, 0.8, seeded('scratch-src'))), 1.0) for f in (87.31, 174.6)],
                       *[(0, norm(pizz(f, seeded('scratch-src'), 0.8)), 0.4) for f in (220.0, 261.63, 349.23)])
@@ -1338,8 +1373,9 @@ def build(ep, beats, events, word_times, lines, total, keep=None):
     ev('glint-2', 'fx', brass_tick(), peak=-19, note="tiny brass 'tick' as the glint appears")
     ev('knob-creak-2', 'fx', knob_creak_closet(), peak=-18, room=('room', -20), end=EV['freeze'], fade_out=0.003,
        note='slow closet-knob creak, cut by the freeze')
-    ev('freeze', 'fx', deep_boom(), name='freeze (deep boom)', peak=-4.5, duck=8, duck_after=0.25, note='freeze stinger: deep boom')
-    ev('freeze', 'fx', string_screech(), name='freeze (string screech)', peak=-10, room=('big', -8), note='freeze stinger: sharp string screech')
+    # the freeze stinger stays under the closet knock (the loudest effect of the episode, by peak and by loudness)
+    ev('freeze', 'fx', deep_boom(), name='freeze (deep boom)', peak=-8.0, duck=8, duck_after=0.25, note='freeze stinger: deep boom')
+    ev('freeze', 'fx', string_screech(), name='freeze (string screech)', peak=-11.5, room=('big', -8), note='freeze stinger: sharp string screech')
 
     # ------------------------------------------------ heartbeat (fx): slow then louder (B17-B18), pounding (B28), one slow beat per second on the freeze
     def heartbeats(t0, t1, bpm0, bpm1, level0, level1, seed, name, anchor, note):

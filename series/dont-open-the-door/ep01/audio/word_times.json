@@ -127,19 +127,20 @@
     {
      "w": "rules.",
      "start": 4.11,
-     "end": 4.63,
+     "end": 4.745,
      "heard": "RULES"
     },
     {
      "w": "Then",
-     "start": 4.63,
-     "end": 4.79,
-     "heard": "THEN"
+     "start": 4.745,
+     "end": 4.873,
+     "heard": "THEN",
+     "stamp": 4.63
     },
     {
      "w": "he",
-     "start": 4.79,
-     "end": 4.95,
+     "start": 4.873,
+     "end": 4.953,
      "heard": "HE"
     },
     {
@@ -169,19 +170,20 @@
     {
      "w": "two.",
      "start": 5.83,
-     "end": 6.11,
+     "end": 6.32,
      "heard": "TWO"
     },
     {
      "w": "If",
-     "start": 6.11,
-     "end": 6.31,
-     "heard": "IF"
+     "start": 6.32,
+     "end": 6.4,
+     "heard": "IF",
+     "stamp": 6.11
     },
     {
      "w": "it",
-     "start": 6.31,
-     "end": 6.47,
+     "start": 6.395,
+     "end": 6.475,
      "heard": "IT"
     },
     {
@@ -301,18 +303,19 @@
     {
      "w": "rules.",
      "start": 10.99,
-     "end": 11.39,
+     "end": 11.565,
      "heard": "RULES"
     },
     {
      "w": "He",
-     "start": 11.39,
-     "end": 11.55,
-     "heard": "HE"
+     "start": 11.565,
+     "end": 11.693,
+     "heard": "HE",
+     "stamp": 11.39
     },
     {
      "w": "reads",
-     "start": 11.55,
+     "start": 11.693,
      "end": 11.95,
      "heard": "READS"
     },
@@ -439,14 +442,15 @@
     {
      "w": "two.",
      "start": 18.23,
-     "end": 18.51,
+     "end": 18.65,
      "heard": "TWO"
     },
     {
      "w": "Broken",
-     "start": 18.51,
+     "start": 18.65,
      "end": 18.91,
-     "heard": "BROKEN"
+     "heard": "BROKEN",
+     "stamp": 18.51
     },
     {
      "w": "in",
@@ -577,14 +581,15 @@
     {
      "w": "Milo,",
      "start": 23.247,
-     "end": 23.67,
+     "end": 23.865,
      "heard": "MYLO"
     },
     {
      "w": "sweetie,",
-     "start": 23.67,
+     "start": 23.865,
      "end": 24.11,
-     "heard": "SWEETY"
+     "heard": "SWEETY",
+     "stamp": 23.67
     },
     {
      "w": "it's",
@@ -595,14 +600,15 @@
     {
      "w": "Mom.",
      "start": 24.39,
-     "end": 24.71,
+     "end": 24.78,
      "heard": "MAMM"
     },
     {
      "w": "Open",
-     "start": 24.71,
+     "start": 24.78,
      "end": 25.03,
-     "heard": null
+     "heard": null,
+     "stamp": 24.71
     },
     {
      "w": "the",
@@ -649,14 +655,15 @@
     {
      "w": "knock.",
      "start": 26.27,
-     "end": 26.55,
+     "end": 26.6,
      "heard": "KNOCK"
     },
     {
      "w": "They",
-     "start": 26.55,
+     "start": 26.6,
      "end": 26.71,
-     "heard": "THEY"
+     "heard": "THEY",
+     "stamp": 26.55
     },
     {
      "w": "text",
@@ -684,7 +691,7 @@
    "words": [
     {
      "w": "Bro,",
-     "start": 27.751,
+     "start": 27.75,
      "end": 27.89,
      "heard": "BROUGH"
     },
@@ -841,26 +848,28 @@
     {
      "w": "door,",
      "start": 33.662,
-     "end": 33.85,
+     "end": 33.93,
      "heard": "DOOR"
     },
     {
      "w": "two",
-     "start": 33.85,
+     "start": 33.93,
      "end": 34.09,
-     "heard": "TWO"
+     "heard": "TWO",
+     "stamp": 33.85
     },
     {
      "w": "shadows.",
      "start": 34.09,
-     "end": 34.73,
+     "end": 34.845,
      "heard": "SHADOWS"
     },
     {
      "w": "Way",
-     "start": 34.73,
+     "start": 34.845,
      "end": 34.93,
-     "heard": "WEIGH"
+     "heard": "WEIGH",
+     "stamp": 34.73
     },
     {
      "w": "too",
@@ -889,7 +898,7 @@
    "t0": 37.23,
    "t1": 38.6146,
    "text": "Two knocks. Two is legal.",
-   "heard": "AND TWO KNOCKS TOO IS LEGAL AND",
+   "heard": "AND TWO KNOCKS TOO IS LEGAL",
    "match": 1.0,
    "words": [
     {
@@ -901,14 +910,15 @@
     {
      "w": "knocks.",
      "start": 37.43,
-     "end": 37.79,
+     "end": 37.855,
      "heard": "KNOCKS"
     },
     {
      "w": "Two",
-     "start": 37.79,
+     "start": 37.855,
      "end": 38.03,
-     "heard": "TOO"
+     "heard": "TOO",
+     "stamp": 37.79
     },
     {
      "w": "is",
@@ -929,7 +939,7 @@
    "speaker": "NARRATOR",
    "file": "B21_NARRATOR.wav",
    "t0": 38.73,
-   "t1": 40.0419,
+   "t1": 40.0452,
    "text": "Then... the knocking stops.",
    "heard": "THEN THE KNOCKING STOPS",
    "match": 1.0,
@@ -937,25 +947,26 @@
     {
      "w": "Then...",
      "start": 38.753,
-     "end": 38.924,
+     "end": 39.12,
      "heard": "THEN"
     },
     {
      "w": "the",
-     "start": 38.924,
-     "end": 39.01,
-     "heard": "THE"
+     "start": 39.12,
+     "end": 39.246,
+     "heard": "THE",
+     "stamp": 38.978
     },
     {
      "w": "knocking",
-     "start": 39.01,
+     "start": 39.246,
      "end": 39.53,
      "heard": "KNOCKING"
     },
     {
      "w": "stops.",
      "start": 39.53,
-     "end": 40.042,
+     "end": 40.045,
      "heard": "STOPS"
     }
    ]
@@ -972,7 +983,7 @@
    "words": [
     {
      "w": "Bro.",
-     "start": 40.155,
+     "start": 40.156,
      "end": 40.33,
      "heard": "BROUGH"
     },
@@ -1129,12 +1140,12 @@
    "t0": 46.43,
    "t1": 48.648,
    "text": "If the knocking stops... it's already inside.",
-   "heard": "YES IF THE KNOCKING STOPS IT'S ALREADY INSIDE",
+   "heard": "WELL IF THE KNOCKING STOPS IT'S ALREADY INSIDE",
    "match": 1.0,
    "words": [
     {
      "w": "If",
-     "start": 46.449,
+     "start": 46.45,
      "end": 46.551,
      "heard": "IF"
     },
@@ -1153,14 +1164,15 @@
     {
      "w": "stops...",
      "start": 46.99,
-     "end": 47.43,
+     "end": 47.655,
      "heard": "STOPS"
     },
     {
      "w": "it's",
-     "start": 47.43,
-     "end": 47.71,
-     "heard": "IT'S"
+     "start": 47.655,
+     "end": 47.735,
+     "heard": "IT'S",
+     "stamp": 47.47
     },
     {
      "w": "already",
@@ -1183,20 +1195,21 @@
    "t0": 50.23,
    "t1": 51.7027,
    "text": "Sweetie... you let me in.",
-   "heard": "WELL SWEETY YOU LET ME IN SAID",
+   "heard": "SO SWEETY YOU LET ME IN SAID",
    "match": 1.0,
    "words": [
     {
      "w": "Sweetie...",
-     "start": 50.264,
-     "end": 50.79,
+     "start": 50.276,
+     "end": 50.955,
      "heard": "SWEETY"
     },
     {
      "w": "you",
-     "start": 50.79,
-     "end": 51.03,
-     "heard": "YOU"
+     "start": 50.955,
+     "end": 51.035,
+     "heard": "YOU",
+     "stamp": 50.79
     },
     {
      "w": "let",
@@ -1237,14 +1250,15 @@
     {
      "w": "course,",
      "start": 52.052,
-     "end": 52.33,
+     "end": 52.475,
      "heard": "COURSE"
     },
     {
      "w": "Brody's",
-     "start": 52.33,
+     "start": 52.475,
      "end": 52.85,
-     "heard": "BRODIE'S"
+     "heard": "BRODIE'S",
+     "stamp": 52.33
     },
     {
      "w": "already",
@@ -1321,14 +1335,15 @@
     {
      "w": "two.",
      "start": 56.09,
-     "end": 56.49,
+     "end": 56.675,
      "heard": "TWO"
     },
     {
      "w": "Before",
-     "start": 56.49,
+     "start": 56.675,
      "end": 56.81,
-     "heard": "BEFORE"
+     "heard": "BEFORE",
+     "stamp": 56.49
     },
     {
      "w": "Brody",

@@ -197,6 +197,38 @@ export function fallingDust(scene, events, { perEvent = 40, x0 = -2, x1 = 2, y =
   };
 }
 
+// Dust shaken loose by impacts that drifts and FADES (no build-up across events): each event releases `perEvent`
+// soft specks from a box with an initial velocity that eases (drag) toward a slow terminal drift; they sway, grow a
+// little and fade in over 0.06 s and out over their whole life. light(x, y, z, d) -> brightness factor (e.g. brighter
+// where a light catches them). Pure function of t. Returns update(t).
+export function dustBurst(scene, events, { perEvent = 20, box = [[-2, 2], [8.0, 8.2], [-13.5, -13.3]], v0 = [[-0.1, 0.1], [-1.2, -0.4], [0.1, 0.4]],
+  vt = [0, -0.35, 0.05], drag = 3.0, sway = 0.06, life = [1.0, 1.5], size = [0.02, 0.032], grow = 0.3, color = 0xa88f72, opacity = 0.4,
+  additive = false, soft = 1.0, light = null, amp = null, camera, H, seed = 13 } = {}) {
+  const n = perEvent * events.length;
+  const p = specks(scene, n, { color, opacity, camera, H, additive, soft });
+  const r = rng(seed); const P = [];
+  const pick = ([a, b]) => a + r() * (b - a);
+  for (let e = 0; e < events.length; e++) for (let k = 0; k < perEvent; k++) {
+    P.push({ t0: events[e] + r() * 0.05, x: pick(box[0]), y: pick(box[1]), z: pick(box[2]), vx: pick(v0[0]), vy: pick(v0[1]), vz: pick(v0[2]),
+      tx: vt[0] * (0.5 + r()), ty: vt[1] * (0.6 + r() * 0.8), tz: vt[2] * (0.5 + r()), life: pick(life), s: size[0] + Math.pow(r(), 1.5) * (size[1] - size[0]),
+      a: (amp ? amp[e] : 1) * (0.55 + 0.45 * r()), ph: r() * 6.28, f: 0.6 + r() * 1.1 });
+  }
+  return (t) => {
+    P.forEach((q, i) => {
+      const d = t - q.t0;
+      if (d < 0 || d > q.life) { p.set(i, 0, -50, 0, 0, 0.001); return; }
+      const k = (1 - Math.exp(-drag * d)) / drag;            // v(d) = vt + (v0 - vt) e^(-drag d)
+      const sx = sway * Math.sin(q.ph + d * q.f * 2.4) * Math.min(1, d * 2);
+      const x = q.x + q.tx * d + (q.vx - q.tx) * k + sx, y = q.y + q.ty * d + (q.vy - q.ty) * k, z = q.z + q.tz * d + (q.vz - q.tz) * k;
+      const u = d / q.life;
+      let a = q.a * Math.min(1, d / 0.06) * (1 - u * u * (3 - 2 * u));
+      if (light) a *= light(x, y, z, d);
+      p.set(i, x, y, z, a, q.s * (1 + grow * u));
+    });
+    p.commit();
+  };
+}
+
 // Slow floating motes in a light beam (idle secondary life). kick(t) -> extra displacement vector (air pushed by an
 // impact). Returns update(t).
 export function floatingMotes(scene, n, { box = [[-2, 2], [0.1, 2.0], [-13.5, -11.5]], color = 0xffb070, opacity = 0.5, size = [0.01, 0.025],
