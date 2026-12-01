@@ -69,11 +69,11 @@ export default async function ({ W, H, params, renderer }) {
   const dbg = debugCamera(scene, params, W, H, new THREE.Vector3(CL.x, 3, CL.z), camera);
   // dust shaken off the closet header and the louvers by the knock, pushed out into the hallway, lit by the beam
   const beamLight = coneLight(flashPos, flashTgt, { angle: 0.55, penumbra: 0.9, range: 16 });
-  const lit = (x, y, z) => 0.07 + 0.93 * beamLight(x, y, z);
-  const dustTop = fallingDust(scene, T_KNOCK - 0.3 / fps, 70, { box: [[CL.x - 0.32, CL.x - 0.12], [CL.h + 0.05, CL.h + 0.35], [CL.z - 1.5, CL.z + 1.5]], out: [-0.35, 0, 0],
-    v0: 0.9, vt: 0.55, life: [1.6, 2.3], size: [0.01, 0.028], opacity: 0.9, camera, H, seed: 21, light: lit });
-  const dustSlats = fallingDust(scene, T_KNOCK - 0.3 / fps, 60, { box: [[CL.x - 0.22, CL.x - 0.1], [1.2, CL.h - 0.4], [CL.z - 1.2, CL.z + 1.2]], out: [-0.25, 0, 0],
-    v0: 0.5, vt: 0.4, life: [1.2, 2.0], size: [0.008, 0.02], opacity: 0.75, camera, H, seed: 33, light: lit });
+  const lit = (x, y, z) => 0.22 + 0.9 * beamLight(x, y, z);  // final QA: the dust must read outside the beam too
+  const dustTop = fallingDust(scene, T_KNOCK - 0.3 / fps, 110, { box: [[CL.x - 0.32, CL.x - 0.12], [CL.h + 0.05, CL.h + 0.35], [CL.z - 1.5, CL.z + 1.5]], out: [-0.35, 0, 0],
+    v0: 0.9, vt: 0.55, life: [1.6, 2.3], size: [0.018, 0.045], opacity: 1.0, camera, H, seed: 21, light: lit });
+  const dustSlats = fallingDust(scene, T_KNOCK - 0.3 / fps, 90, { box: [[CL.x - 0.22, CL.x - 0.1], [1.2, CL.h - 0.4], [CL.z - 1.2, CL.z + 1.2]], out: [-0.25, 0, 0],
+    v0: 0.5, vt: 0.4, life: [1.2, 2.0], size: [0.014, 0.034], opacity: 0.9, camera, H, seed: 33, light: lit });
   // a few slow motes always hanging in the beam (idle life in the dead silence); the knock's air push nudges them
   const floatMotes = motes(scene, 40, { box: [[0.0, 3.2], [0.6, 4.2], [CL.z - 1.8, CL.z + 2.6]], size: [0.008, 0.018], opacity: 0.45, drift: 0.09, speed: 0.3, camera, H, seed: 4,
     light: beamLight, kick: (t) => ({ x: -0.12 * envelope(t, T_KNOCK, 0.5) * (t > T_KNOCK ? 1 - Math.exp(-(t - T_KNOCK) * 6) : 0), y: 0, z: 0 }) });

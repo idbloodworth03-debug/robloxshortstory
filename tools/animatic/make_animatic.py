@@ -107,6 +107,7 @@ SAFE = (80, 160, 920, 1420)  # x0, y0, x1, y1: every caption stays inside (PRODU
 CAP_SIZE, CAP_MAX_W, CAP_STROKE, CAP_SHADOW = 116, 760, 10, 5  # Inter Black, capitals ~84 px; shrunk to fit 760 px
 CAP_Y, CAP_Y_RULES, CAP_Y_CTA = 1210, 1360, 1344  # caption centre: normal / during the rules note / below the CTA card
 POP = (0.8, 0.93, 1.05, 1.0)  # caption pop-in scale on its first 4 frames (80% -> 105% -> 100%)
+MIN_CAP = 8  # frames: the shortest a spoken caption chunk may stay up (readable on a phone)
 SPEAKER_STYLE = {  # colour, italic, 2-frame jitter, size factor (SCRIPT.md section 3)
     'NARRATOR': (WHITE, False, False, 1.0), 'BRODY': (GREEN, False, False, 1.0),
     'DOOR-MOM': (PURPLE, True, True, 1.0), 'DOOR-BRODY': (PURPLE, True, True, 1.0), 'INSIDE-MOM': (RED, True, False, 0.9),
@@ -116,8 +117,13 @@ JITTER = [(3, -2), (-3, 2), (2, 2), (-2, -2)]  # door-voice caption offset, chan
 # Normal captions are size 116 (capitals 84 px); these are 1.34x / 1.41x / 1.48x (capitals 113 / 119 / 125 px), as
 # close to 1.5x as the CTA allows: the CTA must stay the biggest text (SCRIPT.md 4) and its widest line ('= PART 2')
 # must fit its card inside x 80-920. They are centred on the shared safe zone (x 80-920, centre 500).
-KNOCK_CAPS = [('knock-4', 156), ('knock-5', 156), ('knock-6', 164), ('knock-7', 156), ('knock-8', 156), ('closet-knock', 172)]
-KNOCK_CAP_XY = (500, 940)
+# (event, size, caps centre y): S07's first two sit on the door's upper panel, clear of the knob and deadbolt (final QA);
+# knock-6 stays lower: it runs on over the first frames of S08, where Brody's head is at y ~690
+KNOCK_CAPS = [('knock-4', 156, 760), ('knock-5', 156, 760), ('knock-6', 164, 940), ('knock-7', 156, 940), ('knock-8', 156, 940),
+              ('closet-knock', 172, 940)]
+KNOCK_CAP_X = 500
+KNOCK6_HOLD = 0.34  # s: the third 3 AM knock (the one Brody answers) must read with the sound off (final QA: 3 frames was a
+#   flicker), so it stays up over 'COMING!' (y 1210, no overlap): the one place two captions share the screen
 KNOCK_HOLD = 0.5  # s a KNOCK. stays up (the closet one: to the end of B26); never once a spoken caption is up
 KNOCK_SHAKES = {'knock-1': (8, 10, 0.03), 'knock-2': (8, 10, 0.03), 'knock-3': (9, 14, 0.03), 'knock-4': (9, 14, 0.03),
                 'knock-5': (9, 14, 0.03), 'knock-6': (9, 14, 0.03), 'knock-7': (9, 14, 0.03), 'knock-8': (9, 14, 0.03),
@@ -129,6 +135,8 @@ LABEL = ("DON'T OPEN THE DOOR - PART 1", 200)  # top label text and caps centre 
 CLOCK_XY = (84, 300)  # corner clock: left edge, caps centre (top-left safe zone, under the label)
 TALLY_XY = (920, 284)  # 'RULES BROKEN: 1': right edge, caps centre (top-right, under the label)
 COUNTER_Y = 352  # knock counter (top centre, under the label and the tally)
+STAMP_XY, STAMP_SCALE = (450, 1000), 0.66  # RULE 2: BROKEN at rest: over Brody's legs in S08, clear of his head (y ~730),
+#   the closet crack (x ~810, a rewatch plant) and the caption band (y > 1150); x 153-747
 POP_XY = (920, 1040)  # corner pops 'DON'T.' / 'BRODY NO.': right edge, caps centre (top-right of the caption area)
 NAME_TAG = (720, 330, 920, 470)  # beside Brody's head in S05: the box ends on the safe zone's right edge (x 920), its
 #   arrow (34 px, to x 686) points at the right side of his beanie (x ~700 in the S05 clip)
@@ -138,7 +146,8 @@ PAPER = {'x': 240, 'y0': 430.0, 'x_ref': 250, 'pitch': 55.0, 'slope': -0.06, 'wi
 PHONE_QUAD = [(172, 512), (544, 452), (674, 1160), (302, 1220)]  # S06 phone screen corners TL, TR, BR, BL
 PHONE_UI = (380, 720)  # the app screen is drawn at this size, then warped onto PHONE_QUAD
 RULE8_ZOOM = (1.25, (0.5, 0.68))  # snap punch-in onto the torn edge on "Rule eight" (zoom, focus)
-INSIDE_ZOOM = (1.2, (390, 720))  # punch-zoom on "inside" about Milo's eyes in S18 (zoom, fixed point in px)
+INSIDE_ZOOM = (1.2, (390, 1000))  # punch-zoom on "inside" in S18 (zoom, fixed point in px): below Milo's mouth, so the
+#   zoom lifts his face away from the rule-eight text instead of pushing his 'o' mouth under it (final QA)
 
 
 # ----------------------------------------------------------------------------- audio helpers
@@ -413,7 +422,7 @@ class Text:
     def __init__(self, parts, size, italic=False, stroke=CAP_STROKE, shadow=CAP_SHADOW, path=None):
         f = font(size, italic, path)
         d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
-        space = d0.textlength(' ', font=f)
+        space = d0.textlength(' ', font=f) * 1.35 + (0.05 * size if italic else 0)  # the stroke eats a plain space
         widths = [d0.textlength(w, font=f) for w, _ in parts]
         tw = sum(widths) + space * (len(parts) - 1)
         asc, desc = f.getmetrics()
@@ -450,6 +459,13 @@ def fit_size(parts, size, max_w, italic=False, stroke=CAP_STROKE):
     size = int(size)
     while size > 8 and text(parts, size, italic, stroke).w > max_w:
         size = min(size - 1, int(size * max_w / text(parts, size, italic, stroke).w))
+    return size
+
+
+def fit_ui_font(lines, size, max_w):
+    """The largest caption-font size <= size at which every line is at most max_w wide."""
+    while size > 8 and max(font(size).getlength(x) for x in lines) > max_w:
+        size -= 1
     return size
 
 
@@ -771,8 +787,26 @@ def main():
                 col = c['words'].get(re.sub(r"[^A-Z0-9']", '', w), col)
                 parts.append((w, col))
             caps.append({'f0': f0, 'f1': f1, 'parts': parts, 'spk': spk, 'beat': b['id'], 'italic': italic, 'jitter': jitter, 'scale': scale})
+    # a chunk stays up at least MIN_CAP frames: it starts up to 6 frames early into a silence before it, else takes up
+    # to 3 frames from the chunk before it (a caption a few frames ahead of its word is normal), else from the one after
+    caps.sort(key=lambda c: c['f0'])
+    for i, c in enumerate(caps):
+        need = MIN_CAP - (c['f1'] - c['f0'])
+        if need <= 0:
+            continue
+        prv = caps[i - 1] if i else None
+        if prv is None or prv['f1'] < c['f0']:  # silence before it
+            take = min(need, 6, c['f0'] - (prv['f1'] if prv else 0))
+            c['f0'] -= take; need -= take
+        if need > 0 and prv is not None and prv['f1'] == c['f0'] and prv['f1'] - prv['f0'] - need >= MIN_CAP:
+            take = min(need, 3)
+            prv['f1'] -= take; c['f0'] -= take; need -= take
+        nx = caps[i + 1] if i + 1 < len(caps) else None
+        if need > 0 and nx is not None and nx['f0'] == c['f1'] and nx['f1'] - nx['f0'] - need >= MIN_CAP:
+            take = min(need, 3)
+            nx['f0'] += take; c['f1'] += take; need -= take
     for c in caps:
-        if c['f1'] - c['f0'] < 4:
+        if c['f1'] - c['f0'] < MIN_CAP:
             print(f"WARNING: caption {' '.join(w for w, _ in c['parts'])!r} ({c['beat']}) is only {c['f1'] - c['f0']} frames")
     # word times the overlays follow
     word_t = lambda beat, i: WT[beat]['words'][i]['start']
@@ -786,15 +820,20 @@ def main():
     said = [(c['f0'], c['f1'], f"{c['beat']} {' '.join(w for w, _ in c['parts'])!r}") for c in caps]
     said.append((fr(T['r8_1']), fr(B['B25']['end']), "B25 rule-eight overlay"))
     knock_caps = []  # (f0, f1, size, event): each KNOCK. ends at the next knock, after KNOCK_HOLD, or when the next
-    for k, (eid, size) in enumerate(KNOCK_CAPS):  # caption appears (knock-6's would run into 'COMING!'), whichever is first
+    for k, (eid, size, ky) in enumerate(KNOCK_CAPS):  # caption appears, whichever is first (knock-6: KNOCK6_HOLD)
         t = EV[eid]
-        nxt = [fr(EV[e]) for e, _ in KNOCK_CAPS[k + 1:] if 0 < EV[e] - t < 1.0]
-        hold = KNOCK_HOLD if eid != 'closet-knock' else B['B26']['end'] - t
+        nxt = [fr(EV[e]) for e, _, _ in KNOCK_CAPS[k + 1:] if 0 < EV[e] - t < 1.0]
         f0 = fr(t)
-        knock_caps.append((f0, min([fr(t + hold)] + nxt + [s0 for s0, _, _ in said if s0 > f0]), size, eid))
+        if eid == 'knock-6':
+            f1 = min([fr(t + KNOCK6_HOLD)] + nxt)
+        else:
+            hold = KNOCK_HOLD if eid != 'closet-knock' else B['B26']['end'] - t
+            f1 = min([fr(t + hold)] + nxt + [s0 for s0, _, _ in said if s0 > f0])
+        knock_caps.append((f0, f1, size, eid, ky))
     # never two captions on screen at once (PRODUCTION_GUIDE 6.1; B08 'No other captions')
-    shown = sorted(said + [(f0, f1, f'{eid} KNOCK.') for f0, f1, _, eid in knock_caps])
-    clash = [(a, b) for i, a in enumerate(shown) for b in shown[i + 1:] if b[0] < a[1] and a[0] < b[1]]
+    shown = sorted(said + [(f0, f1, f'{eid} KNOCK.') for f0, f1, _, eid, _ in knock_caps])
+    allowed = lambda a, b: {a[2].split()[0], b[2].split()[0]} == {'knock-6', 'B09'}  # KNOCK. above COMING! (KNOCK6_HOLD)
+    clash = [(a, b) for i, a in enumerate(shown) for b in shown[i + 1:] if b[0] < a[1] and a[0] < b[1] and not allowed(a, b)]
     if clash:
         raise SystemExit('CAPTION CHECK: two captions on screen at once: ' + '; '.join(
             f"{a[2]} (f{a[0]}-{a[1] - 1}) and {b[2]} (f{b[0]}-{b[1] - 1})" for a, b in clash))
@@ -839,6 +878,7 @@ def main():
     vig = np.asarray(Image.radial_gradient('L').resize((W, H), Image.BILINEAR), np.float32) / 255.0
     VIGNETTE = (1 - 0.55 * np.clip((vig - 0.45) / 0.55, 0, 1) ** 1.5)[..., None]
     shade = np.clip((345 - np.arange(H, dtype=np.float32)) / 105, 0, 1) ** 0.8 * 0.86  # dark behind the label, gone by y 345
+    UNDER_CARD = np.clip((np.arange(H, dtype=np.float32) - (CTA_XY[1] - CTA_CARD[1] / 2 - 20)) / 60, 0, 1)[:, None, None]
     TOP_SHADE = Image.fromarray(np.repeat((shade * 255).astype(np.uint8)[:, None], W, axis=1), 'L')
 
     # ------------------------------------------------ rendered clips (--clips): one decoder per timeline segment
@@ -959,10 +999,10 @@ def main():
             else:
                 img = Image.blend(img, Image.new('RGB', (W, H), (110, 0, 0)), 0.18)
                 img = Image.fromarray((np.asarray(img, np.float32) * VIGNETTE).astype(np.uint8))
-            if fi >= f_cta_line:
-                k = min(1.0, (fi - f_cta_line + 1) / 4)
-                img = img.filter(ImageFilter.GaussianBlur(3 * k))
-                img = Image.fromarray((np.asarray(img, np.float32) * (1 - 0.4 * k)).astype(np.uint8))
+            if fi >= f_cta_line:  # darker + slightly blurred UNDER the card (y > ~700) only: above it, Brody's hand on the
+                k = min(1.0, (fi - f_cta_line + 1) / 4)  # knob, his wristband and the glint stay sharp (final QA)
+                soft = np.asarray(img.filter(ImageFilter.GaussianBlur(3 * k)), np.float32) * (1 - 0.4 * k)
+                img = Image.fromarray((np.asarray(img, np.float32) * (1 - UNDER_CARD) + soft * UNDER_CARD).astype(np.uint8))
         if EV['hum-cut'] <= t < EV['closet-knock']:  # dead silence: crush
             img = Image.blend(img, Image.new('RGB', (W, H), (0, 0, 0)), 0.25)
         if B['B05']['start'] <= t < B['B05']['end']:  # the punch-in pushes the note's top under the label: let the
@@ -980,7 +1020,8 @@ def main():
             im = clock.img if sq == 1.0 else clock.img.resize((clock.img.width, max(1, int(clock.img.height * sq))), Image.BILINEAR)
             put(ov, im, CLOCK_XY[0] - clock.ink[0], CLOCK_XY[1] - clock.ay * sq)
             boxes.append(('clock', CLOCK_XY[0], CLOCK_XY[1] - 30, CLOCK_XY[0] + clock.w, CLOCK_XY[1] + 30, True))
-        if t_label0 <= t < t_label1:  # top label, fades in at 1.45
+        if t_label0 <= t < t_label1 and not (B['B05']['start'] <= t < B['B05']['end']):  # top label, fades in at 1.45; off
+            # during the B05 punch-in, which pushes rule 2 and its circle up under it (final QA)
             lab = text(LABEL[0], 38, stroke=5, shadow=3)
             al = min(1.0, (t - t_label0) / 0.25)
             im = lab.img if al >= 1 else Image.fromarray((np.asarray(lab.img) * np.array([1, 1, 1, al])).astype(np.uint8))
@@ -991,11 +1032,11 @@ def main():
             tag = Image.new('RGBA', (NAME_TAG[2] - NAME_TAG[0] + 40, NAME_TAG[3] - NAME_TAG[1]), (0, 0, 0, 0))
             dt = ImageDraw.Draw(tag)
             dt.rounded_rectangle((40, 0, tag.width - 1, tag.height - 1), 20, fill=(0, 0, 0, 205), outline=GREEN + (255,), width=3)
-            dt.polygon([(40, 50), (6, 70), (40, 90)], fill=(0, 0, 0, 205))
+            dt.polygon([(42, 46), (2, 70), (42, 94)], fill=GREEN + (255,), outline=(0, 0, 0, 255))
             tx = 40 + (tag.width - 40) / 2
             dt.text((tx, 38), 'BRODY', font=font(44), fill=GREEN, anchor='mm')
-            dt.text((tx, 82), 'SURVIVAL', font=font(30), fill=GREEN, anchor='mm')
-            dt.text((tx, 114), 'SKILLS: 0', font=font(30), fill=GREEN, anchor='mm')
+            dt.text((tx, 84), 'SURVIVAL', font=font(fit_ui_font(['SURVIVAL', 'SKILLS: 0'], 36, NAME_TAG[2] - NAME_TAG[0] - 18)), fill=GREEN, anchor='mm')
+            dt.text((tx, 118), 'SKILLS: 0', font=font(fit_ui_font(['SURVIVAL', 'SKILLS: 0'], 36, NAME_TAG[2] - NAME_TAG[0] - 18)), fill=GREEN, anchor='mm')
             tag = tag.resize((max(1, int(tag.width * s)), max(1, int(tag.height * s))), Image.BICUBIC)
             tx0 = min(NAME_TAG[0] - 40 * s, NAME_TAG[2] - tag.width)  # the bounce grows it leftwards: never past x 920
             ty0 = (NAME_TAG[1] + NAME_TAG[3]) / 2 - tag.height / 2
@@ -1011,11 +1052,11 @@ def main():
             s = 1.7 - 0.7 * ease_out(k)
             m = ease((t - (t_tally - 0.27)) / 0.27)  # 0 -> 1: fly into the tally
             tally = text([('RULES BROKEN: 1', RED)], 38, stroke=5, shadow=3)
-            s_end = tally.w / 0.86 / 760
+            s_end = tally.w / STAMP_SCALE / 760
             s = s * (1 - m) + s_end * m
-            cx, cy = W / 2 * (1 - m) + (TALLY_XY[0] - tally.w / 2) * m, 760 * (1 - m) + TALLY_XY[1] * m
+            cx, cy = STAMP_XY[0] * (1 - m) + (TALLY_XY[0] - tally.w / 2) * m, STAMP_XY[1] * (1 - m) + TALLY_XY[1] * m
             im = stamp.rotate(-8 * (1 - m), expand=True, resample=Image.BICUBIC)
-            im = im.resize((max(1, int(im.width * s * 0.86)), max(1, int(im.height * s * 0.86))), Image.BICUBIC)
+            im = im.resize((max(1, int(im.width * s * STAMP_SCALE)), max(1, int(im.height * s * STAMP_SCALE))), Image.BICUBIC)
             put(ov, im, cx - im.width / 2, cy - im.height / 2)
         if t_tally <= t < t_label1:
             text_at(ov, text([('RULES BROKEN: 1', RED)], 38, stroke=5, shadow=3), *TALLY_XY, 'right', 'tally', boxes)
@@ -1049,14 +1090,14 @@ def main():
                         text_at(ov, text(row, sz), W / 2, y + (22 if row[0][0] == 'INSIDE.' else 0), 'center', 'rule eight', boxes,
                                 check=t - tt > 0.18)
                     y += size * 1.26 if row[0][0] != "IT'S ALREADY" else size * 1.36
-        for f0, f1, size, eid in knock_caps:  # KNOCK. sound captions: a punch (112% -> 100% in 3 frames), with a shake
+        for f0, f1, size, eid, ky in knock_caps:  # KNOCK. sound captions: a punch (112% -> 100% in 3 frames), with a shake
             if f0 <= fi < f1:
                 k = fi - f0
                 s = 1 + 0.12 * max(0.0, 1 - k / 3)
                 n_ = 12 if eid == 'closet-knock' else 8
                 amp = (16 if eid == 'closet-knock' else 9) * max(0.0, 1 - k / n_)
                 jx, jy = int(amp * math.sin(fi * 2.7)), int(amp * math.cos(fi * 2.3))
-                text_at(ov, text([('KNOCK.', RED)], size * s, stroke=12, shadow=6), KNOCK_CAP_XY[0] + jx, KNOCK_CAP_XY[1] + jy, 'center',
+                text_at(ov, text([('KNOCK.', RED)], size * s, stroke=12, shadow=6), KNOCK_CAP_X + jx, ky + jy, 'center',
                         'KNOCK.', boxes, check=k >= 3)
         if fi >= f_freeze:  # CTA card: pops on the stinger frame with a bounce, then pulses gently; small heart icon
             age = t - EV['freeze']

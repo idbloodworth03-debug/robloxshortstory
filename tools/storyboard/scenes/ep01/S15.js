@@ -100,8 +100,8 @@ export default async function ({ W, H, params, renderer }) {
     light: (p) => { const k = level * warmAt(p); return [2.6 * k + 0.03, 1.3 * k + 0.04, 0.5 * k + 0.07]; },
   });
   const grit = knockDust(scene, LEAD, {
-    n: 16, x0: -1.9, x1: 1.9, y: LAYOUT.door.h + 0.25, z: Z + 0.45, dz: 0.2, size: 0.025, seed: 23, life: 1.5, spread: 0.06,
-    light: (p) => { const k = level * warmAt(p); return [0.05 + 2 * k, 0.06 + 1 * k, 0.1 + 0.4 * k]; },
+    n: 48, x0: -1.9, x1: 1.9, y: LAYOUT.door.h + 0.25, z: Z + 0.45, dz: 0.2, size: 0.042, seed: 23, life: 1.5, spread: 0.06,  // final QA: visible
+    light: (p) => { const k = level * warmAt(p); return [0.16 + 2.2 * k, 0.15 + 1.1 * k, 0.17 + 0.45 * k]; },
   });
   // a few motes drifting through the moonlight sliver on the closet (lit only inside the sliver)
   const inSliver = sliverSampler(moon, SLIVER);

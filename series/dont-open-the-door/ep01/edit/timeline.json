@@ -667,10 +667,10 @@
     },
     {
      "id": "womp",
-     "local": 0.9,
-     "local_frame": 27,
+     "local": 1.43,
+     "local_frame": 43,
      "picture": "(edit only)",
-     "sound": "low comedic womp"
+     "sound": "low comedic womp, just AFTER the punch word (final QA: it stepped on \"nuggets.\")"
     }
    ]
   },
@@ -1215,12 +1215,12 @@
   },
   {
    "id": "womp",
-   "t": 41.0,
+   "t": 41.53,
    "segment": "S16",
    "picture": "(edit only)",
-   "sound": "low comedic womp",
-   "local": 0.9,
-   "local_frame": 27
+   "sound": "low comedic womp, just AFTER the punch word (final QA: it stepped on \"nuggets.\")",
+   "local": 1.43,
+   "local_frame": 43
   },
   {
    "id": "paper-starts",

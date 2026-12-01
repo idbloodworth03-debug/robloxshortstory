@@ -75,9 +75,9 @@ export default async function ({ W, H, params, renderer }) {
   // dust: a few soft warm specks sift down under the head trim (dim: only the cold fill reaches them up there; they
   // warm a little as they fall toward the strip's glow) and fade out in 1-1.5 s, so knocks never pile them up.
   const dz = LAYOUT.door.z + 0.16;
-  const dustTop = dustBurst(scene, K, { perEvent: 12, box: [[-1.9, 1.9], [8.0, 8.12], [dz + 0.32, dz + 0.6]], v0: [[-0.08, 0.08], [-1.5, -0.7], [0.05, 0.3]],
-    vt: [0, -0.45, 0.04], drag: 3.2, sway: 0.07, life: [1.0, 1.5], size: [0.026, 0.04], color: 0xb39370, opacity: 0.62, amp: KAMP,
-    light: (x, y) => 0.75 + 0.25 * Math.min(1, (8.1 - y) / 1.2), camera, H, seed: 21 });
+  const dustTop = dustBurst(scene, K, { perEvent: 42, box: [[-1.9, 1.9], [8.0, 8.12], [dz + 0.32, dz + 0.6]], v0: [[-0.08, 0.08], [-1.5, -0.7], [0.05, 0.3]],
+    vt: [0, -0.45, 0.04], drag: 3.2, sway: 0.07, life: [1.0, 1.5], size: [0.04, 0.068], color: 0xd9b88c, opacity: 0.9, amp: KAMP,
+    light: (x, y) => 0.85 + 0.35 * Math.min(1, (8.1 - y) / 1.2), camera, H, seed: 21 });  // final QA: denser, bigger, brighter
   const puff = (t) => { let z = 0; for (const k of K) { const d = t - k; if (d > 0) z += 0.14 * (1 - Math.exp(-d / 0.28)); } return { x: 0, y: 0.02 * z, z }; };
   const motes = floatingMotes(scene, 46, { box: [[-2.3, 2.3], [0.12, 2.4], [dz + 0.3, dz + 3.0]], color: 0xffa860, opacity: 0.32,
     size: [0.008, 0.018], drift: 0.16, speed: 0.4, camera, H, seed: 9, kick: puff });

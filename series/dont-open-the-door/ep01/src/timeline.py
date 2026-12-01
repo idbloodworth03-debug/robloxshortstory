@@ -66,7 +66,7 @@ EVENTS = [
     ('knock-8', 36.55, 'the front door jolts, dust', 'KNOCK (full, sub)'),
     ('light-off', ('B21', 'stops.', 0.0), 'the hallway light under the front door clicks OFF: the strip and both shadows vanish into black', 'light-switch click'),
     ('glint-1', 40.60, 'a tiny brass glint between the closet slats (shut closet), gone at 40.93', '(none)'),
-    ('womp', 41.00, '(edit only)', 'low comedic womp'),
+    ('womp', ('B22', 'nuggets.', 0.56), '(edit only)', 'low comedic womp, just AFTER the punch word (final QA: it stepped on "nuggets.")'),
     ('paper-starts', ('B23', 'slides', 0.0), 'the torn strip of paper starts sliding out from under the closet door, pushed by one long gray fingertip', 'slow paper scrape over wood (until paper-stops)'),
     ('paper-stops', 44.40, 'the paper stops; the fingertip withdraws into the black gap', 'scrape ends'),
     ('paper-flutter', ('B24', 'The', 0.0), 'the paper strip settles with a small flutter', 'paper flutter'),
