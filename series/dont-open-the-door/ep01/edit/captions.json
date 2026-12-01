@@ -68,7 +68,7 @@
   "beat": "B03",
   "speaker": "NARRATOR",
   "text": "THE LAST",
-  "t0": 3.267,
+  "t0": 3.233,
   "t1": 3.5,
   "colours": [
    "#FFFFFF",
@@ -91,7 +91,7 @@
   "speaker": "NARRATOR",
   "text": "RULES",
   "t0": 4.1,
-  "t1": 4.733,
+  "t1": 4.667,
   "colours": [
    "#FFE600"
   ]
@@ -100,7 +100,7 @@
   "beat": "B03",
   "speaker": "NARRATOR",
   "text": "THEN HE",
-  "t0": 4.733,
+  "t0": 4.667,
   "t1": 4.933,
   "colours": [
    "#FFFFFF",
@@ -199,7 +199,7 @@
   "speaker": "NARRATOR",
   "text": "MY ROOMMATE",
   "t0": 9.833,
-  "t1": 10.3,
+  "t1": 10.233,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -209,7 +209,7 @@
   "beat": "B06",
   "speaker": "NARRATOR",
   "text": "BRODY",
-  "t0": 10.3,
+  "t0": 10.233,
   "t1": 10.5,
   "colours": [
    "#3DFF6E"
@@ -327,7 +327,7 @@
   "speaker": "NARRATOR",
   "text": "RULE 2",
   "t0": 18.033,
-  "t1": 18.667,
+  "t1": 18.633,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -337,7 +337,7 @@
   "beat": "B10",
   "speaker": "NARRATOR",
   "text": "BROKEN",
-  "t0": 18.667,
+  "t0": 18.633,
   "t1": 18.9,
   "colours": [
    "#FF2E2E"
@@ -550,7 +550,7 @@
   "beat": "B17",
   "speaker": "BRODY",
   "text": "WAIT.",
-  "t0": 31.567,
+  "t0": 31.467,
   "t1": 31.733,
   "colours": [
    "#3DFF6E"
@@ -673,7 +673,7 @@
   "speaker": "NARRATOR",
   "text": "STOPS",
   "t0": 39.533,
-  "t1": 40.1,
+  "t1": 40.067,
   "colours": [
    "#FF2E2E"
   ]
@@ -682,7 +682,7 @@
   "beat": "B22",
   "speaker": "BRODY",
   "text": "BRO.",
-  "t0": 40.167,
+  "t0": 40.067,
   "t1": 40.333,
   "colours": [
    "#3DFF6E"
@@ -868,7 +868,7 @@
   "beat": "B30",
   "speaker": "NARRATOR",
   "text": "HIT",
-  "t0": 54.567,
+  "t0": 54.433,
   "t1": 54.7,
   "colours": [
    "#FFFFFF"
