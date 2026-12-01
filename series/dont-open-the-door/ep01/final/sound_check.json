@@ -12,7 +12,7 @@
    "detected": -0.009,
    "err_ms": -9.0,
    "own_onset_ms": 0.0,
-   "rise_db": 74.0,
+   "rise_db": 68.6,
    "ok": true
   },
   {
@@ -27,7 +27,7 @@
    "detected": 0.09902083333333334,
    "err_ms": -1.0,
    "own_onset_ms": 0.02,
-   "rise_db": 22.1,
+   "rise_db": 22.2,
    "ok": true
   },
   {
@@ -39,10 +39,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 0.494,
-   "err_ms": -6.0,
+   "detected": 0.497,
+   "err_ms": -3.0,
    "own_onset_ms": 0.0,
-   "rise_db": 10.8,
+   "rise_db": 10.5,
    "ok": true
   },
   {
@@ -56,8 +56,8 @@
    "kind": "onset",
    "detected": 1.441,
    "err_ms": -9.0,
-   "own_onset_ms": 0.06,
-   "rise_db": 9.7,
+   "own_onset_ms": 0.04,
+   "rise_db": 10.3,
    "ok": true
   },
   {
@@ -177,7 +177,7 @@
    "detected": 14.893,
    "err_ms": -7.0,
    "own_onset_ms": 0.02,
-   "rise_db": 14.5,
+   "rise_db": 14.2,
    "ok": true
   },
   {
@@ -189,10 +189,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 15.443,
-   "err_ms": -7.0,
+   "detected": 15.444,
+   "err_ms": -6.0,
    "own_onset_ms": 0.0,
-   "rise_db": 9.7,
+   "rise_db": 11.2,
    "ok": true
   },
   {
@@ -206,8 +206,8 @@
    "kind": "onset",
    "detected": 16.543,
    "err_ms": -7.0,
-   "own_onset_ms": 0.08,
-   "rise_db": 12.3,
+   "own_onset_ms": 0.04,
+   "rise_db": 12.4,
    "ok": true
   },
   {
@@ -231,10 +231,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 16.946979166666665,
-   "err_ms": -3.0,
+   "detected": 16.947979166666666,
+   "err_ms": -2.0,
    "own_onset_ms": 0.12,
-   "rise_db": 10.3,
+   "rise_db": 9.3,
    "ok": true
   },
   {
@@ -246,10 +246,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 17.242979166666668,
-   "err_ms": -7.0,
+   "detected": 17.243979166666666,
+   "err_ms": -6.0,
    "own_onset_ms": 0.0,
-   "rise_db": 9.6,
+   "rise_db": 12.5,
    "ok": true
   },
   {
@@ -501,10 +501,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 25.504,
-   "err_ms": -6.0,
+   "detected": 25.505,
+   "err_ms": -5.0,
    "own_onset_ms": 0.02,
-   "rise_db": 11.8,
+   "rise_db": 12.7,
    "ok": true
   },
   {
@@ -556,10 +556,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 31.013,
-   "err_ms": -7.0,
+   "detected": 31.014,
+   "err_ms": -6.0,
    "own_onset_ms": 0.0,
-   "rise_db": 10.7,
+   "rise_db": 11.8,
    "ok": true
   },
   {
@@ -589,7 +589,7 @@
    "detected": 35.099,
    "err_ms": -1.0,
    "own_onset_ms": 0.15,
-   "rise_db": 12.8,
+   "rise_db": 13.2,
    "ok": true
   },
   {
@@ -601,10 +601,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 35.994,
-   "err_ms": -6.0,
+   "detected": 35.995,
+   "err_ms": -5.0,
    "own_onset_ms": 0.02,
-   "rise_db": 9.3,
+   "rise_db": 9.7,
    "ok": true
   },
   {
@@ -616,10 +616,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 36.54297916666667,
-   "err_ms": -7.0,
+   "detected": 36.54397916666667,
+   "err_ms": -6.0,
    "own_onset_ms": 0.0,
-   "rise_db": 9.4,
+   "rise_db": 12.3,
    "ok": true
   },
   {
@@ -649,17 +649,17 @@
   },
   {
    "event": "womp",
-   "t": 41.0,
-   "sound": "low comedic womp",
+   "t": 41.53,
+   "sound": "low comedic womp, just AFTER the punch word (final QA: it stepped on \"nuggets.\")",
    "cues": [
     "womp"
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 41.001,
+   "detected": 41.531,
    "err_ms": 1.0,
    "own_onset_ms": 1.58,
-   "rise_db": 11.7,
+   "rise_db": 9.5,
    "ok": true
   },
   {
@@ -739,7 +739,7 @@
    "kind": "onset",
    "detected": 49.691,
    "err_ms": -9.0,
-   "own_onset_ms": 0.06,
+   "own_onset_ms": 0.04,
    "rise_db": 83.7,
    "ok": true
   },
@@ -793,10 +793,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 53.999,
-   "err_ms": -1.0,
+   "detected": 53.997,
+   "err_ms": -3.0,
    "own_onset_ms": 0.6,
-   "rise_db": 15.9,
+   "rise_db": 10.4,
    "ok": true
   }
  ],
@@ -926,7 +926,7 @@
    "cue": "faint knock 1 (buried)",
    "stem": "fx",
    "t": 6.83,
-   "end": 8.533,
+   "end": 8.633,
    "anchor": "word B04 'three' + 0.00",
    "onset": 6.83,
    "onset_err_ms": 0.0,
@@ -947,10 +947,10 @@
    "cue": "faint knock 2 (buried)",
    "stem": "fx",
    "t": 7.03,
-   "end": 8.733,
+   "end": 8.833,
    "anchor": "word B04 'three' + 0.20",
-   "onset": 7.03,
-   "onset_err_ms": 0.0,
+   "onset": 7.036,
+   "onset_err_ms": 6.0,
    "onset_ok": true,
    "ok": true
   },
@@ -958,7 +958,7 @@
    "cue": "faint knock 3 (buried)",
    "stem": "fx",
    "t": 7.43,
-   "end": 9.133,
+   "end": 9.233,
    "anchor": "word B04 'three' + 0.60",
    "onset": 7.43,
    "onset_err_ms": 0.0,
@@ -1102,8 +1102,8 @@
    "t": 31.905,
    "end": 32.5205,
    "anchor": "event record-scratch + 0.35 -> beat B18 start",
-   "onset": 31.902,
-   "onset_err_ms": -3.0,
+   "onset": 31.905,
+   "onset_err_ms": 0.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1111,23 +1111,10 @@
    "cue": "heartbeat (slow)",
    "stem": "fx",
    "t": 32.7621,
-   "end": 33.3,
+   "end": 33.353,
    "anchor": "event record-scratch + 0.35 -> beat B18 start",
-   "onset": 32.759083333333336,
-   "onset_err_ms": -3.0,
-   "onset_ok": true,
-   "stop": "n/a: another cue starts on the cut",
-   "stop_ok": true,
-   "ok": true
-  },
-  {
-   "cue": "heartbeat (louder)",
-   "stem": "fx",
-   "t": 33.3,
-   "end": 33.8902,
-   "anchor": "beat B18 start -> event knock-7 (cut)",
-   "onset": 33.29697916666667,
-   "onset_err_ms": -3.0,
+   "onset": 32.763083333333334,
+   "onset_err_ms": 1.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1144,33 +1131,44 @@
   {
    "cue": "heartbeat (louder)",
    "stem": "fx",
-   "t": 34.0895,
-   "end": 34.6554,
-   "anchor": "beat B18 start -> event knock-7 (cut)",
-   "onset": 34.0855,
-   "onset_err_ms": -4.0,
+   "t": 33.5902,
+   "end": 34.1804,
+   "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
+   "onset": 33.5881875,
+   "onset_err_ms": -2.0,
    "onset_ok": true,
    "ok": true
   },
   {
    "cue": "heartbeat (louder)",
    "stem": "fx",
-   "t": 34.8497,
-   "end": 35.4023,
-   "anchor": "beat B18 start -> event knock-7 (cut)",
-   "onset": 34.8456875,
-   "onset_err_ms": -4.0,
+   "t": 34.3797,
+   "end": 34.962,
+   "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
+   "onset": 34.3786875,
+   "onset_err_ms": -1.0,
    "onset_ok": true,
    "ok": true
   },
   {
    "cue": "heartbeat (louder)",
    "stem": "fx",
-   "t": 35.5837,
+   "t": 35.1365,
+   "end": 35.6878,
+   "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
+   "onset": 35.13647916666667,
+   "onset_err_ms": -0.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "heartbeat (louder)",
+   "stem": "fx",
+   "t": 35.8645,
    "end": 36.0,
-   "anchor": "beat B18 start -> event knock-7 (cut)",
-   "onset": 35.5796875,
-   "onset_err_ms": -4.0,
+   "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
+   "onset": 35.8645,
+   "onset_err_ms": 0.0,
    "onset_ok": true,
    "stop": "n/a: another cue starts on the cut",
    "stop_ok": true,
@@ -1231,10 +1229,10 @@
    "cue": "heartbeat (pounding)",
    "stem": "fx",
    "t": 52.3687,
-   "end": 52.8329,
+   "end": 52.8425,
    "anchor": "beat B28 start -> event freeze (cut)",
-   "onset": 52.3636875,
-   "onset_err_ms": -5.0,
+   "onset": 52.3626875,
+   "onset_err_ms": -6.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1242,7 +1240,7 @@
    "cue": "heartbeat (pounding)",
    "stem": "fx",
    "t": 52.8311,
-   "end": 53.3029,
+   "end": 53.2974,
    "anchor": "beat B28 start -> event freeze (cut)",
    "onset": 52.82508333333333,
    "onset_err_ms": -6.0,
@@ -1253,7 +1251,7 @@
    "cue": "heartbeat (pounding)",
    "stem": "fx",
    "t": 53.2872,
-   "end": 53.7561,
+   "end": 53.7573,
    "anchor": "beat B28 start -> event freeze (cut)",
    "onset": 53.2741875,
    "onset_err_ms": -13.0,
@@ -1266,8 +1264,8 @@
    "t": 53.7373,
    "end": 54.0,
    "anchor": "beat B28 start -> event freeze (cut)",
-   "onset": 53.733291666666666,
-   "onset_err_ms": -4.0,
+   "onset": 53.73229166666667,
+   "onset_err_ms": -5.0,
    "onset_ok": true,
    "stop": "n/a: another cue starts on the cut",
    "stop_ok": true,
@@ -1298,10 +1296,10 @@
    "cue": "heartbeat (one per second)",
    "stem": "fx",
    "t": 55.9,
-   "end": 56.544,
+   "end": 56.5726,
    "anchor": "event freeze + 0.9 -> end",
-   "onset": 55.894,
-   "onset_err_ms": -6.0,
+   "onset": 55.893,
+   "onset_err_ms": -7.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1309,7 +1307,7 @@
    "cue": "heartbeat (one per second)",
    "stem": "fx",
    "t": 56.9,
-   "end": 57.5774,
+   "end": 57.5516,
    "anchor": "event freeze + 0.9 -> end",
    "onset": 56.894,
    "onset_err_ms": -6.0,
@@ -1322,8 +1320,8 @@
    "t": 57.9,
    "end": 58.5,
    "anchor": "event freeze + 0.9 -> end",
-   "onset": 57.894,
-   "onset_err_ms": -6.0,
+   "onset": 57.893,
+   "onset_err_ms": -7.0,
    "onset_ok": true,
    "ok": true
   }
@@ -1343,7 +1341,7 @@
   "ok": true
  },
  "end": {
-  "rms_last_100ms_dbfs": -31.3,
+  "rms_last_100ms_dbfs": -31.4,
   "last_sample_dbfs": -240.0,
   "length_s": 58.5
  },
@@ -1353,10 +1351,10 @@
    "LRA_LU": 2.9,
    "TP_dBTP": -1.5,
    "loudnorm": {
-    "input_i": -14.03,
+    "input_i": -14.08,
     "input_tp": -1.5,
-    "input_lra": 2.8,
-    "input_thresh": -24.27
+    "input_lra": 2.7,
+    "input_thresh": -24.29
    }
   },
   "dont-open-the-door-ep01.mp4": {
@@ -1364,10 +1362,10 @@
    "LRA_LU": 2.9,
    "TP_dBTP": -1.4,
    "loudnorm": {
-    "input_i": -14.05,
-    "input_tp": -1.41,
-    "input_lra": 2.9,
-    "input_thresh": -24.29
+    "input_i": -14.1,
+    "input_tp": -1.44,
+    "input_lra": 2.7,
+    "input_thresh": -24.31
    }
   }
  },
@@ -1375,8 +1373,8 @@
   {
    "beat": "B01",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 17.3,
-   "speech_band_db_worst100ms": 4.8,
+   "speech_band_db_median": 16.4,
+   "speech_band_db_worst100ms": 3.3,
    "music_under_voice_db": 25.4,
    "sii_mix": 0.96,
    "sii_voice_alone": 1.0,
@@ -1392,12 +1390,12 @@
   {
    "beat": "B02",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 15.6,
-   "speech_band_db_worst100ms": 4.0,
+   "speech_band_db_median": 14.7,
+   "speech_band_db_worst100ms": 3.4,
    "music_under_voice_db": 22.4,
-   "sii_mix": 0.992,
+   "sii_mix": 0.989,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.008,
+   "sii_loss": 0.011,
    "sii_ok": true,
    "heard_voice": "MY MOM LIVES FOUR HOURS AWAY",
    "match_voice": 1.0,
@@ -1426,16 +1424,16 @@
   {
    "beat": "B04",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 25.2,
-   "speech_band_db_worst100ms": 8.0,
+   "speech_band_db_median": 21.7,
+   "speech_band_db_worst100ms": 2.8,
    "music_under_voice_db": 15.6,
-   "sii_mix": 0.997,
+   "sii_mix": 0.995,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.003,
+   "sii_loss": 0.005,
    "sii_ok": true,
    "heard_voice": "ONE RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
    "match_voice": 1.0,
-   "heard_mix": "ONE RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
+   "heard_mix": "NINE RULE TWO IF IT KNOCKS THREE TIMES NEVER ANSWER",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1452,7 +1450,7 @@
    "sii_ok": true,
    "heard_voice": "ONE RULE EIGHT RIPPED IN HALF A MINUT",
    "match_voice": 1.0,
-   "heard_mix": "THREE RULE EIGHT RIPPED IN HALF",
+   "heard_mix": "ONE RULE EIGHT RIPPED IN HALF",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1494,16 +1492,16 @@
   {
    "beat": "B09",
    "speaker": "BRODY",
-   "speech_band_db_median": 24.8,
-   "speech_band_db_worst100ms": 9.4,
+   "speech_band_db_median": 21.9,
+   "speech_band_db_worst100ms": 7.9,
    "music_under_voice_db": 25.9,
-   "sii_mix": 0.997,
+   "sii_mix": 0.993,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.003,
+   "sii_loss": 0.007,
    "sii_ok": true,
    "heard_voice": "SAID COMING BROW THAT'S MY NUGGETS",
    "match_voice": 1.0,
-   "heard_mix": "SAID COMING BROUGH THAT'S MY NUGGETS I",
+   "heard_mix": "SAID COMING BROW THAT'S MY NUGGETS I",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1563,11 +1561,11 @@
    "beat": "B13",
    "speaker": "DOOR-MOM",
    "speech_band_db_median": 30.8,
-   "speech_band_db_worst100ms": -11.3,
+   "speech_band_db_worst100ms": -8.3,
    "music_under_voice_db": 27.4,
-   "sii_mix": 0.893,
+   "sii_mix": 0.894,
    "sii_voice_alone": 0.997,
-   "sii_loss": 0.104,
+   "sii_loss": 0.103,
    "sii_ok": true,
    "heard_voice": "I MYLO SWEETY IT'S MAM OPENED THE DOOR AND SAID",
    "match_voice": 0.86,
@@ -1579,16 +1577,16 @@
   {
    "beat": "B14",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 27.5,
-   "speech_band_db_worst100ms": 11.1,
+   "speech_band_db_median": 28.1,
+   "speech_band_db_worst100ms": 14.1,
    "music_under_voice_db": 27.2,
-   "sii_mix": 0.986,
+   "sii_mix": 0.99,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.014,
+   "sii_loss": 0.01,
    "sii_ok": true,
    "heard_voice": "WELL REAL MOMS DON'T KNOCK THEY TEXT OUTSIDE",
    "match_voice": 1.0,
-   "heard_mix": "WELL REAL MOMS DON'T KNOCK THEY TEXT OUTSIDE",
+   "heard_mix": "NO REAL MOMS DON'T KNOCK THEY TEXT OUTSIDE",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1617,7 +1615,7 @@
    "speech_band_db_worst100ms": 10.6,
    "music_under_voice_db": 14.6,
    "sii_mix": 0.91,
-   "sii_voice_alone": 0.997,
+   "sii_voice_alone": 0.996,
    "sii_loss": 0.086,
    "sii_ok": true,
    "heard_voice": "YO IT'S BROADIE LET ME IN",
@@ -1630,7 +1628,7 @@
   {
    "beat": "B17",
    "speaker": "BRODY",
-   "speech_band_db_median": 29.1,
+   "speech_band_db_median": 26.0,
    "speech_band_db_worst100ms": -1.3,
    "music_under_voice_db": 20.1,
    "sii_mix": 0.917,
@@ -1647,16 +1645,16 @@
   {
    "beat": "B18",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 29.6,
-   "speech_band_db_worst100ms": 13.8,
+   "speech_band_db_median": 28.6,
+   "speech_band_db_worst100ms": 6.0,
    "music_under_voice_db": 26.0,
-   "sii_mix": 0.999,
+   "sii_mix": 0.997,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.001,
+   "sii_loss": 0.003,
    "sii_ok": true,
    "heard_voice": "AND UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART",
    "match_voice": 1.0,
-   "heard_mix": "THEN UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART AND",
+   "heard_mix": "THEN UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1664,7 +1662,7 @@
   {
    "beat": "B20",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 33.6,
+   "speech_band_db_median": 32.8,
    "speech_band_db_worst100ms": 17.4,
    "music_under_voice_db": null,
    "sii_mix": 1.0,
@@ -1698,12 +1696,12 @@
   {
    "beat": "B22",
    "speaker": "BRODY",
-   "speech_band_db_median": 30.4,
-   "speech_band_db_worst100ms": 2.7,
+   "speech_band_db_median": 34.0,
+   "speech_band_db_worst100ms": 24.9,
    "music_under_voice_db": null,
-   "sii_mix": 0.988,
+   "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.012,
+   "sii_loss": 0.0,
    "sii_ok": true,
    "heard_voice": "I BROUGH IT LEFT WITH MY NUGGETS",
    "match_voice": 1.0,
@@ -1766,8 +1764,8 @@
   {
    "beat": "B27",
    "speaker": "INSIDE-MOM",
-   "speech_band_db_median": 27.5,
-   "speech_band_db_worst100ms": 0.6,
+   "speech_band_db_median": 26.8,
+   "speech_band_db_worst100ms": 0.5,
    "music_under_voice_db": 31.4,
    "sii_mix": 0.986,
    "sii_voice_alone": 1.0,
@@ -1775,7 +1773,7 @@
    "sii_ok": true,
    "heard_voice": "SO SWEETY YOU LET ME IN SAID",
    "match_voice": 1.0,
-   "heard_mix": "SAID SWEETY YOU LET ME IN SAID",
+   "heard_mix": "I SWEETY YOU LET ME IN SAID",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1783,16 +1781,16 @@
   {
    "beat": "B28",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 15.7,
-   "speech_band_db_worst100ms": -0.2,
+   "speech_band_db_median": 14.3,
+   "speech_band_db_worst100ms": -4.4,
    "music_under_voice_db": 19.4,
-   "sii_mix": 0.937,
+   "sii_mix": 0.924,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.063,
+   "sii_loss": 0.076,
    "sii_ok": true,
    "heard_voice": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
    "match_voice": 1.0,
-   "heard_mix": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB",
+   "heard_mix": "YES OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1800,16 +1798,16 @@
   {
    "beat": "B30",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 33.0,
-   "speech_band_db_worst100ms": 6.4,
+   "speech_band_db_median": 29.6,
+   "speech_band_db_worst100ms": 2.7,
    "music_under_voice_db": 24.4,
-   "sii_mix": 0.993,
+   "sii_mix": 0.989,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.007,
+   "sii_loss": 0.011,
    "sii_ok": true,
    "heard_voice": "HE HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
    "match_voice": 1.0,
-   "heard_mix": "HE DID HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
+   "heard_mix": "HE HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1830,25 +1828,18 @@
     "at_s": 0.0
    },
    {
+    "cue": "knock-2",
+    "t": 0.5,
+    "audible_db": 15.5,
+    "band_hz": 80,
+    "at_s": 0.0
+   },
+   {
     "cue": "tap-2",
     "t": 13.67,
     "audible_db": 17.8,
     "band_hz": 5000,
     "at_s": 0.0
-   },
-   {
-    "cue": "faint knock 1 (buried)",
-    "t": 6.83,
-    "audible_db": 17.9,
-    "band_hz": 250,
-    "at_s": 0.0
-   },
-   {
-    "cue": "soft pulse",
-    "t": 6.95,
-    "audible_db": 19.2,
-    "band_hz": 63,
-    "at_s": 0.11
    },
    {
     "cue": "tape crinkle",
@@ -1874,9 +1865,16 @@
    {
     "cue": "soft pulse",
     "t": 7.7,
-    "audible_db": 21.2,
+    "audible_db": 21.1,
     "band_hz": 63,
     "at_s": 0.09
+   },
+   {
+    "cue": "soft pulse",
+    "t": 3.95,
+    "audible_db": 21.3,
+    "band_hz": 63,
+    "at_s": 0.07
    }
   ]
  },
