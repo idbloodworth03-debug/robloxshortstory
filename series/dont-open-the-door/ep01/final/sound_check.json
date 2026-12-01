@@ -604,7 +604,7 @@
    "detected": 35.995,
    "err_ms": -5.0,
    "own_onset_ms": 0.02,
-   "rise_db": 9.7,
+   "rise_db": 10.3,
    "ok": true
   },
   {
@@ -793,10 +793,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 53.997,
-   "err_ms": -3.0,
-   "own_onset_ms": 0.6,
-   "rise_db": 10.4,
+   "detected": 53.998,
+   "err_ms": -2.0,
+   "own_onset_ms": 1.81,
+   "rise_db": 9.6,
    "ok": true
   }
  ],
@@ -1102,8 +1102,8 @@
    "t": 31.905,
    "end": 32.5205,
    "anchor": "event record-scratch + 0.35 -> beat B18 start",
-   "onset": 31.905,
-   "onset_err_ms": 0.0,
+   "onset": 31.906,
+   "onset_err_ms": 1.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1111,7 +1111,7 @@
    "cue": "heartbeat (slow)",
    "stem": "fx",
    "t": 32.7621,
-   "end": 33.353,
+   "end": 33.3471,
    "anchor": "event record-scratch + 0.35 -> beat B18 start",
    "onset": 32.763083333333334,
    "onset_err_ms": 1.0,
@@ -1134,8 +1134,8 @@
    "t": 33.5902,
    "end": 34.1804,
    "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
-   "onset": 33.5881875,
-   "onset_err_ms": -2.0,
+   "onset": 33.5891875,
+   "onset_err_ms": -1.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1143,7 +1143,7 @@
    "cue": "heartbeat (louder)",
    "stem": "fx",
    "t": 34.3797,
-   "end": 34.962,
+   "end": 34.9444,
    "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
    "onset": 34.3786875,
    "onset_err_ms": -1.0,
@@ -1154,7 +1154,7 @@
    "cue": "heartbeat (louder)",
    "stem": "fx",
    "t": 35.1365,
-   "end": 35.6878,
+   "end": 35.687,
    "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
    "onset": 35.13647916666667,
    "onset_err_ms": -0.0,
@@ -1167,8 +1167,8 @@
    "t": 35.8645,
    "end": 36.0,
    "anchor": "the next B17 beat after beat B18 start -> event knock-7 (cut)",
-   "onset": 35.8645,
-   "onset_err_ms": 0.0,
+   "onset": 35.8635,
+   "onset_err_ms": -1.0,
    "onset_ok": true,
    "stop": "n/a: another cue starts on the cut",
    "stop_ok": true,
@@ -1210,8 +1210,8 @@
    "t": 51.9,
    "end": 52.3679,
    "anchor": "beat B28 start -> event freeze (cut)",
-   "onset": 51.893,
-   "onset_err_ms": -7.0,
+   "onset": 51.894,
+   "onset_err_ms": -6.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1229,10 +1229,10 @@
    "cue": "heartbeat (pounding)",
    "stem": "fx",
    "t": 52.3687,
-   "end": 52.8425,
+   "end": 52.8329,
    "anchor": "beat B28 start -> event freeze (cut)",
-   "onset": 52.3626875,
-   "onset_err_ms": -6.0,
+   "onset": 52.3636875,
+   "onset_err_ms": -5.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1240,7 +1240,7 @@
    "cue": "heartbeat (pounding)",
    "stem": "fx",
    "t": 52.8311,
-   "end": 53.2974,
+   "end": 53.3029,
    "anchor": "beat B28 start -> event freeze (cut)",
    "onset": 52.82508333333333,
    "onset_err_ms": -6.0,
@@ -1251,7 +1251,7 @@
    "cue": "heartbeat (pounding)",
    "stem": "fx",
    "t": 53.2872,
-   "end": 53.7573,
+   "end": 53.7561,
    "anchor": "beat B28 start -> event freeze (cut)",
    "onset": 53.2741875,
    "onset_err_ms": -13.0,
@@ -1264,8 +1264,8 @@
    "t": 53.7373,
    "end": 54.0,
    "anchor": "beat B28 start -> event freeze (cut)",
-   "onset": 53.73229166666667,
-   "onset_err_ms": -5.0,
+   "onset": 53.734291666666664,
+   "onset_err_ms": -3.0,
    "onset_ok": true,
    "stop": "n/a: another cue starts on the cut",
    "stop_ok": true,
@@ -1296,10 +1296,10 @@
    "cue": "heartbeat (one per second)",
    "stem": "fx",
    "t": 55.9,
-   "end": 56.5726,
+   "end": 56.544,
    "anchor": "event freeze + 0.9 -> end",
-   "onset": 55.893,
-   "onset_err_ms": -7.0,
+   "onset": 55.894,
+   "onset_err_ms": -6.0,
    "onset_ok": true,
    "ok": true
   },
@@ -1307,7 +1307,7 @@
    "cue": "heartbeat (one per second)",
    "stem": "fx",
    "t": 56.9,
-   "end": 57.5516,
+   "end": 57.5774,
    "anchor": "event freeze + 0.9 -> end",
    "onset": 56.894,
    "onset_err_ms": -6.0,
@@ -1320,8 +1320,8 @@
    "t": 57.9,
    "end": 58.5,
    "anchor": "event freeze + 0.9 -> end",
-   "onset": 57.893,
-   "onset_err_ms": -7.0,
+   "onset": 57.894,
+   "onset_err_ms": -6.0,
    "onset_ok": true,
    "ok": true
   }
@@ -1341,31 +1341,31 @@
   "ok": true
  },
  "end": {
-  "rms_last_100ms_dbfs": -31.4,
+  "rms_last_100ms_dbfs": -31.5,
   "last_sample_dbfs": -240.0,
   "length_s": 58.5
  },
  "loudness": {
   "mix.wav": {
    "I_LUFS": -14.0,
-   "LRA_LU": 2.9,
+   "LRA_LU": 2.8,
    "TP_dBTP": -1.5,
    "loudnorm": {
-    "input_i": -14.08,
+    "input_i": -14.09,
     "input_tp": -1.5,
-    "input_lra": 2.7,
-    "input_thresh": -24.29
+    "input_lra": 2.6,
+    "input_thresh": -24.33
    }
   },
   "dont-open-the-door-ep01.mp4": {
-   "I_LUFS": -14.0,
-   "LRA_LU": 2.9,
-   "TP_dBTP": -1.4,
+   "I_LUFS": -14.1,
+   "LRA_LU": 2.8,
+   "TP_dBTP": -1.5,
    "loudnorm": {
-    "input_i": -14.1,
-    "input_tp": -1.44,
-    "input_lra": 2.7,
-    "input_thresh": -24.31
+    "input_i": -14.11,
+    "input_tp": -1.46,
+    "input_lra": 2.6,
+    "input_thresh": -24.35
    }
   }
  },
@@ -1628,7 +1628,7 @@
   {
    "beat": "B17",
    "speaker": "BRODY",
-   "speech_band_db_median": 26.0,
+   "speech_band_db_median": 29.1,
    "speech_band_db_worst100ms": -1.3,
    "music_under_voice_db": 20.1,
    "sii_mix": 0.917,
@@ -1645,16 +1645,16 @@
   {
    "beat": "B18",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 28.6,
-   "speech_band_db_worst100ms": 6.0,
+   "speech_band_db_median": 29.2,
+   "speech_band_db_worst100ms": 12.9,
    "music_under_voice_db": 26.0,
-   "sii_mix": 0.997,
+   "sii_mix": 0.999,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.003,
+   "sii_loss": 0.001,
    "sii_ok": true,
    "heard_voice": "AND UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART",
    "match_voice": 1.0,
-   "heard_mix": "THEN UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART",
+   "heard_mix": "AND UNDER THE DOOR TWO SHADOWS WAY TOO FAR APART",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1781,16 +1781,16 @@
   {
    "beat": "B28",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 14.3,
-   "speech_band_db_worst100ms": -4.4,
+   "speech_band_db_median": 15.7,
+   "speech_band_db_worst100ms": -0.4,
    "music_under_voice_db": 19.4,
-   "sii_mix": 0.924,
+   "sii_mix": 0.936,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.076,
+   "sii_loss": 0.064,
    "sii_ok": true,
    "heard_voice": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
    "match_voice": 1.0,
-   "heard_mix": "YES OF COURSE BRODIE'S ALREADY TURNING THE KNOB SAID",
+   "heard_mix": "WELL OF COURSE BRODIE'S ALREADY TURNING THE KNOB",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1798,12 +1798,12 @@
   {
    "beat": "B30",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 29.6,
-   "speech_band_db_worst100ms": 2.7,
+   "speech_band_db_median": 31.3,
+   "speech_band_db_worst100ms": 6.4,
    "music_under_voice_db": 24.4,
-   "sii_mix": 0.989,
+   "sii_mix": 0.993,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.011,
+   "sii_loss": 0.007,
    "sii_ok": true,
    "heard_voice": "HE HIT ONE THOUSAND LIKES FOR PART TWO BEFORE BRODIE OPENS THAT DOOR",
    "match_voice": 1.0,
@@ -1842,6 +1842,13 @@
     "at_s": 0.0
    },
    {
+    "cue": "heartbeat (one per second)",
+    "t": 55.9,
+    "audible_db": 19.4,
+    "band_hz": 80,
+    "at_s": 0.36
+   },
+   {
     "cue": "tape crinkle",
     "t": 4.495,
     "audible_db": 19.9,
@@ -1868,13 +1875,6 @@
     "audible_db": 21.1,
     "band_hz": 63,
     "at_s": 0.09
-   },
-   {
-    "cue": "soft pulse",
-    "t": 3.95,
-    "audible_db": 21.3,
-    "band_hz": 63,
-    "at_s": 0.07
    }
   ]
  },

@@ -748,22 +748,24 @@ def light_switch():
 
 
 def heartbeat(rng, gap):
-    """One 'lub-dub', heard through the chest: low thumps (saturated), plus a 120-500 Hz chest 'thud' layer, because a
-    phone speaker plays nothing of the sub (final QA: the heartbeats were inaudible on phones)."""
+    """One 'lub-dub', heard through the chest: low thumps (saturated), plus a CLEAN 180-260 Hz 'thud' layer (damped
+    sines, soft attack: no noise, no clipping), because a phone speaker plays nothing of the sub. (A saturated noise
+    burst here sounded like the speaker breaking up at the end of the video; the creator heard it.)"""
     def thump(f, d, dur):
         m = n_(dur)
         tt = t_(m)
         return np.sin(2 * np.pi * np.cumsum(f * (1 + 0.15 * np.exp(-tt / 0.02))) / SR) * env_ad(m, 0.005, d)
 
-    def skin(d, dur, band):
-        m = n_(dur)
-        return minphase(rng.standard_normal(m) * env_ad(m, 0.004, d), bp(*band))
     x = lay((0, thump(52, .08, .4), 1.0), (0, thump(34, .1, .4), 0.5), (0, thump(105, .045, .3), 0.35),
             (gap, thump(64, .06, .3), 0.72), (gap, thump(128, .035, .2), 0.29))
     low = minphase(np.tanh(2.2 * norm(x)), lp(420, 2))
-    mid = lay((0, norm(thump(172, .05, .25)), 0.8), (0, norm(skin(.035, .2, (120, 480))), 1.0),
-              (gap, norm(thump(205, .04, .2)), 0.6), (gap, norm(skin(.026, .15, (140, 520))), 0.75))
-    return lay((0, norm(low), 1.0), (0, norm(minphase(saturate(mid, 4.0), lp(900, 2))), 1.8))
+    def soft(f, d, dur):  # a damped sine with a 7 ms raised-cosine attack: a round thump, no click
+        m = n_(dur)
+        tt = t_(m)
+        return np.sin(2 * np.pi * f * tt) * np.exp(-tt / d) * (0.5 - 0.5 * np.cos(np.pi * np.clip(tt / 0.007, 0, 1)))
+    mid = lay((0, norm(soft(190, .045, .3)), 1.0), (0, norm(soft(255, .03, .25)), 0.45),
+              (gap, norm(soft(215, .035, .25)), 0.75), (gap, norm(soft(290, .022, .2)), 0.3))
+    return lay((0, norm(low), 1.0), (0, norm(mid), 1.4))
 
 
 def record_scratch(source):
@@ -1010,8 +1012,9 @@ def deep_boom():
     1 s and has died away before the first slow heartbeat (B29: 'then silence except one slow heartbeat')."""
     rng = seeded('boom')
     m = n_(0.5)
-    return lay((0, sub_thump(72, 30, 0.45, 0.42, 1.8, drive=2.5, attack=0.004), 1.0),
-               (0, norm(minphase(rng.standard_normal(m) * env_ad(m, 0.002, 0.1), lp(400))), 0.35))
+    # (gently driven and low-passed: at drive 2.5 its odd harmonics made a buzzy ~300 Hz band for ~2 s under the CTA)
+    boom = minphase(sub_thump(72, 30, 0.45, 0.42, 1.8, drive=1.3, attack=0.004), lp(160, 2))
+    return lay((0, norm(boom), 1.0), (0, norm(minphase(rng.standard_normal(m) * env_ad(m, 0.002, 0.1), lp(400))), 0.35))
 
 
 # ============================================================================ the mixer
