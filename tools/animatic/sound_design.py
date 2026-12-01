@@ -337,39 +337,55 @@ BRASS_KNOB = [(760, .02, 1.0), (1230, .016, .8), (1880, .012, .6), (2650, .009, 
               (215, .03, .3), (330, .025, .25)]  # front-door knob + latch spindle, coupled to the door
 CLOSET_KNOB = [(620, .025, 1.0), (1010, .02, .8), (1540, .015, .6), (2300, .01, .4), (3100, .008, .25), (180, .035, .3)]
 BOARD = [(235, .035, 1.0), (512, .028, .8), (905, .02, .55), (1440, .014, .35), (2100, .01, .2)]  # a floorboard
+THOCK = [(150, .11, .8), (196, .10, 1.0), (248, .085, .95), (312, .07, .8), (395, .055, .6), (505, .04, .45)]  # front door panel
+CTHOCK = [(168, .1, .9), (224, .09, 1.0), (292, .075, .95), (372, .06, .8), (470, .045, .6), (600, .035, .45)]  # closet panel
 
 
 # ============================================================================ the sounds
+def saturate(x, drive):
+    """Soft clip (tanh) of a peak-normalised sound: a lower crest factor, so more of its energy fits under the same peak.
+    This is what lets a short wooden hit carry on a phone speaker, which plays nothing below ~200 Hz."""
+    x = norm(x)
+    return np.tanh(drive * x) / np.tanh(drive)
+
+
+def thock(rng, modes, scale, tau):
+    """The low-mid plate modes of a door panel ('thock'), decays scaled by `scale`."""
+    return norm(modal([(f, d * scale, a) for f, d, a in modes], 0.8, tau=tau, rng=rng, jitter=(0.02, 0.08, 1.0)))
+
+
 def door_knock(seed, sub=True):
-    """One knuckle knock on the hollow front door: knuckle contact + door modes + latch rattle (+ sub thump)."""
+    """One knuckle knock on the hollow front door: knuckle contact + door modes + the panel's low-mid 'thock' + latch
+    rattle, softly saturated (it must read on a phone speaker, final QA), plus a sub thump for full-range playback."""
     rng = seeded(seed)
     body = modal(DOOR, 0.7, tau=1.0e-3, rng=rng, jitter=(0.015, 0.08, 1.0))
     body = lay((0, body, 1.0), (0, modal(dense_modes(rng, 450, 5000, 28, 0.12), 0.2, tau=1.0e-3), 1.0))
-    parts = [(0, norm(body), 1.0), (0, norm(click(rng, 0.0025, (900, 6000))), 0.22)]
+    mid = lay((0, norm(body), 1.0), (0, thock(rng, THOCK, 2.0, 0.9e-3), 1.4), (0, norm(click(rng, 0.0025, (900, 6000))), 0.82))
     for dt in rng.uniform(0.004, 0.016, 2):  # the latch rattles in its strike plate
-        parts.append((dt, norm(modal([(2800, .006, 1), (4400, .004, .7), (6100, .003, .4)], 0.04, tau=1.5e-4, rng=rng, jitter=(.05, .1, 1))), 0.035))
+        mid = lay((0, mid, 1.0), (dt, norm(modal([(2800, .006, 1), (4400, .004, .7), (6100, .003, .4)], 0.04, tau=1.5e-4, rng=rng, jitter=(.05, .1, 1))), 0.06))
+    parts = [(0, saturate(mid, 3.5), 1.0)]
     if sub:
-        parts.append((0, sub_thump(60, 44, 0.04, 0.12, 0.7), 0.75))
+        parts.append((0, sub_thump(60, 44, 0.04, 0.12, 0.7, drive=2.4), 0.7))
     return lay(*parts)
 
 
 def closet_knock():
     """THE closet knock: a hard fist-knuckle on the thin slatted closet door, close and dry: harder contact, the
-    door's modes, every loose slat chattering in its frame, and a sub drop ringing about 1 s."""
+    door's modes and low-mid 'thock', every loose slat chattering in its frame (softly saturated so all of it carries
+    on a phone speaker), and a sub drop ringing about 1 s."""
     rng = seeded('closet-knock')
     body = modal(CLOSET, 0.8, tau=0.65e-3, rng=rng, jitter=(0.01, 0.05, 0.5))
     body = lay((0, body, 1.0), (0, modal(dense_modes(rng, 500, 7000, 36, 0.16), 0.2, tau=0.65e-3), 1.0))
-    parts = [(0, norm(body), 1.0), (0, norm(click(rng, 0.003, (800, 8000))), 0.4)]
+    parts = [(0, norm(body), 1.0), (0, norm(click(rng, 0.003, (800, 8000))), 1.1), (0, thock(rng, CTHOCK, 2.0, 0.6e-3), 1.6)]
     for _ in range(11):  # slats: small wooden bars (modes 1 : 2.76 : 5.40) rattling, decaying over ~0.4 s
         fs = rng.uniform(650, 2300)
         modes = [(fs, .022, 1.0), (fs * 2.76, .011, .45), (fs * 5.40, .006, .2)]
         t, a, period = rng.uniform(0.0015, 0.009), rng.uniform(0.5, 1.0), rng.uniform(0.021, 0.042)
         while a > 0.04:
-            parts.append((t, norm(modal(modes, 0.12, tau=2.5e-4, rng=rng, jitter=(.004, .1, 1))), 0.11 * a))
+            parts.append((t, norm(modal(modes, 0.12, tau=2.5e-4, rng=rng, jitter=(.004, .1, 1))), 0.3 * a))
             t += period * rng.uniform(0.8, 1.2)
             a *= np.exp(-period / 0.09) * rng.lognormal(0, 0.25)
-    parts.append((0, sub_thump(66, 36, 0.3, 0.42, 1.6, drive=2.2, attack=0.004), 0.95))
-    return lay(*parts)
+    return lay((0, saturate(lay(*parts), 3.5), 1.0), (0, sub_thump(66, 36, 0.3, 0.42, 1.6, drive=2.8, attack=0.004), 1.0))
 
 
 def footstep(rng):
@@ -732,14 +748,22 @@ def light_switch():
 
 
 def heartbeat(rng, gap):
-    """One 'lub-dub', heard through the chest: low thumps, saturated so a phone speaker still carries them."""
+    """One 'lub-dub', heard through the chest: low thumps (saturated), plus a 120-500 Hz chest 'thud' layer, because a
+    phone speaker plays nothing of the sub (final QA: the heartbeats were inaudible on phones)."""
     def thump(f, d, dur):
         m = n_(dur)
         tt = t_(m)
         return np.sin(2 * np.pi * np.cumsum(f * (1 + 0.15 * np.exp(-tt / 0.02))) / SR) * env_ad(m, 0.005, d)
+
+    def skin(d, dur, band):
+        m = n_(dur)
+        return minphase(rng.standard_normal(m) * env_ad(m, 0.004, d), bp(*band))
     x = lay((0, thump(52, .08, .4), 1.0), (0, thump(34, .1, .4), 0.5), (0, thump(105, .045, .3), 0.35),
             (gap, thump(64, .06, .3), 0.72), (gap, thump(128, .035, .2), 0.29))
-    return minphase(np.tanh(2.2 * norm(x)), lp(420, 2))
+    low = minphase(np.tanh(2.2 * norm(x)), lp(420, 2))
+    mid = lay((0, norm(thump(172, .05, .25)), 0.8), (0, norm(skin(.035, .2, (120, 480))), 1.0),
+              (gap, norm(thump(205, .04, .2)), 0.6), (gap, norm(skin(.026, .15, (140, 520))), 0.75))
+    return lay((0, norm(low), 1.0), (0, norm(minphase(saturate(mid, 4.0), lp(900, 2))), 1.8))
 
 
 def record_scratch(source):
@@ -1283,11 +1307,12 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
 
     # ------------------------------------------------ the signature knock (the series' sound logo): three knock files,
     # the same ones every time (SCRIPT.md 6: 'the same knock file'); the hook's first two without the sub, ducked
+    # (the knock is saturated, so it is ~7 dB louder than its peak suggests: the hook's two sit 17 dB under the narrator's peak)
     K = [door_knock(f'signature-knock-{i}', sub=False) for i in range(3)]
     KS = [door_knock(f'signature-knock-{i}', sub=True) for i in range(3)]
     full = -4.5  # signature knocks peak about -3 dBFS after the master gain (SCRIPT.md 6, mix targets)
-    ev('knock-1', 'fx', K[0], peak=narr_peak_b01 - 10, duck=6, room=('room', -17), note='signature knock 1, no sub, sidechain-ducked ~10 dB under the narrator')
-    ev('knock-2', 'fx', K[1], peak=narr_peak_b01 - 10, duck=6, room=('room', -17), note='signature knock 2, no sub, sidechain-ducked ~10 dB under the narrator')
+    ev('knock-1', 'fx', K[0], peak=narr_peak_b01 - 17, duck=6, room=('room', -17), note='signature knock 1, no sub, sidechain-ducked ~10 dB under the narrator')
+    ev('knock-2', 'fx', K[1], peak=narr_peak_b01 - 17, duck=6, room=('room', -17), note='signature knock 2, no sub, sidechain-ducked ~10 dB under the narrator')
     ev('knock-3', 'fx', KS[2], peak=full, room=('room', -11), duck=6, duck_after=0.04,
        note='the late third knock, full level with the sub, on the cut; its tail ducks under B02')
     for eid, k in (('knock-4', 0), ('knock-5', 1), ('knock-6', 2), ('knock-7', 0), ('knock-8', 1)):
@@ -1353,7 +1378,7 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
     for k in (1, 2):
         ev(f'flap-up-{k}', 'fx', flap_squeak(f'flap-up-{k}'), peak=-19, room=('room', -14), duck=6, duck_after=0.04,
            note='mail-slot squeak as the flap lifts; the latch tick and the start of the squeal full, the rest ducked under the door voice')
-        ev(f'flap-down-{k}', 'fx', flap_clack(f'flap-down-{k}'), peak=-8, room=('room', -13), note='metal CLACK as the flap drops, with ring')
+        ev(f'flap-down-{k}', 'fx', flap_clack(f'flap-down-{k}'), peak=-11, room=('room', -13), note='metal CLACK as the flap drops, with ring')
     b15 = min(t0 for b, t0, _, _ in lines if b['id'] == 'B15')  # B15: 'No SFX'; Brody's 'Bro' starts on the line start
     ev('bwomp', 'fx', bwomp(max(0.08, b15 - EV['bwomp'] + 0.01)), peak=-15, duck=18, duck_env=mx.fast_duck,
        note="tiny comedic 'bwop' after 'outside', on Milo's look; short, so it is over by B15's line start (B15: 'No SFX')")
@@ -1378,19 +1403,24 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
     ev('freeze', 'fx', string_screech(), name='freeze (string screech)', peak=-11.5, room=('big', -8), note='freeze stinger: sharp string screech')
 
     # ------------------------------------------------ heartbeat (fx): slow then louder (B17-B18), pounding (B28), one slow beat per second on the freeze
-    def heartbeats(t0, t1, bpm0, bpm1, level0, level1, seed, name, anchor, note):
+    def heartbeats(t0, t1, bpm0, bpm1, level0, level1, seed, name, anchor, note, cut=True):
+        """Beats from t0 while t < t1; cut=True hard-cuts every beat at t1. Returns the time the next beat would fall."""
         rng = seeded(seed)
         t = t0
         while t < t1 - 0.05:
             p = (t - t0) / max(1e-6, t1 - t0)
             per = 60 / (bpm0 + (bpm1 - bpm0) * p)
             x = heartbeat(rng, 0.36 * per * rng.uniform(0.95, 1.05))
-            mx.place('fx', t, x, name, peak=level0 + (level1 - level0) * p + rng.normal(0, 0.5), duck=3, end=t1, fade_out=0.003, anchor=anchor, note=note)
+            mx.place('fx', t, x, name, peak=level0 + (level1 - level0) * p + rng.normal(0, 0.5), duck=3, end=t1 if cut else None,
+                     fade_out=0.003, anchor=anchor, note=note)
             t += per
+        return t
     t_hb = EV['record-scratch'] + 0.35
-    heartbeats(t_hb, start('B18'), 70, 74, -23, -21, 'hb-1', 'heartbeat (slow)', 'event record-scratch + 0.35 -> beat B18 start',
-               "B17: after the scratch a low heartbeat starts")
-    heartbeats(start('B18'), EV['knock-7'], 76, 86, -18, -16, 'hb-2', 'heartbeat (louder)', 'beat B18 start -> event knock-7 (cut)',
+    # B17 -> B18 is ONE heartbeat that steps up: the louder run starts on the next beat in phase, so the rhythm never
+    # stumbles across the S13 -> S14a cut (final QA: a lub 0.25 s after a dub there)
+    t_b18 = heartbeats(t_hb, start('B18'), 70, 74, -23, -21, 'hb-1', 'heartbeat (slow)', 'event record-scratch + 0.35 -> beat B18 start',
+                       "B17: after the scratch a low heartbeat starts", cut=False)
+    heartbeats(t_b18, EV['knock-7'], 76, 86, -18, -16, 'hb-2', 'heartbeat (louder)', 'the next B17 beat after beat B18 start -> event knock-7 (cut)',
                'B18: heartbeat louder; cut completely at knock-7')
     heartbeats(start('B28'), EV['freeze'], 128, 136, -14, -12, 'hb-3', 'heartbeat (pounding)', 'beat B28 start -> event freeze (cut)',
                "B28: Milo's heartbeat pounding")
