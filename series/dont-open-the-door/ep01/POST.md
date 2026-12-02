@@ -101,7 +101,14 @@ Now count the knocks... who let it in?
 
 ## 4. Cover and thumbnail
 
-**TikTok cover:**
+**Ready-made cover (use this first): `thumbnail/part1-thumbnail.jpg`** (1080x1920, 0.73 MB).
+- It's a fresh local 3D render of S20's last frame: Brody's orange-banded hand on the closet knob, Milo kneeling behind him, and the brass glint between the slats with the video's red ring.
+- Text: **DON'T** (red) / **OPEN IT** (white) / a yellow **PART 1** badge. It's not AI-generated.
+- It's checked for the TikTok 3:4 profile-grid crop, the Shorts title bar and 120 px feed size (`thumbnail/part1-thumbnail-previews.png`).
+- Upload it as the TikTok cover, and as the YouTube Shorts custom thumbnail where your app offers one. Otherwise use the frame-picker fallbacks below.
+- The four concepts that were scored are in `thumbnail/candidates-sheet.jpg`. Rebuild with `thumbnail/make_thumbnail.py`.
+
+**TikTok cover (if you can't upload the image above):**
 - **Best: upload a clean S14 still** exported from the V1 track with the captions, the top label and the corner tally off (two foot shadows, way too far apart, in the light under the door), if your app lets you upload a cover image.
 - **Overlay text** (added in TikTok's cover editor on the clean still, inside the safe zone, between y 700 and 1300):
   - Line 1: **IT KNOCKS 3 TIMES** (white with a black stroke, "3" in red).
