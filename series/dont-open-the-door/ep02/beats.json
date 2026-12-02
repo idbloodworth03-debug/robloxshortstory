@@ -53,33 +53,33 @@
       "emotion": "Frozen fear. Body: Milo flinches on the third knock (shoulders jump, the beam jerks), then goes rigid",
       "action": "Cut on the late third knock: Milo at the open closet, lit from below by his own flashlight, flinches and freezes, the beam trembling.",
       "location": "Hallway, at the open closet",
-      "camera": "S02: close-up on face and shoulders, slow push-in",
+      "camera": "S02: close-up on face and shoulders, static (reaction)",
       "captions": "AND IT SAYS / IT'S MY / TURN (yellow)"
     },
     {
       "id": "B03",
       "start": 3.2,
       "end": 5.6,
-      "narration": "Brody opens the closet. Whatever knocked is gone.",
+      "narration": "Just coats. And a peephole that wasn't there.",
       "shots": [
         "S03"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Knob creak (the same file as Part 1's last shot), slatted door swing and rattle, hangers clink. Room tone only.",
+      "sfx": "VOICE: NARRATOR (Milo). A brass tick as the glint shuts; the latch click; knob creak (the same file as Part 1's last shot); slatted door swing and rattle; hangers clink. Room tone only.",
       "music": "Drone low.",
-      "onscreen_text": "Corner clock '3:01 AM' (white). Captions: BRODY OPENS / THE CLOSET / WHATEVER / KNOCKED / IS GONE (red)",
+      "onscreen_text": "Corner clock '3:01 AM' (white). Captions: JUST COATS / AND A PEEPHOLE / THAT / WASN'T THERE (red)",
       "emphasis": [
-        "gone"
+        "there"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
       "part": "SETUP + RULE",
       "whisper": false,
       "freeze": false,
-      "emotion": "Uneasy relief. Body: Brody flings the door wide with a big ta-da arm; Milo, kneeling behind, lowers his reaching hand",
-      "action": "Exactly where Part 1 froze: Brody's hand (orange wristband) finishes turning the closet knob and swings the slatted door wide. Milo's beam finds three coats on hangers and nothing else: Milo's charcoal parka, Brody's orange puffer, and at the back an old brown wool coat that isn't theirs (never mentioned). The torn rule-eight strip still lies on the floor by the closet.",
-      "location": "Hallway, closet door",
-      "camera": "S03: medium-wide down the hallway from behind, static",
-      "captions": "BRODY OPENS / THE CLOSET / WHATEVER / KNOCKED / IS GONE (red)"
+      "emotion": "Uneasy, then a new chill. Body: Brody flings the door wide with a big ta-da arm; Milo, kneeling behind, lowers his reaching hand, then leans in after his beam",
+      "action": "Opens on Part 1's freeze, glint and all: the brass glint high between the slats blinks shut (Part 1's 3-frame dip) and never comes back. The latch gives; Brody (orange wristband on the knob) swings the slatted door wide. Milo's beam sweeps three coats on hangers (Milo's charcoal parka, Brody's orange puffer, and at the back an old brown wool coat that isn't theirs, never mentioned) and settles on a small brass peephole in a ring of cracked plaster in the back wall, lit so it reads on a phone. The torn rule-eight strip lies front-up on the floor by the closet.",
+      "location": "Hallway, into the closet",
+      "camera": "S03: medium from behind Milo's shoulder; a slow push-in toward the back wall once the door is open",
+      "captions": "JUST COATS / AND A PEEPHOLE / THAT / WASN'T THERE (red)"
     },
     {
       "id": "B04",
@@ -91,9 +91,9 @@
       ],
       "sfx": "VOICE: NARRATOR (Milo). Soft beam whoosh, paper flutter. One low piano note on 'Don't answer'.",
       "music": "A slow soft pulse starts.",
-      "onscreen_text": "PAUSE-BAIT: the full rules overlay (the same note as Part 1: rule 8 still torn, signed '- H.' top-right) held from this beat's start to the end of the next one (about 4.5 s), inside y 260-1250. Red circle around rule 4 over 0.4 s from 'Rule four'. Hidden for pausers: rule 1, which Brody broke ten seconds ago by opening a door after 3 AM. Captions: RULE 4 (red) / HEAR YOUR / OWN VOICE? / DON'T ANSWER (red). Centered at y about 1360 while the rules overlay is up.",
+      "onscreen_text": "PAUSE-BAIT: the full rules overlay (the same note as Part 1: rule 8 still torn, signed '- H.' top-right) held from this beat's start to the end of the next one (about 4.5 s), inside y 260-1250. Red circle around rule 4 over 0.4 s from 'Rule four'. Hidden for pausers: rule 2 ('IF IT KNOCKS 3 TIMES, NEVER ANSWER'), which Brody is about to break again when the back wall knocks three times. Captions: RULE 4 / HEAR YOUR / OWN VOICE? (red) / DON'T ANSWER (red). Centered at y about 1360 while the rules overlay is up.",
       "emphasis": [
-        "four",
+        "voice",
         "answer"
       ],
       "voice": "NARRATOR",
@@ -102,10 +102,10 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Ominous (insert)",
-      "action": "Milo's beam swings off the closet and lands on the fridge note across the room. The handwritten rules overlay tracks onto the blank paper; a red marker circle draws around rule 4 on 'Rule four'.",
+      "action": "The beam swings off the closet; cut to the fridge note across the room under it. The handwritten rules overlay tracks onto the blank paper; a red marker circle draws around rule 4 on 'Rule four'.",
       "location": "Kitchen corner: the fridge note",
-      "camera": "S04: insert-style close-up from the hallway's angle, static",
-      "captions": "RULE 4 (red) / HEAR YOUR / OWN VOICE? / DON'T ANSWER (red). Centered at y about 1360 while the rules overlay is up."
+      "camera": "S04: cheated insert, static (the note and the closet are never in one wide)",
+      "captions": "RULE 4 / HEAR YOUR / OWN VOICE? (red) / DON'T ANSWER (red). Centered at y about 1360 while the rules overlay is up."
     },
     {
       "id": "B05",
@@ -136,13 +136,13 @@
       "id": "B06",
       "start": 10.1,
       "end": 12.2,
-      "narration": "Brody's checking the coats for his driver.",
+      "narration": "My roommate's frisking coats for his driver.",
       "shots": [
         "S05"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Hangers clacking, coat rustle; a cartoon 'boing' right after 'driver'.",
+      "sfx": "VOICE: NARRATOR (Milo). Pat-pat-pat on each coat, hangers clacking; a cartoon 'boing' right after 'driver'.",
       "music": "Hard switch to the goofy bouncy beat for this beat and the next only.",
-      "onscreen_text": "Name tag with an arrow to Brody: 'BRODY - SURVIVAL SKILLS: -1'. Captions: BRODY'S / CHECKING / THE COATS / FOR HIS / DRIVER (green)",
+      "onscreen_text": "Name tag with an arrow to Brody: 'BRODY - SURVIVAL SKILLS: -1'. Captions: MY ROOMMATE'S / FRISKING COATS / FOR HIS / DRIVER (green)",
       "emphasis": [
         "driver"
       ],
@@ -151,11 +151,11 @@
       "part": "FRIEND + PLAN",
       "whisper": false,
       "freeze": false,
-      "emotion": "Dry comedy. Body: Brody shoulder-deep in the coats, rummaging with both arms, hips wiggling",
-      "action": "Brody, barefoot (his slides flew off in Part 1), digs through the hanging coats like a man hunting for his keys, shoving sleeves aside, peeking behind the brown coat.",
+      "emotion": "Dry comedy. Body: Brody pats down each hanging coat like a security guard, checking every pocket",
+      "action": "Brody, barefoot (his slides flew off in Part 1), frisks the coats one by one, arms out, patting them down and peeking into pockets, even the old brown one.",
       "location": "Closet doorway",
-      "camera": "S05: medium from the hallway at an angle, static",
-      "captions": "BRODY'S / CHECKING / THE COATS / FOR HIS / DRIVER (green)"
+      "camera": "S05: medium from the hallway at an angle, static (comedy)",
+      "captions": "MY ROOMMATE'S / FRISKING COATS / FOR HIS / DRIVER (green)"
     },
     {
       "id": "B07",
@@ -167,7 +167,7 @@
       ],
       "sfx": "VOICE: BRODY. A small 'ka-ching' right after 'percent'. Then the goofy beat stops dead into silence.",
       "music": "Goofy beat, stops dead at the end of the line.",
-      "onscreen_text": "(none) Captions: SIR? / I TIPPED YOU / 20%! (all green)",
+      "onscreen_text": "Corner pop 'NOPE.' (small). Captions: SIR? / I TIPPED YOU / 20%! (all green)",
       "emphasis": [
         "percent"
       ],
@@ -192,7 +192,7 @@
       ],
       "sfx": "NO VOICE. NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera: KNOCK (+0.15) ... KNOCK (+0.70) ...... KNOCK (+1.80, a beat late); the same knock files as the hook. Heavy, hollow, sub-bass thump, hanger rattle on each.",
       "music": "Total music cut. Room tone only.",
-      "onscreen_text": "Corner clock flips from '3:01' to '3:02 AM' (red) on the tick. Captions: KNOCK. / KNOCK. / KNOCK. (sound captions on each knock; the third bigger, red)",
+      "onscreen_text": "Corner clock flips from '3:01' to '3:02 AM' (red) on the tick. Captions: KNOCK. / KNOCK. / KNOCK. (red sound captions on each knock; the third bigger)",
       "emphasis": [],
       "voice": null,
       "sync_voice": null,
@@ -200,10 +200,10 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Tension. Body: Brody freezes mid-lean, hands still cupped at his mouth",
-      "action": "A breath of silence, then the back wall knocks right behind the camera: the coats jolt toward the lens on each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move.",
+      "action": "A breath of silence, then the back wall knocks right behind the camera: the coats jolt away from the lens on each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move.",
       "location": "Inside the closet",
       "camera": "S07: the back wall's point of view through a gap in the coats, locked off; a small shake on each knock",
-      "captions": "KNOCK. / KNOCK. / KNOCK. (sound captions on each knock; the third bigger, red)"
+      "captions": "KNOCK. / KNOCK. / KNOCK. (red sound captions on each knock; the third bigger)"
     },
     {
       "id": "B09",
@@ -250,7 +250,7 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Helpful, proud. Body: Brody leans back into the coats, one hand cupped, the other waving Milo off behind his back",
-      "action": "Brody answers for Milo like a receptionist. Milo's hand lunges into frame for his sleeve, a second late.",
+      "action": "Brody answers for Milo like a receptionist. Milo's hand lunges into frame for his sleeve and stops short (no contact).",
       "location": "Closet doorway",
       "camera": "S06: the same setup as B07",
       "captions": "HE'S BUSY / BRO! / LEAVE A / MESSAGE! (all green)"
@@ -265,7 +265,7 @@
       ],
       "sfx": "VOICE: NARRATOR (Milo). A wrong-answer buzzer on 'Broken'; the stamp slam.",
       "music": "The string stab resolves into a low drone.",
-      "onscreen_text": "Red stamp 'RULE 4: BROKEN' slams on 'Broken' with a small shake, then shrinks into the corner tally, which ticks to 'RULES BROKEN: 2' (stays to the freeze). Captions: RULE 4 / BROKEN (red) / ON MY / BEHALF",
+      "onscreen_text": "Red stamp 'RULE 4: BROKEN' slams on 'Broken' with a small shake, then flies into the corner tally, which ticks to 'RULES BROKEN: 2' (stays to the freeze). Captions: RULE 4 / BROKEN (red) / ON MY / BEHALF",
       "emphasis": [
         "broken"
       ],
@@ -290,7 +290,7 @@
       ],
       "sfx": "VOICE: DOOR-MILO. Milo's own voice again, a touch closer. Coat rustle as Brody leans in.",
       "music": "Sub-bass swell.",
-      "onscreen_text": "Corner pop 'NOPE.' (small). Captions: BRODY. / IT'S ME. / COME CLOSER. (purple italic jitter; BRODY in red)",
+      "onscreen_text": "(none) Captions: BRODY. / IT'S ME. / COME CLOSER. (purple italic jitter; CLOSER in red)",
       "emphasis": [
         "closer"
       ],
@@ -303,19 +303,19 @@
       "action": "The back wall's point of view again: Brody turns back to the coats, tilts his head, and leans in, closer to the lens.",
       "location": "Inside the closet",
       "camera": "S07: the same point of view as the TEST",
-      "captions": "BRODY. / IT'S ME. / COME CLOSER. (purple italic jitter; BRODY in red)"
+      "captions": "BRODY. / IT'S ME. / COME CLOSER. (purple italic jitter; CLOSER in red)"
     },
     {
       "id": "B13",
       "start": 23.0,
       "end": 24.8,
-      "narration": "Wait. Which Milo has my nuggets?",
+      "narration": "Okay. Which Milo has my nuggets?",
       "shots": [
         "S08"
       ],
       "sfx": "VOICE: BRODY. A quick cartoon 'bwip-bwip' with each point; a tiny 'boop' right after 'nuggets'.",
       "music": "The drone drops out for the joke.",
-      "onscreen_text": "(none) Captions: WAIT. / WHICH MILO / HAS MY / NUGGETS? (all green)",
+      "onscreen_text": "(none) Captions: OKAY. / WHICH MILO / HAS MY / NUGGETS? (all green)",
       "emphasis": [
         "nuggets"
       ],
@@ -325,23 +325,24 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Genuinely puzzled. Body: Brody points at the coats, then over his shoulder at Milo, then back at the coats",
-      "action": "Two-shot: Brody does the math with one pointing finger, coats, Milo, coats.",
+      "action": "Two-shot: Brody does the math with one pointing finger, coats, Milo, coats. Snap punch-in on 'nuggets'.",
       "location": "Hallway, at the closet",
-      "camera": "S08: the same two-shot as B11",
-      "captions": "WAIT. / WHICH MILO / HAS MY / NUGGETS? (all green)"
+      "camera": "S08: the same two-shot as B11, snap punch-in to 122% on 'nuggets'",
+      "captions": "OKAY. / WHICH MILO / HAS MY / NUGGETS? (all green)"
     },
     {
       "id": "B14",
       "start": 24.8,
       "end": 26.9,
-      "narration": "Four gray fingers. Right by his head.",
+      "narration": "Three gray fingers. Right by his head.",
       "shots": [
         "S09"
       ],
       "sfx": "VOICE: NARRATOR (Milo). A sharp string sting as the beam lands, then a heartbeat starts.",
       "music": "Heartbeat.",
-      "onscreen_text": "(none) Captions: FOUR / GRAY FINGERS / RIGHT BY / HIS HEAD (red)",
+      "onscreen_text": "(none) Captions: 3 GRAY FINGERS (red) / RIGHT BY / HIS HEAD (red)",
       "emphasis": [
+        "fingers",
         "head"
       ],
       "voice": "NARRATOR",
@@ -350,10 +351,10 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Horror (insert). Body: the back of Brody's beanie at the edge of frame, still turned away, oblivious",
-      "action": "Milo's beam swings up to the inside edge of the closet door frame. Four extra-long gray fingers, one joint too many, are already curled around it at the height of Brody's beanie, perfectly still. They never move while lit.",
+      "action": "Milo's beam swings up to the inside edge of the closet door frame. Three extra-long gray fingers, one joint too many, are already curled around it at the height of Brody's beanie, perfectly still. They never move while lit.",
       "location": "Closet door frame",
       "camera": "S09: close-up on the frame's edge, Brody's beanie at frame left, static; the beam arrives in the first 6 frames",
-      "captions": "FOUR / GRAY FINGERS / RIGHT BY / HIS HEAD (red)"
+      "captions": "3 GRAY FINGERS (red) / RIGHT BY / HIS HEAD (red)"
     },
     {
       "id": "B15",
@@ -365,7 +366,7 @@
       ],
       "sfx": "VOICE: NARRATOR (Milo). A whoosh on the cut, a big door SLAM on 'slam', a long couch-leg scrape on 'couch'.",
       "music": "A low thud, then the drone returns.",
-      "onscreen_text": "(none) Captions: I SLAM IT. / BRODY ADDS / THE COUCH (yellow)",
+      "onscreen_text": "(none) Captions: I SLAM IT. / BRODY ADDS (BRODY in green) / THE COUCH (yellow)",
       "emphasis": [
         "couch"
       ],
@@ -374,23 +375,23 @@
       "part": "ESCALATION",
       "whisper": false,
       "freeze": false,
-      "emotion": "Panicked effort. Body: Milo flat against the shut closet, both palms on it; Brody shoving the couch the last inch with his whole body",
-      "action": "Hard cut to the aftermath (the slam itself is never shown): the closet is shut and the fingers are gone. Milo is pressed against the door; Brody shoves the couch sideways until its back pins the closet shut.",
+      "emotion": "Panicked effort. Body: Milo at the knob edge with both palms high on the slats; Brody shoving the couch the last inch with his whole body",
+      "action": "Hard cut to the aftermath (the slam itself is never shown): the closet is shut and the fingers are gone. Milo stands at the knob edge, both palms high on the slats. Brody has turned the couch lengthwise down the hallway and shoves it the last inch until its back pins the lower half of the door. The torn strip lies front-up by a couch leg (its back is never shown).",
       "location": "Hallway: closet and couch",
       "camera": "S10: wide from the living room into the hallway, static",
-      "captions": "I SLAM IT. / BRODY ADDS / THE COUCH (yellow)"
+      "captions": "I SLAM IT. / BRODY ADDS (BRODY in green) / THE COUCH (yellow)"
     },
     {
       "id": "B16",
       "start": 29.0,
       "end": 30.8,
-      "narration": "And one throw pillow. For safety.",
+      "narration": "And one throw blanket. For safety.",
       "shots": [
         "S10"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Two soft pillow pats; a tiny 'ding' right after 'safety'.",
+      "sfx": "VOICE: NARRATOR (Milo). Two soft pats; a tiny 'ding' right after 'safety'.",
       "music": "Drone low.",
-      "onscreen_text": "(none) Captions: AND ONE / THROW PILLOW / FOR SAFETY (yellow)",
+      "onscreen_text": "(none) Captions: AND 1 / THROW BLANKET / FOR SAFETY (yellow)",
       "emphasis": [
         "safety"
       ],
@@ -399,11 +400,11 @@
       "part": "ESCALATION",
       "whisper": false,
       "freeze": false,
-      "emotion": "Deadpan. Body: Brody sets a throw pillow on the couch back, pats it twice and nods, satisfied",
-      "action": "Snap punch-in: Brody places one gray throw pillow on top of the couch back, against the slats, and pats it.",
+      "emotion": "Deadpan. Body: Brody drapes the gray throw blanket over the couch back like tucking it in, pats it twice and nods",
+      "action": "Snap punch-in: Brody spreads the couch's gray throw blanket over the couch back, against the slats, smooths it, pats it twice.",
       "location": "Hallway: the barricade",
-      "camera": "S10: snap punch-in to 122% on Brody and the pillow",
-      "captions": "AND ONE / THROW PILLOW / FOR SAFETY (yellow)"
+      "camera": "S10: snap punch-in to 122% on Brody and the blanket (comedy, static)",
+      "captions": "AND 1 / THROW BLANKET / FOR SAFETY (yellow)"
     },
     {
       "id": "B17",
@@ -413,22 +414,22 @@
       "shots": [
         "S11"
       ],
-      "sfx": "VOICE: DOOR-MILO. Milo's own voice through the closet door and the couch (extra muffled, but closer).",
+      "sfx": "VOICE: INSIDE-MILO. Milo's own voice from right behind his head: dry, close, centered, no muffle (Part 1's INSIDE treatment).",
       "music": "A faint high tone.",
-      "onscreen_text": "(none) Captions: MOM? / IT'S ME. / OPEN THE DOOR (purple italic jitter; DOOR in red)",
+      "onscreen_text": "(none) Captions: MOM? / IT'S ME. / OPEN THE DOOR (red italic, 90%, no jitter)",
       "emphasis": [
         "door"
       ],
-      "voice": "DOOR-MILO",
+      "voice": "INSIDE-MILO",
       "sync_voice": null,
       "part": "ESCALATION",
       "whisper": false,
       "freeze": false,
-      "emotion": "Sweet, rehearsed (the threat). Body: Milo, sitting on the couch, goes rigid, then slowly turns his head toward the slats behind him",
-      "action": "Milo has sat down on the barricade, his back to the closet. Right behind his head, through the slats, his own voice speaks, sweet and slow.",
+      "emotion": "Sweet, soft, rehearsed (the threat). Body: Milo, sitting on the couch, goes rigid, then slowly turns his head toward the slats behind him",
+      "action": "Milo has sat down on the barricade, his back to the closet. Right behind his head, through the slats, his own voice speaks, close and dry, sweet and slow.",
       "location": "Hallway: the barricade couch",
       "camera": "S11: medium on Milo, the slats filling the background, static",
-      "captions": "MOM? / IT'S ME. / OPEN THE DOOR (purple italic jitter; DOOR in red)"
+      "captions": "MOM? / IT'S ME. / OPEN THE DOOR (red italic, 90%, no jitter)"
     },
     {
       "id": "B18",
@@ -438,7 +439,7 @@
       "shots": [
         "S12"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Under the line, the closet repeats 'Mom? It's me...' quieter and quieter on a loop (a bed that runs until the first ring, then stops dead).",
+      "sfx": "VOICE: NARRATOR (Milo). Under the line, the closet's murmur bed in Milo's voice, quieter and quieter on a loop: first his real goodbye from the front door this evening ('Love you, Mom. Drive safe.'), then 'Mom? It's me...'. It runs until the first ring, then stops dead. Uncaptioned.",
       "music": "Faint high tone.",
       "onscreen_text": "(none) Captions: IT'S / PRACTICING ME / FOR MOM (red)",
       "emphasis": [
@@ -450,7 +451,7 @@
       "whisper": true,
       "freeze": false,
       "emotion": "Cold realization. Body: Milo's hand tightens on his phone; his shoulders rise",
-      "action": "Close-up: Milo grips his phone, its glow under his face. Behind him the closet keeps murmuring the same line, too low to read.",
+      "action": "Close-up: Milo grips his phone, its glow under his face. Behind him the closet murmurs on, too low to read.",
       "location": "Hallway: the barricade couch",
       "camera": "S12: close-up on Milo, static",
       "captions": "IT'S / PRACTICING ME / FOR MOM (red)"
@@ -459,26 +460,26 @@
       "id": "B19",
       "start": 34.35,
       "end": 36.15,
-      "narration": "She'd open the door for me.",
+      "narration": "She's four hours away. Probably fine.",
       "shots": [
         "S12"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). The closet murmur continues under.",
+      "sfx": "VOICE: NARRATOR (Milo). The closet murmur continues under. A tiny low 'bwomp' right after 'fine'.",
       "music": "Faint high tone.",
-      "onscreen_text": "(none) Captions: SHE'D OPEN / THE DOOR / FOR ME (red)",
+      "onscreen_text": "(none) Captions: SHE'S / 4 HOURS AWAY / PROBABLY FINE (yellow)",
       "emphasis": [
-        "me"
+        "fine"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
       "part": "ESCALATION",
-      "whisper": true,
+      "whisper": false,
       "freeze": false,
-      "emotion": "Dread. Body: Milo tips his head down to the phone in his hand",
-      "action": "Same close-up: Milo looks down at his phone.",
+      "emotion": "Rules-lawyering hope, deadpan. Body: Milo gives one small, unconvinced nod to himself",
+      "action": "Same close-up: Milo nods once, as if that settles it. It doesn't.",
       "location": "Hallway: the barricade couch",
       "camera": "S12 (continues)",
-      "captions": "SHE'D OPEN / THE DOOR / FOR ME (red)"
+      "captions": "SHE'S / 4 HOURS AWAY / PROBABLY FINE (yellow)"
     },
     {
       "id": "B20",
@@ -490,20 +491,20 @@
       ],
       "sfx": "VOICE: NARRATOR (Milo). Two screen taps in sync with the thumb. The closet murmur continues under.",
       "music": "Faint high tone.",
-      "onscreen_text": "Call overlay tracked onto the blank screen (made-up UI, no real logos). Corner clock '3:04 AM'. Captions: I CALL MY / REAL MOM (yellow) / IMMEDIATELY",
+      "onscreen_text": "Call overlay tracked onto the blank screen (made-up UI, no real logos). Corner clock '3:04 AM'. Captions: I CALL MY / REAL MOM / IMMEDIATELY (yellow)",
       "emphasis": [
-        "mom"
+        "immediately"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
       "part": "TURN",
-      "whisper": false,
+      "whisper": true,
       "freeze": false,
       "emotion": "Deadpan urgency. Body: Milo's thumb jabs the screen twice",
       "action": "Insert: Milo's thumb taps MOM. The blank screen gets the call overlay: Mom's round contact photo (a still of her figure) and 'MOM - calling...'.",
       "location": "Hallway: the barricade couch",
       "camera": "S13: insert, extreme close-up on the phone, static",
-      "captions": "I CALL MY / REAL MOM (yellow) / IMMEDIATELY"
+      "captions": "I CALL MY / REAL MOM / IMMEDIATELY (yellow)"
     },
     {
       "id": "B21",
@@ -515,7 +516,7 @@
       ],
       "sfx": "NO VOICE. NO VOICE. The closet's murmuring stops dead the instant the first ring starts. Two rings of an original ringback tone (brr-brr ... brr-brr). Otherwise total silence.",
       "music": "None.",
-      "onscreen_text": "(none) Captions: RING... / RING... (small white sound captions)",
+      "onscreen_text": "(none) Captions: RING. / RING. (red sound captions)",
       "emphasis": [],
       "voice": null,
       "sync_voice": null,
@@ -526,19 +527,19 @@
       "action": "Two-shot: the boys side by side on the barricade couch, backs to the slats, the phone on speaker held between them. Nothing else moves.",
       "location": "Hallway: the barricade couch",
       "camera": "S14: medium-wide two-shot from the coat-hook wall, static",
-      "captions": "RING... / RING... (small white sound captions)"
+      "captions": "RING. / RING. (red sound captions)"
     },
     {
       "id": "B22",
       "start": 39.05,
       "end": 40.85,
-      "narration": "Bro. It does a better you.",
+      "narration": "Honestly? It does a better you.",
       "shots": [
         "S15"
       ],
       "sfx": "VOICE: BRODY. A tiny low 'womp' right after 'you'. The ringback goes on under (a third ring).",
       "music": "None.",
-      "onscreen_text": "(none) Captions: BRO. / IT DOES / A BETTER YOU. (all green)",
+      "onscreen_text": "(none) Captions: HONESTLY? / IT DOES A / BETTER YOU. (all green)",
       "emphasis": [
         "you"
       ],
@@ -551,7 +552,7 @@
       "action": "Brody leans close to Milo and whispers his review of the impression.",
       "location": "Hallway: the barricade couch",
       "camera": "S15: medium close-up on Brody, static (no punch-in: the last laugh never gets one)",
-      "captions": "BRO. / IT DOES / A BETTER YOU. (all green)"
+      "captions": "HONESTLY? / IT DOES A / BETTER YOU. (all green)"
     },
     {
       "id": "B23",
@@ -561,34 +562,34 @@
       "shots": [
         "S14"
       ],
-      "sfx": "VOICE: PHONE-MOM + DOOR-MOM (sync layer). A pickup click ends the ringback. Mom's real voice through the phone, plus the same clip from the closet, sample-aligned (see the DOOR-MOM sync layer in the voice cast).",
+      "sfx": "VOICE: PHONE-MOM + INSIDE-MOM (sync layer). A pickup click ends the ringback. Mom's real voice through the phone, plus the same clip from the closet, sample-aligned (the INSIDE-MOM sync layer in the voice cast).",
       "music": "None. Room tone.",
-      "onscreen_text": "Call overlay: 'MOM 0:01', timer running. Captions: SWEETIE? / I DROPPED / YOU OFF / 6 HOURS AGO in phone-blue italic, each chunk doubled directly beneath in purple jitter (the closet saying it too)",
+      "onscreen_text": "Call overlay: 'MOM 0:01', timer running. Captions: SWEETIE? / I DROPPED / YOU OFF / 6 HOURS AGO in phone-blue italic at y 1210, each chunk doubled directly beneath in red italic at 90%, centered at y about 1330, the two boxes not touching (deviation 7)",
       "emphasis": [],
       "voice": "PHONE-MOM",
-      "sync_voice": "DOOR-MOM",
+      "sync_voice": "INSIDE-MOM",
       "part": "CLIFFHANGER",
       "whisper": false,
       "freeze": false,
       "emotion": "Sleepy, warm, puzzled. Body: on 'six hours ago' both boys slowly turn their heads toward the slats behind them",
-      "action": "Two-shot: Mom picks up on speaker. Her voice comes from the phone AND, word for word in perfect sync, from the closet right behind their heads. TELL plant: a 6-10 px brass glint between two slats above their heads for exactly 10 frames, never pointed at.",
+      "action": "Two-shot: Mom picks up on speaker. Her voice comes from the phone AND, word for word in the same second, from the closet right behind their heads. TELL plant: a 6-10 px brass glint between two slats above their heads for exactly 10 frames, never pointed at.",
       "location": "Hallway: the barricade couch",
       "camera": "S14: the same two-shot as B21",
-      "captions": "SWEETIE? / I DROPPED / YOU OFF / 6 HOURS AGO in phone-blue italic, each chunk doubled directly beneath in purple jitter (the closet saying it too)"
+      "captions": "SWEETIE? / I DROPPED / YOU OFF / 6 HOURS AGO in phone-blue italic at y 1210, each chunk doubled directly beneath in red italic at 90%, centered at y about 1330, the two boxes not touching (deviation 7)"
     },
     {
       "id": "B24",
       "start": 43.45,
       "end": 45.85,
-      "narration": "Behind me, the closet says it with her.",
+      "narration": "Word for word. Same second. From our closet.",
       "shots": [
         "S16"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Room tone under the line. On 'her' EVERYTHING cuts dead: room tone, drone, all of it.",
-      "music": "A thin rising tone hard-stops on 'her'.",
-      "onscreen_text": "Call overlay timer keeps running. Captions: BEHIND ME / THE CLOSET / SAYS IT / WITH HER (red)",
+      "sfx": "VOICE: NARRATOR (Milo). Room tone under the line. On 'closet' EVERYTHING cuts dead: room tone, drone, all of it.",
+      "music": "A thin rising tone hard-stops on 'closet'.",
+      "onscreen_text": "Call overlay timer keeps running. Captions: WORD FOR WORD / SAME SECOND / FROM OUR / CLOSET (red)",
       "emphasis": [
-        "her"
+        "closet"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
@@ -599,7 +600,7 @@
       "action": "Close-up: Milo, phone held out, frozen mid-turn, the slats right behind him.",
       "location": "Hallway: the barricade couch",
       "camera": "S16: close-up, the slats behind him, static",
-      "captions": "BEHIND ME / THE CLOSET / SAYS IT / WITH HER (red)"
+      "captions": "WORD FOR WORD / SAME SECOND / FROM OUR / CLOSET (red)"
     },
     {
       "id": "B25",
@@ -611,7 +612,7 @@
       ],
       "sfx": "NO VOICE. NO VOICE. 1.0 s of total digital silence. Then, through the phone speaker (band-limited, a little distorted): KNOCK (+1.00) ... KNOCK (+1.55) ...... KNOCK (+2.65, late). The third overloads the tiny speaker with a crackle and gets a deep sub hit in the mix: the loudest sound in the video.",
       "music": "None.",
-      "onscreen_text": "Knock counter (three empty rings) appears top-center at +1.0 s and fills one dot per knock; the third fills red, then the counter disappears. Captions: KNOCK. / KNOCK. / KNOCK. (the third bigger, red)",
+      "onscreen_text": "Knock counter (three empty rings) appears top-center at +1.0 s and fills one dot per knock; the third fills red, then the counter disappears. Captions: KNOCK. / KNOCK. / KNOCK. (red sound captions; the third the biggest in the video, held to the end of the beat)",
       "emphasis": [],
       "voice": null,
       "sync_voice": null,
@@ -622,19 +623,19 @@
       "action": "Extreme close-up on the phone in Milo's hand, the call timer ticking. One second of total stillness. Then the knocks come through the phone's speaker, and the phone jolts in his hand on the third.",
       "location": "Hallway: the barricade couch",
       "camera": "S17: extreme close-up on the phone, static; a hard shake on the third knock",
-      "captions": "KNOCK. / KNOCK. / KNOCK. (the third bigger, red)"
+      "captions": "KNOCK. / KNOCK. / KNOCK. (red sound captions; the third the biggest in the video, held to the end of the beat)"
     },
     {
       "id": "B26",
       "start": 48.75,
       "end": 50.65,
-      "narration": "Hold on, sweetie. Someone's at my door.",
+      "narration": "Hold on. Someone's at my door.",
       "shots": [
         "S14"
       ],
       "sfx": "VOICE: PHONE-MOM. A sleepy breath out before 'Hold on'; bedsheets rustle through the phone. The closet does NOT say this one.",
       "music": "None.",
-      "onscreen_text": "Call overlay timer running. Captions: HOLD ON / SWEETIE / SOMEONE'S / AT MY DOOR (phone-blue italic, DOOR in red; no purple double)",
+      "onscreen_text": "Call overlay timer running. Captions: HOLD ON. / SOMEONE'S / AT MY DOOR (phone-blue italic, DOOR in red; no double)",
       "emphasis": [
         "door"
       ],
@@ -644,35 +645,35 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Sleepy, unbothered. Body: both boys lean in toward the phone and freeze",
-      "action": "Two-shot: both boys stare at the phone between them. Rewatch plant: the throw pillow is now on the floor in front of the couch (it was on the couch back). Never pointed at.",
+      "action": "Two-shot: both boys stare at the phone between them. Rewatch plant: the throw blanket now lies on the floor in front of the couch (it was over the couch back). Never pointed at.",
       "location": "Hallway: the barricade couch",
       "camera": "S14: the same two-shot",
-      "captions": "HOLD ON / SWEETIE / SOMEONE'S / AT MY DOOR (phone-blue italic, DOOR in red; no purple double)"
+      "captions": "HOLD ON. / SOMEONE'S / AT MY DOOR (phone-blue italic, DOOR in red; no double)"
     },
     {
       "id": "B27",
       "start": 50.65,
       "end": 52.55,
-      "narration": "This time, our closet stays silent.",
+      "narration": "And it'll sound exactly like me.",
       "shots": [
         "S16"
       ],
       "sfx": "VOICE: NARRATOR (Milo). Through the phone: Mom's slippers shuffling away, fading. The fridge hum quietly fades back in for the first time this episode (never explained).",
       "music": "A thin high tone creeps in.",
-      "onscreen_text": "Call overlay timer running. Captions: THIS TIME / OUR CLOSET / STAYS / SILENT (red)",
+      "onscreen_text": "Call overlay timer running. Captions: AND IT'LL / SOUND EXACTLY / LIKE ME (red)",
       "emphasis": [
-        "silent"
+        "me"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
       "part": "CLIFFHANGER",
       "whisper": true,
       "freeze": false,
-      "emotion": "Dread. Body: Milo stares back at the dark slats; his phone hand trembles",
-      "action": "Close-up: Milo holding the phone out (call screen 'MOM 0:11'), the slats behind him dark and still. No glint anywhere. A very slow push-in that carries into the freeze.",
+      "emotion": "Dread, one second too late. Body: Milo snaps the phone up in front of his mouth, speakerphone-style, chest drawn in to shout her name",
+      "action": "Close-up: Milo whips the phone up in front of his mouth, screen toward us (call screen 'MOM 0:11'), drawing breath to shout her name. The slats behind him are dark and still. No glint anywhere.",
       "location": "Hallway: the barricade couch",
-      "camera": "S16: very slow push-in",
-      "captions": "THIS TIME / OUR CLOSET / STAYS / SILENT (red)"
+      "camera": "S16: static, pitched about 1.7 degrees (the final shot)",
+      "captions": "AND IT'LL / SOUND EXACTLY / LIKE ME (red)"
     },
     {
       "id": "B28",
@@ -684,7 +685,7 @@
       ],
       "sfx": "NO VOICE. FREEZE STINGER: a sharp string screech plus a deep boom, then silence except one slow heartbeat.",
       "music": "Stinger only.",
-      "onscreen_text": "Red flash (2-4 frames at 60%), settling to a 15-20% red tint plus vignette. On this frame the CTA card '1K LIKES = PART 3' ('1K' in yellow) pops in center screen with a bounce and stays to the end. Top label, corner tally and captions off. Captions: (none)",
+      "onscreen_text": "Red flash (2-4 frames at 60%), settling to a 15-20% red tint plus vignette; a red circle around the call screen, tracking the punch-in (deviation 8). On this frame the CTA card '1K LIKES = PART 3' ('1K' in yellow) pops in with a bounce and stays to the end. Top label, corner tally and captions off. Captions: (none)",
       "emphasis": [],
       "voice": null,
       "sync_voice": null,
@@ -692,7 +693,7 @@
       "whisper": false,
       "freeze": true,
       "emotion": "Cliffhanger",
-      "action": "FREEZE on the last frame of B27: Milo, the glowing phone with Mom's call screen, the dark slats behind him.",
+      "action": "FREEZE on the last frame of B27: Milo, mid-breath, the phone up at his mouth with Mom's call screen, the dark slats behind him.",
       "location": "Freeze frame",
       "camera": "Freeze plus a quick 100 to 120% punch-in on the phone",
       "captions": "(none)"
@@ -718,7 +719,7 @@
       "whisper": false,
       "freeze": true,
       "emotion": "Urgent, a touch lower",
-      "action": "The card pulses; the freeze under it is darkened (brightness -40) and slightly blurred; the phone and its call screen stay sharp above the card.",
+      "action": "The card pulses; the freeze under it is darkened (brightness -40) and slightly blurred; the phone, its call screen and the circle stay sharp above the card.",
       "location": "Freeze frame",
       "camera": "Freeze (held)",
       "captions": "HIT / 1,000 LIKES (yellow) / FOR PART 3 / BEFORE / MY MOM OPENS / HER DOOR (red)"
@@ -731,23 +732,23 @@
     },
     {
       "id": "S02",
-      "setup": "Close-up: Milo at the open closet, lit from below by his phone flashlight; slow push-in."
+      "setup": "Close-up: Milo at the open closet, lit from below by his phone flashlight; static (a reaction shot)."
     },
     {
       "id": "S03",
-      "setup": "Medium-wide down the hallway from behind: Brody swings the closet open, Milo kneeling behind him (Part 1's last angle)."
+      "setup": "Medium from behind Milo's shoulder into the closet, opening on Part 1's last composition (glint between the slats); after the door swings open, a slow push-in (about 10%) toward the back wall so the peephole reads."
     },
     {
       "id": "S04",
-      "setup": "Insert-style close-up: the fridge note under the beam, seen from the hallway; static (plus a snap punch-in)."
+      "setup": "Cheated insert: the fridge note lit by the beam from off-screen, never in one wide with the closet; static (plus a snap punch-in)."
     },
     {
       "id": "S05",
-      "setup": "Medium from the hallway at an angle: Brody shoulder-deep in the coats."
+      "setup": "Medium from the hallway at an angle: Brody frisking the coats."
     },
     {
       "id": "S06",
-      "setup": "Medium close-up on Brody from the closet's left edge, hands cupped, yelling into the coats."
+      "setup": "Medium close-up on Brody from the closet's left edge, hands cupped, yelling into the coats; static."
     },
     {
       "id": "S07",
@@ -755,15 +756,15 @@
     },
     {
       "id": "S08",
-      "setup": "Two-shot at the closet from the front-door side: Brody and Milo; static."
+      "setup": "Two-shot at the closet from the front-door side: Brody and Milo; static (plus a snap punch-in on 'nuggets')."
     },
     {
       "id": "S09",
-      "setup": "Close-up on the closet door frame's inside edge, the back of Brody's beanie at frame left: four long gray fingers."
+      "setup": "Close-up on the closet door frame's inside edge, the back of Brody's beanie at frame left: three long gray fingers."
     },
     {
       "id": "S10",
-      "setup": "Wide from the living room into the hallway: the closet shut, the couch shoved against it (plus a snap punch-in)."
+      "setup": "Wide from the living room into the hallway: the closet shut, the couch turned lengthwise and pinning it (plus a snap punch-in)."
     },
     {
       "id": "S11",
@@ -771,27 +772,27 @@
     },
     {
       "id": "S12",
-      "setup": "Close-up on Milo on the couch, phone glow under his face."
+      "setup": "Close-up on Milo on the couch, phone glow under his face; static."
     },
     {
       "id": "S13",
-      "setup": "Insert, extreme close-up: the phone in Milo's hand, thumb on MOM."
+      "setup": "Insert, extreme close-up: the phone in Milo's hand, thumb on MOM; static (tracked overlay)."
     },
     {
       "id": "S14",
-      "setup": "Medium-wide two-shot from the coat-hook wall: both boys on the couch, backs to the slats, phone on speaker between them."
+      "setup": "Medium-wide two-shot from the coat-hook wall: both boys on the couch, backs to the slats, phone on speaker between them; static."
     },
     {
       "id": "S15",
-      "setup": "Medium close-up on Brody leaning in to whisper."
+      "setup": "Medium close-up on Brody leaning in to whisper; static."
     },
     {
       "id": "S16",
-      "setup": "Close-up on Milo holding the phone out, the dark slats right behind him; very slow push-in into the freeze."
+      "setup": "Close-up on Milo with the dark slats right behind him; static, pitched about 1.7 degrees so the phone sits above y 700 after the freeze punch-in. The final shot (it becomes the freeze)."
     },
     {
       "id": "S17",
-      "setup": "Extreme close-up: the phone in Milo's hand, call timer running."
+      "setup": "Extreme close-up: the phone in Milo's hand, call timer running; static (tracked overlay)."
     }
   ],
   "references": []

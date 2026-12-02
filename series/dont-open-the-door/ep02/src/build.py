@@ -24,7 +24,9 @@ EP = HERE.parent
 NUM_WORDS = {250: "two hundred fifty", 500: "five hundred", 1000: "one thousand", 2500: "twenty-five hundred"}
 NEXT_PART = {2: "two", 3: "three", 4: "four", 5: "five"}
 SPEAKER_LABEL = {
-    "NARRATOR": "NARRATOR (Milo, V.O.)", "BRODY": "BRODY", "DOOR-MILO": "DOOR-MILO (the Late Guest in Milo's voice)",
+    "NARRATOR": "NARRATOR (Milo, V.O.)", "BRODY": "BRODY",
+    "DOOR-MILO": "DOOR-MILO (the Late Guest in Milo's voice, behind the closet's back wall)",
+    "INSIDE-MILO": "INSIDE-MILO (the Late Guest in Milo's voice, in the closet right behind him)",
     "PHONE-MOM": "PHONE-MOM (Mom, real, on speaker)", None: "(no voice)",
 }
 
@@ -60,6 +62,7 @@ for i, b in enumerate(D.BEATS, 1):
     b.setdefault("whisper", False)
     b.setdefault("freeze", False)
     b.setdefault("sync", None)
+    b.setdefault("extra_cuts", 0)
     beats.append(b)
 TOTAL = round(t, 2)
 BY_ID = {b["id"]: b for b in beats}
@@ -96,7 +99,8 @@ check(hard, goal_words in cta["narration"].lower() and f"part {next_part}" in ct
       "Last beat names the like goal and the next part", cta["narration"])
 check(hard, freeze_len >= 4.5, "Freeze >= 4.5 s", f"{freeze_len:.2f} s")
 n_shots = len(D.SHOT_PLAN)
-check(hard, 12 <= n_shots <= 20, "12-20 main shots, <= 2 inserts", f"{n_shots} main shots, 0 inserts (tentative)")
+check(hard, 12 <= n_shots <= 20, "12-20 main shots, <= 2 inserts (0.4-1.0 s clips)",
+      f"{n_shots} main shots, 0 short inserts (tentative)")
 
 # Part A: soft targets (reported, do not fail the build)
 check(soft, 56.0 <= TOTAL <= 59.0, "A1 target runtime 56-59 s", f"{TOTAL:.2f} s")
@@ -123,12 +127,15 @@ for b in beats:
     key = (b["shots"][0], "punch-in" in b["camera"])
     if key != prev:
         cuts += 1
+    cuts += b["extra_cuts"]
     prev = key
 check(soft, 22 <= cuts <= 26, "A1 about 22-26 cuts", f"{cuts}")
 
 shares = {v: 100.0 * n / words_total for v, n in by_voice.items()}
 check(soft, True, "A1 word shares (narrator ~75% minus the adult's <= 8%, friend ~13%, threat ~10%)",
-      ", ".join(f"{v} {n} ({shares[v]:.0f}%)" for v, n in by_voice.items()))
+      ", ".join(f"{v} {n} ({shares[v]:.1f}%)" for v, n in by_voice.items()))
+adult_share = shares.get("PHONE-MOM", 0.0)
+check(soft, adult_share <= 8.0, "A1 a speaking adult takes at most 8% of the words", f"PHONE-MOM {adult_share:.1f}%")
 
 ell = sum(b["narration"].count("...") for b in beats)
 check(soft, ell <= 3, "A4 at most 3 '...' pauses", f"{ell}")
@@ -144,7 +151,7 @@ brody = [b for b in spoken if b["voice"] == "BRODY"]
 check(soft, 3 <= len(brody) <= 4 and all(5 <= b["words"] <= 6 for b in brody)
       and all(b["narration"].lower().count("bro") - b["narration"].lower().count("brody") <= 1 for b in brody),
       "A5 friend: 3-4 lines of 5-6 words, at most one 'bro' each", ", ".join(f"{b['id']} {b['words']} w" for b in brody))
-threat = [b for b in spoken if b["voice"].startswith("DOOR")]
+threat = [b for b in spoken if b["voice"] in ("DOOR-MILO", "INSIDE-MILO")]
 check(soft, all(5 <= b["words"] <= 7 and 2.8 <= b["wps"] <= 3.05 for b in threat),
       "A6 threat lines 5-7 words at about 2.9-3.0 w/s (the slowest voice)",
       ", ".join(f"{b['id']} {b['words']} w {b['wps']:.2f}" for b in threat))
@@ -226,12 +233,12 @@ bs = [
 ]
 for b in beats:
     line = f"\"{b['narration']}\"" if b["narration"] else "none (sound-only)"
-    spk = SPEAKER_LABEL[b["voice"]] + (" + DOOR-MOM sync" if b["sync"] else "") + (", whispered" if b["whisper"] else "")
+    spk = SPEAKER_LABEL[b["voice"]] + (f" + {b['sync']} sync" if b["sync"] else "") + (", whispered" if b["whisper"] else "")
     aud = (f"target {b['dur']:.2f} s ({b['words']} w, {b['wps']:.2f} w/s); measured at step 2" if b["voice"]
            else "no voice")
     bs.append("| " + " | ".join(esc(x) for x in [
         f"{b['id'][1:].lstrip('0')} ({b['part']})", f"{tc(b['start'])}-{tc(b['end'])}", spk, line, b["emotion"],
-        b["action"], b["location"], b["camera"], b["sfx"] or "none", b["music"], b["captions"], aud]) + " |")
+        b["action"] + ("" if b["onscreen"] in ("", "(none)") else f" OVERLAYS: {b['onscreen']}"), b["location"], b["camera"], b["sfx"] or "none", b["music"], b["captions"], aud]) + " |")
 bs.append("")
 BEAT_SHEET = "\n".join(bs)
 
@@ -244,20 +251,24 @@ readthrough = []
 for b in beats:
     head = f"**{b['id']}** `{tc(b['start'])}` "
     if b["voice"]:
-        who = {"NARRATOR": "MILO (V.O.)", "BRODY": "BRODY", "DOOR-MILO": "THE CLOSET, in Milo's voice",
+        who = {"NARRATOR": "MILO (V.O.)", "BRODY": "BRODY", "DOOR-MILO": "THE BACK WALL, in Milo's voice, muffled",
+               "INSIDE-MILO": "THE CLOSET, in Milo's voice, right behind him",
                "PHONE-MOM": "MOM (on the phone)"}[b["voice"]]
         if b["sync"]:
             who += " + THE CLOSET, with her, in sync"
         if b["whisper"]:
             who += ", whispering"
-        readthrough.append(f"{head}_{esc(b['action'])}_  \n**{who}:** {b['narration']}")
+        body = f"{head}_{esc(b['action'])}_  \n**{who}:** {b['narration']}"
     else:
-        readthrough.append(f"{head}_{esc(b['action'])}_  \n**(SOUND ONLY)** {esc(b['sfx'])}")
+        body = f"{head}_{esc(b['action'])}_  \n**(SOUND ONLY)** {esc(b['sfx'])}"
+    if b["onscreen"] not in ("", "(none)"):
+        body += f"  \n*Overlays:* {esc(b['onscreen'])}"
+    readthrough.append(body)
 
 voice_rows = "\n".join(f"| **{v['voice']}** | {esc(v['who'])} | {esc(v['plan'])} | {esc(v['mix'])} |"
                        for v in D.VOICE_CAST)
 voice_lines = []
-for v in ["NARRATOR", "BRODY", "DOOR-MILO", "PHONE-MOM"]:
+for v in ["NARRATOR", "BRODY", "DOOR-MILO", "INSIDE-MILO", "PHONE-MOM"]:
     bl = [b for b in spoken if b["voice"] == v]
     voice_lines.append(f"**{v}** ({sum(b['words'] for b in bl)} words)\n")
     voice_lines += [f"- {b['id']} @ {tc(b['start'])} ({b['dur']:.2f} s): {b['narration']}" for b in bl]
@@ -266,17 +277,6 @@ plants = "\n".join(f"| {esc(a)} | {esc(b)} | {esc(c)} |" for a, b, c in D.PLANTS
 cta_rows = "\n".join(f"| {g} | {line} | {card} |" for g, line, card in D.CTA_ALTERNATES)
 assert D.CTA_ALTERNATES[0][1] == cta["narration"], "CTA_ALTERNATES[0] must equal the CTA beat"
 
-summary = (
-    "Straight on from Part 1's freeze. Brody opens the closet: whatever knocked is gone, just coats. Rule four says if you "
-    "hear your own voice, don't answer. Brody searches the coats for his delivery driver. The back wall knocks three "
-    "times, a brand-new brass peephole blinks, and Milo's own voice says \"Milo. It's me. Your turn.\" Milo doesn't answer; "
-    "Brody answers for him (rule four, broken on Milo's behalf). The voice tries Brody, four gray fingers appear by his "
-    "head, and the boys slam the closet and barricade it with the couch (and one throw pillow). Then the closet rehearses "
-    "Milo's voice for someone else: \"Mom? It's me. Open the door.\" Milo calls his real mom. She picks up, sleepy: "
-    "\"Sweetie? I dropped you off six hours ago,\" and the closet says it with her, word for word. Dead silence. Through "
-    "the phone: KNOCK... KNOCK... ......KNOCK. \"Hold on, sweetie. Someone's at my door.\" This time, the closet stays "
-    "silent. Freeze. CTA."
-)
 
 S = []
 S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
@@ -298,7 +298,7 @@ S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
       f"first 48 hours) |",
       "| **Source of truth** | `ep02/src/data.py`, built by `ep02/src/build.py` into this file, BEAT_SHEET.md, "
       "beats.json and narration.txt |", "",
-      "**The episode in one breath:** " + summary, "", "---", "",
+      "**The episode in one breath:** " + D.SUMMARY, "", "---", "",
       "## 1. Read-through", "",
       "Every line in order, with what we see. The full per-beat production columns are in `BEAT_SHEET.md`.", ""]
 S += ["\n\n".join(readthrough), "", "---", "",
@@ -312,7 +312,7 @@ S += ["\n\n".join(readthrough), "", "---", "",
       "```text", *D.RULES_OVERLAY, "```", "",
       "Running overlays: corner clock (3:02 AM hook, 3:01 AM, flips to 3:02 AM on the knocks, 3:04 AM at the call), "
       "top label 'DON'T OPEN THE DOOR - PART 2', corner tally 'RULES BROKEN: 1' becoming 2 at the stamp, name tag "
-      "'BRODY - SURVIVAL SKILLS: -1', corner pops 'BRODY NO.' and 'NOPE.', the call screen (made-up UI with Mom's contact "
+      "'BRODY - SURVIVAL SKILLS: -1', corner pops 'NOPE.' and 'BRODY NO.', the call screen (made-up UI with Mom's contact "
       "photo), the knock counter on the phone knocks, the CTA card.", "", "---", "",
       "## 4. Plants, payoffs and comment bait", "",
       "| Plant | Where | What |", "|---|---|---|", plants, "",
@@ -322,6 +322,8 @@ S += ["\n\n".join(readthrough), "", "---", "",
       "", "---", "",
       "## 6. Where this departs from the house beat map or the bible (please approve or veto)", ""] + [
       f"{i}. {d}" for i, d in enumerate(D.DEVIATIONS, 1)] + [
+      "", "**Proposed bible additions (applied to SERIES_BIBLE.md only after you approve):**", ""] + [
+      f"{i}. {d}" for i, d in enumerate(D.BIBLE_ADDITIONS, 1)] + [
       "", "---", "",
       "## 7. Alternate CTA lines (same beat, same timing)", "",
       "| Goal | Spoken CTA | End card |", "|---|---|---|", cta_rows, "", "---", "",
