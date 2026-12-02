@@ -89,7 +89,9 @@ TTS_FIX = {
 #   beat: (share of the whisperized copy 0..1, level re the speaker's level in dB)
 # The shares are the most the offline ASR still hears every word at (B15 not at all, B22 only lightly: both lines were
 # hard to understand already).
-WHISPER = {'B15': (0.0, -2.0), 'B20': (0.3, -4.0), 'B22': (0.2, -4.0), 'B25': (0.55, -4.0), 'B27': (0.4, 0.0)}
+# (whisper amount, dB re the speaker) -- 0 dB now: every line is mixed at the same loudness (director rules, Step 3.12);
+# the whisper is in the texture, not the level
+WHISPER = {'B15': (0.0, 0.0), 'B20': (0.3, 0.0), 'B22': (0.2, 0.0), 'B25': (0.55, 0.0), 'B27': (0.4, 0.0)}
 
 RULES = [
     "1. NEVER OPEN THE DOOR AFTER 3 AM. NO MATTER WHO.",
@@ -191,6 +193,27 @@ def whisper(x, amount, n=64, hop=16):
         z *= np.sqrt(np.mean(y ** 2) / (np.mean(z ** 2) + 1e-20))
         y = (1 - amount) * y + amount * z
     return ffmpeg_filter(y, SR, 'highpass=f=200,highshelf=f=3000:g=4')
+
+
+def trim_clip(x, thresh_db=-45.0, pre=0.015, post=0.04):
+    """(clip, seconds cut off its start): the dead air before the first and after the last sound louder than thresh_db
+    re the clip's peak (5 ms RMS), keeping `pre` / `post` seconds of margin for the fades."""
+    k = max(1, int(0.005 * SR))
+    e = np.sqrt(np.convolve(np.asarray(x, float) ** 2, np.ones(k) / k, 'same'))
+    loud = np.nonzero(e > e.max() * 10 ** (thresh_db / 20))[0]
+    if not len(loud):
+        return x, 0.0
+    i0, i1 = max(0, loud[0] - int(pre * SR)), min(len(x), loud[-1] + int(post * SR))
+    return np.asarray(x[i0:i1], np.float32).copy(), i0 / SR
+
+
+def clip_fades(x, a=0.010, r=0.030):
+    """10 ms fade-in, 30 ms fade-out (no clicks at the clip's ends)."""
+    x = np.asarray(x, np.float32).copy()
+    ka, kr = min(len(x), int(a * SR)), min(len(x), int(r * SR))
+    x[:ka] *= np.linspace(0, 1, ka, dtype=np.float32)
+    x[len(x) - kr:] *= np.linspace(1, 0, kr, dtype=np.float32)
+    return x
 
 
 def frame_energy(x, ms=5):
@@ -388,7 +411,17 @@ def load_word_times(ep, spoken):
     """word_times.json lines by beat. Lines that changed since it was written are aligned here (and a warning says to
     re-run align_words.py + timeline.py, because the sync events follow the words)."""
     p = ep / 'audio' / 'word_times.json'
-    wt = {ln['beat']: ln for ln in json.loads(p.read_text())['lines']} if p.exists() else {}
+    doc = json.loads(p.read_text()) if p.exists() else {'lines': []}
+    wt = {ln['beat']: ln for ln in doc['lines']}
+    # a line whose clip only lost dead air at its ends (trim_clip) has not moved: its words keep their absolute times
+    trimmed = [b['id'] for b, t0, t1, spk in spoken if b['id'] in wt and wt[b['id']]['text'] == b['narration']
+               and 0 <= t0 - wt[b['id']]['t0'] < 0.08 and 0 <= wt[b['id']]['t1'] - t1 < 0.12 and (t0 - wt[b['id']]['t0'] > 1e-3 or wt[b['id']]['t1'] - t1 > 1e-3)]
+    if trimmed:
+        for b, t0, t1, spk in spoken:
+            if b['id'] in trimmed:
+                wt[b['id']]['t0'], wt[b['id']]['t1'] = round(t0, 4), round(t1, 4)
+        p.write_text(json.dumps(doc, indent=1))
+        print(f"word_times.json: clip ends trimmed for {trimmed}; word times unchanged (the speech did not move)")
     stale = [(b, t0, t1, spk) for b, t0, t1, spk in spoken
              if b['id'] not in wt or abs(wt[b['id']]['t0'] - t0) > 1e-3 or abs(wt[b['id']]['t1'] - t1) > 1e-3
              or wt[b['id']]['text'] != b['narration']]
@@ -731,16 +764,17 @@ def main():
         if b['id'] in WHISPER:
             x = whisper(x, WHISPER[b['id']][0])
         x = apply_fx(x, fx)
-        t0, end = b['start'] + 0.03, b['end'] - 0.01
+        x, lead = trim_clip(x)  # dead air off both ends (Step 3.3); the sound itself stays where it was:
+        t0, end = b['start'] + 0.03 + lead, b['end'] - 0.01  # the clip starts later by exactly what was trimmed
         if t0 + len(x) / SR > end:  # a reverb tail (door voices) running past the beat: fade it out inside the beat
             n, k = int((end - t0) * SR), int(0.05 * SR)
             x = x[:n].copy()
             x[-k:] *= np.linspace(1, 0, k, dtype=np.float32)
+        x = clip_fades(x)
         i0 = int(t0 * SR)
         voice_track[i0:i0 + len(x)] += x[: len(voice_track) - i0] * (1.0 if spk != 'INSIDE-MOM' else 1.1)
         line_audio.append((b, t0, x, spk))
-        lines_dir.mkdir(parents=True, exist_ok=True)
-        sf.write(lines_dir / f"{b['id']}_{spk}.wav", x, SR)
+        lines_dir.mkdir(parents=True, exist_ok=True)  # (sound_design writes the 48 kHz clip, exactly as mixed, here)
         spoken.append((b, t0, t0 + len(x) / SR, spk))
         print(f"{b['id']} {spk:10s} {voice} x{speed:.3f} {len(x) / SR:.2f}s / {b['end'] - b['start']:.2f}s" + ('  (TTS_FIX)' if b['id'] in TTS_FIX else '')
               + (f'  (whisper {WHISPER[b["id"]][0]:.2f}, {WHISPER[b["id"]][1]:+.0f} dB)' if b['id'] in WHISPER else ''))
@@ -759,7 +793,7 @@ def main():
         master_mix, stems, cues, stats = sound_design.build(ep, beats, tl['events'], WT, line_audio, total,
                                                             line_gain_db={k: v[1] for k, v in WHISPER.items()})
         sound_design.write(ep, master_mix, stems, cues, stats, extra_wavs=() if wav == final_dir / 'mix.wav' else (wav,))
-        sf.write(ep / 'audio' / 'voice-track.wav', voice_track[: int(total * SR)], SR)
+        sf.write(ep / 'audio' / 'voice-track.wav', stems['voice'].mean(1).astype(np.float32), 48000, subtype='PCM_24')  # 48 kHz, as mixed
         print(f"sound: {len(cues)} cues; master {stats['I']:.1f} LUFS, true peak {stats['TP']:.1f} dBTP, LRA {stats['LRA']:.1f} LU, "
               f"gain {stats['gain_db']:+.1f} dB, limiter {stats['limiter_max_gr_db']:.1f} dB max; wrote final/mix.wav, final/stems/, edit/sound_cues.json")
         if a.audio_only:

@@ -7,11 +7,11 @@
  },
  "mix": "final/mix.wav",
  "master": {
-  "gain_db": 2.4,
-  "limiter_max_gr_db": 2.36,
+  "gain_db": 2.1,
+  "limiter_max_gr_db": 1.98,
   "ceiling_dbtp": -1.5,
   "I": -14.0,
-  "LRA": 2.8,
+  "LRA": 1.5,
   "TP": -1.5,
   "how": "mix = true-peak limiter(10^(gain_db/20) * (voice + fx + music)), ceiling in dBTP"
  },
@@ -27,6 +27,7 @@
    "attack_ms": 0.6,
    "onset_ms": 0.12,
    "hard_end": false,
+   "duck_db": 1.5,
    "note": "quiet apartment air; off in the dead-silence window"
   },
   {
@@ -40,39 +41,42 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 6,
    "note": "signature knock 1, no sub, sidechain-ducked ~10 dB under the narrator",
-   "audible_db": 40.4,
-   "audible_band_hz": 400,
+   "audible_db": 40.7,
+   "audible_band_hz": 500,
    "audible_at_s": 0.005
   },
   {
    "id": "dark drone",
    "stem": "music",
    "t": 0.0,
-   "end": 9.8,
+   "end": 10.8,
    "event": null,
-   "anchor": "0.0 -> beat B05 end",
-   "peak_dbfs": -26.6,
-   "attack_ms": 589.4,
-   "onset_ms": 224.6,
+   "anchor": "0.0 -> beat B05 end (crossfade)",
+   "peak_dbfs": -26.7,
+   "attack_ms": 771.0,
+   "onset_ms": 225.52,
    "hard_end": false,
-   "note": "low dark-ambient drone, fades in from 0.0; swells slightly in B02",
-   "audible_db": 41.4,
+   "duck_db": 10,
+   "note": "low dark-ambient drone, fades in from 0.0; swells slightly in B02; crossfades into the goofy beat",
+   "audible_db": 49.1,
    "audible_band_hz": 63,
    "audible_at_s": 1.32
   },
   {
    "id": "B01 NARRATOR",
    "stem": "voice",
-   "t": 0.03,
-   "end": 1.3875,
+   "t": 0.0324,
+   "end": 1.3795,
    "event": null,
-   "anchor": "beat B01 start + 0.03",
+   "anchor": "beat B01 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 102.2,
-   "onset_ms": 78.29,
+   "attack_ms": 99.8,
+   "onset_ms": 75.92,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "knob-turn",
@@ -85,10 +89,11 @@
    "attack_ms": 0.0,
    "onset_ms": 0.02,
    "hard_end": true,
+   "duck_db": 0.0,
    "note": "front-door knob creak (the same file as B11)",
-   "audible_db": 44.7,
+   "audible_db": 40.7,
    "audible_band_hz": 800,
-   "audible_at_s": 0.88
+   "audible_at_s": 0.885
   },
   {
    "id": "knock-2",
@@ -101,10 +106,11 @@
    "attack_ms": 0.1,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 6,
    "note": "signature knock 2, no sub, sidechain-ducked ~10 dB under the narrator",
-   "audible_db": 15.5,
-   "audible_band_hz": 80,
-   "audible_at_s": 0.0
+   "audible_db": 22.6,
+   "audible_band_hz": 160,
+   "audible_at_s": 0.07
   },
   {
    "id": "building HVAC hum",
@@ -117,6 +123,7 @@
    "attack_ms": 230.6,
    "onset_ms": 80.9,
    "hard_end": false,
+   "duck_db": 1.5,
    "note": "B02: faint building HVAC hum"
   },
   {
@@ -130,23 +137,25 @@
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
+   "duck_db": 6,
    "note": "the late third knock, full level with the sub, on the cut; its tail ducks under B02",
-   "audible_db": 59.2,
-   "audible_band_hz": 500,
-   "audible_at_s": 0.015
+   "audible_db": 48.8,
+   "audible_band_hz": 400,
+   "audible_at_s": 0.035
   },
   {
    "id": "B02 NARRATOR",
    "stem": "voice",
    "t": 1.48,
-   "end": 3.1448,
+   "end": 3.1393,
    "event": null,
-   "anchor": "beat B02 start + 0.03",
+   "anchor": "beat B02 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 22.2,
+   "attack_ms": 22.3,
    "onset_ms": 20.21,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "DOOR-MOM hum",
@@ -159,10 +168,11 @@
    "attack_ms": 42.2,
    "onset_ms": 20.88,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "wordless original 4-note hum (E4 C4 D4 A3), muffled through wood",
-   "audible_db": 32.2,
-   "audible_band_hz": 500,
-   "audible_at_s": 1.12
+   "audible_db": 36.5,
+   "audible_band_hz": 400,
+   "audible_at_s": 0.68
   },
   {
    "id": "fridge hum",
@@ -175,6 +185,7 @@
    "attack_ms": 14.6,
    "onset_ms": 3.54,
    "hard_end": false,
+   "duck_db": 4,
    "note": "clear in S03/S04 (the kitchen, the note on the fridge: -36 dBFS RMS), faint under every quiet moment after (-45.5); cuts dead at hum-cut"
   },
   {
@@ -186,25 +197,27 @@
    "anchor": "beat B03 start -> the dun",
    "peak_dbfs": -30.4,
    "attack_ms": 14.2,
-   "onset_ms": 4.9,
+   "onset_ms": 4.88,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 27.9,
-   "audible_band_hz": 80,
-   "audible_at_s": 0.09
+   "audible_db": 21.0,
+   "audible_band_hz": 63,
+   "audible_at_s": 0.06
   },
   {
    "id": "B03 NARRATOR",
    "stem": "voice",
-   "t": 3.23,
-   "end": 5.4882,
+   "t": 3.2319,
+   "end": 5.4755,
    "event": null,
-   "anchor": "beat B03 start + 0.03",
+   "anchor": "beat B03 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 35.4,
-   "onset_ms": 34.4,
+   "attack_ms": 33.6,
+   "onset_ms": 32.5,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "flashlight-on",
@@ -217,8 +230,9 @@
    "attack_ms": 0.0,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "",
-   "audible_db": 25.4,
+   "audible_db": 25.1,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
@@ -233,10 +247,11 @@
    "attack_ms": 15.2,
    "onset_ms": 11.62,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 21.3,
-   "audible_band_hz": 63,
-   "audible_at_s": 0.07
+   "audible_db": 26.6,
+   "audible_band_hz": 160,
+   "audible_at_s": 0.16
   },
   {
    "id": "tape crinkle",
@@ -249,10 +264,11 @@
    "attack_ms": 29.1,
    "onset_ms": 17.9,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "soft tape crinkle",
-   "audible_db": 19.9,
+   "audible_db": 20.0,
    "audible_band_hz": 8000,
-   "audible_at_s": 0.235
+   "audible_at_s": 0.195
   },
   {
    "id": "soft pulse",
@@ -261,14 +277,15 @@
    "end": 5.3,
    "event": null,
    "anchor": "beat B03 start -> the dun",
-   "peak_dbfs": -30.4,
+   "peak_dbfs": -30.5,
    "attack_ms": 14.2,
-   "onset_ms": 4.88,
+   "onset_ms": 4.9,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 20.5,
-   "audible_band_hz": 63,
-   "audible_at_s": 0.12
+   "audible_db": 22.2,
+   "audible_band_hz": 80,
+   "audible_at_s": 0.0
   },
   {
    "id": "soft pulse",
@@ -281,10 +298,11 @@
    "attack_ms": 16.8,
    "onset_ms": 11.94,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 26.9,
-   "audible_band_hz": 500,
-   "audible_at_s": 0.065
+   "audible_db": 28.1,
+   "audible_band_hz": 80,
+   "audible_at_s": 0.12
   },
   {
    "id": "paper rustle",
@@ -297,23 +315,25 @@
    "attack_ms": 197.5,
    "onset_ms": 24.21,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "Milo's thumb along the note",
-   "audible_db": 20.5,
+   "audible_db": 20.6,
    "audible_band_hz": 3150,
    "audible_at_s": 0.58
   },
   {
    "id": "B04 NARRATOR",
    "stem": "voice",
-   "t": 5.63,
-   "end": 8.2273,
+   "t": 5.6325,
+   "end": 8.2134,
    "event": null,
-   "anchor": "beat B04 start + 0.03",
+   "anchor": "beat B04 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 29.0,
-   "onset_ms": 27.27,
+   "attack_ms": 26.5,
+   "onset_ms": 24.81,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "soft pulse",
@@ -326,10 +346,11 @@
    "attack_ms": 15.3,
    "onset_ms": 11.67,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 32.6,
+   "audible_db": 26.1,
    "audible_band_hz": 63,
-   "audible_at_s": 0.0
+   "audible_at_s": 0.17
   },
   {
    "id": "faint knock 1 (buried)",
@@ -342,10 +363,11 @@
    "attack_ms": 0.4,
    "onset_ms": 0.21,
    "hard_end": false,
+   "duck_db": 0,
    "note": "three faint knocks buried in the drone on 'three times'",
-   "audible_db": 23.7,
-   "audible_band_hz": 250,
-   "audible_at_s": 0.0
+   "audible_db": 22.4,
+   "audible_band_hz": 315,
+   "audible_at_s": 0.04
   },
   {
    "id": "soft pulse",
@@ -358,10 +380,11 @@
    "attack_ms": 15.2,
    "onset_ms": 11.62,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 24.2,
+   "audible_db": 25.1,
    "audible_band_hz": 63,
-   "audible_at_s": 0.11
+   "audible_at_s": 0.2
   },
   {
    "id": "faint knock 2 (buried)",
@@ -374,10 +397,11 @@
    "attack_ms": 0.4,
    "onset_ms": 0.25,
    "hard_end": false,
+   "duck_db": 0,
    "note": "three faint knocks buried in the drone on 'three times'",
-   "audible_db": 23.3,
+   "audible_db": 20.2,
    "audible_band_hz": 160,
-   "audible_at_s": 0.35
+   "audible_at_s": 0.38
   },
   {
    "id": "faint knock 3 (buried)",
@@ -390,10 +414,11 @@
    "attack_ms": 0.4,
    "onset_ms": 0.23,
    "hard_end": false,
+   "duck_db": 0,
    "note": "three faint knocks buried in the drone on 'three times'",
-   "audible_db": 22.6,
-   "audible_band_hz": 100,
-   "audible_at_s": 0.01
+   "audible_db": 17.0,
+   "audible_band_hz": 500,
+   "audible_at_s": 0.005
   },
   {
    "id": "low piano note (Bb1)",
@@ -406,10 +431,11 @@
    "attack_ms": 1.0,
    "onset_ms": 0.56,
    "hard_end": false,
+   "duck_db": 8,
    "note": "a single low piano note on 'never answer'",
-   "audible_db": 35.0,
-   "audible_band_hz": 160,
-   "audible_at_s": 0.86
+   "audible_db": 35.3,
+   "audible_band_hz": 800,
+   "audible_at_s": 0.695
   },
   {
    "id": "soft pulse",
@@ -422,23 +448,25 @@
    "attack_ms": 15.2,
    "onset_ms": 11.62,
    "hard_end": false,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 21.1,
+   "audible_db": 15.3,
    "audible_band_hz": 63,
-   "audible_at_s": 0.09
+   "audible_at_s": 0.18
   },
   {
    "id": "B05 NARRATOR",
    "stem": "voice",
    "t": 8.33,
-   "end": 9.6832,
+   "end": 9.6755,
    "event": null,
-   "anchor": "beat B05 start + 0.03",
+   "anchor": "beat B05 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
    "attack_ms": 34.5,
-   "onset_ms": 23.31,
+   "onset_ms": 23.29,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "soft pulse",
@@ -451,10 +479,11 @@
    "attack_ms": 15.2,
    "onset_ms": 11.62,
    "hard_end": true,
+   "duck_db": 8,
    "note": "slow soft pulse",
-   "audible_db": 35.0,
+   "audible_db": 22.0,
    "audible_band_hz": 63,
-   "audible_at_s": 0.0
+   "audible_at_s": 0.02
   },
   {
    "id": "rip",
@@ -467,6 +496,7 @@
    "attack_ms": 3.2,
    "onset_ms": 1.77,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "sharp paper rip on 'Ripped'",
    "audible_db": 44.7,
    "audible_band_hz": 6300,
@@ -483,10 +513,11 @@
    "attack_ms": 1.6,
    "onset_ms": 0.85,
    "hard_end": false,
+   "duck_db": 3,
    "note": "the 'dun' after the rip",
-   "audible_db": 32.8,
+   "audible_db": 38.0,
    "audible_band_hz": 400,
-   "audible_at_s": 0.13
+   "audible_at_s": 0.66
   },
   {
    "id": "goofy bouncy beat",
@@ -494,13 +525,14 @@
    "t": 9.8,
    "end": 14.6,
    "event": null,
-   "anchor": "beat B06 start -> beat B07 end (stops dead)",
-   "peak_dbfs": -17.5,
-   "attack_ms": 4.2,
-   "onset_ms": 1.73,
+   "anchor": "beat B06 start (crossfade) -> beat B07 end (stops dead)",
+   "peak_dbfs": -20.0,
+   "attack_ms": 912.4,
+   "onset_ms": 228.12,
    "hard_end": true,
+   "duck_db": 9,
    "note": "Brody's intro only (original)",
-   "audible_db": 43.3,
+   "audible_db": 45.2,
    "audible_band_hz": 800,
    "audible_at_s": 1.555
   },
@@ -508,14 +540,15 @@
    "id": "B06 NARRATOR",
    "stem": "voice",
    "t": 9.83,
-   "end": 12.4243,
+   "end": 12.4113,
    "event": null,
-   "anchor": "beat B06 start + 0.03",
+   "anchor": "beat B06 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
    "attack_ms": 15.8,
-   "onset_ms": 6.92,
+   "onset_ms": 7.75,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "slide-whistle",
@@ -528,23 +561,25 @@
    "attack_ms": 4.2,
    "onset_ms": 1.44,
    "hard_end": false,
+   "duck_db": 30,
    "note": "cartoon slide-whistle down on 'menus' (~0.6 s): a 30 ms 'bip' on the 'm', the top note ducked 30 dB under the word (unducked it covered the word's formants by up to 17 dB), the slide down right after the word",
-   "audible_db": 35.3,
+   "audible_db": 35.4,
    "audible_band_hz": 500,
    "audible_at_s": 0.55
   },
   {
    "id": "B07 NARRATOR",
    "stem": "voice",
-   "t": 12.53,
-   "end": 14.5332,
+   "t": 12.5321,
+   "end": 14.5265,
    "event": null,
-   "anchor": "beat B07 start + 0.03",
+   "anchor": "beat B07 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 26.5,
-   "onset_ms": 25.71,
+   "attack_ms": 24.4,
+   "onset_ms": 23.62,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "tap-1",
@@ -557,8 +592,9 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "fingertip tap on the phone glass, in sync with the thumb",
-   "audible_db": 6.8,
+   "audible_db": 6.9,
    "audible_band_hz": 5000,
    "audible_at_s": 0.0
   },
@@ -573,6 +609,7 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "fingertip tap on the phone glass, in sync with the thumb",
    "audible_db": 17.8,
    "audible_band_hz": 5000,
@@ -589,8 +626,9 @@
    "attack_ms": 86.8,
    "onset_ms": 0.94,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "an original app ding, then the cash-register cha-ching on 'forty nuggets' (gone by 3 AM)",
-   "audible_db": 41.6,
+   "audible_db": 41.4,
    "audible_band_hz": 2500,
    "audible_at_s": 0.465
   },
@@ -605,6 +643,7 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "one clock tick (the music stops dead on it)",
    "audible_db": 48.4,
    "audible_band_hz": 2500,
@@ -621,6 +660,7 @@
    "attack_ms": 0.1,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 5,
    "note": "signature knock 1 (same file as the hook), full with the sub",
    "audible_db": 51.4,
    "audible_band_hz": 160,
@@ -637,6 +677,7 @@
    "attack_ms": 0.1,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 5,
    "note": "signature knock 2 (same file as the hook), full with the sub",
    "audible_db": 50.4,
    "audible_band_hz": 500,
@@ -653,8 +694,9 @@
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
+   "duck_db": 5,
    "note": "signature knock 3 (same file as the hook), full with the sub; 'Coming!' lands on its tail",
-   "audible_db": 50.3,
+   "audible_db": 50.2,
    "audible_band_hz": 63,
    "audible_at_s": 0.02
   },
@@ -662,30 +704,32 @@
    "id": "B09 BRODY",
    "stem": "voice",
    "t": 16.63,
-   "end": 17.9279,
+   "end": 17.9142,
    "event": null,
-   "anchor": "beat B09 start + 0.03",
-   "peak_dbfs": -4.5,
+   "anchor": "beat B09 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
    "attack_ms": 14.4,
-   "onset_ms": 5.73,
+   "onset_ms": 10.33,
    "hard_end": false,
-   "note": "BRODY line, -17.0 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "BRODY line, -16.2 LUFS (like every line)"
   },
   {
    "id": "panic strings",
    "stem": "music",
    "t": 16.636,
-   "end": 20.8,
+   "end": 21.8,
    "event": null,
-   "anchor": "event coming -> event whoosh",
+   "anchor": "event coming -> event whoosh (crossfade)",
    "peak_dbfs": -24.0,
-   "attack_ms": 0.5,
-   "onset_ms": 0.31,
+   "attack_ms": 0.0,
+   "onset_ms": 0.0,
    "hard_end": false,
-   "note": "a fast panic string stab under \"Coming!\", rising through B10-B11, cut on the tackle cut",
-   "audible_db": 37.3,
+   "duck_db": 10,
+   "note": "a fast panic string stab under \"Coming!\", rising through B10-B11, crossfading out under the bass drop",
+   "audible_db": 42.5,
    "audible_band_hz": 400,
-   "audible_at_s": 1.2
+   "audible_at_s": 1.08
   },
   {
    "id": "step-1",
@@ -698,8 +742,9 @@
    "attack_ms": 0.4,
    "onset_ms": 0.12,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 32.8,
+   "audible_db": 34.5,
    "audible_band_hz": 80,
    "audible_at_s": 0.01
   },
@@ -714,8 +759,9 @@
    "attack_ms": 0.1,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 35.5,
+   "audible_db": 36.0,
    "audible_band_hz": 63,
    "audible_at_s": 0.01
   },
@@ -730,10 +776,11 @@
    "attack_ms": 0.3,
    "onset_ms": 0.12,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 32.7,
-   "audible_band_hz": 100,
-   "audible_at_s": 0.01
+   "audible_db": 37.7,
+   "audible_band_hz": 80,
+   "audible_at_s": 0.07
   },
   {
    "id": "step-4",
@@ -746,23 +793,25 @@
    "attack_ms": 0.1,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 42.4,
+   "audible_db": 44.3,
    "audible_band_hz": 80,
-   "audible_at_s": 0.04
+   "audible_at_s": 0.01
   },
   {
    "id": "B10 NARRATOR",
    "stem": "voice",
    "t": 18.03,
-   "end": 19.6398,
+   "end": 19.6305,
    "event": null,
-   "anchor": "beat B10 start + 0.03",
+   "anchor": "beat B10 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
    "attack_ms": 32.2,
-   "onset_ms": 22.52,
+   "onset_ms": 22.54,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "step-5",
@@ -775,10 +824,11 @@
    "attack_ms": 0.2,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 39.2,
-   "audible_band_hz": 63,
-   "audible_at_s": 0.05
+   "audible_db": 41.5,
+   "audible_band_hz": 80,
+   "audible_at_s": 0.1
   },
   {
    "id": "rule2-stamp",
@@ -791,8 +841,9 @@
    "attack_ms": 0.5,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "stamp slam (RULE 2: BROKEN)",
-   "audible_db": 32.9,
+   "audible_db": 33.3,
    "audible_band_hz": 63,
    "audible_at_s": 0.0
   },
@@ -807,10 +858,11 @@
    "attack_ms": 0.2,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 26.2,
-   "audible_band_hz": 160,
-   "audible_at_s": 0.14
+   "audible_db": 21.5,
+   "audible_band_hz": 100,
+   "audible_at_s": 0.06
   },
   {
    "id": "buzzer",
@@ -823,10 +875,11 @@
    "attack_ms": 4.1,
    "onset_ms": 2.1,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "wrong-answer buzzer on 'Broken'",
-   "audible_db": 30.1,
+   "audible_db": 29.4,
    "audible_band_hz": 800,
-   "audible_at_s": 0.135
+   "audible_at_s": 0.175
   },
   {
    "id": "step-7",
@@ -839,6 +892,7 @@
    "attack_ms": 0.2,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
    "audible_db": 31.1,
    "audible_band_hz": 63,
@@ -855,10 +909,11 @@
    "attack_ms": 0.4,
    "onset_ms": 0.17,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 41.6,
+   "audible_db": 42.5,
    "audible_band_hz": 63,
-   "audible_at_s": 0.01
+   "audible_at_s": 0.09
   },
   {
    "id": "step-9",
@@ -871,8 +926,9 @@
    "attack_ms": 0.1,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "heavy running footstep (slide sandals on wood), varied per step",
-   "audible_db": 43.4,
+   "audible_db": 41.4,
    "audible_band_hz": 63,
    "audible_at_s": 0.02
   },
@@ -880,30 +936,32 @@
    "id": "riser",
    "stem": "music",
    "t": 19.7,
-   "end": 20.8,
+   "end": 21.8,
    "event": null,
-   "anchor": "beat B11 start -> event whoosh",
-   "peak_dbfs": -27.6,
-   "attack_ms": 840.2,
-   "onset_ms": 530.81,
+   "anchor": "beat B11 start -> event whoosh (crossfade)",
+   "peak_dbfs": -26.3,
+   "attack_ms": 845.9,
+   "onset_ms": 531.75,
    "hard_end": false,
+   "duck_db": 8,
    "note": "the riser builds into the cut",
-   "audible_db": 30.0,
+   "audible_db": 32.0,
    "audible_band_hz": 10000,
-   "audible_at_s": 1.09
+   "audible_at_s": 1.095
   },
   {
    "id": "B11 NARRATOR",
    "stem": "voice",
    "t": 19.73,
-   "end": 20.7465,
+   "end": 20.7409,
    "event": null,
-   "anchor": "beat B11 start + 0.03",
+   "anchor": "beat B11 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
    "attack_ms": 35.5,
    "onset_ms": 35.31,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "grab-knob",
@@ -916,10 +974,11 @@
    "attack_ms": 0.0,
    "onset_ms": 0.02,
    "hard_end": true,
+   "duck_db": 6,
    "note": "the SAME knob-creak file as the hook (cut by the tackle cut); ducked 6 dB under \"He grabs the knob\", full in the gaps",
-   "audible_db": 32.7,
+   "audible_db": 27.3,
    "audible_band_hz": 800,
-   "audible_at_s": 0.7
+   "audible_at_s": 0.8
   },
   {
    "id": "deadbolt",
@@ -932,10 +991,11 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": true,
+   "duck_db": 0.0,
    "note": "deadbolt rattle as he yanks",
-   "audible_db": 24.0,
-   "audible_band_hz": 1000,
-   "audible_at_s": 0.005
+   "audible_db": 26.9,
+   "audible_band_hz": 160,
+   "audible_at_s": 0.0
   },
   {
    "id": "whoosh",
@@ -948,8 +1008,9 @@
    "attack_ms": 27.4,
    "onset_ms": 2.5,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "whoosh on the hard cut",
-   "audible_db": 43.7,
+   "audible_db": 38.6,
    "audible_band_hz": 2000,
    "audible_at_s": 0.14
   },
@@ -960,27 +1021,29 @@
    "end": 23.0,
    "event": null,
    "anchor": "event whoosh",
-   "peak_dbfs": -17.3,
+   "peak_dbfs": -16.6,
    "attack_ms": 1.3,
    "onset_ms": 0.65,
    "hard_end": false,
+   "duck_db": 10,
    "note": "bass drop on the cut; its tail ducked under \"I tackle him...\"",
-   "audible_db": 41.6,
+   "audible_db": 38.9,
    "audible_band_hz": 63,
-   "audible_at_s": 1.28
+   "audible_at_s": 1.39
   },
   {
    "id": "B12 NARRATOR",
    "stem": "voice",
-   "t": 20.83,
+   "t": 20.8305,
    "end": 22.4615,
    "event": null,
-   "anchor": "beat B12 start + 0.03",
+   "anchor": "beat B12 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 28.2,
-   "onset_ms": 25.92,
+   "attack_ms": 27.7,
+   "onset_ms": 27.56,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "thud",
@@ -993,26 +1056,28 @@
    "attack_ms": 0.7,
    "onset_ms": 0.06,
    "hard_end": false,
+   "duck_db": 4,
    "note": "heavy body thud",
-   "audible_db": 28.9,
-   "audible_band_hz": 125,
-   "audible_at_s": 0.01
+   "audible_db": 31.9,
+   "audible_band_hz": 800,
+   "audible_at_s": 0.005
   },
   {
    "id": "drone (returns low)",
    "stem": "music",
    "t": 21.4,
-   "end": 23.2,
+   "end": 24.2,
    "event": null,
    "anchor": "event whoosh + 0.6 -> beat B13 start",
-   "peak_dbfs": -24.2,
-   "attack_ms": 984.1,
-   "onset_ms": 437.33,
+   "peak_dbfs": -22.7,
+   "attack_ms": 1044.9,
+   "onset_ms": 436.02,
    "hard_end": false,
+   "duck_db": 10,
    "note": "then the drone returns low",
-   "audible_db": 37.0,
+   "audible_db": 48.8,
    "audible_band_hz": 63,
-   "audible_at_s": 1.65
+   "audible_at_s": 1.78
   },
   {
    "id": "sandal-1",
@@ -1025,10 +1090,11 @@
    "attack_ms": 0.3,
    "onset_ms": 0.17,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "rubbery sandal bounce",
-   "audible_db": 48.0,
-   "audible_band_hz": 400,
-   "audible_at_s": 0.085
+   "audible_db": 42.9,
+   "audible_band_hz": 800,
+   "audible_at_s": 0.0
   },
   {
    "id": "sandal-2",
@@ -1041,24 +1107,26 @@
    "attack_ms": 0.4,
    "onset_ms": 0.27,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "rubbery sandal bounce (the other sandal)",
-   "audible_db": 45.5,
-   "audible_band_hz": 500,
-   "audible_at_s": 0.09
+   "audible_db": 37.9,
+   "audible_band_hz": 400,
+   "audible_at_s": 0.0
   },
   {
    "id": "faint high whine",
    "stem": "music",
    "t": 23.2,
-   "end": 25.6,
+   "end": 26.6,
    "event": null,
    "anchor": "beat B13",
-   "peak_dbfs": -39.8,
-   "attack_ms": 103.5,
-   "onset_ms": 31.88,
+   "peak_dbfs": -38.3,
+   "attack_ms": 335.8,
+   "onset_ms": 105.81,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "B13: everything drops to a faint high whine under the voice",
-   "audible_db": 35.8,
+   "audible_db": 37.4,
    "audible_band_hz": 5000,
    "audible_at_s": 1.34
   },
@@ -1068,12 +1136,13 @@
    "t": 23.23,
    "end": 25.59,
    "event": null,
-   "anchor": "beat B13 start + 0.03",
-   "peak_dbfs": -6.5,
-   "attack_ms": 21.2,
+   "anchor": "beat B13 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 21.3,
    "onset_ms": 18.5,
    "hard_end": false,
-   "note": "DOOR-MOM line, -19.0 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "DOOR-MOM line, -16.2 LUFS (like every line)"
   },
   {
    "id": "flap-up-1",
@@ -1086,10 +1155,11 @@
    "attack_ms": 0.0,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 6,
    "note": "mail-slot squeak as the flap lifts; the latch tick and the start of the squeal full, the rest ducked under the door voice",
-   "audible_db": 42.7,
+   "audible_db": 41.4,
    "audible_band_hz": 4000,
-   "audible_at_s": 0.04
+   "audible_at_s": 0.045
   },
   {
    "id": "flap-down-1",
@@ -1102,8 +1172,9 @@
    "attack_ms": 0.1,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "metal CLACK as the flap drops, with ring",
-   "audible_db": 52.2,
+   "audible_db": 51.4,
    "audible_band_hz": 1250,
    "audible_at_s": 0.045
   },
@@ -1114,14 +1185,15 @@
    "end": 31.555,
    "event": null,
    "anchor": "beat B14 start -> event record-scratch",
-   "peak_dbfs": -26.3,
+   "peak_dbfs": -26.1,
    "attack_ms": 1151.9,
-   "onset_ms": 198.33,
+   "onset_ms": 452.79,
    "hard_end": false,
+   "duck_db": 10,
    "note": "B14-B16 drone low; stops for the scratch",
-   "audible_db": 28.7,
-   "audible_band_hz": 63,
-   "audible_at_s": 1.9
+   "audible_db": 41.8,
+   "audible_band_hz": 400,
+   "audible_at_s": 1.93
   },
   {
    "id": "sub-bass swell",
@@ -1131,23 +1203,25 @@
    "event": null,
    "anchor": "beat B16 -> event record-scratch",
    "peak_dbfs": -15.2,
-   "attack_ms": 5250.7,
-   "onset_ms": 4692.65,
+   "attack_ms": 5251.1,
+   "onset_ms": 4692.6,
    "hard_end": false,
+   "duck_db": 4,
    "note": "B16: sub-bass swell"
   },
   {
    "id": "B14 NARRATOR",
    "stem": "voice",
-   "t": 25.63,
-   "end": 27.6204,
+   "t": 25.6325,
+   "end": 27.6092,
    "event": null,
-   "anchor": "beat B14 start + 0.03",
+   "anchor": "beat B14 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 27.0,
-   "onset_ms": 26.4,
+   "attack_ms": 24.4,
+   "onset_ms": 23.88,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "bwomp",
@@ -1160,36 +1234,39 @@
    "attack_ms": 5.6,
    "onset_ms": 3.35,
    "hard_end": false,
+   "duck_db": 18,
    "note": "tiny comedic 'bwop' after 'outside', on Milo's look; short, so it is over by B15's line start (B15: 'No SFX')",
-   "audible_db": 44.3,
-   "audible_band_hz": 400,
-   "audible_at_s": 0.0
+   "audible_db": 38.4,
+   "audible_band_hz": 1250,
+   "audible_at_s": 0.005
   },
   {
    "id": "B15 BRODY",
    "stem": "voice",
    "t": 27.73,
-   "end": 28.8907,
+   "end": 28.8815,
    "event": null,
-   "anchor": "beat B15 start + 0.03",
-   "peak_dbfs": -6.5,
+   "anchor": "beat B15 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
    "attack_ms": 46.5,
    "onset_ms": 19.5,
    "hard_end": false,
-   "note": "BRODY line, -19.0 dBFS RMS (whispered)"
+   "duck_db": 0.0,
+   "note": "BRODY line, -16.2 LUFS (like every line) (whispered)"
   },
   {
    "id": "B16 DOOR-BRODY",
    "stem": "voice",
    "t": 29.53,
-   "end": 30.9332,
+   "end": 30.9207,
    "event": null,
-   "anchor": "beat B16 start + 0.03",
-   "peak_dbfs": -6.5,
-   "attack_ms": 43.0,
-   "onset_ms": 30.12,
+   "anchor": "beat B16 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 42.9,
+   "onset_ms": 30.0,
    "hard_end": false,
-   "note": "DOOR-BRODY line, -19.0 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "DOOR-BRODY line, -16.2 LUFS (like every line)"
   },
   {
    "id": "flap-up-2",
@@ -1202,10 +1279,11 @@
    "attack_ms": 0.0,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 6,
    "note": "mail-slot squeak as the flap lifts; the latch tick and the start of the squeal full, the rest ducked under the door voice",
-   "audible_db": 44.3,
+   "audible_db": 43.9,
    "audible_band_hz": 4000,
-   "audible_at_s": 0.025
+   "audible_at_s": 0.095
   },
   {
    "id": "flap-down-2",
@@ -1218,23 +1296,25 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "metal CLACK as the flap drops, with ring",
-   "audible_db": 57.0,
+   "audible_db": 57.2,
    "audible_band_hz": 1250,
    "audible_at_s": 0.0
   },
   {
    "id": "B17 BRODY",
    "stem": "voice",
-   "t": 31.53,
-   "end": 32.8518,
+   "t": 31.5329,
+   "end": 32.8111,
    "event": null,
-   "anchor": "beat B17 start + 0.03",
-   "peak_dbfs": -4.5,
-   "attack_ms": 29.7,
-   "onset_ms": 29.38,
+   "anchor": "beat B17 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 26.8,
+   "onset_ms": 26.5,
    "hard_end": false,
-   "note": "BRODY line, -17.0 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "BRODY line, -16.2 LUFS (like every line)"
   },
   {
    "id": "record-scratch",
@@ -1247,8 +1327,9 @@
    "attack_ms": 17.2,
    "onset_ms": 1.17,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "quick record scratch on 'Wait' (made from our own beat)",
-   "audible_db": 50.2,
+   "audible_db": 50.1,
    "audible_band_hz": 800,
    "audible_at_s": 0.19
   },
@@ -1263,6 +1344,7 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B17: after the scratch a low heartbeat starts",
    "audible_db": 25.0,
    "audible_band_hz": 63,
@@ -1279,6 +1361,7 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B17: after the scratch a low heartbeat starts",
    "audible_db": 34.3,
    "audible_band_hz": 80,
@@ -1295,23 +1378,25 @@
    "attack_ms": 440.4,
    "onset_ms": 149.96,
    "hard_end": false,
+   "duck_db": 10,
    "note": "B18: deep drone",
-   "audible_db": 22.5,
+   "audible_db": 29.5,
    "audible_band_hz": 63,
    "audible_at_s": 1.63
   },
   {
    "id": "B18 NARRATOR",
    "stem": "voice",
-   "t": 33.33,
-   "end": 35.866,
+   "t": 33.3325,
+   "end": 35.8548,
    "event": null,
-   "anchor": "beat B18 start + 0.03",
+   "anchor": "beat B18 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 22.4,
-   "onset_ms": 22.25,
+   "attack_ms": 19.9,
+   "onset_ms": 19.81,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "heartbeat (louder)",
@@ -1324,10 +1409,11 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B18: heartbeat louder; cut completely at knock-7",
-   "audible_db": 31.7,
+   "audible_db": 22.0,
    "audible_band_hz": 63,
-   "audible_at_s": 0.27
+   "audible_at_s": 0.03
   },
   {
    "id": "heartbeat (louder)",
@@ -1340,8 +1426,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B18: heartbeat louder; cut completely at knock-7",
-   "audible_db": 23.2,
+   "audible_db": 29.7,
    "audible_band_hz": 80,
    "audible_at_s": 0.31
   },
@@ -1356,10 +1443,11 @@
    "attack_ms": 0.3,
    "onset_ms": 0.15,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "faint floorboard creak outside the door",
-   "audible_db": 28.5,
+   "audible_db": 24.5,
    "audible_band_hz": 500,
-   "audible_at_s": 0.025
+   "audible_at_s": 0.315
   },
   {
    "id": "heartbeat (louder)",
@@ -1372,10 +1460,11 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B18: heartbeat louder; cut completely at knock-7",
-   "audible_db": 26.2,
-   "audible_band_hz": 63,
-   "audible_at_s": 0.23
+   "audible_db": 28.3,
+   "audible_band_hz": 80,
+   "audible_at_s": 0.31
   },
   {
    "id": "heartbeat (louder)",
@@ -1388,8 +1477,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": true,
+   "duck_db": 3,
    "note": "B18: heartbeat louder; cut completely at knock-7",
-   "audible_db": 24.6,
+   "audible_db": 27.4,
    "audible_band_hz": 80,
    "audible_at_s": 0.01
   },
@@ -1404,6 +1494,7 @@
    "attack_ms": 0.1,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 5,
    "note": "signature knock 1 (same file as the hook), full with the sub",
    "audible_db": 51.5,
    "audible_band_hz": 63,
@@ -1420,6 +1511,7 @@
    "attack_ms": 0.1,
    "onset_ms": 0.0,
    "hard_end": false,
+   "duck_db": 5,
    "note": "signature knock 2 (same file as the hook), full with the sub",
    "audible_db": 57.0,
    "audible_band_hz": 500,
@@ -1428,28 +1520,30 @@
   {
    "id": "B20 NARRATOR",
    "stem": "voice",
-   "t": 37.23,
-   "end": 38.6146,
+   "t": 37.2319,
+   "end": 38.6106,
    "event": null,
-   "anchor": "beat B20 start + 0.03",
-   "peak_dbfs": -9.0,
-   "attack_ms": 24.0,
-   "onset_ms": 20.1,
+   "anchor": "beat B20 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 22.2,
+   "onset_ms": 18.23,
    "hard_end": false,
-   "note": "NARRATOR line, -21.5 dBFS RMS (whispered)"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line) (whispered)"
   },
   {
    "id": "B21 NARRATOR",
    "stem": "voice",
-   "t": 38.73,
-   "end": 40.0452,
+   "t": 38.7308,
+   "end": 40.0414,
    "event": null,
-   "anchor": "beat B21 start + 0.03",
+   "anchor": "beat B21 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 40.9,
-   "onset_ms": 31.62,
+   "attack_ms": 40.0,
+   "onset_ms": 30.69,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "light-off",
@@ -1462,23 +1556,25 @@
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "light-switch click in the hallway as the light under the door goes out",
-   "audible_db": 29.9,
+   "audible_db": 32.0,
    "audible_band_hz": 400,
    "audible_at_s": 0.03
   },
   {
    "id": "B22 BRODY",
    "stem": "voice",
-   "t": 40.13,
-   "end": 41.5137,
+   "t": 40.1325,
+   "end": 41.5018,
    "event": null,
-   "anchor": "beat B22 start + 0.03",
-   "peak_dbfs": -8.5,
-   "attack_ms": 25.4,
-   "onset_ms": 23.81,
+   "anchor": "beat B22 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 22.9,
+   "onset_ms": 21.35,
    "hard_end": false,
-   "note": "BRODY line, -21.0 dBFS RMS (whispered)"
+   "duck_db": 0.0,
+   "note": "BRODY line, -16.2 LUFS (like every line) (whispered)"
   },
   {
    "id": "womp",
@@ -1491,6 +1587,7 @@
    "attack_ms": 6.6,
    "onset_ms": 1.58,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "tiny low comedic 'womp'",
    "audible_db": 44.6,
    "audible_band_hz": 800,
@@ -1503,27 +1600,29 @@
    "end": 48.5,
    "event": null,
    "anchor": "beat B23 start -> event hum-cut (hard stop)",
-   "peak_dbfs": -31.9,
+   "peak_dbfs": -28.4,
    "attack_ms": 2799.9,
    "onset_ms": 353.4,
    "hard_end": false,
+   "duck_db": 8,
    "note": "a thin, high, rising tone; hard-stops with the fridge hum",
-   "audible_db": 26.4,
+   "audible_db": 37.9,
    "audible_band_hz": 1250,
    "audible_at_s": 0.465
   },
   {
    "id": "B23 NARRATOR",
    "stem": "voice",
-   "t": 41.93,
-   "end": 44.5358,
+   "t": 41.9306,
+   "end": 44.531,
    "event": null,
-   "anchor": "beat B23 start + 0.03",
+   "anchor": "beat B23 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 24.0,
-   "onset_ms": 23.6,
+   "attack_ms": 23.4,
+   "onset_ms": 23.02,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "paper-starts",
@@ -1536,6 +1635,7 @@
    "attack_ms": 0.3,
    "onset_ms": 0.1,
    "hard_end": false,
+   "duck_db": 4,
    "note": "slow paper scrape over wood, from paper-starts to paper-stops (abrupt stop)",
    "audible_db": 29.9,
    "audible_band_hz": 8000,
@@ -1544,15 +1644,16 @@
   {
    "id": "B24 NARRATOR",
    "stem": "voice",
-   "t": 44.63,
-   "end": 46.0062,
+   "t": 44.632,
+   "end": 45.9987,
    "event": null,
-   "anchor": "beat B24 start + 0.03",
+   "anchor": "beat B24 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 35.1,
-   "onset_ms": 28.54,
+   "attack_ms": 33.0,
+   "onset_ms": 26.52,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "paper-flutter",
@@ -1565,23 +1666,25 @@
    "attack_ms": 4.3,
    "onset_ms": 1.29,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "the strip flutters and settles (over \"The other\", above the voice band)",
-   "audible_db": 36.7,
+   "audible_db": 36.4,
    "audible_band_hz": 6300,
    "audible_at_s": 0.0
   },
   {
    "id": "B25 NARRATOR",
    "stem": "voice",
-   "t": 46.43,
-   "end": 48.648,
+   "t": 46.4313,
+   "end": 48.6425,
    "event": null,
-   "anchor": "beat B25 start + 0.03",
-   "peak_dbfs": -9.0,
-   "attack_ms": 24.2,
-   "onset_ms": 23.1,
+   "anchor": "beat B25 start + 0.03 (+ trimmed lead-in)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 22.9,
+   "onset_ms": 21.79,
    "hard_end": false,
-   "note": "NARRATOR line, -21.5 dBFS RMS (whispered)"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line) (whispered)"
   },
   {
    "id": "room tone (after the closet knock)",
@@ -1594,6 +1697,7 @@
    "attack_ms": 257.3,
    "onset_ms": 91.12,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "back, quieter, under the knock; no hum (it is inside)",
    "audible_db": 63.5,
    "audible_band_hz": 6300,
@@ -1610,6 +1714,7 @@
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "THE closet knock: dry (no reverb), close, slat rattle, sub drop ringing ~1 s",
    "audible_db": 105.4,
    "audible_band_hz": 63,
@@ -1626,6 +1731,7 @@
    "attack_ms": 1018.7,
    "onset_ms": 560.23,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "B27: a faint high tone fades up",
    "audible_db": 42.4,
    "audible_band_hz": 2500,
@@ -1634,15 +1740,16 @@
   {
    "id": "B27 INSIDE-MOM",
    "stem": "voice",
-   "t": 50.23,
-   "end": 51.7027,
+   "t": 50.2305,
+   "end": 51.6964,
    "event": null,
-   "anchor": "beat B27 start + 0.03",
+   "anchor": "beat B27 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 36.6,
-   "onset_ms": 23.85,
+   "attack_ms": 36.1,
+   "onset_ms": 23.31,
    "hard_end": false,
-   "note": "INSIDE-MOM line, -17.5 dBFS RMS (whispered)"
+   "duck_db": 0.0,
+   "note": "INSIDE-MOM line, -16.2 LUFS (like every line) (whispered)"
   },
   {
    "id": "glint-2",
@@ -1655,8 +1762,9 @@
    "attack_ms": 0.0,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "tiny brass 'tick' as the glint appears",
-   "audible_db": 37.8,
+   "audible_db": 38.3,
    "audible_band_hz": 3150,
    "audible_at_s": 0.035
   },
@@ -1671,8 +1779,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B28: Milo's heartbeat pounding",
-   "audible_db": 47.8,
+   "audible_db": 48.7,
    "audible_band_hz": 63,
    "audible_at_s": 0.15
   },
@@ -1687,23 +1796,25 @@
    "attack_ms": 670.5,
    "onset_ms": 0.02,
    "hard_end": false,
+   "duck_db": 12,
    "note": "high violin tremolo rising under \"Of course...\"",
-   "audible_db": 52.3,
+   "audible_db": 52.5,
    "audible_band_hz": 800,
    "audible_at_s": 1.29
   },
   {
    "id": "B28 NARRATOR",
    "stem": "voice",
-   "t": 51.93,
-   "end": 53.9447,
+   "t": 51.9313,
+   "end": 53.9302,
    "event": null,
-   "anchor": "beat B28 start + 0.03",
+   "anchor": "beat B28 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
-   "attack_ms": 23.3,
-   "onset_ms": 21.77,
+   "attack_ms": 37.6,
+   "onset_ms": 20.5,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "heartbeat (pounding)",
@@ -1716,8 +1827,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B28: Milo's heartbeat pounding",
-   "audible_db": 47.5,
+   "audible_db": 47.4,
    "audible_band_hz": 63,
    "audible_at_s": 0.05
   },
@@ -1732,8 +1844,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B28: Milo's heartbeat pounding",
-   "audible_db": 54.0,
+   "audible_db": 57.2,
    "audible_band_hz": 63,
    "audible_at_s": 0.05
   },
@@ -1748,8 +1861,9 @@
    "attack_ms": 0.0,
    "onset_ms": 0.0,
    "hard_end": true,
+   "duck_db": 0.0,
    "note": "slow closet-knob creak, cut by the freeze",
-   "audible_db": 42.6,
+   "audible_db": 43.2,
    "audible_band_hz": 630,
    "audible_at_s": 0.69
   },
@@ -1764,8 +1878,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B28: Milo's heartbeat pounding",
-   "audible_db": 38.2,
+   "audible_db": 38.3,
    "audible_band_hz": 63,
    "audible_at_s": 0.01
   },
@@ -1780,8 +1895,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": true,
+   "duck_db": 3,
    "note": "B28: Milo's heartbeat pounding",
-   "audible_db": 48.1,
+   "audible_db": 48.7,
    "audible_band_hz": 63,
    "audible_at_s": 0.18
   },
@@ -1796,6 +1912,7 @@
    "attack_ms": 3.3,
    "onset_ms": 1.81,
    "hard_end": false,
+   "duck_db": 8,
    "note": "freeze stinger: deep boom",
    "audible_db": 78.5,
    "audible_band_hz": 63,
@@ -1812,6 +1929,7 @@
    "attack_ms": 2.4,
    "onset_ms": 0.5,
    "hard_end": false,
+   "duck_db": 0.0,
    "note": "freeze stinger: sharp string screech",
    "audible_db": 52.6,
    "audible_band_hz": 2000,
@@ -1828,8 +1946,9 @@
    "attack_ms": 376.1,
    "onset_ms": 122.19,
    "hard_end": false,
+   "duck_db": 8,
    "note": "low drone under the CTA, cut clean at the end",
-   "audible_db": 35.5,
+   "audible_db": 40.5,
    "audible_band_hz": 160,
    "audible_at_s": 1.9
   },
@@ -1837,14 +1956,15 @@
    "id": "B30 NARRATOR",
    "stem": "voice",
    "t": 54.53,
-   "end": 58.2092,
+   "end": 58.1984,
    "event": null,
-   "anchor": "beat B30 start + 0.03",
+   "anchor": "beat B30 start + 0.03 (+ trimmed lead-in)",
    "peak_dbfs": -5.0,
    "attack_ms": 41.9,
    "onset_ms": 33.69,
    "hard_end": false,
-   "note": "NARRATOR line, -17.5 dBFS RMS"
+   "duck_db": 0.0,
+   "note": "NARRATOR line, -16.2 LUFS (like every line)"
   },
   {
    "id": "heartbeat (one per second)",
@@ -1857,8 +1977,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B29-B30: one slow heartbeat per second under the CTA",
-   "audible_db": 22.2,
+   "audible_db": 25.5,
    "audible_band_hz": 63,
    "audible_at_s": 0.04
   },
@@ -1873,8 +1994,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B29-B30: one slow heartbeat per second under the CTA",
-   "audible_db": 19.4,
+   "audible_db": 18.7,
    "audible_band_hz": 80,
    "audible_at_s": 0.36
   },
@@ -1889,8 +2011,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B29-B30: one slow heartbeat per second under the CTA",
-   "audible_db": 33.7,
+   "audible_db": 24.6,
    "audible_band_hz": 80,
    "audible_at_s": 0.09
   },
@@ -1905,8 +2028,9 @@
    "attack_ms": 4.6,
    "onset_ms": 1.15,
    "hard_end": false,
+   "duck_db": 3,
    "note": "B29-B30: one slow heartbeat per second under the CTA",
-   "audible_db": 27.1,
+   "audible_db": 22.8,
    "audible_band_hz": 80,
    "audible_at_s": 0.33
   }

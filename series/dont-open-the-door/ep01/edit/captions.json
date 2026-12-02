@@ -573,7 +573,7 @@
   "speaker": "BRODY",
   "text": "THAT DEEP?",
   "t0": 32.267,
-  "t1": 33.0,
+  "t1": 32.967,
   "colours": [
    "#3DFF6E",
    "#3DFF6E"
@@ -773,7 +773,7 @@
   "speaker": "NARRATOR",
   "text": "OF RULE 8",
   "t0": 45.133,
-  "t1": 46.167,
+  "t1": 46.133,
   "colours": [
    "#FF2E2E",
    "#FF2E2E",
@@ -806,7 +806,7 @@
   "speaker": "INSIDE-MOM",
   "text": "ME IN",
   "t0": 51.233,
-  "t1": 51.867,
+  "t1": 51.833,
   "colours": [
    "#FF2E2E",
    "#FF2E2E"
@@ -923,7 +923,7 @@
   "speaker": "NARRATOR",
   "text": "THAT DOOR",
   "t0": 57.7,
-  "t1": 58.367,
+  "t1": 58.333,
   "colours": [
    "#FF2E2E",
    "#FF2E2E"

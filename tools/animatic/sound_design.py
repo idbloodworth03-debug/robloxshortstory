@@ -34,6 +34,13 @@ SR = 48000
 STEMS = ('voice', 'fx', 'music')
 LUFS_TARGET, TP_CEILING = -14.0, -1.5  # dBTP ceiling of the WAV master; AAC encoding adds a few tenths
 VOICE_RMS = {'NARRATOR': -17.5, 'BRODY': -17.0, 'DOOR-MOM': -19.0, 'DOOR-BRODY': -19.0, 'INSIDE-MOM': -17.5}  # active-speech RMS, dBFS
+# (only a first rough level now:) every line of every speaker is then set to the SAME integrated loudness before
+# mixing (director rules, Step 3.12), its peaks limited at VOICE_PEAK; the clip ends get short fades (Step 3.3)
+VOICE_LUFS, VOICE_PEAK = -16.2, -5.0
+CLIP_FADE_IN, CLIP_FADE_OUT = 0.010, 0.030  # s
+HARD_CUT_FADE = 0.008  # s: a scripted hard cut stops dead, through an 8 ms fade, so it never clicks (creator, Step 3)
+XFADE = 1.0  # s: every other change of music is a crossfade (Step 3.9)
+MUSIC_UNDER_VOICE = (15.0, 20.0)  # dB: music under a line sits this far below the voice (Step 3.10)
 NO_SOUND_EVENTS = {'point', 'glint-1', 'glint-blink'}  # timeline events whose sound is '(none)'
 VOICE_EVENTS = {'coming', 'inside'}  # events that ARE a voice word (placed by the voice line itself)
 
@@ -967,14 +974,16 @@ def strings(notes, dur, seed, trem_hz=14.0, gliss=None, dyn=None, body='violin',
     return minphase(x, eq) * d
 
 
-def riser(dur, seed):
-    """A noise riser: a band climbing 600 Hz -> 7 kHz, swelling, with a sine gliding up under it."""
+def riser(dur, seed, hold=0.0):
+    """A noise riser: a band climbing 600 Hz -> 7 kHz over `dur`, swelling, with a sine gliding up under it; it then
+    holds its top for `hold` seconds (for a crossfade out past the cut)."""
     rng = seeded(seed)
-    n = n_(dur)
+    n = n_(dur + hold)
     t = t_(n)
-    x = shaped_noise(dur, rng, lambda tt, f: np.exp(-0.5 * (np.log2(np.maximum(f, 20) / (600 * (7000 / 600) ** (tt / dur))) / 0.6) ** 2))
-    tone = np.sin(2 * np.pi * np.cumsum(300 * 4 ** (t / dur)) / SR)
-    return (norm(x) + 0.25 * tone) * (t / dur) ** 2
+    p = np.minimum(t / dur, 1.0)
+    x = shaped_noise(dur + hold, rng, lambda tt, f: np.exp(-0.5 * (np.log2(np.maximum(f, 20) / (600 * (7000 / 600) ** min(tt / dur, 1.0))) / 0.6) ** 2))
+    tone = np.sin(2 * np.pi * np.cumsum(300 * 4 ** p) / SR)
+    return (norm(x) + 0.25 * tone) * p ** 2
 
 
 def bass_drop():
@@ -1039,7 +1048,7 @@ class Mixer:
         return self._irs[kind]
 
     def place(self, bus, t, x, name, *, peak=None, rms=None, gain=0.0, pan=0.0, duck=0.0, duck_after=0.0, duck_env=None, room=None,
-              end=None, fade_out=0.004, event=None, anchor=None, note=''):
+              end=None, fade_out=HARD_CUT_FADE, event=None, anchor=None, note=''):
         """Add a cue. peak/rms: level of the dry cue in dBFS; room: (space, wet dB); end: hard cut time (s);
         duck: dB of ducking under the voices, from duck_after seconds into the cue (a hit stays full, its tail ducks);
         duck_env: the voice-activity curve to duck with (default: self.duck; see fast_duck for one that lets go at once);
@@ -1076,7 +1085,7 @@ class Mixer:
         self.cues.append({'id': name, 'stem': bus, 't': round(t, 4), 'end': round(i1 / SR, 4), 'event': event, 'anchor': anchor,
                           'peak_dbfs': round(peak_db(y), 1) if len(y) else None, 'attack_ms': None if attack is None else round(attack, 1),
                           'onset_ms': None if onset is None else round(onset, 2),
-                          'hard_end': bool(cut and fade_out <= 0.01 and i1 < self.n), 'note': note})
+                          'hard_end': bool(cut and fade_out <= 0.01 and i1 < self.n), 'duck_db': duck, 'note': note})
         return y
 
     def set_duck(self, attack=0.02, release=0.25, hold=0.1, look=0.03):
@@ -1111,9 +1120,9 @@ class Mixer:
         return np.interp(np.arange(self.n), idx, out)
 
     def mute(self, t0, t1, buses):
-        """Hard silence: nothing at all on these stems from t0 to t1 (a 2 ms fade into it, no click)."""
+        """Hard silence: nothing at all on these stems from t0 to t1 (a HARD_CUT_FADE fade into it, no click)."""
         i0, i1 = n_(t0), n_(t1)
-        k = n_(0.002)
+        k = n_(HARD_CUT_FADE)
         for b in buses:
             self.bus[b][i0 - k:i0] *= np.linspace(1, 0, k)[:, None]
             self.bus[b][i0:i1] = 0.0
@@ -1247,6 +1256,12 @@ def compress(x, thr_db, ratio=3.0, knee=6.0, attack=0.004, release=0.08):
     return x * undb(np.interp(np.arange(n), idx, out))
 
 
+def line_lufs(y):
+    """Integrated loudness (BS.1770, by ffmpeg) of one mono voice line as it plays on the stereo bus (L = R)."""
+    z = np.concatenate([np.asarray(y, float), np.zeros(n_(0.5))])  # >= one 400 ms block even for a short line
+    return ebur128(np.stack([z, z], 1))['I']
+
+
 def active_rms_db(x, floor_db=25.0):
     """RMS of the speech in a line: 20 ms frames within floor_db of the loudest frame."""
     m = mono(x)
@@ -1255,6 +1270,65 @@ def active_rms_db(x, floor_db=25.0):
     p = np.mean(fr ** 2, 1)
     keep = p > p.max() * undb(-floor_db) ** 2
     return float(10 * np.log10(p[keep].mean() + 1e-20))
+
+
+def duck_music_to_target(mx, lines, ramp=0.1):
+    """Music under each voice line to MUSIC_UNDER_VOICE dB below the voice (mean power over the line, as check_sound
+    measures it). Too loud: the whole music bus is turned down to the near edge of the band over that line. Ducked
+    deeper than the far edge: the DUCKED music cues playing there are let up toward it, by at most their own duck (so
+    never above their un-ducked level); cues that are not ducked (faint beds the script wants faint) stay as they are.
+    Gain ramps of up to `ramp` s, never overlapping the next line's."""
+    lo, hi = MUSIC_UNDER_VOICE
+    v = mono(mx.bus['voice'])
+    music = [(k, c) for k, c in zip(mx.keep, mx.cues) if c['stem'] == 'music']
+    spans = sorted(((t0, t0 + len(x) / (SR // 2)) for b, t0, x, spk in lines))  # x: the 24 kHz line
+    down_t, down_g = [0.0], [0.0]
+    report = []
+    for k, (t0, t1) in enumerate(spans):
+        r_in = min(ramp, (t0 - (spans[k - 1][1] if k else 0.0)) / 2)
+        r_out = min(ramp, ((spans[k + 1][0] if k + 1 < len(spans) else mx.n / SR) - t1) / 2)
+        i0, i1 = n_(t0), n_(t1)
+        pv = np.mean(v[i0:i1] ** 2)
+        pd = pn = 0.0
+        duckable = []
+        for (name, bus, j0, y), c in music:
+            a_, z_ = max(i0, j0), min(i1, j0 + len(y))
+            if z_ <= a_:
+                continue
+            p = np.sum(mono(y[a_ - j0:z_ - j0]) ** 2) / (i1 - i0)
+            if c['duck_db'] > 0:
+                pd += p
+                duckable.append((j0, y, c['duck_db'], p))
+            else:
+                pn += p
+        if pd + pn < 1e-10:
+            continue
+        diff = 10 * np.log10(pv / (pd + pn))
+        if diff < lo:  # too loud: everything down
+            g = diff - (lo + 0.5)
+            down_t += [t0 - r_in, t0, t1, t1 + r_out]
+            down_g += [0.0, g, g, 0.0]
+            report.append(f'{t0:.2f}:{g:+.1f}')
+        elif diff > hi and pd > 0:  # ducked too deep: let the ducked cues up
+            need = (pv / 10 ** ((hi - 0.5) / 10) - pn) / pd
+            if need <= 1:
+                continue
+            g = min(10 * np.log10(need), min(d for _, _, d, p in duckable if p >= 0.1 * pd))  # (a cue silent there does not cap it)
+            w0, w1 = n_(t0 - r_in), n_(t1 + r_out)
+            win = np.interp(t_(w1 - w0) + (t0 - r_in), [t0 - r_in, t0, t1, t1 + r_out], [0, 1, 1, 0])
+            for j0, y, d, p in duckable:
+                a_, z_ = max(w0, j0), min(w1, j0 + len(y))
+                if z_ > a_:
+                    f = 1 + (undb(g) - 1) * win[a_ - w0:z_ - w0, None]
+                    mx.bus['music'][a_:z_] += y[a_ - j0:z_ - j0] * (f - 1)
+                    y[a_ - j0:z_ - j0] *= f  # the kept copy of the cue too (audibility() measures each cue from it)
+            report.append(f'{t0:.2f}:+{g:.1f}(ducked cues)')
+    down_t.append(mx.n / SR); down_g.append(0.0)
+    env = undb(np.interp(t_(mx.n), down_t, down_g))
+    mx.bus['music'] *= env[:, None]
+    for (name, bus, j0, y), c in music:
+        y *= env[j0:j0 + len(y), None] if y.ndim == 2 else env[j0:j0 + len(y)]
+    print('music under the voices, adjusted (line start: dB):', ' '.join(report))
 
 
 def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=None):
@@ -1279,13 +1353,19 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
     mx = Mixer(total)
     mx.keep = keep if keep is not None else []
     # ------------------------------------------------ voices: 48 kHz, a high-pass, gentle compression, each line to its speaker's level
+    clip_dir = ep / 'audio' / 'lines'
+    clip_dir.mkdir(parents=True, exist_ok=True)
     for b, t0, x, spk in lines:
-        y = minphase(resample_2x(x), hp(75, 2))
+        y = minphase(resample_2x(x), hp(75, 2))  # the one sample-rate change: 24 kHz TTS -> 48 kHz, then 48 kHz throughout
         y = compress(y, active_rms_db(y) + 4.0)  # only the syllables more than 4 dB over the line's average
-        target = VOICE_RMS.get(spk, VOICE_RMS['NARRATOR']) + line_gain_db.get(b['id'], 0.0)
-        y, _ = true_peak_limit(y * undb(target - active_rms_db(y)), target + 12.5, release=0.05)  # peaks at most 12.5 dB over the RMS
-        mx.place('voice', t0, y, f"{b['id']} {spk}", anchor=f"beat {b['id']} start + 0.03", note=f'{spk} line, {target} dBFS RMS'
-                 + (' (whispered)' if b['id'] in line_gain_db else ''))
+        y = y * undb(VOICE_RMS.get(spk, VOICE_RMS['NARRATOR']) - active_rms_db(y))
+        for _ in range(4):  # the same integrated loudness for every line (peaks limited; the limiter costs a little)
+            y = y * undb(VOICE_LUFS - line_lufs(y))
+            y, _ = true_peak_limit(y, VOICE_PEAK, release=0.05)
+        y = fades(y, a=CLIP_FADE_IN, r=CLIP_FADE_OUT)
+        sf.write(clip_dir / f"{b['id']}_{spk}.wav", y.astype(np.float32), SR, subtype='PCM_24')  # the clip exactly as mixed
+        mx.place('voice', t0, y, f"{b['id']} {spk}", anchor=f"beat {b['id']} start + 0.03 (+ trimmed lead-in)",
+                 note=f'{spk} line, {VOICE_LUFS} LUFS (like every line)' + (' (whispered)' if b['id'] in line_gain_db else ''))
     mx.set_duck()
     v = mono(mx.bus['voice'])
     narr_peak_b01 = peak_db(v[n_(start('B01')):n_(stop('B01'))])
@@ -1295,17 +1375,17 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
 
     # ------------------------------------------------ beds (fx): room tone, HVAC, fridge
     silence0, silence1 = EV['hum-cut'], EV['closet-knock']  # the dead-silence window: no music, no hum, no room tone
-    mx.place('fx', 0.0, fades(room_tone(silence0, 'room-1'), r=0.002), 'room tone', rms=-54.5, duck=1.5, anchor='0.0 -> event hum-cut',
+    mx.place('fx', 0.0, fades(room_tone(silence0, 'room-1'), r=HARD_CUT_FADE), 'room tone', rms=-54.5, duck=1.5, anchor='0.0 -> event hum-cut',
              note='quiet apartment air; off in the dead-silence window')
     mx.place('fx', silence1, fades(room_tone(total - silence1, 'room-2'), a=0.6), 'room tone (after the closet knock)', rms=-58.5,
              anchor='event closet-knock -> end', note='back, quieter, under the knock; no hum (it is inside)')
-    mx.place('fx', start('B02'), fades(hvac(silence0 - start('B02')), a=0.4, r=0.002), 'building HVAC hum', rms=-48.5, duck=1.5,
+    mx.place('fx', start('B02'), fades(hvac(silence0 - start('B02')), a=0.4, r=HARD_CUT_FADE), 'building HVAC hum', rms=-48.5, duck=1.5,
              anchor='beat B02 start -> event hum-cut', note='B02: faint building HVAC hum')
     fr = fridge_hum(silence0 - start('B03'))
     lvl = np.where(t_(len(fr)) < stop('B05') - start('B03'), -36.0, -45.5)  # dBFS RMS: clear in the kitchen shots, then faint
     lvl = box_smooth(lvl, n_(0.3))
     fr = fr / np.sqrt(np.mean(fr ** 2)) * undb(lvl)
-    mx.place('fx', start('B03'), fades(fr, a=0.03, r=0.002), 'fridge hum', pan=-0.15, duck=4, anchor='beat B03 start -> event hum-cut',
+    mx.place('fx', start('B03'), fades(fr, a=0.03, r=HARD_CUT_FADE), 'fridge hum', pan=-0.15, duck=4, anchor='beat B03 start -> event hum-cut',
              note='clear in S03/S04 (the kitchen, the note on the fridge: -36 dBFS RMS), faint under every quiet moment after (-45.5); cuts dead at hum-cut')
 
     # ------------------------------------------------ the signature knock (the series' sound logo): three knock files,
@@ -1399,7 +1479,7 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
     ev('paper-flutter', 'fx', paper_flutter(), peak=-11, room=('room', -18), note='the strip flutters and settles (over "The other", above the voice band)')
     # ------------------------------------------------ B27-B30: inside
     ev('glint-2', 'fx', brass_tick(), peak=-19, note="tiny brass 'tick' as the glint appears")
-    ev('knob-creak-2', 'fx', knob_creak_closet(), peak=-18, room=('room', -20), end=EV['freeze'], fade_out=0.003,
+    ev('knob-creak-2', 'fx', knob_creak_closet(), peak=-18, room=('room', -20), end=EV['freeze'], fade_out=HARD_CUT_FADE,
        note='slow closet-knob creak, cut by the freeze')
     # the freeze stinger stays under the closet knock (the loudest effect of the episode, by peak and by loudness)
     ev('freeze', 'fx', deep_boom(), name='freeze (deep boom)', peak=-8.0, duck=8, duck_after=0.25, note='freeze stinger: deep boom')
@@ -1415,7 +1495,7 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
             per = 60 / (bpm0 + (bpm1 - bpm0) * p)
             x = heartbeat(rng, 0.36 * per * rng.uniform(0.95, 1.05))
             mx.place('fx', t, x, name, peak=level0 + (level1 - level0) * p + rng.normal(0, 0.5), duck=3, end=t1 if cut else None,
-                     fade_out=0.003, anchor=anchor, note=note)
+                     fade_out=HARD_CUT_FADE, anchor=anchor, note=note)
             t += per
         return t
     t_hb = EV['record-scratch'] + 0.35
@@ -1431,60 +1511,62 @@ def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=N
                'B29-B30: one slow heartbeat per second under the CTA')
 
     # ------------------------------------------------ music
-    d = drone(stop('B05'), 'drone-1')
+    d = drone(stop('B05') + XFADE, 'drone-1')
     sw = np.interp(t_(len(d)), [0, start('B02'), start('B02') + 0.6, stop('B02'), start('B03')], [1, 1, 1.4, 1.4, 1.1])
-    mx.place('music', 0.0, fades(d * sw[:, None], a=1.2, r=0.015), 'dark drone', rms=-30.5, duck=10, anchor='0.0 -> beat B05 end',
-             note='low dark-ambient drone, fades in from 0.0; swells slightly in B02')
+    mx.place('music', 0.0, fades(d * sw[:, None], a=1.2, r=XFADE), 'dark drone', rms=-30.5, duck=10, anchor='0.0 -> beat B05 end (crossfade)',
+             note='low dark-ambient drone, fades in from 0.0; swells slightly in B02; crossfades into the goofy beat')
     t = start('B03')
     while t < t_dun - 0.05:  # the slow soft pulse: from B03 until the 'dun' (where it drops out)
         mx.place('music', t, soft_pulse(), 'soft pulse', peak=-23, duck=8, end=t_dun, anchor='beat B03 start -> the dun', note='slow soft pulse')
         t += 0.75
-    mx.place('music', start('B06'), goofy_beat(stop('B07') - start('B06'), 'goofy'), 'goofy bouncy beat', rms=-27, duck=9, end=stop('B07'),
-             fade_out=0.004, anchor='beat B06 start -> beat B07 end (stops dead)', note="Brody's intro only (original)")
+    mx.place('music', start('B06'), fades(goofy_beat(stop('B07') - start('B06'), 'goofy'), a=XFADE), 'goofy bouncy beat', rms=-27, duck=9,
+             end=stop('B07'), anchor='beat B06 start (crossfade) -> beat B07 end (stops dead)', note="Brody's intro only (original)")
     t0, t1 = EV['coming'], EV['whoosh']
     dur = t1 - t0
     g18 = start('B10') - t0
-    st = strings([(110.0, 0.8), (220.0, 1.0), (233.08, 0.9), (329.63, 0.8), (349.23, 0.75)], dur, 'panic-strings', trem_hz=15,
+    st = strings([(110.0, 0.8), (220.0, 1.0), (233.08, 0.9), (329.63, 0.8), (349.23, 0.75)], dur + XFADE, 'panic-strings', trem_hz=15,
                  gliss=lambda tt: 2 ** (5 * smoothstep((tt - g18) / (dur - g18)) / 12),
                  dyn=lambda tt: np.maximum(np.exp(-tt / 0.12), 0.38 + 0.62 * smoothstep((tt - g18) / (dur - g18))))
-    mx.place('music', t0, st, 'panic strings', peak=-14, duck=10, end=t1, anchor='event coming -> event whoosh',
-             note='a fast panic string stab under "Coming!", rising through B10-B11, cut on the tackle cut')
-    mx.place('music', start('B11'), riser(t1 - start('B11'), 'riser'), 'riser', peak=-21, duck=8, end=t1, anchor='beat B11 start -> event whoosh',
-             note='the riser builds into the cut')
+    mx.place('music', t0, fades(st, r=XFADE), 'panic strings', peak=-14, duck=10, anchor='event coming -> event whoosh (crossfade)',
+             note='a fast panic string stab under "Coming!", rising through B10-B11, crossfading out under the bass drop')
+    mx.place('music', start('B11'), fades(riser(t1 - start('B11'), 'riser', hold=XFADE), r=XFADE), 'riser', peak=-21, duck=8,
+             anchor='beat B11 start -> event whoosh (crossfade)', note='the riser builds into the cut')
     mx.place('music', EV['whoosh'], bass_drop(), 'slow-motion bass drop', peak=-10, duck=10, anchor='event whoosh',
              note='bass drop on the cut; its tail ducked under "I tackle him..."')
-    mx.place('music', EV['whoosh'] + 0.6, fades(drone(start('B13') - EV['whoosh'] - 0.6, 'drone-2'), a=1.0, r=0.15), 'drone (returns low)',
+    mx.place('music', EV['whoosh'] + 0.6, fades(drone(start('B13') - EV['whoosh'] - 0.6 + XFADE, 'drone-2'), a=1.0, r=XFADE), 'drone (returns low)',
              rms=-34.5, duck=10, anchor='event whoosh + 0.6 -> beat B13 start', note='then the drone returns low')
-    mx.place('music', start('B13'), fades(sine_tones(stop('B13') - start('B13'), [(5140, 1.0), (5153, 0.8), (7710, 0.15)], 'whine'), a=0.3, r=0.2),
+    mx.place('music', start('B13'), fades(sine_tones(stop('B13') - start('B13') + XFADE, [(5140, 1.0), (5153, 0.8), (7710, 0.15)], 'whine'), a=XFADE, r=XFADE),
              'faint high whine', rms=-47, anchor='beat B13', note='B13: everything drops to a faint high whine under the voice')
     d = drone(EV['record-scratch'] - start('B14'), 'drone-3')
     sub = sine_tones(len(d) / SR, [(41.2, 1.0), (82.4, 0.3), (123.6, 0.12)], 'sub-swell') * np.clip((t_(len(d)) - (start('B16') - start('B14'))) / (stop('B16') - start('B16')), 0, 1) ** 2
-    mx.place('music', start('B14'), fades(d, a=0.4), 'drone (low)', rms=-34.5, duck=10, end=EV['record-scratch'], fade_out=0.006,
+    mx.place('music', start('B14'), fades(d, a=XFADE), 'drone (low)', rms=-34.5, duck=10, end=EV['record-scratch'],
              anchor='beat B14 start -> event record-scratch', note='B14-B16 drone low; stops for the scratch')
-    mx.place('music', start('B14'), sub, 'sub-bass swell', peak=-15, duck=4, end=EV['record-scratch'], fade_out=0.006,
+    mx.place('music', start('B14'), sub, 'sub-bass swell', peak=-15, duck=4, end=EV['record-scratch'],
              anchor='beat B16 -> event record-scratch', note='B16: sub-bass swell')
     mx.place('music', start('B18'), fades(drone(EV['knock-7'] - start('B18'), 'drone-4', root=55, dark=1.6, sub_octave=0.5), a=0.8),
-             'deep drone', rms=-29.5, duck=10, end=EV['knock-7'], fade_out=0.004, anchor='beat B18 start -> event knock-7 (cut)', note='B18: deep drone')
+             'deep drone', rms=-29.5, duck=10, end=EV['knock-7'], anchor='beat B18 start -> event knock-7 (cut)', note='B18: deep drone')
     dur = silence0 - start('B23')
     tt = t_(n_(dur))
     rise = sine_tones(dur, [(1250 * (2100 / 1250) ** (tt / dur), 1.0), (1250 * (2100 / 1250) ** (tt / dur) + 2.5, 0.7)], 'thin-rise')
-    mx.place('music', start('B23'), fades(rise * undb(-14 * (1 - tt / dur)), a=0.5), 'thin high rising tone', rms=-36.5, duck=8,
-             end=silence0, fade_out=0.002, anchor='beat B23 start -> event hum-cut (hard stop)', note='a thin, high, rising tone; hard-stops with the fridge hum')
+    mx.place('music', start('B23'), fades(rise * undb(-14 * (1 - tt / dur)), a=0.5), 'thin high rising tone', rms=-33.0, duck=8,
+             end=silence0, anchor='beat B23 start -> event hum-cut (hard stop)', note='a thin, high, rising tone; hard-stops with the fridge hum')
     dur, L = stop('B27') - start('B27'), EV['freeze'] - start('B27')
     mx.place('music', start('B27'), sine_tones(L, [(2637, 1.0), (2650, 0.7)], 'high-tone') * np.minimum(1, t_(n_(L)) / dur) ** 2,
              'faint high tone', rms=-43.5, end=EV['freeze'], anchor='beat B27 start -> event freeze', note='B27: a faint high tone fades up')
     dur = EV['freeze'] - start('B28')
     vt = strings([(659.25, 1.0), (698.46, 0.9), (932.33, 0.7)], dur, 'violin-tremolo', trem_hz=16,
                  gliss=lambda x: 2 ** (4 * x / dur / 12), dyn=lambda x: undb(-14 * (1 - x / dur)))
-    mx.place('music', start('B28'), vt, 'violin tremolo riser', peak=-13, duck=12, end=EV['freeze'], fade_out=0.002,
+    mx.place('music', start('B28'), vt, 'violin tremolo riser', peak=-13, duck=12, end=EV['freeze'],
              anchor='beat B28 start -> event freeze (hard stop)', note='high violin tremolo rising under "Of course..."')
-    mx.place('music', start('B30'), fades(drone(total - start('B30'), 'drone-5', dark=1.3), a=0.5, r=0.004), 'low drone (CTA)', rms=-33.5, duck=8,
+    mx.place('music', start('B30'), fades(drone(total - start('B30'), 'drone-5', dark=1.3), a=0.5, r=HARD_CUT_FADE), 'low drone (CTA)', rms=-33.5, duck=8,
              anchor='beat B30 start -> end (cut clean)', note='low drone under the CTA, cut clean at the end')
+
+    duck_music_to_target(mx, lines)
 
     # ------------------------------------------------ the dead silence, the hard cut at the end
     mx.mute(silence0, silence1, ('fx', 'music'))
     for b in STEMS:
-        mx.bus[b][-n_(0.003):] *= np.linspace(1, 0, n_(0.003))[:, None]  # hard cut to silence at the very end (no click)
+        mx.bus[b][-n_(HARD_CUT_FADE):] *= np.linspace(1, 0, n_(HARD_CUT_FADE))[:, None]  # hard cut to silence at the very end (no click)
 
     # ------------------------------------------------ every sound event of the timeline has its cue
     placed = {c['event'] for c in mx.cues if c['event']}
