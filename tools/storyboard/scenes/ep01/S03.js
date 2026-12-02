@@ -155,7 +155,10 @@ export default async function ({ W, H, params, renderer }) {
   const HAND0 = new THREE.Vector3(-0.32, 2.85, 1.2), HAND1 = new THREE.Vector3(-0.25, 3.35, 1.55);
   const tgt = new THREE.Vector3(), led = new THREE.Vector3(), handW = new THREE.Vector3();
   function pose(t) {
-    const breath = Math.sin(t * 2 * Math.PI / 2.6 + 1.0);
+    const breath = 1.3 * Math.sin(t * 2 * Math.PI / 1.3 + 1.0);  // NERVOUS (beat 3): quick, shallow breathing
+    // ... and one quick nervous glance back over his shoulder toward the hallway (and the front door) during "Then he
+    // vanished.", out and back in ~0.6 s
+    const glance = smooth(remap(t, 1.55, 1.7)) * (1 - smooth(remap(t, 1.98, 2.18)));
     // the raise: aim 0 (floor) -> 1 (the note's torn edge), with a small overshoot that settles
     const a = settle(t, 0.4, 1.3, { overshoot: 0.05, settleTime: 0.3 });
     const lift = smooth(remap(t, 0.36, 1.2)); // the hand leads the beam a touch
@@ -165,14 +168,15 @@ export default async function ({ W, H, params, renderer }) {
     r.body.rotation.set(0.01 * breath + 0.03 * lift, 0, 0.012 * drift(t, 6, 0.6));
     r.armL.rotation.set(0.06 + 0.02 * breath, 0, 0.06 + 0.01 * drift(t, 7));
     // head: down at the screen, then up with the beam
-    r.head.rotation.set(lerp(0.24, 0.05, smooth(remap(t, 0.45, 1.25))) + 0.012 * breath, (params.mh ?? -0.2) + 0.015 * drift(t, 8, 0.7), 0.01 * drift(t, 9));
+    r.head.rotation.set(lerp(0.24, 0.05, smooth(remap(t, 0.45, 1.25))) + 0.012 * breath - 0.04 * glance,
+      (params.mh ?? -0.2) + 0.015 * drift(t, 8, 0.7) + (params.glance ?? 1.15) * glance, 0.01 * drift(t, 9));
     milo.updateMatrixWorld(true);
     // right hand, phone at the end of it
-    handW.copy(HAND0).lerp(HAND1, lift).add(new THREE.Vector3(0.006 * drift(t, 11, 6), 0.006 * drift(t, 12, 5), 0));
+    handW.copy(HAND0).lerp(HAND1, lift).add(new THREE.Vector3(0.013 * drift(t, 11, 7), 0.013 * drift(t, 12, 6.5), 0));  // trembling hand
     r.body.localToWorld(handW);
     aimLimb(r.armR, handW, 0.2);
     const ph = handPos(r.armR, 0.32);
-    tgt.copy(floorPt).lerp(beamTarget, a).add(new THREE.Vector3(0, 0.035 * drift(t, 14, 3) * clamp01(t - 1.2), 0.03 * drift(t, 15, 2.5) * clamp01(t - 1.2)));
+    tgt.copy(floorPt).lerp(beamTarget, a).add(new THREE.Vector3(0, 0.06 * drift(t, 14, 4) * clamp01(t - 1.2), 0.05 * drift(t, 15, 3.5) * clamp01(t - 1.2)));  // the beam trembles on the note
     phone.position.copy(ph);
     phone.lookAt(ph.clone().multiplyScalar(2).sub(tgt)); // screen toward Milo, back (LED) toward the target
     phone.updateMatrixWorld(true);
@@ -193,7 +197,7 @@ export default async function ({ W, H, params, renderer }) {
     beam.on = on; beam.from.copy(led); beam.dir.copy(dirB); beam.len = blen;
     dustM.update(t);
     // face: worried default, one blink
-    setFace(milo, blinking(t, [1.9], 0.1) ? FV.miloBlink : FV.milo);
+    setFace(milo, blinking(t, [1.05], 0.1) ? FV.miloBlink : FV.milo);
     // camera: slow dolly-in + subtle handheld drift
     const k = smooth(remap(t, -0.5, dur + 0.5));
     camera.position.copy(Cpos).addScaledVector(LOOK.clone().sub(Cpos).normalize(), 0.35 * k).add(new THREE.Vector3(0.012 * drift(t, 31, 0.6), 0.01 * drift(t, 32, 0.5), 0.008 * drift(t, 33, 0.5)));

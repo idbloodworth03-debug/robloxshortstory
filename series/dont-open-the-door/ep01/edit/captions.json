@@ -91,7 +91,7 @@
   "speaker": "NARRATOR",
   "text": "RULES",
   "t0": 4.1,
-  "t1": 4.667,
+  "t1": 4.7,
   "colours": [
    "#FFE600"
   ]
@@ -100,8 +100,8 @@
   "beat": "B03",
   "speaker": "NARRATOR",
   "text": "THEN HE",
-  "t0": 4.667,
-  "t1": 4.933,
+  "t0": 4.7,
+  "t1": 4.967,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -111,7 +111,7 @@
   "beat": "B03",
   "speaker": "NARRATOR",
   "text": "VANISHED",
-  "t0": 4.933,
+  "t0": 4.967,
   "t1": 5.6,
   "colours": [
    "#FF2E2E"
@@ -199,7 +199,7 @@
   "speaker": "NARRATOR",
   "text": "MY ROOMMATE",
   "t0": 9.833,
-  "t1": 10.233,
+  "t1": 10.267,
   "colours": [
    "#FFFFFF",
    "#FFFFFF"
@@ -209,8 +209,8 @@
   "beat": "B06",
   "speaker": "NARRATOR",
   "text": "BRODY",
-  "t0": 10.233,
-  "t1": 10.5,
+  "t0": 10.267,
+  "t1": 10.533,
   "colours": [
    "#3DFF6E"
   ]
@@ -219,7 +219,7 @@
   "beat": "B06",
   "speaker": "NARRATOR",
   "text": "DOESN'T READ",
-  "t0": 10.5,
+  "t0": 10.533,
   "t1": 11.0,
   "colours": [
    "#FFFFFF",
@@ -550,8 +550,8 @@
   "beat": "B17",
   "speaker": "BRODY",
   "text": "WAIT.",
-  "t0": 31.467,
-  "t1": 31.733,
+  "t0": 31.533,
+  "t1": 31.8,
   "colours": [
    "#3DFF6E"
   ]
@@ -560,7 +560,7 @@
   "beat": "B17",
   "speaker": "BRODY",
   "text": "IS MY VOICE",
-  "t0": 31.733,
+  "t0": 31.8,
   "t1": 32.267,
   "colours": [
    "#3DFF6E",
@@ -673,7 +673,7 @@
   "speaker": "NARRATOR",
   "text": "STOPS",
   "t0": 39.533,
-  "t1": 40.067,
+  "t1": 40.1,
   "colours": [
    "#FF2E2E"
   ]
@@ -682,8 +682,8 @@
   "beat": "B22",
   "speaker": "BRODY",
   "text": "BRO.",
-  "t0": 40.067,
-  "t1": 40.333,
+  "t0": 40.133,
+  "t1": 40.4,
   "colours": [
    "#3DFF6E"
   ]
@@ -692,7 +692,7 @@
   "beat": "B22",
   "speaker": "BRODY",
   "text": "IT LEFT WITH",
-  "t0": 40.333,
+  "t0": 40.4,
   "t1": 40.867,
   "colours": [
    "#3DFF6E",
@@ -868,8 +868,8 @@
   "beat": "B30",
   "speaker": "NARRATOR",
   "text": "HIT",
-  "t0": 54.433,
-  "t1": 54.7,
+  "t0": 54.533,
+  "t1": 54.8,
   "colours": [
    "#FFFFFF"
   ]
@@ -878,7 +878,7 @@
   "beat": "B30",
   "speaker": "NARRATOR",
   "text": "1,000 LIKES",
-  "t0": 54.7,
+  "t0": 54.8,
   "t1": 55.6,
   "colours": [
    "#FFE600",

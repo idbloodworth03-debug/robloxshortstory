@@ -128,7 +128,7 @@ export default async function ({ W, H, params, renderer }) {
     const gb = 1 + 0.04 * Math.sin(t * 2 * Math.PI / 1.7) + 0.02 * drift(t, 9, 2);
     phone.userData.screen.material.emissiveIntensity = SCREEN_I * gb; glow.rect.intensity = RECT_I * gb; glow.point.intensity = PT_I * gb;
     faceKey.intensity = KEY_I * gb; faceKey.position.copy(phone.position); faceKey.target.position.copy(face);
-    setFace(brody, blinking(t, [1.2], 0.1) ? FV.brodyBlink : FV.brody);
+    setFace(brody, FV.brody);  // the script: Brody's printed face never changes (no blink)
     live.bokehPass.uniforms.focus.value = camera.position.distanceTo(face);
   }
   // the twin moon's shadow casters: the leg meshes as they are at the slump's start (pose is pure, so pose it there,

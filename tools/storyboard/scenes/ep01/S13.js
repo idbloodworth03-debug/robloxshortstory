@@ -160,7 +160,7 @@ export default async function ({ W, H, params, renderer }) {
     rig.armR.quaternion.copy(bezierQ(qQ, qKnee, qCtrl, qFace, Math.max(0, arm)));
     rig.armR.updateWorldMatrix(false, true);
     // face: the printed grin, the whole shot; one blink in the frozen hold
-    setFace(brody, blinking(t, BLINK) ? FACE_VARIANTS.brodyBlink : FACE_VARIANTS.brody);
+    setFace(brody, FACE_VARIANTS.brody);  // the script: Brody's printed face never changes (no blink)
     // wristband spill follows the right wrist (bright on the knee by the phone, a whisper once raised)
     const wrist = limbPoint(rig.armR, 0, -1.6, 0);
     spill.position.copy(wrist).lerp(camera.position, 0.12).add(new THREE.Vector3(0, 0.25, 0));

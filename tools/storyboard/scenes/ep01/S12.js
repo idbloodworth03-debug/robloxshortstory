@@ -130,7 +130,7 @@ export default async function ({ W, H, params, renderer }) {
     const tilt = 0.12 * smooth(remap(t, 0.95, 1.4)) + 0.02 * noise1(t, 5, 0.8);
     rig.head.rotateZ(-tilt);
     rig.head.rotateX(0.03 * Math.sin(2 * Math.PI * t / 2.9 + 1.2));
-    setFace(brody, blinking(t, BLINK, 0.1) ? FACE_VARIANTS.brodyBlink : FACE_VARIANTS.brody);
+    setFace(brody, FACE_VARIANTS.brody);  // the script: Brody's printed face never changes (no blink)
     // ---- phone glow breathing
     const pb = 1 + 0.035 * Math.sin(2 * Math.PI * t / 1.6) + 0.01 * noise1(t, 9, 3);
     screenMat.color.copy(screenBase).multiplyScalar(pb);

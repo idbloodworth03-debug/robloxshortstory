@@ -821,24 +821,29 @@ def main():
                 col = c['words'].get(re.sub(r"[^A-Z0-9']", '', w), col)
                 parts.append((w, col))
             caps.append({'f0': f0, 'f1': f1, 'parts': parts, 'spk': spk, 'beat': b['id'], 'italic': italic, 'jitter': jitter, 'scale': scale})
-    # a chunk stays up at least MIN_CAP frames: it starts up to 6 frames early into a silence before it, else takes up
-    # to 3 frames from the chunk before it (a caption a few frames ahead of its word is normal), else from the one after
+    # a chunk stays up at least MIN_CAP frames (script: "each up for at least 8 frames") while popping in on its first
+    # word (script: "exactly when its first word is spoken"): it may start at most 1 frame early, never on the shot
+    # before a cut; the rest comes from holding it longer: into a silence after it, else by nudging the next chunk
+    # (at most 3 frames, and only if that one keeps MIN_CAP frames itself)
     caps.sort(key=lambda c: c['f0'])
+    cut_frames = sorted({fr(s_['start']) for s_ in tl['segments']})
     for i, c in enumerate(caps):
         need = MIN_CAP - (c['f1'] - c['f0'])
         if need <= 0:
             continue
         prv = caps[i - 1] if i else None
-        if prv is None or prv['f1'] < c['f0']:  # silence before it
-            take = min(need, 6, c['f0'] - (prv['f1'] if prv else 0))
-            c['f0'] -= take; need -= take
-        if need > 0 and prv is not None and prv['f1'] == c['f0'] and prv['f1'] - prv['f0'] - need >= MIN_CAP:
-            take = min(need, 3)
-            prv['f1'] -= take; c['f0'] -= take; need -= take
+        shot0 = max([f for f in cut_frames if f <= c['f0']] or [0])
+        if c['f0'] - 1 >= shot0 and (prv is None or prv['f1'] <= c['f0'] - 1 or prv['f1'] - prv['f0'] - 1 >= MIN_CAP):
+            if prv is not None and prv['f1'] > c['f0'] - 1:
+                prv['f1'] -= 1
+            c['f0'] -= 1; need -= 1
         nx = caps[i + 1] if i + 1 < len(caps) else None
-        if need > 0 and nx is not None and nx['f0'] == c['f1'] and nx['f1'] - nx['f0'] - need >= MIN_CAP:
-            take = min(need, 3)
-            nx['f0'] += take; c['f1'] += take; need -= take
+        room = (nx['f0'] if nx is not None else 10 ** 9) - c['f1']  # silence after it
+        if need > 0 and room > 0:
+            take = min(need, room)
+            c['f1'] += take; need -= take
+        if need > 0 and nx is not None and nx['f0'] == c['f1'] and nx['f1'] - nx['f0'] - need >= MIN_CAP and need <= 3:
+            nx['f0'] += need; c['f1'] += need; need = 0
     for c in caps:
         if c['f1'] - c['f0'] < MIN_CAP:
             print(f"WARNING: caption {' '.join(w for w, _ in c['parts'])!r} ({c['beat']}) is only {c['f1'] - c['f0']} frames")

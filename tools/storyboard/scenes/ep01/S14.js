@@ -134,7 +134,8 @@ export default async function ({ W, H, params, renderer }) {
     const shiftK = seg === 'a' ? settle(t, T_SHIFT, T_SHIFT + 0.18, { overshoot: 0.15, settleTime: 0.18 }) : 1;
     const creakDip = seg === 'a' ? 1 - 0.06 * flare(t, [1.8], { decay: 0.05 }) : 1;
     level = off ? 0 : flick * creakDip;
-    const ember = off ? 0.024 + 0.02 * Math.exp(-dOff / 0.12) : 0;
+    const ember = off ? 0.03 * Math.exp(-dOff / 0.04) : 0;  // the filament's afterglow dies within ~4 frames: the strip AND both
+    //   shadows click off to black, as the script says (no lingering ember)
     gap.back.material.color.copy(off ? emberBack : backBase).multiplyScalar(off ? ember : level);
     gap.sill.material.color.copy(off ? emberSill : sillBase).multiplyScalar(off ? ember : level);
     for (const b of lineBase) b.l.intensity = b.i * level;

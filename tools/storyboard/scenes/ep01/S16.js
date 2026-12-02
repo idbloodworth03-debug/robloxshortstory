@@ -114,7 +114,7 @@ export default async function ({ W, H, params, renderer }) {
     bloomCard.position.copy(pp).addScaledVector(fwd, 0.25).add(new THREE.Vector3(0, 0.25, 0));
     bloomCard.material.color.copy(bloomBase).multiplyScalar(glow);
     // one blink (the printed grin stays)
-    setFace(brody, t >= 1.2 && t < 1.3 ? FACE_VARIANTS.brodyBlink : FACE_VARIANTS.brody);
+    setFace(brody, FACE_VARIANTS.brody);  // the script: Brody's printed face never changes (no blink)
   }
   poseBrody(0);
   report(params, camera, W, H, { phone: pp.clone(), head: r.head.getWorldPosition(new THREE.Vector3()), glint: gl.group.position.clone() });

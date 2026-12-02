@@ -56,7 +56,7 @@ export default async function ({ W, H, params, renderer }) {
   const mw = layOnBack(milo, { headDir: Math.PI / 2 + 0.1, lift: 0.56 });
   mw.position.set(2.8, 0, -5.4); scene.add(mw);
   const boys = [
-    { fig: brody, base: BASE.brody, lift: 0.6, h0: 1.25, pitch0: 0.1, roll0: -0.12, seed: 1, open: FACES.brody, shock: FACE_VARIANTS.brodyShock, shut: FACE_VARIANTS.brodyBlink,
+    { fig: brody, base: BASE.brody, lift: 0.6, h0: 1.25, pitch0: 0.1, roll0: -0.12, seed: 1, open: FACES.brody, shock: FACES.brody, shut: FACES.brody,  /* the script: Brody's printed face never changes (no shock face, no blink) */
       blinks: [ev(9, fps), ev(33, fps)], wake: ev(9, fps), towardOther: 'armR' },
     { fig: milo, base: BASE.milo, lift: 0.56, h0: 1.05, pitch0: 0.08, roll0: 0.1, seed: 2, open: FACES.milo, shock: FACE_VARIANTS.miloScared, shut: FACE_VARIANTS.miloBlink,
       blinks: [ev(11, fps), ev(44, fps)], wake: ev(11, fps), towardOther: 'armL' },

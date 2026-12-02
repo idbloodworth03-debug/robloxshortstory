@@ -87,6 +87,19 @@ export default async function ({ W, H, params, renderer }) {
   spill.position.set(0, 2.62, DZ + 0.25); spill.target.position.set(0, 0, DZ + 1.6);
   scene.add(spill, spill.target);
   const SPILL = 26;
+  // the warm corridor light seen THROUGH the open slot (script: "warm light spills through"): a glowing opening behind
+  // the flap (hidden while it is shut) and a small warm light just outside the slot that lights the door face below it
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 32; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 32); gr.addColorStop(0, '#6a2a08'); gr.addColorStop(0.55, '#ff9a48'); gr.addColorStop(1, '#ffd29a');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 32); return new THREE.CanvasTexture(c);
+  })();
+  const glowBase = new THREE.Color(0xffffff).multiplyScalar(0.9);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 0.2), new THREE.MeshBasicMaterial({ map: glowTex, color: 0x000000, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.position.set(0, 2.55, 0.12); door.add(glow);
+  const throughLight = new THREE.PointLight(0xff9a50, 0, 2.2, 2);
+  throughLight.position.set(0, 2.52, DZ + 0.3); scene.add(throughLight);
+  const THROUGH = 1.6;
 
   // camera: low on the boards, tilted up at the slot; b = the tighter second angle, creeping in
   const camera = new THREE.PerspectiveCamera(78, W / H, 0.05, 200);
@@ -133,6 +146,8 @@ export default async function ({ W, H, params, renderer }) {
     const k = clamp01(a / OPEN);
     rim.material.color.copy(rimBase).multiplyScalar(Math.pow(k, 0.8) * (1 + 0.15 * Math.min(1, words(t))));
     spill.intensity = SPILL * Math.pow(k, 1.2);
+    glow.material.color.copy(glowBase).multiplyScalar(Math.pow(k, 0.7) * (1 + 0.1 * Math.min(1, words(t))));
+    throughLight.intensity = THROUGH * Math.pow(k, 1.1);
     if (seg === 'b') { camera.fov = lerp(FOV_B0, FOV_B1, EASE.inOut(clamp01(t / (params.dur || 2.0)))); camera.updateProjectionMatrix(); }
     motes(t);
     BREATH.forEach((p, i) => {
