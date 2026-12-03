@@ -7,12 +7,12 @@
  "duration": 57.25,
  "rendered_frames": 1576,
  "freeze_focus": [
-  0.512,
-  0.263
+  0.509,
+  0.265
  ],
  "circle_xy": [
-  553,
-  505
+  550,
+  508
  ],
  "how": "Build edit/timeline.json for Part 2: the picture cut list (one rendered clip per segment) plus every SYNC EVENT,\ni.e. each moment where picture and sound must land together (knocks, the peephole blink, the glint, taps, rings...).\n\n    python3 series/dont-open-the-door/ep02/src/timeline.py\n\nInputs: ../beats.json (beats + shots, measured times from step 2) and ../audio/word_times.json (word times of the voice\nlines, from tools/animatic/align_words.py). Word-anchored events follow the voice track automatically: re-run this\nafter the voices change, then re-check the shots whose events moved.\n\nEvery segment is rendered by tools/storyboard/animate.js as its own clip, frame-exact:\n  frames = round(end*30) - round(start*30); local time of frame i is i/30 (0 = first frame of the segment).\nA shot that appears more than once gets one segment per appearance (S01a, S01b, ...); its scene module receives\nparams.seg ('a', 'b', 'c') and params.segment (the id). Punch-ins (B05, B13 'nuggets', B16) are edit effects on the\nsame clip, not new segments. The sound design places its effects at the SAME event times, so picture and sound stay\nin sync by construction. B28-B29 (52.55-57.25) are a freeze of the S16b clip's LAST frame, made in the edit.",
  "segments": [

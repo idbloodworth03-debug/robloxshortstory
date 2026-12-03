@@ -15,8 +15,9 @@
 // END (S05-end.png, set state): the puffer hangs home, Milo's parka is shoved aside on its hanger (hem swung toward the
 //   puffer), which uncovers the old brown coat on its back-wall hook (Milo's beam follows: the brown wool is lit).
 //   Pose deviation (timeline): the boing at f61 has him POP back out of the coats empty-handed, so the last frame shows
-//   him popped upright, empty hands flung out in a 'nothing!' spread, grinning back at Milo (the still had his hand in
-//   the pocket).
+//   him popped upright, empty hands flung out level at chest height in a 'nothing!' spread, chin up, grinning back at
+//   Milo (the still had his hand in the pocket). Step-4 fix: the earlier low shrug put his near forearm and hand
+//   across the caption band (y 940-1470) under B06's last caption; both arms are now level, above the band.
 // B5 cheats: the lens sits 5.4 behind the hallway's left wall (wild wall, clipped by NEAR) to get a medium on a 9:16
 // frame. The coats swing / slide on their hangers (hooks stay put).
 // LIGHT: Milo's cold #f4f7ff phone flashlight from the hinge end of the hallway (Milo kneels there, off frame left),
@@ -52,10 +53,14 @@
 //            "driver"), the brown coat jolts; f48-f56 rummage (small hand jiggle, the coat twitches), he leans in to peek.
 //   f57-f60  dead still (comic hold: nothing in there). No breathing.
 //     f61 boing  POP: full displacement ON f61: the hand yanks out, the body snaps upright and back (lean 0.14 ->
-//            -0.06, springs to -0.01), both empty hands fly out in a 'nothing!' spread in the picture plane (his left
-//            arm back = screen right, his right arm forward = screen left: never toward the lens, never across his
-//            face), the head pops round toward Milo (0.3 -> 0.95 rad, a cartoon snap, deliberately faster than a head
-//            turn), then a springy 4.5 Hz ring (~8 frames) settles to the hold. f66-f70 held (light breathing only).
+//            -0.06, springs to -0.01), both empty hands fly out LEVEL at chest height in a 'nothing!' spread (his
+//            right arm forward = screen left; his left arm back and well away from the lens = screen right,
+//            foreshortened so the hand stays inside x 916); both stay under his chin so the grin reads, never toward
+//            the lens, never across his face, and every hand stays ABOVE the caption band (y 1150-1270) through
+//            f61-f70 while B06's last caption is up (only the near sleeve's rounded corner grazes y ~1150-1170 over
+//            the yellow torso). The head pops round toward Milo, chin up in a 'ha!' (0.3 -> 0.95 rad, x -0.2, a
+//            cartoon snap, deliberately faster than a head turn), then a springy 4.5 Hz ring (~8 frames) settles to
+//            the hold. f66-f70 held (light breathing only).
 //   light: Milo's beam stays at 28 throughout (f43 shows a one-frame specular glint as his left forearm turns through
 //            the beam: toy plastic).
 //   breathing: calm (3.2 s) through the frisk, off f57-f60.
@@ -68,7 +73,7 @@ import { CLOSET, flashlightRig } from '../../lib/ep02-set.js';
 import { nightLook, buildSet, finishSet, phoneAt, nightFill, beamMotes, swingCoat, poolEnv, litBrass } from '../../lib/ep02-open.js';
 import { aimLimb, handPos, limbPoint, report, debugCamera } from '../../lib/helpers-g4.js';
 import { liveBake, breath, EASE, remap, clamp01, lerp, swing as swingF } from '../../lib/anim-g4.js';
-import { F, ring, rattle, tremble, subframes, footAt, plantLeg, settleTail } from '../../lib/ep02-anim-open.js';
+import { F, ring, rattle, tremble, subframes, footAt, plantLeg, settleTail, screenBox, meshBoxes } from '../../lib/ep02-anim-open.js';
 
 const CAM = new THREE.Vector3(-9.0, 5.6, -6.6), LOOK = new THREE.Vector3(3.0, 4.3, -8.1);
 const FOV = 40, NEAR = 6.5; // the lens stands behind the hallway's left wall (x -3.6..-3.95); NEAR clips the wall away
@@ -186,7 +191,7 @@ export default async function ({ W, H, params, renderer }) {
     const ht = remap(t, F(14), F(50));
     const hk = (1 - Math.cos(Math.PI * ht)) / 2 + 0.05 * Math.sin(Math.PI * clamp01((t - F(44)) / 0.3)) * (t > F(44) ? 1 : 0);
     let hy = lerp(1.35, 0.3, hk), hx = lerp(-0.1, 0.25, hk), hz = lerp(0.06, 0, hk);
-    if (pop) { hy = 0.95 - 0.12 * spring; hx = -0.12 + 0.06 * spring; hz = 0.08 * spring; }
+    if (pop) { hy = 0.95 - 0.12 * spring; hx = (params.popHx ?? -0.2) + 0.06 * spring; hz = 0.08 * spring; } // chin up: a 'ha!'
     // pat bobs: the head nods a hair on each pat (ON the frame)
     for (const f of PATS) hx += ring(t, F(f), { amp: 0.04, freq: 6, decay: 0.08 });
     brody.position.copy(p); brody.rotation.y = Math.PI / 2 + yaw;
@@ -207,12 +212,17 @@ export default async function ({ W, H, params, renderer }) {
     plantLeg(br.legL, fL, LEG); plantLeg(br.legR, fR, LEG);
     // arms
     const tg = armTargets(t);
-    if (pop) { // the boing: both empty hands fly out in a "nothing!" spread IN THE PICTURE PLANE (his left arm back =
-      // screen right, his right arm forward = screen left), never toward the lens and never across his face; springing
+    if (pop) { // the boing: both empty hands fly out in a "nothing!" spread at CHEST HEIGHT (his right arm forward =
+      // screen left, his left arm back = screen right), never toward the lens and never across his face; springing.
+      // Both arms stay level, so no hand enters the caption band (y 1150-1270; measured hand boxes f61-f70: near
+      // <= 1110, far <= 1126) and the near hand stays inside x 916 (the right UI column); the near arm also swings well
+      // AWAY from the lens (foreshortened) so it is not 400 px long on screen, and its sleeve stays under the grin.
       const fw = V(Math.cos(yaw), 0, -Math.sin(yaw)); // his front (screen left)
       const s = 1 + 0.12 * spring;
-      tg.R = shoulder(br.armR).addScaledVector(fw, 1.6 * s).add(V(0, 0.95 + 0.25 * spring, 0));
-      tg.L = shoulder(br.armL).addScaledVector(fw, -1.35 * s).add(V(0, 0.95 + 0.25 * spring, 0));
+      tg.R = shoulder(br.armR).addScaledVector(fw, (params.popRf ?? 1.5) * s).add(V(0, (params.popRu ?? -0.33) + 0.2 * spring, 0));
+      const rt = V(Math.sin(yaw), 0, Math.cos(yaw)); // his right (away from the lens): keeps the near arm off the lens axis
+      // (the near arm springs back-and-down, not up, so its sleeve never rises over the grin on the pop frame)
+      tg.L = shoulder(br.armL).addScaledVector(fw, (params.popLf ?? -0.65) * s).addScaledVector(rt, params.popLr ?? 1.5).add(V(0, (params.popLu ?? -0.1) - 0.1 * spring, 0));
       aimLimb(br.armR, tg.R, 0); aimLimb(br.armL, tg.L, 0);
     } else {
       aimLimb(br.armR, tg.R, -0.3); aimLimb(br.armL, tg.L, 0.3);
@@ -260,7 +270,11 @@ export default async function ({ W, H, params, renderer }) {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(t) {
       const tt = animated ? t : tStill;
-      if (params.report && animated) { setState(tt); report(params, camera, W, H, { head, handL: handPos(br.armL), handR: handPos(br.armR), soleL: handPos(br.legL, 0), soleR: handPos(br.legR, 0) }); }
+      if (params.report && animated) {
+        setState(tt); report(params, camera, W, H, { head, handL: handPos(br.armL), handR: handPos(br.armR), soleL: handPos(br.legL, 0), soleR: handPos(br.legR, 0) });
+        console.error('ARMS f' + Math.round(tt * fps) + ' (1080x1920 px) L ' + screenBox(camera, 1080, 1920, [br.armL]) + ' R ' + screenBox(camera, 1080, 1920, [br.armR]) +
+          (params.report === 'mesh' ? ' | L ' + JSON.stringify(meshBoxes(camera, 1080, 1920, br.armL)) + ' R ' + JSON.stringify(meshBoxes(camera, 1080, 1920, br.armR)) : ''));
+      }
       live.frame(tt, setState, params.mb ?? (animated ? subframes(tt, MB, fps, 2) : 1));
     },
   };

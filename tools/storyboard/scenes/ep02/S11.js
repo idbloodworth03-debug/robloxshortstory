@@ -24,7 +24,7 @@
 //            0.03 -> 0.02), shoulders up 0.03, chin up 0.035 rad. Breathing stops (amplitude 0 from f3): a
 //            breath-held stillness, eyes front.
 //   f6-f32   DEAD STILL body (breath held). Only the phone and the glow live: the phone and both hands tremble a
-//            little (smooth noise 9 Hz, 0.006 units, the same offset on phone and hands so the grip holds), the screen
+//            little (smooth noise 9 Hz, 0.010 units: C3's fear floor, the same offset on phone and hands so the grip holds), the screen
 //            glow trembles +-5 % (8 Hz noise) on top of its +-4 % / 1.4 s breathing (B6); the face key, rect and point
 //            lights follow the glow.
 //   f27-f32  anticipation of the turn (0.2 s): the head eases a hair the other way (yaw +0.012 rad) and dips 0.01.
@@ -32,7 +32,7 @@
 //            starts its slow turn toward the slats behind his right shoulder: sine ease f33 -> f56 (0.77 s), yaw
 //            0 -> -0.23 rad (~13 degrees), chin up (pitch -0.045), roll 0.03, shoulders up another 0.02, lean -0.01; an
 //            8 % overshoot (~1 degree) peaks ON f56 and settles by f60 (finished by the end of the line, f59). The
-//            phone tremble grows to 0.010 units with the turn (fear rising). DEVIATION: the C3 head-turn length is
+//            phone tremble grows to 0.016 units with the turn (fear rising, 'roughly doubled after a scare'). DEVIATION: the C3 head-turn length is
 //            1.1-1.45 s, but the event window (head-turn f33 -> end of the line f59) is only 0.87 s, so the turn takes
 //            0.77 s + a 4-frame settle (reported).
 //   f60-f61  the end pose (S11-end.png): head turned, eyes wide, shoulders up; only the phone trembles.
@@ -89,7 +89,7 @@ export default async function ({ W, H, params, renderer }) {
     const ant = bump(t, F(27), F(F_TURN), F(F_TURN + 5));
     const k = sineTurn(t, F(F_TURN), F(F_DONE), { over: 0.08, settle: 0.13 });
     const breath = 1.3 * (1 - clamp01(stiff / 0.9));
-    const trem = 0.006 + 0.004 * EASE.inOut(remap(t, F(F_TURN), F(F_DONE)));
+    const trem = 0.010 + 0.006 * EASE.inOut(remap(t, F(F_TURN), F(F_DONE))); // C3 fear tremble 0.01-0.035 (step-4 review: was 0.006)
     return { stiff, ant, k, breath, trem };
   }
   const tw = V(0, 0, 0), face = V(0, 0, 0);

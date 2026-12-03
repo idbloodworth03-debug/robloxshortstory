@@ -42,13 +42,14 @@
 //            breathing are frozen at their f54 values (no pop), so f54-f71 are the identical picture (grain only).
 //   motion blur: 2 sub-frames f0-f53 (the tremble), 1 from f54.
 //  S16b (B27, 56 frames; the end still S16-end.png = the LAST frame f55 = the freeze/cover):
-//   f0-f1    as he was in S14c: staring down at the phone held out at chest height (head yaw -0.32, pitch 0.22).
-//   f2-f6    ANTICIPATION (0.17 s): the phone hand dips 0.14 down and back toward his chest, the shoulders drop 0.02,
-//            the head dips 2 degrees.
-//   f6-f9    the WHIP: the phone snaps up in front of his mouth, screen turning square to the lens (ease in-out over
-//            3 frames), the shoulders come up 0.05 and he leans in a hair; the APEX (+7 % overshoot, a hair above and
+//   f0       as he was in S14c: staring down at the phone held out at chest height (head yaw -0.32, pitch 0.22).
+//   f1-f4    ANTICIPATION (0.13 s, f0.5-f4.5): the phone hand dips 0.14 down and back toward his chest, the shoulders
+//            drop 0.02, the head dips 2 degrees.
+//   f4-f9    the WHIP: the phone snaps up in front of his mouth, screen turning square to the lens (sine ease over
+//            5 frames: review polish, the old 3-frame cubic snap ghosted into separate copies even at 8 sub-frames),
+//            the shoulders come up 0.05 and he leans in a hair; the APEX (+7 % overshoot, a hair above and
 //            past its rest) lands ON f9 = 'phone-up' (the cloth whip); it settles back f9-f17.
-//   f4-f11   the head comes up with it, square to the lens (yaw -0.32 -> 0.16, pitch 0.22 -> 0.06, sine ease, ~3
+//   f3-f11   the head comes up with it, square to the lens (yaw -0.32 -> 0.16, pitch 0.22 -> 0.06, sine ease, ~3
 //            degrees overshoot, settled ~f16): part of the snap, so faster than a 1.1 s look (see deviations). The
 //            phone's target is the mouth line of the head's FINAL aim, so the phone lands cleanly on f9.
 //   f12-f40  a faint fear tremble in the phone hand (0.007 units, ~9 Hz), fading out by f44.
@@ -56,7 +57,7 @@
 //            top (+4 % overshoot) lands ON f39 = 'breath'; settled by ~f46; the phone rides up with his mouth.
 //   f47-f55  ROCK STILL: every time-dependent value is frozen at f47 (pose, tremble, glow), so the last 9 frames are
 //            the identical picture (grain only); the last frame is rendered with 1 sub-frame (no motion blur).
-//   motion blur: 1 f0-f1, 3 f2-f5, 8 f6-f10 (the snap), 4 f11-f17, 2 f18-f46, 1 f47-f55.
+//   motion blur: 1 f0, 3 f1-f3, 8 f4-f10 (the snap), 4 f11-f17, 2 f18-f46, 1 f47-f55.
 //
 // CHARACTER LOCK (VIDEO_RULES B4; SERIES_BIBLE):
 // MILO: a young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair
@@ -108,9 +109,12 @@ export default async function ({ W, H, params, renderer }) {
       return { tl, snap: 0, antic: 0, head: 0, breath: 0, idle: { amt: 0.35, rate: 1.2 }, trem: 0.012, glowT: tl };
     }
     const tl = Math.min(t, Tf(47)); // the final hold: rock still from f47
-    const antic = EASE.inOut(remap(tl, Tf(2), Tf(6))) * (1 - EASE.inOut(remap(tl, Tf(6), Tf(8.5))));
-    const snap = reach(tl, Tf(6), Tf(9), { over: 0.07, settle: 0.22, ease: EASE.inOut });
-    const head = reach(tl, Tf(4), Tf(11), { over: 0.07, settle: 0.2, ease: sine });
+    // (review polish: the 3-frame cubic snap moved the phone ~100 % of its travel on one frame, so even 8 sub-frames
+    // showed separate copies) the whip now takes 5 frames on a sine ease (peak ~31 % of the travel per frame), the
+    // anticipation moved 1.5 frames earlier to make room; the apex still lands ON f9
+    const antic = EASE.inOut(remap(tl, Tf(0.5), Tf(4.5))) * (1 - EASE.inOut(remap(tl, Tf(4.5), Tf(7.5))));
+    const snap = reach(tl, Tf(4), Tf(9), { over: 0.07, settle: 0.22, ease: sine });
+    const head = reach(tl, Tf(3), Tf(11), { over: 0.07, settle: 0.2, ease: sine });
     const breath = reach(tl, Tf(31), Tf(39), { over: 0.04, settle: 0.2, ease: EASE.inOut });
     const trem = 0.007 * EASE.inOut(remap(tl, Tf(10), Tf(16))) * (1 - EASE.inOut(remap(tl, Tf(38), Tf(44))));
     return { tl, snap, antic, head, breath, idle: null, trem, glowT: tl };
@@ -215,7 +219,7 @@ export default async function ({ W, H, params, renderer }) {
     setState(t0);
   }
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0012, maxblur: 0.007 }, bloom: { strength: 0.32, radius: 0.5, threshold: 1.05 }, fps });
-  const subs = (f) => (!B27 ? (f < 54 ? 2 : 1) : f <= 1 ? 1 : f <= 5 ? 3 : f <= 10 ? 8 : f <= 17 ? 4 : f <= 46 ? 2 : 1);
+  const subs = (f) => (!B27 ? (f < 54 ? 2 : 1) : f <= 0 ? 1 : f <= 3 ? 3 : f <= 10 ? 8 : f <= 17 ? 4 : f <= 46 ? 2 : 1);
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(tt) {

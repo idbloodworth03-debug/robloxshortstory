@@ -23,14 +23,17 @@
 //
 // ANIMATION PLAN (local frames, 30 fps; the camera is LOCKED OFF: a reaction shot; focus = camera-to-head every frame)
 //   f0  knock-3     the cut lands ON the knock. STARTLE s(t): already 0.9 of the flinch on f0 (= the approved still's
-//                   pose), PEAKS at 1.0 + 6% on f1 (within 3 frames of the hit), then relaxes (critically damped,
-//                   ~0.25 s) to HOLD 35% of the flinch from ~f10 on. The flinch = shoulders jump (+0.12 body rise),
+//                   pose), PEAKS at 1.0 + 6% on f1 (within 3 frames of the hit) with an extra JOLT (0 on f0, full on f1,
+//                   gone by ~f5: +0.055 rise, chin up 0.05, rocked back 0.03, the beam jerks harder) so the shoulders
+//                   and head jump ~35 px on f1, then relaxes (critically damped, tau 0.05 s) to HOLD 35% of the flinch
+//                   by f8-f10, and stays there (no drift toward the lens). The flinch = shoulders jump (+0.12 rise),
 //                   rocked back on his heels (lean +0.10), chin pulled up/back (head x -0.09), the free LEFT hand jerks
 //                   up off his thigh (stays below the frame edge), the phone hand jerks (the beam
 //                   jerks down-right off the peephole and only partly comes back: 0.97 -> 0.55 of the jerk).
 //   tremble         the phone hand (and so the arm block at frame left and the underlight on his face) trembles with
 //                   smooth noise at ~9 Hz: 0.032 units right after the knock, decaying to 0.013 by ~f25 (fear).
-//   breathing       held for the startle, then fast shallow fear breathing (1.3 s cycle, 1.2x amplitude) from ~f12.
+//   breathing       held for the startle (rigid f1-f11), then fast shallow fear breathing (1.3 s cycle, 1.2x
+//                   amplitude) starting on an inhale at f12 (so nothing sinks after the hit).
 //   f29 "turn"      (word, no event) his shoulders creep up a hair and the chin tucks (a hunch: +0.03 rise, head
 //                   +0.03 rad), apex ON f29, eased in from f22, held.
 //   blinks          none: the eyes stay wide (frozen fear; the scared decal has no blink, and a blink would soften it).
@@ -56,12 +59,21 @@ const CAM = new THREE.Vector3(7.4, 3.36, -8.46), LOOK = new THREE.Vector3(-0.88,
 const FOV = 27, NEAR = 3.9;
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: 'CU: Milo at the open closet, lit from below by his phone flashlight (static)' };
 
-// The startle: 0.9 on f0 (the approved still), peak 1.06 on f1, then a critically damped relax to a 35% hold.
+// The startle: 0.9 on f0 (the approved still), peak 1.06 on f1, then a critically damped relax (tau 0.05 s) to a 35%
+// hold by f8-f10.
 const TP = F(1);
 function startle(t) {
   if (t < TP) return lerpN(0.9, 1.06, EASE.out(remap(t, 0, TP))); // (sub-frames before f0 hold 0.9: the cut)
-  const d = t - TP, tau = 0.075;
+  const d = t - TP, tau = 0.05;
   return 0.35 + 0.71 * (1 + d / tau) * Math.exp(-d / tau);
+}
+// The JOLT on top of it: 0 on f0 (the still), FULL on f1, gone by ~f5 (critically damped, tau 0.033 s): the shoulders
+// and head jump ~35 px on f1, so the flinch reads on a phone.
+function jolt(t) { // (it rises between f0.3 and f0.85, so f0's shutter stays on the approved still and f1's is full)
+  if (t <= F(0.3)) return 0;
+  if (t < TP) return EASE.out(remap(t, F(0.3), F(0.85)));
+  const d = t - TP, tau = 0.033;
+  return (1 + d / tau) * Math.exp(-d / tau);
 }
 const lerpN = (a, b, k) => a + (b - a) * k;
 
@@ -93,19 +105,21 @@ export default async function ({ W, H, params, renderer }) {
   function poseMilo(tt) {
     const s = animated ? startle(tt) : 0.9;
     const u = s - 0.9; // offset from the approved still's pose
+    const J = animated ? jolt(tt) * (params.jolt ?? 1) : 0;
     const hunch = animated ? gesture(tt, F(29), { pre: 0.0, rise: 0.23, antic: 0, over: 0.05, settle: 0.3, hold: 1, ease: EASE.inOut }) : 0;
-    kneel(milo, { lean: 0.05 + 0.10 * u });
+    kneel(milo, { lean: 0.05 + 0.10 * u + 0.03 * J });
     milo.position.x = MILO.x; milo.position.z = MILO.z;
     milo.rotation.y = Math.PI / 2 + yaw;
-    mr.body.position.y += 0.12 * u + 0.03 * hunch;
-    mr.head.rotation.set(-0.06 - 0.09 * u + 0.03 * hunch, 0.04, 0.03);
-    if (animated) breath(milo, tt, { amt: 1.2 * clamp01((tt - 0.3) / 0.25), rate: 1.3, seed: 0.8 });
+    mr.body.position.y += 0.12 * u + 0.055 * J + 0.03 * hunch;
+    mr.head.rotation.set(-0.06 - 0.09 * u - 0.05 * J + 0.03 * hunch, 0.04, 0.03);
+    // fear breathing (1.3 s cycle, 1.2x) starts on an INHALE at f12 once he has gone rigid (no slow slump after the hit)
+    if (animated) breath(milo, Math.max(0, tt - F(12)), { amt: 1.2 * clamp01((tt - F(11)) / 0.2), rate: 1.3, seed: 0 });
     milo.updateMatrixWorld(true);
     // RIGHT hand: the phone low under his chin, a little to his right, trembling (fear: ~9 Hz, doubled after the knock)
     const ta = animated ? 0.013 + 0.019 * Math.exp(-Math.max(0, tt) / 0.3) : 0;
     const n = tremble(tt, 3, 9);
     grip.copy(grip0).addScaledVector(n, ta * tr);
-    grip.y += 0.06 * Math.max(0, u + 0.2) * 0.5; // the hand jerks up with the shoulders
+    grip.y += 0.06 * Math.max(0, u + 0.2) * 0.5 + 0.04 * J; // the hand jerks up with the shoulders
     aimLimb(mr.armR, grip, 0.25);
     // LEFT hand: on his thigh; it jerks up toward his chest on the flinch and drops back to ~35%
     const lk = clamp01(0.25 + 0.75 * (s - 0.35) / 0.65) * (animated ? 1 : 0);
@@ -113,7 +127,7 @@ export default async function ({ W, H, params, renderer }) {
     milo.updateMatrixWorld(true);
     mr.head.getWorldPosition(head);
     phonePos.copy(handPos(mr.armR, -0.12));
-    const j = animated ? 0.55 + 0.42 * clamp01((s - 0.35) / 0.55) : 1;
+    const j = animated ? 0.55 + 0.42 * clamp01((s - 0.35) / 0.55) + 0.3 * J : 1;
     const sh = tremble(tt, 7, 8.5).multiplyScalar(animated ? ta * 2.2 * tr : 0);
     aim.copy(P).addScaledVector(jerk, j).add(sh);
     return s;
@@ -158,6 +172,7 @@ export default async function ({ W, H, params, renderer }) {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(t) {
       const tt = animated ? t : tStill;
+      if (params.report && animated) { setState(tt); console.error('FRAME ' + Math.round(tt * fps)); report(params, camera, W, H, { head, phone: phonePos }); }
       live.frame(tt, setState, params.mb ?? (animated ? subframes(tt, MB, fps, 2) : 3));
     },
   };

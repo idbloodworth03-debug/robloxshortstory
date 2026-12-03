@@ -41,9 +41,13 @@
 //  S07a (B08, 53 frames, no voice): clock-tick f0 (edit only), knock-4 f3, knock-5 f18, knock-6 f47 (a beat late,
 //    the loudest)
 //   KNOCKS  the three coats at the lens jolt AWAY from the lens (out, toward the hallway): full displacement ON the event
-//           frame (keyed 0.3 frame early), then a one-sided damped ring (8 Hz, ~6-8 frames) back to rest: puffer 0.08 /
-//           0.09 / 0.12 rad (knock-6 the hardest; the parka x0.85, the brown coat x0.6; all <= 0.12 rad); the hangers
-//           RATTLE on the rod (a two-sided 11-13 Hz ring along the rod, 0.02-0.03 rad, + a 0.012 slide jiggle).
+//           frame (keyed 0.3 frame early), then a one-sided damped ring (8 Hz, depth 0.5, ~7 frames) back to rest:
+//           puffer 0.08 / 0.09 / 0.12 rad (knock-6 the hardest; the parka x0.85, the brown coat x0.6; all <= 0.12 rad).
+//           The event frame is the LARGEST displacement of each knock and no frame passes rest (measured, the puffer's
+//           inner edge vs rest at 1080 px: f3 +44, f4 +16, f5 +12, f6 +16, f7 +12, f8 +4; f18 +50, f19 +18; f47 +62,
+//           f48 +24, f49 +18, f50 +22). The hangers RATTLE on the rod, seen as a
+//           small sideways jiggle of the coats that starts at rest ON THE FRAME AFTER the hit (8 Hz sine, 0.12 x the
+//           jolt, ~13% of its picture shift: it adds to the ring's first swing and never fights the jolt frame).
 //   Brody   FROZEN in S06a's end pose (on his toes, leaning in, hands cupped): breathing only (shallow, 2.8 s).
 //   Milo    kneeling behind him, terrified: his phone (the LED glaring into the lens) trembles (9 Hz, ~0.008) and
 //           flinches 0.05 up/back ON each knock (ring); the halo and the beam ride with it.
@@ -78,6 +82,12 @@ const CAM = new THREE.Vector3(5.6, 4.75, -8.6), LOOK = new THREE.Vector3(0.0, 2.
 const FOV = 100; // vertical (about 68 degrees across the 9:16 frame): the wide lens
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: "The back wall's POV through the coats at Brody in the doorway (locked off, slight fisheye)" };
 const KNOCKS = [{ f: 3, amp: 0.08 }, { f: 18, amp: 0.09 }, { f: 47, amp: 0.12 }];
+// The hanger rattle: a two-sided damped sine that STARTS AT REST at t0 (keyed 0.3 frame early like the ring), so the
+// knock's own frame carries the jolt alone.
+const jiggle = (t, t0, { amp = 1, freq = 8, decay = 0.08, lead = 0.3, fps = 30 } = {}) => {
+  const d = t - (t0 - lead / fps);
+  return d <= 0 || d > decay * 10 ? 0 : amp * Math.exp(-d / decay) * Math.sin(2 * Math.PI * freq * d);
+};
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const arr = (a, d) => (a ? V(...a) : d);
 
@@ -227,9 +237,9 @@ export default async function ({ W, H, params, renderer }) {
     if (!b12) {
       if (!animated) out = oldJolt(tt);
       else for (const k of KNOCKS) { // full ON the event frame, one-sided damped ring (never past rest), hanger rattle
-        out += ring(tt, F(k.f), { amp: k.amp, freq: 8, decay: 0.13, depth: 0.4, life: 9 });
-        along += rattle(tt, F(k.f), { amp: k.amp * 0.28, freq: 12, decay: 0.08 });
-        slide += rattle(tt, F(k.f), { amp: 0.012 * k.amp / 0.08, freq: 13, decay: 0.07 });
+        out += ring(tt, F(k.f), { amp: k.amp, freq: 8, decay: 0.13, depth: params.kDepth ?? 0.5, life: 9 });
+        along -= jiggle(tt, F(k.f + 1), { amp: k.amp * (params.kAlong ?? 0.12), freq: 8, decay: 0.08 }); // (- = the
+        // puffer's inner edge moves the same way as the jolt on the jiggle's first swing)
       }
     } else if (animated) { // his lean stirs them a little
       out = swingF(tt, F(26), { amp: 0.025, freq: 1.5, decay: 0.5 }); along = swingF(tt, F(27), { amp: 0.012, freq: 1.3, decay: 0.6 });

@@ -18,7 +18,8 @@
 //   the parka and the puffer. Brody has flung the door wide and stepped back out of frame right. The torn rule-eight
 //   strip lies front-up on the boards by the closet's knob edge (~y 1565). ~10% pushed in, tilted a few degrees down.
 //   Step-4 polish (asked for): the beam now has a HOT SPOT (a narrow core inside the soft pool) that settles ON the
-//   peephole, so the brass and its plaster ring read on a phone.
+//   peephole, so the brass and its plaster ring read on a phone (core intensity 24: brighter would wash the brass and
+//   the cracked ring out to a pale blob).
 // LIGHT: ONE key, Milo's phone flashlight (cold #f4f7ff spot from the LED on the phone's back, 2048 px shadows, plus
 //   its narrow hot core), faint cold night fill from the living room, a cold rim from the front-door end. Ceiling
 //   lights OFF, the front-door strip OFF. Fog 0.012.
@@ -273,7 +274,7 @@ export default async function ({ W, H, params, renderer }) {
     if (fl.spill) fl.spill.intensity = lerp(16 * 0.25, 24 * 0.16, ink);
     fl.update(bt);
     hot.position.copy(fl.ledPos); hot.target.position.copy(bt); hot.target.updateMatrixWorld();
-    hot.intensity = (params.hotI ?? 40) * EASE.inOut(remap(tt, F(13), F(22))); // after the leaf has swung clear of the beam
+    hot.intensity = (params.hotI ?? 24) * EASE.inOut(remap(tt, F(13), F(22))); // 24: a brighter pool on the brass that keeps its gold and the cracked ring (40 washed them out) // after the leaf has swung clear of the beam
     scr.position.copy(phonePos).add(V(-0.3, 0.1, 0));
     kick.intensity = 9 * (1 - EASE.inOut(remap(tt, F(6), F(18))));
     bounce.intensity = 5 * EASE.inOut(remap(tt, F(10), F(27)));

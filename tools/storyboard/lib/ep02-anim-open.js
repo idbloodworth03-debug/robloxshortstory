@@ -164,3 +164,27 @@ export function screenGap(camera, W, H, rootsA, rootsB, n = 5) {
   for (const [ax, ay] of A) for (const [bx, by] of B) { const d = Math.hypot(ax - bx, ay - by); if (d < best) { best = d; screenGap.last = [ax, ay, bx, by]; } }
   return best;
 }
+
+// Screen bounding box [x0, y0, x1, y1] (pixels of a W x H frame) of every visible mesh under `roots` (corner samples of
+// each mesh's local bounding box). Used by params.report to keep hands and arms out of the caption band (F1).
+export function screenBox(camera, W, H, roots) {
+  const q = new THREE.Vector3(); const b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const r of roots) r.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    const bb = o.geometry.boundingBox;
+    for (let i = 0; i < 8; i++) {
+      q.set(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).applyMatrix4(o.matrixWorld).project(camera);
+      const x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
+      b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y);
+    }
+  });
+  return b.map((v) => Math.round(v));
+}
+
+// Per-mesh screen boxes (same sampling as screenBox), for finding which block of a limb dips into a band.
+export function meshBoxes(camera, W, H, root) {
+  const out = [];
+  root.traverse((o) => { if (o.isMesh && o.visible) out.push(screenBox(camera, W, H, [{ traverse: (f) => f(o) }])); });
+  return out;
+}

@@ -40,6 +40,10 @@
 // ANIMATION PLAN (local frames, f = round(t*30); events from edit/timeline.json; camera LOCKED in all three; no lip-sync;
 // Brody never blinks; arms on the armrests stay planted (their hand targets are solved once per pose with restOn and
 // blended, so no hand sinks into the couch); Milo's phone hand is aimed at a world target, the phone stands on his fist)
+// C2 (review fix): the boys never touch: each upper body leans 1.4 degrees away from the other (2.1 in B26), so a sliver
+//   of the couch back shows between Brody's left arm and Milo's phone arm on every frame (measured with silGap in the
+//   report: >= 7.8 px at 1080x1920 in all three appearances; it was a 3-11 px overlap). The seats cannot slide apart:
+//   each torso already meets its armrest.
 //  S14a (B21, 39 frames, the still S14.png = f18):
 //   f0-f38   nothing moves but breathing (fear: Milo 1.45 s, Brody 1.55 s cycles, ~1.0x amplitude: chest rises, head
 //            nods) and a very slow lean AWAY from the slats over the whole shot (Milo -0.055 -> -0.085 rad, Brody
@@ -48,10 +52,21 @@
 //            decaying over ~0.3 s.     f21 ring-2   the same pulse, peak ON f21.
 //   motion blur: 1 sub-frame throughout (holds). Focus follows the head midpoint.
 //  S14b (B23, 78 frames, the still S14-b23.png = the TELL):
-//   f0-f1    the B21 end pose (lean -0.085/-0.075), breathing.
-//   f2  pickup   both LEAN IN toward the phone: the move starts ON f2 (keyed 0.35 frame early, ~12 % on f2), eased
-//            out to the B23 pose (lean -0.11/-0.12, heads tipped further to the phone) with a 6 % overshoot peaking on
-//            f9, settled by ~f14. (No room for a 0.2 s anticipation in the 2 frames before the click.)
+//   f0-f1    (review fix: the cut S15 -> S14b has continuous audio) Brody still in S15's held whisper pose: upper
+//            body leaned toward Milo (forward 0.1, sideways 0.08: S15's 0.14 eased for this wider lens so his shoulder
+//            clears Milo's arm), head (0.06, 0.10, 0.09), his LEFT hand cupped by his mouth (S15's target, twist -0.6),
+//            dead still (S15 ends in a dead-still comic hold); Milo (off screen in S15) as S15 has him, the phone a
+//            hair lower and closer to him, his upper body leaned a little away from Brody's whisper.
+//   f2  pickup   both LEAN IN over the phone: the move starts ON f2 (keyed 0.35 frame early), eased out to the APEX on
+//            f9 (lean -0.19/-0.20, heads dipped to the phone, Milo's head tipped toward it), then eases back into the
+//            B23 pose (lean -0.11/-0.12) f9-f18, settled before the TELL. Brody's cupped hand comes down f2-f14 at
+//            arm's length (sine ease): it swings out in front of his chest and down beside his thigh (it un-tucks
+//            sideways only while passing 80 -> 50 degrees from straight down, so it never crosses Milo's arm or the
+//            phone on screen and never cuts through his leg); his head follows the hand (it turns and dips to the
+//            phone once the hand has left his mouth). Milo keeps the phone where it was until the apex, then brings
+//            it out between them (f9-f18). Brody's breathing fades back in f2-f16. On screen: Brody's beanie travels
+//            ~50 px (1080x1920) toward the phone and dips, his hand ~340 px down.
+//            (No room for a 0.2 s anticipation in the 2 frames before the click.)
 //   f15-f17  Milo's one blink (miloBlink, 3 frames; not a sync frame, before the TELL).
 //   f21 tell     the [TELL]: a brass glint (6-10 px core at 1080x1920, no halo) between the two top slats, between
 //            and above their heads, ON for exactly 10 frames f21-f30: pops on with a +45 % flare (f21 1.45, f22 1.19,
@@ -62,10 +77,12 @@
 //            overshoot, settling into f77): Milo's head yaw -0.26 -> -0.95 rad (to his right), pitch 0.24 -> -0.06 (chin up);
 //            Brody's yaw 0.42 -> 1.05 (to his left), pitch 0.20 -> -0.06; their bodies stay square (a body twist
 //            pushed Brody's back into the throw) and sit up a hair (lean -0.11/-0.12 -> -0.10/-0.11). Milo's
-//            phone hand starts to tremble (fear: 9 Hz, up to 0.012 units). Milo ends half-turned toward the slats,
+//            phone hand starts to tremble (fear: 9 Hz, up to 0.012 units) and (review polish) lifts the phone 0.3
+//            with the turn, toward its height in S16a. Milo ends half-turned toward the slats,
 //            which S16a picks up (frozen mid-turn).
 //   breathing through the shot: fear cycle (1.3/1.4 s) at 0.8x.
-//   motion blur: 3 sub-frames f2-f12 (the lean-in), 2 f39-f77 (the slow turn), 1 elsewhere (holds, the TELL frames).
+//   motion blur: 8 sub-frames f4-f9 (the hand's fast swing), 4 f2-f3 and f10-f12 (the lean-in), 2 f13-f18 and
+//   f39-f77 (the settle, the slow turn), 1 elsewhere (holds, the TELL frames).
 //  S14c (B26, 58 frames, the still S14-b26.png = f36): the throw on the floor lower left (set state), Milo's 'scared'
 //   decal for the whole shot (swapped on the cut).
 //   f0-f1    both already staring at the phone (as Milo did in S17), leaning in part way (lean -0.17/-0.18).
@@ -87,10 +104,11 @@
 //         render.js (old stills): { beat: 'B21'|'B23'|'B26', tag: ''|'b23'|'b26', t (local s), report }
 import * as THREE from 'three';
 import { makeMilo, makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.js';
-import { barricadeSet, finishMetal, seat, restOn, screenKey, coldNight, tellGlint, tellPos, hideLeftWall, headWorld, facePoint, hits, partHits, vertDepth, SEAT, BLANKET_FLOOR, V, blankPhone, handPos, aimLimb, BARRICADE } from '../../lib/ep02-g1117.js';
+import { barricadeSet, finishMetal, seat, restOn, screenKey, coldNight, tellGlint, tellPos, hideLeftWall, headWorld, facePoint, hits, partHits, vertDepth, SEAT, BLANKET_FLOOR, V, blankPhone, handPos, aimLimb, BARRICADE, upperPivot } from '../../lib/ep02-g1117.js';
+import { silGap, silBoxes, S15_END } from '../../lib/ep02-anim-g3b.js';
 import { report } from '../../lib/helpers-g4.js';
 import { liveBake } from '../../lib/anim-g4.js';
-import { F, frameAt, rigBase, resetRig, seatedBreath, tremble, pulse, reach, sineTurn, mix, remap, EASE, clamp01 } from '../../lib/ep02-anim-s14-17.js';
+import { F, frameAt, rigBase, resetRig, seatedBreath, tremble, pulse, reach, sineTurn, sine, mix, remap, EASE, clamp01 } from '../../lib/ep02-anim-s14-17.js';
 
 const CAM = V(-11.5, 5.7, -8.2), LOOK = V(1.9, 3.4, -8.2), FOV = 50, NEAR = 1.0;
 export const CAMERA = { pos: CAM.toArray(), target: LOOK.toArray(), fov: FOV, label: 'two-shot from the coat-hook wall: both boys on the barricade couch, phone between them' };
@@ -100,25 +118,49 @@ const SEG_BEAT = { a: 'B21', b: 'B23', c: 'B26' };
 
 // ---- poses (lean < 0 = forward, away from the slats; heads tipped toward the phone; yaw: Milo - = to his right
 // (toward Brody / the closet centre), Brody + = to his left (toward Milo / the closet centre))
+// (review fix) bUp / mUp: each boy's upper body about his hips (upperPivot, as S15: [forward, 0, sideways]; z < 0 leans
+// toward his own LEFT). C2 (never two characters touching): the seated toy figures are as wide as the couch allows
+// (each torso already meets its armrest), so instead of sliding them apart each boy's upper body leans 1.4 degrees
+// AWAY from the other (Milo to his left, Brody to his right): their shoulders, and so Brody's left arm and Milo's phone
+// arm, part by ~0.1, a sliver of the couch back between them on every frame, the composition otherwise unchanged.
+// bTw: the twist of Brody's left arm; mouth 1 = his left hand cupped by his mouth (S15), 0 = resting on his thigh
+const SIDE = 0.024;
+// S15's cupped-hand target (in his upper body's frame, S15_END.mouth)
+const MOUTH = S15_END.mouth;
+const BODY0 = { bUp: [0, 0, SIDE], mUp: [0, 0, -SIDE], bTw: 0, mouth: 0 };
+// B26 leans deepest over the phone (the shoulders converge most): a little more lean apart, and the phone 0.06 further
+// toward Milo, so the phone and Milo's arm stay clear of Brody's arm on screen
+const SIDE26 = { bUp: [0, 0, 0.036], mUp: [0, 0, -0.036] };
 const POSE = {
-  B21: { mLean: -0.07, bLean: -0.06, mHead: [0.2, -0.22, 0.0], bHead: [0.16, 0.3, -0.04], hand: [0.45, 3.75, -7.55], tilt: 0.8, myaw: -0.05, byaw: 0.06, bArm: 0.25 },
-  B23: { mLean: -0.11, bLean: -0.12, mHead: [0.24, -0.26, -0.02], bHead: [0.2, 0.42, -0.08], hand: [0.42, 3.75, -7.55], tilt: 0.8, myaw: -0.05, byaw: 0.06, bArm: 0.25 },
-  B26: { mLean: -0.24, bLean: -0.26, mHead: [0.34, -0.3, -0.04], bHead: [0.32, 0.5, -0.1], hand: [0.35, 3.6, -7.6], tilt: 0.75, myaw: -0.05, byaw: 0.06, bArm: 0.5 },
+  B21: { mLean: -0.07, bLean: -0.06, mHead: [0.2, -0.22, 0.0], bHead: [0.16, 0.3, -0.04], hand: [0.45, 3.75, -7.55], tilt: 0.8, myaw: -0.05, byaw: 0.06, bArm: 0.25, ...BODY0 },
+  B23: { mLean: -0.11, bLean: -0.12, mHead: [0.24, -0.26, -0.02], bHead: [0.2, 0.42, -0.08], hand: [0.42, 3.75, -7.55], tilt: 0.8, myaw: -0.05, byaw: 0.06, bArm: 0.25, ...BODY0 },
+  B26: { mLean: -0.24, bLean: -0.26, mHead: [0.34, -0.3, -0.04], bHead: [0.32, 0.5, -0.1], hand: [0.35, 3.6, -7.54], tilt: 0.75, myaw: -0.05, byaw: 0.06, bArm: 0.5, ...BODY0, ...SIDE26 },
 };
 const P = (base, o) => ({ ...POSE[base], ...o });
 // per-appearance key poses
 const K = {
   a0: P('B21', { mLean: -0.055, bLean: -0.045 }),
   a1: P('B21', { mLean: -0.085, bLean: -0.075 }),
-  bT: P('B23', { mLean: -0.1, bLean: -0.11, mHead: [-0.06, -0.95, 0.03], bHead: [-0.06, 1.05, -0.02] }), // heads turned to the slats
-  c0: P('B26', { mLean: -0.17, bLean: -0.18, mHead: [0.29, -0.28, -0.03], bHead: [0.26, 0.46, -0.09], hand: [0.38, 3.68, -7.58], tilt: 0.78, bArm: 0.38 }),
+  bT: P('B23', { mLean: -0.1, bLean: -0.11, mHead: [-0.06, -0.95, 0.03], bHead: [-0.06, 1.05, -0.02], hand: [0.4, 4.05, -7.45] }), // heads turned to the slats; (review polish) Milo lifts the phone 0.3 with the turn, toward its S16a height
+  c0: P('B26', { mLean: -0.17, bLean: -0.18, mHead: [0.29, -0.28, -0.03], bHead: [0.26, 0.46, -0.09], hand: [0.38, 3.68, -7.52], tilt: 0.78, bArm: 0.38 }),
 };
+// (review fix) S14b starts in S15's last pose for Brody (the whisper lean toward Milo, his left hand cupped by his
+// mouth: the cut S15 -> S14b has continuous audio), Milo as he ended S14a (off screen in S15)
+// Milo in S15's (off-screen) pose: the phone a hair lower and closer to him than in S14a, clear of Brody's raised arm,
+// his upper body leaned a little away from the whisper (4 degrees); Brody's lean toward Milo eased from S15's 0.14 to
+// 0.08 sideways for this wider lens (his shoulder would cover Milo's arm), forward 0.1 as S15
+const s15Pose = (params) => ({ ...K.a1, mLean: -0.09, mHead: [0.22, -0.24, -0.01], hand: params.mh15 ?? [0.43, 3.6, -7.15], mUp: params.mUp15 ?? [0, 0, -0.07], bLean: S15_END.lean, byaw: S15_END.yaw, bHead: S15_END.head, bUp: params.bUp15 ?? [0.1, 0, -0.08], bTw: S15_END.twist, mouth: 1 });
+// the pickup lean-in APEX (f9): both lean further in over the phone than the B23 pose, heads dipped to it, Milo's head
+// tipped toward it (screen left); Milo still holds the phone where it was (he brings it out between them f9-f18) and
+// keeps a hair of his lean away, so Brody's swinging hand clears his arm and the phone
+K.bIn = P('B23', { mLean: -0.19, bLean: -0.2, mHead: [0.36, -0.34, 0.08], bHead: [0.35, 0.44, -0.06], bUp: [0.0, 0, SIDE], byaw: 0.07, hand: [0.43, 3.6, -7.15], mUp: [0, 0, -0.04] });
 
 export default async function ({ W, H, params, renderer }) {
   const fps = params.fps || 30;
+  K.s15 = s15Pose(params);
   const seg = params.seg || (params.tag === 'b23' || params.beat === 'B23' ? 'b' : params.tag === 'b26' || params.beat === 'B26' ? 'c' : 'a');
   const beat = SEG_BEAT[seg];
-  const still = params.segment ? null : (params.t ?? (beat === 'B21' ? 0.6 : beat === 'B23' ? 0.45 : 1.2)); // render.js stills
+  const still = params.segment ? null : (params.t ?? (beat === 'B21' ? 0.6 : beat === 'B23' ? 0.7 : 1.2)); // render.js stills (B23: the TELL frame f21)
   const { scene, apt, envTex } = barricadeSet(renderer, beat, { fog: 0.012, hemi: params.hemi ?? 0.17, env: 0.13, extra: beat === 'B26' ? { blanketFloor: BLANKET_FLOOR } : {} });
   const ud = apt.userData, couch = ud.couch;
   hideLeftWall(apt); // the lens stands behind the coat-hook wall (B5 cheat, never in frame)
@@ -127,6 +169,8 @@ export default async function ({ W, H, params, renderer }) {
   const milo = makeMilo(); scene.add(milo);
   const brody = makeBrody({ sandals: false }); scene.add(brody);
   const mr = milo.userData.rig, br = brody.userData.rig;
+  // (review fix) both upper bodies pivot at the hips (S15's whisper lean; the C2 lean apart): see BODY0
+  const bUp = upperPivot(brody), mUp = upperPivot(milo);
   const mBase = rigBase(milo), bBase = rigBase(brody);
   for (const f of [milo, brody]) { const d = f.userData.rig.head.getObjectByName('FACE'); d.material.clearcoat = 0; d.material.roughness = 0.85; d.material.specularIntensity = 0.3; }
   setFace(milo, beat === 'B26' ? FACE_VARIANTS.miloScared : FACE_VARIANTS.milo);
@@ -139,6 +183,7 @@ export default async function ({ W, H, params, renderer }) {
     resetRig(milo, mBase); resetRig(brody, bBase);
     seat(milo, { ...SEAT.milo, lean: p.mLean, yaw: p.myaw });
     seat(brody, { ...SEAT.brody, lean: p.bLean, yaw: p.byaw });
+    bUp.rotation.set(...p.bUp); mUp.rotation.set(...p.mUp);
     mr.head.rotation.set(...p.mHead); br.head.rotation.set(...p.bHead);
     if (life) life();
     scene.updateMatrixWorld(true);
@@ -153,11 +198,32 @@ export default async function ({ W, H, params, renderer }) {
   function solve(p) {
     if (solved.has(p)) return solved.get(p);
     bodyPose(p);
-    const s = { mL: restOn(mr.armL, ARM_T.mL(), [couch]), bR: restOn(br.armR, ARM_T.bR(), [couch]), bL: restOn(br.armL, ARM_T.bL(p), [couch, br.legL], { debug: !!params.report && !!params.debugRest }) };
+    // the cupped hand by his mouth: S15's target in the upper body's frame
+    const bL = p.mouth === 1 ? V(...(params.mouth ?? MOUTH)).applyMatrix4(bUp.matrixWorld) : restOn(br.armL, ARM_T.bL(p), [couch, br.legL], { debug: !!params.report && !!params.debugRest });
+    const s = { mL: restOn(mr.armL, ARM_T.mL(), [couch]), bR: restOn(br.armR, ARM_T.bR(), [couch]), bL };
     solved.set(p, s); return s;
   }
   for (const p of Object.values(K)) solve(p);
   for (const b of ['B21', 'B23', 'B26']) solve(POSE[b]);
+  // S15's cupped-hand aim as a rotation in Brody's upper-body frame (the target lives in that frame, so it is pose-free)
+  // S14b's hand drop: the rigid arm's direction in his upper body's frame (+x his left, +z forward) goes from S15's
+  // cupped-by-the-mouth aim to the resting aim: it swings down at arm's length (its angle from straight down
+  // eased over the whole move) and un-tucks sideways only while it passes 80 -> 50 degrees: the hand stays in front of
+  // his own chest while it is high and near the lens (screen left of Milo's arm and the phone), and is beside his thigh
+  // before it is low enough to touch it (a straight target path, or a plain slerp, cut through his leg)
+  const DOWN = V(0, -1, 0), YAX = V(0, 1, 0), mInv = new THREE.Matrix4(), qTw = new THREE.Quaternion();
+  const TH1 = (params.th1 ?? 80) * Math.PI / 180, TH2 = (params.th2 ?? 50) * Math.PI / 180;
+  function armDrop(k, restWorld) {
+    const arm = br.armL, par = arm.parent; par.updateWorldMatrix(true, false);
+    mInv.copy(par.matrixWorld).invert();
+    const dR = restWorld.clone().applyMatrix4(mInv).sub(arm.position).normalize();
+    const dM = V(...(params.mouth ?? MOUTH)).sub(arm.position).normalize();
+    const th = mix(Math.atan2(dM.z, -dM.y), Math.atan2(dR.z, -dR.y), k);
+    const lat = mix(dM.x, dR.x, EASE.inOut(1 - remap(th, TH2, TH1))), r = Math.sqrt(Math.max(0, 1 - lat * lat));
+    arm.quaternion.setFromUnitVectors(DOWN, V(lat, -Math.cos(th) * r, Math.sin(th) * r));
+    arm.quaternion.multiply(qTw.setFromAxisAngle(YAX, mix(S15_END.twist, 0, k)));
+    arm.updateMatrixWorld(true);
+  }
 
   // ---- the pose at local time t: blend of key poses (k: 0..1 along a -> b), plus life
   function blend(a, b, k) {
@@ -187,12 +253,23 @@ export default async function ({ W, H, params, renderer }) {
       return { pose: blend(K.a0, K.a1, k), mAmt: 1.0, bAmt: 1.0, mRate: 1.45, bRate: 1.55, trem: 0, pulse: pulse(t, [1, 21], { attack: 1, decay: 0.3 }) };
     }
     if (seg === 'b') {
-      const lean = reach(t, Tf(2 - 0.35), Tf(9), { over: 0.06, settle: 0.17, ease: EASE.out });
+      // (review fix) the pickup: from S15's held pose, both lean IN over the phone (apex ON f9), then settle back into
+      // the B23 pose by f18 (before the TELL on f21); Brody's cupped hand comes down to his thigh f2-f14 on its own curve
+      const kIn = EASE.out(remap(t, Tf(2 - 0.35), Tf(9)));
+      const kSet = EASE.inOut(remap(t, Tf(9), Tf(18)));
       const pre = EASE.inOut(remap(t, Tf(33), Tf(39))) * (1 - EASE.inOut(remap(t, Tf(39), Tf(46))));
       const turn = sineTurn(t, Tf(39), Tf(74), { over: 0.08, settle: 0.2 });
-      const p = chain([K.a1, POSE.B23, lean], [POSE.B23, K.bT, turn]);
+      const p = chain([K.s15, K.bIn, kIn], [K.bIn, POSE.B23, kSet], [POSE.B23, K.bT, turn]);
+      // the hand drop (before the head turn's own arm blend starts): the arm's rotation in his upper body's frame
+      // swings (slerp) from S15's cupped-by-the-mouth aim to the resting aim, so the block hand sweeps forward and
+      // down at arm's length and lands on his thigh from above (a straight target path would push it through the leg)
+      if (t < Tf(39)) {
+        p.drop = sine(remap(t, Tf(2 - 0.35), Tf(14))); p.arms.bL = solve(K.bIn).bL.clone().lerp(solve(POSE.B23).bL, kSet); p.bTw = 0;
+        { const kd = EASE.smooth(clamp01((p.drop - 0.05) / 0.45)); for (const i of [0, 1, 2]) p.bHead[i] = mix(K.s15.bHead[i], p.bHead[i], kd); } // his head dips and turns to the phone only once the hand has left his mouth
+      }
       p.mHead = p.mHead.map((v, i) => v + [0.02, 0, 0][i] * pre); p.bHead = p.bHead.map((v, i) => v + [0.02, 0, 0][i] * pre);
-      return { pose: p, mAmt: 0.8, bAmt: 0.8, mRate: 1.3, bRate: 1.4, inhale: 0.012 * pre, trem: 0.012 * EASE.inOut(remap(t, Tf(39), Tf(60))), blink: t >= Tf(15) - 0.5 / fps && t < Tf(18) - 0.5 / fps };
+      // Brody's breathing fades back in after S15's dead-still comic hold (S15 f44-f48 -> S14b f0-f1 still)
+      return { pose: p, mAmt: 0.8, bAmt: 0.8 * EASE.smooth(remap(t, Tf(2), Tf(16))), mRate: 1.3, bRate: 1.4, inhale: 0.012 * pre, trem: 0.012 * EASE.inOut(remap(t, Tf(39), Tf(60))), blink: t >= Tf(15) - 0.5 / fps && t < Tf(18) - 0.5 / fps };
     }
     // c
     const lean = reach(t, Tf(2 - 0.35), Tf(12), { over: 0.05, settle: 0.2, ease: EASE.out });
@@ -240,7 +317,8 @@ export default async function ({ W, H, params, renderer }) {
     });
     setFace(milo, beat === 'B26' ? FACE_VARIANTS.miloScared : (S.blink ? FACE_VARIANTS.miloBlink : FACE_VARIANTS.milo));
     // arms: the resting hands stay planted; the phone hand on its world target (+ the tremble)
-    aimLimb(mr.armL, p.arms.mL, 0); aimLimb(br.armR, p.arms.bR, 0); aimLimb(br.armL, p.arms.bL, 0);
+    aimLimb(mr.armL, p.arms.mL, 0); aimLimb(br.armR, p.arms.bR, 0); aimLimb(br.armL, p.arms.bL, p.bTw);
+    if (p.drop !== undefined && p.drop < 1) armDrop(p.drop, p.arms.bL);
     tw.set(S.trem * tremble(tl, 1, 9), S.trem * 0.8 * tremble(tl, 2, 8.3), S.trem * 0.6 * tremble(tl, 3, 10.1));
     aimLimb(mr.armR, V(...p.hand).add(tw), 0);
     scene.updateMatrixWorld(true);
@@ -276,14 +354,21 @@ export default async function ({ W, H, params, renderer }) {
     const check = (tt) => {
       setState(tt);
       const parts = [...partHits('milo', milo, { couch, blanket: ud.blanket, brody, closet: ud.closet }), ...partHits('brody', brody, { couch, blanket: ud.blanket, closet: ud.closet })];
-      console.error(`HITS t=${tt.toFixed(3)} f${Math.round(tt * fps)} ` + JSON.stringify(parts) + ' VDEPTH phone-milo ' + vertDepth(phone, milo).toFixed(3) + ' boys ' + vertDepth(milo, brody).toFixed(3) + ' brodyTorso-couch ' + vertDepth(br.torso, couch).toFixed(3) + ' miloTorso-couch ' + vertDepth(mr.torso, couch).toFixed(3) + ' brodyArmR-couch ' + vertDepth(br.armR, couch).toFixed(3) + ' brodyArmL-couch ' + vertDepth(br.armL, couch).toFixed(3) + ' miloArmL-couch ' + vertDepth(mr.armL, couch).toFixed(3) + ' brodyArmL-legL ' + vertDepth(br.armL, br.legL).toFixed(3) + ' heads-closet ' + Math.max(vertDepth(mr.head, ud.closet), vertDepth(br.head, ud.closet)).toFixed(3));
+      console.error(`HITS t=${tt.toFixed(3)} f${Math.round(tt * fps)} ` + JSON.stringify(parts) + ' VDEPTH phone-milo ' + vertDepth(phone, milo).toFixed(3) + ' boys ' + vertDepth(milo, brody).toFixed(3) + ' brodyTorso-couch ' + vertDepth(br.torso, couch).toFixed(3) + ' miloTorso-couch ' + vertDepth(mr.torso, couch).toFixed(3) + ' brodyArmR-couch ' + vertDepth(br.armR, couch).toFixed(3) + ' brodyArmL-couch ' + vertDepth(br.armL, couch).toFixed(3) + ' miloArmL-couch ' + vertDepth(mr.armL, couch).toFixed(3) + ' brodyArmL-legL ' + vertDepth(br.armL, br.legL).toFixed(3) + ' heads-closet ' + Math.max(vertDepth(mr.head, ud.closet), vertDepth(br.head, ud.closet)).toFixed(3)
+        + ' brodyArmL-torso ' + vertDepth(br.armL, br.torso).toFixed(3) + ' brodyArmL-head ' + vertDepth(br.armL, br.head).toFixed(3) + ' brodyArmL-milo ' + vertDepth(br.armL, milo).toFixed(3) + ' brodyArmL-phone ' + vertDepth(br.armL, phone).toFixed(3));
+      // C2 (review fix): the screen-space clearance between the two boys (px at this render size; > 0 = a sliver of background)
+      const gA = silGap(camera, W, H, br.armL, mr.armR), gB = silGap(camera, W, H, brody, milo), gP = silGap(camera, W, H, brody, phone);
+      if (params.boxes) console.error('BOXES brodyArmL ' + JSON.stringify(silBoxes(camera, W, H, br.armL)) + ' miloArmR ' + JSON.stringify(silBoxes(camera, W, H, mr.armR)));
+      const px = (v) => { const q = v.clone().project(camera); return `${((q.x + 1) / 2 * W).toFixed(0)},${((1 - q.y) / 2 * H).toFixed(0)}`; };
+      if (params.heads) console.error(`HEADS f${Math.round(tt * fps)} brody ${px(headWorld(brody))} beanieTop ${px(br.head.localToWorld(V(0, 1.0, 0)))} milo ${px(headWorld(milo))} brodyHand ${px(handPos(br.armL, 0.2))}`);
+      console.error(`GAP f${Math.round(tt * fps)} brodyArmL|miloArmR ${gA.px.toFixed(1)}px dz ${gA.dz.toFixed(2)} | brody|milo ${gB.px.toFixed(1)}px dz ${gB.dz.toFixed(2)} (${gB.a}/${gB.b}) | brody|phone ${gP.px.toFixed(1)}px`);
     };
     for (const f of (params.checkFrames || [0, 2, 9, 20, 40, 60, 74, 77])) if (f / fps < (params.dur ?? 3)) check(f / fps);
     setState(t0);
   }
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0004, maxblur: 0.005 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.9 }, fps });
   // motion-blur sub-frames per local frame (see the plan)
-  const subs = (f) => (seg === 'a' ? 1 : seg === 'b' ? (f >= 2 && f <= 12 ? 3 : f >= 39 ? 2 : 1) : (f >= 2 && f <= 17 ? 3 : 1));
+  const subs = (f) => (seg === 'a' ? 1 : seg === 'b' ? (f >= 4 && f <= 9 ? 8 : f >= 2 && f <= 12 ? 4 : f >= 13 && f <= 18 ? 2 : f >= 39 ? 2 : 1) : (f >= 2 && f <= 17 ? 3 : 1));
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(tt) {

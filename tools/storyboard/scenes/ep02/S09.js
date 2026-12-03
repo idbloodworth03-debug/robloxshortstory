@@ -20,18 +20,27 @@
 // Set state (ep02-set B14): closet OPEN WIDE (hinge -1.8), interior 'real' (coats, peephole), fingers on, couch in the
 // room, blanket on its arm, flashlight on (in Milo's hand), strip by the closet (out of frame). Brody barefoot.
 //
-// ANIMATION PLAN (local time; frame = t * 30)
-//   f0-f6    the beam swings up and onto the fingers (eased out, a 4% overshoot past them, settling by f9): the sting.
-//            The fingers NEVER move (not one frame). Motion blur 3 sub-frames f0-f6 (the light moves, nothing else).
-//   f6-f62   hold: the beam trembles a hair (0.012 units, 7 Hz: Milo's hand shakes). Brody breathes, slow and calm
-//            (3.2 s cycle, amp 0.5): he hasn't noticed. Motion blur 1.
-//   No blinks (Brody never blinks; his face is unseen anyway).
+// ANIMATION PLAN (segment S09, local frames at 30 fps; 63 frames = 2.10 s; events from edit/timeline.json)
+//   f0      the cut: Milo's beam is still swinging UP from below right (on Brody's shoulder / the puffer), the fingers in
+//           its soft edge, half lit (= the approved S09.png).
+//   f0-f6   the beam swings up and onto the fingers, eased out; it ARRIVES ON f6 = beam-fingers (string sting, the
+//           heartbeat starts): the overshoot apex (4% past them) is keyed on f6, then it settles back by ~f10.
+//           The light moves; nothing else does.
+//   FINGERS: never move, not one frame (no transform is ever touched).
+//   f6-f62  hold, fully lit (= the approved S09-end.png): the beam trembles a hair (0.012 units at 7 Hz: Milo's hand
+//           shakes). Brody, oblivious, breathes slow and calm (3.2 s cycle, amp 0.5): the beanie rises and nods very
+//           slightly. Brody never blinks (his face is unseen anyway). No figure gestures, no sync frames to dodge.
+//   CAMERA: static setup with a tiny handheld drift (tense shot, C1): 0.005 units of smooth noise at 0.7 Hz on the
+//           position (0.003 on the aim). No push-in. DoF: focus on the fingers, recomputed every frame (it follows
+//           the drift).
+//   Motion blur: 4 sub-frames f0-f6 (the beam swing), 2 on f7-f10 (its settle), 1 from f11 (hold).
 import * as THREE from 'three';
 import { makeApartment2, makeGuestFingers, flashlightRig, CLOSET } from '../../lib/ep02-set.js';
 import { makeBrody, pose } from '../../lib/figures.js';
 import { report, blankPhone } from '../../lib/helpers-g4.js';
 import { liveBake, remap, EASE, wobble, breath, settleTo } from '../../lib/anim-g4.js';
 import { nightLook, figBox, overlaps, hits } from '../../lib/ep02-g0410.js';
+import { F, handheld, subframes } from '../../lib/ep02-anim-s04-10.js';
 
 export const CAMERA = { pos: [-1.3, 6.1, -7.1], target: [3.4, 5.45, -7.2], fov: 40, label: 'close-up: three gray fingers on the knob-side jamb, Brody\'s beanie at left' };
 
@@ -79,7 +88,13 @@ export default async function ({ W, H, params, renderer }) {
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0018, maxblur: 0.008 }, bloom: { strength: 0.42, radius: 0.5, threshold: 0.9 } });
   const START = FT.clone().add(new THREE.Vector3(...(params.start || [0, -0.75, 0.5]))); // on Brody's shoulder / the coat
   const tgt = new THREE.Vector3();
+  const camBase = camera.position.clone(), camAim = new THREE.Vector3(...(params.ct || CAMERA.target));
+  const HH = params.hh ?? 0.005;
   function setState(t) {
+    camera.position.copy(camBase).addScaledVector(handheld(t, 2.1, 0.7), HH);
+    camera.lookAt(camAim.clone().addScaledVector(handheld(t, 7.3, 0.62), HH * 0.6));
+    camera.updateMatrixWorld(true);
+    live.bokehPass.uniforms.focus.value = camera.position.distanceTo(FT);
     const k = settleTo(t, 0, 6 / 30, { over: 0.04, settle: 0.12, ease: EASE.out });
     tgt.copy(START).lerp(FT, k).add(new THREE.Vector3(0, 0.012 * wobble(t, 3, 7), 0.012 * wobble(t, 5, 6.5)));
     fl.update(tgt);
@@ -91,7 +106,7 @@ export default async function ({ W, H, params, renderer }) {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.58 }, exposure: params.exp ?? 1.25,
     update(t) {
       const tt = params.tag === 'end' && params.time === undefined ? T_END : t;
-      live.frame(tt, setState, tt < 7 / 30 ? 3 : 1);
+      live.frame(tt, setState, params.mb ?? subframes(tt, [[0, 6, 4], [7, 10, 2]]));
     },
   };
 }

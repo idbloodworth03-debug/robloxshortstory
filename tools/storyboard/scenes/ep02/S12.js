@@ -29,22 +29,25 @@
 //            settled by ~f12; the phone jolts up 0.012 on f7 (full on the frame, keyed 0.35 frame early) and rings out
 //            (11 Hz, ~5 frames); shoulders up another 0.01. The GLOW SHIVERS: screen, rect, point and face key +14 %
 //            on f7, ringing at 13 Hz and gone by ~f13.
-//   f8-f40   fear: breathing as above, the phone and hands tremble (smooth noise 9 Hz, 0.010 units, the same offset on
+//   f8-f40   fear: breathing as above, the phone and hands tremble (smooth noise 9 Hz, 0.014 units, the same offset on
 //            phone and hands so the grip holds), the glow breathes +-4 % over 1.5 s.
 //   f20-f30  "Mom." (stressed): the cold realization: the shoulders rise another 0.015 and the chin dips 0.04 rad,
 //            the apex ON f30 with a 7 % overshoot, settling by ~f37, held.
 //   f41-f43  the ONE blink (miloBlink, 3 frames; no sync frame), covering the expression change: miloScared before,
 //            miloDeadpan from f44 (B19's first frame), each decal whole on its frame.
 //   f44-f62  B19, rules-lawyering: the shoulders settle down 0.03 (EASE.inOut) and the head turns 0.04 rad toward the
-//            lens; the breathing slows to a 2.3 s cycle at 0.9x, the tremble halves (0.005).
+//            lens; the breathing slows to a 2.3 s cycle at 0.9x, the tremble eases to 0.010 (C3's fear floor: it doesn't settle it).
 //   f67-f73  anticipation of the nod (0.2 s): the chin lifts 0.035 rad (a little intake "as if that settles it").
 //   f73 nod  one slow nod: from the lifted chin down to +0.28 rad (16 degrees, S12-b19.png's pose) at f85, ON "fine."
-//            (the stressed word: the apex of the gesture), EASE.inOut; back up f85 -> f91 (EASE.out) 1 degree past
-//            level (a 6 % overshoot), settling to level by f93.
+//            (the stressed word: the apex of the gesture), EASE.inOut; back up f85 -> f91 with a smoothstep (starts
+//            from rest: no velocity pop out of the bottom of the nod, peak ~4 degrees a frame on f88) to 1 degree past
+//            level (a 5 % overshoot), settling to level f91 -> f93 (smoothstep). (Step-4 review fix: the return was
+//            EASE.out, which jumped ~7 degrees on the single frame f85 -> f86.)
 //   f86-f93  breathing, tremble and glow breathing fade to nothing.
 //   f93-f97  the DEADPAN HOLD: dead still (no breathing, no tremble, no glow change) from the frame before the bwomp
 //            (f94) to the cut.
-//   motion blur: 2 sub-frames f3-f12 (the grip), f22-f32 (the shoulder rise), f67-f92 (the nod); 1 elsewhere.
+//   motion blur: 2 sub-frames f3-f12 (the grip), f22-f32 (the shoulder rise), f67-f85 and f92 (the nod down, the
+//            settle); 3 on f86-f91 (the faster return); 1 elsewhere.
 //   DoF: focus on Milo's head, updated every frame.
 // LIGHT (one key, B6): the phone SCREEN (cold #9fc4ff, from below) on his chin, cheeks and the underside of his
 //   fringe; the flashlight OFF. A faint cold night fill from the living room (behind the lens), a cold rim from the
@@ -103,10 +106,10 @@ export default async function ({ W, H, params, renderer }) {
     const mom = reach(tl, F(20), F(F_MOM), { over: 0.07, settle: 0.25, ease: EASE.inOut });
     const relax = EASE.inOut(remap(tl, F(F_B19), F(62)));
     const ant = bump(tl, F(67), F(F_NOD), F(F_NOD + 4));
-    const nod = keys(tl, [[F(F_NOD), 0], [F(F_FINE), 1, 'inOut'], [F(91), -0.06, 'out'], [F(F_HOLD), 0, 'inOut']]);
+    const nod = keys(tl, [[F(F_NOD), 0], [F(F_FINE), 1, 'inOut'], [F(91), -0.05, 'smooth'], [F(F_HOLD), 0, 'smooth']]);
     const fade = 1 - EASE.inOut(remap(t, F(86), F(F_HOLD)));
     const amt = (1.3 - 0.4 * relax) * fade;
-    const trem = (0.010 - 0.005 * relax) * fade;
+    const trem = (0.014 - 0.004 * relax) * fade; // C3 fear tremble 0.01-0.035 (step-4 review: was 0.010 -> 0.005)
     const glowLife = fade;
     return { tl, open, grip, jolt, mom, relax, ant, nod, amt, trem, glowLife };
   }
@@ -161,7 +164,7 @@ export default async function ({ W, H, params, renderer }) {
     setState(t0);
   }
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0012, maxblur: 0.007 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.9 }, fps });
-  const subs = (f) => ((f >= 3 && f <= 12) || (f >= 22 && f <= 32) || (f >= 67 && f <= 92) ? 2 : 1);
+  const subs = (f) => (f >= 86 && f <= 91 ? 3 : (f >= 3 && f <= 12) || (f >= 22 && f <= 32) || (f >= 67 && f <= 92) ? 2 : 1);
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(tt) {

@@ -21,18 +21,32 @@
 // Screen direction: we look -x at the fridge (which faces +x into the living room); screen right = -z = toward the
 // hallway and the closet (where the beam comes from).
 //
-// ANIMATION PLAN (local time; frame = t * 30; 140 frames)
-//   f0-f139  locked off. The beam holds on the paper with a hair of hand tremble (0.01 units at the paper, 0.6 Hz):
-//            Milo is holding it from across the room. Motes drift (90 of them, lit only inside the beam).
-//            f0-f4: the beam has just arrived: it settles the last 4 cm onto the paper (eased), so the cut reads as the
-//            beam "landing" (the whoosh in the mix).
-//   B05 (f78 = 2.59 s): the edit's snap punch-in; the 3D is unchanged.
-//   Motion blur: 1 sub-frame (a hold); 2 on f0-f4 (the beam settle).
+// ANIMATION PLAN (segment S04, local frames at 30 fps; 140 frames = 4.667 s; events from edit/timeline.json)
+//   CAMERA: locked off for the whole take (a tracked-overlay shot, C1): Part 1 S04's camera, square on to the paper.
+//     The paper NEVER moves (the edit pins the rules overlay to it): only its torn bottom band (below ruled line 13,
+//     where no ink sits) flutters, and the light moves.
+//   f0   beam-note (whoosh + paper flutter): the cut lands as the beam's pool slides in from frame RIGHT: on f0 the pool
+//        centre is 1.55 units right of its rest (only its soft left edge on the paper's right third); EASE.out to rest
+//        by f6 with a 4% overshoot, settled by f12 (the light only: Milo swinging his phone across the room).
+//        The torn bottom band flutters from f0: a burst that peaks ~f2-f3 (2-3 px lift of the jagged edge, its shading
+//        flickering in the raking beam), 7.5 Hz, rippling along the edge, decaying (0.22 s); still by ~f30.
+//   f1   circle-rule4 (edit only: the red circle draws over 0.4 s): nothing in the 3D.
+//   f46  piano (sound only): nothing.  f77 punch-rule4 (edit only: 122% crop on rule 4): the paper is still.
+//   f116 dun (sound only): nothing.
+//   f12-f139 the hold: the paper NEVER moves; the beam is hand-held from across the room: a slow drift of the pool
+//        (0.02 units at 0.6 Hz, ~8-9 px of pool centroid movement at 1080 over the take), a fine hand tremble
+//        (0.006 units ~ 3 px, 8 Hz) and a +-2.5% flicker of its strength; 110 dust motes (0.026, opacity 0.85, 0.03-0.07
+//        units/s, i.e. ~15-40 px/s) drift and tumble through the beam in front of the paper (lit only inside it).
+//   No figures (no blinks / breathing). No DoF (flat insert). Grain 0.06, vignette 0.55.
+//   Motion blur: 4 sub-frames f0-f6 (the beam slide), 2 on f7-f14 (settle + flutter), 1 from f15 (hold).
+//   NOTE CORNERS (1080x1920 px, the paper plane's corners; the bottom ones lie below the tear), params.report:
+//     TL [102, 318], TR [921, 269], BR [987, 1361], BL [168, 1410]; tear ends L [156, 1222], R [976, 1179].
 import * as THREE from 'three';
 import { makeApartment2 } from '../../lib/ep02-set.js';
 import { nightBase, nightEnv, metalEnv } from '../../lib/helpers-g4.js';
 import { liveBake, remap, EASE } from '../../lib/anim-g4.js';
 import { makeTornNoteG1, motes, drift } from '../../lib/anim-g1.js';
+import { F, LEAD, subframes, toPx, tremble } from '../../lib/ep02-anim-s04-10.js';
 
 export const CAMERA = { pos: [-0.58, 6.28, -1.99], target: [-8.18, 6.28, -1.99], fov: 26, label: 'fridge note insert (blank paper, beam from off-screen right)' };
 export const PUNCH = { tag: 'punch', from: 'S04.png', zoom: 1.22, centre: [560, 775], what: 'rule 4 (ruled lines 6-7 of the overlay)' };
@@ -48,6 +62,11 @@ export default async function ({ W, H, params, renderer }) {
   const fridge = apt.userData.fridge, libNote = fridge.userData.note;
   const note = makeTornNoteG1(); note.position.copy(libNote.position).add(new THREE.Vector3(0, 0.3, 0)); note.rotation.copy(libNote.rotation);
   libNote.parent.add(note); libNote.visible = false; scene.updateMatrixWorld(true);
+  // the paper plane, subdivided so its torn bottom band can flutter (the band below ruled line 13: local y < -0.6)
+  const paper = note.children.find((o) => o.isMesh && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.height === 2.0);
+  paper.geometry.dispose(); paper.geometry = new THREE.PlaneGeometry(1.5, 2.0, 30, 100);
+  const pp = paper.geometry.attributes.position, base = Float32Array.from(pp.array);
+  const FLUT_TOP = params.flutTop ?? -0.6, FLUT_FULL = -0.74;
   const toWorld = (x, y, z = 0) => new THREE.Vector3(x, y, z).applyMatrix4(note.matrixWorld);
   const paperCenter = toWorld(0, 0.14);
   const surfX = paperCenter.x;
@@ -76,7 +95,7 @@ export default async function ({ W, H, params, renderer }) {
     const k = Math.exp(-(rr * rr) / (R * R)) * 1.1;
     return [0.9 * k, 0.93 * k, 1.0 * k];
   };
-  const dust = motes(scene, { n: 110, min: [surfX + 0.3, paperCenter.y - 1.7, paperCenter.z - 1.3], max: [surfX + 4.0, paperCenter.y + 1.4, paperCenter.z + 1.2], size: 0.018, seed: 9, speed: [0.01, -0.02, 0.015], wobble: 0.04, light: inBeam, opacity: 0.4 });
+  const dust = motes(scene, { n: 110, min: [surfX + 0.3, paperCenter.y - 1.7, paperCenter.z - 1.3], max: [surfX + 4.0, paperCenter.y + 1.4, paperCenter.z + 1.2], size: params.moteS ?? 0.026, seed: 9, speed: params.moteV ?? [0.03, -0.07, 0.05], wobble: 0.09, light: inBeam, opacity: params.moteO ?? 0.85 });
 
   // ---- camera: Part 1 S04's, square on to the paper, locked off
   const camera = new THREE.PerspectiveCamera(26, W / H, 0.1, 100);
@@ -85,16 +104,62 @@ export default async function ({ W, H, params, renderer }) {
   camera.lookAt(look);
   if (params.report) console.error('REPORT ' + JSON.stringify({ cam: camera.position.toArray().map((v) => +v.toFixed(3)), look: look.toArray().map((v) => +v.toFixed(3)), src: SRC.toArray().map((v) => +v.toFixed(2)) }));
 
+  if (params.report) {
+    scene.updateMatrixWorld(true);
+    const c = [[-0.75, 1.0], [0.75, 1.0], [0.75, -1.0], [-0.75, -1.0]].map(([x, y]) => toPx(camera, 1080, 1920, paper.localToWorld(new THREE.Vector3(x, y, 0))));
+    const tp = note.userData.tearPts, te = [tp[0], tp[tp.length - 1]].map(([x, y]) => toPx(camera, 1080, 1920, note.localToWorld(new THREE.Vector3(x, y, 0))));
+    console.error('CORNERS 1080x1920 TL,TR,BR,BL ' + JSON.stringify(c) + ' tear ends L,R ' + JSON.stringify(te));
+  }
+
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: null, bloom: { strength: 0.3, radius: 0.4, threshold: 1.1 } });
-  const ftBase = FT.clone();
+  const ftBase = FT.clone(), spillBase = FT.clone(), FL0 = flash.intensity, SP0 = spill.intensity;
+  const SLIDE = params.slide ?? 1.55; // units to screen right (-z) at f0
+  // the beam slide: 0 -> 1 by f6 (EASE.out) with a 4% overshoot, settled by ~f12
+  const slideK = (t) => {
+    const t1 = F(6), k = Math.min(1, Math.max(0, t) / t1);
+    if (t < t1) return EASE.out(k) * (1 + 0.04 * Math.pow(Math.sin(Math.PI / 2 * k), 4));
+    const d = t - t1; return 1 + 0.04 * Math.exp(-d / 0.09) * Math.cos(Math.PI * d / 0.2 * 0.9);
+  };
+  // the torn band's flutter: a burst from f0 (a hair early), 7.5 Hz, rippling along the edge, gone by ~1 s
+  const flutter = (t, x) => {
+    const d = t + LEAD; if (d <= 0 || d > 1.2) return 0;
+    const env = (1 - Math.exp(-d / 0.03)) * Math.exp(-d / 0.22) * (1 - remap(d, 0.9, 1.2));
+    return env * Math.sin(2 * Math.PI * 7.5 * d - 2.4 * x + 0.6);
+  };
+  let lastFl = null;
   function setState(t) {
-    const land = 1 - EASE.out(remap(t, 0, 4 / 30)); // the beam settles the last 4 cm on the first frames
-    flash.target.position.copy(ftBase).add(new THREE.Vector3(0, 0.01 * drift(t, 11, 0.6) - 0.04 * land, 0.01 * drift(t, 12, 0.6) - 0.03 * land));
-    flash.target.updateMatrixWorld();
+    const k = slideK(t);
+    // the hold: a slow handheld drift of the pool (DR units ~ 10 px), a fine hand tremble (TR units ~ 3 px at 8 Hz) and
+    // a +-2.5% flicker of the beam's strength; the paper never moves
+    const DR = params.drift ?? 0.02, TR = params.trem ?? 0.006, tr = tremble(t, 5, params.tremHz ?? 8);
+    const off = new THREE.Vector3(0, DR * drift(t, 11, 0.6) + TR * tr.y, -SLIDE * (1 - k) + DR * drift(t, 12, 0.6) + TR * tr.z);
+    const fk = 1 + (params.flick ?? 0.025) * drift(t, 21, 1.1);
+    flash.intensity = FL0 * fk; spill.intensity = SP0 * fk;
+    flash.target.position.copy(ftBase).add(off); flash.target.updateMatrixWorld();
+    spill.target.position.copy(spillBase).add(off); spill.target.updateMatrixWorld();
+    fdir.copy(flash.target.position).sub(SRC).normalize();
+    // flutter: z (out of the paper, toward the lens) + a hair of lift, only in the torn band
+    const amp = params.flut ?? 0.12;
+    const key = Math.round(t * 3000);
+    if (key !== lastFl) {
+      lastFl = key;
+      let any = false;
+      for (let i = 0; i < pp.count; i++) {
+        const x = base[i * 3], y = base[i * 3 + 1];
+        let dz = 0, dy = 0;
+        if (y < FLUT_TOP) {
+          const w = Math.pow(remap(-y, -FLUT_TOP, -FLUT_FULL), 1.6);
+          const f = flutter(t, x) * w * amp;
+          dz = Math.abs(f) * 0.6 + f * 0.4; dy = 0.22 * Math.abs(f); any = any || Math.abs(f) > 1e-5;
+        }
+        pp.setXYZ(i, x, y + dy, base[i * 3 + 2] + dz);
+      }
+      pp.needsUpdate = true; paper.geometry.computeVertexNormals();
+    }
     dust.update(t);
   }
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.05,
-    update(t) { live.frame(t, setState, t < 5 / 30 ? 2 : 1); },
+    update(t) { live.frame(t, setState, params.mb ?? subframes(t, [[0, 6, 4], [7, 14, 2]])); },
   };
 }

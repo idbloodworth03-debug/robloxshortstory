@@ -25,9 +25,9 @@ FROZEN = ('B28', 'B29')
 
 # The edit's freeze punch-in (100 -> 120% at 52.55 s) is centred here, as fractions of the width/height of the S16b
 # clip's LAST frame: the phone's call screen (storyboard S16-end: lit screen x 483-624, y 370-641). The red circle
-# (deviation 8) goes around the call screen: CIRCLE_XY in pixels. PROVISIONAL: re-measure on the rendered clip.
-FREEZE_FOCUS = (0.512, 0.263)
-CIRCLE_XY = (553, 505)
+# (deviation 8) goes around the call screen: CIRCLE_XY in pixels. Measured on the rendered S16b last frame (screen box x 479-621, y 367-649).
+FREEZE_FOCUS = (0.509, 0.265)
+CIRCLE_XY = (550, 508)
 
 # (id, time anchor, picture, sound). The anchor is a number (seconds) or ('B03', 'peephole', +offset) = that word's
 # start (+offset). '(edit only)' = the picture part is an overlay / punch-in made in the edit, nothing to animate.
