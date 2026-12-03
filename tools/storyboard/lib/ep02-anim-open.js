@@ -136,3 +136,31 @@ export function ringPuff(scene, t0, n, { center, normal = new THREE.Vector3(-1, 
     p.commit();
   };
 }
+
+// ---------------------------------------------------------------- C2 check: on-screen gap between two sets of meshes
+// Samples every mesh's local bounding box (a 5x5 grid on each of its 6 faces), projects the points and returns the
+// smallest pixel distance between set A and set B (0 when they overlap on screen). Used with params.gap for the "hands
+// never touch" rule (>= 55 px at 1080x1920).
+export function screenGap(camera, W, H, rootsA, rootsB, n = 5) {
+  const pts = (roots) => {
+    const out = [];
+    const q = new THREE.Vector3();
+    for (const r of roots) r.traverse((o) => {
+      if (!o.isMesh || !o.visible) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox;
+      for (let ax = 0; ax < 3; ax++) for (const side of [0, 1]) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const u = i / (n - 1), v = j / (n - 1), c = [0, 0, 0];
+        const a1 = (ax + 1) % 3, a2 = (ax + 2) % 3;
+        c[ax] = side; c[a1] = u; c[a2] = v;
+        q.set(lerp(b.min.x, b.max.x, c[0]), lerp(b.min.y, b.max.y, c[1]), lerp(b.min.z, b.max.z, c[2])).applyMatrix4(o.matrixWorld).project(camera);
+        out.push([(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]);
+      }
+    });
+    return out;
+  };
+  const A = pts(rootsA), B = pts(rootsB);
+  let best = Infinity;
+  for (const [ax, ay] of A) for (const [bx, by] of B) { const d = Math.hypot(ax - bx, ay - by); if (d < best) { best = d; screenGap.last = [ax, ay, bx, by]; } }
+  return best;
+}

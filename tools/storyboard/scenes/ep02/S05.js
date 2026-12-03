@@ -15,7 +15,8 @@
 // END (S05-end.png, set state): the puffer hangs home, Milo's parka is shoved aside on its hanger (hem swung toward the
 //   puffer), which uncovers the old brown coat on its back-wall hook (Milo's beam follows: the brown wool is lit).
 //   Pose deviation (timeline): the boing at f61 has him POP back out of the coats empty-handed, so the last frame shows
-//   him popped upright, arms out in an empty-handed shrug, grinning back at Milo (the still had his hand in the pocket).
+//   him popped upright, empty hands flung out in a 'nothing!' spread, grinning back at Milo (the still had his hand in
+//   the pocket).
 // B5 cheats: the lens sits 5.4 behind the hallway's left wall (wild wall, clipped by NEAR) to get a medium on a 9:16
 // frame. The coats swing / slide on their hangers (hooks stay put).
 // LIGHT: Milo's cold #f4f7ff phone flashlight from the hinge end of the hallway (Milo kneels there, off frame left),
@@ -31,9 +32,10 @@
 //   back-wall hook behind the parka (CLOSET.coats).
 //
 // ANIMATION PLAN (local frames, 30 fps; events from edit/timeline.json; camera LOCKED OFF; focus on his head every frame)
-//   A PAT = the palm comes back ~4 frames before (anticipation: the arm lifts and draws back), SLAMS onto the coat ON
-//   the event frame (apex = contact), the coat jolts away from the hand ON that frame (one-sided ring, 8 Hz, ~6
-//   frames) and its hanger clacks (a two-sided 11 Hz rattle along the rod), the palm rebounds 3-4 frames.
+//   A PAT = keyed hand poses on the coat (re-evaluated every frame, so the palm rides the moving coat): lift (f-4),
+//   draw back (f-1.2, the anticipation), SLAM into contact ON the event frame (EASE.in, accelerating), rebound (f+2.2,
+//   EASE.out) to a hover (f+5); the coat jolts away from the hand ON that frame (one-sided ring, 8 Hz, ~6 frames) and
+//   its hanger clacks (a two-sided 11 Hz rattle along the rod). Between pats the hands travel on eased keys (no pops).
 //   f0-f22   the puffer (yanked out, as the start still); he grins back over his shoulder at Milo (head held at 1.35)
 //     f3  pat-1  RIGHT palm on the puffer's chest
 //     f13 pat-2  LEFT palm low on its belly
@@ -50,9 +52,12 @@
 //            "driver"), the brown coat jolts; f48-f56 rummage (small hand jiggle, the coat twitches), he leans in to peek.
 //   f57-f60  dead still (comic hold: nothing in there). No breathing.
 //     f61 boing  POP: full displacement ON f61: the hand yanks out, the body snaps upright and back (lean 0.14 ->
-//            -0.06, springs to -0.01), both empty hands fly out in a 'nothing!' spread in the picture plane, the head pops round toward Milo (0.3 -> 0.95 rad, a
-//            cartoon snap, deliberately faster than a head turn), then a springy 4.5 Hz ring (~8 frames) settles to the
-//            hold. f66-f70 held (light breathing only).
+//            -0.06, springs to -0.01), both empty hands fly out in a 'nothing!' spread in the picture plane (his left
+//            arm back = screen right, his right arm forward = screen left: never toward the lens, never across his
+//            face), the head pops round toward Milo (0.3 -> 0.95 rad, a cartoon snap, deliberately faster than a head
+//            turn), then a springy 4.5 Hz ring (~8 frames) settles to the hold. f66-f70 held (light breathing only).
+//   light: Milo's beam stays at 28 throughout (f43 shows a one-frame specular glint as his left forearm turns through
+//            the beam: toy plastic).
 //   breathing: calm (3.2 s) through the frisk, off f57-f60.
 //   blinks: none (Brody never blinks). decals: the one Brody face, no swaps.
 //   mb: pats te-3..te+2 4; sidesteps 3; shove/dive f40-f49 4; pop f60-f63 8, f64-f68 4; else 2.
@@ -123,44 +128,43 @@ export default async function ({ W, H, params, renderer }) {
 
   // ---------------------------------------------------------------- body (pure function of t)
   const shoulder = (arm) => limbPoint(arm, 0, 0, 0);
-  // pat offsets: anticipation (lift + draw back), contact, rebound
-  const patK = (t, f) => { // 1 = drawn back, 0 = on the coat; null when this pat is not active
-    const d = (t - F(f)) * fps; // frames from contact
-    if (d < -6 || d > 5) return null;
-    if (d < -4) return EASE.inOut(remap(d, -6, -4)) * 0.6;          // lift off the previous contact
-    if (d < -1.2) return 0.6 + 0.4 * EASE.inOut(remap(d, -4, -1.2)); // draw back (anticipation)
-    if (d <= 0) return 1 - EASE.in(remap(d, -1.2, 0));               // SLAM (accelerating into the coat)
-    return 0.3 * Math.sin(Math.PI * remap(d, 0, 5)) * (1 - remap(d, 0, 5) * 0.4); // rebound
+  // Each hand follows KEYED POSES (frame, point on a coat at time t, ease into it); the points ride the coats (they are
+  // re-evaluated every frame), so the hand stays on a moving coat. A pat = lift (k .6), draw back (k 1, the
+  // anticipation), SLAM into contact ON the event frame (k 0, EASE.in: accelerating), rebound (EASE.out) to a hover.
+  // k = how far the palm is drawn back off the coat (toward Brody and up).
+  const away = (coat, x, y, z, k) => limbPoint(coat, x, y + 0.35 * k, z + 0.55 * k);
+  const pt = (coat, x, y, z, k) => () => away(coat, x, y, z, k);
+  const keyed = (t, keys) => {
+    const f = t * fps;
+    if (f <= keys[0][0]) return keys[0][1]();
+    for (let n = 1; n < keys.length; n++) {
+      const [f1, p1, e = EASE.inOut] = keys[n];
+      if (f <= f1) { const [f0, p0] = keys[n - 1]; return p0().lerp(p1(), e(remap(f, f0, f1))); }
+    }
+    return keys[keys.length - 1][1]();
   };
-  const away = (coat, x, y, z, k) => limbPoint(coat, x, y + 0.35 * k, z + 0.55 * k); // drawn back toward Brody (+z local = out of the closet) and up
+  const pat = (f, c, x, y, z, rest = 0.3) => [ // the five keys of one pat around contact frame f
+    [f - 4, pt(c, x, y, z, 0.6)], [f - 1.2, pt(c, x, y, z, 1)], [f, pt(c, x, y, z, 0), EASE.in],
+    [f + 2.2, pt(c, x, y, z, 0.28), EASE.out], [f + 5, pt(c, x, y, z, rest)]];
+  let KR = null, KL = null;
   function armTargets(t) {
     const C = coats;
-    // RIGHT arm
-    let R;
-    const pr = [[3, C.brody, [0.5, -1.9, 0.45]], [21, C.brody, [0.35, -2.5, 0.45]], [31, C.milo, [0.25, -1.7, 0.42]]];
-    for (const [f, c, p] of pr) { const k = patK(t, f); if (k !== null) R = away(c, ...p, k); }
-    if (!R) {
-      if (t < F(18)) R = away(C.brody, 0.5, -1.9, 0.45, 0.3);
-      else if (t < F(26)) R = away(C.brody, 0.35, -2.5, 0.45, 0.3).lerp(away(C.milo, 0.25, -1.7, 0.42, 0.6), EASE.inOut(remap(t, F(24), F(26))));
-      else if (t < F(41)) R = away(C.milo, 0.25, -1.7, 0.42, 0.3);
-      else if (t <= F(POCKET)) { // draw back (f43-f45), then DIVE into the pocket ON f48
-        const back = away(C.brown, 0.3, -2.75, 0.2, 0.9), pocket = limbPoint(C.brown, 0.3, -2.75, 0.2);
-        const from = away(C.milo, 0.25, -1.7, 0.42, 0.3);
-        R = t < F(45) ? from.lerp(back, EASE.inOut(remap(t, F(41), F(45)))) : back.lerp(pocket, EASE.in(remap(t, F(45), F(POCKET))));
-      } else if (t < F(BOING) - 0.3 / fps) { // rummaging, then dead still f57-f60
-        R = limbPoint(C.brown, 0.3, -2.75, 0.2);
-        if (t < F(57)) R.add(tremble(t, 12, 5).multiplyScalar(0.06 * Math.sin(Math.PI * remap(t, F(POCKET), F(57)))));
-      } else R = null; // the pop (below)
+    if (!KR) {
+      const B1 = [C.brody, 0.5, -1.9, 0.45], B3 = [C.brody, 0.35, -2.5, 0.45], M4 = [C.milo, 0.25, -1.7, 0.42];
+      const B2 = [C.brody, -0.2, -2.9, 0.5], M5 = [C.milo, 0.0, -2.7, 0.45], HEM = [C.milo, 0.6, -3.2, 0.45], PKT = [C.brown, 0.3, -2.75, 0.2];
+      // RIGHT: pat-1 f3 (the still is mid draw-back at f0), pat-3 f21, pat-4 f31 on the parka, then the pocket dive f48
+      KR = [[0, pt(...B1, 0.716)], ...pat(3, ...B1).slice(1), [15, pt(...B1, 0.3)], ...pat(21, ...B3).slice(1, 4),
+        [25.5, pt(...M4, 0.55)], ...pat(31, ...M4).slice(1), [41, pt(...M4, 0.3)],
+        [45, pt(...PKT, 0.9)], [POCKET, pt(...PKT, 0), EASE.in]];
+      // LEFT: palm on the puffer's belly (the still), pat-2 f13, over to the parka, pat-5 f39, then the shove on the hem
+      KL = [[0, pt(...B2, 0)], [7, pt(...B2, 0)], ...pat(13, ...B2, 0.25), [24, pt(...B2, 0.25)], [33, pt(...M5, 0.5)],
+        ...pat(39, ...M5, 0.2).slice(1, 4), [44, pt(...HEM, 0), EASE.inOut]];
     }
-    // LEFT arm
-    let Lt;
-    const pl = [[13, C.brody, [-0.2, -2.9, 0.5]], [39, C.milo, [0.0, -2.7, 0.45]]];
-    for (const [f, c, p] of pl) { const k = patK(t, f); if (k !== null) Lt = away(c, ...p, k); }
-    if (!Lt) {
-      if (t < F(24)) Lt = away(C.brody, -0.2, -2.9, 0.5, t < F(8) ? 0 : 0.25);
-      else if (t < F(33)) Lt = away(C.brody, -0.2, -2.9, 0.5, 0.25).lerp(away(C.milo, 0.0, -2.7, 0.45, 0.5), EASE.inOut(remap(t, F(24), F(33))));
-      else if (t < F(BOING) - 0.3 / fps) Lt = limbPoint(C.milo, 0.6, -3.2, 0.45); // on the parka's hem: shoving it, then holding it aside
-      else Lt = null;
+    let R = null, Lt = null;
+    if (t < F(BOING) - 0.3 / fps) {
+      R = keyed(t, KR);
+      if (t > F(POCKET) && t < F(57)) R.add(tremble(t, 12, 5).multiplyScalar(0.06 * Math.sin(Math.PI * remap(t, F(POCKET), F(57))))); // rummage
+      Lt = keyed(t, KL);
     }
     return { R, L: Lt };
   }
@@ -211,8 +215,7 @@ export default async function ({ W, H, params, renderer }) {
       tg.L = shoulder(br.armL).addScaledVector(fw, -1.35 * s).add(V(0, 0.95 + 0.25 * spring, 0));
       aimLimb(br.armR, tg.R, 0); aimLimb(br.armL, tg.L, 0);
     } else {
-      // (the left forearm rolls its flat face off Milo's beam during the shove, so it does not flare white)
-      aimLimb(br.armR, tg.R, -0.3); aimLimb(br.armL, tg.L, lerp(0.3, -0.5, EASE.inOut(remap(t, F(37), F(41)))));
+      aimLimb(br.armR, tg.R, -0.3); aimLimb(br.armL, tg.L, 0.3);
     }
     brody.updateMatrixWorld(true);
     br.head.getWorldPosition(head);
@@ -240,10 +243,7 @@ export default async function ({ W, H, params, renderer }) {
     coatState(tt);
     poseBrody(tt);
     const a = aimAt(tt).add(tremble(tt, 21, 7).multiplyScalar(0.02)); // Milo's hand trembles a little
-    // his left forearm swings through the beam's core during the shove (f41-f47) and would flare white: the beam is
-    // eased down there (his arm shades it), a smooth bump, 55% at f44
-    const dip = Math.sin(Math.PI * remap(tt, F(40), F(48))) ** 2;
-    fl.spot.intensity = (params.spotK ?? 1) * 28 * (1 - 0.55 * dip);
+    fl.spot.intensity = 28;
     fl.update(a);
     bounce.lookAt(head);
     mupd(10.03 + tt);
