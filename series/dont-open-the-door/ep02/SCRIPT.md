@@ -1,22 +1,36 @@
 # Don't Open The Door, Part 2: "Your Own Voice" (Script)
 
-**Status: story approved. Step 2 done: every time below is measured from the rendered voice lines.** Next: step 3, the storyboard stills (look approval).
+Status: story v2 (rewrite after the creator's notes), awaiting approval.
+
+Nothing has been rendered for story v2. The voice renders, storyboard, clips and video in `ep02/audio`, `storyboard`, `render`, `edit` and `final` belong to the rejected v1 and are stale. The times below are pre-measured: each sentence rendered locally with Kokoro at its voice's one fixed speed, 0.4 s between sentences, plus the scripted silences. Step 2 renders the real lines and re-measures.
 
 | | |
 |---|---|
 | **Series** | Don't Open The Door |
-| **Episode** | Part 2, "Your Own Voice" |
-| **Rule** | 4: "IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER." (broken on screen, stamp at 0:19.32) |
-| **Story clock** | Night 1, continued: about 3:01-3:05 AM, straight on from Part 1's freeze |
-| **Runtime (target)** | 57.25 s, one cut for YouTube Shorts and TikTok |
-| **Spoken words** | 165 (narrator 111, brody 24, door-milo 10, inside-milo 6, phone-mom 14) |
-| **Pace** | 3.25 words/s across spoken beats; the closet's voice is the slowest |
-| **Sound-only beats** | 6.5 s (the back-wall knocks, the ringing, the silence and phone knocks, the freeze stinger) |
-| **Beats / shots / cuts** | 29 beats, 17 camera setups (tentative), 27 cuts |
+| **Episode** | Part 2, "Your Own Voice" (story v2) |
+| **Rule** | 4: "IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER." (broken on screen in B16; the stamp lands on 'voice' in B17, about 0:55.25) |
+| **Story clock** | Night 1, continued: 3:01 AM, straight on from Part 1's freeze, to 5:59 AM (one time-lapse, 3:03 to 5:58). The hook is a flash-forward to 5:59, marked '3 HOURS EARLIER' on the cut back. |
+| **Runtime** | 74.76 s, one cut for YouTube Shorts and TikTok |
+| **Spoken words** | 165 (narrator 131, brody 16, guest-milo 14, guest-brody 4) |
+| **Narrator pace** | 2.42 words/s across the narrator's beats (2.77 with the scripted holds taken out); slowest beat 0.60, fastest 2.95 (B09) |
+| **Voices** | NARRATOR am_adam x1.09; BRODY am_puck x1.15; GUEST-MILO am_adam x1.09; GUEST-BRODY am_puck x1.15. One speed and one level each, every line; no whispers, no pitch shifts |
+| **Beats / setups / cuts** | 20 beats, 13 camera setups, 19 cuts |
 | **Like goal** | 1,000 likes, end card **1K LIKES = PART 3** (set the real number from Part 1's first 48 hours) |
 | **Source of truth** | `ep02/src/data.py`, built by `ep02/src/build.py` into this file, BEAT_SHEET.md, beats.json and narration.txt |
 
-**The episode in one breath:** Straight on from Part 1's freeze. The glint between the closet slats blinks shut, and Brody opens the closet: just coats, and a brass peephole in the back wall that wasn't there before. Rule four: if you hear your own voice, don't answer. My roommate Brody frisks the coats for his delivery driver. The back wall knocks three times, the peephole blinks, and Milo's own voice says "Milo. It's me. Your turn." Milo doesn't answer; Brody answers for him (rule four, broken on Milo's behalf). The voice tries Brody, three long gray fingers appear by his head, and the boys slam the closet and barricade it with the couch (and one throw blanket). Then, from right behind Milo's head, the closet rehearses his voice for someone else: "Mom? It's me. Open the door." She's four hours away. Probably fine. Milo calls her anyway. She picks up, sleepy: "Sweetie? I dropped you off six hours ago," and the closet says it with her, word for word, in the same second. Dead silence. Through the phone: KNOCK... KNOCK... ......KNOCK. "Hold on. Someone's at my door." The closet doesn't say that one. Milo snaps the phone up to shout her name, one second too late: "And it'll sound exactly like me." Freeze. CTA.
+**The episode in one breath:** 5:59 AM: through Milo's bedroom door, in Milo's own voice: "Brody. It's me." Milo didn't say that. Three hours earlier, straight on from Part 1: Brody opens the closet into Milo's flashlight beam. Just coats, and a brass peephole that was never there, high on the back wall where the glint was. It blinks: the thing is behind that wall. Brody's "Coming!" let it in (rule 2), and when the light outside the front door died, it switched doors, front door to closet. It only moves in the dark, and Milo's beam is on it. The wall plays back "Love you, Mom. Drive safe." in Milo's exact voice: what he said to Mom at the front door that evening (it heard her too, which is where Part 1's Mom voice came from). Brody can't tell it from Milo. Rule 4: if you hear your own voice, don't answer. Milo doesn't. The power is out and Brody's phone is dead, so Milo's phone has to hold it till sunrise. Brody falls asleep on the couch. At 5:58 the phone dies. Now it can move, so Milo keeps his mouth shut. From the closet, in Brody's own voice: "Bro? Where you at?" Brody, asleep: "Couch, bro." Rule 4, broken: now it knows where he is. Three knocks, the third late, on Milo's bedroom door beside the couch, which now has a peephole, and Milo's voice: "Brody. It's me. Open the door." Milo isn't in there. He's on the hall floor, and if he yells, it finds him too. Brody's hand closes on the knob. Freeze at 5:59. CTA.
+
+---
+
+## What changed after your notes
+
+| Your note on v1 | What v2 does |
+|---|---|
+| "Too all over the place." | One line of events, each caused by the one before: Brody's answer let it in; in the dark it switched doors to the closet; light holds it; the battery runs out; it finds Brody by his own answer; it knocks in Milo's voice on a door Milo isn't behind. The second plot (the call to Mom, the knocks at her house, the closet speaking with her), the side gags (the fingers, the barricade, the blanket, frisking the coats) and the cutaway to the fridge are gone. The scene never leaves the hall and the living room. |
+| "The plot needs more pacing; it is moving too quickly." | 20 beats in 74.76 s instead of 29 in 57.25 s. The narrator averages 2.77 words per second with the scripted silences taken out (2.42 with them in), and no beat goes over 3.0 (v1: about 3.3). Each sentence is its own clip with 0.4 s after it, each beat carries one new fact, and each scare gets a hold: the closet swing (2.05 s before the first word), the black (1.3 s), the stamp (0.5 s), the knocks (2.35 s). |
+| "Nothing is explained about how the monster gets in the closet." | B05 and B06 say it in two steps, the way Milo worked it out from Part 1: Brody answered it, and that let it in (rule 2 on screen); when the light outside the front door died, it switched doors (a red arrow draws front door to closet door). B04 shows where it is now: the new peephole blinks, so it is behind the closet's back wall, which is why the open closet looks empty. |
+| "We need to do a better job with connecting the dots." | A 14-link cause-and-effect chain, every link said or shown on screen and tied to its beat (section 2), and the obvious viewer questions with the beat that answers each (section 3). Every rule Milo states is either on H.'s note or something he just saw happen; each is said once, before it matters. |
+| "The voices should stay the same the whole time." | One Kokoro voice, one speed and one level per character for every line: the narrator is am_adam at 1.09 (Part 1's own base speed, now never fitted faster), Brody is am_puck at 1.15 with Part 1's fixed EQ (what Part 1 shipped with). No whispers, no pitch shifts, no per-line speed changes, no acted delivery. When it copies someone it plays that person's exact render; the only change is the same light muffle on every copy line, because it is behind a wall or a door. The lines are written to work read flat. |
 
 ---
 
@@ -24,332 +38,369 @@
 
 Every line in order, with what we see. The full per-beat production columns are in `BEAT_SHEET.md`.
 
-**B01** `0:00.00` _Flash-forward. Milo's flashlight beam rests on a small round brass peephole sunk into the closet's back wall, framed by two hanging coat sleeves (charcoal, orange). A thin ring of cracked plaster around it says it's new. On 'voice' the lens goes dark for 3 frames and comes back: it blinks._  
-**MILO (V.O.):** Now it's using my voice.  
-*Overlays:* Only overlay: a small red corner clock '3:02 AM' (top-left). Nothing covers the peephole.
+**B01** `0:00.00` _Flash-forward to 5:59 AM: the same take as B18. Pitch dark. Extreme close-up of Milo's bedroom door: a small round brass peephole that was never there, high on the door (the closet peephole's height), in a ring of cracked paint. On frame 1 the door jumps with the late third knock. On 'me' the brass lens goes dark for 4 frames and comes back: it blinks._  
+**MILO'S VOICE, through Milo's bedroom door (flash-forward to 5:59 AM):** Brody. It's me.  
+*Overlays:* Only a small red corner clock '5:59 AM' (top-left). Nothing covers the peephole.
 
-**B02** `0:01.47` _Cut on the late third knock: Milo at the open closet, lit from below by his own flashlight, flinches and freezes, the beam trembling._  
-**MILO (V.O.):** And it says it's my turn.  
-*Overlays:* Top label 'DON'T OPEN THE DOOR - PART 2' fades in at 1.45 s and stays to the freeze. Corner tally 'RULES BROKEN: 1' (carried over from Part 1) top-right from 1.45 s.
+**B02** `0:02.49` _Hold on the dark bedroom door; the slow push-in continues. Nothing moves. Hard cut 0.5 s after 'that'._  
+**MILO (V.O.):** I didn't say that.  
+*Overlays:* Clock '5:59 AM' stays. Nothing else.
 
-**B03** `0:03.10` _Opens on Part 1's freeze, glint and all: the brass glint high between the slats blinks shut (Part 1's 3-frame dip) and never comes back. The latch gives; Brody (orange wristband on the knob) swings the slatted door wide. Milo's beam sweeps three coats on hangers (Milo's charcoal parka, Brody's orange puffer, and at the back an old brown wool coat that isn't theirs, never mentioned) and settles on a small brass peephole in a ring of cracked plaster in the back wall, lit so it reads on a phone. The torn rule-eight strip lies front-up on the floor by the closet._  
-**MILO (V.O.):** Just coats. And a peephole that wasn't there.  
-*Overlays:* Corner clock '3:01 AM' (white).
+**B03** `0:04.07` _Hard cut back to 3:01 AM on Part 1's exact last composition, re-rendered (S02): in the hall, Brody's orange-wristband hand on the half-turned closet knob, Milo kneeling behind him mid-reach with his phone's flashlight beam on the slats, the brass glint in the dark between them. The '3 HOURS EARLIER' card holds over it for 1.0 s. The latch clicks (0.35 s) and Brody swings the door wide (0.35-1.2 s); the beam pours in and passes over Part 1's torn scrap, still lying on the closet floor. Cut at 1.2 s to S03: over Milo's shoulder, 0.85 s of silence on the dark hanging coats in the beam (one old brown wool coat among them, never singled out). Then 'Just coats.'_  
+**MILO (V.O.):** Just coats.  
+*Overlays:* On the cut: big center card '3 HOURS EARLIER' under a large clock spinning back '5:59' to '3:01', held 1.0 s, then the clock shrinks into the corner ('3:01 AM'). Top label 'DON'T OPEN THE DOOR - PART 2' fades in and stays to the freeze. Corner tally 'RULES BROKEN: 1' (carried over from Part 1), top-right.
 
-**B04** `0:05.36` _The beam swings off the closet; cut to the fridge note across the room under it. The handwritten rules overlay tracks onto the blank paper; a red marker circle draws around rule 4 on 'Rule four'._  
-**MILO (V.O.):** Rule four. Hear your own voice? Don't answer.  
-*Overlays:* PAUSE-BAIT: the full rules overlay (the same note as Part 1: rule 8 still torn, signed '- H.' top-right) held from this beat's start to the end of the next one (about 4.5 s), inside y 260-1250. Red circle around rule 4 over 0.4 s from 'Rule four'. Hidden for pausers: rule 2 ('IF IT KNOCKS 3 TIMES, NEVER ANSWER'), which Brody is about to break again when the back wall knocks three times.
+**B04** `0:07.43` _S03 continues: the beam climbs the back wall above the coats and lands on a small round brass peephole high up, in a ring of fresh cracked plaster, exactly where Part 1's glint was. 0.6 s of silence on it, then the line. Cut on 'there' to S04: in the pause after the sentence the brass lens blinks once, slowly (dark for 6 frames), then holds dead still in the light. 'It's behind that wall.'_  
+**MILO (V.O.):** And a peephole that was never there. It's behind that wall.
 
-**B05** `0:07.95` _Snap punch-in (100 to 122%) on rule 4: its letters are visibly shakier than the rules above it._  
-**MILO (V.O.):** The last tenant wrote that from experience.  
-*Overlays:* Rules overlay still held, punched in with the clip; the red circle stays on rule 4.
+**B05** `0:11.81` _Down the hall: the front door, shut, the gap under it black where the building hallway's light used to leak until it died in Part 1. The rule 2 strip slides in over it; a red marker circle draws around 'ANSWERING LETS IT IN' on 'let it in'._  
+**MILO (V.O.):** Brody answered it. That let it in.  
+*Overlays:* Rule strip: '2. IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.', held the whole beat, with the red circle on 'ANSWERING LETS IT IN'.
 
-**B06** `0:10.03` _Brody, barefoot (his slides flew off in Part 1), frisks the coats one by one, arms out, patting them down and peeking into pockets, even the old brown one._  
-**MILO (V.O.):** My roommate's frisking coats for his driver.  
-*Overlays:* Name tag with an arrow to Brody: 'BRODY - SURVIVAL SKILLS: -1'.
+**B06** `0:14.87` _The strip slides off. The camera pans slowly from the front door along the hall to the open closet glowing with Milo's beam. In sync with 'switched doors' a red marker circle lands on the front door, a red arrow arcs through the air to the closet door, and a circle lands on that: door to door. 'It only moves in the dark.' lands on the closet, its back wall lit by the beam._  
+**MILO (V.O.):** When the light outside died, it switched doors. It only moves in the dark.  
+*Overlays:* The red door-to-door arrow (front door to closet door), drawn over 'switched doors', gone by 'dark'.
 
-**B07** `0:12.39` _Brody yells into the coats, hands cupped._  
-**BRODY:** Sir? I tipped you twenty percent!  
-*Overlays:* Corner pop 'NOPE.' (small).
+**B07** `0:19.68` _Back on the peephole in the beam, a tighter frame. Out of the wall, muffled, comes Milo's own voice: the goodbye he said to Mom at the front door that evening. The lens doesn't move._  
+**MILO'S VOICE, through the closet's back wall:** Love you, Mom. Drive safe.
 
-**B08** `0:14.02` _A breath of silence, then the back wall knocks right behind the camera: the coats jolt away from the lens on each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move._  
-**(SOUND ONLY)** NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera, in the hook's rhythm: KNOCK (+0.12) ... KNOCK (+0.62) ...... KNOCK (+1.57, a beat late); the same knock files as the hook. Heavy, hollow, sub-bass thump, hanger rattle on each. The beat ends where the voice gap rule puts it (about 0.2 s after the third knock).  
-*Overlays:* Corner clock flips from '3:01' to '3:02 AM' (red) on the tick.
+**B08** `0:22.87` _Brody asks the Milo kneeling beside him why he's in the wall. Milo, very obviously not in the wall, slowly turns his head to Brody._  
+**BRODY:** Bro. Why are you in the wall?
 
-**B09** `0:15.80` _The flash-forward, for real: the same S01 take. The brass peephole between the coat sleeves blinks once on 'turn'._  
-**THE BACK WALL, in Milo's voice, muffled:** Milo. It's me. Your turn.
+**B09** `0:25.25` _Close-up on Milo, phone glow under his face, eyes on the wall. On 'door' his eyes slide down the hall toward the front door; on 'too' they come back to the wall._  
+**MILO (V.O.):** Not me. I said that to Mom at our door. It heard her too.
 
-**B10** `0:17.50` _Brody answers for Milo like a receptionist. Milo's hand lunges into frame for his sleeve and stops short (no contact)._  
-**BRODY:** He's busy, bro! Leave a message!  
-*Overlays:* Corner pop 'BRODY NO.' (small).
+**B10** `0:29.99` _The peephole in the beam again, waiting. The rule 4 strip slides in above it; a red marker circle draws around it from 'four'. After 'So I don't.', 0.5 s of the peephole holding still._  
+**MILO (V.O.):** Rule four. If you hear your own voice, don't answer. So I don't.  
+*Overlays:* Rule strip: '4. IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.', held the whole beat (4.9 s, pause-bait), with the red circle drawn from 'four'.
 
-**B11** `0:19.32` _Two-shot: Brody beams a thumbs-up at Milo. Milo, flashlight in hand, gives the camera a flat look._  
-**MILO (V.O.):** Rule four. Broken on my behalf.  
-*Overlays:* Red stamp 'RULE 4: BROKEN' slams on 'Broken' with a small shake, then flies into the corner tally, which ticks to 'RULES BROKEN: 2' (stays to the freeze).
+**B11** `0:34.90` _A couple of minutes later (3:03). Both boys sit on the hall floor against the coat-hook wall, facing the open closet. Milo's phone is propped on the floor, its flashlight on the peephole. Brody reaches up and flicks the wall switch: click, click. Nothing (0.8 s, no voice). Then the line, Milo looking at his propped phone._  
+**MILO (V.O.):** No power. My phone has to hold it till sunrise.  
+*Overlays:* Corner clock '3:03 AM' (no flip). Battery icon by the propped phone: '61%'.
 
-**B12** `0:21.12` _The back wall's point of view again: Brody turns back to the coats, tilts his head, and leans in, closer to the lens._  
-**THE BACK WALL, in Milo's voice, muffled:** Brody. It's me. Come closer.
+**B12** `0:39.33` _Brody holds up his own phone, offering it as a backup light: a black, dead screen. Snap punch-in (to about 120%) on 'nuggets'. The name tag pops beside his head._  
+**BRODY:** Mine's dead. I was tracking my nuggets.  
+*Overlays:* Name tag with an arrow beside Brody's head: 'BRODY - SURVIVAL SKILLS: -1'.
 
-**B13** `0:22.90` _Two-shot: Brody does the math with one pointing finger, coats, Milo, coats. Snap punch-in on 'nuggets'._  
-**BRODY:** Okay. Which Milo has my nuggets?
+**B13** `0:42.14` _Time-lapse, locked off, from the living room. Brody gets up, walks out of the hall and flops onto the couch in the foreground (1.0 s, no voice). On 'asleep' a hard cut to his eyes-closed decal (a second start frame): asleep, readable in the foreground. Beyond him Milo stays on the hall floor in the closet's glow, awake; his propped phone keeps the beam on the closet. Milo's bedroom door, just left of the hall mouth, is plain: no peephole. The clock and the battery race the whole beat and land as the line ends; then 0.85 s on Brody asleep._  
+**MILO (V.O.):** Brody falls asleep on the couch.  
+*Overlays:* Clock races '3:03 AM' to '5:58 AM'; battery icon '61%' to '1%' (red); both land as the line ends.
 
-**B14** `0:24.94` _Milo's beam swings up to the inside edge of the closet door frame. Three extra-long gray fingers, one joint too many, are already curled around it at the height of Brody's beanie, perfectly still. They never move while lit._  
-**MILO (V.O.):** Three gray fingers. Right by his head.
+**B14** `0:45.71` _Extreme close-up of the propped phone at 1%: at 0.3 s the screen and the flashlight die. Hard cut to black: one single cut, no flicker. 1.0 s of black silence, then 'Now it can move.' over the black. Cut on 'So I keep my mouth shut.' to Milo on the hall floor beside the open closet, in the dark: both his hands come up and clamp over his mouth._  
+**MILO (V.O.):** Now it can move. So I keep my mouth shut.  
+*Overlays:* The battery icon blinks '1%' and dies with the phone. Clock '5:58 AM'.
 
-**B15** `0:27.04` _Hard cut to the aftermath (the slam itself is never shown): the closet is shut and the fingers are gone. Milo stands at the knob edge, both palms high on the slats. Brody has turned the couch lengthwise down the hallway and shoves it the last inch until its back pins the lower half of the door. The torn strip lies front-up by a couch leg (its back is never shown)._  
-**MILO (V.O.):** I slam it. Brody adds the couch.
+**B15** `0:50.29` _The pitch-dark couch: Brody asleep in the foreground, his eyes-closed decal just readable, the black hall mouth beyond. From far down the hall, muffled through the closet's back wall, Brody's own voice asks where he is. Brody stirs._  
+**BRODY'S VOICE, from the closet's back wall, far down the hall:** Bro? Where you at?
 
-**B16** `0:29.00` _Snap punch-in: Brody spreads the couch's gray throw blanket over the couch back, against the slats, smooths it, pats it twice._  
-**MILO (V.O.):** And one throw blanket. For safety.
+**B16** `0:52.69` _Brody, still asleep with his eyes shut, answers his own voice and lifts a lazy arm. 0.8 s of silence separates the call from the answer._  
+**BRODY:** Couch, bro.  
+*Overlays:* The '(ASLEEP)' tag above the caption.
 
-**B17** `0:30.80` _Milo has sat down on the barricade, his back to the closet. Right behind his head, through the slats, his own voice speaks, close and dry, sweet and slow._  
-**THE CLOSET, in Milo's voice, right behind him:** Mom? It's me. Open the door.
+**B17** `0:54.22` _Locked on the dark couch. The 'RULE 4: BROKEN' stamp slams on 'voice' and shrinks into the corner tally, which ticks to 2. After 'is', a 0.5 s hold on the still, dark couch._  
+**MILO (V.O.):** He answered his own voice. In his sleep. Now it knows where he is.  
+*Overlays:* Stamp 'RULE 4: BROKEN' slams center on 'voice' and shrinks into the corner tally: 'RULES BROKEN: 2'.
 
-**B18** `0:32.88` _Close-up: Milo grips his phone, its glow under his face. Behind him the closet murmurs on, too low to read._  
-**MILO (V.O.), whispering:** It's practicing me. For Mom.
+**B18** `0:59.36` _0.2 s of silence on the dark couch. Then knocks on Milo's bedroom door, a few steps from the couch: KNOCK (0.20)... KNOCK (0.75)... ......KNOCK (1.85, late). On the first knock a red marker arrow draws from the hall mouth (the closet) to the bedroom door: it switched doors again. Brody sits up on the second knock. Cut on the late third knock to S01, the same take as the hook: the bedroom door in the dark, with a brass peephole high on it that wasn't there in B13. A 0.5 s hold, then Milo's exact voice through the door._  
+**MILO'S VOICE, through Milo's bedroom door, beside the couch:** Brody. It's me. Open the door.  
+*Overlays:* The knock counter top-center fills one dot per knock (o o o), the third late. The red arrow, closet to bedroom door, on the first knock (gone at the cut). Clock flips to '5:59 AM' on the first knock.
 
-**B19** `0:34.35` _Same close-up: Milo nods once, as if that settles it. It doesn't._  
-**MILO (V.O.):** She's four hours away. Probably fine.
+**B19** `1:05.20` _S13 again: Milo on the hall floor by the open closet, far from his bedroom, hands still clamped over his mouth. 'That's my bedroom. I'm not in it.' Cut on 'If I yell' to S12: close on the bedroom door from Brody's side, the new peephole high in the upper frame, the knob low; Brody's orange-wristband hand comes into frame and closes on the knob by 'too'._  
+**MILO (V.O.):** That's my bedroom. I'm not in it. If I yell, it finds me too.
 
-**B20** `0:36.14` _Insert: Milo's thumb taps MOM. The blank screen gets the call overlay: Mom's round contact photo (a still of her figure) and 'MOM - calling...'._  
-**MILO (V.O.), whispering:** I call my real mom. Immediately.  
-*Overlays:* Call overlay tracked onto the blank screen (made-up UI, no real logos). Corner clock '3:04 AM'.
-
-**B21** `0:37.95` _Two-shot: the boys side by side on the barricade couch, backs to the slats, the phone on speaker held between them. Nothing else moves._  
-**(SOUND ONLY)** NO VOICE. The closet's murmuring stops dead the instant the first ring starts. Two rings of an original ringback tone (brr-brr ... brr-brr). Otherwise total silence.
-
-**B22** `0:39.22` _Brody leans close to Milo and whispers his review of the impression._  
-**BRODY, whispering:** Honestly? It does a better you.
-
-**B23** `0:40.85` _Two-shot: Mom picks up on speaker. Her voice comes from the phone AND, word for word in the same second, from the closet right behind their heads. TELL plant: a 6-10 px brass glint between two slats above their heads for exactly 10 frames, never pointed at._  
-**MOM (on the phone) + THE CLOSET, with her, in sync:** Sweetie? I dropped you off six hours ago.  
-*Overlays:* Call overlay: 'MOM 0:01', timer running.
-
-**B24** `0:43.45` _Close-up: Milo, phone held out, frozen mid-turn, the slats right behind him._  
-**MILO (V.O.), whispering:** Word for word. Same second. From our closet.  
-*Overlays:* Call overlay timer keeps running.
-
-**B25** `0:45.85` _Extreme close-up on the phone in Milo's hand, the call timer ticking. One second of total stillness. Then the knocks come through the phone's speaker, and the phone jolts in his hand on the third._  
-**(SOUND ONLY)** NO VOICE. 1.0 s of total digital silence. Then, through the phone speaker (band-limited, a little distorted): KNOCK (+1.00) ... KNOCK (+1.55) ...... KNOCK (+2.65, late). The third overloads the tiny speaker with a crackle and gets a deep sub hit in the mix: the loudest sound in the video.  
-*Overlays:* Knock counter (three empty rings) appears top-center at +1.0 s and fills one dot per knock; the third fills red, then the counter disappears.
-
-**B26** `0:48.75` _Two-shot: both boys stare at the phone between them. Rewatch plant: the throw blanket now lies on the floor in front of the couch (it was over the couch back). Never pointed at._  
-**MOM (on the phone):** Hold on. Someone's at my door.  
-*Overlays:* Call overlay timer running.
-
-**B27** `0:50.65` _Close-up: Milo whips the phone up in front of his mouth, screen toward us (call screen 'MOM 0:11'), drawing breath to shout her name. The slats behind him are dark and still. No glint anywhere._  
-**MILO (V.O.), whispering:** And it'll sound exactly like me.  
-*Overlays:* Call overlay timer running.
-
-**B28** `0:52.55` _FREEZE on the last frame of B27: Milo, mid-breath, the phone up at his mouth with Mom's call screen, the dark slats behind him._  
-**(SOUND ONLY)** FREEZE STINGER: a sharp string screech plus a deep boom, then silence except one slow heartbeat.  
-*Overlays:* Red flash (2-4 frames at 60%), settling to a 15-20% red tint plus vignette; a red circle around the call screen, tracking the punch-in (deviation 8). On this frame the CTA card '1K LIKES = PART 3' ('1K' in yellow) pops in with a bounce and stays to the end. Top label, corner tally and captions off.
-
-**B29** `0:53.05` _The card pulses; the freeze under it is darkened (brightness -40) and slightly blurred; the phone, its call screen and the circle stay sharp above the card._  
-**MILO (V.O.):** Hit one thousand likes for part three. Before my mom opens her door.  
-*Overlays:* CTA card '1K LIKES = PART 3' with a small generic heart icon.
+**B20** `1:10.05` _Freeze on S12's last frame with a red flash: the peephole high on Milo's bedroom door, Brody's wristband hand on the knob, a quarter turned. The end card pops._  
+**MILO (V.O.):** Hit one thousand likes for part three. Before Brody opens my door.  
+*Overlays:* End card '1K LIKES = PART 3' pops on the freeze and stays to the end. Red marker circle around the peephole. Clock '5:59 AM'. Tally 'RULES BROKEN: 2'.
 
 ---
 
-## 2. Voices
+## 2. How the dots connect
 
-| Voice | Who | Plan (rendered at step 2) | Mix |
-|---|---|---|---|
-| **NARRATOR** | Milo, first person (voice F) | Kokoro am_adam, base speed 1.09. Locked for the series; never re-voiced. | Dry, the loudest steady element. |
-| **BRODY** | Brody's own voice | Kokoro am_puck, base speed 1.15, 'bright' treatment (as in Part 1). | Dry, close, a little brighter than the narrator. B22 is a loud whisper. |
-| **DOOR-MILO** | NEW. The Late Guest wearing Milo's own voice from behind the closet's back wall | Kokoro am_adam (the narrator's own voice, so the viewer hears the storyteller coming out of the wall), speed 1.0 so it lands about 2.9-3.0 w/s, too slow and too even next to the narrator. | Pitch -2 semitones, muffled through plaster and coats (darker than Part 1's door voices), short closet reverb. Purple jitter captions. B09 and B12. |
-| **INSIDE-MILO** | NEW. The same copy of Milo's voice once it is in the closet right behind him | Kokoro am_adam at 0.9 (the house rule for a close threat voice), whispered: the slowest voice in the episode. | Part 1's INSIDE treatment: no muffle and no reverb, dry, centered and close, 2 semitones down. Red italic captions at 90%, no jitter. B17 only. Muffled-in-the-wall to dry-behind-your-head is the escalation. |
-| **PHONE-MOM** | NEW. Mom's real voice on the phone | Kokoro af_heart (the voice Part 1's DOOR-MOM and INSIDE-MOM borrowed), natural speed (about 3.1-3.2 w/s, NOT slowed: the real one sounds normal), sleepy and warm. | Phone speaker: band-pass about 300-3400 Hz, light compression, a little line hiss, from the phone between the boys, slightly off-center. Phone-blue italic captions (see deviation 6). |
-| **INSIDE-MOM (sync)** | The Late Guest saying Mom's words with her, in the same second | The SAME rendered clip as B23's PHONE-MOM line, sample-aligned, so the sync is perfect. | Part 1's INSIDE treatment (dry, centered, close, 1 semitone down), right behind the boys' heads and a little LOUDER than the phone, so the double is unmistakable. B23 only. |
+**In one line:** Brody answered in Part 1, so it's invited -> when the light outside died it switched doors, front door to closet: it only moves in the dark -> the closet opens into Milo's beam: just coats and a new peephole that blinks, so it's behind the back wall, held by the light -> it plays back Milo's goodbye to Mom from the front door (and has her voice too) -> Brody can't tell the copy -> Milo keeps rule 4 -> no power, Brody's phone dead: Milo's phone must hold it till sunrise -> Brody sleeps on the couch -> the phone dies at 5:58: it can move, Milo goes silent -> it asks in Brody's voice where he is -> Brody answers 'Couch' (rule 4 broken) -> it switches to the door beside the couch, Milo's bedroom (new peephole) -> knocks in Milo's voice: 'Open the door' -> Milo isn't in there, and yelling would give him away -> Brody's hand on the knob.
+
+Each link is said or shown on screen in the beat named:
+
+1. (Part 1; B05 says it, with rule 2's strip on screen): Brody answered the front door's three knocks ('Coming!'), and answering lets it in. So it is invited into the home.
+2. (B06): When the light outside the front door died in Part 1, it switched doors, front door to closet (the red arrow draws it), and Part 1's knock then came from the closet. Milo works out the rule from that: it only moves in the dark.
+3. (B03, B04): Brody opens the closet: just coats. A brass peephole that was never there sits high on the back wall, exactly where Part 1's glint was, and it blinks. So the thing is behind that wall, looking through it, which is why the open closet looks empty, and a new peephole means it's there.
+4. (B03, B06): Milo's beam was already on the slats (Part 1's last frame) and pours in as the door opens. It only moves in the dark, so it stays put and Brody is fine.
+5. (B07, B09): It keeps voices it hears at doors. The wall plays back 'Love you, Mom. Drive safe.' in Milo's exact voice: what Milo said to Mom at the front door that evening. It heard her too: that's where Part 1's Mom voice came from.
+6. (B08): The copy is exact. Brody can't tell it from Milo; he asks the real Milo why he's in the wall.
+7. (B10): Rule 4 says if you hear your own voice, don't answer. Milo doesn't.
+8. (B11, B12): The power is out (Brody flicks the switch: nothing) and Brody's phone is dead. So Milo's phone is the only light holding it, and it has to last till sunrise.
+9. (B13): Brody falls asleep on the couch in the living room. Milo stays on the hall floor at the closet. The battery runs down: one percent at 5:58.
+10. (B14): The phone dies two minutes before sunrise. In the dark it can move. Milo keeps his mouth shut, so it doesn't know where he is.
+11. (B15, B16, B17): So it asks, in Brody's own voice, from the closet: 'Bro? Where you at?' Brody, asleep, answers his own voice: rule 4, broken. He said 'Couch', so now it knows where he is.
+12. (B18, with S01 from B01): In the dark it switches to the door nearest the couch, Milo's bedroom door (the red arrow draws it), and a new peephole is there (B04's pattern; the door was plain in B13). It knocks and asks in the voice Brody trusts, Milo's (B08 showed he can't tell): 'Open the door.'
+13. (B19): Milo isn't in his bedroom. He is on the hall floor by the closet (B14, B19), so the voice behind that door is the copy. If he yells a warning, his voice tells it where he is too (B15-B17 just showed that).
+14. (B19, B20): Brody's hand closes on the knob. Behind that door, in the dark, it can move. Freeze at 5:59, one minute before sunrise.
+
+---
+
+## 3. Questions a first-time viewer might ask
+
+| Question | Where the episode answers it |
+|---|---|
+| How did it get in at all? | Brody answered it in Part 1, and answering lets it in (B05, with rule 2 on screen). |
+| How did it get from the front door into the closet? | In the dark: when the light outside died, it switched doors (B06, with the red arrow). |
+| Why does the closet look empty? | It's behind the back wall, looking through the new peephole; the peephole blinks (B04). |
+| Why didn't it get Brody when he opened the closet? | Milo's beam was on the closet (Part 1's last frame, B03), and it only moves in the dark (B06). |
+| Isn't opening a door after 3 AM rule 1? | Not raised on screen: Part 2 shows single rule strips (2 and 4), never the full note, and the light is why opening the closet cost nothing (B03, B06). Bible writers' note: rule 1's 'the door' is the front door, kept for Ep 8. |
+| Where did it get Milo's voice, and Mom's from Part 1? | Milo said goodbye to Mom at the front door that evening; it heard them both (B09). |
+| Why don't they just turn the lights on? | The power is out: Brody flicks the switch and nothing happens (B11). |
+| Why not shut the closet on it? | A shut closet is dark inside, and in the dark it can move (B06). The beam has to stay on it (B11). |
+| Why not leave? | The moment the light leaves the closet, it can move (B06, B11); the plan is to hold it till sunrise. |
+| Why not use Brody's phone? | It's dead; he was tracking his nuggets (B12). |
+| It watched them for three hours. Why does it have to ask where Brody is? | Its peephole faces across the hall, and the couch is out of its view (B13). In the dark it can't find someone who keeps quiet (B14), so it asks, and Brody tells it (B15-B17). |
+| Why didn't it just take Milo when the light died? | He went silent (B14), so it didn't know where he was; it only knocks and asks, it never grabs. |
+| Why does it ask in Brody's own voice? | That's rule 4's trap: your own voice asking where you are. Brody, asleep, answers on reflex (B15-B17). |
+| Why doesn't Milo shout a warning? | B19: if he yells, it finds him too. That's the cliffhanger's choice, and Part 3 opens on it. |
+| Why the bedroom door? | It's the door beside the couch, where Brody said he is (B16, B18). |
+| Why does it end at 5:59? | The battery died at 5:58 (B13-B14), two minutes before sunrise, which was the plan (B11). Part 3 opens on sunrise at six. |
+
+**Checked against the bible's monster rules (section 6) and the do-not-copy list:**
+
+- Rule 1 (3:00 AM, knocks in threes, the third late): B18 is KNOCK... KNOCK... ......KNOCK on an inside door, after 3:00. Every event in Part 2 happens inside the home after 3:00.
+- Rule 2 (keeps voices spoken near doors; can make new sentences in them): Milo's goodbye was said at the front door (B07, B09); Brody's voice was heard at the front door in Part 1 and right at the closet in B08. 'Bro? Where you at?' and 'Open the door.' are new sentences in borrowed voices.
+- Rule 3 (can't come in unless invited): invited in Part 1; B05 says so.
+- Rule 4 (any door once invited; one door at a time; changes doors only in the dark): front door to closet when the light outside died (Part 1, said in B06); the closet from B03 to B15; Milo's bedroom door in B18, after the phone dies. Never at two doors at once. Inside the closet it sits behind the back wall (bible change).
+- Rule 5 (its face is a peephole; a peephole appears wherever it has been): the closet's back wall (B04) and Milo's bedroom door (B18), both high, at the height of Part 1's glint.
+- Rule 6 (only moves in the dark): held by the beam from B03 to B14; never shown moving. The only thing it does in the light is blink (B04), which section 6's table allows for eps 2-3.
+- Rule 7 (takes whoever opens a door for it): Brody opens its door at 3:01 in the beam and isn't taken (bible change: light holds it). The freeze is one turn of a knob from it, in the dark.
+- It never touches anyone on screen, never runs and never jokes: it only knocks, blinks and speaks.
+- Voices: every copy is the person's exact render with only the wall muffle (the creator's direction); the bible's 'a little deeper' and 'a beat too slow' are retired (bible change).
+- Do not copy: A Quiet Place (it finds people by what they say, an answer and where they are, never by noise; it never hunts or runs; nobody says 'don't make a sound'). Lights Out (one single cut to black, no flicker). Coraline (the peephole is an eye, not a door to another world). DOORS (one brass peephole where the glint was, never eyes on walls; the closet is never a hiding spot). The Mimic (it copies only voices it heard near a door, never a whole person).
+
+---
+
+## 4. Voices
+
+One voice, one speed and one level per character, for every line. No whispering, no emotional delivery, no pitch shifts and no per-line speed changes. A copy is the copied person's exact render; the only difference is a light muffle because it comes through a wall or a door.
+
+| Voice | Who | Kokoro voice | Speed | Effects | Plan (rendered at step 2) | Mix |
+|---|---|---|---|---|---|---|
+| **NARRATOR** | Milo, first person, voice-over (never on camera) | am_adam | 1.09 | none | Kokoro am_adam at speed 1.09 for every line: Part 1's own base speed, so Milo sounds like Part 1, but never fitted faster per line (Part 1 went up to 1.35). The slower pace comes from the pauses between sentences. Read flat; the words and the pauses carry it. | Dry, centered and close, no muffle: always a different place from the copies. The reference loudness: every speaker is normalized to the same level. White captions. |
+| **BRODY** | Brody, Milo's roommate | am_puck | 1.15 | Part 1's fixed 'bright' EQ (high-pass 120 Hz, treble +3 dB) | Kokoro am_puck at speed 1.15 with Part 1's fixed EQ for every line: exactly what Part 1 shipped with (ep01/audio/lines). No whisper (v1's B22), no shout, no sleepy treatment: B16's sleep is shown (eyes-closed decal, '(ASLEEP)' tag) and said (B13, B17), not acted. | Dry and close, placed where Brody is in the shot. Same loudness as the narrator. Green captions. |
+| **GUEST-MILO** | The Late Guest using Milo's exact voice, from behind a wall or a door | am_adam | 1.09 | wall muffle | The narrator's exact render of each sentence (am_adam at 1.09, the same clip settings), so it is Milo's voice, not an imitation. B01 reuses B18's first two clips. | Required on every line, the same settings each time: the light through-the-wall muffle: low-pass about 3 kHz at 12 dB/octave, no reverb, no pitch change, panned toward its wall or door, then normalized to the same loudness as every other line. B07 from the closet's back wall (centered); B01 and B18 from Milo's bedroom door (left of center). Captions: purple #B58CFF italic with a 2-frame jitter (Part 1's door-voice style) on every copy line, so a copy never looks like the real speaker's white or green captions. |
+| **GUEST-BRODY** | The Late Guest using Brody's exact voice, from behind the closet's back wall | am_puck | 1.15 | Part 1's fixed 'bright' EQ (high-pass 120 Hz, treble +3 dB) + wall muffle | Brody's exact chain (am_puck at 1.15 with his fixed EQ), so it is his voice, not an imitation. | Required, the same settings as every copy line: the light through-the-wall muffle: low-pass about 3 kHz at 12 dB/octave, no reverb, no pitch change, panned toward its wall or door, then normalized to the same loudness as every other line. From the closet, far down the hall from the couch (center, far). Captions: purple #B58CFF italic with a 2-frame jitter (Part 1's door-voice style) on every copy line, so a copy never looks like the real speaker's white or green captions. |
 
 **Lines per voice:**
 
-**NARRATOR** (111 words)
+**NARRATOR** (131 words, 13 lines)
 
-- B01 @ 0:00.00 (1.47 s): Now it's using my voice.
-- B02 @ 0:01.47 (1.63 s): And it says it's my turn.
-- B03 @ 0:03.10 (2.26 s): Just coats. And a peephole that wasn't there.
-- B04 @ 0:05.36 (2.59 s): Rule four. Hear your own voice? Don't answer.
-- B05 @ 0:07.95 (2.08 s): The last tenant wrote that from experience.
-- B06 @ 0:10.03 (2.36 s): My roommate's frisking coats for his driver.
-- B11 @ 0:19.32 (1.80 s): Rule four. Broken on my behalf.
-- B14 @ 0:24.94 (2.10 s): Three gray fingers. Right by his head.
-- B15 @ 0:27.04 (1.96 s): I slam it. Brody adds the couch.
-- B16 @ 0:29.00 (1.80 s): And one throw blanket. For safety.
-- B18 @ 0:32.88 (1.47 s): It's practicing me. For Mom.
-- B19 @ 0:34.35 (1.79 s): She's four hours away. Probably fine.
-- B20 @ 0:36.14 (1.81 s): I call my real mom. Immediately.
-- B24 @ 0:43.45 (2.40 s): Word for word. Same second. From our closet.
-- B27 @ 0:50.65 (1.90 s): And it'll sound exactly like me.
-- B29 @ 0:53.05 (4.20 s): Hit one thousand likes for part three. Before my mom opens her door.
+- B02 @ 0:02.49 (1.58 s): I didn't say that.
+- B03 @ 0:04.07 (3.36 s): Just coats.
+- B04 @ 0:07.43 (4.38 s): And a peephole that was never there. It's behind that wall.
+- B05 @ 0:11.81 (3.06 s): Brody answered it. That let it in.
+- B06 @ 0:14.87 (4.81 s): When the light outside died, it switched doors. It only moves in the dark.
+- B09 @ 0:25.25 (4.74 s): Not me. I said that to Mom at our door. It heard her too.
+- B10 @ 0:29.99 (4.91 s): Rule four. If you hear your own voice, don't answer. So I don't.
+- B11 @ 0:34.90 (4.43 s): No power. My phone has to hold it till sunrise.
+- B13 @ 0:42.14 (3.57 s): Brody falls asleep on the couch.
+- B14 @ 0:45.71 (4.58 s): Now it can move. So I keep my mouth shut.
+- B17 @ 0:54.22 (5.14 s): He answered his own voice. In his sleep. Now it knows where he is.
+- B19 @ 1:05.20 (4.85 s): That's my bedroom. I'm not in it. If I yell, it finds me too.
+- B20 @ 1:10.05 (4.71 s): Hit one thousand likes for part three. Before Brody opens my door.
 
-**BRODY** (24 words)
+**BRODY** (16 words, 3 lines)
 
-- B07 @ 0:12.39 (1.63 s): Sir? I tipped you twenty percent!
-- B10 @ 0:17.50 (1.82 s): He's busy, bro! Leave a message!
-- B13 @ 0:22.90 (2.04 s): Okay. Which Milo has my nuggets?
-- B22 @ 0:39.22 (1.63 s): Honestly? It does a better you.
+- B08 @ 0:22.87 (2.38 s): Bro. Why are you in the wall?
+- B12 @ 0:39.33 (2.81 s): Mine's dead. I was tracking my nuggets.
+- B16 @ 0:52.69 (1.53 s): Couch, bro.
 
-**DOOR-MILO** (10 words)
+**GUEST-MILO** (14 words, 3 lines)
 
-- B09 @ 0:15.80 (1.70 s): Milo. It's me. Your turn.
-- B12 @ 0:21.12 (1.78 s): Brody. It's me. Come closer.
+- B01 @ 0:00.00 (2.49 s): Brody. It's me.
+- B07 @ 0:19.68 (3.19 s): Love you, Mom. Drive safe.
+- B18 @ 0:59.36 (5.84 s): Brody. It's me. Open the door.
 
-**INSIDE-MILO** (6 words)
+**GUEST-BRODY** (4 words, 1 line)
 
-- B17 @ 0:30.80 (2.08 s): Mom? It's me. Open the door.
-
-**PHONE-MOM** (14 words)
-
-- B23 @ 0:40.85 (2.60 s): Sweetie? I dropped you off six hours ago.
-- B26 @ 0:48.75 (1.90 s): Hold on. Someone's at my door.
+- B15 @ 0:50.29 (2.40 s): Bro? Where you at?
 
 ---
 
-## 3. Rules overlay (exact text, the same note as Part 1)
+## 5. Overlays
 
-Tracked onto the blank fridge paper in B04-B05 (about 4.5 s, pause-bait), marker-handwriting font that gets shakier down the page, signed "- H." top-right. Red marker circle around rule 4.
+Two single rule strips, never the whole note (no fridge cutaway, and rule 1 stays off screen while Brody opens a door). Each is one line of H.'s marker handwriting on a torn strip of yellowed lined paper, the same font as Part 1's note, sliding in over the shot, with the captions below it. Exact text, B05 then B10:
 
 ```text
-1. NEVER OPEN THE DOOR AFTER 3 AM. NO MATTER WHO.
 2. IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.
-3. NEVER LOOK THROUGH THE PEEPHOLE. IT LOOKS BACK.
 4. IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.
-5. COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT.
-6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.
-7. NEVER LET IT HEAR YOU LAUGH.
-8. IF THE KNOCKING STOPS-            [torn edge]
 ```
 
-Running overlays: corner clock (3:02 AM hook, 3:01 AM, flips to 3:02 AM on the knocks, 3:04 AM at the call), top label 'DON'T OPEN THE DOOR - PART 2', corner tally 'RULES BROKEN: 1' becoming 2 at the stamp, name tag 'BRODY - SURVIVAL SKILLS: -1', corner pops 'NOPE.' and 'BRODY NO.', the call screen (made-up UI with Mom's contact photo), the knock counter on the phone knocks, the CTA card.
+- Corner clock, small, red, top-left: '5:59 AM' in the hook (B01-B02); '3:01 AM' from B03; '3:03 AM' from B11 (no flip); races to '5:58 AM' in the B13 time-lapse; '5:59 AM' from B18's first knock to the end.
+- B03, on the cut back: a big center card '3 HOURS EARLIER' under a large clock that spins back '5:59' to '3:01', held 1.0 s, then the clock shrinks into the corner.
+- Top label 'DON'T OPEN THE DOOR - PART 2' (small, white, top safe zone) from B03 to the freeze.
+- Corner tally 'RULES BROKEN: 1' (carried over from Part 1) from B03; the 'RULE 4: BROKEN' stamp slams on 'voice' in B17 and shrinks into it: 'RULES BROKEN: 2'.
+- B05: the rule 2 strip, a red marker circle around 'ANSWERING LETS IT IN' on 'let it in'.
+- B06: a red marker arrow, door to door: a circle on the front door, an arc through the air (never along the floor) to the closet door, a circle on it; drawn over 'switched doors'.
+- B10: the rule 4 strip, held the whole beat (4.9 s), a red marker circle drawn from 'four'.
+- B11-B14: a small battery icon by Milo's propped phone: '61%' (B11), racing to '1%' in red (B13), gone when the phone dies (B14).
+- B12: Brody's name tag with an arrow: 'BRODY - SURVIVAL SKILLS: -1'.
+- B16: a small white italic tag '(ASLEEP)' above Brody's green caption.
+- B18: the knock counter top-center, one dot filling per knock (o o o), the third filling late; a red marker arrow from the hall mouth (the closet) to Milo's bedroom door on the first knock, in B06's style, gone at the cut.
+- B20: a red flash on the freeze, a red marker circle around the bedroom-door peephole, and the end card '1K LIKES = PART 3', on from the freeze to the end (4.71 s).
+- Caption colours: narrator white with one yellow or red key word; Brody green; every copy line purple italic with a 2-frame jitter (Part 1's door-voice style); sound captions red.
+- Not used in v2: the full rules note, the corner pops ('NOPE.', 'BRODY NO.'), the call screen, the goofy music.
 
 ---
 
-## 4. Plants, payoffs and comment bait
+## 6. Plants, payoffs and comment bait
 
 | Plant | Where | What |
 |---|---|---|
-| Part 1's glint, resolved | B03 | It blinks shut in the beam before the latch gives; the closet is empty when Brody opens it, so nobody opened a door for it. |
-| Pause-bait rules overlay | B04-B05 | Red circle on rule 4. Hidden for pausers: rule 2 (it knocks three times in B08 and Brody answers in B10, again). |
-| The hook pays off for real | B01 -> B03, B09, B17 | The peephole is found (B03), speaks in Milo's voice (B09, the same take), then rehearses it for Mom (B17). |
-| Joke -> next scare | B19 -> B25; B22 -> B23 | 'Probably fine' is answered by knocks at her door; 'It does a better you' by its perfect copy of Mom. |
-| Practice -> target | B17-B18 -> B25-B27 | It rehearses Milo's voice for Mom; then something knocks on Mom's door, and it'll sound exactly like him. |
-| Silent rewatch state change | B16 -> B26 | The throw blanket: over the couch back, later on the floor. Never pointed at. (It also seeds Ep 4's shape under a blanket.) |
-| Sound-only callbacks | B18-B20, B27 | The closet's murmur starts with Milo's real goodbye at the front door (why it has his voice). No fridge hum all episode (it died when it got inside in Part 1); it fades back in at B27, after the closet doesn't echo Mom. Never explained. |
-| [TELL] subliminal | B23 | A 6-10 px brass glint between the slats for exactly 10 frames while the closet speaks with Mom; gone by B27. |
-| Long-mystery seed | B03, B06 | An old brown wool coat in the closet that isn't theirs; Brody even frisks it (pays off in Ep 7: H.'s coat with the photo). |
+| The hook is the ending | B01 -> B18 | The flash-forward (Milo's bedroom door, the late third knock, 'Brody. It's me.', the clock at 5:59) is the same take and sound file as B18. On the loop, the CTA's last words, 'my door.', flow straight into it. |
+| A new peephole means it's there | B04 -> B18-B20 | The closet peephole 'that was never there' blinks, and Milo works out it's behind that wall. At 5:59 a new one is on Milo's bedroom door, so the viewer knows what is behind that door before anyone says so. |
+| Light holds it | B03-B06 -> B11 -> B14 | Part 1's last frame already has Milo's beam on the slats; the closet opens into it, and 'it only moves in the dark' (B06) explains why nothing comes out. B11 makes the beam the plan; B14 takes it away. |
+| Brody can't tell the copy from Milo | B08 -> B18-B20 | He asks the real Milo why he's in the wall. So at 5:59 he trusts Milo's voice at the bedroom door. |
+| Rule 4, kept and then broken | B10 -> B16-B17 | Milo keeps it ('So I don't.'); Brody breaks it in his sleep ('Couch, bro.'). |
+| The battery and sunrise | B11 (61%, 'till sunrise') -> B13 (1% at 5:58) -> B14 (dead) | A visible countdown that gives the three-hour wait a clock and makes the dark inevitable: it dies two minutes short. |
+| Brody's dead phone | B12 | Removes the second light before anyone asks for it. |
+| Milo keeps his mouth shut | B14 -> B19 | He goes silent the moment it can move, before we learn why that matters; B15-B17 show what a voice gives away; B19 turns it into his dilemma. |
+| The plain door | B13 -> B18 | Milo's bedroom door is plain in the time-lapse wide (never pointed at); at 5:59 it has a peephole. A rewatch detail. |
+| Where Milo is | B13, B14 -> B19 | The time-lapse and the S13 shots keep Milo on the hall floor at the closet, far from his bedroom, so 'I'm not in it' is seen as well as said. |
+| Part 1's evidence | B03 | The beam passes over the torn half of rule 8 still lying on the closet floor (Ep 3 reads its back). Never mentioned. |
+| Long-mystery seed | B03 | An old brown wool coat hangs among the coats (Ep 7: H.'s coat with the photo). Never lit or framed on its own, never mentioned: set dressing for rewatchers only. |
+| No fridge hum | all of Part 2 | The hum died in Part 1 when it got inside and never comes back; B11's dead switch clicks over that silence (bible 10.8: never explained). |
+| Pause-bait | B05, B10 | Two single rule strips in H.'s handwriting, each held for the whole beat. |
 
 **What the comments will argue about:**
 
-- Does Brody answering FOR Milo break rule four? ('Broken on my behalf.')
-- It knocked three times and Brody answered. Again. Should the tally say 3?
-- 'Your turn.' Turn for what?
-- How does the closet say Mom's words in the same second she does, and why doesn't it say the next line?
-- When did the blanket fall? / The fridge hum is back.
-- Quotables: 'Broken on my behalf.' / 'And one throw blanket. For safety.' / 'Which Milo has my nuggets?' / 'Probably fine.' / 'It does a better you.' / 'The last tenant wrote that from experience.'
+- Should Milo yell "Don't open it"? If he does, it finds him; if he doesn't, Brody opens the door. (The debate; Part 3 answers it.)
+- Count the knocks: three, the third late, on a bedroom door this time.
+- When did the peephole get onto Milo's door? (B13 shows it plain.)
+- Two minutes. The phone died two minutes before sunrise.
+- Quotable lines: "Bro. Why are you in the wall?" / "Mine's dead. I was tracking my nuggets." / "So I don't." / "So I keep my mouth shut." / "That's my bedroom. I'm not in it."
 
 ---
 
-## 5. Logic check (the Late Guest's rules and the story clock)
+## 7. Where this departs from the house rules or the bible (please approve or veto)
 
-- Part 1's freeze: the glint shuts in the beam (a blink, as in Part 1), and in the dark of the still-shut closet it slips into the back wall before the latch gives. Nobody opens a door FOR it in Part 2, so rule 1 stays untouched for Eps 7-8 (rules 4, 6 and 7).
-- Milo's voice is motivated: it keeps every voice spoken near a door (rule 2), and Milo said goodbye to Mom at the front door this evening. The bible doesn't say that yet (proposed addition 1 below); on screen, the closet's murmur starts with that exact goodbye. New sentences in a borrowed voice are allowed (rule 2).
-- It is already invited (Part 1), so it can use any door in the home (rule 4). The new peephole marks where it has been (rule 5): in the back wall at B03-B12, back inside the closet by B14 (moving only in the dark of the closet).
-- It never moves while lit: the fingers in B14 are already there when the beam arrives, and are gone after the hard cut to the aftermath in B15.
-- Voice textures follow Part 1: muffled and purple from behind the plaster (B09, B12); dry, close and red once it's in the closet right behind them (B17, and B23's double), as Part 1's INSIDE-MOM was.
-- One door at a time (rule 4): the closet speaks with Mom in B23 (glint in the slats), every sound dies on 'closet' (B24), the knocks are at Mom's door (B25), the closet does not echo her next line (B26) and the fridge hum returns (B27). It is never heard at two doors at the same moment. How it reaches her door is left unexplained on purpose (comment bait).
-- In Part 1 it only spoke through a door after someone answered. Part 3's cold open (bible: Mom didn't answer) means she never heard the fake; 'it'll sound exactly like me' stays Milo's fear, so nothing contradicts Part 3.
-- Story clock: Part 1 ended about 3:01 AM. Mom dropped them off about 9 PM, so 'six hours ago' at about 3:04 is right.
-- Bible tension to note, not fix: rule 1 says it arrives at exactly 3:00 AM. The knock at Mom's door at about 3:05 is the bible's own Ep 2 plan (section 11), and it is a second home on the same night.
-- Nothing touches anyone on screen: the slam is cut to the aftermath, and Milo's grab for Brody's sleeve in B10 stops short.
-
----
-
-## 6. Where this departs from the house beat map or the bible (please approve or veto)
-
-1. The rule breaks in the SECOND beat after the TEST (B10), not the first: rule 4 needs the viewer to hear Milo's own voice (B09) before anyone can answer it.
-2. The cliffhanger's sound-only beat is 2.9 s (house range 1.5-2.0 s): 1.0 s of dead silence plus the full three-knock pattern through the phone (1.65 s). Total sound-only time is 6.5 s (bible guide 2-5.5 s).
-3. The reveal word ('closet', B24) lands at about 80% instead of about 83%, so that the LATE third knock, the loudest sound, lands at about 85% after the 1.0 s of silence.
-4. Bible order swap: Mom's 'Hold on. Someone's at my door.' comes right AFTER the knocks instead of before them. That fits the house beat map (reveal, silence, loudest hit, then the voice on the phone), and leaves her as the last voice we hear, heading for her door. Bible lines trimmed: 'Milo. Your turn.' becomes 'Milo. It's me. Your turn.' (threat lines need 5-7 words), and 'Hold on, sweetie' loses 'sweetie' (pace, and her word share).
-5. Phone-blue italic captions (#7FB8FF, the series' phone-glow colour) for Mom's real voice. The house caption palette has no colour for a real adult on a phone.
-6. B23 shows two spoken captions at once (house rule F4 says never): Mom's chunk in phone-blue at y 1210, the closet's copy beneath it in red italic at 90%, centered at y about 1330, the boxes not touching, all inside y 1420. It is the only way sound-off viewers get the episode's best scare.
-7. The freeze has no [TELL]: by then it is at Mom's door. The red circle goes around the call screen instead.
-8. No pulsing 'incomplete information' plant this episode: 'Your turn.' and the practice-to-target chain (B17-B18 to B25-B27) do that job.
-9. Mom's word share is about 8.5% (house cap 8% for a speaking adult): one word over, kept because 'I dropped you off six hours ago' is the line the closet doubles.
-10. 27 cuts (house target about 22-26): one over, from the snap punch-in on 'nuggets' (B13) that the comedy rule asks for on Brody's gags.
-
-**Proposed bible additions (applied to SERIES_BIBLE.md only after you approve):**
-
-1. Section 11, Ep 1 backstory: Milo said goodbye at the front door too ("Love you, Mom. Drive safe."), which is how the Late Guest has his voice (paid off in Ep 2's murmur).
-2. Section 6, monster lock note: each of its hands has three extra-long fingers with one joint too many (matches the 3D model).
-3. Continuity for Ep 3: the couch barricade from Ep 2 is dragged back to its place before Night 2 (Ep 3's cold open can show it), so the fixed geography holds for Eps 3-4.
+1. The format follows the creator's direction, not the old numbers: 74.76 s (A1: 56-59 s), 20 beats (A1: about 30), 165 words, the narrator at 2.77 words per second with the scripted silences out (A1: about 3.3), no beat at 3.0 or over.
+2. The hook is two beats and opens on the copy, not the narrator: the late third knock at full level on frame 1, the copy's 'Brody. It's me.' at 0.45 s, then the narrator's 'I didn't say that.' (done by 4.07 s). A3 asks for the narrator within 0.1 s and the hook's knocks ducked. Reason: the hook is B18's exact take, and the copied voice has to be heard clean, right after the hit.
+3. No standalone sound-only beats (A2 asks for about 2 s at the TEST, 1.2 s at the TURN, 1.5-2 s in the cliffhanger): the swing sits inside B03 (2.05 s), the black inside B14 (1.3 s), the knocks inside B18 (2.35 s), the stinger inside B20 (0.5 s). The creator asked for fewer, longer beats; each sound event lives in the beat it sets up.
+4. Voices: the narrator at one fixed speed, 1.09, Part 1's base (Part 1 fitted lines faster, up to 1.35). No whispered lines (A4 asked for 4-5). Copies are the person's exact render plus a light wall muffle and purple jitter captions on every copy line (bible section 4's pitch-down for DOOR voices and the whispered INSIDE voice are dropped, so Part 1's 'Is my voice that deep?' tell is not repeated).
+5. Part 1's freeze is matched exactly: ep01 S20's start frame has 'the cold white beam of the phone in Milo's other hand ... throwing long shadows across the closet slats', so B03 opens on that composition with the beam on the slats and the peephole in the dark behind them until the door swings open.
+6. The hook's clock jump is marked: a '3 HOURS EARLIER' card with the clock spinning back, held 1.0 s on B03's cut (the house rules keep overlays out of the opening shots; this is the first shot of the flashback, not the hook).
+7. Explaining overlays: two red marker arrows (B06 front door to closet, B18 closet to bedroom door) and two rule strips. Part 1's 'never point at a plant' rule still holds for the plants (the plain door, the scrap, the coat); these point at the main line on purpose, because the creator asked for every dot to be connected.
+8. Cliffhanger type: 'a voice where it shouldn't be' plus a warning Milo can't shout (Milo's voice from the room he isn't in; yelling would give him away), replacing the bible's 'a voice on the phone' for Ep 2. The freeze keeps the wristband-on-a-knob image (bible 10.6). New CTA stakes line: 'Before Brody opens my door.'
+9. No moonlight or dawn light anywhere in the dark section (B14-B20): any light would hold it. Those shots use the 'dark' ambient (a faint cold render fill so shapes read on a phone, with no in-world light source).
+10. No phone call: Mom isn't heard in Part 2. Her borrowed voice from Part 1 is accounted for by 'I said that to Mom at our door. It heard her too.' (B09).
+11. No full rules note and no fridge cutaway: the rules come in as single strips over the shot (rule 2 in B05, rule 4 in B10). It keeps the scene in one place and keeps rule 1 off screen while Brody opens a door.
+12. A Quiet Place check: the dark rule is about what you say (an answer, where you are), never noise, and it never hunts.
+13. Milo's bedroom door is where the built 3D set has it (the living room's front wall, left of the hall mouth, a few steps from the couch), not where the bible's map draws Milo's room. The section 8 map update is proposed below.
+14. Comedy: two laughs (B08, B12) plus three flat verdicts (B10 'So I don't.', B14 'So I keep my mouth shut.', B19 'I'm not in it.'), against A7's laugh every 2-5 s. The name tag stays; the corner pops and the goofy music are dropped. The last laugh (B12) ends at about 56% (A7: 69-72%), right before the time-lapse and the dark: from there on, nothing is played for a laugh, and 'Couch, bro.' gets no comic sound.
+15. The 'RULE 4: BROKEN' stamp lands at about 74% (B17, on 'voice'), in the dread section, not at the TEST (A2: 25-34%). The whole episode builds to one break.
+16. Shots: 13 setups (A1: 16-20; the build's floor is 12) and fewer cuts, because each beat holds longer.
+17. Brody isn't re-introduced as 'my roommate' (A4): Part 1 did that, and the name tag in B12 names him.
+18. No 10-frame subliminal [TELL] plant (A8): the peephole is shown openly from B04, and in the dark section nothing can glint. The rewatch detail is the plain bedroom door in B13.
+19. Section order follows A2 as a guide (hook, setup, rule, friend, the test, the turn, the cliffhanger, the freeze), not its percentages.
 
 ---
 
-## 7. Alternate CTA lines (same beat, same timing)
+## 8. Bible changes this story needs (applied to SERIES_BIBLE.md only after you approve)
+
+Each change says what it does to Episodes 3-8.
+
+1. Section 11, Ep 2 synopsis: replace it with this episode (the one-breath summary above). Removed: the back wall's knocks and 'Your turn.', Brody answering for Milo, the three fingers by Brody's head, the couch barricade and the throw blanket, the closet rehearsing 'Mom? It's me.', the call to Mom, the closet speaking with her, the knocks at her door, the fridge hum coming back. Effect on Eps 3-8: delete the barricade continuity note (nothing to drag back before Night 2). The hand around a door frame stays unused and available for Ep 3. Only Ep 3's cold open (change 2) and Ep 8's 'after the phone call' (change 11) leaned on the removed beats.
+2. Section 11, Ep 3 cold open (it relied on Ep 2 ending with knocks at Mom's door): it now picks up at 5:59 with Brody's hand on Milo's knob and Milo silent on the hall floor. Milo speaks anyway, and says the one thing the copy never would, because it never jokes: "Brody. You fell asleep during a monster." Brody lets go: "...Yeah. That's Milo." Now it knows where Milo is: KNOCK... KNOCK... on the closet, and the sun comes up at 6:00 before the third. Light holds it (change 3), so the night is over; by daylight the bedroom door is just a door with a peephole in it. Mom's morning text plants the weekend visit. Effect on Eps 3-8: Ep 3 loses 'She didn't answer, and texted "who knocks at 3am lol"'; the rest of Ep 3 is unchanged. Night 2 has power again (change 7).
+3. Section 6, rule 6, extended: 'It only moves in the dark, and light holds it: while light is on it, it can't move or take anyone (it can still blink). In the dark it can switch doors, and it finds people by what they say: an answer, or saying where you are, tells it where you are; a silent person is hidden from it. Never by footsteps, breathing or snoring. It never hunts or runs; it stays behind doors and asks to be let out.' Rule 5 ('It sees through doors') stays: it sees what light shows its peephole. Effect on Eps 3-8: Ep 3 (a lit room) unchanged. Ep 4: the bulbs die at 2:58 and Brody reads the text out loud, so his voice gives him away, which now explains why he is the one taken. Ep 5: Milo's bait works because a new voice at the front door draws it. Ep 6: 'never let it hear you laugh' fits exactly; change 'hunting them through the dark apartment' to 'listening at every door of the dark apartment'. Ep 8: see change 4. This keeps clear of A Quiet Place.
+4. Section 6, rule 7, clarified: 'It takes whoever opens a door it is behind after 3 AM, unless light is on it.' Effect on Eps 3-8: Ep 8, Milo opens the front door under the lit building hallway, so the light is on it and he is not taken; the Season 2 seed (he opened the door after 3 AM) stays. Ep 4's taking (saying the headcount) is the rule's other clause, unchanged.
+5. Section 7, rule 1, writers' note: 'the door' in rule 1 means the front door. Brody opens the closet at 3:01 in Ep 2 without breaking it, and Ep 2 shows single rule strips, never the full note, so rule 1 isn't on screen there. Effect on Eps 3-8: Ep 8's rule-1 finale is untouched; the tally still ends Ep 2 at 2 (section 10.3).
+6. Sections 6 and 8, the peepholes: 'Behind a door' includes the back wall of that door's closet or room: in Ep 2 it sits behind the closet's back wall and looks through a new peephole there. From Ep 2 on there are two permanent brass peepholes, the closet's back wall (exactly where Part 1's glint was) and Milo's bedroom door, both high up, at the height of something very tall. Effect on Eps 3-8: every later set carries both; Ep 3's peephole rule can use either; Ep 7's closet search passes the back-wall one.
+7. Power (writers' note, never explained on screen): from the fridge-hum cut in Ep 1 (48.5 s) the home's power is out for the rest of that night, back by Night 2. Ep 2 shows it only through the dead switch (B11); section 10.8 stays (the hum is never explained). Effect on Eps 3-8: Ep 3 has power and lamps; Ep 4's bulbs dying at 2:58 stays a new event.
+8. Sunrise ends its night (it follows from rule 6: daylight is light): at sunrise (6:00 in Season 1) it stops until the next 3:00 AM, when it knocks at the front door again (rule 1 unchanged). Ep 2 states it only as Milo's plan ('My phone has to hold it till sunrise.'). Effect on Eps 3-8: Ep 3's cold open resolves on it; every night has a hard end; Ep 8's 'Morning: Mom is safe' fits.
+9. Exact voices (section 6 rule 2 and 'Voice mimicry', section 3, section 10.10): delete 'too calm, too even and a beat too slow', 'Each copy is a little deeper than the original, so Brody always notices', and section 3's 'Door voices slower (about 2.9)'. Copies are exact: the person's own voice, speed and level, with only a light muffle through the wall or door and purple jitter captions. Retire gag 10.10 ('The copy is always deeper'). Effect on Eps 3-8: Ep 5's 'Bro. Open it.' and Ep 6's laugh from the cabinet are exact copies (drop 'slow and too calm' from both synopses); Ep 8's 'Sweetie... don't answer that' is read flat in Mom's exact voice. Brody can't tell copies by their depth any more (B08 sets this up), which makes Eps 5-6 harder for him.
+10. Section 4, voice cast: NARRATOR is am_adam at a fixed 1.09 (Part 1's base speed, never fitted per line); BRODY is am_puck at a fixed 1.15 with his fixed bright EQ (as Part 1 shipped); GUEST-[NAME] is that person's exact chain plus the light wall muffle and purple jitter captions (it replaces DOOR-[NAME] and INSIDE-[NAME]); PHONE-[NAME] is only for a real person on a real phone. ep02/src/voices.py is rewritten at step 2. Effect on Eps 3-8: every copy is cast as GUEST-[NAME]; real Mom (Eps 7-8) is af_heart at one fixed speed; no whispers anywhere.
+11. Mom (sections 3, 5 and 11): she isn't heard in Ep 2; her borrowed voice is paid off by B09 ('I said that to Mom at our door. It heard her too.'), and her first contact is Ep 3's morning text. Section 5: 'She's on the phone in Episode 2' becomes 'She texts in Episode 3'. Section 3: 'paid off in Ep 2's phone call' becomes 'paid off in Ep 2 ("It heard her too.")', and 'heard on screen at the start of the closet's murmur' becomes 'played back from the closet's back wall'. Section 11, Ep 8: 'She drove all night after the phone call' becomes 'She came early for the weekend visit'. Section 11 stakes: 'in the walls and near Mom (2)' becomes 'in the walls, wearing our voices (2)'. Effect on Eps 3-8: Ep 7's 'outside.' text and Ep 8 work unchanged, with the visit planted in Ep 3.
+12. Section 3, cliffhanger rotation: Ep 2 is 'a voice where it shouldn't be' (Milo's voice from the room he isn't in, and a warning he can't shout), replacing 'a voice on the phone'. Effect on Eps 3-8: none; their types are unchanged and still all different.
+13. Sections 2-3, format numbers, per the creator's direction (production/VIDEO_RULES.md): runtime up to about 75 s, 14-20 beats, spoken beats about 3-6 s, the narrator at 2.5-2.9 words per second with no beat over 3.0, one new fact per beat, a hold after each scare, 2-4 laughs, no whispered lines. They replace section 3's 'about 3.3 words per second' and its beat-table numbers. Effect on Eps 3-8: every later script is written to these numbers.
+14. Tally and name tag: Ep 2 still ends at 'RULES BROKEN: 2' and the name tag still reads 'SURVIVAL SKILLS: -1' (sections 10.3-10.4 unchanged). Effect on Eps 3-8: none.
+15. Section 6, 'What we're allowed to show': Ep 2 shows peepholes only (two new ones, the closet's blinking once in the beam); the hand around a door frame moves to Ep 3's allowance. Effect on Eps 3-8: Ep 3 may use the hand.
+16. Rule 1 timing: every Ep 2 event happens inside the home after 3:00 AM (v1's 3:05 knock at Mom's door is gone). Effect on Eps 3-8: nothing later relies on it visiting Mom's house; Ep 8 still works.
+17. Section 8, map: redraw it to match the built 3D set: Milo's room left of the entry hall, its door on the living room's front wall just left of the hall mouth (a few steps from the couch); the bathroom right of the hall with the closet's depth inside it; Brody's room off the living room's right wall. Effect on Eps 3-8: every wide uses the built set's geography; Ep 2's ending depends on Milo's door being near the couch.
+
+---
+
+## 9. Alternate CTA lines (same beat, same timing)
 
 | Goal | Spoken CTA | End card |
 |---|---|---|
-| 1,000 (default) | Hit one thousand likes for part three. Before my mom opens her door. | 1K LIKES = PART 3 |
-| 500 | Hit five hundred likes for part three. Before my mom opens her door. | 500 LIKES = PART 3 |
-| 250 | Hit two hundred fifty likes for part three. Before Mom opens her door. | 250 LIKES = PART 3 |
-| 2,500 | Hit twenty-five hundred likes for part three. Before Mom opens her door. | 2.5K LIKES = PART 3 |
+| 1,000 (default) | Hit one thousand likes for part three. Before Brody opens my door. | 1K LIKES = PART 3 |
+| 500 | Hit five hundred likes for part three. Before Brody opens my door. | 500 LIKES = PART 3 |
+| 250 | Hit two hundred fifty likes for part three. Before Brody opens my door. | 250 LIKES = PART 3 |
+| 2,500 | Hit twenty-five hundred likes for part three. Before Brody opens my door. | 2.5K LIKES = PART 3 |
 
 ---
 
-## 8. Tentative shot plan (locked at step 3)
+## 10. Shot plan (camera setups; locked at step 3)
 
-| Shot | Setup |
-|---|---|
-| S01 | Extreme close-up: the small brass peephole in the closet's back wall between two coat sleeves, in Milo's flashlight beam; very slow push-in. Flash-forward in B01, the same take for real in B09. |
-| S02 | Close-up: Milo at the open closet, lit from below by his phone flashlight; static (a reaction shot). |
-| S03 | Medium from behind Milo's shoulder into the closet, opening on Part 1's last composition (glint between the slats); after the door swings open, a slow push-in (about 10%) toward the back wall so the peephole reads. |
-| S04 | Cheated insert: the fridge note lit by the beam from off-screen, never in one wide with the closet; static (plus a snap punch-in). |
-| S05 | Medium from the hallway at an angle: Brody frisking the coats. |
-| S06 | Medium close-up on Brody from the closet's left edge, hands cupped, yelling into the coats; static. |
-| S07 | The back wall's point of view, out through a gap in the coats at Brody; wide lens, slight fisheye, locked off. |
-| S08 | Two-shot at the closet from the front-door side: Brody and Milo; static (plus a snap punch-in on 'nuggets'). |
-| S09 | Close-up on the closet door frame's inside edge, the back of Brody's beanie at frame left: three long gray fingers. |
-| S10 | Wide from the living room into the hallway: the closet shut, the couch turned lengthwise and pinning it (plus a snap punch-in). |
-| S11 | Medium on Milo sitting on the barricade couch, the closet slats filling the background. |
-| S12 | Close-up on Milo on the couch, phone glow under his face; static. |
-| S13 | Insert, extreme close-up: the phone in Milo's hand, thumb on MOM; static (tracked overlay). |
-| S14 | Medium-wide two-shot from the coat-hook wall: both boys on the couch, backs to the slats, phone on speaker between them; static. |
-| S15 | Medium close-up on Brody leaning in to whisper; static. |
-| S16 | Close-up on Milo with the dark slats right behind him; static, pitched about 1.7 degrees so the phone sits above y 700 after the freeze punch-in. The final shot (it becomes the freeze). |
-| S17 | Extreme close-up: the phone in Milo's hand, call timer running; static (tracked overlay). |
+| Setup | Beats | What it is |
+|---|---|---|
+| S01 | B01, B02, B18 | Extreme close-up: Milo's bedroom door in the pitch dark ('dark' ambient), a small round brass peephole that was never there, high on the door (the closet peephole's height, well above a toy figure's head), in a ring of cracked paint; locked off, very slow push-in. The hook flash-forward (B01-B02) and the same take for real in B18. |
+| S02 | B03 | Part 1's last composition re-rendered exactly (ep01 S20's start frame): the entry hall, Brody's orange-wristband hand on the half-turned closet knob, Milo kneeling behind him mid-reach, his phone's flashlight beam on the slats, the brass glint in the dark between them; static. The latch clicks and the door swings open into the beam, which passes over Part 1's torn scrap on the closet floor. |
+| S03 | B03, B04 | Over Milo's shoulder into the open closet: dark hanging coats in the beam (one old brown wool coat among them, never singled out); the beam climbs the back wall and lands on a small brass peephole high up in a ring of fresh cracked plaster, exactly where the glint was; slow push-in, about 10%. |
+| S04 | B04, B07, B10 | Extreme close-up: the back-wall peephole in the beam, between two coat sleeves; locked off, very slow push-in. It blinks once in B04; B07 in a tighter frame; B10 at B04's framing under the rule strip. |
+| S05 | B05, B06 | Eye-level shot down the entry hall: static on the front door (shut; the gap under it black where the building hallway's light used to leak) for B05, then a slow lateral pan past the coat hooks to the open closet glowing with the beam for B06. |
+| S06 | B08 | Two-shot at the closet: Brody and Milo kneeling side by side in the beam's spill, the back wall just off-frame. |
+| S07 | B09 | Close-up: Milo, phone glow under his face, eyes on the wall; static. |
+| S08 | B11, B12 | Floor-level two-shot in the hall: both boys sitting against the coat-hook wall facing the open closet, Milo's phone propped on the floor with its beam on the peephole, the wall switch above Brody. Plus a snap punch-in on Brody and his dead black phone. |
+| S09 | B13 | Time-lapse wide from the living room, locked off: the couch in the foreground (Brody asleep on it by the end, his eyes-closed decal readable), the hall mouth beyond with Milo on the floor in the closet's glow, Milo's bedroom door (plain, no peephole) just left of the hall mouth. |
+| S10 | B14 | Extreme close-up: Milo's propped phone at 1%; the screen and the flashlight die: hard cut to black (one cut, no flicker). |
+| S11 | B15, B16, B17, B18 | Medium from beside the couch in the pitch dark ('dark' ambient): Brody asleep in the foreground, his eyes-closed decal just readable, the black hall mouth beyond, Milo's bedroom door a dim shape on its left; locked off, a very slow push-in so the long dark hold stays alive. |
+| S12 | B19, B20 | Close on Milo's bedroom door from Brody's side: the new peephole high in the upper frame, the knob low; Brody's orange-wristband hand enters and closes on the knob. The final shot (it becomes the freeze). |
+| S13 | B14, B19 | Medium on Milo in the pitch dark ('dark' ambient): on the hall floor beside the open closet, back against the coat-hook wall, both hands clamped over his mouth; locked off. B14 (the hands come up) and B19. |
 
 ---
 
-## 9. Build checks
+## 11. Build checks
 
-Hard checks (production/VIDEO_RULES.md, Part S; the build fails on any):
+Hard checks (the creator's direction for Part 2 on, plus the house checks that still apply; the build fails on any):
 
 | Result | Check | Value |
 |---|---|---|
-| PASS | Runtime 50.0-60.0 s | 57.25 s |
-| PASS | 150-180 spoken words | 165 |
-| PASS | Every spoken beat but the CTA at 2.8-3.7 w/s | all in range |
+| PASS | Runtime up to about 75 s (<= 75.0 s) | 74.76 s |
+| PASS | 14-20 beats | 20 beats |
+| PASS | No narrator beat over 3.0 w/s (words / beat length) | max 2.95 (B09) |
+| PASS | Narrator average 2.5-2.9 w/s, scripted holds NOT counted as talk time | 2.77 w/s (2.42 with the holds counted) |
+| PASS | Short sentences: every sentence <= 9 words | all 41 sentences, longest 8 words |
+| PASS | whisper=False on every beat (no whispered lines) | all 20 beats False |
+| PASS | One voice, one speed, one level per speaker (set once in VOICE_CAST, never per line) | NARRATOR am_adam x1.09, BRODY am_puck x1.15, GUEST-MILO am_adam x1.09, GUEST-BRODY am_puck x1.15 |
+| PASS | Copies use the copied person's exact voice, speed and chain (+ only the wall muffle) | GUEST-MILO = NARRATOR + muffle, GUEST-BRODY = BRODY + muffle |
 | PASS | No digits in the narration | none |
-| PASS | Hook <= 1.5 s and <= 8 words | 1.47 s, 5 words |
-| PASS | Last beat names the like goal and the next part | Hit one thousand likes for part three. Before my mom opens her door. |
-| PASS | Freeze >= 4.5 s | 4.70 s |
-| PASS | 12-20 main shots, <= 2 inserts (0.4-1.0 s clips) | 17 main shots, 0 short inserts (tentative) |
+| PASS | Hook: first words by 1.0 s, hook done by 4.5 s | first words at 0.45 s (GUEST-MILO), hook done at 4.07 s |
+| PASS | The last beat is the freeze and names the like goal and the next part | Hit one thousand likes for part three. Before Brody opens my door. |
+| PASS | CTA_ALTERNATES[0] equals the CTA line | 1,000 (default) |
+| PASS | Freeze >= 4.5 s | 4.71 s |
+| PASS | 12-16 camera setups, every one used, none missing | 13 setups |
+| PASS | Every cause -> effect link names the beat(s) that show it, and they exist | 14 links, 19 beats referenced |
+| PASS | One 'RULE 4: BROKEN' stamp | B17 at 0:54.22 |
+| PASS | Beat lengths add up (lead + clips + 0.4 s gaps + tail; one clip per sentence) | all beats |
+| PASS | No forbidden platform or brand words (A9) | none |
 
-Targets (Part A; reported, not fatal):
+Targets (reported, not fatal):
 
 | Result | Check | Value |
 |---|---|---|
-| PASS | A1 target runtime 56-59 s | 57.25 s |
-| PASS | A1 spoken beats 1.1-2.7 s and <= 9 words (CTA excepted) | all in range |
-| PASS | A1 sentences <= 9 words | all in range |
-| PASS | A1 CTA 4.0-4.5 s with 10-13 words | 4.20 s, 13 words |
-| PASS | A1 about 30 beats (about 26 spoken, 4 sound-only) | 29 beats: 25 spoken, 4 sound-only |
-| **CHECK** | Sound-only time (TEST 2.0 + TURN 1.2 + CLIFF 1.5-2.0 + FREEZE 0.5) | 6.45 s |
-| **CHECK** | A1 about 22-26 cuts | 27 |
-| PASS | A1 word shares (narrator ~75% minus the adult's <= 8%, friend ~13%, threat ~10%) | NARRATOR 111 (67.3%), BRODY 24 (14.5%), DOOR-MILO 10 (6.1%), INSIDE-MILO 6 (3.6%), PHONE-MOM 14 (8.5%) |
-| **CHECK** | A1 a speaking adult takes at most 8% of the words | PHONE-MOM 8.5% |
-| PASS | A4 at most 3 '...' pauses | 0 |
-| PASS | A4 no two lines within ~3 s start with the same word | none |
-| PASS | A4 4-5 whispered narrator lines, second half | B18, B20, B24, B27 |
-| PASS | A5 friend: 3-4 lines of 5-6 words, at most one 'bro' each | B07 6 w, B10 6 w, B13 6 w, B22 6 w |
-| PASS | A6 threat lines 5-7 words at about 2.9-3.0 w/s (the slowest voice) | B09 5 w 2.94, B12 5 w 2.81, B17 6 w 2.88 |
-| PASS | CTA over the last 4.0-4.5 s | 4.20 s |
+| PASS | Narrator beats about 3-6 s (hook and freeze excepted) | all in range |
+| PASS | Brody: 2-4 lines, at most one 'bro' each | B08 7 w, B12 7 w, B16 2 w |
+| PASS | At most 3 '...' pauses | 0 |
+| PASS | No two sentences within 3 s start with the same word | none |
+| PASS | 2-4 laughs, the first by 30 s | B08 0:22.87, B12 0:39.33 |
+| PASS | Scare peak (the loudest hit) at 80-90% | B18 late third knock at 61.21 s = 81.9% |
+| PASS | Freeze at 92-95% | 70.05 s = 93.7% |
+| PASS | CTA 10-13 words over a 4.0-5.0 s freeze beat | 12 words, 4.71 s |
+| PASS | Every copy line says where it comes from (the muffle's direction) | B01: through Milo's bedroom door (flash-forward to 5:59 AM), B07: through the closet's back wall, B15: from the closet's back wall, far down the hall, B18: through Milo's bedroom door, beside the couch |
+| PASS | A hold or a silence after each scare (TURN onward) | B03 2.05 s, B04 0.60 s, B11 0.80 s, B13 1.00 s, B14 1.30 s, B17 0.50 s, B18 2.35 s, B20 0.50 s |
 
-Beat-map checkpoints (A2, percent of runtime):
+Numbers for reference:
 
-| Result | Checkpoint | Value |
+| | Measure | Value |
 |---|---|---|
-| PASS | HOOK ends (0-2.5%) | 1.47 s = 2.6% |
-| PASS | HOOK 2 ends (to about 5.5%) | 3.10 s = 5.4% |
-| PASS | SETUP + RULE ends (to about 17%) | 10.03 s = 17.5% |
-| PASS | FRIEND + PLAN ends (17-25%) | 14.02 s = 24.5% |
-| PASS | TEST starts (25-34%) | 14.02 s = 24.5% |
-| PASS | RULE BROKEN stamp (verdict beat) | 19.32 s = 33.7% |
-| PASS | ESCALATION (34-62%) | 19.32 s = 33.7% |
-| PASS | TURN starts (62-72%) | 36.14 s = 63.1% |
-| PASS | Last laugh ends (69-72%) | 40.85 s = 71.4% |
-| PASS | CLIFFHANGER starts (about 72%) | 40.85 s = 71.4% |
-| PASS | Reveal word, all sound cut dead (about 83%) | 45.85 s = 80.1% |
-| PASS | Scare peak, the loudest hit (about 85%) | 48.50 s = 84.7% |
-| PASS | FREEZE (about 92%) | 52.55 s = 91.8% |
+| info | Cuts (timeline segments, freeze excluded) | 19 cuts, one every 3.9 s on average |
+| info | Narrator pace per beat (words / beat length; with the holds taken out) | B02 2.53, B03 0.60 (1.53), B04 2.51 (2.91), B05 2.29, B06 2.91, B09 2.95, B10 2.65, B11 2.26 (2.75), B13 1.68 (2.33), B14 2.18 (3.05), B17 2.72 (3.02), B19 2.89, B20 2.55 (2.85) |
+| info | Words per voice | NARRATOR 131 (79%), BRODY 16 (10%), GUEST-MILO 14 (8%), GUEST-BRODY 4 (2%) |
+| info | Scripted holds (no voice; a picture or sound event) | 9.10 s in 8 beats |
+| info | Last laugh (A7 guide 69-72%) | B12 ends at 56.4% |
+| info | Timing basis | audio/timing.json is from story v1 (29 beats): ignored; step 2 re-renders and re-measures for v2 |

@@ -2,1778 +2,1124 @@
   "series": "Don't Open The Door",
   "episode": 2,
   "title": "Your Own Voice",
+  "story_version": 2,
   "like_goal": 1000,
-  "target_wps": 3.3,
-  "status": "step 2: story approved; times measured from the rendered voice lines",
+  "target_wps": 2.7,
+  "target_wps_range": [
+    2.5,
+    2.9
+  ],
+  "status": "story v2 (rewrite after the creator's notes), awaiting approval; times pre-measured from local Kokoro test renders, re-measured at step 2",
+  "gap_between_sentences": 0.4,
+  "voices": {
+    "NARRATOR": {
+      "kokoro": "am_adam",
+      "speed": 1.09,
+      "fx": "none",
+      "copies": null
+    },
+    "BRODY": {
+      "kokoro": "am_puck",
+      "speed": 1.15,
+      "fx": "Part 1's fixed 'bright' EQ (high-pass 120 Hz, treble +3 dB)",
+      "copies": null
+    },
+    "GUEST-MILO": {
+      "kokoro": "am_adam",
+      "speed": 1.09,
+      "fx": "wall muffle",
+      "copies": "NARRATOR"
+    },
+    "GUEST-BRODY": {
+      "kokoro": "am_puck",
+      "speed": 1.15,
+      "fx": "Part 1's fixed 'bright' EQ (high-pass 120 Hz, treble +3 dB) + wall muffle",
+      "copies": "BRODY"
+    }
+  },
   "beats": [
     {
       "id": "B01",
       "start": 0.0,
-      "end": 1.47,
-      "narration": "Now it's using my voice.",
+      "end": 2.49,
+      "narration": "Brody. It's me.",
       "shots": [
         "S01"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). The narrator starts by 0.1 s. The signature knock from behind the back wall: KNOCK on frame 1 (0.00) and KNOCK (0.50), no sub-bass, 17 dB under the narrator's peak plus a 6 dB duck, so 'my voice' stays clear; then the late third ......KNOCK at full level with its sub-bass thump on the cut at 1.45, after 'voice' has ended. A tiny brass tick on the blink. No fridge hum (it died at the end of Part 1).",
-      "music": "Low dark drone fades in from 0.0.",
-      "onscreen_text": "Only overlay: a small red corner clock '3:02 AM' (top-left). Nothing covers the peephole. Captions: NOW IT'S / USING / MY VOICE (red)",
+      "sfx": "VOICE: GUEST-MILO (am_adam x1.09, NARRATOR's exact chain + wall muffle, through Milo's bedroom door (flash-forward to 5:59 AM)). Frame 1: the late third KNOCK at full level with its sub-bass thump, the same sound file and take as B18's third knock. The copy starts at 0.45 s, after the hit's attack; the knock's tail ducks 6 dB under it. The copy has the fixed copy treatment (Milo's exact render plus the wall muffle), slightly left of center (the door's side). A tiny brass tick on the blink. No fridge hum (it died in Part 1).",
+      "music": "Low dark drone, very quiet, from 0.0.",
+      "onscreen_text": "Only a small red corner clock '5:59 AM' (top-left). Nothing covers the peephole. Captions: BRODY. / IT'S ME. (purple italic with a 2-frame jitter, the style of every copy line)",
       "emphasis": [
-        "voice"
+        "me"
       ],
-      "voice": "NARRATOR",
+      "voice": "GUEST-MILO",
       "sync_voice": null,
       "part": "HOOK",
       "whisper": false,
       "freeze": false,
-      "emotion": "Dread (insert: the peephole's blink is the reaction)",
-      "action": "Flash-forward. Milo's flashlight beam rests on a small round brass peephole sunk into the closet's back wall, framed by two hanging coat sleeves (charcoal, orange). A thin ring of cracked plaster around it says it's new. On 'voice' the lens goes dark for 3 frames and comes back: it blinks.",
-      "location": "Inside the coat closet, back wall",
-      "camera": "S01: extreme close-up, very slow push-in",
-      "captions": "NOW IT'S / USING / MY VOICE (red)",
-      "target_dur": 1.45,
+      "emotion": "None shown: the threat's only face is the peephole. Body: the door jumps on the knock; the lens blinks on 'me'",
+      "action": "Flash-forward to 5:59 AM: the same take as B18. Pitch dark. Extreme close-up of Milo's bedroom door: a small round brass peephole that was never there, high on the door (the closet peephole's height), in a ring of cracked paint. On frame 1 the door jumps with the late third knock. On 'me' the brass lens goes dark for 4 frames and comes back: it blinks.",
+      "location": "Milo's bedroom door, from the living room side (5:59 AM)",
+      "camera": "S01: extreme close-up, locked off, very slow push-in",
+      "captions": "BRODY. / IT'S ME. (purple italic with a 2-frame jitter, the style of every copy line)",
+      "target_dur": 2.49,
       "target_start": 0.0,
-      "audio": {
-        "target": 1.45,
-        "kind": "line",
-        "speed": 1.131,
-        "keep": null,
-        "line": 1.311,
-        "range": [
-          1.441,
-          1.471
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "speed 1.09 -> 1.131"
-        ],
-        "words": 5,
-        "hard": [
-          1.3514,
-          1.5
-        ],
-        "dur": 1.47,
-        "whisper": 0.0,
-        "t0": 0.032,
-        "t1": 1.343,
-        "clip": 1.311,
-        "gap_after": 0.157,
-        "start": 0.0,
-        "end": 1.47,
-        "target_start": 0,
-        "moved": 0.0
-      }
+      "audio": null,
+      "source": "through Milo's bedroom door (flash-forward to 5:59 AM)",
+      "hold": 0.0,
+      "lead": 0.45,
+      "tail": 0.4,
+      "clips": [
+        0.57,
+        0.67
+      ],
+      "sentences": [
+        "Brody.",
+        "It's me."
+      ],
+      "sentence_starts": [
+        0.45,
+        1.42
+      ],
+      "words": 3,
+      "wps": 1.2,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B02",
-      "start": 1.47,
-      "end": 3.1,
-      "narration": "And it says it's my turn.",
+      "start": 2.49,
+      "end": 4.07,
+      "narration": "I didn't say that.",
       "shots": [
-        "S02"
+        "S01"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). The third knock's hit and tail on the cut. Under the line, from deep in the coats, a faint murmur in Milo's own voice, too low and slow to make out.",
-      "music": "Drone swells slightly.",
-      "onscreen_text": "Top label 'DON'T OPEN THE DOOR - PART 2' fades in at 1.45 s and stays to the freeze. Corner tally 'RULES BROKEN: 1' (carried over from Part 1) top-right from 1.45 s. Captions: AND IT SAYS / IT'S MY / TURN (yellow)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Nothing under the line. The narrator is dry, centered and close with no muffle, and 0.5 s after the copy, so the two lines read as two places (the door, then Milo). On the cut to B03: Part 1's closet latch click.",
+      "music": "Drone holds.",
+      "onscreen_text": "Clock '5:59 AM' stays. Nothing else. Captions: I DIDN'T / SAY THAT. (white, red on 'that')",
       "emphasis": [
-        "turn"
+        "that"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
       "part": "HOOK 2",
       "whisper": false,
       "freeze": false,
-      "emotion": "Frozen fear. Body: Milo flinches on the third knock (shoulders jump, the beam jerks), then goes rigid",
-      "action": "Cut on the late third knock: Milo at the open closet, lit from below by his own flashlight, flinches and freezes, the beam trembling.",
-      "location": "Hallway, at the open closet",
-      "camera": "S02: close-up on face and shoulders, static (reaction)",
-      "captions": "AND IT SAYS / IT'S MY / TURN (yellow)",
-      "target_dur": 1.75,
-      "target_start": 1.45,
-      "audio": {
-        "target": 1.75,
-        "kind": "line",
-        "speed": 1.09,
-        "keep": null,
-        "line": 1.313,
-        "range": [
-          1.622,
-          1.622
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "gap after 0.31 s (gap rule 0.09-0.16; held there by the 3.7 w/s limit)"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.63,
-        "whisper": 0.0,
-        "t0": 1.503,
-        "t1": 2.816,
-        "clip": 1.313,
-        "gap_after": 0.314,
-        "start": 1.47,
-        "end": 3.1,
-        "target_start": 1.45,
-        "moved": 0.02
-      }
+      "emotion": "Flat (the words carry it). Nobody on screen: the peephole holds still",
+      "action": "Hold on the dark bedroom door; the slow push-in continues. Nothing moves. Hard cut 0.5 s after 'that'.",
+      "location": "Milo's bedroom door (5:59 AM)",
+      "camera": "S01 continues (one shot across B01-B02)",
+      "captions": "I DIDN'T / SAY THAT. (white, red on 'that')",
+      "target_dur": 1.58,
+      "target_start": 2.49,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.1,
+      "tail": 0.5,
+      "clips": [
+        0.98
+      ],
+      "sentences": [
+        "I didn't say that."
+      ],
+      "sentence_starts": [
+        2.59
+      ],
+      "words": 4,
+      "wps": 2.53,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B03",
-      "start": 3.1,
-      "end": 5.36,
-      "narration": "Just coats. And a peephole that wasn't there.",
+      "start": 4.07,
+      "end": 7.43,
+      "narration": "Just coats.",
       "shots": [
+        "S02",
         "S03"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). A brass tick as the glint shuts; the latch click; knob creak (the same file as Part 1's last shot); slatted door swing and rattle; hangers clink. Room tone only.",
-      "music": "Drone low.",
-      "onscreen_text": "Corner clock '3:01 AM' (white). Captions: JUST COATS / AND A PEEPHOLE / THAT / WASN'T THERE (red)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Latch click (0.35 s), a short hinge creak as the door swings, hangers clinking as the air moves. Then dead quiet: no fridge hum.",
+      "music": "Drone, low and steady.",
+      "onscreen_text": "On the cut: big center card '3 HOURS EARLIER' under a large clock spinning back '5:59' to '3:01', held 1.0 s, then the clock shrinks into the corner ('3:01 AM'). Top label 'DON'T OPEN THE DOOR - PART 2' fades in and stays to the freeze. Corner tally 'RULES BROKEN: 1' (carried over from Part 1), top-right. Captions: JUST COATS. (yellow on 'coats')",
       "emphasis": [
-        "there"
+        "coats"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "SETUP + RULE",
+      "part": "SETUP",
       "whisper": false,
       "freeze": false,
-      "emotion": "Uneasy, then a new chill. Body: Brody flings the door wide with a big ta-da arm; Milo, kneeling behind, lowers his reaching hand, then leans in after his beam",
-      "action": "Opens on Part 1's freeze, glint and all: the brass glint high between the slats blinks shut (Part 1's 3-frame dip) and never comes back. The latch gives; Brody (orange wristband on the knob) swings the slatted door wide. Milo's beam sweeps three coats on hangers (Milo's charcoal parka, Brody's orange puffer, and at the back an old brown wool coat that isn't theirs, never mentioned) and settles on a small brass peephole in a ring of cracked plaster in the back wall, lit so it reads on a phone. The torn rule-eight strip lies front-up on the floor by the closet.",
-      "location": "Hallway, into the closet",
-      "camera": "S03: medium from behind Milo's shoulder; a slow push-in toward the back wall once the door is open",
-      "captions": "JUST COATS / AND A PEEPHOLE / THAT / WASN'T THERE (red)",
-      "target_dur": 2.4,
-      "target_start": 3.2,
-      "audio": {
-        "target": 2.4,
-        "kind": "line",
-        "speed": 1.09,
-        "keep": null,
-        "line": 2.1,
-        "range": [
-          2.23,
-          2.26
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [],
-        "words": 8,
-        "hard": [
-          2.1622,
-          2.8571
-        ],
-        "dur": 2.26,
-        "whisper": 0.0,
-        "t0": 3.13,
-        "t1": 5.23,
-        "clip": 2.1,
-        "gap_after": 0.16,
-        "start": 3.1,
-        "end": 5.36,
-        "target_start": 3.2,
-        "moved": -0.1
-      }
+      "emotion": "Uneasy. Body: Milo, kneeling, holds his phone out at arm's length; Brody swings the door wide with a big ta-da arm at the empty closet",
+      "action": "Hard cut back to 3:01 AM on Part 1's exact last composition, re-rendered (S02): in the hall, Brody's orange-wristband hand on the half-turned closet knob, Milo kneeling behind him mid-reach with his phone's flashlight beam on the slats, the brass glint in the dark between them. The '3 HOURS EARLIER' card holds over it for 1.0 s. The latch clicks (0.35 s) and Brody swings the door wide (0.35-1.2 s); the beam pours in and passes over Part 1's torn scrap, still lying on the closet floor. Cut at 1.2 s to S03: over Milo's shoulder, 0.85 s of silence on the dark hanging coats in the beam (one old brown wool coat among them, never singled out). Then 'Just coats.'",
+      "location": "Entry hall, at the closet (3:01 AM)",
+      "camera": "S02: Part 1's last composition, static, for the swing; cut at 1.2 s to S03: over Milo's shoulder into the closet, the slow push-in begins",
+      "captions": "JUST COATS. (yellow on 'coats')",
+      "target_dur": 3.36,
+      "target_start": 4.07,
+      "audio": null,
+      "source": null,
+      "hold": 2.05,
+      "lead": 2.05,
+      "tail": 0.5,
+      "clips": [
+        0.81
+      ],
+      "sentences": [
+        "Just coats."
+      ],
+      "sentence_starts": [
+        6.12
+      ],
+      "words": 2,
+      "wps": 0.6,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B04",
-      "start": 5.36,
-      "end": 7.95,
-      "narration": "Rule four. Hear your own voice? Don't answer.",
+      "start": 7.43,
+      "end": 11.81,
+      "narration": "And a peephole that was never there. It's behind that wall.",
       "shots": [
+        "S03",
         "S04"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Soft beam whoosh, paper flutter. One low piano note on 'Don't answer'.",
-      "music": "A slow soft pulse starts.",
-      "onscreen_text": "PAUSE-BAIT: the full rules overlay (the same note as Part 1: rule 8 still torn, signed '- H.' top-right) held from this beat's start to the end of the next one (about 4.5 s), inside y 260-1250. Red circle around rule 4 over 0.4 s from 'Rule four'. Hidden for pausers: rule 2 ('IF IT KNOCKS 3 TIMES, NEVER ANSWER'), which Brody is about to break again when the back wall knocks three times. Captions: RULE 4 / HEAR YOUR / OWN VOICE? (red) / DON'T ANSWER (red). Centered at y about 1360 while the rules overlay is up.",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Silence under the line. A dry brass tick on the blink. Nothing else moves or sounds.",
+      "music": "Drone.",
+      "onscreen_text": "(none) Captions: AND A PEEPHOLE / THAT WAS / NEVER THERE. / IT'S BEHIND / THAT WALL. (red on 'there' and 'wall')",
       "emphasis": [
-        "voice",
-        "answer"
+        "there",
+        "wall"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "SETUP + RULE",
+      "part": "SETUP",
       "whisper": false,
       "freeze": false,
-      "emotion": "Ominous (insert)",
-      "action": "The beam swings off the closet; cut to the fridge note across the room under it. The handwritten rules overlay tracks onto the blank paper; a red marker circle draws around rule 4 on 'Rule four'.",
-      "location": "Kitchen corner: the fridge note",
-      "camera": "S04: cheated insert, static (the note and the closet are never in one wide)",
-      "captions": "RULE 4 / HEAR YOUR / OWN VOICE? (red) / DON'T ANSWER (red). Centered at y about 1360 while the rules overlay is up.",
-      "target_dur": 2.4,
-      "target_start": 5.6,
-      "audio": {
-        "target": 2.4,
-        "kind": "line",
-        "speed": 1.09,
-        "keep": null,
-        "line": 2.16,
-        "range": [
-          2.56,
-          2.857
-        ],
-        "gap_rule": [
-          0.4,
-          0.8
-        ],
-        "notes": [],
-        "words": 8,
-        "hard": [
-          2.1622,
-          2.8571
-        ],
-        "dur": 2.59,
-        "whisper": 0.0,
-        "t0": 5.39,
-        "t1": 7.55,
-        "clip": 2.16,
-        "gap_after": 0.43,
-        "start": 5.36,
-        "end": 7.95,
-        "target_start": 5.6,
-        "moved": -0.24
-      }
+      "emotion": "Dread. Body: Milo's hand locks; the beam goes dead still on the peephole",
+      "action": "S03 continues: the beam climbs the back wall above the coats and lands on a small round brass peephole high up, in a ring of fresh cracked plaster, exactly where Part 1's glint was. 0.6 s of silence on it, then the line. Cut on 'there' to S04: in the pause after the sentence the brass lens blinks once, slowly (dark for 6 frames), then holds dead still in the light. 'It's behind that wall.'",
+      "location": "Inside the coat closet, the back wall",
+      "camera": "S03's push-in ends on the peephole; cut on 'there' to S04: extreme close-up, locked off, very slow push-in",
+      "captions": "AND A PEEPHOLE / THAT WAS / NEVER THERE. / IT'S BEHIND / THAT WALL. (red on 'there' and 'wall')",
+      "target_dur": 4.38,
+      "target_start": 7.43,
+      "audio": null,
+      "source": null,
+      "hold": 0.6,
+      "lead": 0.6,
+      "tail": 0.45,
+      "clips": [
+        1.7,
+        1.23
+      ],
+      "sentences": [
+        "And a peephole that was never there.",
+        "It's behind that wall."
+      ],
+      "sentence_starts": [
+        8.03,
+        10.13
+      ],
+      "words": 11,
+      "wps": 2.51,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B05",
-      "start": 7.95,
-      "end": 10.03,
-      "narration": "The last tenant wrote that from experience.",
-      "shots": [
-        "S04"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). A low 'dun' on 'experience'.",
-      "music": "The pulse holds, then drops out on the 'dun'.",
-      "onscreen_text": "Rules overlay still held, punched in with the clip; the red circle stays on rule 4. Captions: THE LAST / TENANT WROTE / THAT FROM / EXPERIENCE (yellow). Centered at y about 1360.",
-      "emphasis": [
-        "experience"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "SETUP + RULE",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Dry dread (insert)",
-      "action": "Snap punch-in (100 to 122%) on rule 4: its letters are visibly shakier than the rules above it.",
-      "location": "Kitchen corner: the fridge note",
-      "camera": "S04: snap punch-in on rule 4 (reads as a new shot)",
-      "captions": "THE LAST / TENANT WROTE / THAT FROM / EXPERIENCE (yellow). Centered at y about 1360.",
-      "target_dur": 2.1,
-      "target_start": 8.0,
-      "audio": {
-        "target": 2.1,
-        "kind": "line",
-        "speed": 1.09,
-        "keep": null,
-        "line": 1.941,
-        "range": [
-          2.071,
-          2.101
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [],
-        "words": 7,
-        "hard": [
-          1.8919,
-          2.5
-        ],
-        "dur": 2.08,
-        "whisper": 0.0,
-        "t0": 7.983,
-        "t1": 9.924,
-        "clip": 1.941,
-        "gap_after": 0.136,
-        "start": 7.95,
-        "end": 10.03,
-        "target_start": 8.0,
-        "moved": -0.05
-      }
-    },
-    {
-      "id": "B06",
-      "start": 10.03,
-      "end": 12.39,
-      "narration": "My roommate's frisking coats for his driver.",
+      "start": 11.81,
+      "end": 14.87,
+      "narration": "Brody answered it. That let it in.",
       "shots": [
         "S05"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Pat-pat-pat on each coat, hangers clacking; a cartoon 'boing' right after 'driver'.",
-      "music": "Hard switch to the goofy bouncy beat for this beat and the next only.",
-      "onscreen_text": "Name tag with an arrow to Brody: 'BRODY - SURVIVAL SKILLS: -1'. Captions: MY ROOMMATE'S / FRISKING COATS / FOR HIS / DRIVER (green)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A paper rustle as the strip slides in; a marker squeak on the circle.",
+      "music": "Drone.",
+      "onscreen_text": "Rule strip: '2. IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.', held the whole beat, with the red circle on 'ANSWERING LETS IT IN'. Captions: Captions below the strip: BRODY / ANSWERED IT. / THAT LET / IT IN. (green on 'Brody', red on 'in')",
       "emphasis": [
-        "driver"
+        "Brody",
+        "in"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "FRIEND + PLAN",
+      "part": "SETUP",
       "whisper": false,
       "freeze": false,
-      "emotion": "Dry comedy. Body: Brody pats down each hanging coat like a security guard, checking every pocket",
-      "action": "Brody, barefoot (his slides flew off in Part 1), frisks the coats one by one, arms out, patting them down and peeking into pockets, even the old brown one.",
-      "location": "Closet doorway",
-      "camera": "S05: medium from the hallway at an angle, static (comedy)",
-      "captions": "MY ROOMMATE'S / FRISKING COATS / FOR HIS / DRIVER (green)",
-      "target_dur": 2.1,
-      "target_start": 10.1,
-      "audio": {
-        "target": 2.1,
-        "kind": "line",
-        "speed": 1.212,
-        "keep": null,
-        "line": 1.955,
-        "range": [
-          2.355,
-          2.5
-        ],
-        "gap_rule": [
-          0.4,
-          0.8
-        ],
-        "notes": [
-          "speed 1.09 -> 1.212"
-        ],
-        "words": 7,
-        "hard": [
-          1.8919,
-          2.5
-        ],
-        "dur": 2.36,
-        "whisper": 0.0,
-        "t0": 10.06,
-        "t1": 12.015,
-        "clip": 1.955,
-        "gap_after": 0.405,
-        "start": 10.03,
-        "end": 12.39,
-        "target_start": 10.1,
-        "moved": -0.07
-      }
+      "emotion": "A flat verdict. Body: none (the door alone)",
+      "action": "Down the hall: the front door, shut, the gap under it black where the building hallway's light used to leak until it died in Part 1. The rule 2 strip slides in over it; a red marker circle draws around 'ANSWERING LETS IT IN' on 'let it in'.",
+      "location": "Entry hall, the front door",
+      "camera": "S05: eye-level shot down the hall at the front door, static (B06's pan starts from here)",
+      "captions": "Captions below the strip: BRODY / ANSWERED IT. / THAT LET / IT IN. (green on 'Brody', red on 'in')",
+      "target_dur": 3.06,
+      "target_start": 11.81,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.3,
+      "tail": 0.5,
+      "clips": [
+        1.05,
+        0.81
+      ],
+      "sentences": [
+        "Brody answered it.",
+        "That let it in."
+      ],
+      "sentence_starts": [
+        12.11,
+        13.56
+      ],
+      "words": 7,
+      "wps": 2.29,
+      "laugh": false,
+      "peak_at": null
+    },
+    {
+      "id": "B06",
+      "start": 14.87,
+      "end": 19.68,
+      "narration": "When the light outside died, it switched doors. It only moves in the dark.",
+      "shots": [
+        "S05"
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Nothing but the drone; the pan is silent.",
+      "music": "Drone.",
+      "onscreen_text": "The red door-to-door arrow (front door to closet door), drawn over 'switched doors', gone by 'dark'. Captions: WHEN THE LIGHT / OUTSIDE DIED, / IT SWITCHED / DOORS. / IT ONLY MOVES / IN THE DARK. (red on 'doors' and 'dark')",
+      "emphasis": [
+        "doors",
+        "dark"
+      ],
+      "voice": "NARRATOR",
+      "sync_voice": null,
+      "part": "SETUP",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Flat explanation; the picture does the work",
+      "action": "The strip slides off. The camera pans slowly from the front door along the hall to the open closet glowing with Milo's beam. In sync with 'switched doors' a red marker circle lands on the front door, a red arrow arcs through the air to the closet door, and a circle lands on that: door to door. 'It only moves in the dark.' lands on the closet, its back wall lit by the beam.",
+      "location": "Entry hall, front door to closet",
+      "camera": "S05: slow lateral pan at eye height, front door to closet (about 4 s)",
+      "captions": "WHEN THE LIGHT / OUTSIDE DIED, / IT SWITCHED / DOORS. / IT ONLY MOVES / IN THE DARK. (red on 'doors' and 'dark')",
+      "target_dur": 4.81,
+      "target_start": 14.87,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.2,
+      "tail": 0.5,
+      "clips": [
+        2.25,
+        1.46
+      ],
+      "sentences": [
+        "When the light outside died, it switched doors.",
+        "It only moves in the dark."
+      ],
+      "sentence_starts": [
+        15.07,
+        17.72
+      ],
+      "words": 14,
+      "wps": 2.91,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B07",
-      "start": 12.39,
-      "end": 14.02,
-      "narration": "Sir? I tipped you twenty percent!",
+      "start": 19.68,
+      "end": 22.87,
+      "narration": "Love you, Mom. Drive safe.",
       "shots": [
-        "S06"
+        "S04"
       ],
-      "sfx": "VOICE: BRODY. A small 'ka-ching' right after 'percent'. Then the goofy beat stops dead into silence.",
-      "music": "Goofy beat, stops dead at the end of the line.",
-      "onscreen_text": "Corner pop 'NOPE.' (small). Captions: SIR? / I TIPPED YOU / 20%! (all green)",
+      "sfx": "VOICE: GUEST-MILO (am_adam x1.09, NARRATOR's exact chain + wall muffle, through the closet's back wall). The copy's line through the plaster: the narrator's exact render with the wall muffle (the same treatment as every copy line), centered (the wall faces the camera). Nothing else.",
+      "music": "Drone thins out.",
+      "onscreen_text": "(none) Captions: LOVE YOU, MOM. / DRIVE SAFE. (purple italic, jitter)",
       "emphasis": [
-        "percent"
+        "safe"
       ],
-      "voice": "BRODY",
+      "voice": "GUEST-MILO",
       "sync_voice": null,
-      "part": "FRIEND + PLAN",
+      "part": "VOICE + RULE",
       "whisper": false,
       "freeze": false,
-      "emotion": "Politely offended. Body: Brody pulls his head out, cups both hands round his mouth and leans into the coats on his toes",
-      "action": "Brody yells into the coats, hands cupped.",
-      "location": "Closet doorway",
-      "camera": "S06: medium close-up from the closet's left edge, static",
-      "captions": "SIR? / I TIPPED YOU / 20%! (all green)",
-      "target_dur": 1.8,
-      "target_start": 12.2,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.15,
-        "keep": null,
-        "line": 1.311,
-        "range": [
-          1.622,
-          1.622
-        ],
-        "gap_rule": [
-          0.13,
-          0.3
-        ],
-        "notes": [
-          "gap after 0.31 s (gap rule 0.13-0.30; held there by the 3.7 w/s limit)"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.63,
-        "whisper": 0.0,
-        "t0": 12.42,
-        "t1": 13.731,
-        "clip": 1.311,
-        "gap_after": null,
-        "start": 12.39,
-        "end": 14.02,
-        "target_start": 12.2,
-        "moved": 0.19
-      }
+      "emotion": "None: the copy has no face. The peephole holds still in the beam",
+      "action": "Back on the peephole in the beam, a tighter frame. Out of the wall, muffled, comes Milo's own voice: the goodbye he said to Mom at the front door that evening. The lens doesn't move.",
+      "location": "Inside the coat closet, the back wall",
+      "camera": "S04 again, a tighter frame",
+      "captions": "LOVE YOU, MOM. / DRIVE SAFE. (purple italic, jitter)",
+      "target_dur": 3.19,
+      "target_start": 19.68,
+      "audio": null,
+      "source": "through the closet's back wall",
+      "hold": 0.0,
+      "lead": 0.45,
+      "tail": 0.6,
+      "clips": [
+        0.88,
+        0.86
+      ],
+      "sentences": [
+        "Love you, Mom.",
+        "Drive safe."
+      ],
+      "sentence_starts": [
+        20.13,
+        21.41
+      ],
+      "words": 5,
+      "wps": 1.57,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B08",
-      "start": 14.02,
-      "end": 15.8,
-      "narration": "",
-      "shots": [
-        "S07"
-      ],
-      "sfx": "NO VOICE. NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera, in the hook's rhythm: KNOCK (+0.12) ... KNOCK (+0.62) ...... KNOCK (+1.57, a beat late); the same knock files as the hook. Heavy, hollow, sub-bass thump, hanger rattle on each. The beat ends where the voice gap rule puts it (about 0.2 s after the third knock).",
-      "music": "Total music cut. Room tone only.",
-      "onscreen_text": "Corner clock flips from '3:01' to '3:02 AM' (red) on the tick. Captions: KNOCK. / KNOCK. / KNOCK. (red sound captions on each knock; the third bigger)",
-      "emphasis": [],
-      "voice": null,
-      "sync_voice": null,
-      "part": "TEST",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Tension. Body: Brody freezes mid-lean, hands still cupped at his mouth",
-      "action": "A breath of silence, then the back wall knocks right behind the camera: the coats jolt away from the lens on each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move.",
-      "location": "Inside the closet",
-      "camera": "S07: the back wall's point of view through a gap in the coats, locked off; a small shake on each knock",
-      "captions": "KNOCK. / KNOCK. / KNOCK. (red sound captions on each knock; the third bigger)",
-      "target_dur": 2.0,
-      "target_start": 14.0,
-      "audio": {
-        "target": 2.0,
-        "kind": "sound",
-        "range": [
-          1.75,
-          1.789
-        ],
-        "dur": 1.78,
-        "start": 14.02,
-        "end": 15.8,
-        "target_start": 14.0,
-        "moved": 0.02
-      }
-    },
-    {
-      "id": "B09",
-      "start": 15.8,
-      "end": 17.5,
-      "narration": "Milo. It's me. Your turn.",
-      "shots": [
-        "S01"
-      ],
-      "sfx": "VOICE: DOOR-MILO. Milo's own voice from behind the back wall, through plaster and coats. The same brass tick as the hook on the blink.",
-      "music": "A faint high whine under the voice.",
-      "onscreen_text": "(none) Captions: MILO. / IT'S ME. / YOUR TURN. (purple italic jitter; TURN in red)",
-      "emphasis": [
-        "turn"
-      ],
-      "voice": "DOOR-MILO",
-      "sync_voice": null,
-      "part": "TEST",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Calm, too even, too slow (the threat)",
-      "action": "The flash-forward, for real: the same S01 take. The brass peephole between the coat sleeves blinks once on 'turn'.",
-      "location": "Inside the closet, back wall",
-      "camera": "S01: the same take as the hook",
-      "captions": "MILO. / IT'S ME. / YOUR TURN. (purple italic jitter; TURN in red)",
-      "target_dur": 1.7,
-      "target_start": 16.0,
-      "audio": {
-        "target": 1.7,
-        "kind": "line",
-        "speed": 1.0,
-        "keep": null,
-        "line": 1.567,
-        "range": [
-          1.697,
-          1.727
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [],
-        "words": 5,
-        "hard": [
-          1.3514,
-          1.7857
-        ],
-        "dur": 1.7,
-        "whisper": 0.0,
-        "t0": 15.83,
-        "t1": 17.397,
-        "clip": 1.567,
-        "gap_after": 0.133,
-        "start": 15.8,
-        "end": 17.5,
-        "target_start": 16.0,
-        "moved": -0.2
-      }
-    },
-    {
-      "id": "B10",
-      "start": 17.5,
-      "end": 19.32,
-      "narration": "He's busy, bro! Leave a message!",
+      "start": 22.87,
+      "end": 25.25,
+      "narration": "Bro. Why are you in the wall?",
       "shots": [
         "S06"
       ],
-      "sfx": "VOICE: BRODY. A tiny answering-machine 'beep' right after 'message'.",
-      "music": "A fast panic string stab under him.",
-      "onscreen_text": "Corner pop 'BRODY NO.' (small). Captions: HE'S BUSY / BRO! / LEAVE A / MESSAGE! (all green)",
+      "sfx": "VOICE: BRODY (am_puck x1.15). Brody dry and close (his fixed chain). A small comic 'boop' just after 'wall' (the friend-gag sound), then a 0.5 s reaction.",
+      "music": "Drone dips under the gag.",
+      "onscreen_text": "(none) Captions: BRO. / WHY ARE YOU / IN THE WALL? (green, Brody's colour)",
       "emphasis": [
-        "message"
+        "wall"
       ],
       "voice": "BRODY",
       "sync_voice": null,
-      "part": "TEST",
+      "part": "VOICE + RULE",
       "whisper": false,
       "freeze": false,
-      "emotion": "Helpful, proud. Body: Brody leans back into the coats, one hand cupped, the other waving Milo off behind his back",
-      "action": "Brody answers for Milo like a receptionist. Milo's hand lunges into frame for his sleeve and stops short (no contact).",
-      "location": "Closet doorway",
-      "camera": "S06: the same setup as B07",
-      "captions": "HE'S BUSY / BRO! / LEAVE A / MESSAGE! (all green)",
-      "target_dur": 1.8,
-      "target_start": 17.7,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.15,
-        "keep": null,
-        "line": 1.416,
-        "range": [
-          1.816,
-          2.143
-        ],
-        "gap_rule": [
-          0.4,
-          0.8
-        ],
-        "notes": [],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.82,
-        "whisper": 0.0,
-        "t0": 17.531,
-        "t1": 18.947,
-        "clip": 1.416,
-        "gap_after": 0.403,
-        "start": 17.5,
-        "end": 19.32,
-        "target_start": 17.7,
-        "moved": -0.2
-      }
+      "emotion": "Puzzled. Body: Brody turns from the wall to Milo, right next to him, and jabs a thumb at the wall, head tilted (his printed grin never changes)",
+      "action": "Brody asks the Milo kneeling beside him why he's in the wall. Milo, very obviously not in the wall, slowly turns his head to Brody.",
+      "location": "At the open closet",
+      "camera": "S06: two-shot at the closet, Brody and Milo kneeling side by side",
+      "captions": "BRO. / WHY ARE YOU / IN THE WALL? (green, Brody's colour)",
+      "target_dur": 2.38,
+      "target_start": 22.87,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.1,
+      "tail": 0.5,
+      "clips": [
+        0.48,
+        0.9
+      ],
+      "sentences": [
+        "Bro.",
+        "Why are you in the wall?"
+      ],
+      "sentence_starts": [
+        22.97,
+        23.85
+      ],
+      "words": 7,
+      "wps": 2.94,
+      "laugh": true,
+      "peak_at": null
     },
     {
-      "id": "B11",
-      "start": 19.32,
-      "end": 21.12,
-      "narration": "Rule four. Broken on my behalf.",
-      "shots": [
-        "S08"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). A wrong-answer buzzer on 'Broken'; the stamp slam.",
-      "music": "The string stab resolves into a low drone.",
-      "onscreen_text": "Red stamp 'RULE 4: BROKEN' slams on 'Broken' with a small shake, then flies into the corner tally, which ticks to 'RULES BROKEN: 2' (stays to the freeze). Captions: RULE 4 / BROKEN (red) / ON MY / BEHALF",
-      "emphasis": [
-        "broken"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "ESCALATION",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Exasperated deadpan. Body: Brody turns and gives Milo a big proud thumbs-up; Milo slowly turns his head and looks dead into the lens",
-      "action": "Two-shot: Brody beams a thumbs-up at Milo. Milo, flashlight in hand, gives the camera a flat look.",
-      "location": "Hallway, at the closet",
-      "camera": "S08: two-shot from the front-door side, static",
-      "captions": "RULE 4 / BROKEN (red) / ON MY / BEHALF",
-      "target_dur": 1.8,
-      "target_start": 19.5,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.188,
-        "keep": null,
-        "line": 1.669,
-        "range": [
-          1.799,
-          1.829
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "speed 1.09 -> 1.188"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.8,
-        "whisper": 0.0,
-        "t0": 19.35,
-        "t1": 21.019,
-        "clip": 1.669,
-        "gap_after": 0.131,
-        "start": 19.32,
-        "end": 21.12,
-        "target_start": 19.5,
-        "moved": -0.18
-      }
-    },
-    {
-      "id": "B12",
-      "start": 21.12,
-      "end": 22.9,
-      "narration": "Brody. It's me. Come closer.",
+      "id": "B09",
+      "start": 25.25,
+      "end": 29.99,
+      "narration": "Not me. I said that to Mom at our door. It heard her too.",
       "shots": [
         "S07"
       ],
-      "sfx": "VOICE: DOOR-MILO. Milo's own voice again, a touch closer. Coat rustle as Brody leans in.",
-      "music": "Sub-bass swell.",
-      "onscreen_text": "(none) Captions: BRODY. / IT'S ME. / COME CLOSER. (purple italic jitter; CLOSER in red)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Silence under the line.",
+      "music": "Drone.",
+      "onscreen_text": "(none) Captions: NOT ME. / I SAID THAT / TO MOM / AT OUR DOOR. / IT HEARD / HER TOO. (red on 'door', yellow on 'her too')",
       "emphasis": [
-        "closer"
+        "door",
+        "her"
       ],
-      "voice": "DOOR-MILO",
+      "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "ESCALATION",
+      "part": "VOICE + RULE",
       "whisper": false,
       "freeze": false,
-      "emotion": "A calm lure (the threat). Body: Brody tilts his head at his name and leans in toward the lens",
-      "action": "The back wall's point of view again: Brody turns back to the coats, tilts his head, and leans in, closer to the lens.",
-      "location": "Inside the closet",
-      "camera": "S07: the same point of view as the TEST",
-      "captions": "BRODY. / IT'S ME. / COME CLOSER. (purple italic jitter; CLOSER in red)",
-      "target_dur": 1.7,
-      "target_start": 21.3,
-      "audio": {
-        "target": 1.7,
-        "kind": "line",
-        "speed": 1.0,
-        "keep": null,
-        "line": 1.689,
-        "range": [
-          1.786,
-          1.786
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "gap after 0.10 s (short of the gap rule: the beat cannot be longer)"
-        ],
-        "words": 5,
-        "hard": [
-          1.3514,
-          1.7857
-        ],
-        "dur": 1.78,
-        "whisper": 0.0,
-        "t0": 21.15,
-        "t1": 22.839,
-        "clip": 1.689,
-        "gap_after": 0.091,
-        "start": 21.12,
-        "end": 22.9,
-        "target_start": 21.3,
-        "moved": -0.18
-      }
+      "emotion": "Dread. Body: Milo doesn't blink; on 'door' his eyes slide down the hall to the front door, and back to the wall on 'too'",
+      "action": "Close-up on Milo, phone glow under his face, eyes on the wall. On 'door' his eyes slide down the hall toward the front door; on 'too' they come back to the wall.",
+      "location": "At the open closet",
+      "camera": "S07: close-up on Milo, static",
+      "captions": "NOT ME. / I SAID THAT / TO MOM / AT OUR DOOR. / IT HEARD / HER TOO. (red on 'door', yellow on 'her too')",
+      "target_dur": 4.74,
+      "target_start": 25.25,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.15,
+      "tail": 0.5,
+      "clips": [
+        0.71,
+        1.61,
+        0.97
+      ],
+      "sentences": [
+        "Not me.",
+        "I said that to Mom at our door.",
+        "It heard her too."
+      ],
+      "sentence_starts": [
+        25.4,
+        26.51,
+        28.52
+      ],
+      "words": 14,
+      "wps": 2.95,
+      "laugh": false,
+      "peak_at": null
     },
     {
-      "id": "B13",
-      "start": 22.9,
-      "end": 24.94,
-      "narration": "Okay. Which Milo has my nuggets?",
+      "id": "B10",
+      "start": 29.99,
+      "end": 34.9,
+      "narration": "Rule four. If you hear your own voice, don't answer. So I don't.",
+      "shots": [
+        "S04"
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A paper rustle, a marker squeak on the circle. Silence after 'So I don't.'",
+      "music": "Drone.",
+      "onscreen_text": "Rule strip: '4. IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.', held the whole beat (4.9 s, pause-bait), with the red circle drawn from 'four'. Captions: Captions below the strip: RULE 4. / IF YOU HEAR / YOUR OWN VOICE / DON'T ANSWER. / SO I DON'T. (yellow on 'don't')",
+      "emphasis": [
+        "four",
+        "answer",
+        "don't"
+      ],
+      "voice": "NARRATOR",
+      "sync_voice": null,
+      "part": "VOICE + RULE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Deadpan, a flat verdict. Body: none (the peephole waits)",
+      "action": "The peephole in the beam again, waiting. The rule 4 strip slides in above it; a red marker circle draws around it from 'four'. After 'So I don't.', 0.5 s of the peephole holding still.",
+      "location": "Inside the coat closet, the back wall",
+      "camera": "S04 again, at B04's framing",
+      "captions": "Captions below the strip: RULE 4. / IF YOU HEAR / YOUR OWN VOICE / DON'T ANSWER. / SO I DON'T. (yellow on 'don't')",
+      "target_dur": 4.91,
+      "target_start": 29.99,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.2,
+      "tail": 0.5,
+      "clips": [
+        0.8,
+        1.82,
+        0.79
+      ],
+      "sentences": [
+        "Rule four.",
+        "If you hear your own voice, don't answer.",
+        "So I don't."
+      ],
+      "sentence_starts": [
+        30.19,
+        31.39,
+        33.61
+      ],
+      "words": 13,
+      "wps": 2.65,
+      "laugh": false,
+      "peak_at": null
+    },
+    {
+      "id": "B11",
+      "start": 34.9,
+      "end": 39.33,
+      "narration": "No power. My phone has to hold it till sunrise.",
       "shots": [
         "S08"
       ],
-      "sfx": "VOICE: BRODY. A quick cartoon 'bwip-bwip' with each point; a tiny 'boop' right after 'nuggets'.",
-      "music": "The drone drops out for the joke.",
-      "onscreen_text": "(none) Captions: OKAY. / WHICH MILO / HAS MY / NUGGETS? (all green)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Two light-switch clicks (0.15 s and 0.5 s) over dead silence: no hum comes back.",
+      "music": "Drone.",
+      "onscreen_text": "Corner clock '3:03 AM' (no flip). Battery icon by the propped phone: '61%'. Captions: NO POWER. / MY PHONE / HAS TO HOLD IT / TILL SUNRISE. (red on 'power', yellow on 'sunrise')",
+      "emphasis": [
+        "power",
+        "sunrise"
+      ],
+      "voice": "NARRATOR",
+      "sync_voice": null,
+      "part": "PLAN",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody: hopeful flick, then a shrug (body). Narrator: flat",
+      "action": "A couple of minutes later (3:03). Both boys sit on the hall floor against the coat-hook wall, facing the open closet. Milo's phone is propped on the floor, its flashlight on the peephole. Brody reaches up and flicks the wall switch: click, click. Nothing (0.8 s, no voice). Then the line, Milo looking at his propped phone.",
+      "location": "Entry hall floor, facing the open closet (3:03 AM)",
+      "camera": "S08: floor-level two-shot, the propped phone and its beam in the foreground",
+      "captions": "NO POWER. / MY PHONE / HAS TO HOLD IT / TILL SUNRISE. (red on 'power', yellow on 'sunrise')",
+      "target_dur": 4.43,
+      "target_start": 34.9,
+      "audio": null,
+      "source": null,
+      "hold": 0.8,
+      "lead": 0.8,
+      "tail": 0.45,
+      "clips": [
+        0.78,
+        2.0
+      ],
+      "sentences": [
+        "No power.",
+        "My phone has to hold it till sunrise."
+      ],
+      "sentence_starts": [
+        35.7,
+        36.88
+      ],
+      "words": 10,
+      "wps": 2.26,
+      "laugh": false,
+      "peak_at": null
+    },
+    {
+      "id": "B12",
+      "start": 39.33,
+      "end": 42.14,
+      "narration": "Mine's dead. I was tracking my nuggets.",
+      "shots": [
+        "S08"
+      ],
+      "sfx": "VOICE: BRODY (am_puck x1.15). A tiny sad 'womp' just after 'nuggets'.",
+      "music": "Drone.",
+      "onscreen_text": "Name tag with an arrow beside Brody's head: 'BRODY - SURVIVAL SKILLS: -1'. Captions: MINE'S DEAD. / I WAS TRACKING / MY NUGGETS. (green)",
       "emphasis": [
         "nuggets"
       ],
       "voice": "BRODY",
       "sync_voice": null,
-      "part": "ESCALATION",
+      "part": "PLAN",
       "whisper": false,
       "freeze": false,
-      "emotion": "Genuinely puzzled. Body: Brody points at the coats, then over his shoulder at Milo, then back at the coats",
-      "action": "Two-shot: Brody does the math with one pointing finger, coats, Milo, coats. Snap punch-in on 'nuggets'.",
-      "location": "Hallway, at the closet",
-      "camera": "S08: the same two-shot as B11, snap punch-in to 122% on 'nuggets'",
-      "captions": "OKAY. / WHICH MILO / HAS MY / NUGGETS? (all green)",
-      "target_dur": 1.8,
-      "target_start": 23.0,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.15,
-        "keep": null,
-        "line": 1.639,
-        "range": [
-          2.039,
-          2.143
-        ],
-        "gap_rule": [
-          0.4,
-          0.8
-        ],
-        "notes": [],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 2.04,
-        "whisper": 0.0,
-        "t0": 22.932,
-        "t1": 24.57,
-        "clip": 1.639,
-        "gap_after": 0.4,
-        "start": 22.9,
-        "end": 24.94,
-        "target_start": 23.0,
-        "moved": -0.1
-      }
+      "emotion": "Mourning his order. Body: Brody holds up his black phone in both hands like a dead pet; his shoulders sag",
+      "action": "Brody holds up his own phone, offering it as a backup light: a black, dead screen. Snap punch-in (to about 120%) on 'nuggets'. The name tag pops beside his head.",
+      "location": "Entry hall floor (3:03 AM)",
+      "camera": "S08: snap punch-in on Brody and his dead phone on 'nuggets'",
+      "captions": "MINE'S DEAD. / I WAS TRACKING / MY NUGGETS. (green)",
+      "target_dur": 2.81,
+      "target_start": 39.33,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.1,
+      "tail": 0.45,
+      "clips": [
+        0.69,
+        1.17
+      ],
+      "sentences": [
+        "Mine's dead.",
+        "I was tracking my nuggets."
+      ],
+      "sentence_starts": [
+        39.43,
+        40.52
+      ],
+      "words": 7,
+      "wps": 2.49,
+      "laugh": true,
+      "peak_at": null
     },
     {
-      "id": "B14",
-      "start": 24.94,
-      "end": 27.04,
-      "narration": "Three gray fingers. Right by his head.",
+      "id": "B13",
+      "start": 42.14,
+      "end": 45.71,
+      "narration": "Brody falls asleep on the couch.",
       "shots": [
         "S09"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). A sharp string sting as the beam lands, then a heartbeat starts.",
-      "music": "Heartbeat.",
-      "onscreen_text": "(none) Captions: 3 GRAY FINGERS (red) / RIGHT BY / HIS HEAD (red)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A soft time-lapse whoosh under the lead and the line, stopping dead as the clock lands. Then silence.",
+      "music": "Drone fades down.",
+      "onscreen_text": "Clock races '3:03 AM' to '5:58 AM'; battery icon '61%' to '1%' (red); both land as the line ends. Captions: BRODY FALLS / ASLEEP / ON THE COUCH. (green on 'Brody', yellow on 'asleep')",
       "emphasis": [
-        "fingers",
-        "head"
+        "asleep"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "ESCALATION",
+      "part": "TURN",
       "whisper": false,
       "freeze": false,
-      "emotion": "Horror (insert). Body: the back of Brody's beanie at the edge of frame, still turned away, oblivious",
-      "action": "Milo's beam swings up to the inside edge of the closet door frame. Three extra-long gray fingers, one joint too many, are already curled around it at the height of Brody's beanie, perfectly still. They never move while lit.",
-      "location": "Closet door frame",
-      "camera": "S09: close-up on the frame's edge, Brody's beanie at frame left, static; the beam arrives in the first 6 frames",
-      "captions": "3 GRAY FINGERS (red) / RIGHT BY / HIS HEAD (red)",
-      "target_dur": 2.1,
-      "target_start": 24.8,
-      "audio": {
-        "target": 2.1,
-        "kind": "line",
-        "speed": 1.147,
-        "keep": 0.08,
-        "line": 1.94,
-        "range": [
-          2.07,
-          2.1
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "pauses <= 0.08 s (longest was 0.17)",
-          "speed 1.09 -> 1.147"
-        ],
-        "words": 7,
-        "hard": [
-          1.8919,
-          2.5
-        ],
-        "dur": 2.1,
-        "whisper": 0.0,
-        "t0": 24.972,
-        "t1": 26.912,
-        "clip": 1.94,
-        "gap_after": 0.158,
-        "start": 24.94,
-        "end": 27.04,
-        "target_start": 24.8,
-        "moved": 0.14
-      }
+      "emotion": "Exhausted stillness. Body: Brody flops onto the couch and is asleep in seconds; Milo never moves",
+      "action": "Time-lapse, locked off, from the living room. Brody gets up, walks out of the hall and flops onto the couch in the foreground (1.0 s, no voice). On 'asleep' a hard cut to his eyes-closed decal (a second start frame): asleep, readable in the foreground. Beyond him Milo stays on the hall floor in the closet's glow, awake; his propped phone keeps the beam on the closet. Milo's bedroom door, just left of the hall mouth, is plain: no peephole. The clock and the battery race the whole beat and land as the line ends; then 0.85 s on Brody asleep.",
+      "location": "The living room and the hall mouth, seen from the living room (3:03 to 5:58 AM)",
+      "camera": "S09: time-lapse wide from the living room, locked off, the couch in the foreground",
+      "captions": "BRODY FALLS / ASLEEP / ON THE COUCH. (green on 'Brody', yellow on 'asleep')",
+      "target_dur": 3.57,
+      "target_start": 42.14,
+      "audio": null,
+      "source": null,
+      "hold": 1.0,
+      "lead": 1.0,
+      "tail": 0.85,
+      "clips": [
+        1.72
+      ],
+      "sentences": [
+        "Brody falls asleep on the couch."
+      ],
+      "sentence_starts": [
+        43.14
+      ],
+      "words": 6,
+      "wps": 1.68,
+      "laugh": false,
+      "peak_at": null
+    },
+    {
+      "id": "B14",
+      "start": 45.71,
+      "end": 50.29,
+      "narration": "Now it can move. So I keep my mouth shut.",
+      "shots": [
+        "S10",
+        "S13"
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A tiny electronic fall-off as the phone dies, then total digital silence with no room tone (1.0 s). The lines over silence.",
+      "music": "The drone cuts dead with the phone. No music from here to the freeze stinger.",
+      "onscreen_text": "The battery icon blinks '1%' and dies with the phone. Clock '5:58 AM'. Captions: NOW IT / CAN MOVE. / SO I KEEP / MY MOUTH SHUT. (red on 'move')",
+      "emphasis": [
+        "move",
+        "shut"
+      ],
+      "voice": "NARRATOR",
+      "sync_voice": null,
+      "part": "TURN",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Dread. Body: Milo's hands come up and clamp over his mouth",
+      "action": "Extreme close-up of the propped phone at 1%: at 0.3 s the screen and the flashlight die. Hard cut to black: one single cut, no flicker. 1.0 s of black silence, then 'Now it can move.' over the black. Cut on 'So I keep my mouth shut.' to Milo on the hall floor beside the open closet, in the dark: both his hands come up and clamp over his mouth.",
+      "location": "The hall floor at the closet (5:58 AM)",
+      "camera": "S10: extreme close-up on the phone, hard cut to black; then S13: medium on Milo on the hall floor, locked off",
+      "captions": "NOW IT / CAN MOVE. / SO I KEEP / MY MOUTH SHUT. (red on 'move')",
+      "target_dur": 4.58,
+      "target_start": 45.71,
+      "audio": null,
+      "source": null,
+      "hold": 1.3,
+      "lead": 1.3,
+      "tail": 0.6,
+      "clips": [
+        0.99,
+        1.29
+      ],
+      "sentences": [
+        "Now it can move.",
+        "So I keep my mouth shut."
+      ],
+      "sentence_starts": [
+        47.01,
+        48.4
+      ],
+      "words": 10,
+      "wps": 2.18,
+      "laugh": false,
+      "peak_at": null
     },
     {
       "id": "B15",
-      "start": 27.04,
-      "end": 29.0,
-      "narration": "I slam it. Brody adds the couch.",
-      "shots": [
-        "S10"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). A whoosh on the cut, a big door SLAM on 'slam', a long couch-leg scrape on 'couch'.",
-      "music": "A low thud, then the drone returns.",
-      "onscreen_text": "(none) Captions: I SLAM IT. / BRODY ADDS (BRODY in green) / THE COUCH (yellow)",
-      "emphasis": [
-        "couch"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "ESCALATION",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Panicked effort. Body: Milo at the knob edge with both palms high on the slats; Brody shoving the couch the last inch with his whole body",
-      "action": "Hard cut to the aftermath (the slam itself is never shown): the closet is shut and the fingers are gone. Milo stands at the knob edge, both palms high on the slats. Brody has turned the couch lengthwise down the hallway and shoves it the last inch until its back pins the lower half of the door. The torn strip lies front-up by a couch leg (its back is never shown).",
-      "location": "Hallway: closet and couch",
-      "camera": "S10: wide from the living room into the hallway, static",
-      "captions": "I SLAM IT. / BRODY ADDS (BRODY in green) / THE COUCH (yellow)",
-      "target_dur": 2.1,
-      "target_start": 26.9,
-      "audio": {
-        "target": 2.1,
-        "kind": "line",
-        "speed": 1.09,
-        "keep": null,
-        "line": 1.801,
-        "range": [
-          1.931,
-          1.961
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [],
-        "words": 7,
-        "hard": [
-          1.8919,
-          2.5
-        ],
-        "dur": 1.96,
-        "whisper": 0.0,
-        "t0": 27.07,
-        "t1": 28.871,
-        "clip": 1.801,
-        "gap_after": 0.159,
-        "start": 27.04,
-        "end": 29.0,
-        "target_start": 26.9,
-        "moved": 0.14
-      }
-    },
-    {
-      "id": "B16",
-      "start": 29.0,
-      "end": 30.8,
-      "narration": "And one throw blanket. For safety.",
-      "shots": [
-        "S10"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). Two soft pats; a tiny 'ding' right after 'safety'.",
-      "music": "Drone low.",
-      "onscreen_text": "(none) Captions: AND 1 / THROW BLANKET / FOR SAFETY (yellow)",
-      "emphasis": [
-        "safety"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "ESCALATION",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Deadpan. Body: Brody drapes the gray throw blanket over the couch back like tucking it in, pats it twice and nods",
-      "action": "Snap punch-in: Brody spreads the couch's gray throw blanket over the couch back, against the slats, smooths it, pats it twice.",
-      "location": "Hallway: the barricade",
-      "camera": "S10: snap punch-in to 122% on Brody and the blanket (comedy, static)",
-      "captions": "AND 1 / THROW BLANKET / FOR SAFETY (yellow)",
-      "target_dur": 1.8,
-      "target_start": 29.0,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.264,
-        "keep": 0.08,
-        "line": 1.653,
-        "range": [
-          1.783,
-          1.813
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "pauses <= 0.08 s (longest was 0.14)",
-          "speed 1.09 -> 1.264"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.8,
-        "whisper": 0.0,
-        "t0": 29.03,
-        "t1": 30.683,
-        "clip": 1.653,
-        "gap_after": 0.147,
-        "start": 29.0,
-        "end": 30.8,
-        "target_start": 29.0,
-        "moved": 0.0
-      }
-    },
-    {
-      "id": "B17",
-      "start": 30.8,
-      "end": 32.88,
-      "narration": "Mom? It's me. Open the door.",
+      "start": 50.29,
+      "end": 52.69,
+      "narration": "Bro? Where you at?",
       "shots": [
         "S11"
       ],
-      "sfx": "VOICE: INSIDE-MILO. Milo's own voice from right behind his head: dry, close, centered, no muffle (Part 1's INSIDE treatment).",
-      "music": "A faint high tone.",
-      "onscreen_text": "(none) Captions: MOM? / IT'S ME. / OPEN THE DOOR (red italic, 90%, no jitter)",
-      "emphasis": [
-        "door"
-      ],
-      "voice": "INSIDE-MILO",
-      "sync_voice": null,
-      "part": "ESCALATION",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Sweet, soft, rehearsed (the threat). Body: Milo, sitting on the couch, goes rigid, then slowly turns his head toward the slats behind him",
-      "action": "Milo has sat down on the barricade, his back to the closet. Right behind his head, through the slats, his own voice speaks, close and dry, sweet and slow.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S11: medium on Milo, the slats filling the background, static",
-      "captions": "MOM? / IT'S ME. / OPEN THE DOOR (red italic, 90%, no jitter)",
-      "target_dur": 2.05,
-      "target_start": 30.8,
-      "audio": {
-        "target": 2.05,
-        "kind": "line",
-        "speed": 0.9,
-        "keep": null,
-        "line": 1.926,
-        "range": [
-          2.056,
-          2.086
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 2.08,
-        "whisper": 0.45,
-        "t0": 30.83,
-        "t1": 32.756,
-        "clip": 1.926,
-        "gap_after": 0.154,
-        "start": 30.8,
-        "end": 32.88,
-        "target_start": 30.8,
-        "moved": 0.0
-      }
-    },
-    {
-      "id": "B18",
-      "start": 32.88,
-      "end": 34.35,
-      "narration": "It's practicing me. For Mom.",
-      "shots": [
-        "S12"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). Under the line, the closet's murmur bed in Milo's voice, quieter and quieter on a loop: first his real goodbye from the front door this evening ('Love you, Mom. Drive safe.'), then 'Mom? It's me...'. It runs until the first ring, then stops dead. Uncaptioned.",
-      "music": "Faint high tone.",
-      "onscreen_text": "(none) Captions: IT'S / PRACTICING ME / FOR MOM (red)",
-      "emphasis": [
-        "mom"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "ESCALATION",
-      "whisper": true,
-      "freeze": false,
-      "emotion": "Cold realization. Body: Milo's hand tightens on his phone; his shoulders rise",
-      "action": "Close-up: Milo grips his phone, its glow under his face. Behind him the closet murmurs on, too low to read.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S12: close-up on Milo, static",
-      "captions": "IT'S / PRACTICING ME / FOR MOM (red)",
-      "target_dur": 1.5,
-      "target_start": 32.85,
-      "audio": {
-        "target": 1.5,
-        "kind": "line",
-        "speed": 1.333,
-        "keep": null,
-        "line": 1.316,
-        "range": [
-          1.446,
-          1.476
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "speed 1.09 -> 1.333"
-        ],
-        "words": 5,
-        "hard": [
-          1.3514,
-          1.7857
-        ],
-        "dur": 1.47,
-        "whisper": 0.35,
-        "t0": 32.912,
-        "t1": 34.223,
-        "clip": 1.311,
-        "gap_after": 0.157,
-        "start": 32.88,
-        "end": 34.35,
-        "target_start": 32.85,
-        "moved": 0.03
-      }
-    },
-    {
-      "id": "B19",
-      "start": 34.35,
-      "end": 36.14,
-      "narration": "She's four hours away. Probably fine.",
-      "shots": [
-        "S12"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). The closet murmur continues under. A tiny low 'bwomp' right after 'fine'.",
-      "music": "Faint high tone.",
-      "onscreen_text": "(none) Captions: SHE'S / 4 HOURS AWAY / PROBABLY FINE (yellow)",
-      "emphasis": [
-        "fine"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "ESCALATION",
-      "whisper": false,
-      "freeze": false,
-      "emotion": "Rules-lawyering hope, deadpan. Body: Milo gives one small, unconvinced nod to himself",
-      "action": "Same close-up: Milo nods once, as if that settles it. It doesn't.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S12 (continues)",
-      "captions": "SHE'S / 4 HOURS AWAY / PROBABLY FINE (yellow)",
-      "target_dur": 1.8,
-      "target_start": 34.35,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.333,
-        "keep": 0.08,
-        "line": 1.647,
-        "range": [
-          1.777,
-          1.807
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "pauses <= 0.08 s (longest was 0.12)",
-          "speed 1.09 -> 1.333"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.79,
-        "whisper": 0.0,
-        "t0": 34.382,
-        "t1": 36.029,
-        "clip": 1.647,
-        "gap_after": 0.141,
-        "start": 34.35,
-        "end": 36.14,
-        "target_start": 34.35,
-        "moved": 0.0
-      }
-    },
-    {
-      "id": "B20",
-      "start": 36.14,
-      "end": 37.95,
-      "narration": "I call my real mom. Immediately.",
-      "shots": [
-        "S13"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). Two screen taps in sync with the thumb. The closet murmur continues under.",
-      "music": "Faint high tone.",
-      "onscreen_text": "Call overlay tracked onto the blank screen (made-up UI, no real logos). Corner clock '3:04 AM'. Captions: I CALL MY / REAL MOM / IMMEDIATELY (yellow)",
-      "emphasis": [
-        "immediately"
-      ],
-      "voice": "NARRATOR",
-      "sync_voice": null,
-      "part": "TURN",
-      "whisper": true,
-      "freeze": false,
-      "emotion": "Deadpan urgency. Body: Milo's thumb jabs the screen twice",
-      "action": "Insert: Milo's thumb taps MOM. The blank screen gets the call overlay: Mom's round contact photo (a still of her figure) and 'MOM - calling...'.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S13: insert, extreme close-up on the phone, static",
-      "captions": "I CALL MY / REAL MOM / IMMEDIATELY (yellow)",
-      "target_dur": 1.8,
-      "target_start": 36.15,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.3,
-        "keep": 0.12,
-        "line": 1.678,
-        "range": [
-          1.808,
-          1.978
-        ],
-        "gap_rule": [
-          0.13,
-          0.3
-        ],
-        "notes": [],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.81,
-        "whisper": 0.35,
-        "t0": 36.17,
-        "t1": 37.849,
-        "clip": 1.679,
-        "gap_after": null,
-        "start": 36.14,
-        "end": 37.95,
-        "target_start": 36.15,
-        "moved": -0.01
-      }
-    },
-    {
-      "id": "B21",
-      "start": 37.95,
-      "end": 39.22,
-      "narration": "",
-      "shots": [
-        "S14"
-      ],
-      "sfx": "NO VOICE. NO VOICE. The closet's murmuring stops dead the instant the first ring starts. Two rings of an original ringback tone (brr-brr ... brr-brr). Otherwise total silence.",
+      "sfx": "VOICE: GUEST-BRODY (am_puck x1.15, BRODY's exact chain + wall muffle, from the closet's back wall, far down the hall). The copy: Brody's exact chain with the wall muffle (the copy treatment), at the same loudness as every line, placed center and far (down the hall). Then 0.6 s of silence.",
       "music": "None.",
-      "onscreen_text": "(none) Captions: RING. / RING. (red sound captions)",
-      "emphasis": [],
-      "voice": null,
+      "onscreen_text": "(none) Captions: BRO? / WHERE YOU AT? (purple italic, jitter)",
+      "emphasis": [
+        "at"
+      ],
+      "voice": "GUEST-BRODY",
       "sync_voice": null,
-      "part": "TURN",
+      "part": "RULE BROKEN",
       "whisper": false,
       "freeze": false,
-      "emotion": "The pattern breaks: the closet has gone silent. Body: both boys slowly lean away from the slats",
-      "action": "Two-shot: the boys side by side on the barricade couch, backs to the slats, the phone on speaker held between them. Nothing else moves.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S14: medium-wide two-shot from the coat-hook wall, static",
-      "captions": "RING. / RING. (red sound captions)",
-      "target_dur": 1.1,
-      "target_start": 37.95,
-      "audio": {
-        "target": 1.1,
-        "kind": "sound",
-        "range": [
-          1.27,
-          1.3
-        ],
-        "dur": 1.27,
-        "start": 37.95,
-        "end": 39.22,
-        "target_start": 37.95,
-        "moved": 0.0
-      }
+      "emotion": "Brody stirs: one hand moves on the couch (body only); his eyes stay shut",
+      "action": "The pitch-dark couch: Brody asleep in the foreground, his eyes-closed decal just readable, the black hall mouth beyond. From far down the hall, muffled through the closet's back wall, Brody's own voice asks where he is. Brody stirs.",
+      "location": "The living room in the dark; the voice from the closet down the hall (5:58 AM)",
+      "camera": "S11: medium from beside the couch, Brody asleep in the foreground, locked off",
+      "captions": "BRO? / WHERE YOU AT? (purple italic, jitter)",
+      "target_dur": 2.4,
+      "target_start": 50.29,
+      "audio": null,
+      "source": "from the closet's back wall, far down the hall",
+      "hold": 0.0,
+      "lead": 0.3,
+      "tail": 0.6,
+      "clips": [
+        0.46,
+        0.64
+      ],
+      "sentences": [
+        "Bro?",
+        "Where you at?"
+      ],
+      "sentence_starts": [
+        50.59,
+        51.45
+      ],
+      "words": 4,
+      "wps": 1.67,
+      "laugh": false,
+      "peak_at": null
     },
     {
-      "id": "B22",
-      "start": 39.22,
-      "end": 40.85,
-      "narration": "Honestly? It does a better you.",
+      "id": "B16",
+      "start": 52.69,
+      "end": 54.22,
+      "narration": "Couch, bro.",
       "shots": [
-        "S15"
+        "S11"
       ],
-      "sfx": "VOICE: BRODY. A tiny low 'womp' right after 'you'. The ringback goes on under (a third ring).",
+      "sfx": "VOICE: BRODY (am_puck x1.15). Brody dry and close (his fixed chain, his one level): the clean close voice against the far muffled copy says which one is real. No comic sound: silence after it.",
       "music": "None.",
-      "onscreen_text": "(none) Captions: HONESTLY? / IT DOES A / BETTER YOU. (all green)",
+      "onscreen_text": "The '(ASLEEP)' tag above the caption. Captions: COUCH, BRO. (green) with a small white italic tag '(ASLEEP)' above it",
       "emphasis": [
-        "you"
+        "couch"
       ],
       "voice": "BRODY",
       "sync_voice": null,
-      "part": "TURN",
-      "whisper": true,
-      "freeze": false,
-      "emotion": "Impressed, whispering. Body: Brody leans in to Milo, one hand cupped by his mouth, then nods to himself",
-      "action": "Brody leans close to Milo and whispers his review of the impression.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S15: medium close-up on Brody, static (no punch-in: the last laugh never gets one)",
-      "captions": "HONESTLY? / IT DOES A / BETTER YOU. (all green)",
-      "target_dur": 1.8,
-      "target_start": 39.05,
-      "audio": {
-        "target": 1.8,
-        "kind": "line",
-        "speed": 1.15,
-        "keep": null,
-        "line": 1.295,
-        "range": [
-          1.622,
-          1.622
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "gap after 0.33 s (gap rule 0.09-0.16; held there by the 3.7 w/s limit)"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.63,
-        "whisper": 0.4,
-        "t0": 39.252,
-        "t1": 40.549,
-        "clip": 1.297,
-        "gap_after": 0.331,
-        "start": 39.22,
-        "end": 40.85,
-        "target_start": 39.05,
-        "moved": 0.17
-      }
-    },
-    {
-      "id": "B23",
-      "start": 40.85,
-      "end": 43.45,
-      "narration": "Sweetie? I dropped you off six hours ago.",
-      "shots": [
-        "S14"
-      ],
-      "sfx": "VOICE: PHONE-MOM + INSIDE-MOM (sync layer). A pickup click ends the ringback. Mom's real voice through the phone, plus the same clip from the closet, sample-aligned (the INSIDE-MOM sync layer in the voice cast).",
-      "music": "None. Room tone.",
-      "onscreen_text": "Call overlay: 'MOM 0:01', timer running. Captions: SWEETIE? / I DROPPED / YOU OFF / 6 HOURS AGO in phone-blue italic at y 1210, each chunk doubled directly beneath in red italic at 90%, centered at y about 1330, the two boxes not touching (deviation 7)",
-      "emphasis": [],
-      "voice": "PHONE-MOM",
-      "sync_voice": "INSIDE-MOM",
-      "part": "CLIFFHANGER",
+      "part": "RULE BROKEN",
       "whisper": false,
       "freeze": false,
-      "emotion": "Sleepy, warm, puzzled. Body: on 'six hours ago' both boys slowly turn their heads toward the slats behind them",
-      "action": "Two-shot: Mom picks up on speaker. Her voice comes from the phone AND, word for word in the same second, from the closet right behind their heads. TELL plant: a 6-10 px brass glint between two slats above their heads for exactly 10 frames, never pointed at.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S14: the same two-shot as B21",
-      "captions": "SWEETIE? / I DROPPED / YOU OFF / 6 HOURS AGO in phone-blue italic at y 1210, each chunk doubled directly beneath in red italic at 90%, centered at y about 1330, the two boxes not touching (deviation 7)",
-      "target_dur": 2.6,
-      "target_start": 40.85,
-      "audio": {
-        "target": 2.6,
-        "kind": "line",
-        "speed": 1.0,
-        "keep": null,
-        "line": 2.141,
-        "range": [
-          2.541,
-          2.857
-        ],
-        "gap_rule": [
-          0.4,
-          0.8
-        ],
-        "notes": [],
-        "words": 8,
-        "hard": [
-          2.1622,
-          2.8571
-        ],
-        "dur": 2.6,
-        "whisper": 0.0,
-        "t0": 40.881,
-        "t1": 43.022,
-        "clip": 2.141,
-        "sync": "INSIDE-MOM (inside, -1 st, +1.5 dB), same clip",
-        "gap_after": 0.459,
-        "start": 40.85,
-        "end": 43.45,
-        "target_start": 40.85,
-        "moved": 0.0
-      }
+      "emotion": "Asleep. Body: eyes stay shut (the eyes-closed decal); one lazy arm lifts off the couch",
+      "action": "Brody, still asleep with his eyes shut, answers his own voice and lifts a lazy arm. 0.8 s of silence separates the call from the answer.",
+      "location": "The living room in the dark",
+      "camera": "S11 continues, locked off (no push or snap zoom: this is the rule break, not a gag)",
+      "captions": "COUCH, BRO. (green) with a small white italic tag '(ASLEEP)' above it",
+      "target_dur": 1.53,
+      "target_start": 52.69,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.2,
+      "tail": 0.6,
+      "clips": [
+        0.73
+      ],
+      "sentences": [
+        "Couch, bro."
+      ],
+      "sentence_starts": [
+        52.89
+      ],
+      "words": 2,
+      "wps": 1.31,
+      "laugh": false,
+      "peak_at": null
     },
     {
-      "id": "B24",
-      "start": 43.45,
-      "end": 45.85,
-      "narration": "Word for word. Same second. From our closet.",
+      "id": "B17",
+      "start": 54.22,
+      "end": 59.36,
+      "narration": "He answered his own voice. In his sleep. Now it knows where he is.",
       "shots": [
-        "S16"
+        "S11"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Room tone under the line. On 'closet' EVERYTHING cuts dead: room tone, drone, all of it.",
-      "music": "A thin rising tone hard-stops on 'closet'.",
-      "onscreen_text": "Call overlay timer keeps running. Captions: WORD FOR WORD / SAME SECOND / FROM OUR / CLOSET (red)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The stamp's dry thud on 'voice'. Then silence (the hold).",
+      "music": "None.",
+      "onscreen_text": "Stamp 'RULE 4: BROKEN' slams center on 'voice' and shrinks into the corner tally: 'RULES BROKEN: 2'. Captions: HE ANSWERED / HIS OWN VOICE. / IN HIS SLEEP. / NOW IT KNOWS / WHERE HE IS. (red on 'voice' and 'is')",
       "emphasis": [
-        "closet"
+        "voice",
+        "is"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "CLIFFHANGER",
-      "whisper": true,
-      "freeze": false,
-      "emotion": "Terror, near-whisper. Body: Milo holds the phone out away from his ear, frozen half-turned toward the slats",
-      "action": "Close-up: Milo, phone held out, frozen mid-turn, the slats right behind him.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S16: close-up, the slats behind him, static",
-      "captions": "WORD FOR WORD / SAME SECOND / FROM OUR / CLOSET (red)",
-      "target_dur": 2.4,
-      "target_start": 43.45,
-      "audio": {
-        "target": 2.4,
-        "kind": "line",
-        "speed": 1.175,
-        "keep": 0.08,
-        "line": 2.26,
-        "range": [
-          2.39,
-          2.56
-        ],
-        "gap_rule": [
-          0.13,
-          0.3
-        ],
-        "notes": [
-          "pauses <= 0.08 s (longest was 0.17)",
-          "speed 1.09 -> 1.175"
-        ],
-        "words": 8,
-        "hard": [
-          2.1622,
-          2.8571
-        ],
-        "dur": 2.4,
-        "whisper": 0.55,
-        "t0": 43.482,
-        "t1": 45.727,
-        "clip": 2.246,
-        "gap_after": null,
-        "start": 43.45,
-        "end": 45.85,
-        "target_start": 43.45,
-        "moved": 0.0
-      }
-    },
-    {
-      "id": "B25",
-      "start": 45.85,
-      "end": 48.75,
-      "narration": "",
-      "shots": [
-        "S17"
-      ],
-      "sfx": "NO VOICE. NO VOICE. 1.0 s of total digital silence. Then, through the phone speaker (band-limited, a little distorted): KNOCK (+1.00) ... KNOCK (+1.55) ...... KNOCK (+2.65, late). The third overloads the tiny speaker with a crackle and gets a deep sub hit in the mix: the loudest sound in the video.",
-      "music": "None.",
-      "onscreen_text": "Knock counter (three empty rings) appears top-center at +1.0 s and fills one dot per knock; the third fills red, then the counter disappears. Captions: KNOCK. / KNOCK. / KNOCK. (red sound captions; the third the biggest in the video, held to the end of the beat)",
-      "emphasis": [],
-      "voice": null,
-      "sync_voice": null,
-      "part": "CLIFFHANGER",
+      "part": "RULE BROKEN",
       "whisper": false,
       "freeze": false,
-      "emotion": "Shock. Body: Milo's hand jerks on the third knock",
-      "action": "Extreme close-up on the phone in Milo's hand, the call timer ticking. One second of total stillness. Then the knocks come through the phone's speaker, and the phone jolts in his hand on the third.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S17: extreme close-up on the phone, static; a hard shake on the third knock",
-      "captions": "KNOCK. / KNOCK. / KNOCK. (red sound captions; the third the biggest in the video, held to the end of the beat)",
-      "target_dur": 2.9,
-      "target_start": 45.85,
-      "audio": {
-        "target": 2.9,
-        "kind": "sound",
-        "range": [
-          2.9,
-          2.9
-        ],
-        "dur": 2.9,
-        "start": 45.85,
-        "end": 48.75,
-        "target_start": 45.85,
-        "moved": 0.0
-      }
+      "emotion": "A flat verdict, then dread. Body: Brody's arm drops back; he sleeps on",
+      "action": "Locked on the dark couch. The 'RULE 4: BROKEN' stamp slams on 'voice' and shrinks into the corner tally, which ticks to 2. After 'is', a 0.5 s hold on the still, dark couch.",
+      "location": "The living room in the dark",
+      "camera": "S11 continues, locked off",
+      "captions": "HE ANSWERED / HIS OWN VOICE. / IN HIS SLEEP. / NOW IT KNOWS / WHERE HE IS. (red on 'voice' and 'is')",
+      "target_dur": 5.14,
+      "target_start": 54.22,
+      "audio": null,
+      "source": null,
+      "hold": 0.5,
+      "lead": 0.0,
+      "tail": 0.9,
+      "clips": [
+        1.38,
+        0.82,
+        1.24
+      ],
+      "sentences": [
+        "He answered his own voice.",
+        "In his sleep.",
+        "Now it knows where he is."
+      ],
+      "sentence_starts": [
+        54.22,
+        56.0,
+        57.22
+      ],
+      "words": 14,
+      "wps": 2.72,
+      "laugh": false,
+      "peak_at": null
     },
     {
-      "id": "B26",
-      "start": 48.75,
-      "end": 50.65,
-      "narration": "Hold on. Someone's at my door.",
+      "id": "B18",
+      "start": 59.36,
+      "end": 65.2,
+      "narration": "Brody. It's me. Open the door.",
       "shots": [
-        "S14"
+        "S11",
+        "S01"
       ],
-      "sfx": "VOICE: PHONE-MOM. A sleepy breath out before 'Hold on'; bedsheets rustle through the phone. The closet does NOT say this one.",
+      "sfx": "VOICE: GUEST-MILO (am_adam x1.09, NARRATOR's exact chain + wall muffle, through Milo's bedroom door, beside the couch). The signature knock on Milo's bedroom door, left of center: KNOCK... KNOCK... ......KNOCK. The late third knock, on the cut, is the loudest sound in the episode, with its sub-bass (the scare peak); its tail rings into the 0.5 s hold. Then the copy with the wall muffle, exactly as B01 and B07.",
       "music": "None.",
-      "onscreen_text": "Call overlay timer running. Captions: HOLD ON. / SOMEONE'S / AT MY DOOR (phone-blue italic, DOOR in red; no double)",
+      "onscreen_text": "The knock counter top-center fills one dot per knock (o o o), the third late. The red arrow, closet to bedroom door, on the first knock (gone at the cut). Clock flips to '5:59 AM' on the first knock. Captions: Sound captions: KNOCK. / KNOCK. / KNOCK. (the third bigger, red). Then: BRODY. / IT'S ME. / OPEN THE DOOR. (purple italic, jitter; red on 'DOOR')",
       "emphasis": [
         "door"
       ],
-      "voice": "PHONE-MOM",
+      "voice": "GUEST-MILO",
       "sync_voice": null,
       "part": "CLIFFHANGER",
       "whisper": false,
       "freeze": false,
-      "emotion": "Sleepy, unbothered. Body: both boys lean in toward the phone and freeze",
-      "action": "Two-shot: both boys stare at the phone between them. Rewatch plant: the throw blanket now lies on the floor in front of the couch (it was over the couch back). Never pointed at.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S14: the same two-shot",
-      "captions": "HOLD ON. / SOMEONE'S / AT MY DOOR (phone-blue italic, DOOR in red; no double)",
-      "target_dur": 1.9,
-      "target_start": 48.75,
-      "audio": {
-        "target": 1.9,
-        "kind": "line",
-        "speed": 1.054,
-        "keep": 0.08,
-        "line": 1.762,
-        "range": [
-          1.892,
-          1.922
-        ],
-        "gap_rule": [
-          0.09,
-          0.16
-        ],
-        "notes": [
-          "pauses <= 0.08 s (longest was 0.10)",
-          "speed 1.0 -> 1.054"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.9,
-        "whisper": 0.0,
-        "t0": 48.78,
-        "t1": 50.542,
-        "clip": 1.762,
-        "gap_after": 0.138,
-        "start": 48.75,
-        "end": 50.65,
-        "target_start": 48.75,
-        "moved": 0.0
-      }
+      "emotion": "Brody: sits up on the second knock (body). The copy: none",
+      "action": "0.2 s of silence on the dark couch. Then knocks on Milo's bedroom door, a few steps from the couch: KNOCK (0.20)... KNOCK (0.75)... ......KNOCK (1.85, late). On the first knock a red marker arrow draws from the hall mouth (the closet) to the bedroom door: it switched doors again. Brody sits up on the second knock. Cut on the late third knock to S01, the same take as the hook: the bedroom door in the dark, with a brass peephole high on it that wasn't there in B13. A 0.5 s hold, then Milo's exact voice through the door.",
+      "location": "Milo's bedroom door, beside the couch (5:59 AM)",
+      "camera": "S11 for the knocks; cut on the third knock to S01: extreme close-up of the bedroom door (the hook's take)",
+      "captions": "Sound captions: KNOCK. / KNOCK. / KNOCK. (the third bigger, red). Then: BRODY. / IT'S ME. / OPEN THE DOOR. (purple italic, jitter; red on 'DOOR')",
+      "target_dur": 5.84,
+      "target_start": 59.36,
+      "audio": null,
+      "source": "through Milo's bedroom door, beside the couch",
+      "hold": 2.35,
+      "lead": 2.35,
+      "tail": 0.5,
+      "clips": [
+        0.57,
+        0.67,
+        0.95
+      ],
+      "sentences": [
+        "Brody.",
+        "It's me.",
+        "Open the door."
+      ],
+      "sentence_starts": [
+        61.71,
+        62.68,
+        63.75
+      ],
+      "words": 6,
+      "wps": 1.03,
+      "laugh": false,
+      "peak_at": 1.85
     },
     {
-      "id": "B27",
-      "start": 50.65,
-      "end": 52.55,
-      "narration": "And it'll sound exactly like me.",
+      "id": "B19",
+      "start": 65.2,
+      "end": 70.05,
+      "narration": "That's my bedroom. I'm not in it. If I yell, it finds me too.",
       "shots": [
-        "S16"
+        "S13",
+        "S12"
       ],
-      "sfx": "VOICE: NARRATOR (Milo). Through the phone: Mom's slippers shuffling away, fading. The fridge hum quietly fades back in for the first time this episode (never explained).",
-      "music": "A thin high tone creeps in.",
-      "onscreen_text": "Call overlay timer running. Captions: AND IT'LL / SOUND EXACTLY / LIKE ME (red)",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Silence under Milo's lines. A knob rattle as the hand closes on it.",
+      "music": "None.",
+      "onscreen_text": "(none) Captions: THAT'S MY / BEDROOM. / I'M NOT / IN IT. / IF I YELL, / IT FINDS / ME TOO. (red on 'not' and 'finds')",
       "emphasis": [
-        "me"
+        "bedroom",
+        "not",
+        "finds"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
       "part": "CLIFFHANGER",
-      "whisper": true,
+      "whisper": false,
       "freeze": false,
-      "emotion": "Dread, one second too late. Body: Milo snaps the phone up in front of his mouth, speakerphone-style, chest drawn in to shout her name",
-      "action": "Close-up: Milo whips the phone up in front of his mouth, screen toward us (call screen 'MOM 0:11'), drawing breath to shout her name. The slats behind him are dark and still. No glint anywhere.",
-      "location": "Hallway: the barricade couch",
-      "camera": "S16: static, pitched about 1.7 degrees (the final shot)",
-      "captions": "AND IT'LL / SOUND EXACTLY / LIKE ME (red)",
-      "target_dur": 1.9,
-      "target_start": 50.65,
-      "audio": {
-        "target": 1.9,
-        "kind": "line",
-        "speed": 1.175,
-        "keep": null,
-        "line": 1.745,
-        "range": [
-          1.875,
-          2.045
-        ],
-        "gap_rule": [
-          0.13,
-          0.3
-        ],
-        "notes": [
-          "speed 1.09 -> 1.175"
-        ],
-        "words": 6,
-        "hard": [
-          1.6216,
-          2.1429
-        ],
-        "dur": 1.9,
-        "whisper": 0.2,
-        "t0": 50.682,
-        "t1": 52.422,
-        "clip": 1.739,
-        "gap_after": null,
-        "start": 50.65,
-        "end": 52.55,
-        "target_start": 50.65,
-        "moved": 0.0
-      }
+      "emotion": "Dread. Body: Milo, hands clamped over his mouth, doesn't move; Brody's hand is steady and trusting",
+      "action": "S13 again: Milo on the hall floor by the open closet, far from his bedroom, hands still clamped over his mouth. 'That's my bedroom. I'm not in it.' Cut on 'If I yell' to S12: close on the bedroom door from Brody's side, the new peephole high in the upper frame, the knob low; Brody's orange-wristband hand comes into frame and closes on the knob by 'too'.",
+      "location": "The hall floor, then Milo's bedroom door (5:59 AM)",
+      "camera": "S13 (Milo, locked off); cut on 'If I yell' to S12: close on the bedroom door, the peephole high, the knob below, static",
+      "captions": "THAT'S MY / BEDROOM. / I'M NOT / IN IT. / IF I YELL, / IT FINDS / ME TOO. (red on 'not' and 'finds')",
+      "target_dur": 4.85,
+      "target_start": 65.2,
+      "audio": null,
+      "source": null,
+      "hold": 0.0,
+      "lead": 0.2,
+      "tail": 0.35,
+      "clips": [
+        1.04,
+        0.95,
+        1.51
+      ],
+      "sentences": [
+        "That's my bedroom.",
+        "I'm not in it.",
+        "If I yell, it finds me too."
+      ],
+      "sentence_starts": [
+        65.4,
+        66.84,
+        68.19
+      ],
+      "words": 14,
+      "wps": 2.89,
+      "laugh": false,
+      "peak_at": null
     },
     {
-      "id": "B28",
-      "start": 52.55,
-      "end": 53.05,
-      "narration": "",
+      "id": "B20",
+      "start": 70.05,
+      "end": 74.76,
+      "narration": "Hit one thousand likes for part three. Before Brody opens my door.",
       "shots": [
-        "S16"
+        "S12"
       ],
-      "sfx": "NO VOICE. FREEZE STINGER: a sharp string screech plus a deep boom, then silence except one slow heartbeat.",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A 0.5 s freeze stinger (a dry hit with a short tail), then the CTA over silence. On the loop, 'my door.' hands straight over to the hook's knock on that same door and 'Brody. It's me.'",
       "music": "Stinger only.",
-      "onscreen_text": "Red flash (2-4 frames at 60%), settling to a 15-20% red tint plus vignette; a red circle around the call screen, tracking the punch-in (deviation 8). On this frame the CTA card '1K LIKES = PART 3' ('1K' in yellow) pops in with a bounce and stays to the end. Top label, corner tally and captions off. Captions: (none)",
-      "emphasis": [],
-      "voice": null,
-      "sync_voice": null,
-      "part": "FREEZE",
-      "whisper": false,
-      "freeze": true,
-      "emotion": "Cliffhanger",
-      "action": "FREEZE on the last frame of B27: Milo, mid-breath, the phone up at his mouth with Mom's call screen, the dark slats behind him.",
-      "location": "Freeze frame",
-      "camera": "Freeze plus a quick 100 to 120% punch-in on the phone",
-      "captions": "(none)",
-      "target_dur": 0.5,
-      "target_start": 52.55,
-      "audio": {
-        "target": 0.5,
-        "kind": "sound",
-        "range": [
-          0.5,
-          0.5
-        ],
-        "dur": 0.5,
-        "start": 52.55,
-        "end": 53.05,
-        "target_start": 52.55,
-        "moved": 0.0
-      }
-    },
-    {
-      "id": "B29",
-      "start": 53.05,
-      "end": 57.25,
-      "narration": "Hit one thousand likes for part three. Before my mom opens her door.",
-      "shots": [
-        "S16"
-      ],
-      "sfx": "VOICE: NARRATOR (Milo). One slow heartbeat per second. Hard cut to silence at the end, so the loop drops straight into the opening knock.",
-      "music": "Low drone under the CTA, cut clean at the end.",
-      "onscreen_text": "CTA card '1K LIKES = PART 3' with a small generic heart icon. Captions: HIT / 1,000 LIKES (yellow) / FOR PART 3 / BEFORE / MY MOM OPENS / HER DOOR (red)",
+      "onscreen_text": "End card '1K LIKES = PART 3' pops on the freeze and stays to the end. Red marker circle around the peephole. Clock '5:59 AM'. Tally 'RULES BROKEN: 2'. Captions: HIT 1K LIKES / FOR PART 3. / BEFORE BRODY / OPENS MY DOOR. (red on 'door')",
       "emphasis": [
-        "thousand",
         "door"
       ],
       "voice": "NARRATOR",
       "sync_voice": null,
-      "part": "CTA",
+      "part": "FREEZE + CTA",
       "whisper": false,
       "freeze": true,
-      "emotion": "Urgent, a touch lower",
-      "action": "The card pulses; the freeze under it is darkened (brightness -40) and slightly blurred; the phone, its call screen and the circle stay sharp above the card.",
-      "location": "Freeze frame",
-      "camera": "Freeze (held)",
-      "captions": "HIT / 1,000 LIKES (yellow) / FOR PART 3 / BEFORE / MY MOM OPENS / HER DOOR (red)",
-      "target_dur": 4.2,
-      "target_start": 53.05,
-      "audio": {
-        "target": 4.2,
-        "kind": "cta",
-        "speed": 1.09,
-        "keep": null,
-        "line": 3.916,
-        "range": [
-          4.0,
-          4.5
-        ],
-        "gap_rule": [
-          0.08,
-          9.0
-        ],
-        "notes": [],
-        "words": 13,
-        "hard": [
-          4.0,
-          4.5
-        ],
-        "dur": 4.2,
-        "whisper": 0.0,
-        "t0": 53.08,
-        "t1": 56.996,
-        "clip": 3.916,
-        "gap_after": null,
-        "start": 53.05,
-        "end": 57.25,
-        "target_start": 53.05,
-        "moved": 0.0
-      }
+      "emotion": "Frozen: Brody's hand on the knob, a quarter turned",
+      "action": "Freeze on S12's last frame with a red flash: the peephole high on Milo's bedroom door, Brody's wristband hand on the knob, a quarter turned. The end card pops.",
+      "location": "Milo's bedroom door (5:59 AM)",
+      "camera": "S12 frozen (the freeze frame)",
+      "captions": "HIT 1K LIKES / FOR PART 3. / BEFORE BRODY / OPENS MY DOOR. (red on 'door')",
+      "target_dur": 4.71,
+      "target_start": 70.05,
+      "audio": null,
+      "source": null,
+      "hold": 0.5,
+      "lead": 0.5,
+      "tail": 0.2,
+      "clips": [
+        1.93,
+        1.68
+      ],
+      "sentences": [
+        "Hit one thousand likes for part three.",
+        "Before Brody opens my door."
+      ],
+      "sentence_starts": [
+        70.55,
+        72.88
+      ],
+      "words": 12,
+      "wps": 2.55,
+      "laugh": false,
+      "peak_at": null
     }
   ],
   "shots": [
     {
       "id": "S01",
-      "setup": "Extreme close-up: the small brass peephole in the closet's back wall between two coat sleeves, in Milo's flashlight beam; very slow push-in. Flash-forward in B01, the same take for real in B09.",
+      "setup": "Extreme close-up: Milo's bedroom door in the pitch dark ('dark' ambient), a small round brass peephole that was never there, high on the door (the closet peephole's height, well above a toy figure's head), in a ring of cracked paint; locked off, very slow push-in. The hook flash-forward (B01-B02) and the same take for real in B18.",
       "beats": [
         "B01",
-        "B09"
+        "B02",
+        "B18"
       ]
     },
     {
       "id": "S02",
-      "setup": "Close-up: Milo at the open closet, lit from below by his phone flashlight; static (a reaction shot).",
-      "beats": [
-        "B02"
-      ]
-    },
-    {
-      "id": "S03",
-      "setup": "Medium from behind Milo's shoulder into the closet, opening on Part 1's last composition (glint between the slats); after the door swings open, a slow push-in (about 10%) toward the back wall so the peephole reads.",
+      "setup": "Part 1's last composition re-rendered exactly (ep01 S20's start frame): the entry hall, Brody's orange-wristband hand on the half-turned closet knob, Milo kneeling behind him mid-reach, his phone's flashlight beam on the slats, the brass glint in the dark between them; static. The latch clicks and the door swings open into the beam, which passes over Part 1's torn scrap on the closet floor.",
       "beats": [
         "B03"
       ]
     },
     {
+      "id": "S03",
+      "setup": "Over Milo's shoulder into the open closet: dark hanging coats in the beam (one old brown wool coat among them, never singled out); the beam climbs the back wall and lands on a small brass peephole high up in a ring of fresh cracked plaster, exactly where the glint was; slow push-in, about 10%.",
+      "beats": [
+        "B03",
+        "B04"
+      ]
+    },
+    {
       "id": "S04",
-      "setup": "Cheated insert: the fridge note lit by the beam from off-screen, never in one wide with the closet; static (plus a snap punch-in).",
+      "setup": "Extreme close-up: the back-wall peephole in the beam, between two coat sleeves; locked off, very slow push-in. It blinks once in B04; B07 in a tighter frame; B10 at B04's framing under the rule strip.",
       "beats": [
         "B04",
-        "B05"
-      ]
-    },
-    {
-      "id": "S05",
-      "setup": "Medium from the hallway at an angle: Brody frisking the coats.",
-      "beats": [
-        "B06"
-      ]
-    },
-    {
-      "id": "S06",
-      "setup": "Medium close-up on Brody from the closet's left edge, hands cupped, yelling into the coats; static.",
-      "beats": [
         "B07",
         "B10"
       ]
     },
     {
-      "id": "S07",
-      "setup": "The back wall's point of view, out through a gap in the coats at Brody; wide lens, slight fisheye, locked off.",
+      "id": "S05",
+      "setup": "Eye-level shot down the entry hall: static on the front door (shut; the gap under it black where the building hallway's light used to leak) for B05, then a slow lateral pan past the coat hooks to the open closet glowing with the beam for B06.",
       "beats": [
-        "B08",
-        "B12"
+        "B05",
+        "B06"
+      ]
+    },
+    {
+      "id": "S06",
+      "setup": "Two-shot at the closet: Brody and Milo kneeling side by side in the beam's spill, the back wall just off-frame.",
+      "beats": [
+        "B08"
+      ]
+    },
+    {
+      "id": "S07",
+      "setup": "Close-up: Milo, phone glow under his face, eyes on the wall; static.",
+      "beats": [
+        "B09"
       ]
     },
     {
       "id": "S08",
-      "setup": "Two-shot at the closet from the front-door side: Brody and Milo; static (plus a snap punch-in on 'nuggets').",
+      "setup": "Floor-level two-shot in the hall: both boys sitting against the coat-hook wall facing the open closet, Milo's phone propped on the floor with its beam on the peephole, the wall switch above Brody. Plus a snap punch-in on Brody and his dead black phone.",
       "beats": [
         "B11",
-        "B13"
+        "B12"
       ]
     },
     {
       "id": "S09",
-      "setup": "Close-up on the closet door frame's inside edge, the back of Brody's beanie at frame left: three long gray fingers.",
+      "setup": "Time-lapse wide from the living room, locked off: the couch in the foreground (Brody asleep on it by the end, his eyes-closed decal readable), the hall mouth beyond with Milo on the floor in the closet's glow, Milo's bedroom door (plain, no peephole) just left of the hall mouth.",
+      "beats": [
+        "B13"
+      ]
+    },
+    {
+      "id": "S10",
+      "setup": "Extreme close-up: Milo's propped phone at 1%; the screen and the flashlight die: hard cut to black (one cut, no flicker).",
       "beats": [
         "B14"
       ]
     },
     {
-      "id": "S10",
-      "setup": "Wide from the living room into the hallway: the closet shut, the couch turned lengthwise and pinning it (plus a snap punch-in).",
+      "id": "S11",
+      "setup": "Medium from beside the couch in the pitch dark ('dark' ambient): Brody asleep in the foreground, his eyes-closed decal just readable, the black hall mouth beyond, Milo's bedroom door a dim shape on its left; locked off, a very slow push-in so the long dark hold stays alive.",
       "beats": [
         "B15",
-        "B16"
-      ]
-    },
-    {
-      "id": "S11",
-      "setup": "Medium on Milo sitting on the barricade couch, the closet slats filling the background.",
-      "beats": [
-        "B17"
+        "B16",
+        "B17",
+        "B18"
       ]
     },
     {
       "id": "S12",
-      "setup": "Close-up on Milo on the couch, phone glow under his face; static.",
+      "setup": "Close on Milo's bedroom door from Brody's side: the new peephole high in the upper frame, the knob low; Brody's orange-wristband hand enters and closes on the knob. The final shot (it becomes the freeze).",
       "beats": [
-        "B18",
-        "B19"
-      ]
-    },
-    {
-      "id": "S13",
-      "setup": "Insert, extreme close-up: the phone in Milo's hand, thumb on MOM; static (tracked overlay).",
-      "beats": [
+        "B19",
         "B20"
       ]
     },
     {
-      "id": "S14",
-      "setup": "Medium-wide two-shot from the coat-hook wall: both boys on the couch, backs to the slats, phone on speaker between them; static.",
+      "id": "S13",
+      "setup": "Medium on Milo in the pitch dark ('dark' ambient): on the hall floor beside the open closet, back against the coat-hook wall, both hands clamped over his mouth; locked off. B14 (the hands come up) and B19.",
       "beats": [
-        "B21",
-        "B23",
-        "B26"
-      ]
-    },
-    {
-      "id": "S15",
-      "setup": "Medium close-up on Brody leaning in to whisper; static.",
-      "beats": [
-        "B22"
-      ]
-    },
-    {
-      "id": "S16",
-      "setup": "Close-up on Milo with the dark slats right behind him; static, pitched about 1.7 degrees so the phone sits above y 700 after the freeze punch-in. The final shot (it becomes the freeze).",
-      "beats": [
-        "B24",
-        "B27",
-        "B28",
-        "B29"
-      ]
-    },
-    {
-      "id": "S17",
-      "setup": "Extreme close-up: the phone in Milo's hand, call timer running; static (tracked overlay).",
-      "beats": [
-        "B25"
+        "B14",
+        "B19"
       ]
     }
   ],

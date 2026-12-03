@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Build Part 2 ("Your Own Voice") step-1 deliverables from data.py, and run the house-rule checks.
+"""Build Part 2 ("Your Own Voice") story deliverables from data.py, and run the checks.
 
 Writes (never hand-edit them):
-    series/dont-open-the-door/ep02/beats.json      (same schema as ep01/beats.json, plus extra fields)
+    series/dont-open-the-door/ep02/beats.json      (ep01/beats.json's schema, plus extra fields)
     series/dont-open-the-door/ep02/BEAT_SHEET.md
     series/dont-open-the-door/ep02/SCRIPT.md
     series/dont-open-the-door/ep02/narration.txt
 
 Usage: python3 series/dont-open-the-door/ep02/src/build.py [--check]   (--check: report only, write nothing)
-Exit code 1 if any hard build check (production/VIDEO_RULES.md, Part S) fails.
+Exit code 1 if any hard check fails.
+
+The checks follow the creator's direction from Part 2 on (production/VIDEO_RULES.md, "MY DIRECTION FROM PART 2 ON"):
+one story line, about 14-20 beats, the narrator at about 2.5-2.9 words per second with no beat over 3.0, a runtime up
+to about 75 s, and one voice, one speed and one level per character with no whispers. That direction replaces A1's
+runtime, word-count, pace, beat-count and cut-rate numbers, A2's word counts and every whisper, pitch or per-line
+speed rule. The house checks that still make sense (hook, CTA, freeze, shot count, no digits) are kept.
 """
 import json
 import re
@@ -19,22 +25,32 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import data as D  # noqa: E402
 
-try:
-    import voices as V  # noqa: E402
-    D_VOICE_NAME = {k: v[0] for k, v in V.VOICES.items()}
-except ImportError:
-    D_VOICE_NAME = {}
-
 EP = HERE.parent
+STATUS_LINE = "Status: story v2 (rewrite after the creator's notes), awaiting approval."
 
 NUM_WORDS = {250: "two hundred fifty", 500: "five hundred", 1000: "one thousand", 2500: "twenty-five hundred"}
 NEXT_PART = {2: "two", 3: "three", 4: "four", 5: "five"}
 SPEAKER_LABEL = {
-    "NARRATOR": "NARRATOR (Milo, V.O.)", "BRODY": "BRODY",
-    "DOOR-MILO": "DOOR-MILO (the Late Guest in Milo's voice, behind the closet's back wall)",
-    "INSIDE-MILO": "INSIDE-MILO (the Late Guest in Milo's voice, in the closet right behind him)",
-    "PHONE-MOM": "PHONE-MOM (Mom, real, on speaker)", None: "(no voice)",
+    "NARRATOR": "NARRATOR (Milo, V.O.)",
+    "BRODY": "BRODY",
+    "GUEST-MILO": "GUEST-MILO (the Late Guest in Milo's exact voice)",
+    "GUEST-BRODY": "GUEST-BRODY (the Late Guest in Brody's exact voice)",
 }
+READ_WHO = {"NARRATOR": "MILO (V.O.)", "BRODY": "BRODY", "GUEST-MILO": "MILO'S VOICE", "GUEST-BRODY": "BRODY'S VOICE"}
+CAST = {v["voice"]: v for v in D.VOICE_CAST}
+FORBIDDEN = ["roblox", "lego", "minifigure", "minecraft"]  # VIDEO_RULES A9: never on screen, in prompts or upload text
+PER_LINE_VOICE_KEYS = ["speed", "pitch", "rate", "whisper_amount", "emotion_tag", "style"]  # not allowed on a beat
+
+# ---- story-level numbers (the creator's direction)
+MAX_RUNTIME = 75.0
+BEATS_RANGE = (14, 20)
+NARR_AVG_RANGE = (2.5, 2.9)
+NARR_BEAT_MAX = 3.0
+SENTENCE_MAX_WORDS = 9
+SETUPS_RANGE = (12, 16)
+HOOK_FIRST_WORD_MAX = 1.0
+HOOK_DONE_MAX = 4.5
+FREEZE_MIN = 4.5
 
 
 def words_of(text):
@@ -43,6 +59,11 @@ def words_of(text):
 
 def sentences_of(text):
     return [s for s in re.split(r"(?<=[.?!])\s+", text.strip()) if s]
+
+
+def first_word(text):
+    w = words_of(text)
+    return re.sub(r"[^a-z']", "", w[0].lower()) if w else ""
 
 
 def tc(t):
@@ -55,20 +76,38 @@ def pct(t, total):
 
 
 # ---------------------------------------------------------------- timeline
-# Step 2 (audio first) writes audio/timing.json from the rendered lines (tools/animatic/voice_lines.py): the beats
-# then take their measured lengths; data.py's dur stays as the approved target.
+# Step 2 (audio first) writes audio/timing.json from the rendered lines. It is used only if it was made for this story
+# version and has the same beats; otherwise the pre-measured lengths in data.py stand (each sentence rendered with
+# Kokoro at its voice's one fixed speed, D.GAP seconds apart, plus the scripted lead and tail).
 TIMING_F = EP / "audio" / "timing.json"
-TIMING = json.loads(TIMING_F.read_text())["beats"] if TIMING_F.exists() else None
-if TIMING is not None and len(TIMING) != len(D.BEATS):
-    print(f"!! audio/timing.json has {len(TIMING)} beats, data.py {len(D.BEATS)}: ignoring it (re-run voice_lines.py)")
-    TIMING = None
+TIMING = None
+timing_note = "no audio/timing.json yet"
+if TIMING_F.exists():
+    tj = json.loads(TIMING_F.read_text())
+    tv = tj.get("story_version", 1)
+    if tv != D.STORY_VERSION:
+        timing_note = (f"audio/timing.json is from story v{tv} ({len(tj.get('beats', {}))} beats): ignored; step 2 "
+                       f"re-renders and re-measures for v{D.STORY_VERSION}")
+    elif len(tj.get("beats", {})) != len(D.BEATS):
+        timing_note = f"audio/timing.json has {len(tj['beats'])} beats, data.py {len(D.BEATS)}: ignored"
+    else:
+        TIMING = tj["beats"]
+        timing_note = "times measured from the rendered lines (audio/timing.json)"
 MEASURED = TIMING is not None
+print("timing:", timing_note)
+
 beats = []
 t = 0.0
 tt = 0.0
-for i, b in enumerate(D.BEATS, 1):
-    b = dict(b)
+for i, src in enumerate(D.BEATS, 1):
+    b = dict(src)
     b["id"] = f"B{i:02d}"
+    b.setdefault("freeze", False)
+    b.setdefault("extra_cuts", 0)
+    b.setdefault("hold", 0.0)
+    b.setdefault("laugh", False)
+    b.setdefault("source", None)
+    b.setdefault("peak_at", None)
     b["target_dur"] = b["dur"]
     b["target_start"] = round(tt, 2)
     tt += b["dur"]
@@ -78,20 +117,30 @@ for i, b in enumerate(D.BEATS, 1):
     b["start"] = round(t, 2)
     t += b["dur"]
     b["end"] = round(t, 2)
+    b["sentences"] = sentences_of(b["narration"])
     b["words"] = len(words_of(b["narration"]))
     b["wps"] = b["words"] / b["dur"] if b["words"] else 0.0
-    b.setdefault("whisper", False)
-    b.setdefault("freeze", False)
-    b.setdefault("sync", None)
-    b.setdefault("extra_cuts", 0)
+    b["talk"] = b["dur"] - b["hold"]                     # the beat minus its scripted holds
+    b["wps_talk"] = b["words"] / b["talk"] if b["words"] else 0.0
+    # sentence start times inside the beat (pre-measured layout: lead, clip, GAP, clip, ..., tail)
+    s_t, starts = b["start"] + b.get("lead", 0.0), []
+    for c in b.get("clips", []):
+        starts.append(round(s_t, 2))
+        s_t += c + D.GAP
+    b["sentence_starts"] = starts
+    b["first_word_t"] = starts[0] if starts else b["start"]
+    b["premeasured"] = round(b.get("lead", 0.0) + sum(b.get("clips", [])) + D.GAP * max(0, len(b.get("clips", [])) - 1)
+                             + b.get("tail", 0.0), 2)
     beats.append(b)
 TOTAL = round(t, 2)
 BY_ID = {b["id"]: b for b in beats}
 spoken = [b for b in beats if b["voice"]]
+narr = [b for b in spoken if b["voice"] == "NARRATOR"]
 cta = beats[-1]
+hook_beats = [b for b in beats if b["part"] in ("HOOK", "HOOK 2")]
 
 # ---------------------------------------------------------------- checks
-hard, soft = [], []
+hard, soft, info = [], [], []
 
 
 def check(lst, ok, name, detail):
@@ -103,156 +152,221 @@ by_voice = {}
 for b in spoken:
     by_voice[b["voice"]] = by_voice.get(b["voice"], 0) + b["words"]
 freeze_len = sum(b["dur"] for b in beats if b["freeze"])
-hook = beats[0]
 goal_words = NUM_WORDS.get(D.LIKE_GOAL, str(D.LIKE_GOAL))
 next_part = NEXT_PART[D.EPISODE + 1]
+narr_words = sum(b["words"] for b in narr)
+narr_avg_talk = narr_words / sum(b["talk"] for b in narr)
+narr_avg_beat = narr_words / sum(b["dur"] for b in narr)
 
-# Part S: the build fails if any of these is true
-check(hard, 50.0 <= TOTAL <= 60.0, "Runtime 50.0-60.0 s", f"{TOTAL:.2f} s")
-check(hard, 150 <= words_total <= 180, "150-180 spoken words", f"{words_total}")
-bad = [f"{b['id']} {b['wps']:.2f}" for b in spoken if b is not cta and not (2.8 <= b["wps"] <= 3.7)]
-check(hard, not bad, "Every spoken beat but the CTA at 2.8-3.7 w/s", ", ".join(bad) or "all in range")
+# ---- the creator's direction (hard)
+check(hard, TOTAL <= MAX_RUNTIME, f"Runtime up to about 75 s (<= {MAX_RUNTIME:.1f} s)", f"{TOTAL:.2f} s")
+check(hard, BEATS_RANGE[0] <= len(beats) <= BEATS_RANGE[1], f"{BEATS_RANGE[0]}-{BEATS_RANGE[1]} beats",
+      f"{len(beats)} beats")
+bad = [f"{b['id']} {b['wps']:.2f}" for b in narr if b["wps"] > NARR_BEAT_MAX]
+mx = max(narr, key=lambda b: b["wps"])
+check(hard, not bad, f"No narrator beat over {NARR_BEAT_MAX:.1f} w/s (words / beat length)",
+      ", ".join(bad) or f"max {mx['wps']:.2f} ({mx['id']})")
+check(hard, NARR_AVG_RANGE[0] <= narr_avg_talk <= NARR_AVG_RANGE[1],
+      f"Narrator average {NARR_AVG_RANGE[0]}-{NARR_AVG_RANGE[1]} w/s, scripted holds NOT counted as talk time",
+      f"{narr_avg_talk:.2f} w/s ({narr_avg_beat:.2f} with the holds counted)")
+long_s = [f"{b['id']}: '{s}' ({len(words_of(s))} w)" for b in spoken for s in b["sentences"]
+          if len(words_of(s)) > SENTENCE_MAX_WORDS]
+n_sent = sum(len(b["sentences"]) for b in spoken)
+check(hard, not long_s, f"Short sentences: every sentence <= {SENTENCE_MAX_WORDS} words",
+      ", ".join(long_s) or f"all {n_sent} sentences, longest "
+      f"{max(len(words_of(s)) for b in spoken for s in b['sentences'])} words")
+not_false = [b["id"] for b in beats if b.get("whisper", None) is not False]
+check(hard, not not_false, "whisper=False on every beat (no whispered lines)",
+      ", ".join(not_false) or f"all {len(beats)} beats False")
+cast_bad = []
+for b in spoken:
+    if b["voice"] not in CAST:
+        cast_bad.append(f"{b['id']}: {b['voice']} is not in VOICE_CAST")
+    extra = [k for k in PER_LINE_VOICE_KEYS if k in D.BEATS[int(b["id"][1:]) - 1]]
+    if extra:
+        cast_bad.append(f"{b['id']}: per-line voice setting {extra}")
+for v in D.VOICE_CAST:
+    if not isinstance(v.get("speed"), (int, float)) or not isinstance(v.get("kokoro"), str) or "," in v["kokoro"]:
+        cast_bad.append(f"{v['voice']}: needs exactly one Kokoro voice and one numeric speed")
+check(hard, not cast_bad, "One voice, one speed, one level per speaker (set once in VOICE_CAST, never per line)",
+      "; ".join(cast_bad) or ", ".join(f"{v['voice']} {v['kokoro']} x{v['speed']:.2f}" for v in D.VOICE_CAST))
+copy_bad = []
+for v in D.VOICE_CAST:
+    if v.get("copies"):
+        o = CAST.get(v["copies"])
+        if not o or o["kokoro"] != v["kokoro"] or o["speed"] != v["speed"]:
+            copy_bad.append(f"{v['voice']} != {v['copies']}")
+        elif v["fx"] != ("wall muffle" if o["fx"] == "none" else f"{o['fx']} + wall muffle"):
+            copy_bad.append(f"{v['voice']} fx '{v['fx']}' is not {v['copies']}'s chain + wall muffle")
+        if "muffle" not in v["mix"].lower():
+            copy_bad.append(f"{v['voice']}: the wall muffle is not in its mix")
+copies = [v for v in D.VOICE_CAST if v.get("copies")]
+check(hard, not copy_bad, "Copies use the copied person's exact voice, speed and chain (+ only the wall muffle)",
+      "; ".join(copy_bad) or ", ".join(f"{v['voice']} = {v['copies']} + muffle" for v in copies))
 digits = [b["id"] for b in beats if re.search(r"\d", b["narration"])]
 check(hard, not digits, "No digits in the narration", ", ".join(digits) or "none")
-check(hard, hook["dur"] <= 1.5 and hook["words"] <= 8, "Hook <= 1.5 s and <= 8 words",
-      f"{hook['dur']:.2f} s, {hook['words']} words")
-check(hard, goal_words in cta["narration"].lower() and f"part {next_part}" in cta["narration"].lower(),
-      "Last beat names the like goal and the next part", cta["narration"])
-check(hard, freeze_len >= 4.5, "Freeze >= 4.5 s", f"{freeze_len:.2f} s")
+hook_done = hook_beats[-1]["end"] if hook_beats else 0.0
+check(hard, beats[0]["first_word_t"] <= HOOK_FIRST_WORD_MAX and hook_done <= HOOK_DONE_MAX,
+      f"Hook: first words by {HOOK_FIRST_WORD_MAX:.1f} s, hook done by {HOOK_DONE_MAX:.1f} s",
+      f"first words at {beats[0]['first_word_t']:.2f} s ({beats[0]['voice']}), hook done at {hook_done:.2f} s")
+check(hard, goal_words in cta["narration"].lower() and f"part {next_part}" in cta["narration"].lower()
+      and cta["freeze"], "The last beat is the freeze and names the like goal and the next part", cta["narration"])
+check(hard, D.CTA_ALTERNATES[0][1] == cta["narration"], "CTA_ALTERNATES[0] equals the CTA line",
+      D.CTA_ALTERNATES[0][0])
+check(hard, freeze_len >= FREEZE_MIN, f"Freeze >= {FREEZE_MIN} s", f"{freeze_len:.2f} s")
 n_shots = len(D.SHOT_PLAN)
-check(hard, 12 <= n_shots <= 20, "12-20 main shots, <= 2 inserts (0.4-1.0 s clips)",
-      f"{n_shots} main shots, 0 short inserts (tentative)")
+plan_ids = [s for s, _ in D.SHOT_PLAN]
+used = {s for b in beats for s in b["shots"]}
+shot_bad = sorted(used - set(plan_ids)) + [f"{s} unused" for s in plan_ids if s not in used]
+check(hard, SETUPS_RANGE[0] <= n_shots <= SETUPS_RANGE[1] and not shot_bad,
+      f"{SETUPS_RANGE[0]}-{SETUPS_RANGE[1]} camera setups, every one used, none missing",
+      f"{n_shots} setups" + (f"; {', '.join(shot_bad)}" if shot_bad else ""))
+refs = sorted({r for n in D.LOGIC_NOTES for r in re.findall(r"\bB\d{2}\b", n)})
+missing = [r for r in refs if r not in BY_ID]
+unref = [n[:40] for n in D.LOGIC_NOTES if not re.search(r"\bB\d{2}\b", n)]
+check(hard, not missing and not unref, "Every cause -> effect link names the beat(s) that show it, and they exist",
+      (f"missing {missing}; " if missing else "") + (f"no beat named: {unref}" if unref else "")
+      or f"{len(D.LOGIC_NOTES)} links, {len(refs)} beats referenced")
+stamp_txt = f"RULE {D.RULE_NO}: BROKEN"
+stamps = [b for b in beats if stamp_txt in b["onscreen"]]
+check(hard, len(stamps) == 1, f"One '{stamp_txt}' stamp", f"{stamps[0]['id']} at {tc(stamps[0]['start'])}"
+      if stamps else "none")
+mism = [f"{b['id']} data {b['target_dur']:.2f} vs layout {b['premeasured']:.2f}" for b in beats
+        if abs(b["premeasured"] - b["target_dur"]) > 0.011]
+mism += [f"{b['id']} {len(b['sentences'])} sentences vs {len(b.get('clips', []))} clips" for b in spoken
+         if len(b["sentences"]) != len(b.get("clips", []))]
+check(hard, not mism, f"Beat lengths add up (lead + clips + {D.GAP} s gaps + tail; one clip per sentence)",
+      "; ".join(mism) or "all beats")
 
-# Part A: soft targets (reported, do not fail the build)
-check(soft, 56.0 <= TOTAL <= 59.0, "A1 target runtime 56-59 s", f"{TOTAL:.2f} s")
-long_ = [f"{b['id']} {b['dur']:.2f} s/{b['words']} w" for b in spoken
-         if b is not cta and not (1.1 <= b["dur"] <= 2.7 and b["words"] <= 9)]
-check(soft, not long_, "A1 spoken beats 1.1-2.7 s and <= 9 words (CTA excepted)", ", ".join(long_) or "all in range")
-long_s = [f"{b['id']}: {s}" for b in spoken if b is not cta for s in sentences_of(b["narration"]) if len(words_of(s)) > 9]
-check(soft, not long_s, "A1 sentences <= 9 words", ", ".join(long_s) or "all in range")
-check(soft, 4.0 <= cta["dur"] <= 4.5 and 10 <= cta["words"] <= 13, "A1 CTA 4.0-4.5 s with 10-13 words",
-      f"{cta['dur']:.2f} s, {cta['words']} words")
-n_sound = len([b for b in beats if not b["voice"]])
-check(soft, 27 <= len(beats) <= 33, "A1 about 30 beats (about 26 spoken, 4 sound-only)",
-      f"{len(beats)} beats: {len(spoken)} spoken, {n_sound} sound-only")
-sound_total = sum(b["dur"] for b in beats if not b["voice"])
-check(soft, sound_total <= 5.7, "Sound-only time (TEST 2.0 + TURN 1.2 + CLIFF 1.5-2.0 + FREEZE 0.5)",
-      f"{sound_total:.2f} s")
 
-# cuts: a new segment whenever the shot changes or the camera note says punch-in
+def all_strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from all_strings(v)
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            yield from all_strings(v)
+
+
+hits = sorted({w for name in dir(D) if name.isupper() for s in all_strings(getattr(D, name))
+               for w in FORBIDDEN if w in s.lower()})
+check(hard, not hits, "No forbidden platform or brand words (A9)", ", ".join(hits) or "none")
+
+# ---- targets (soft: reported, do not fail the build)
+odd = [f"{b['id']} {b['dur']:.2f} s" for b in narr if b["part"] not in ("HOOK", "HOOK 2") and not b["freeze"]
+       and not (3.0 <= b["dur"] <= 6.0)]
+check(soft, not odd, "Narrator beats about 3-6 s (hook and freeze excepted)", ", ".join(odd) or "all in range")
+brody = [b for b in spoken if b["voice"] == "BRODY"]
+bros = [b for b in brody if len(re.findall(r"\bbro\b", b["narration"].lower())) > 1]
+check(soft, 2 <= len(brody) <= 4 and not bros, "Brody: 2-4 lines, at most one 'bro' each",
+      ", ".join(f"{b['id']} {b['words']} w" for b in brody))
+ell = sum(b["narration"].count("...") for b in beats)
+check(soft, ell <= 3, "At most 3 '...' pauses", f"{ell}")
+sent_rows = [(st, s, b["id"]) for b in spoken for st, s in zip(b["sentence_starts"], b["sentences"])]
+same = [f"{a[2]}/{c[2]} '{first_word(a[1])}'" for a, c in zip(sent_rows, sent_rows[1:])
+        if c[0] - a[0] <= 3.0 and first_word(a[1]) == first_word(c[1])]
+check(soft, not same, "No two sentences within 3 s start with the same word", ", ".join(same) or "none")
+laughs = [b for b in beats if b["laugh"]]
+check(soft, 2 <= len(laughs) <= 4 and laughs and laughs[0]["start"] <= 30.0, "2-4 laughs, the first by 30 s",
+      ", ".join(f"{b['id']} {tc(b['start'])}" for b in laughs))
+peak = [b for b in beats if b["peak_at"] is not None]
+peak_t = peak[0]["start"] + peak[0]["peak_at"] if peak else 0.0
+check(soft, bool(peak) and 80 <= pct(peak_t, TOTAL) <= 90, "Scare peak (the loudest hit) at 80-90%",
+      f"{peak[0]['id']} late third knock at {peak_t:.2f} s = {pct(peak_t, TOTAL):.1f}%" if peak else "none")
+fr = next(b for b in beats if b["freeze"])
+check(soft, 92 <= pct(fr["start"], TOTAL) <= 95, "Freeze at 92-95%", f"{fr['start']:.2f} s = "
+      f"{pct(fr['start'], TOTAL):.1f}%")
+check(soft, 10 <= cta["words"] <= 13 and 4.0 <= cta["dur"] <= 5.0, "CTA 10-13 words over a 4.0-5.0 s freeze beat",
+      f"{cta['words']} words, {cta['dur']:.2f} s")
+nosrc = [b["id"] for b in spoken if CAST.get(b["voice"], {}).get("copies") and not b["source"]]
+check(soft, not nosrc, "Every copy line says where it comes from (the muffle's direction)",
+      ", ".join(nosrc) or ", ".join(f"{b['id']}: {b['source']}" for b in spoken if b["source"]))
+scares = [b for b in beats if b["part"] in ("TURN", "RULE BROKEN", "CLIFFHANGER") and b["hold"] > 0]
+check(soft, len(scares) >= 3, "A hold or a silence after each scare (TURN onward)",
+      ", ".join(f"{b['id']} {b['hold']:.2f} s" for b in beats if b["hold"] > 0))
+
+# ---- information (no pass/fail)
 cuts = 0
 prev = None
 for b in beats:
     if b["freeze"]:
         continue
-    key = (b["shots"][0], "punch-in" in b["camera"])
-    if key != prev:
-        cuts += 1
+    for j, s in enumerate(b["shots"]):
+        key = (s, j == 0 and "punch-in" in b["camera"])
+        if key != prev:
+            cuts += 1
+        prev = key
     cuts += b["extra_cuts"]
-    prev = key
-check(soft, 22 <= cuts <= 26, "A1 about 22-26 cuts", f"{cuts}")
-
+check(info, True, "Cuts (timeline segments, freeze excluded)", f"{cuts} cuts, one every {TOTAL / cuts:.1f} s on average")
+check(info, True, "Narrator pace per beat (words / beat length; with the holds taken out)",
+      ", ".join(f"{b['id']} {b['wps']:.2f}" + (f" ({b['wps_talk']:.2f})" if b["hold"] else "") for b in narr))
 shares = {v: 100.0 * n / words_total for v, n in by_voice.items()}
-check(soft, True, "A1 word shares (narrator ~75% minus the adult's <= 8%, friend ~13%, threat ~10%)",
-      ", ".join(f"{v} {n} ({shares[v]:.1f}%)" for v, n in by_voice.items()))
-adult_share = shares.get("PHONE-MOM", 0.0)
-check(soft, adult_share <= 8.0, "A1 a speaking adult takes at most 8% of the words", f"PHONE-MOM {adult_share:.1f}%")
+check(info, True, "Words per voice", ", ".join(f"{v['voice']} {by_voice.get(v['voice'], 0)} "
+                                               f"({shares.get(v['voice'], 0):.0f}%)" for v in D.VOICE_CAST))
+hold_total = sum(b["hold"] for b in beats)
+check(info, True, "Scripted holds (no voice; a picture or sound event)", f"{hold_total:.2f} s in "
+      f"{sum(1 for b in beats if b['hold'])} beats")
+last_laugh = laughs[-1] if laughs else None
+if last_laugh:
+    check(info, True, "Last laugh (A7 guide 69-72%)", f"{last_laugh['id']} ends at {pct(last_laugh['end'], TOTAL):.1f}%")
+check(info, True, "Timing basis", timing_note)
 
-ell = sum(b["narration"].count("...") for b in beats)
-check(soft, ell <= 3, "A4 at most 3 '...' pauses", f"{ell}")
-same = []
-for a, b in zip(spoken, spoken[1:]):
-    if b["start"] - a["start"] <= 3.0 and words_of(a["narration"])[0].lower() == words_of(b["narration"])[0].lower():
-        same.append(f"{a['id']}/{b['id']}")
-check(soft, not same, "A4 no two lines within ~3 s start with the same word", ", ".join(same) or "none")
-wh = [b for b in beats if b["whisper"] and b["voice"] == "NARRATOR"]
-check(soft, 4 <= len(wh) <= 5 and all(b["start"] >= TOTAL / 2 for b in wh), "A4 4-5 whispered narrator lines, second half",
-      ", ".join(b["id"] for b in wh))
-brody = [b for b in spoken if b["voice"] == "BRODY"]
-check(soft, 3 <= len(brody) <= 4 and all(5 <= b["words"] <= 6 for b in brody)
-      and all(b["narration"].lower().count("bro") - b["narration"].lower().count("brody") <= 1 for b in brody),
-      "A5 friend: 3-4 lines of 5-6 words, at most one 'bro' each", ", ".join(f"{b['id']} {b['words']} w" for b in brody))
-threat = [b for b in spoken if b["voice"] in ("DOOR-MILO", "INSIDE-MILO")]
-check(soft, all(5 <= b["words"] <= 7 and 2.8 <= b["wps"] <= 3.05 for b in threat),
-      "A6 threat lines 5-7 words at about 2.9-3.0 w/s (the slowest voice)",
-      ", ".join(f"{b['id']} {b['words']} w {b['wps']:.2f}" for b in threat))
-
-# A2 beat map checkpoints
-first = {}
-for b in beats:
-    first.setdefault(b["part"], b)
-reveal = next(b for b in beats if b["part"] == "CLIFFHANGER" and b["voice"] == "NARRATOR")
-peak_beat = next(b for b in beats if b["part"] == "CLIFFHANGER" and not b["voice"])
-peak_t = peak_beat["start"] + 2.65
-last_laugh = [b for b in beats if b["part"] == "TURN" and b["voice"] == "BRODY"][-1]
-freeze = next(b for b in beats if b["freeze"])
-stamp = next(b for b in beats if "BROKEN" in b["onscreen"] and "stamp" in b["onscreen"].lower())
-checkpoints = [
-    ("HOOK ends (0-2.5%)", hook["end"], 0, 2.6),
-    ("HOOK 2 ends (to about 5.5%)", first["HOOK 2"]["end"], 4.5, 6.5),
-    ("SETUP + RULE ends (to about 17%)", first["FRIEND + PLAN"]["start"], 15, 19),
-    ("FRIEND + PLAN ends (17-25%)", first["TEST"]["start"], 23, 27),
-    ("TEST starts (25-34%)", first["TEST"]["start"], 24, 34),
-    ("RULE BROKEN stamp (verdict beat)", stamp["start"], 30, 38),
-    ("ESCALATION (34-62%)", first["ESCALATION"]["start"], 32, 38),
-    ("TURN starts (62-72%)", first["TURN"]["start"], 60, 66),
-    ("Last laugh ends (69-72%)", last_laugh["end"], 68, 73),
-    ("CLIFFHANGER starts (about 72%)", first["CLIFFHANGER"]["start"], 70, 74),
-    ("Reveal word, all sound cut dead (about 83%)", reveal["end"], 79, 85),
-    ("Scare peak, the loudest hit (about 85%)", peak_t, 83, 87),
-    ("FREEZE (about 92%)", freeze["start"], 90, 94),
-]
-cp_rows = []
-for name, tt, lo, hi in checkpoints:
-    p = pct(tt, TOTAL)
-    ok = lo <= p <= hi
-    cp_rows.append((ok, name, f"{tt:.2f} s = {p:.1f}%"))
-check(soft, cta["end"] - cta["start"] >= 4.0, "CTA over the last 4.0-4.5 s", f"{cta['dur']:.2f} s")
 
 # ---------------------------------------------------------------- outputs
+def esc(x):
+    return str(x).replace("|", "\\|").replace("\n", " ")
+
+
 def voice_tag(b):
     if not b["voice"]:
         return "NO VOICE."
-    tag = f"VOICE: {b['voice']}"
-    if b["sync"]:
-        tag += f" + {b['sync']} (sync layer)"
-    return tag + ("" if b["voice"] != "NARRATOR" else " (Milo)") + "."
+    v = CAST[b["voice"]]
+    tag = f"VOICE: {b['voice']} ({v['kokoro']} x{v['speed']:.2f}"
+    if v.get("copies"):
+        tag += f", {v['copies']}'s exact chain + wall muffle, {b['source']}"
+    return tag + ")."
 
 
 out = {
-    "series": D.SERIES, "episode": D.EPISODE, "title": D.TITLE, "like_goal": D.LIKE_GOAL, "target_wps": 3.3,
-    "status": ("step 2: story approved; times measured from the rendered voice lines" if MEASURED
-               else "step 1: story draft, waiting for approval; times are targets until step 2"),
+    "series": D.SERIES, "episode": D.EPISODE, "title": D.TITLE, "story_version": D.STORY_VERSION,
+    "like_goal": D.LIKE_GOAL, "target_wps": 2.7, "target_wps_range": list(NARR_AVG_RANGE),
+    "status": ("story v2 approved; times measured from the rendered voice lines" if MEASURED else
+               "story v2 (rewrite after the creator's notes), awaiting approval; times pre-measured from local Kokoro "
+               "test renders, re-measured at step 2"),
+    "gap_between_sentences": D.GAP,
+    "voices": {v["voice"]: {"kokoro": v["kokoro"], "speed": v["speed"], "fx": v["fx"], "copies": v["copies"]}
+               for v in D.VOICE_CAST},
     "beats": [{
         "id": b["id"], "start": b["start"], "end": b["end"], "narration": b["narration"], "shots": b["shots"],
         "sfx": (voice_tag(b) + " " + b["sfx"]).strip(), "music": b["music"],
         "onscreen_text": (b["onscreen"] + " Captions: " + b["captions"]).strip(), "emphasis": b["emphasis"],
-        "voice": b["voice"], "sync_voice": b["sync"], "part": b["part"], "whisper": b["whisper"], "freeze": b["freeze"],
+        "voice": b["voice"], "sync_voice": None, "part": b["part"], "whisper": b["whisper"], "freeze": b["freeze"],
         "emotion": b["emotion"], "action": b["action"], "location": b["location"], "camera": b["camera"],
         "captions": b["captions"], "target_dur": b["target_dur"], "target_start": b["target_start"],
-        "audio": b["audio"],
+        "audio": b["audio"], "source": b["source"], "hold": b["hold"], "lead": b.get("lead", 0.0),
+        "tail": b.get("tail", 0.0), "clips": b.get("clips", []), "sentences": b["sentences"],
+        "sentence_starts": b["sentence_starts"], "words": b["words"], "wps": round(b["wps"], 2),
+        "laugh": b["laugh"], "peak_at": b["peak_at"],
     } for b in beats],
     "shots": [{"id": s, "setup": d, "beats": [b["id"] for b in beats if s in b["shots"]]} for s, d in D.SHOT_PLAN],
     "references": [],
 }
 
-
-def esc(x):
-    return str(x).replace("|", "\\|").replace("\n", " ")
-
-
+# ---- BEAT_SHEET.md
 bs = [
-    f"# Part {D.EPISODE} beat sheet: \"{D.TITLE}\" "
-    + ("(STEP 2: story approved, times measured from the voices)" if MEASURED else "(STEP 1 DRAFT, waiting for approval)"),
+    f"# Part {D.EPISODE} beat sheet: \"{D.TITLE}\" (story v{D.STORY_VERSION}, "
+    + ("approved; times measured from the voices)" if MEASURED else "awaiting approval)"),
     "",
     f"Generated from `ep02/src/data.py` by `ep02/src/build.py`; never edit by hand. Rule {D.RULE_NO}: "
-    f"\"{D.RULE_TEXT}\" Story clock: {D.CLOCK}.",
+    f"\"{D.RULE_TEXT}\" Story clock: {D.CLOCK}",
     "",
-    ("Story approved: the lines, their order, the speakers, the actions and the locations are locked. The Start-End times "
-     "and Audio durations below come from the rendered, cleaned voice lines (tools/animatic/voice_lines.py, "
-     "audio/timing.json); from here on the audio sets every cut. V.O. = heard, not on screen." if MEASURED else
-     "After approval, the lines, their order, the speakers, the actions and the locations are locked. The Start-End times "
-     "and Audio durations below are TARGETS until step 2 renders and measures every line. V.O. = heard, not on screen."),
+    ("Times are measured from the rendered, cleaned voice lines (audio/timing.json)." if MEASURED else
+     f"Times are pre-measured: every sentence was rendered locally with Kokoro at its voice's one fixed speed, placed "
+     f"as its own clip with {D.GAP} s between sentences, plus the scripted lead, tail and holds. Step 2 renders the real "
+     f"lines and re-measures. V.O. = heard, not on screen. One voice, one speed and one level per character; no "
+     f"whispers."),
     "",
     "| Beat # | Start-End | Speaker | Exact line | Emotion + its visible body cue | On-screen action | Location | "
     "Camera shot | SFX (or \"none\") | Music mood | Captions plan | Audio duration |",
@@ -260,24 +374,26 @@ bs = [
 ]
 for b in beats:
     line = f"\"{b['narration']}\"" if b["narration"] else "none (sound-only)"
-    spk = SPEAKER_LABEL[b["voice"]] + (f" + {b['sync']} sync" if b["sync"] else "") + (", whispered" if b["whisper"] else "")
+    spk = SPEAKER_LABEL[b["voice"]] + (f", {b['source']}" if b["source"] else "")
+    v = CAST[b["voice"]]
     a_ = b["audio"]
-    if a_ and b["voice"]:
-        aud = (f"{a_['clip']:.2f} s measured ({D_VOICE_NAME.get(b['voice'], '')} x{a_['speed']:.2f}"
-               + (f", whisper {a_['whisper']:.2f}" if a_.get("whisper") else "") + f") in a {b['dur']:.2f} s beat "
-               f"({b['wps']:.2f} w/s; target {b['target_dur']:.2f} s"
-               + (f", moved {b['start'] - b['target_start']:+.2f} s" if abs(b['start'] - b['target_start']) >= 0.005 else "")
-               + ")")
-    elif a_:
-        aud = f"no voice; {b['dur']:.2f} s (target {b['target_dur']:.2f} s)"
+    if a_:
+        aud = f"{a_.get('clip', 0):.2f} s measured in a {b['dur']:.2f} s beat ({b['wps']:.2f} w/s)"
     else:
-        aud = (f"target {b['dur']:.2f} s ({b['words']} w, {b['wps']:.2f} w/s); measured at step 2" if b["voice"]
-               else "no voice")
+        aud = (f"{b['dur']:.2f} s beat = lead {b.get('lead', 0):.2f} + clips "
+               + " + ".join(f"{c:.2f}" for c in b.get("clips", []))
+               + (f" (+{D.GAP} s between)" if len(b.get("clips", [])) > 1 else "")
+               + f" + tail {b.get('tail', 0):.2f}; {v['kokoro']} x{v['speed']:.2f}"
+               + (", wall muffle" if v.get("copies") else "")
+               + f"; {b['words']} w, {b['wps']:.2f} w/s"
+               + (f"; hold {b['hold']:.2f} s" if b["hold"] else ""))
     bs.append("| " + " | ".join(esc(x) for x in [
         f"{b['id'][1:].lstrip('0')} ({b['part']})", f"{tc(b['start'])}-{tc(b['end'])}", spk, line, b["emotion"],
-        b["action"] + ("" if b["onscreen"] in ("", "(none)") else f" OVERLAYS: {b['onscreen']}"), b["location"], b["camera"], b["sfx"] or "none", b["music"], b["captions"], aud]) + " |")
+        b["action"] + ("" if b["onscreen"] in ("", "(none)") else f" OVERLAYS: {b['onscreen']}"), b["location"],
+        b["camera"], b["sfx"] or "none", b["music"], b["captions"], aud]) + " |")
 bs.append("")
 BEAT_SHEET = "\n".join(bs)
+
 
 # ---- SCRIPT.md
 def fmt_rows(rows):
@@ -287,102 +403,120 @@ def fmt_rows(rows):
 readthrough = []
 for b in beats:
     head = f"**{b['id']}** `{tc(b['start'])}` "
-    if b["voice"]:
-        who = {"NARRATOR": "MILO (V.O.)", "BRODY": "BRODY", "DOOR-MILO": "THE BACK WALL, in Milo's voice, muffled",
-               "INSIDE-MILO": "THE CLOSET, in Milo's voice, right behind him",
-               "PHONE-MOM": "MOM (on the phone)"}[b["voice"]]
-        if b["sync"]:
-            who += " + THE CLOSET, with her, in sync"
-        if b["whisper"]:
-            who += ", whispering"
-        body = f"{head}_{esc(b['action'])}_  \n**{who}:** {b['narration']}"
-    else:
-        body = f"{head}_{esc(b['action'])}_  \n**(SOUND ONLY)** {esc(b['sfx'])}"
+    who = READ_WHO[b["voice"]] + (f", {b['source']}" if b["source"] else "")
+    body = f"{head}_{esc(b['action'])}_  \n**{who}:** {b['narration']}"
     if b["onscreen"] not in ("", "(none)"):
         body += f"  \n*Overlays:* {esc(b['onscreen'])}"
     readthrough.append(body)
 
-voice_rows = "\n".join(f"| **{v['voice']}** | {esc(v['who'])} | {esc(v['plan'])} | {esc(v['mix'])} |"
-                       for v in D.VOICE_CAST)
+voice_rows = "\n".join(
+    f"| **{v['voice']}** | {esc(v['who'])} | {v['kokoro']} | {v['speed']:.2f} | {esc(v['fx'])} | {esc(v['plan'])} "
+    f"| {esc(v['mix'])} |" for v in D.VOICE_CAST)
 voice_lines = []
-for v in ["NARRATOR", "BRODY", "DOOR-MILO", "INSIDE-MILO", "PHONE-MOM"]:
-    bl = [b for b in spoken if b["voice"] == v]
-    voice_lines.append(f"**{v}** ({sum(b['words'] for b in bl)} words)\n")
+for v in D.VOICE_CAST:
+    bl = [b for b in spoken if b["voice"] == v["voice"]]
+    voice_lines.append(f"**{v['voice']}** ({sum(b['words'] for b in bl)} words, {len(bl)} "
+                       f"line{'s' if len(bl) != 1 else ''})\n")
     voice_lines += [f"- {b['id']} @ {tc(b['start'])} ({b['dur']:.2f} s): {b['narration']}" for b in bl]
     voice_lines.append("")
 plants = "\n".join(f"| {esc(a)} | {esc(b)} | {esc(c)} |" for a, b, c in D.PLANTS)
 cta_rows = "\n".join(f"| {g} | {line} | {card} |" for g, line, card in D.CTA_ALTERNATES)
-assert D.CTA_ALTERNATES[0][1] == cta["narration"], "CTA_ALTERNATES[0] must equal the CTA beat"
-
+notes_rows = "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in D.NOTES_RESPONSE)
+vq_rows = "\n".join(f"| {esc(q)} | {esc(a)} |" for q, a in D.VIEWER_QUESTIONS)
+shot_rows = "\n".join(f"| {s} | {', '.join(x['beats'])} | {esc(d)} |"
+                      for (s, d), x in zip(D.SHOT_PLAN, out["shots"]))
+stamp = stamps[0] if stamps else beats[0]
+nar_bar = ", ".join(f"{v['voice'].lower()} {by_voice.get(v['voice'], 0)}" for v in D.VOICE_CAST)
+broken_in = beats[beats.index(stamp) - 1]["id"]
+stamp_t = stamp["sentence_starts"][0] + stamp["clips"][0] - 0.35 if stamp.get("clips") else stamp["start"]
 
 S = []
 S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
-      ("**Status: story approved. Step 2 done: every time below is measured from the rendered voice lines.** "
-       "Next: step 3, the storyboard stills (look approval)." if MEASURED else
-       "**Status: STEP 1 draft, waiting for your story approval.** No audio or animation has been made for Part 2. "
-       "Times are targets until step 2 (audio first) measures the rendered lines."), "",
+      STATUS_LINE, "",
+      ("Every time below is measured from the rendered voice lines." if MEASURED else
+       "Nothing has been rendered for story v2. The voice renders, storyboard, clips and video in `ep02/audio`, "
+       "`storyboard`, `render`, `edit` and `final` belong to the rejected v1 and are stale. The times below are "
+       "pre-measured: each sentence rendered locally with Kokoro at its voice's one fixed speed, "
+       f"{D.GAP} s between sentences, plus the scripted silences. Step 2 renders the real lines and re-measures."), "",
       "| | |", "|---|---|",
       f"| **Series** | {D.SERIES} |",
-      f"| **Episode** | Part {D.EPISODE}, \"{D.TITLE}\" |",
-      f"| **Rule** | {D.RULE_NO}: \"{D.RULE_TEXT}\" (broken on screen, stamp at {tc(stamp['start'])}) |",
+      f"| **Episode** | Part {D.EPISODE}, \"{D.TITLE}\" (story v{D.STORY_VERSION}) |",
+      f"| **Rule** | {D.RULE_NO}: \"{D.RULE_TEXT}\" (broken on screen in {broken_in}; "
+      f"the stamp lands on 'voice' in {stamp['id']}, about {tc(stamp_t)}) |",
       f"| **Story clock** | {D.CLOCK} |",
-      f"| **Runtime (target)** | {TOTAL:.2f} s, one cut for YouTube Shorts and TikTok |",
-      f"| **Spoken words** | {words_total} (" + ", ".join(f"{v.lower()} {n}" for v, n in by_voice.items()) + ") |",
-      f"| **Pace** | {words_total / sum(b['dur'] for b in spoken):.2f} words/s across spoken beats; the closet's "
-      f"voice is the slowest |",
-      f"| **Sound-only beats** | {sound_total:.1f} s (the back-wall knocks, the ringing, the silence and phone knocks, "
-      f"the freeze stinger) |",
-      f"| **Beats / shots / cuts** | {len(beats)} beats, {n_shots} camera setups (tentative), {cuts} cuts |",
-      f"| **Like goal** | {D.LIKE_GOAL:,} likes, end card **{D.CTA_ALTERNATES[0][2]}** (set the real number from Part 1's "
-      f"first 48 hours) |",
+      f"| **Runtime** | {TOTAL:.2f} s, one cut for YouTube Shorts and TikTok |",
+      f"| **Spoken words** | {words_total} ({nar_bar}) |",
+      f"| **Narrator pace** | {narr_avg_beat:.2f} words/s across the narrator's beats ({narr_avg_talk:.2f} with the "
+      f"scripted holds taken out); slowest beat {min(narr, key=lambda b: b['wps'])['wps']:.2f}, fastest "
+      f"{mx['wps']:.2f} ({mx['id']}) |",
+      f"| **Voices** | " + "; ".join(f"{v['voice']} {v['kokoro']} x{v['speed']:.2f}" for v in D.VOICE_CAST)
+      + ". One speed and one level each, every line; no whispers, no pitch shifts |",
+      f"| **Beats / setups / cuts** | {len(beats)} beats, {n_shots} camera setups, {cuts} cuts |",
+      f"| **Like goal** | {D.LIKE_GOAL:,} likes, end card **{D.CTA_ALTERNATES[0][2]}** (set the real number from "
+      f"Part 1's first 48 hours) |",
       "| **Source of truth** | `ep02/src/data.py`, built by `ep02/src/build.py` into this file, BEAT_SHEET.md, "
       "beats.json and narration.txt |", "",
       "**The episode in one breath:** " + D.SUMMARY, "", "---", "",
+      "## What changed after your notes", "",
+      "| Your note on v1 | What v2 does |", "|---|---|", notes_rows, "", "---", "",
       "## 1. Read-through", "",
-      "Every line in order, with what we see. The full per-beat production columns are in `BEAT_SHEET.md`.", ""]
-S += ["\n\n".join(readthrough), "", "---", "",
-      "## 2. Voices", "",
-      "| Voice | Who | Plan (rendered at step 2) | Mix |", "|---|---|---|---|", voice_rows, "",
+      "Every line in order, with what we see. The full per-beat production columns are in `BEAT_SHEET.md`.", "",
+      "\n\n".join(readthrough), "", "---", "",
+      "## 2. How the dots connect", "",
+      "**In one line:** " + D.CHAIN_SHORT, "",
+      "Each link is said or shown on screen in the beat named:", ""]
+S += [f"{i}. {n}" for i, n in enumerate(D.LOGIC_NOTES, 1)]
+S += ["", "---", "",
+      "## 3. Questions a first-time viewer might ask", "",
+      "| Question | Where the episode answers it |", "|---|---|", vq_rows, "",
+      "**Checked against the bible's monster rules (section 6) and the do-not-copy list:**", ""]
+S += [f"- {c}" for c in D.CANON_CHECKS]
+S += ["", "---", "",
+      "## 4. Voices", "",
+      "One voice, one speed and one level per character, for every line. No whispering, no emotional delivery, no "
+      "pitch shifts and no per-line speed changes. A copy is the copied person's exact render; the only difference is "
+      "a light muffle because it comes through a wall or a door.", "",
+      "| Voice | Who | Kokoro voice | Speed | Effects | Plan (rendered at step 2) | Mix |",
+      "|---|---|---|---|---|---|---|", voice_rows, "",
       "**Lines per voice:**", ""] + voice_lines + [
       "---", "",
-      "## 3. Rules overlay (exact text, the same note as Part 1)", "",
-      "Tracked onto the blank fridge paper in B04-B05 (about 4.5 s, pause-bait), marker-handwriting font that gets shakier "
-      "down the page, signed \"- H.\" top-right. Red marker circle around rule 4.", "",
-      "```text", *D.RULES_OVERLAY, "```", "",
-      "Running overlays: corner clock (3:02 AM hook, 3:01 AM, flips to 3:02 AM on the knocks, 3:04 AM at the call), "
-      "top label 'DON'T OPEN THE DOOR - PART 2', corner tally 'RULES BROKEN: 1' becoming 2 at the stamp, name tag "
-      "'BRODY - SURVIVAL SKILLS: -1', corner pops 'NOPE.' and 'BRODY NO.', the call screen (made-up UI with Mom's contact "
-      "photo), the knock counter on the phone knocks, the CTA card.", "", "---", "",
-      "## 4. Plants, payoffs and comment bait", "",
+      "## 5. Overlays", "",
+      getattr(D, "RULES_OVERLAY_INTRO", "The rules overlay, exact text:"), "",
+      "```text", *D.RULES_OVERLAY, "```", ""] + [f"- {o}" for o in D.OVERLAYS] + [
+      "", "---", "",
+      "## 6. Plants, payoffs and comment bait", "",
       "| Plant | Where | What |", "|---|---|---|", plants, "",
       "**What the comments will argue about:**", ""] + [f"- {c}" for c in D.COMMENT_BAIT] + [
       "", "---", "",
-      "## 5. Logic check (the Late Guest's rules and the story clock)", ""] + [f"- {n}" for n in D.LOGIC_NOTES] + [
-      "", "---", "",
-      "## 6. Where this departs from the house beat map or the bible (please approve or veto)", ""] + [
+      "## 7. Where this departs from the house rules or the bible (please approve or veto)", ""] + [
       f"{i}. {d}" for i, d in enumerate(D.DEVIATIONS, 1)] + [
-      "", "**Proposed bible additions (applied to SERIES_BIBLE.md only after you approve):**", ""] + [
+      "", "---", "",
+      "## 8. Bible changes this story needs (applied to SERIES_BIBLE.md only after you approve)", "",
+      "Each change says what it does to Episodes 3-8.", ""] + [
       f"{i}. {d}" for i, d in enumerate(D.BIBLE_ADDITIONS, 1)] + [
       "", "---", "",
-      "## 7. Alternate CTA lines (same beat, same timing)", "",
+      "## 9. Alternate CTA lines (same beat, same timing)", "",
       "| Goal | Spoken CTA | End card |", "|---|---|---|", cta_rows, "", "---", "",
-      "## 8. Tentative shot plan (locked at step 3)", "",
-      "| Shot | Setup |", "|---|---|"] + [f"| {s} | {esc(d)} |" for s, d in D.SHOT_PLAN] + [
-      "", "---", "",
-      "## 9. Build checks", "",
-      "Hard checks (production/VIDEO_RULES.md, Part S; the build fails on any):", "",
+      "## 10. Shot plan (camera setups; locked at step 3)", "",
+      "| Setup | Beats | What it is |", "|---|---|---|", shot_rows, "", "---", "",
+      "## 11. Build checks", "",
+      "Hard checks (the creator's direction for Part 2 on, plus the house checks that still apply; the build fails on "
+      "any):", "",
       "| Result | Check | Value |", "|---|---|---|", fmt_rows(hard), "",
-      "Targets (Part A; reported, not fatal):", "",
+      "Targets (reported, not fatal):", "",
       "| Result | Check | Value |", "|---|---|---|", fmt_rows(soft), "",
-      "Beat-map checkpoints (A2, percent of runtime):", "",
-      "| Result | Checkpoint | Value |", "|---|---|---|", fmt_rows(cp_rows), ""]
+      "Numbers for reference:", "",
+      "| | Measure | Value |", "|---|---|---|",
+      "\n".join(f"| info | {esc(n)} | {esc(d)} |" for _, n, d in info), ""]
 SCRIPT = "\n".join(S)
+check(hard, STATUS_LINE in SCRIPT.splitlines(), "SCRIPT.md status line", STATUS_LINE)
 
 NARR = "\n".join(b["narration"] for b in spoken) + "\n"
 
 # ---------------------------------------------------------------- report + write
-print(f"Part {D.EPISODE} '{D.TITLE}': {TOTAL:.2f} s, {words_total} words, {len(beats)} beats, {n_shots} shots, {cuts} cuts")
-for title, rows in [("HARD", hard), ("TARGETS", soft), ("BEAT MAP", cp_rows)]:
+print(f"Part {D.EPISODE} '{D.TITLE}' v{D.STORY_VERSION}: {TOTAL:.2f} s, {words_total} words, {len(beats)} beats, "
+      f"{n_shots} setups, {cuts} cuts; narrator {narr_avg_beat:.2f} w/s ({narr_avg_talk:.2f} without holds)")
+for title, rows in [("HARD", hard), ("TARGETS", soft), ("INFO", info)]:
     print(f"-- {title}")
     for ok, n, d in rows:
         print(f"  {'ok ' if ok else 'XX '} {n}: {d}")
