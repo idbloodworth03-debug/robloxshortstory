@@ -1,112 +1,63 @@
-// S09 (B14 0:24.94-0:27.04, 2.10 s = 63 frames): close-up on the inside edge of the OPEN closet's door frame (the
-// knob-side jamb, living-room side), the back of Brody's orange beanie soft at frame LEFT, still turned away toward the
-// coats, oblivious. Three extra-long putty-gray fingers (the Late Guest's: 3 fingers x 4 segments, matte, one joint too
-// many) are ALREADY curled around the frame edge at the height of his beanie, perfectly still: they come out of the
-// dark closet along the jamb, wrap the white trim and rest their tips on the hallway wall. Nothing else of it, ever.
-// Behind them, in the dark of the closet, the edge of Brody's own orange puffer.
-// START (f0, 24.94 s): Milo's flashlight beam is just arriving, swinging UP from below right onto the frame: the
-//   fingers sit in the beam's soft edge, half lit (the lowest tips in light, the knuckles in the dark).
-// END (f62): the beam has settled square on them (it lands by f6 and holds): fully lit, horribly clear, every crease.
-// LIGHT (one key): Milo's cold #f4f7ff phone flashlight from just behind-right of the lens and BELOW (Milo stands a step
-// behind Brody holding the phone at chest height), so the fingers are lit from below and throw long shadows UP the
-// trim and the wall. Faint cold night fill from the living room, a cold rim on the beanie from the front-door end.
-// DoF: focus on the fingers (the key prop), the beanie soft in front. Fog very light (close-up).
-// Camera: from the hallway's far (left-wall) side, just behind Brody's left shoulder at beanie height, looking east (+x)
-// square on to the knob-side trim, fov 40: the back of the beanie and his shoulder fill the lower left, the white trim
-// with the three fingers across it sits centre-right in the upper middle, the dark closet and his orange puffer between.
-// Screen direction: screen right = toward the living room (+z); the front door is off frame left.
-// Blocking: Brody stands at (1.7, -8.05) facing ENE into the closet (turned 0.45 rad toward the hinge side), arms
-// hanging: checked clear of the open leaf (slats at z ~-10.4) and the knob trim (vertex-level hit test).
-// Set state (ep02-set B14): closet OPEN WIDE (hinge -1.8), interior 'real' (coats, peephole), fingers on, couch in the
-// room, blanket on its arm, flashlight on (in Milo's hand), strip by the closet (out of frame). Brody barefoot.
+// S09 (Part 2 story v2; B13 0:41.92-45.48): the time-lapse wide from the living room, locked off, 3:03 racing to
+// 5:58. The propped phone's night look. A local three.js storyboard mockup (not AI output).
+// Composition: high in the living room's back corner behind the couch's left end (near the ceiling, looking down the
+// length of the room into the hall). Foreground (lower middle): the couch back, its left end under Brody's head.
+// Upper left: Milo's bedroom door on the living room's front wall, just left of the hall mouth: the WHOLE door, PLAIN
+// (no peephole: the rewatch plant for B18), its brass knob catching a little light. Upper middle: the hall mouth and,
+// deep in the hall, Milo sitting on the floor against the coat-hook wall in the closet's glow, awake; the propped
+// phone's beam (a cold shaft and motes) into the open closet, whose white louvred leaf glows at the hall's right; the
+// shut front door at the end. The hall's ceiling fixture (off) hangs at the top.
+// START (S09.png, B13 t 0.5, mid-walk): Brody up and walking out of the hall toward the couch's left end, seen over
+//   the couch back from the waist up, facing us, mid-stride; he passes right of Milo's line so Milo stays clear.
+// END (S09-end.png, B13 t 1.75 = the hard cut on 'asleep', held to the end): Brody asleep on his back on the couch,
+//   head on the folded throw on the left arm, turned to us: the eyes-closed decal readable in the foreground. Milo
+//   unchanged deep in the hall, awake; the beam still on the closet.
+// LIGHT: propLook only: the propped phone's flashlight on the closet's back wall and the lit closet's bounce are the
+//   one source (the hall glows, the living room is dark); a faint cold cheat fill from high behind the camera (no
+//   visible source) so the door, the couch and Brody's face read. No lamp: the power is out.
 //
-// ANIMATION PLAN (segment S09, local frames at 30 fps; 63 frames = 2.10 s; events from edit/timeline.json)
-//   f0      the cut: Milo's beam is still swinging UP from below right (on Brody's shoulder / the puffer), the fingers in
-//           its soft edge, half lit (= the approved S09.png).
-//   f0-f6   the beam swings up and onto the fingers, eased out; it ARRIVES ON f6 = beam-fingers (string sting, the
-//           heartbeat starts): the overshoot apex (4% past them) is keyed on f6, then it settles back by ~f10.
-//           The light moves; nothing else does.
-//   FINGERS: never move, not one frame (no transform is ever touched).
-//   f6-f62  hold, fully lit (= the approved S09-end.png): the beam trembles a hair (0.012 units at 7 Hz: Milo's hand
-//           shakes). Brody, oblivious, breathes slow and calm (3.2 s cycle, amp 0.5): the beanie rises and nods very
-//           slightly. Brody never blinks (his face is unseen anyway). No figure gestures, no sync frames to dodge.
-//   CAMERA: static setup with a tiny handheld drift (tense shot, C1): 0.005 units of smooth noise at 0.7 Hz on the
-//           position (0.003 on the aim). No push-in. DoF: focus on the fingers, recomputed every frame (it follows
-//           the drift).
-//   Motion blur: 4 sub-frames f0-f6 (the beam swing), 2 on f7-f10 (its settle), 1 from f11 (hold).
+// CHARACTER LOCKS (figures.js): Milo: brown skin, black curly hair, black hoodie, dark jeans, white sneakers. Brody
+//   1.1/1.08/1.1: red-orange beanie, yellow nugget shirt, red shorts, white sneakers (sandals: false), orange wristband
+//   on his RIGHT wrist; the printed grin awake, BRODY_ASLEEP (eyes-closed) decal asleep.
+//
+// MOTION PLAN (step 4; local seconds of B13; the camera LOCKED OFF all beat):
+//   0.0-1.0   Brody gets up from the hall floor, walks out of the hall (right of Milo's line, around the propped
+//             phone) to the couch's left end and flops onto it (no voice). The edit's clock and battery start racing.
+//   1.0-1.7   the line; Brody lies still, eyes open (his printed grin), settling.
+//   ~1.7      'asleep': a hard cut to the same frame with his eyes-closed decal (BRODY_ASLEEP), held to 3.56 (0.85 s
+//             on Brody asleep after the line). Milo and the beam never change; motes drift.
+// params (still mode): { tag: ''|'end', t, cam, look, fov, bpos [x, z], byaw, fill, fillPos, fillAt, bounce, beamK,
+//   ap, exposure, report }
 import * as THREE from 'three';
-import { makeApartment2, makeGuestFingers, flashlightRig, CLOSET } from '../../lib/ep02-set.js';
-import { makeBrody, pose } from '../../lib/figures.js';
-import { report, blankPhone } from '../../lib/helpers-g4.js';
-import { liveBake, remap, EASE, wobble, breath, settleTo } from '../../lib/anim-g4.js';
-import { nightLook, figBox, overlaps, hits } from '../../lib/ep02-g0410.js';
-import { F, handheld, subframes } from '../../lib/ep02-anim-s04-10.js';
+import { makeBrody } from '../../lib/figures.js';
+import { setupState, brodyAsleepPose, PEEPHOLE_BEDROOM } from '../../lib/ep02v2-set.js';
+import { setV2, propLook, propMotes, miloOnFloor, brodyWalk, lookAt, matteFace, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
 
-export const CAMERA = { pos: [-1.3, 6.1, -7.1], target: [3.4, 5.45, -7.2], fov: 40, label: 'close-up: three gray fingers on the knob-side jamb, Brody\'s beanie at left' };
+const CAM = V(-2.0, 7.0, 9.6), LOOK = V(-3.0, 0.5, -3.0), FOV = 80;
+const WALK = { pos: [-1.0, 0.6], yaw: -0.73 }; // B13 t 0.5: between the hall mouth and the couch, heading for its left end
+export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: 'time-lapse wide from the living room (locked off): the couch, the plain bedroom door, Milo deep in the hall' };
 
 export default async function ({ W, H, params, renderer }) {
+  const end = params.tag === 'end' || !!params.end;
+  const t = params.t ?? (end ? 1.75 : 0.5);
+  const s = setupState('S09', { beat: 'B13', t });
   const scene = new THREE.Scene();
-  const apt = makeApartment2('B14', { ceilingLights: false });
-  scene.add(apt);
-  const env = nightLook(renderer, scene, apt, { hemi: params.hemi ?? 0.2, fog: 0.006, env: 0.18 });
-  const fingers = makeGuestFingers({ droop: params.droop ?? 0.55, arch: params.arch ?? 0.6 }); scene.add(fingers); // hooked and gripping, not straight rods
-  const FT = new THREE.Vector3(3.45, CLOSET.fingersY, -6.85); // the middle of the grip on the trim
+  const apt = setV2(scene, s);
+  const camera = new THREE.PerspectiveCamera(params.fov ?? FOV, W / H, 0.05, 100);
+  camera.position.copy(params.cam ? V(...params.cam) : CAM); camera.lookAt(params.look ? V(...params.look) : LOOK); camera.updateMatrixWorld(true);
 
-  // ---- Brody, a step back from the doorway, turned into the closet toward the coats (away from the lens)
+  const milo = miloOnFloor(scene);
   const brody = makeBrody({ sandals: false }); scene.add(brody);
-  const bp = params.bp || [1.7, -8.05], yaw = params.yaw ?? 0.45;
-  brody.position.set(bp[0], 0, bp[1]);
-  brody.rotation.y = Math.PI / 2 + yaw; // faces +x (into the closet); a positive yaw turns him toward -z (the hinge side)
-  const BASE = { armL: [-0.12, 0, -0.05], armR: [-0.06, 0, 0.05], head: [0.08, 0.1, 0], body: [0.06, 0, 0], legL: [0.02, 0, 0], legR: [-0.03, 0, 0] };
-  pose(brody, BASE);
+  const pl = propLook(renderer, scene, { fill: params.fill ?? 1.3, fillPos: V(...(params.fillPos || [-2.5, 8.5, 8.0])), fillAt: V(...(params.fillAt || [-5.0, 3.0, -1.0])),
+    bounce: params.bounce ?? 2.2, beamLen: 7.5, beamK: params.beamK ?? 0.05, beamR: 1.2 });
+  lookAt(milo, pl.rig.phone.position, { maxPitch: 0.4 });
+  if (end) brodyAsleepPose(brody, { couch: apt.userData.couch, faceTo: camera.position, face: 'asleep' });
+  else { const p = params.bpos || WALK.pos; brodyWalk(brody, V(p[0], 0, p[1]), params.byaw ?? WALK.yaw, { phase: 1 }); }
+  pl.finish();
+  matteFace(milo); matteFace(brody);
+  const motes = propMotes(scene, camera, pl.rig, { H });
 
-  // ---- Milo's phone (Milo himself is off-screen, behind-right of the lens): the flashlight is the key
-  const PH = new THREE.Vector3(...(params.ph || [-0.9, 4.1, -6.6]));
-  const phone = blankPhone({ glow: 0xbcd6ff, intensity: 1.6 }); phone.position.copy(PH);
-  phone.lookAt(PH.clone().multiplyScalar(2).sub(FT)); scene.add(phone);
-  const fl = flashlightRig(scene, phone, { target: FT, intensity: params.fl ?? 9, angle: params.ang ?? 0.2, penumbra: 0.55, decay: 1.45, spill: 0.12, cone: false, led: false });
-
-  // ---- night fill (cold, from the living room) + a faint cold rim on the beanie from the front-door end (kept low: the
-  // beanie stays in deep shadow, darker than the puffer behind it)
-  const cold = new THREE.RectAreaLight(0x5a6c9e, params.cold ?? 1.6, 8, 6); cold.position.set(-2.0, 6.5, 0.5); cold.lookAt(2.5, 4.5, -8.0); scene.add(cold);
-  const rim = new THREE.SpotLight(0x8aa8e8, params.rim ?? 6, 14, 0.35, 0.9, 1.5); rim.position.set(0.4, 8.4, -12.2); rim.target.position.set(2.2, 5.6, -8.5); scene.add(rim, rim.target);
-
-  // ---- camera: behind Brody's left shoulder, at the beanie's height, square on to the knob-side trim
-  const camera = new THREE.PerspectiveCamera(params.fov ?? CAMERA.fov, W / H, 0.05, 100);
-  camera.position.set(...(params.cp || CAMERA.pos)); camera.lookAt(...(params.ct || CAMERA.target));
-  camera.updateMatrixWorld(true);
-  scene.updateMatrixWorld(true);
-  const r = brody.userData.rig;
-  report(params, camera, W, H, { beanieTop: r.head.localToWorld(new THREE.Vector3(0, 0.95, 0)), head: r.head.getWorldPosition(new THREE.Vector3()), fingerMid: FT, tip: new THREE.Vector3(3.55, CLOSET.fingersY, -6.3), knuckles: new THREE.Vector3(4.37, CLOSET.fingersY, -7.2), jambTop: new THREE.Vector3(3.41, 7.4, -7.105) });
-  if (params.report) {
-    const b = figBox(brody); console.error('BRODY ' + JSON.stringify([b.min.toArray().map((v) => +v.toFixed(2)), b.max.toArray().map((v) => +v.toFixed(2))]));
-    const uniq = (l) => [...new Set(l.map((h) => JSON.stringify([h[0], h[1], h[3], +h[2].toFixed(2)])))].slice(0, 8);
-    console.error('HITS closet ' + JSON.stringify(uniq(hits(brody, apt.userData.closet, { verts: true }))) + ' rev ' + JSON.stringify(uniq(hits(apt.userData.closet, brody, { verts: true }))) + ' interior ' + JSON.stringify(uniq(hits(brody, apt.userData.interior))) + ' fingers ' + JSON.stringify(uniq(hits(brody, fingers))));
-  }
-
-  const focus = camera.position.distanceTo(FT);
-  const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0018, maxblur: 0.008 }, bloom: { strength: 0.42, radius: 0.5, threshold: 0.9 } });
-  const START = FT.clone().add(new THREE.Vector3(...(params.start || [0, -0.75, 0.5]))); // on Brody's shoulder / the coat
-  const tgt = new THREE.Vector3();
-  const camBase = camera.position.clone(), camAim = new THREE.Vector3(...(params.ct || CAMERA.target));
-  const HH = params.hh ?? 0.005;
-  function setState(t) {
-    camera.position.copy(camBase).addScaledVector(handheld(t, 2.1, 0.7), HH);
-    camera.lookAt(camAim.clone().addScaledVector(handheld(t, 7.3, 0.62), HH * 0.6));
-    camera.updateMatrixWorld(true);
-    live.bokehPass.uniforms.focus.value = camera.position.distanceTo(FT);
-    const k = settleTo(t, 0, 6 / 30, { over: 0.04, settle: 0.12, ease: EASE.out });
-    tgt.copy(START).lerp(FT, k).add(new THREE.Vector3(0, 0.012 * wobble(t, 3, 7), 0.012 * wobble(t, 5, 6.5)));
-    fl.update(tgt);
-    pose(brody, BASE); r.body.position.set(0, 0, 0);
-    breath(brody, t, { amt: 0.5, rate: 3.2, seed: 1.3 });
-  }
-  const T_END = 62 / 30;
-  return {
-    scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.58 }, exposure: params.exp ?? 1.25,
-    update(t) {
-      const tt = params.tag === 'end' && params.time === undefined ? T_END : t;
-      live.frame(tt, setState, params.mb ?? subframes(tt, [[0, 6, 4], [7, 10, 2]]));
-    },
-  };
+  const bh = brody.userData.rig.head.getWorldPosition(V(0, 0, 0)), mh = milo.userData.rig.head.getWorldPosition(V(0, 0, 0));
+  if (params.report) console.error('REPORT ' + JSON.stringify(pixels(camera, W, H, { brodyHead: bh, miloHead: mh, peepholeSpot: PEEPHOLE_BEDROOM, doorTL: V(-8.1, 7.25, -3.8), doorBR: V(-5.1, 0, -3.8), phone: pl.rig.phone.position, closet: V(3.6, 3.0, -8.6) })));
+  return shotBake(renderer, scene, camera, W, H, { focus: end ? bh : V(-2.6, 3, -4), aperture: params.ap ?? 0.0003, exposure: params.exposure ?? 1.25, setState: (tt) => motes(tt) });
 }
