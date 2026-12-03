@@ -86,7 +86,7 @@ The long mystery is what happened to H.
 - **Tense:** present tense, storytime style ("He grabs the knob. I tackle him."). Past tense only for backstory ("The last tenant left rules. Then he vanished.").
 - **Personality:**
   - Anxious but deadpan and sarcastic. He's the straight man.
-  - He never screams. He speeds up on jokes and drops to a near-whisper on the scary lines.
+  - He never screams. (From Part 2 on, the creator's direction: his voice stays exactly the same on every line, with no whispering and no speed changes. The words and the pauses carry the scare.)
   - He makes the smart call one second too late, and he roasts Brody while protecting him.
 - **Signature constructions:**
   - "[Thing]. [Flat verdict]." ("Rule two. Broken in one second.")
@@ -95,6 +95,8 @@ The long mystery is what happened to H.
 - **TTS:** one narrator voice for the whole series (ElevenLabs Multilingual v2, Speed 1.15-1.20, Stability 45%, Similarity 75%, Style 0). Never switch it. Avoid voices that expire on Dec 31, 2026. Episode 1's SCRIPT.md has the full voice cast.
 
 **Voice cast for the series:**
+
+**From Part 2 on (the creator's direction, production/VIDEO_RULES.md):** every voice stays the same the whole time: one voice, one speed, one level, with no whispering, no pitch shifts and no emotional delivery. A copy uses the person's exact voice. Only a light through-the-wall muffle or a phone-speaker filter may change where a voice seems to come from. Where the table below says otherwise, this note wins.
 
 | Voice | Use | Treatment |
 |---|---|---|
