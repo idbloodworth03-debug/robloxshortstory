@@ -67,8 +67,13 @@ def main():
         im = Image.open(p).convert("RGB").resize((tw, th), Image.LANCZOS)
         sheet.paste(im, (x, y))
         d.text((x + 2, y + th + 4), label, fill=(255, 190, 60), font=f1)
-        if when:
-            d.text((x + 2, y + th + 27), when, fill=(170, 170, 180), font=f2)
+        if when:  # shrink a long time label (a shot used in several beats) so it never runs into the next tile
+            fw = f2
+            for size in (17, 15, 13, 12, 11):
+                fw = font(size)
+                if d.textlength(when, font=fw) <= tw - 4:
+                    break
+            d.text((x + 2, y + th + 27), when, fill=(170, 170, 180), font=fw)
     out = Path(a.out) if a.out else sb / "contact-sheet.jpg"
     sheet.save(out, quality=88)
     print(out, f"{len(tiles)} frames")

@@ -414,7 +414,9 @@ export function makePeephole() {
 
 // ============================================================================================ fingers
 // Three extra-long putty-gray fingers, one joint too many, curled around the closet frame's knob-side edge (see header).
-export function makeGuestFingers({ curl = 1, side = 'knob', y = CLOSET.fingersY, spread = 0.165, knuckles = true, place = true } = {}) {
+export function makeGuestFingers({ curl = 1, side = 'knob', y = CLOSET.fingersY, spread = 0.165, knuckles = true, place = true, droop = 0, arch = 0 } = {}) {
+  // droop (0..1): the fingers on the trim face hook DOWN like a hand hanging onto an edge; arch (0..1): the middle knuckle
+  // lifts off the trim and the tip digs back in (a grip, not a flat rod). Both 0 = the original straight fingers.
   const g = new THREE.Group(); g.name = 'GUEST_FINGERS';
   const skin = matte(C.guestSkin, 0.9), crease = matte(0x6f6c67, 0.9);
   const s = side === 'hinge' ? -1 : 1, off = 0.05, P = 0.45, X1 = V(1, 0, 0);
@@ -429,8 +431,9 @@ export function makeGuestFingers({ curl = 1, side = 'knob', y = CLOSET.fingersY,
     const fy = f * spread + dy;
     const J2 = V(-off, fy, -s * off), J1 = J2.clone().add(V(P, 0, 0)), J0 = J1.clone().add(V(P, 0, 0));
     // on the trim face the three fingers fan very slightly (top one up, bottom one down) like a real grip
-    const d3 = V(-Math.cos(wrap), f * 0.1 * curl, s * Math.sin(wrap)).normalize(), a4 = wrap + tipBend * curl;
-    const d4 = V(-Math.cos(a4), f * 0.17 * curl, s * Math.sin(a4)).normalize();
+    const dr = droop * (1 + 0.25 * f); // the bottom finger hooks a little less, the top one a little more
+    const d3 = V(-Math.cos(wrap) - 0.42 * arch, f * 0.1 * curl - 0.55 * dr, s * Math.sin(wrap)).normalize(), a4 = wrap + tipBend * curl;
+    const d4 = V(-Math.cos(a4) + 0.75 * arch, f * 0.17 * curl - 1.25 * dr, s * Math.sin(a4)).normalize();
     const J3 = J2.clone().addScaledVector(d3, P), J4 = J3.clone().addScaledVector(d4, P - 0.03);
     const dA = V(-1, 0, 0);
     segTo(J0.clone().addScaledVector(dA, 0.015), J1.clone().addScaledVector(dA, -0.015)); joint(J1, dA);
