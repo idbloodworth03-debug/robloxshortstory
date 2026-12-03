@@ -1,0 +1,58 @@
+{
+ "episode": "dont-open-the-door/ep02",
+ "written_by": "src/sound.py (derived from edit/timeline.json)",
+ "none_events": [
+  "beam-settles",
+  "circle-rule4",
+  "punch-rule4",
+  "grab",
+  "thumbs-up",
+  "deadpan",
+  "punch-blanket",
+  "head-turn",
+  "grip",
+  "nod",
+  "tell"
+ ],
+ "voice_events": [
+  "yell",
+  "inside-voice",
+  "whisper",
+  "hold-on"
+ ],
+ "voice_onset_events": [],
+ "offset_events": {
+  "dead-air": [
+   40,
+   12000
+  ]
+ },
+ "silence": {
+  "start": "dead-air",
+  "end": "knock-7"
+ },
+ "mp4_marks": [
+  "knock-1",
+  "knock-4",
+  "knock-9",
+  "freeze"
+ ],
+ "faint_beds": [
+  "B09",
+  "B17",
+  "B18",
+  "B19",
+  "B20",
+  "B27"
+ ],
+ "music_under_voice_db": [
+  15.0,
+  20.0
+ ],
+ "hit_prefixes": [
+  "knock"
+ ],
+ "biggest_scare": "knock-9",
+ "stinger": "freeze",
+ "stinger_margin_db": 1.0
+}

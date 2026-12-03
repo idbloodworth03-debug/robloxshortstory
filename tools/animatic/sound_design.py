@@ -491,9 +491,10 @@ def deadbolt_rattle():
     return lay(*parts)
 
 
-def whoosh():
-    """A fast whoosh on the cut: noise through a band sweeping up and down, panned across (stereo)."""
-    rng = seeded('whoosh')
+def whoosh(seed='whoosh'):
+    """A fast whoosh on the cut: noise through a band sweeping up and down, panned across (stereo). seed: another
+    episode's whoosh gets its own variation (the default is Part 1's)."""
+    rng = seeded(seed)
     dur = 0.48
 
     def fc(t):
@@ -1272,16 +1273,20 @@ def active_rms_db(x, floor_db=25.0):
     return float(10 * np.log10(p[keep].mean() + 1e-20))
 
 
-def duck_music_to_target(mx, lines, ramp=0.1):
+def duck_music_to_target(mx, lines, ramp=0.1, spans=None, exact=False):
     """Music under each voice line to MUSIC_UNDER_VOICE dB below the voice (mean power over the line, as check_sound
     measures it). Too loud: the whole music bus is turned down to the near edge of the band over that line. Ducked
     deeper than the far edge: the DUCKED music cues playing there are let up toward it, by at most their own duck (so
     never above their un-ducked level); cues that are not ducked (faint beds the script wants faint) stay as they are.
-    Gain ramps of up to `ramp` s, never overlapping the next line's."""
+    Gain ramps of up to `ramp` s, never overlapping the next line's. spans: [(t0, t1)] of the lines in seconds, for
+    voice lines that are not 24 kHz arrays (Part 2 places pre-rendered 48 kHz clips); default: from `lines`.
+    exact=True measures the music over a line from the summed signals (cues that share a root, like a drone and a pulse
+    on it, are correlated: their powers do not simply add) and solves for the let-up that lands on the target; the
+    default (False) adds the cues' powers, as Part 1 was mixed."""
     lo, hi = MUSIC_UNDER_VOICE
     v = mono(mx.bus['voice'])
     music = [(k, c) for k, c in zip(mx.keep, mx.cues) if c['stem'] == 'music']
-    spans = sorted(((t0, t0 + len(x) / (SR // 2)) for b, t0, x, spk in lines))  # x: the 24 kHz line
+    spans = sorted(((t0, t0 + len(x) / (SR // 2)) for b, t0, x, spk in lines)) if spans is None else sorted(spans)  # x: the 24 kHz line
     down_t, down_g = [0.0], [0.0]
     report = []
     for k, (t0, t1) in enumerate(spans):
@@ -1291,29 +1296,40 @@ def duck_music_to_target(mx, lines, ramp=0.1):
         pv = np.mean(v[i0:i1] ** 2)
         pd = pn = 0.0
         duckable = []
+        if exact:
+            sd_, sn_ = np.zeros(i1 - i0), np.zeros(i1 - i0)
         for (name, bus, j0, y), c in music:
             a_, z_ = max(i0, j0), min(i1, j0 + len(y))
             if z_ <= a_:
                 continue
             p = np.sum(mono(y[a_ - j0:z_ - j0]) ** 2) / (i1 - i0)
+            if exact:
+                (sd_ if c['duck_db'] > 0 else sn_)[a_ - i0:z_ - i0] += mono(y[a_ - j0:z_ - j0])
             if c['duck_db'] > 0:
                 pd += p
                 duckable.append((j0, y, c['duck_db'], p))
             else:
                 pn += p
+        if exact:
+            pd, pn, pc = np.mean(sd_ ** 2), np.mean(sn_ ** 2), np.mean(sd_ * sn_)
         if pd + pn < 1e-10:
             continue
-        diff = 10 * np.log10(pv / (pd + pn))
+        diff = 10 * np.log10(pv / (pd + pn + (2 * pc if exact else 0.0)))
         if diff < lo:  # too loud: everything down
             g = diff - (lo + 0.5)
             down_t += [t0 - r_in, t0, t1, t1 + r_out]
             down_g += [0.0, g, g, 0.0]
             report.append(f'{t0:.2f}:{g:+.1f}')
         elif diff > hi and pd > 0:  # ducked too deep: let the ducked cues up
-            need = (pv / 10 ** ((hi - 0.5) / 10) - pn) / pd
+            target = pv / 10 ** ((hi - 0.5) / 10)
+            if exact:  # (a s_d + s_n)^2 averaged = target, for the amplitude a
+                a2 = ((-pc + np.sqrt(max(0.0, pc ** 2 - pd * (pn - target)))) / pd) ** 2
+                need = a2 if pc ** 2 - pd * (pn - target) >= 0 else 1.0
+            else:
+                need = (target - pn) / pd
             if need <= 1:
                 continue
-            g = min(10 * np.log10(need), min(d for _, _, d, p in duckable if p >= 0.1 * pd))  # (a cue silent there does not cap it)
+            g = min(10 * np.log10(need), min(d for _, _, d, p in duckable if p >= 0.1 * sum(q for *_, q in duckable)))  # (a cue silent there does not cap it)
             w0, w1 = n_(t0 - r_in), n_(t1 + r_out)
             win = np.interp(t_(w1 - w0) + (t0 - r_in), [t0 - r_in, t0, t1, t1 + r_out], [0, 1, 1, 0])
             for j0, y, d, p in duckable:
@@ -1329,6 +1345,7 @@ def duck_music_to_target(mx, lines, ramp=0.1):
     for (name, bus, j0, y), c in music:
         y *= env[j0:j0 + len(y), None] if y.ndim == 2 else env[j0:j0 + len(y)]
     print('music under the voices, adjusted (line start: dB):', ' '.join(report))
+    return report
 
 
 def build(ep, beats, events, word_times, lines, total, keep=None, line_gain_db=None):

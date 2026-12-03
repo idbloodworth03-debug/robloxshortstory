@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check an episode's sound against its sync events and mix targets.
 
-    tools/animatic/.venv/bin/python tools/animatic/check_sound.py series/dont-open-the-door/ep01 [--mp4 FILE] [--no-asr]
+    tools/animatic/.venv/bin/python tools/animatic/check_sound.py series/dont-open-the-door/ep01 [--mp4 FILE] [--no-asr] [--out DIR]
 
 Reads edit/timeline.json, edit/sound_cues.json, final/stems/*.wav, final/mix.wav, audio/lines/manifest.json and
 audio/word_times.json (all written by make_animatic.py / sound_design.py / align_words.py). Checks:
@@ -17,8 +17,17 @@ audio/word_times.json (all written by make_animatic.py / sound_design.py / align
              offline ASR of the MIX compared with ASR of the voice stem alone (the recognizer is far more fragile than a
              listener: a flag there is a lead to check, the SII is the test)
   audibility every cue's best-moment level over the rest of the mix (from the cue sheet; >= +6 dB in some band)
+  summary    every H1 sound check as PASS/FAIL with its measured value ('checks' in the json): sync, cues, the silence
+             window, the last sample, loudness, true peak, SII, music under the voices (the episode's faint beds
+             excepted), audibility, clicks at every cue end / hard cut / the file's ends, stem clipping; and, when the
+             episode's config names them, the biggest scare as the loudest moment on full range and on a phone (every
+             voice line included) and the stinger under it by true peak and loudness (E1/E2)
 Writes final/sound_check.json, final/mix-spectrogram.png (ffmpeg showspectrumpic) and final/sound-events.png
-(spectrogram + stem levels with every event marked).
+(spectrogram + stem levels with every event marked); --out writes them to another folder instead.
+
+Episode specifics (which events have no sound, which are voice words, which are scripted stops, the dead-silence
+window, the faint music beds...) come from <episode>/edit/sound_check_config.json when it exists; without it the
+defaults below are Part 1's, so Part 1 checks exactly as before.
 """
 import argparse
 import difflib
@@ -38,6 +47,33 @@ TOL = 1 / FPS
 OFFSET_EVENTS = {'paper-stops': (1500, 12000), 'hum-cut': (40, 12000)}  # event -> band of the sound that stops
 NONE_EVENTS = {'point', 'glint-1', 'glint-blink'}
 VOICE_EVENTS = {'coming', 'inside'}
+DEFAULTS = {  # Part 1's values; an episode's edit/sound_check_config.json overrides any of them
+    'offset_events': OFFSET_EVENTS,
+    'none_events': sorted(NONE_EVENTS),
+    'voice_events': sorted(VOICE_EVENTS),
+    'voice_onset_events': ['coming'],  # voice events detected as an onset in the voice stem (the rest: a word start)
+    'silence': {'start': 'hum-cut', 'end': 'closet-knock'},  # the dead-silence window before the biggest scare
+    'mp4_marks': ['knock-1', 'knock-4', 'closet-knock', 'freeze'],  # where the MP4's audio is cross-correlated
+    'faint_beds': ['B13', 'B27'],  # beats whose (un-ducked) music the script calls faint: exempt from the 15-20 dB band
+    'music_under_voice_db': [15.0, 20.0],
+    'hit_prefixes': ['knock', 'closet'],  # events drawn in red on sound-events.png
+    'lufs_target': -14.0, 'lufs_tol': 0.05, 'tp_max_wav': -1.5, 'tp_max_mp4': -1.0,
+    'biggest_scare': None,  # event id: checked as the loudest moment, full range and on a phone, against every voice line (E2)
+    'stinger': None,  # event id: its true peak checked >= stinger_margin_db under the biggest scare's, its loudness under it (E1)
+    'stinger_margin_db': 1.0,
+}
+
+
+def load_config(ep):
+    cfg = dict(DEFAULTS)
+    f = Path(ep) / 'edit' / 'sound_check_config.json'
+    if f.exists():
+        cfg.update({k: v for k, v in json.loads(f.read_text()).items() if k in DEFAULTS})
+    cfg['offset_events'] = {k: tuple(v) for k, v in cfg['offset_events'].items()}
+    cfg['none_events'], cfg['voice_events'] = set(cfg['none_events']), set(cfg['voice_events'])
+    return cfg, f.exists()
+
+
 BANDS = [(30, 150), (150, 500), (500, 1500), (1500, 4000), (4000, 16000)]
 
 
@@ -120,6 +156,68 @@ def mp4_sync(path, mix, sr, marks):
             'decoded_audio_s': round(len(a) / sr, 4)}
 
 
+def momentary_series(x, sr, hpf=None):
+    """Momentary loudness (ffmpeg ebur128, 400 ms) every 100 ms of a stereo buffer, optionally through a 4th-order
+    high-pass at hpf Hz (the phone test: 250 Hz). Returns (window end times in s, LUFS)."""
+    x = np.asarray(x, float)
+    if hpf:
+        sys.path.insert(0, str(HERE))
+        import sound_design as sd
+        x = sd.minphase(x, sd.hp(hpf, 4))
+    p = subprocess.run(['ffmpeg', '-nostats', '-hide_banner', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', '-af',
+                        'ebur128=framelog=info', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    rows = re.findall(r't:\s*([\d.]+)\s+TARGET.*?M:\s*(-?[\d.]+|-inf)', p.stderr.decode())
+    return np.array([float(a) for a, _ in rows]), np.array([float(b) if b != '-inf' else -120.0 for _, b in rows])
+
+
+def scare_check(mix, sr, EV, man, scare, stinger=None, margin_db=1.0, mp4_audio=None):
+    """VIDEO_RULES E2/E1 on the finished mix (and the MP4's audio):
+      * loudest: the max momentary loudness over the windows holding the scare's first 0.4 s (ending 0.1-0.45 s after it)
+        beats every voice line's max (its windows ending from 0.1 s after its start to 0.1 s after its end, clear of the
+        scare's first 0.45 s), full range and through a 250 Hz high-pass (a phone);
+      * the stinger: its true peak (from its event to the next voice line or +0.5 s) is >= margin_db under the scare's
+        (from its event to the next voice line or +0.5 s), and its max momentary loudness is under the scare's."""
+    sys.path.insert(0, str(HERE))
+    import sound_design as sd
+    t9 = EV[scare]
+    lines = sorted([(m['t0'], m['t1'], f"{m['beat']} {m['speaker']}") for m in man if 'sync_of' not in m])
+    out = {'scare': scare, 't': t9}
+    ok = True
+    for key, hpf in (('full', None), ('hp250', 250)):
+        t, m = momentary_series(mix, sr, hpf)
+        w9 = (t >= t9 + 0.1) & (t <= t9 + 0.45)
+        clear = (t - 0.4 >= t9 + 0.45) | (t <= t9)
+        per = {}
+        for t0, t1, name in lines:
+            w = (t >= t0 + 0.1) & (t <= t1 + 0.1) & clear
+            if w.any():
+                per[name] = round(float(m[w].max()), 2)
+        top = max(per.items(), key=lambda kv: kv[1])
+        sm = round(float(m[w9].max()), 2)
+        out[key] = {'scare_M_max': sm, 'loudest_voice_line': top[0], 'its_M_max': top[1], 'margin_db': round(sm - top[1], 2), 'per_line': per}
+        ok &= sm > top[1]
+    out['loudest_ok'] = bool(ok)
+
+    def win(ev):
+        nxt = min([t0 for t0, _, _ in lines if t0 > EV[ev]] + [EV[ev] + 0.5])
+        return EV[ev], min(nxt, EV[ev] + 0.5)
+    if stinger:
+        res = {}
+        for name, x in (('mix.wav', mix),) + ((('mp4', mp4_audio),) if mp4_audio is not None else ()):
+            (a0, a1), (b0, b1) = win(scare), win(stinger)
+            seg = lambda u, v: x[int(u * sr):int(v * sr)]
+            tp_s = float(20 * np.log10(sd.oversampled_peak(seg(a0, a1)).max() + 1e-12))
+            tp_t = float(20 * np.log10(sd.oversampled_peak(seg(b0, b1)).max() + 1e-12))
+            t, m = momentary_series(x, sr)
+            ms = float(m[(t >= a0 + 0.1) & (t <= a0 + 0.45)].max())
+            mt = float(m[(t >= b0 + 0.1) & (t <= b0 + 0.45)].max())
+            res[name] = {'scare_window_s': [round(a0, 3), round(a1, 3)], 'stinger_window_s': [round(b0, 3), round(b1, 3)],
+                         'scare_tp_dbtp': round(tp_s, 2), 'stinger_tp_dbtp': round(tp_t, 2), 'tp_margin_db': round(tp_s - tp_t, 2),
+                         'scare_M_max': round(ms, 2), 'stinger_M_max': round(mt, 2), 'ok': bool(tp_s - tp_t >= margin_db and mt < ms)}
+        out['stinger'] = {'event': stinger, 'margin_db': margin_db, **res, 'ok': all(r['ok'] for r in res.values())}
+    return out
+
+
 def ebur128_file(path):
     p = subprocess.run(['ffmpeg', '-nostats', '-hide_banner', '-i', str(path), '-af', 'ebur128=peak=true', '-f', 'null', '-'],
                        capture_output=True, text=True, check=True)
@@ -193,7 +291,7 @@ def spectrogram(x, sr, w, h, fmin=30, fmax=16000, dyn=90):
     return Image.fromarray(np.stack([D ** 0.6 * 255, D ** 1.4 * 230, D ** 3 * 130], -1).astype(np.uint8).transpose(1, 0, 2)[::-1])
 
 
-def events_png(path, mix, stems, sr, events, total):
+def events_png(path, mix, stems, sr, events, total, hit_prefixes=('knock', 'closet')):
     """The mix spectrogram (log frequency) over the three stems' levels, with every sync event marked."""
     W, SH, LH, TOP = 3600, 520, 110, 150
     img = Image.new('RGB', (W + 70, TOP + SH + 3 * LH + 40), (16, 16, 20))
@@ -222,7 +320,7 @@ def events_png(path, mix, stems, sr, events, total):
             d.text((xs(s_) - 6, TOP + SH + 3 * LH + 16), str(s_), font=fnt, fill=(200, 200, 200))
     for i, e in enumerate(events):
         x = xs(e['t'])
-        col = (255, 90, 90) if e['id'].startswith(('knock', 'closet')) else (120, 255, 160)
+        col = (255, 90, 90) if e['id'].startswith(tuple(hit_prefixes)) else (120, 255, 160)
         d.line([(x, TOP - 8 - 28 * (i % 5)), (x, TOP + SH + 3 * LH)], fill=col + (0,), width=1)
         d.text((x + 2, TOP - 26 - 28 * (i % 5)), e['id'], font=fnt, fill=col)
     img.save(path)
@@ -251,13 +349,65 @@ def asr_best(rec, x, sr, text, starts, end):
     return best
 
 
+def hf_env(x, sr, cut=5000.0, win=0.001):
+    """The stem's level above `cut` Hz (4th-order high-pass, in the frequency domain) as a 1 ms RMS envelope in dBFS,
+    one value per sample. The signal is padded with 0.5 s of silence at both ends first, so the filter's ringing does
+    not wrap around the file (an FFT filter is circular)."""
+    pad = int(0.5 * sr)
+    n = len(x) + 2 * pad
+    X = np.fft.rfft(np.concatenate([np.zeros(pad), x, np.zeros(pad)]))
+    f = np.fft.rfftfreq(n, 1 / sr)
+    y = np.fft.irfft(X / np.sqrt(1 + (cut / np.maximum(f, 1e-3)) ** 8), n)[pad:pad + len(x)]
+    k = max(1, int(win * sr))
+    c = np.concatenate([[0.0], np.cumsum(y ** 2)])
+    i = np.arange(len(x))
+    lo, hi = np.clip(i - k // 2, 0, len(x)), np.clip(i + k - k // 2, 0, len(x))
+    return 10 * np.log10((c[hi] - c[lo]) / np.maximum(hi - lo, 1) + 1e-20)
+
+
+def click_scan(stems, sr, cues, total, rise_db=12.0, floor_db=-80.0):
+    """A click is a burst of broadband energy where a sound stops: at every place a cue ends (its end in the cue sheet,
+    inside the file; the hard cuts and the scripted silence are cue ends) and at the file's end, the stem's level above 5 kHz in
+    the 2 ms around the edge must not jump rise_db over its level in the 4-20 ms before it (a fade-out or a natural
+    decay only falls). Edges where another cue starts on the same stem from 5 ms before to 3 ms after are left out
+    (that hit's own sharp onset lands in the 2 ms around the edge, not in the 4-20 ms it is compared with). Returns one row per edge."""
+    env = {b: hf_env(x.mean(1), sr) for b, x in stems.items()}
+    edges = set()
+    starts = {}
+    for c in cues:
+        starts.setdefault(c['stem'], []).append(c['t'])
+    for c in cues:
+        if c['end'] < total - 1e-3:
+            edges.add((c['stem'], round(c['end'], 4), c['id']))
+    for b in stems:
+        edges.add((b, round(total, 4), 'end of file'))
+    rows = []
+    for b, t, what in sorted(edges, key=lambda e: (e[1], e[0])):
+        if any(t - 0.005 <= t0 <= t + 0.003 for t0 in starts.get(b, [])) and what != 'end of file':
+            continue
+        i = min(len(env[b]) - 1, int(round(t * sr)))
+        at = env[b][max(0, i - int(0.002 * sr)):i + int(0.002 * sr) + 1].max()
+        before = env[b][max(0, i - int(0.020 * sr)):max(1, i - int(0.004 * sr))].max()
+        jump = at - before
+        bad = bool(at > floor_db and jump > rise_db)
+        rows.append({'stem': b, 't': t, 'edge': what, 'hf_db': round(float(at), 1), 'hf_before_db': round(float(before), 1),
+                     'jump_db': round(float(jump), 1), 'click': bad})
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode_dir')
     ap.add_argument('--mp4', default=None)
     ap.add_argument('--no-asr', action='store_true')
+    ap.add_argument('--out', default=None, help='write sound_check.json and the pictures here (default: <episode>/final)')
     a = ap.parse_args()
     ep = Path(a.episode_dir)
+    cfg, has_cfg = load_config(ep)
+    OFFSET_EVENTS, NONE_EVENTS, VOICE_EVENTS = cfg['offset_events'], cfg['none_events'], cfg['voice_events']
+    out_dir = Path(a.out) if a.out else ep / 'final'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    print('episode config:', ep / 'edit' / 'sound_check_config.json' if has_cfg else "none (Part 1's defaults)")
     tl = json.loads((ep / 'edit' / 'timeline.json').read_text())
     cues = json.loads((ep / 'edit' / 'sound_cues.json').read_text())
     beats = {b['id']: b for b in json.loads((ep / 'beats.json').read_text())['beats']}
@@ -290,7 +440,7 @@ def main():
             row.update(kind='none', ok=not cs, detail='no sound by spec' + ('' if not cs else ' (but a cue is placed!)'))
         elif eid in VOICE_EVENTS:
             wt = next((w['start'] for l in WT.values() for w in l['words'] if abs(w['start'] - t) < 1e-3), None)
-            det, strength = onset_near(mono['voice'], sr, t) if eid == 'coming' else (wt, None)
+            det, strength = onset_near(mono['voice'], sr, t) if eid in cfg['voice_onset_events'] else (wt, None)
             err = None if det is None else det - t
             row.update(kind='voice', detected=det, err_ms=None if err is None else round(err * 1000, 1),
                        ok=err is not None and abs(err) <= TOL, detail='voice word (the line itself)')
@@ -340,7 +490,7 @@ def main():
         crow.append(r)
 
     # ------------------------------------------------ the dead silence before the closet knock
-    s0, s1 = EV['hum-cut'], EV['closet-knock']
+    s0, s1 = EV[cfg['silence']['start']], EV[cfg['silence']['end']]
     i0, i1 = int(round(s0 * sr)), int(round(s1 * sr))
     v_end = max(m['t1'] for m in man if m['t1'] <= s1)
     j0 = int(np.ceil(v_end * sr))
@@ -359,7 +509,7 @@ def main():
     mp4 = None
     if a.mp4 and Path(a.mp4).exists():
         loud[Path(a.mp4).name] = ebur128_file(a.mp4)
-        mp4 = mp4_sync(a.mp4, mix, sr, [EV['knock-1'], EV['knock-4'], EV['closet-knock'], EV['freeze']])
+        mp4 = mp4_sync(a.mp4, mix, sr, [EV[k] for k in cfg['mp4_marks']])
         offs = [v for v in mp4['offset_ms_at'].values() if v is not None]
         mp4['ok'] = bool(offs) and max(abs(v) for v in offs) <= 1000 * TOL and loud[Path(a.mp4).name]['TP_dBTP'] <= -1.0
         print('mp4:', mp4)
@@ -378,7 +528,7 @@ def main():
         i0, i1 = int(m['t0'] * sr), int(m['t1'] * sr)
         rv = 10 * np.log10(np.mean(mono['voice'][i0:i1] ** 2) + 1e-14)
         rm = 10 * np.log10(np.mean(mono['music'][i0:i1] ** 2) + 1e-14)
-        r['music_under_voice_db'] = round(rv - rm, 1) if rm > -100 else None
+        r['music_under_voice_db'] = float(round(rv - rm, 1)) if rm > -100 else None
         s_mix, s_ref = sii(mono['voice'], bg, sr, m['t0'], m['t1'], cues['master']['gain_db'])
         r.update(sii_mix=round(s_mix, 3), sii_voice_alone=round(s_ref, 3), sii_loss=round(s_ref - s_mix, 3),
                  sii_ok=s_mix >= SII_MIN)
@@ -395,8 +545,8 @@ def main():
     # ------------------------------------------------ pictures
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(ep / 'final' / 'mix.wav'), '-lavfi',
                     'showspectrumpic=s=2400x900:mode=combined:color=intensity:scale=log:fscale=log:legend=1:drange=100',  # (start/stop with a log scale folds the picture in ffmpeg 6.1)
-                    str(ep / 'final' / 'mix-spectrogram.png')], check=True)
-    events_png(ep / 'final' / 'sound-events.png', mixm, mono, sr, tl['events'], total)
+                    str(out_dir / 'mix-spectrogram.png')], check=True)
+    events_png(out_dir / 'sound-events.png', mixm, mono, sr, tl['events'], total, cfg['hit_prefixes'])
 
     # ------------------------------------------------ every cue stands out of the mix somewhere (sound_design.audibility)
     aud = [{'cue': c['id'], 't': c['t'], 'audible_db': c['audible_db'], 'band_hz': c['audible_band_hz'], 'at_s': c['audible_at_s']}
@@ -406,7 +556,7 @@ def main():
            'all_cues_ok': all(r['ok'] for r in crow), 'audibility': {'min_db': AUDIBLE_MIN_DB, 'measured': len(aud), 'weak': weak,
            'weakest': sorted(aud, key=lambda x: x['audible_db'])[:8]},
            'all_voices_sii_ok': all(r['sii_ok'] for r in vrows), 'mp4': mp4}
-    (ep / 'final' / 'sound_check.json').write_text(json.dumps(out, indent=1))
+    (out_dir / 'sound_check.json').write_text(json.dumps(out, indent=1))
     for r in rows:
         print(f"{r['event']:15s} {r['t']:7.3f}  {r['kind']:6s} {'OK ' if r['ok'] else 'BAD'}  "
               + (f"detected {r['detected']:.3f} ({r['err_ms']:+.1f} ms)" if r.get('detected') is not None else r.get('detail', 'NOT DETECTED'))
@@ -430,9 +580,81 @@ def main():
     if mu:
         print(f"music under the voices: median {np.median(mu):.1f} dB (lines with music: {len(mu)}, range {min(mu):.1f}..{max(mu):.1f})")
         out['music_under_voice_db_median'] = float(np.median(mu))
-        (ep / 'final' / 'sound_check.json').write_text(json.dumps(out, indent=1))
+        (out_dir / 'sound_check.json').write_text(json.dumps(out, indent=1))
     print('ALL EVENTS OK' if ok_all else 'SOME EVENTS FAILED', '| all cues OK' if out['all_cues_ok'] else '| SOME CUES FAILED',
           '| no voice masked (SII)' if out['all_voices_sii_ok'] else '| A VOICE IS MASKED (SII)', '| no weak cue' if not weak else f'| {len(weak)} WEAK CUES')
+
+    # ------------------------------------------------ the summary: every H1 sound check, PASS/FAIL with its measured value
+    checks = []
+
+    def chk(name, ok, measured):
+        checks.append({'name': name, 'pass': bool(ok), 'measured': measured})
+    bad_ev = [r['event'] for r in rows if not r['ok']]
+    on = [r for r in rows if r['kind'] == 'onset']
+    chk('sync: every event cue on its event (<= 0.5 ms) and its onset detected in the fx stem within +-1 frame', not bad_ev,
+        f"{len(rows)} events ({len(on)} onsets, worst placement {max([r['placed_err_ms'] for r in on] or [0])} ms, worst onset "
+        f"{max([abs(r['err_ms']) for r in on if r.get('err_ms') is not None] or [0]):.1f} ms); failed: {bad_ev or 'none'}")
+    bad_c = [r['cue'] for r in crow if not r['ok']]
+    chk('cues without an event: onsets within +-1 frame, scripted stops dropping >= 6 dB within +-1 frame', not bad_c,
+        f"{len(crow)} cues; failed: {bad_c or 'none'}")
+    chk('silence window: fx and music exactly 0, mix < -90 dBFS, >= 1.0 s', sil['ok'],
+        f"fx max {sil['fx_max']}, music max {sil['music_max']} over {sil['window'][0]:.3f}-{sil['window'][1]:.3f} s; mix {sil['mix_max_dbfs']:.1f} dBFS "
+        f"for {sil['mix_silent_s']:.3f} s from {sil['mix_silent_from']:.3f} s")
+    last = {b: float(np.abs(x[-1]).max()) for b, x in stems.items()}
+    chk('the file ends on digital silence (last sample of the mix and every stem)', tail['last_sample_dbfs'] <= -90 and max(last.values()) == 0.0,
+        f"mix last sample {tail['last_sample_dbfs']} dBFS, stems {last}, last 100 ms {tail['rms_last_100ms_dbfs']} dBFS RMS")
+    lw = loud['mix.wav']
+    chk(f"loudness {cfg['lufs_target']} LUFS +-{cfg['lufs_tol']} (mix.wav)", abs(lw['I_LUFS'] - cfg['lufs_target']) <= cfg['lufs_tol'] + 1e-9,
+        f"{lw['I_LUFS']} LUFS (loudnorm {lw['loudnorm']['input_i']}), LRA {lw['LRA_LU']} LU")
+    chk(f"true peak <= {cfg['tp_max_wav']} dBTP (mix.wav)", lw['TP_dBTP'] <= cfg['tp_max_wav'] + 1e-9,
+        f"{lw['TP_dBTP']} dBTP (loudnorm {lw['loudnorm']['input_tp']})")
+    if mp4:
+        lm = loud[Path(a.mp4).name]
+        chk(f"MP4: loudness and true peak <= {cfg['tp_max_mp4']} dBTP, audio within 1 frame of the mix", mp4['ok']
+            and abs(lm['I_LUFS'] - cfg['lufs_target']) <= 0.1, f"{lm['I_LUFS']} LUFS, {lm['TP_dBTP']} dBTP, offsets {mp4['offset_ms_at']} ms")
+    s = [r['sii_mix'] for r in vrows]
+    chk(f'intelligibility: extended SII >= {SII_MIN} on every line (target 0.90)', out['all_voices_sii_ok'],
+        f"min {min(s):.3f} ({vrows[int(np.argmin(s))]['beat']}), lines under 0.90: "
+        f"{[(r['beat'], r['sii_mix']) for r in vrows if r['sii_mix'] < 0.90] or 'none'}")
+    lo_, hi_ = cfg['music_under_voice_db']
+    mu_rows = [(r['beat'], r['music_under_voice_db']) for r in vrows if r['music_under_voice_db'] is not None]
+    off = [(b, v) for b, v in mu_rows if b not in cfg['faint_beds'] and not lo_ <= v <= hi_]
+    chk(f'music {lo_:g}-{hi_:g} dB under the voice on every line (faint beds {cfg["faint_beds"]} excepted)', not off,
+        f"{len(mu_rows)} lines with music: {mu_rows}; out of the band: {off or 'none'}")
+    chk(f'audibility: every cue >= +{AUDIBLE_MIN_DB:.0f} dB over the rest of the mix in some third-octave band', not weak,
+        f"{len(aud)} cues measured, weakest {[(x['cue'], x['audible_db']) for x in out['audibility']['weakest'][:3]]}; weak: {[x['cue'] for x in weak] or 'none'}")
+    clicks = click_scan(stems, sr, cues['cues'], total)
+    out['clicks'] = clicks
+    cl = [r for r in clicks if r['click']]
+    chk('no clicks at any cue end, hard cut or the file ends (level above 5 kHz never jumps > 12 dB as a sound stops)', not cl,
+        f"{len(clicks)} edges checked, largest jump {max([r['jump_db'] for r in clicks] or [0]):+.1f} dB; clicks: "
+        f"{[(r['stem'], r['t'], r['edge']) for r in cl] or 'none'}")
+    pk = {b: round(float(20 * np.log10(np.abs(x).max() + 1e-12)), 2) for b, x in stems.items()}
+    chk('no stem clipping (every stem < 0 dBFS)', max(pk.values()) < 0, f'stem peaks {pk} dBFS')
+    if cfg['biggest_scare']:  # (an episode's config names it; Part 1's defaults do not, so its results are unchanged)
+        ma = None
+        if a.mp4 and Path(a.mp4).exists():
+            q = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(a.mp4), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'],
+                               capture_output=True, check=True)
+            ma = np.frombuffer(q.stdout, np.float32).reshape(-1, 2).astype(float)
+        sc = scare_check(mix, sr, EV, man, cfg['biggest_scare'], cfg['stinger'], cfg['stinger_margin_db'], ma)
+        out['biggest_scare'] = sc
+        chk(f"the biggest scare ({cfg['biggest_scare']}) is the loudest moment on full range AND on a phone (250 Hz high-pass), "
+            'every voice line included (max momentary loudness, mix.wav)', sc['loudest_ok'],
+            '; '.join(f"{k}: {sc[k]['scare_M_max']} LUFS M against {sc[k]['its_M_max']} ({sc[k]['loudest_voice_line']}), margin {sc[k]['margin_db']:+.2f} dB"
+                      for k in ('full', 'hp250')))
+        if 'stinger' in sc:
+            st = sc['stinger']
+            chk(f"the stinger ({st['event']}) stays under the biggest scare: true peak >= {st['margin_db']:g} dB under it, loudness under it",
+                st['ok'], '; '.join(f"{k}: true peak {v['stinger_tp_dbtp']} against {v['scare_tp_dbtp']} dBTP (margin {v['tp_margin_db']:+.2f} dB), "
+                                    f"M {v['stinger_M_max']} against {v['scare_M_max']} LUFS" for k, v in st.items() if isinstance(v, dict)))
+    out['checks'] = checks
+    out['all_checks_pass'] = all(c['pass'] for c in checks)
+    (out_dir / 'sound_check.json').write_text(json.dumps(out, indent=1))
+    print('\nH1 sound checks:')
+    for c in checks:
+        print(f"  {'PASS' if c['pass'] else 'FAIL'}  {c['name']}: {c['measured']}")
+    print('ALL SOUND CHECKS PASS' if out['all_checks_pass'] else 'SOME SOUND CHECKS FAIL')
 
 
 if __name__ == '__main__':

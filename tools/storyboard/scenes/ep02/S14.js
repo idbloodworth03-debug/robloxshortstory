@@ -107,6 +107,7 @@ import { makeMilo, makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.j
 import { barricadeSet, finishMetal, seat, restOn, screenKey, coldNight, tellGlint, tellPos, hideLeftWall, headWorld, facePoint, hits, partHits, vertDepth, SEAT, BLANKET_FLOOR, V, blankPhone, handPos, aimLimb, BARRICADE, upperPivot } from '../../lib/ep02-g1117.js';
 import { silGap, silBoxes, S15_END } from '../../lib/ep02-anim-g3b.js';
 import { report } from '../../lib/helpers-g4.js';
+import { printCorners } from '../../lib/ep02-corners.js';
 import { liveBake } from '../../lib/anim-g4.js';
 import { F, frameAt, rigBase, resetRig, seatedBreath, tremble, pulse, reach, sineTurn, sine, mix, remap, EASE, clamp01 } from '../../lib/ep02-anim-s14-17.js';
 
@@ -369,6 +370,8 @@ export default async function ({ W, H, params, renderer }) {
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0004, maxblur: 0.005 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.9 }, fps });
   // motion-blur sub-frames per local frame (see the plan)
   const subs = (f) => (seg === 'a' ? 1 : seg === 'b' ? (f >= 4 && f <= 9 ? 8 : f >= 2 && f <= 12 ? 4 : f >= 13 && f <= 18 ? 2 : f >= 39 ? 2 : 1) : (f >= 2 && f <= 17 ? 3 : 1));
+  // (step 5) the lit glass corners per frame for the edit's tracked call overlay: params.corners (stderr CORNERS JSON)
+  printCorners(params, { fps, subs, setState, camera, t0, corner: (sx, sy) => phone.localToWorld(V(sx * 0.22 * 1.15, sy * 0.43 * 1.15, 0.037 * 1.15)) });
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(tt) {

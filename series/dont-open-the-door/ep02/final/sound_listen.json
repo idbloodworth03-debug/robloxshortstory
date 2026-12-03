@@ -1,0 +1,282 @@
+{
+ "stops": [
+  {
+   "t": 9.223,
+   "stopped": [
+    "soft pulse"
+   ],
+   "stems": [
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -38.2,
+   "stem_rms_10ms_after_db": -43.8,
+   "mix_rms_10ms_before_db": -26.3,
+   "mix_rms_10ms_after_db": -19.1,
+   "click_scan": [
+    {
+     "stem": "music",
+     "edge": "soft pulse",
+     "hf_db": -97.4,
+     "hf_before_db": -96.2,
+     "jump_db": -1.2,
+     "click": false
+    }
+   ]
+  },
+  {
+   "t": 10.03,
+   "stopped": [
+    "dark drone"
+   ],
+   "stems": [
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -44.0,
+   "stem_rms_10ms_after_db": -28.6,
+   "mix_rms_10ms_before_db": -37.6,
+   "mix_rms_10ms_after_db": -26.2,
+   "click_scan": []
+  },
+  {
+   "t": 14.02,
+   "stopped": [
+    "goofy bouncy beat"
+   ],
+   "stems": [
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -64.7,
+   "stem_rms_10ms_after_db": -240.0,
+   "mix_rms_10ms_before_db": -44.6,
+   "mix_rms_10ms_after_db": -20.6,
+   "click_scan": [
+    {
+     "stem": "music",
+     "edge": "goofy bouncy beat",
+     "hf_db": -135.3,
+     "hf_before_db": -121.1,
+     "jump_db": -14.2,
+     "click": false
+    }
+   ]
+  },
+  {
+   "t": 22.9,
+   "stopped": [
+    "low drone",
+    "sub-bass swell"
+   ],
+   "stems": [
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -31.2,
+   "stem_rms_10ms_after_db": -240.0,
+   "mix_rms_10ms_before_db": -28.9,
+   "mix_rms_10ms_after_db": -56.3,
+   "click_scan": [
+    {
+     "stem": "music",
+     "edge": "sub-bass swell",
+     "hf_db": -88.7,
+     "hf_before_db": -89.2,
+     "jump_db": 0.4,
+     "click": false
+    },
+    {
+     "stem": "music",
+     "edge": "low drone",
+     "hf_db": -88.7,
+     "hf_before_db": -89.2,
+     "jump_db": 0.4,
+     "click": false
+    }
+   ]
+  },
+  {
+   "t": 27.04,
+   "stopped": [
+    "heartbeat"
+   ],
+   "stems": [
+    "fx"
+   ],
+   "stem_rms_10ms_before_db": -57.4,
+   "stem_rms_10ms_after_db": -36.5,
+   "mix_rms_10ms_before_db": -55.0,
+   "mix_rms_10ms_after_db": -15.5,
+   "click_scan": []
+  },
+  {
+   "t": 37.98,
+   "stopped": [
+    "faint high tone",
+    "closet murmur (B18-B20)"
+   ],
+   "stems": [
+    "fx",
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -52.1,
+   "stem_rms_10ms_after_db": -35.7,
+   "mix_rms_10ms_before_db": -49.7,
+   "mix_rms_10ms_after_db": -33.3,
+   "click_scan": [
+    {
+     "stem": "music",
+     "edge": "faint high tone",
+     "hf_db": -89.2,
+     "hf_before_db": -65.0,
+     "jump_db": -24.2,
+     "click": false
+    }
+   ]
+  },
+  {
+   "t": 45.282,
+   "stopped": [
+    "room tone",
+    "thin rising tone"
+   ],
+   "stems": [
+    "fx",
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -36.6,
+   "stem_rms_10ms_after_db": -240.0,
+   "mix_rms_10ms_before_db": -34.2,
+   "mix_rms_10ms_after_db": -34.0,
+   "click_scan": [
+    {
+     "stem": "fx",
+     "edge": "room tone",
+     "hf_db": -94.8,
+     "hf_before_db": -70.4,
+     "jump_db": -24.5,
+     "click": false
+    },
+    {
+     "stem": "music",
+     "edge": "thin rising tone",
+     "hf_db": -85.8,
+     "hf_before_db": -61.9,
+     "jump_db": -23.9,
+     "click": false
+    }
+   ]
+  },
+  {
+   "t": 52.55,
+   "stopped": [
+    "fridge hum (returns)",
+    "thin high tone (creeps in)",
+    "breath (slippers, phone)"
+   ],
+   "stems": [
+    "fx",
+    "music"
+   ],
+   "stem_rms_10ms_before_db": -42.4,
+   "stem_rms_10ms_after_db": -15.3,
+   "mix_rms_10ms_before_db": -40.0,
+   "mix_rms_10ms_after_db": -12.9,
+   "click_scan": [
+    {
+     "stem": "music",
+     "edge": "thin high tone (creeps in)",
+     "hf_db": -77.8,
+     "hf_before_db": -57.5,
+     "jump_db": -20.3,
+     "click": false
+    }
+   ]
+  },
+  {
+   "t": 57.25,
+   "stopped": [
+    "end of file (every stem)",
+    "end of file (every stem)",
+    "end of file (every stem)"
+   ],
+   "stems": [
+    "fx",
+    "music",
+    "voice"
+   ],
+   "stem_rms_10ms_before_db": -41.1,
+   "stem_rms_10ms_after_db": -240.0,
+   "mix_rms_10ms_before_db": -38.7,
+   "mix_rms_10ms_after_db": -240.0,
+   "click_scan": [
+    {
+     "stem": "fx",
+     "edge": "end of file",
+     "hf_db": -96.6,
+     "hf_before_db": -71.3,
+     "jump_db": -25.3,
+     "click": false
+    },
+    {
+     "stem": "music",
+     "edge": "end of file",
+     "hf_db": -112.7,
+     "hf_before_db": -88.7,
+     "jump_db": -24.0,
+     "click": false
+    },
+    {
+     "stem": "voice",
+     "edge": "end of file",
+     "hf_db": -200.0,
+     "hf_before_db": -200.0,
+     "jump_db": 0.0,
+     "click": false
+    }
+   ]
+  }
+ ],
+ "loop_seam": {
+  "last_sample": 0.0,
+  "first_sample": 0.013398289680480957,
+  "step_at_seam": 0.013398289680480957,
+  "end_rms_last_100ms_db": -35.0,
+  "end_rms_last_8ms_db": -41.8,
+  "start_rms_first_100ms_db": -16.7,
+  "hf_db_2ms_around_seam": -43.8,
+  "hf_db_4_20ms_before_seam": -69.2,
+  "hf_db_first_20ms": -43.8
+ },
+ "murmur": [
+  {
+   "beat": "B02",
+   "voice_rms_dbfs": -19.1,
+   "murmur_rms_dbfs": -41.7,
+   "murmur_under_voice_db": 22.6,
+   "murmur_under_voice_300_4000_db": 24.4,
+   "murmur_peak_dbfs": -27.0
+  },
+  {
+   "beat": "B18",
+   "voice_rms_dbfs": -19.9,
+   "murmur_rms_dbfs": -39.9,
+   "murmur_under_voice_db": 20.0,
+   "murmur_under_voice_300_4000_db": 22.0,
+   "murmur_peak_dbfs": -26.0
+  },
+  {
+   "beat": "B19",
+   "voice_rms_dbfs": -18.9,
+   "murmur_rms_dbfs": -45.5,
+   "murmur_under_voice_db": 26.6,
+   "murmur_under_voice_300_4000_db": 29.0,
+   "murmur_peak_dbfs": -28.5
+  },
+  {
+   "beat": "B20",
+   "voice_rms_dbfs": -19.3,
+   "murmur_rms_dbfs": -48.5,
+   "murmur_under_voice_db": 29.1,
+   "murmur_under_voice_300_4000_db": 31.6,
+   "murmur_peak_dbfs": -33.2
+  }
+ ]
+}

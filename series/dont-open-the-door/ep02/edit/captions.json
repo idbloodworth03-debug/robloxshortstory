@@ -1,0 +1,3282 @@
+{
+ "how": "Every caption chunk the edit puts on screen (src/edit.py): spoken chunks (F2-F4, timed from audio/word_times.json), B23's doubled chunks (deviation 6) and the sound captions (F5). Frames are inclusive; box = the settled ink box (fill + stroke) at 1080x1920 on its 4th frame.",
+ "fps": 30,
+ "captions": [
+  {
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "NOW IT'S",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 2,
+   "last_frame": 10,
+   "t0": 0.067,
+   "t1": 0.367,
+   "word_t": 0.052,
+   "word_frame": 2,
+   "pop_offset": 0,
+   "box": [
+    252,
+    1156,
+    828,
+    1263
+   ]
+  },
+  {
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "USING",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 11,
+   "last_frame": 20,
+   "t0": 0.367,
+   "t1": 0.7,
+   "word_t": 0.352,
+   "word_frame": 11,
+   "pop_offset": 0,
+   "box": [
+    348,
+    1156,
+    732,
+    1263
+   ]
+  },
+  {
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "MY VOICE",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 21,
+   "last_frame": 43,
+   "t0": 0.7,
+   "t1": 1.467,
+   "word_t": 0.712,
+   "word_frame": 21,
+   "pop_offset": 0,
+   "box": [
+    234,
+    1156,
+    846,
+    1263
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "AND IT SAYS",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 112,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 46,
+   "last_frame": 55,
+   "t0": 1.533,
+   "t1": 1.867,
+   "word_t": 1.52,
+   "word_frame": 46,
+   "pop_offset": 0,
+   "box": [
+    163,
+    1158,
+    917,
+    1262
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT'S MY",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 56,
+   "last_frame": 72,
+   "t0": 1.867,
+   "t1": 2.433,
+   "word_t": 1.863,
+   "word_frame": 56,
+   "pop_offset": 0,
+   "box": [
+    300,
+    1156,
+    780,
+    1263
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "TURN",
+   "colours": [
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 73,
+   "last_frame": 88,
+   "t0": 2.433,
+   "t1": 2.967,
+   "word_t": 2.423,
+   "word_frame": 73,
+   "pop_offset": 0,
+   "box": [
+    369,
+    1158,
+    711,
+    1263
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "JUST COATS",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 115,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 95,
+   "last_frame": 114,
+   "t0": 3.167,
+   "t1": 3.833,
+   "word_t": 3.155,
+   "word_frame": 95,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1157,
+    920,
+    1263
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "AND A PEEPHOLE",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 84,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 115,
+   "last_frame": 132,
+   "t0": 3.833,
+   "t1": 4.433,
+   "word_t": 3.835,
+   "word_frame": 115,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1168,
+    920,
+    1252
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THAT",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 133,
+   "last_frame": 140,
+   "t0": 4.433,
+   "t1": 4.7,
+   "word_t": 4.45,
+   "word_frame": 134,
+   "pop_offset": -1,
+   "box": [
+    369,
+    1158,
+    711,
+    1262
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "WASN'T THERE",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 94,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 141,
+   "last_frame": 160,
+   "t0": 4.7,
+   "t1": 5.367,
+   "word_t": 4.667,
+   "word_frame": 140,
+   "pop_offset": 1,
+   "box": [
+    164,
+    1165,
+    916,
+    1255
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "RULE 4",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 162,
+   "last_frame": 180,
+   "t0": 5.4,
+   "t1": 6.033,
+   "word_t": 5.41,
+   "word_frame": 162,
+   "pop_offset": 0,
+   "box": [
+    329,
+    1308,
+    751,
+    1413
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HEAR YOUR",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 181,
+   "last_frame": 188,
+   "t0": 6.033,
+   "t1": 6.3,
+   "word_t": 6.05,
+   "word_frame": 182,
+   "pop_offset": -1,
+   "box": [
+    186,
+    1306,
+    894,
+    1413
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "OWN VOICE?",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 112,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 189,
+   "last_frame": 206,
+   "t0": 6.3,
+   "t1": 6.9,
+   "word_t": 6.27,
+   "word_frame": 188,
+   "pop_offset": 1,
+   "box": [
+    162,
+    1308,
+    918,
+    1412
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "DON'T ANSWER",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 91,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 207,
+   "last_frame": 230,
+   "t0": 6.9,
+   "t1": 7.7,
+   "word_t": 6.915,
+   "word_frame": 207,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1316,
+    920,
+    1404
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THE LAST",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 240,
+   "last_frame": 247,
+   "t0": 8.0,
+   "t1": 8.267,
+   "word_t": 8.008,
+   "word_frame": 240,
+   "pop_offset": 0,
+   "box": [
+    242,
+    1306,
+    838,
+    1413
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "TENANT WROTE",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 89,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 248,
+   "last_frame": 266,
+   "t0": 8.267,
+   "t1": 8.9,
+   "word_t": 8.263,
+   "word_frame": 248,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1316,
+    920,
+    1404
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THAT FROM",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 267,
+   "last_frame": 276,
+   "t0": 8.9,
+   "t1": 9.233,
+   "word_t": 8.903,
+   "word_frame": 267,
+   "pop_offset": 0,
+   "box": [
+    182,
+    1306,
+    898,
+    1413
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "EXPERIENCE",
+   "colours": [
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1360
+    ]
+   },
+   "first_frame": 277,
+   "last_frame": 300,
+   "t0": 9.233,
+   "t1": 10.033,
+   "word_t": 9.223,
+   "word_frame": 277,
+   "pop_offset": 0,
+   "box": [
+    165,
+    1306,
+    915,
+    1413
+   ]
+  },
+  {
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "MY ROOMMATE'S",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 81,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 302,
+   "last_frame": 316,
+   "t0": 10.067,
+   "t1": 10.567,
+   "word_t": 10.076,
+   "word_frame": 302,
+   "pop_offset": 0,
+   "box": [
+    161,
+    1170,
+    919,
+    1250
+   ]
+  },
+  {
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FRISKING COATS",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 86,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 317,
+   "last_frame": 338,
+   "t0": 10.567,
+   "t1": 11.3,
+   "word_t": 10.58,
+   "word_frame": 317,
+   "pop_offset": 0,
+   "box": [
+    164,
+    1168,
+    916,
+    1252
+   ]
+  },
+  {
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FOR HIS",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 339,
+   "last_frame": 348,
+   "t0": 11.3,
+   "t1": 11.633,
+   "word_t": 11.3,
+   "word_frame": 339,
+   "pop_offset": 0,
+   "box": [
+    302,
+    1156,
+    778,
+    1263
+   ]
+  },
+  {
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "DRIVER",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 349,
+   "last_frame": 364,
+   "t0": 11.633,
+   "t1": 12.167,
+   "word_t": 11.62,
+   "word_frame": 349,
+   "pop_offset": 0,
+   "box": [
+    316,
+    1158,
+    764,
+    1262
+   ]
+  },
+  {
+   "beat": "B07",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "SIR?",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 373,
+   "last_frame": 379,
+   "t0": 12.433,
+   "t1": 12.667,
+   "word_t": 12.465,
+   "word_frame": 374,
+   "pop_offset": -1,
+   "box": [
+    404,
+    1156,
+    676,
+    1263
+   ]
+  },
+  {
+   "beat": "B07",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "I TIPPED YOU",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 112,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 380,
+   "last_frame": 388,
+   "t0": 12.667,
+   "t1": 12.967,
+   "word_t": 12.576,
+   "word_frame": 377,
+   "pop_offset": 3,
+   "box": [
+    161,
+    1158,
+    919,
+    1262
+   ]
+  },
+  {
+   "beat": "B07",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "20%!",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 389,
+   "last_frame": 415,
+   "t0": 12.967,
+   "t1": 13.867,
+   "word_t": 12.98,
+   "word_frame": 389,
+   "pop_offset": 0,
+   "box": [
+    374,
+    1156,
+    706,
+    1263
+   ]
+  },
+  {
+   "beat": "B08",
+   "speaker": null,
+   "kind": "sound",
+   "event": "knock-4",
+   "text": "KNOCK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "centre": [
+     500,
+     760
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 424,
+   "last_frame": 435,
+   "t0": 14.133,
+   "t1": 14.533,
+   "event_t": 14.14,
+   "counted": true,
+   "box": [
+    172,
+    688,
+    829,
+    829
+   ]
+  },
+  {
+   "beat": "B08",
+   "speaker": null,
+   "kind": "sound",
+   "event": "knock-5",
+   "text": "KNOCK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "centre": [
+     500,
+     760
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 439,
+   "last_frame": 453,
+   "t0": 14.633,
+   "t1": 15.133,
+   "event_t": 14.64,
+   "counted": true,
+   "box": [
+    169,
+    691,
+    826,
+    832
+   ]
+  },
+  {
+   "beat": "B08",
+   "speaker": null,
+   "kind": "sound",
+   "event": "knock-6",
+   "text": "KNOCK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 164,
+    "centre": [
+     500,
+     760
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 468,
+   "last_frame": 473,
+   "t0": 15.6,
+   "t1": 15.8,
+   "event_t": 15.59,
+   "counted": true,
+   "box": [
+    158,
+    682,
+    848,
+    829
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "DOOR-MILO",
+   "kind": "spoken",
+   "text": "MILO.",
+   "colours": [
+    "#B58CFF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": true,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 475,
+   "last_frame": 483,
+   "t0": 15.833,
+   "t1": 16.133,
+   "word_t": 15.846,
+   "word_frame": 475,
+   "pop_offset": 0,
+   "box": [
+    367,
+    1154,
+    709,
+    1261
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "DOOR-MILO",
+   "kind": "spoken",
+   "text": "IT'S ME.",
+   "colours": [
+    "#B58CFF",
+    "#B58CFF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": true,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 484,
+   "last_frame": 499,
+   "t0": 16.133,
+   "t1": 16.667,
+   "word_t": 16.15,
+   "word_frame": 484,
+   "pop_offset": 0,
+   "box": [
+    286,
+    1154,
+    790,
+    1261
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "DOOR-MILO",
+   "kind": "spoken",
+   "text": "YOUR TURN.",
+   "colours": [
+    "#B58CFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": true,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 500,
+   "last_frame": 524,
+   "t0": 16.667,
+   "t1": 17.5,
+   "word_t": 16.67,
+   "word_frame": 500,
+   "pop_offset": 0,
+   "box": [
+    168,
+    1154,
+    908,
+    1261
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "HE'S BUSY",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 527,
+   "last_frame": 537,
+   "t0": 17.567,
+   "t1": 17.933,
+   "word_t": 17.564,
+   "word_frame": 527,
+   "pop_offset": 0,
+   "box": [
+    214,
+    1156,
+    866,
+    1263
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "BRO!",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 538,
+   "last_frame": 545,
+   "t0": 17.933,
+   "t1": 18.2,
+   "word_t": 17.961,
+   "word_frame": 539,
+   "pop_offset": -1,
+   "box": [
+    392,
+    1156,
+    688,
+    1263
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "LEAVE A",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 546,
+   "last_frame": 554,
+   "t0": 18.2,
+   "t1": 18.5,
+   "word_t": 18.171,
+   "word_frame": 545,
+   "pop_offset": 1,
+   "box": [
+    281,
+    1158,
+    799,
+    1262
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "MESSAGE!",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 555,
+   "last_frame": 572,
+   "t0": 18.5,
+   "t1": 19.1,
+   "word_t": 18.491,
+   "word_frame": 555,
+   "pop_offset": 0,
+   "box": [
+    226,
+    1156,
+    854,
+    1263
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "RULE 4",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 581,
+   "last_frame": 599,
+   "t0": 19.367,
+   "t1": 20.0,
+   "word_t": 19.368,
+   "word_frame": 581,
+   "pop_offset": 0,
+   "box": [
+    329,
+    1158,
+    751,
+    1263
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "BROKEN",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 600,
+   "last_frame": 608,
+   "t0": 20.0,
+   "t1": 20.3,
+   "word_t": 20.015,
+   "word_frame": 600,
+   "pop_offset": 0,
+   "box": [
+    288,
+    1156,
+    792,
+    1263
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "ON MY",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 609,
+   "last_frame": 617,
+   "t0": 20.3,
+   "t1": 20.6,
+   "word_t": 20.31,
+   "word_frame": 609,
+   "pop_offset": 0,
+   "box": [
+    327,
+    1156,
+    753,
+    1263
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "BEHALF",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 618,
+   "last_frame": 633,
+   "t0": 20.6,
+   "t1": 21.133,
+   "word_t": 20.59,
+   "word_frame": 618,
+   "pop_offset": 0,
+   "box": [
+    304,
+    1158,
+    776,
+    1262
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "DOOR-MILO",
+   "kind": "spoken",
+   "text": "BRODY.",
+   "colours": [
+    "#B58CFF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": true,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 635,
+   "last_frame": 644,
+   "t0": 21.167,
+   "t1": 21.5,
+   "word_t": 21.164,
+   "word_frame": 635,
+   "pop_offset": 0,
+   "box": [
+    312,
+    1154,
+    764,
+    1261
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "DOOR-MILO",
+   "kind": "spoken",
+   "text": "IT'S ME.",
+   "colours": [
+    "#B58CFF",
+    "#B58CFF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": true,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 645,
+   "last_frame": 659,
+   "t0": 21.5,
+   "t1": 22.0,
+   "word_t": 21.51,
+   "word_frame": 645,
+   "pop_offset": 0,
+   "box": [
+    291,
+    1154,
+    795,
+    1261
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "DOOR-MILO",
+   "kind": "spoken",
+   "text": "COME CLOSER.",
+   "colours": [
+    "#B58CFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": true,
+    "scale": 1.0,
+    "size_px": 95,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 660,
+   "last_frame": 686,
+   "t0": 22.0,
+   "t1": 22.9,
+   "word_t": 21.99,
+   "word_frame": 660,
+   "pop_offset": 0,
+   "box": [
+    164,
+    1162,
+    912,
+    1254
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "OKAY.",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 688,
+   "last_frame": 695,
+   "t0": 22.933,
+   "t1": 23.2,
+   "word_t": 22.95,
+   "word_frame": 688,
+   "pop_offset": 0,
+   "box": [
+    344,
+    1156,
+    736,
+    1263
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "WHICH MILO",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 115,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 696,
+   "last_frame": 712,
+   "t0": 23.2,
+   "t1": 23.767,
+   "word_t": 23.211,
+   "word_frame": 696,
+   "pop_offset": 0,
+   "box": [
+    162,
+    1157,
+    918,
+    1263
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "HAS MY",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 713,
+   "last_frame": 722,
+   "t0": 23.767,
+   "t1": 24.1,
+   "word_t": 23.771,
+   "word_frame": 713,
+   "pop_offset": 0,
+   "box": [
+    291,
+    1156,
+    789,
+    1263
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "NUGGETS?",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 723,
+   "last_frame": 741,
+   "t0": 24.1,
+   "t1": 24.733,
+   "word_t": 24.091,
+   "word_frame": 723,
+   "pop_offset": 0,
+   "box": [
+    212,
+    1156,
+    868,
+    1263
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "3 GRAY FINGERS",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 88,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 750,
+   "last_frame": 780,
+   "t0": 25.0,
+   "t1": 26.033,
+   "word_t": 25.014,
+   "word_frame": 750,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1167,
+    920,
+    1253
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "RIGHT BY",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 781,
+   "last_frame": 793,
+   "t0": 26.033,
+   "t1": 26.467,
+   "word_t": 26.022,
+   "word_frame": 781,
+   "pop_offset": 0,
+   "box": [
+    252,
+    1156,
+    828,
+    1263
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HIS HEAD",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 794,
+   "last_frame": 810,
+   "t0": 26.467,
+   "t1": 27.033,
+   "word_t": 26.452,
+   "word_frame": 794,
+   "pop_offset": 0,
+   "box": [
+    252,
+    1156,
+    828,
+    1263
+   ]
+  },
+  {
+   "beat": "B15",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "I SLAM IT",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 813,
+   "last_frame": 832,
+   "t0": 27.1,
+   "t1": 27.767,
+   "word_t": 27.089,
+   "word_frame": 813,
+   "pop_offset": 0,
+   "box": [
+    256,
+    1156,
+    824,
+    1263
+   ]
+  },
+  {
+   "beat": "B15",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "BRODY ADDS",
+   "colours": [
+    "#3DFF6E",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 111,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 833,
+   "last_frame": 849,
+   "t0": 27.767,
+   "t1": 28.333,
+   "word_t": 27.765,
+   "word_frame": 833,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1158,
+    920,
+    1262
+   ]
+  },
+  {
+   "beat": "B15",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THE COUCH",
+   "colours": [
+    "#FFE600",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 850,
+   "last_frame": 869,
+   "t0": 28.333,
+   "t1": 29.0,
+   "word_t": 28.35,
+   "word_frame": 850,
+   "pop_offset": 0,
+   "box": [
+    182,
+    1156,
+    898,
+    1263
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "AND 1",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 871,
+   "last_frame": 878,
+   "t0": 29.033,
+   "t1": 29.3,
+   "word_t": 29.04,
+   "word_frame": 871,
+   "pop_offset": 0,
+   "box": [
+    359,
+    1158,
+    721,
+    1262
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THROW BLANKET",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 82,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 879,
+   "last_frame": 902,
+   "t0": 29.3,
+   "t1": 30.1,
+   "word_t": 29.31,
+   "word_frame": 879,
+   "pop_offset": 0,
+   "box": [
+    161,
+    1169,
+    919,
+    1251
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FOR SAFETY",
+   "colours": [
+    "#FFE600",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 903,
+   "last_frame": 923,
+   "t0": 30.1,
+   "t1": 30.8,
+   "word_t": 30.085,
+   "word_frame": 903,
+   "pop_offset": 0,
+   "box": [
+    163,
+    1156,
+    917,
+    1263
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "INSIDE-MILO",
+   "kind": "spoken",
+   "text": "MOM?",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 104,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 925,
+   "last_frame": 933,
+   "t0": 30.833,
+   "t1": 31.133,
+   "word_t": 30.848,
+   "word_frame": 925,
+   "pop_offset": 0,
+   "box": [
+    358,
+    1161,
+    722,
+    1259
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "INSIDE-MILO",
+   "kind": "spoken",
+   "text": "IT'S ME.",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 104,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 934,
+   "last_frame": 956,
+   "t0": 31.133,
+   "t1": 31.9,
+   "word_t": 31.15,
+   "word_frame": 934,
+   "pop_offset": 0,
+   "box": [
+    313,
+    1161,
+    767,
+    1259
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "INSIDE-MILO",
+   "kind": "spoken",
+   "text": "OPEN THE DOOR",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 87,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 957,
+   "last_frame": 985,
+   "t0": 31.9,
+   "t1": 32.867,
+   "word_t": 31.91,
+   "word_frame": 957,
+   "pop_offset": 0,
+   "box": [
+    163,
+    1168,
+    917,
+    1252
+   ]
+  },
+  {
+   "beat": "B18",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT'S",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 987,
+   "last_frame": 994,
+   "t0": 32.9,
+   "t1": 33.167,
+   "word_t": 32.932,
+   "word_frame": 988,
+   "pop_offset": -1,
+   "box": [
+    417,
+    1156,
+    663,
+    1263
+   ]
+  },
+  {
+   "beat": "B18",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "PRACTICING ME",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 91,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 995,
+   "last_frame": 1009,
+   "t0": 33.167,
+   "t1": 33.667,
+   "word_t": 33.101,
+   "word_frame": 993,
+   "pop_offset": 2,
+   "box": [
+    161,
+    1166,
+    919,
+    1254
+   ]
+  },
+  {
+   "beat": "B18",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FOR MOM",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1010,
+   "last_frame": 1029,
+   "t0": 33.667,
+   "t1": 34.333,
+   "word_t": 33.672,
+   "word_frame": 1010,
+   "pop_offset": 0,
+   "box": [
+    246,
+    1156,
+    834,
+    1263
+   ]
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "SHE'S",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1031,
+   "last_frame": 1038,
+   "t0": 34.367,
+   "t1": 34.633,
+   "word_t": 34.415,
+   "word_frame": 1032,
+   "pop_offset": -1,
+   "box": [
+    355,
+    1156,
+    725,
+    1263
+   ]
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "4 HOURS AWAY",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 93,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1039,
+   "last_frame": 1058,
+   "t0": 34.633,
+   "t1": 35.3,
+   "word_t": 34.601,
+   "word_frame": 1038,
+   "pop_offset": 1,
+   "box": [
+    160,
+    1165,
+    920,
+    1255
+   ]
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "PROBABLY FINE",
+   "colours": [
+    "#FFE600",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 93,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1059,
+   "last_frame": 1083,
+   "t0": 35.3,
+   "t1": 36.133,
+   "word_t": 35.287,
+   "word_frame": 1059,
+   "pop_offset": 0,
+   "box": [
+    163,
+    1165,
+    917,
+    1255
+   ]
+  },
+  {
+   "beat": "B20",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "I CALL MY",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1300
+    ]
+   },
+   "first_frame": 1086,
+   "last_frame": 1095,
+   "t0": 36.2,
+   "t1": 36.533,
+   "word_t": 36.192,
+   "word_frame": 1086,
+   "pop_offset": 0,
+   "box": [
+    232,
+    1246,
+    848,
+    1353
+   ]
+  },
+  {
+   "beat": "B20",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "REAL MOM",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1300
+    ]
+   },
+   "first_frame": 1096,
+   "last_frame": 1117,
+   "t0": 36.533,
+   "t1": 37.267,
+   "word_t": 36.53,
+   "word_frame": 1096,
+   "pop_offset": 0,
+   "box": [
+    210,
+    1246,
+    870,
+    1353
+   ]
+  },
+  {
+   "beat": "B20",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IMMEDIATELY",
+   "colours": [
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 106,
+    "centre": [
+     540,
+     1300
+    ]
+   },
+   "first_frame": 1118,
+   "last_frame": 1137,
+   "t0": 37.267,
+   "t1": 37.933,
+   "word_t": 37.26,
+   "word_frame": 1118,
+   "pop_offset": 0,
+   "box": [
+    160,
+    1252,
+    920,
+    1348
+   ]
+  },
+  {
+   "beat": "B21",
+   "speaker": null,
+   "kind": "sound",
+   "event": "ring-1",
+   "text": "RING.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "centre": [
+     500,
+     1150
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 1139,
+   "last_frame": 1153,
+   "t0": 37.967,
+   "t1": 38.467,
+   "event_t": 37.98,
+   "counted": false,
+   "box": [
+    270,
+    1085,
+    719,
+    1226
+   ]
+  },
+  {
+   "beat": "B21",
+   "speaker": null,
+   "kind": "sound",
+   "event": "ring-2",
+   "text": "RING.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "centre": [
+     500,
+     1150
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 1159,
+   "last_frame": 1173,
+   "t0": 38.633,
+   "t1": 39.133,
+   "event_t": 38.62,
+   "counted": false,
+   "box": [
+    280,
+    1076,
+    729,
+    1217
+   ]
+  },
+  {
+   "beat": "B22",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "HONESTLY?",
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1178,
+   "last_frame": 1187,
+   "t0": 39.267,
+   "t1": 39.6,
+   "word_t": 39.272,
+   "word_frame": 1178,
+   "pop_offset": 0,
+   "box": [
+    183,
+    1156,
+    897,
+    1263
+   ]
+  },
+  {
+   "beat": "B22",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "IT DOES A",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1188,
+   "last_frame": 1199,
+   "t0": 39.6,
+   "t1": 40.0,
+   "word_t": 39.612,
+   "word_frame": 1188,
+   "pop_offset": 0,
+   "box": [
+    238,
+    1156,
+    842,
+    1263
+   ]
+  },
+  {
+   "beat": "B22",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "BETTER YOU.",
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 111,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1200,
+   "last_frame": 1220,
+   "t0": 40.0,
+   "t1": 40.7,
+   "word_t": 40.012,
+   "word_frame": 1200,
+   "pop_offset": 0,
+   "box": [
+    162,
+    1158,
+    918,
+    1262
+   ]
+  },
+  {
+   "beat": "B23",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "SWEETIE?",
+   "colours": [
+    "#7FB8FF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1227,
+   "last_frame": 1245,
+   "t0": 40.9,
+   "t1": 41.533,
+   "word_t": 40.915,
+   "word_frame": 1227,
+   "pop_offset": 0,
+   "box": [
+    230,
+    1156,
+    850,
+    1263
+   ]
+  },
+  {
+   "beat": "B23",
+   "speaker": "INSIDE-MOM",
+   "kind": "double",
+   "text": "SWEETIE?",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 104,
+    "centre": [
+     540,
+     1330
+    ]
+   },
+   "first_frame": 1227,
+   "last_frame": 1245,
+   "t0": 40.9,
+   "t1": 41.533,
+   "word_t": 40.915,
+   "word_frame": 1227,
+   "pop_offset": 0,
+   "box": [
+    260,
+    1281,
+    820,
+    1379
+   ],
+   "double_of": "SWEETIE?"
+  },
+  {
+   "beat": "B23",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "I DROPPED",
+   "colours": [
+    "#7FB8FF",
+    "#7FB8FF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1246,
+   "last_frame": 1254,
+   "t0": 41.533,
+   "t1": 41.833,
+   "word_t": 41.526,
+   "word_frame": 1246,
+   "pop_offset": 0,
+   "box": [
+    216,
+    1156,
+    864,
+    1263
+   ]
+  },
+  {
+   "beat": "B23",
+   "speaker": "INSIDE-MOM",
+   "kind": "double",
+   "text": "I DROPPED",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 104,
+    "centre": [
+     540,
+     1330
+    ]
+   },
+   "first_frame": 1246,
+   "last_frame": 1254,
+   "t0": 41.533,
+   "t1": 41.833,
+   "word_t": 41.526,
+   "word_frame": 1246,
+   "pop_offset": 0,
+   "box": [
+    248,
+    1281,
+    832,
+    1379
+   ],
+   "double_of": "I DROPPED"
+  },
+  {
+   "beat": "B23",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "YOU OFF",
+   "colours": [
+    "#7FB8FF",
+    "#7FB8FF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1255,
+   "last_frame": 1264,
+   "t0": 41.833,
+   "t1": 42.167,
+   "word_t": 41.841,
+   "word_frame": 1255,
+   "pop_offset": 0,
+   "box": [
+    272,
+    1156,
+    808,
+    1263
+   ]
+  },
+  {
+   "beat": "B23",
+   "speaker": "INSIDE-MOM",
+   "kind": "double",
+   "text": "YOU OFF",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 104,
+    "centre": [
+     540,
+     1330
+    ]
+   },
+   "first_frame": 1255,
+   "last_frame": 1264,
+   "t0": 41.833,
+   "t1": 42.167,
+   "word_t": 41.841,
+   "word_frame": 1255,
+   "pop_offset": 0,
+   "box": [
+    299,
+    1281,
+    781,
+    1379
+   ],
+   "double_of": "YOU OFF"
+  },
+  {
+   "beat": "B23",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "6 HOURS AGO",
+   "colours": [
+    "#7FB8FF",
+    "#7FB8FF",
+    "#7FB8FF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 103,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1265,
+   "last_frame": 1294,
+   "t0": 42.167,
+   "t1": 43.167,
+   "word_t": 42.161,
+   "word_frame": 1265,
+   "pop_offset": 0,
+   "box": [
+    163,
+    1162,
+    917,
+    1258
+   ]
+  },
+  {
+   "beat": "B23",
+   "speaker": "INSIDE-MOM",
+   "kind": "double",
+   "text": "6 HOURS AGO",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 0.9,
+    "size_px": 92,
+    "centre": [
+     540,
+     1330
+    ]
+   },
+   "first_frame": 1265,
+   "last_frame": 1294,
+   "t0": 42.167,
+   "t1": 43.167,
+   "word_t": 42.161,
+   "word_frame": 1265,
+   "pop_offset": 0,
+   "box": [
+    202,
+    1286,
+    878,
+    1374
+   ],
+   "double_of": "6 HOURS AGO"
+  },
+  {
+   "beat": "B24",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "WORD FOR WORD",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 82,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1305,
+   "last_frame": 1327,
+   "t0": 43.5,
+   "t1": 44.267,
+   "word_t": 43.5,
+   "word_frame": 1305,
+   "pop_offset": 0,
+   "box": [
+    164,
+    1169,
+    916,
+    1251
+   ]
+  },
+  {
+   "beat": "B24",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "SAME SECOND",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 98,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1328,
+   "last_frame": 1349,
+   "t0": 44.267,
+   "t1": 45.0,
+   "word_t": 44.262,
+   "word_frame": 1328,
+   "pop_offset": 0,
+   "box": [
+    162,
+    1164,
+    918,
+    1256
+   ]
+  },
+  {
+   "beat": "B24",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FROM OUR",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1350,
+   "last_frame": 1357,
+   "t0": 45.0,
+   "t1": 45.267,
+   "word_t": 45.047,
+   "word_frame": 1351,
+   "pop_offset": -1,
+   "box": [
+    219,
+    1156,
+    861,
+    1263
+   ]
+  },
+  {
+   "beat": "B24",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "CLOSET",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1358,
+   "last_frame": 1375,
+   "t0": 45.267,
+   "t1": 45.867,
+   "word_t": 45.282,
+   "word_frame": 1358,
+   "pop_offset": 0,
+   "box": [
+    300,
+    1156,
+    780,
+    1263
+   ]
+  },
+  {
+   "beat": "B25",
+   "speaker": null,
+   "kind": "sound",
+   "event": "knock-7",
+   "text": "KNOCK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "centre": [
+     500,
+     830
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 1406,
+   "last_frame": 1418,
+   "t0": 46.867,
+   "t1": 47.3,
+   "event_t": 46.85,
+   "counted": true,
+   "box": [
+    172,
+    760,
+    829,
+    901
+   ]
+  },
+  {
+   "beat": "B25",
+   "speaker": null,
+   "kind": "sound",
+   "event": "knock-8",
+   "text": "KNOCK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "centre": [
+     500,
+     830
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 1422,
+   "last_frame": 1436,
+   "t0": 47.4,
+   "t1": 47.9,
+   "event_t": 47.4,
+   "counted": true,
+   "box": [
+    176,
+    756,
+    833,
+    897
+   ]
+  },
+  {
+   "beat": "B25",
+   "speaker": null,
+   "kind": "sound",
+   "event": "knock-9",
+   "text": "KNOCK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 172,
+    "centre": [
+     500,
+     830
+    ],
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     16,
+     12
+    ]
+   },
+   "first_frame": 1455,
+   "last_frame": 1461,
+   "t0": 48.5,
+   "t1": 48.733,
+   "event_t": 48.5,
+   "counted": true,
+   "box": [
+    137,
+    751,
+    859,
+    904
+   ]
+  },
+  {
+   "beat": "B26",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "HOLD ON.",
+   "colours": [
+    "#7FB8FF",
+    "#7FB8FF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1464,
+   "last_frame": 1486,
+   "t0": 48.8,
+   "t1": 49.567,
+   "word_t": 48.814,
+   "word_frame": 1464,
+   "pop_offset": 0,
+   "box": [
+    244,
+    1156,
+    836,
+    1263
+   ]
+  },
+  {
+   "beat": "B26",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "SOMEONE'S",
+   "colours": [
+    "#7FB8FF"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1487,
+   "last_frame": 1496,
+   "t0": 49.567,
+   "t1": 49.9,
+   "word_t": 49.57,
+   "word_frame": 1487,
+   "pop_offset": 0,
+   "box": [
+    170,
+    1156,
+    910,
+    1263
+   ]
+  },
+  {
+   "beat": "B26",
+   "speaker": "PHONE-MOM",
+   "kind": "spoken",
+   "text": "AT MY DOOR",
+   "colours": [
+    "#7FB8FF",
+    "#7FB8FF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": true,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 109,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1497,
+   "last_frame": 1519,
+   "t0": 49.9,
+   "t1": 50.667,
+   "word_t": 49.9,
+   "word_frame": 1497,
+   "pop_offset": 0,
+   "box": [
+    163,
+    1160,
+    917,
+    1260
+   ]
+  },
+  {
+   "beat": "B27",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "AND IT'LL",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1521,
+   "last_frame": 1528,
+   "t0": 50.7,
+   "t1": 50.967,
+   "word_t": 50.698,
+   "word_frame": 1521,
+   "pop_offset": 0,
+   "box": [
+    240,
+    1158,
+    840,
+    1262
+   ]
+  },
+  {
+   "beat": "B27",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "SOUND EXACTLY",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 85,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1529,
+   "last_frame": 1558,
+   "t0": 50.967,
+   "t1": 51.967,
+   "word_t": 50.962,
+   "word_frame": 1529,
+   "pop_offset": 0,
+   "box": [
+    162,
+    1168,
+    918,
+    1252
+   ]
+  },
+  {
+   "beat": "B27",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "LIKE ME",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1559,
+   "last_frame": 1575,
+   "t0": 51.967,
+   "t1": 52.533,
+   "word_t": 51.962,
+   "word_frame": 1559,
+   "pop_offset": 0,
+   "box": [
+    298,
+    1158,
+    782,
+    1262
+   ]
+  },
+  {
+   "beat": "B29",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HIT",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 1592,
+   "last_frame": 1599,
+   "t0": 53.067,
+   "t1": 53.333,
+   "word_t": 53.116,
+   "word_frame": 1593,
+   "pop_offset": -1,
+   "box": [
+    394,
+    1292,
+    606,
+    1396
+   ]
+  },
+  {
+   "beat": "B29",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "1,000 LIKES",
+   "colours": [
+    "#FFE600",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 1600,
+   "last_frame": 1625,
+   "t0": 53.333,
+   "t1": 54.2,
+   "word_t": 53.258,
+   "word_frame": 1598,
+   "pop_offset": 2,
+   "box": [
+    141,
+    1290,
+    859,
+    1420
+   ]
+  },
+  {
+   "beat": "B29",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FOR PART 3",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 1626,
+   "last_frame": 1656,
+   "t0": 54.2,
+   "t1": 55.233,
+   "word_t": 54.2,
+   "word_frame": 1626,
+   "pop_offset": 0,
+   "box": [
+    149,
+    1290,
+    851,
+    1397
+   ]
+  },
+  {
+   "beat": "B29",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "BEFORE",
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 1657,
+   "last_frame": 1664,
+   "t0": 55.233,
+   "t1": 55.5,
+   "word_t": 55.275,
+   "word_frame": 1658,
+   "pop_offset": -1,
+   "box": [
+    267,
+    1290,
+    733,
+    1397
+   ]
+  },
+  {
+   "beat": "B29",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "MY MOM OPENS",
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 88,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 1665,
+   "last_frame": 1691,
+   "t0": 55.5,
+   "t1": 56.4,
+   "word_t": 55.44,
+   "word_frame": 1663,
+   "pop_offset": 2,
+   "box": [
+    122,
+    1301,
+    878,
+    1387
+   ]
+  },
+  {
+   "beat": "B29",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HER DOOR",
+   "colours": [
+    "#FF2E2E",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "scale": 1.0,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 1692,
+   "last_frame": 1713,
+   "t0": 56.4,
+   "t1": 57.133,
+   "word_t": 56.4,
+   "word_frame": 1692,
+   "pop_offset": 0,
+   "box": [
+    189,
+    1290,
+    811,
+    1397
+   ]
+  }
+ ]
+}

@@ -70,6 +70,7 @@ import * as THREE from 'three';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { barricadeSet, finishMetal, hideLeftWall, seat, restOn, screenKey, coldNight, headWorld, facePoint, partHits, vertDepth, SEAT, BLANKET_FLOOR, V, blankPhone, handPos, aimLimb, BARRICADE } from '../../lib/ep02-g1117.js';
 import { report } from '../../lib/helpers-g4.js';
+import { printCorners } from '../../lib/ep02-corners.js';
 import { liveBake } from '../../lib/anim-g4.js';
 import { F, frameAt, rigBase, resetRig, lift, tremble, reach, sine, mix, remap, EASE, clamp01 } from '../../lib/ep02-anim-s14-17.js';
 
@@ -220,6 +221,8 @@ export default async function ({ W, H, params, renderer }) {
   }
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0012, maxblur: 0.007 }, bloom: { strength: 0.32, radius: 0.5, threshold: 1.05 }, fps });
   const subs = (f) => (!B27 ? (f < 54 ? 2 : 1) : f <= 0 ? 1 : f <= 3 ? 3 : f <= 10 ? 8 : f <= 17 ? 4 : f <= 46 ? 2 : 1);
+  // (step 5) the lit glass corners per frame for the edit's tracked call overlay: params.corners (stderr CORNERS JSON)
+  printCorners(params, { fps, subs, setState, camera, t0, corner: (sx, sy) => phone.localToWorld(V(sx * 0.22 * (params.psc ?? 1.0), sy * 0.43 * (params.psc ?? 1.0), 0.037 * (params.psc ?? 1.0))) });
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
     update(tt) {

@@ -51,6 +51,7 @@ import * as THREE from 'three';
 import { makeMilo } from '../../lib/figures.js';
 import { barricadeSet, finishMetal, seat, coldNight, handPhone, vertDepth, SEAT, V } from '../../lib/ep02-g1117.js';
 import { report } from '../../lib/helpers-g4.js';
+import { printCorners } from '../../lib/ep02-corners.js';
 import { liveBake } from '../../lib/anim-g4.js';
 import { frameAt, kick, pulse } from '../../lib/ep02-anim-s14-17.js';
 
@@ -127,6 +128,8 @@ export default async function ({ W, H, params, renderer }) {
   }
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus, aperture: params.ap ?? 0.0035, maxblur: 0.012 }, bloom: { strength: 0.3, radius: 0.5, threshold: 1.1 }, fps });
   const subs = (f) => (f >= F9 - 1 && f <= F9 + 3 ? 8 : f > F9 + 3 ? 4 : (f >= F7 && f <= F7 + 5) || (f >= F8 && f <= F8 + 5) ? 3 : 1);
+  // (step 5) the lit glass corners per frame for the edit's tracked call overlay: params.corners (stderr CORNERS JSON)
+  printCorners(params, { fps, subs, setState, camera, t0, corner: (sx, sy) => hp.L(sx * 0.22 * SC, sy * 0.43 * SC, 0.037 * SC) });
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.5 }, exposure: params.exp ?? 1.25,
     update(tt) {
