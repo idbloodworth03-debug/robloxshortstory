@@ -9,7 +9,7 @@
     2.5,
     2.9
   ],
-  "status": "story v2 (rewrite after the creator's notes), awaiting approval; times pre-measured from local Kokoro test renders, re-measured at step 2",
+  "status": "story v2 approved; times measured from the rendered voice lines",
   "gap_between_sentences": 0.4,
   "voices": {
     "NARRATOR": {
@@ -41,7 +41,7 @@
     {
       "id": "B01",
       "start": 0.0,
-      "end": 2.49,
+      "end": 2.48,
       "narration": "Brody. It's me.",
       "shots": [
         "S01"
@@ -62,16 +62,58 @@
       "location": "Milo's bedroom door, from the living room side (5:59 AM)",
       "camera": "S01: extreme close-up, locked off, very slow push-in",
       "captions": "BRODY. / IT'S ME. (purple italic with a 2-frame jitter, the style of every copy line)",
-      "target_dur": 2.49,
+      "target_dur": 2.48,
       "target_start": 0.0,
-      "audio": null,
+      "audio": {
+        "dur": 2.48,
+        "start": 0.0,
+        "end": 2.48,
+        "speaker": "GUEST-MILO",
+        "lead": 0.45,
+        "tail": 0.4,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 1.231,
+        "clip_lens": [
+          0.5733,
+          0.6576
+        ],
+        "first_word_t": 0.45,
+        "tail_measured": 0.402,
+        "clips": [
+          {
+            "file": "B01_GUEST-MILO_s1.wav",
+            "sentence": 1,
+            "text": "Brody.",
+            "speaker": "GUEST-MILO",
+            "start": 0.45,
+            "end": 1.0233,
+            "pan": -0.2
+          },
+          {
+            "file": "B01_GUEST-MILO_s2.wav",
+            "sentence": 2,
+            "text": "It's me.",
+            "speaker": "GUEST-MILO",
+            "start": 1.42,
+            "end": 2.0776,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 2.49,
+        "approved_start": 0.0,
+        "moved_start": 0.0,
+        "moved_dur": -0.01,
+        "heard_beat": "IT'S BRODIE IT'S ME",
+        "heard_beat_ok": true
+      },
       "source": "through Milo's bedroom door (flash-forward to 5:59 AM)",
       "hold": 0.0,
       "lead": 0.45,
       "tail": 0.4,
       "clips": [
         0.57,
-        0.67
+        0.66
       ],
       "sentences": [
         "Brody.",
@@ -82,14 +124,14 @@
         1.42
       ],
       "words": 3,
-      "wps": 1.2,
+      "wps": 1.21,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B02",
-      "start": 2.49,
-      "end": 4.07,
+      "start": 2.48,
+      "end": 4.06,
       "narration": "I didn't say that.",
       "shots": [
         "S01"
@@ -111,8 +153,40 @@
       "camera": "S01 continues (one shot across B01-B02)",
       "captions": "I DIDN'T / SAY THAT. (white, red on 'that')",
       "target_dur": 1.58,
-      "target_start": 2.49,
-      "audio": null,
+      "target_start": 2.48,
+      "audio": {
+        "dur": 1.58,
+        "start": 2.48,
+        "end": 4.06,
+        "speaker": "NARRATOR",
+        "lead": 0.1,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 0.978,
+        "clip_lens": [
+          0.9782
+        ],
+        "first_word_t": 2.58,
+        "tail_measured": 0.502,
+        "clips": [
+          {
+            "file": "B02_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "I didn't say that.",
+            "speaker": "NARRATOR",
+            "start": 2.58,
+            "end": 3.5582,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 1.58,
+        "approved_start": 2.49,
+        "moved_start": -0.01,
+        "moved_dur": -0.0,
+        "heard_beat": "NO I DIDN'T SAY THAT I",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.1,
@@ -124,7 +198,7 @@
         "I didn't say that."
       ],
       "sentence_starts": [
-        2.59
+        2.58
       ],
       "words": 4,
       "wps": 2.53,
@@ -133,8 +207,8 @@
     },
     {
       "id": "B03",
-      "start": 4.07,
-      "end": 7.43,
+      "start": 4.06,
+      "end": 7.41,
       "narration": "Just coats.",
       "shots": [
         "S02",
@@ -156,21 +230,53 @@
       "location": "Entry hall, at the closet (3:01 AM)",
       "camera": "S02: Part 1's last composition, static, for the swing; cut at 1.2 s to S03: over Milo's shoulder into the closet, the slow push-in begins",
       "captions": "JUST COATS. (yellow on 'coats')",
-      "target_dur": 3.36,
-      "target_start": 4.07,
-      "audio": null,
+      "target_dur": 3.35,
+      "target_start": 4.06,
+      "audio": {
+        "dur": 3.35,
+        "start": 4.06,
+        "end": 7.41,
+        "speaker": "NARRATOR",
+        "lead": 2.05,
+        "tail": 0.5,
+        "hold": 2.05,
+        "gap": 0.4,
+        "clip": 0.802,
+        "clip_lens": [
+          0.8017
+        ],
+        "first_word_t": 6.11,
+        "tail_measured": 0.498,
+        "clips": [
+          {
+            "file": "B03_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Just coats.",
+            "speaker": "NARRATOR",
+            "start": 6.11,
+            "end": 6.9117,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 3.36,
+        "approved_start": 4.07,
+        "moved_start": -0.01,
+        "moved_dur": -0.01,
+        "heard_beat": "JUST COATS",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 2.05,
       "lead": 2.05,
       "tail": 0.5,
       "clips": [
-        0.81
+        0.8
       ],
       "sentences": [
         "Just coats."
       ],
       "sentence_starts": [
-        6.12
+        6.11
       ],
       "words": 2,
       "wps": 0.6,
@@ -179,8 +285,8 @@
     },
     {
       "id": "B04",
-      "start": 7.43,
-      "end": 11.81,
+      "start": 7.41,
+      "end": 11.77,
       "narration": "And a peephole that was never there. It's behind that wall.",
       "shots": [
         "S03",
@@ -203,34 +309,76 @@
       "location": "Inside the coat closet, the back wall",
       "camera": "S03's push-in ends on the peephole; cut on 'there' to S04: extreme close-up, locked off, very slow push-in",
       "captions": "AND A PEEPHOLE / THAT WAS / NEVER THERE. / IT'S BEHIND / THAT WALL. (red on 'there' and 'wall')",
-      "target_dur": 4.38,
-      "target_start": 7.43,
-      "audio": null,
+      "target_dur": 4.36,
+      "target_start": 7.41,
+      "audio": {
+        "dur": 4.36,
+        "start": 7.41,
+        "end": 11.77,
+        "speaker": "NARRATOR",
+        "lead": 0.6,
+        "tail": 0.45,
+        "hold": 0.6,
+        "gap": 0.4,
+        "clip": 2.917,
+        "clip_lens": [
+          1.6929,
+          1.2238
+        ],
+        "first_word_t": 8.01,
+        "tail_measured": 0.446,
+        "clips": [
+          {
+            "file": "B04_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "And a peephole that was never there.",
+            "speaker": "NARRATOR",
+            "start": 8.01,
+            "end": 9.7029,
+            "pan": 0.0
+          },
+          {
+            "file": "B04_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "It's behind that wall.",
+            "speaker": "NARRATOR",
+            "start": 10.1,
+            "end": 11.3238,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.38,
+        "approved_start": 7.43,
+        "moved_start": -0.02,
+        "moved_dur": -0.02,
+        "heard_beat": "THERE AND A PEEP HOLE THAT WAS NEVER THERE IT'S BEHIND THAT WALL",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.6,
       "lead": 0.6,
       "tail": 0.45,
       "clips": [
-        1.7,
-        1.23
+        1.69,
+        1.22
       ],
       "sentences": [
         "And a peephole that was never there.",
         "It's behind that wall."
       ],
       "sentence_starts": [
-        8.03,
-        10.13
+        8.01,
+        10.1
       ],
       "words": 11,
-      "wps": 2.51,
+      "wps": 2.52,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B05",
-      "start": 11.81,
-      "end": 14.87,
+      "start": 11.77,
+      "end": 14.83,
       "narration": "Brody answered it. That let it in.",
       "shots": [
         "S05"
@@ -253,8 +401,50 @@
       "camera": "S05: eye-level shot down the hall at the front door, static (B06's pan starts from here)",
       "captions": "Captions below the strip: BRODY / ANSWERED IT. / THAT LET / IT IN. (green on 'Brody', red on 'in')",
       "target_dur": 3.06,
-      "target_start": 11.81,
-      "audio": null,
+      "target_start": 11.77,
+      "audio": {
+        "dur": 3.06,
+        "start": 11.77,
+        "end": 14.83,
+        "speaker": "NARRATOR",
+        "lead": 0.3,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 1.853,
+        "clip_lens": [
+          1.0453,
+          0.8081
+        ],
+        "first_word_t": 12.07,
+        "tail_measured": 0.502,
+        "clips": [
+          {
+            "file": "B05_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Brody answered it.",
+            "speaker": "NARRATOR",
+            "start": 12.07,
+            "end": 13.1152,
+            "pan": 0.0
+          },
+          {
+            "file": "B05_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "That let it in.",
+            "speaker": "NARRATOR",
+            "start": 13.52,
+            "end": 14.3281,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 3.06,
+        "approved_start": 11.81,
+        "moved_start": -0.04,
+        "moved_dur": 0.0,
+        "heard_beat": "THEN BRODIE ANSWERED IT THAT LET IT IN THAT",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.3,
@@ -268,8 +458,8 @@
         "That let it in."
       ],
       "sentence_starts": [
-        12.11,
-        13.56
+        12.07,
+        13.52
       ],
       "words": 7,
       "wps": 2.29,
@@ -278,8 +468,8 @@
     },
     {
       "id": "B06",
-      "start": 14.87,
-      "end": 19.68,
+      "start": 14.83,
+      "end": 19.62,
       "narration": "When the light outside died, it switched doors. It only moves in the dark.",
       "shots": [
         "S05"
@@ -301,34 +491,76 @@
       "location": "Entry hall, front door to closet",
       "camera": "S05: slow lateral pan at eye height, front door to closet (about 4 s)",
       "captions": "WHEN THE LIGHT / OUTSIDE DIED, / IT SWITCHED / DOORS. / IT ONLY MOVES / IN THE DARK. (red on 'doors' and 'dark')",
-      "target_dur": 4.81,
-      "target_start": 14.87,
-      "audio": null,
+      "target_dur": 4.79,
+      "target_start": 14.83,
+      "audio": {
+        "dur": 4.79,
+        "start": 14.83,
+        "end": 19.62,
+        "speaker": "NARRATOR",
+        "lead": 0.2,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 3.691,
+        "clip_lens": [
+          2.2396,
+          1.4513
+        ],
+        "first_word_t": 15.03,
+        "tail_measured": 0.499,
+        "clips": [
+          {
+            "file": "B06_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "When the light outside died, it switched doors.",
+            "speaker": "NARRATOR",
+            "start": 15.03,
+            "end": 17.2696,
+            "pan": 0.0
+          },
+          {
+            "file": "B06_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "It only moves in the dark.",
+            "speaker": "NARRATOR",
+            "start": 17.67,
+            "end": 19.1213,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.81,
+        "approved_start": 14.87,
+        "moved_start": -0.04,
+        "moved_dur": -0.02,
+        "heard_beat": "BUT WHEN THE LIGHT OUTSIDE DIED IT SWITCHED DOORS IT ONLY MOVES IN THE DARK",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.2,
       "tail": 0.5,
       "clips": [
-        2.25,
-        1.46
+        2.24,
+        1.45
       ],
       "sentences": [
         "When the light outside died, it switched doors.",
         "It only moves in the dark."
       ],
       "sentence_starts": [
-        15.07,
-        17.72
+        15.03,
+        17.67
       ],
       "words": 14,
-      "wps": 2.91,
+      "wps": 2.92,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B07",
-      "start": 19.68,
-      "end": 22.87,
+      "start": 19.62,
+      "end": 22.79,
       "narration": "Love you, Mom. Drive safe.",
       "shots": [
         "S04"
@@ -349,15 +581,57 @@
       "location": "Inside the coat closet, the back wall",
       "camera": "S04 again, a tighter frame",
       "captions": "LOVE YOU, MOM. / DRIVE SAFE. (purple italic, jitter)",
-      "target_dur": 3.19,
-      "target_start": 19.68,
-      "audio": null,
+      "target_dur": 3.17,
+      "target_start": 19.62,
+      "audio": {
+        "dur": 3.17,
+        "start": 19.62,
+        "end": 22.79,
+        "speaker": "GUEST-MILO",
+        "lead": 0.45,
+        "tail": 0.6,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 1.724,
+        "clip_lens": [
+          0.8643,
+          0.8592
+        ],
+        "first_word_t": 20.07,
+        "tail_measured": 0.601,
+        "clips": [
+          {
+            "file": "B07_GUEST-MILO_s1.wav",
+            "sentence": 1,
+            "text": "Love you, Mom.",
+            "speaker": "GUEST-MILO",
+            "start": 20.07,
+            "end": 20.9343,
+            "pan": 0.0
+          },
+          {
+            "file": "B07_GUEST-MILO_s2.wav",
+            "sentence": 2,
+            "text": "Drive safe.",
+            "speaker": "GUEST-MILO",
+            "start": 21.33,
+            "end": 22.1893,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 3.19,
+        "approved_start": 19.68,
+        "moved_start": -0.06,
+        "moved_dur": -0.02,
+        "heard_beat": "LOVE YOU MAM DRIVE SAFE DRIVE",
+        "heard_beat_ok": true
+      },
       "source": "through the closet's back wall",
       "hold": 0.0,
       "lead": 0.45,
       "tail": 0.6,
       "clips": [
-        0.88,
+        0.86,
         0.86
       ],
       "sentences": [
@@ -365,18 +639,18 @@
         "Drive safe."
       ],
       "sentence_starts": [
-        20.13,
-        21.41
+        20.07,
+        21.33
       ],
       "words": 5,
-      "wps": 1.57,
+      "wps": 1.58,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B08",
-      "start": 22.87,
-      "end": 25.25,
+      "start": 22.79,
+      "end": 25.14,
       "narration": "Bro. Why are you in the wall?",
       "shots": [
         "S06"
@@ -397,34 +671,76 @@
       "location": "At the open closet",
       "camera": "S06: two-shot at the closet, Brody and Milo kneeling side by side",
       "captions": "BRO. / WHY ARE YOU / IN THE WALL? (green, Brody's colour)",
-      "target_dur": 2.38,
-      "target_start": 22.87,
-      "audio": null,
+      "target_dur": 2.35,
+      "target_start": 22.79,
+      "audio": {
+        "dur": 2.35,
+        "start": 22.79,
+        "end": 25.14,
+        "speaker": "BRODY",
+        "lead": 0.1,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 1.347,
+        "clip_lens": [
+          0.4651,
+          0.8821
+        ],
+        "first_word_t": 22.89,
+        "tail_measured": 0.498,
+        "clips": [
+          {
+            "file": "B08_BRODY_s1.wav",
+            "sentence": 1,
+            "text": "Bro.",
+            "speaker": "BRODY",
+            "start": 22.89,
+            "end": 23.3551,
+            "pan": 0.0
+          },
+          {
+            "file": "B08_BRODY_s2.wav",
+            "sentence": 2,
+            "text": "Why are you in the wall?",
+            "speaker": "BRODY",
+            "start": 23.76,
+            "end": 24.6421,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 2.38,
+        "approved_start": 22.87,
+        "moved_start": -0.08,
+        "moved_dur": -0.03,
+        "heard_beat": "OH BRO WHY ARE YOU IN THE WALL",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.1,
       "tail": 0.5,
       "clips": [
-        0.48,
-        0.9
+        0.47,
+        0.88
       ],
       "sentences": [
         "Bro.",
         "Why are you in the wall?"
       ],
       "sentence_starts": [
-        22.97,
-        23.85
+        22.89,
+        23.76
       ],
       "words": 7,
-      "wps": 2.94,
+      "wps": 2.98,
       "laugh": true,
       "peak_at": null
     },
     {
       "id": "B09",
-      "start": 25.25,
-      "end": 29.99,
+      "start": 25.14,
+      "end": 29.86,
       "narration": "Not me. I said that to Mom at our door. It heard her too.",
       "shots": [
         "S07"
@@ -446,17 +762,69 @@
       "location": "At the open closet",
       "camera": "S07: close-up on Milo, static",
       "captions": "NOT ME. / I SAID THAT / TO MOM / AT OUR DOOR. / IT HEARD / HER TOO. (red on 'door', yellow on 'her too')",
-      "target_dur": 4.74,
-      "target_start": 25.25,
-      "audio": null,
+      "target_dur": 4.72,
+      "target_start": 25.14,
+      "audio": {
+        "dur": 4.72,
+        "start": 25.14,
+        "end": 29.86,
+        "speaker": "NARRATOR",
+        "lead": 0.15,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 3.274,
+        "clip_lens": [
+          0.7005,
+          1.6102,
+          0.9633
+        ],
+        "first_word_t": 25.29,
+        "tail_measured": 0.497,
+        "clips": [
+          {
+            "file": "B09_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Not me.",
+            "speaker": "NARRATOR",
+            "start": 25.29,
+            "end": 25.9905,
+            "pan": 0.0
+          },
+          {
+            "file": "B09_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "I said that to Mom at our door.",
+            "speaker": "NARRATOR",
+            "start": 26.39,
+            "end": 28.0003,
+            "pan": 0.0
+          },
+          {
+            "file": "B09_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "It heard her too.",
+            "speaker": "NARRATOR",
+            "start": 28.4,
+            "end": 29.3633,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.74,
+        "approved_start": 25.25,
+        "moved_start": -0.11,
+        "moved_dur": -0.02,
+        "heard_beat": "NO NOT ME I SAID THAT TO MAM AT OUR DOOR IT HURT HER TOO",
+        "heard_beat_ok": false
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.15,
       "tail": 0.5,
       "clips": [
-        0.71,
+        0.7,
         1.61,
-        0.97
+        0.96
       ],
       "sentences": [
         "Not me.",
@@ -464,19 +832,19 @@
         "It heard her too."
       ],
       "sentence_starts": [
-        25.4,
-        26.51,
-        28.52
+        25.29,
+        26.39,
+        28.4
       ],
       "words": 14,
-      "wps": 2.95,
+      "wps": 2.97,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B10",
-      "start": 29.99,
-      "end": 34.9,
+      "start": 29.86,
+      "end": 34.77,
       "narration": "Rule four. If you hear your own voice, don't answer. So I don't.",
       "shots": [
         "S04"
@@ -500,8 +868,60 @@
       "camera": "S04 again, at B04's framing",
       "captions": "Captions below the strip: RULE 4. / IF YOU HEAR / YOUR OWN VOICE / DON'T ANSWER. / SO I DON'T. (yellow on 'don't')",
       "target_dur": 4.91,
-      "target_start": 29.99,
-      "audio": null,
+      "target_start": 29.86,
+      "audio": {
+        "dur": 4.91,
+        "start": 29.86,
+        "end": 34.77,
+        "speaker": "NARRATOR",
+        "lead": 0.2,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 3.404,
+        "clip_lens": [
+          0.7952,
+          1.8188,
+          0.7904
+        ],
+        "first_word_t": 30.06,
+        "tail_measured": 0.5,
+        "clips": [
+          {
+            "file": "B10_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Rule four.",
+            "speaker": "NARRATOR",
+            "start": 30.06,
+            "end": 30.8552,
+            "pan": 0.0
+          },
+          {
+            "file": "B10_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "If you hear your own voice, don't answer.",
+            "speaker": "NARRATOR",
+            "start": 31.26,
+            "end": 33.0788,
+            "pan": 0.0
+          },
+          {
+            "file": "B10_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "So I don't.",
+            "speaker": "NARRATOR",
+            "start": 33.48,
+            "end": 34.2704,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.91,
+        "approved_start": 29.99,
+        "moved_start": -0.13,
+        "moved_dur": 0.0,
+        "heard_beat": "RULE RULE FOUR IF YOU HEAR YOUR OWN VOICE DON'T ANSWER SO I DON'T",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.2,
@@ -517,9 +937,9 @@
         "So I don't."
       ],
       "sentence_starts": [
-        30.19,
-        31.39,
-        33.61
+        30.06,
+        31.26,
+        33.48
       ],
       "words": 13,
       "wps": 2.65,
@@ -528,8 +948,8 @@
     },
     {
       "id": "B11",
-      "start": 34.9,
-      "end": 39.33,
+      "start": 34.77,
+      "end": 39.17,
       "narration": "No power. My phone has to hold it till sunrise.",
       "shots": [
         "S08"
@@ -551,34 +971,76 @@
       "location": "Entry hall floor, facing the open closet (3:03 AM)",
       "camera": "S08: floor-level two-shot, the propped phone and its beam in the foreground",
       "captions": "NO POWER. / MY PHONE / HAS TO HOLD IT / TILL SUNRISE. (red on 'power', yellow on 'sunrise')",
-      "target_dur": 4.43,
-      "target_start": 34.9,
-      "audio": null,
+      "target_dur": 4.4,
+      "target_start": 34.77,
+      "audio": {
+        "dur": 4.4,
+        "start": 34.77,
+        "end": 39.17,
+        "speaker": "NARRATOR",
+        "lead": 0.8,
+        "tail": 0.45,
+        "hold": 0.8,
+        "gap": 0.4,
+        "clip": 2.752,
+        "clip_lens": [
+          0.7649,
+          1.987
+        ],
+        "first_word_t": 35.57,
+        "tail_measured": 0.453,
+        "clips": [
+          {
+            "file": "B11_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "No power.",
+            "speaker": "NARRATOR",
+            "start": 35.57,
+            "end": 36.3349,
+            "pan": 0.0
+          },
+          {
+            "file": "B11_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "My phone has to hold it till sunrise.",
+            "speaker": "NARRATOR",
+            "start": 36.73,
+            "end": 38.717,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.43,
+        "approved_start": 34.9,
+        "moved_start": -0.13,
+        "moved_dur": -0.03,
+        "heard_beat": "NO POWER MY PHONE HAS TO HOLD IT TILL SUNRISE NO",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.8,
       "lead": 0.8,
       "tail": 0.45,
       "clips": [
-        0.78,
-        2.0
+        0.76,
+        1.99
       ],
       "sentences": [
         "No power.",
         "My phone has to hold it till sunrise."
       ],
       "sentence_starts": [
-        35.7,
-        36.88
+        35.57,
+        36.73
       ],
       "words": 10,
-      "wps": 2.26,
+      "wps": 2.27,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B12",
-      "start": 39.33,
-      "end": 42.14,
+      "start": 39.17,
+      "end": 41.92,
       "narration": "Mine's dead. I was tracking my nuggets.",
       "shots": [
         "S08"
@@ -599,34 +1061,76 @@
       "location": "Entry hall floor (3:03 AM)",
       "camera": "S08: snap punch-in on Brody and his dead phone on 'nuggets'",
       "captions": "MINE'S DEAD. / I WAS TRACKING / MY NUGGETS. (green)",
-      "target_dur": 2.81,
-      "target_start": 39.33,
-      "audio": null,
+      "target_dur": 2.75,
+      "target_start": 39.17,
+      "audio": {
+        "dur": 2.75,
+        "start": 39.17,
+        "end": 41.92,
+        "speaker": "BRODY",
+        "lead": 0.1,
+        "tail": 0.45,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 1.805,
+        "clip_lens": [
+          0.6512,
+          1.1539
+        ],
+        "first_word_t": 39.27,
+        "tail_measured": 0.446,
+        "clips": [
+          {
+            "file": "B12_BRODY_s1.wav",
+            "sentence": 1,
+            "text": "Mine's dead.",
+            "speaker": "BRODY",
+            "start": 39.27,
+            "end": 39.9212,
+            "pan": 0.0
+          },
+          {
+            "file": "B12_BRODY_s2.wav",
+            "sentence": 2,
+            "text": "I was tracking my nuggets.",
+            "speaker": "BRODY",
+            "start": 40.32,
+            "end": 41.4739,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 2.81,
+        "approved_start": 39.33,
+        "moved_start": -0.16,
+        "moved_dur": -0.06,
+        "heard_beat": "I SAID MINE'S DEAD I WAS TRACKING MY NUGGETS I",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.1,
       "tail": 0.45,
       "clips": [
-        0.69,
-        1.17
+        0.65,
+        1.15
       ],
       "sentences": [
         "Mine's dead.",
         "I was tracking my nuggets."
       ],
       "sentence_starts": [
-        39.43,
-        40.52
+        39.27,
+        40.32
       ],
       "words": 7,
-      "wps": 2.49,
+      "wps": 2.55,
       "laugh": true,
       "peak_at": null
     },
     {
       "id": "B13",
-      "start": 42.14,
-      "end": 45.71,
+      "start": 41.92,
+      "end": 45.48,
       "narration": "Brody falls asleep on the couch.",
       "shots": [
         "S09"
@@ -647,31 +1151,63 @@
       "location": "The living room and the hall mouth, seen from the living room (3:03 to 5:58 AM)",
       "camera": "S09: time-lapse wide from the living room, locked off, the couch in the foreground",
       "captions": "BRODY FALLS / ASLEEP / ON THE COUCH. (green on 'Brody', yellow on 'asleep')",
-      "target_dur": 3.57,
-      "target_start": 42.14,
-      "audio": null,
+      "target_dur": 3.56,
+      "target_start": 41.92,
+      "audio": {
+        "dur": 3.56,
+        "start": 41.92,
+        "end": 45.48,
+        "speaker": "NARRATOR",
+        "lead": 1.0,
+        "tail": 0.85,
+        "hold": 1.0,
+        "gap": 0.4,
+        "clip": 1.711,
+        "clip_lens": [
+          1.7107
+        ],
+        "first_word_t": 42.92,
+        "tail_measured": 0.849,
+        "clips": [
+          {
+            "file": "B13_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Brody falls asleep on the couch.",
+            "speaker": "NARRATOR",
+            "start": 42.92,
+            "end": 44.6307,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 3.57,
+        "approved_start": 42.14,
+        "moved_start": -0.22,
+        "moved_dur": -0.01,
+        "heard_beat": "BUT BRODIE FALLS ASLEEP ON THE COUCHES",
+        "heard_beat_ok": false
+      },
       "source": null,
       "hold": 1.0,
       "lead": 1.0,
       "tail": 0.85,
       "clips": [
-        1.72
+        1.71
       ],
       "sentences": [
         "Brody falls asleep on the couch."
       ],
       "sentence_starts": [
-        43.14
+        42.92
       ],
       "words": 6,
-      "wps": 1.68,
+      "wps": 1.69,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B14",
-      "start": 45.71,
-      "end": 50.29,
+      "start": 45.48,
+      "end": 50.05,
       "narration": "Now it can move. So I keep my mouth shut.",
       "shots": [
         "S10",
@@ -694,15 +1230,57 @@
       "location": "The hall floor at the closet (5:58 AM)",
       "camera": "S10: extreme close-up on the phone, hard cut to black; then S13: medium on Milo on the hall floor, locked off",
       "captions": "NOW IT / CAN MOVE. / SO I KEEP / MY MOUTH SHUT. (red on 'move')",
-      "target_dur": 4.58,
-      "target_start": 45.71,
-      "audio": null,
+      "target_dur": 4.57,
+      "target_start": 45.48,
+      "audio": {
+        "dur": 4.57,
+        "start": 45.48,
+        "end": 50.05,
+        "speaker": "NARRATOR",
+        "lead": 1.3,
+        "tail": 0.6,
+        "hold": 1.3,
+        "gap": 0.4,
+        "clip": 2.265,
+        "clip_lens": [
+          0.9793,
+          1.286
+        ],
+        "first_word_t": 46.78,
+        "tail_measured": 0.604,
+        "clips": [
+          {
+            "file": "B14_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Now it can move.",
+            "speaker": "NARRATOR",
+            "start": 46.78,
+            "end": 47.7593,
+            "pan": 0.0
+          },
+          {
+            "file": "B14_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "So I keep my mouth shut.",
+            "speaker": "NARRATOR",
+            "start": 48.16,
+            "end": 49.446,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.58,
+        "approved_start": 45.71,
+        "moved_start": -0.23,
+        "moved_dur": -0.01,
+        "heard_beat": "BUT NOW IT CAN MOVE SO I KEEP MY MOUTH SHUT AND I",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 1.3,
       "lead": 1.3,
       "tail": 0.6,
       "clips": [
-        0.99,
+        0.98,
         1.29
       ],
       "sentences": [
@@ -710,18 +1288,18 @@
         "So I keep my mouth shut."
       ],
       "sentence_starts": [
-        47.01,
-        48.4
+        46.78,
+        48.16
       ],
       "words": 10,
-      "wps": 2.18,
+      "wps": 2.19,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B15",
-      "start": 50.29,
-      "end": 52.69,
+      "start": 50.05,
+      "end": 52.42,
       "narration": "Bro? Where you at?",
       "shots": [
         "S11"
@@ -742,34 +1320,76 @@
       "location": "The living room in the dark; the voice from the closet down the hall (5:58 AM)",
       "camera": "S11: medium from beside the couch, Brody asleep in the foreground, locked off",
       "captions": "BRO? / WHERE YOU AT? (purple italic, jitter)",
-      "target_dur": 2.4,
-      "target_start": 50.29,
-      "audio": null,
+      "target_dur": 2.37,
+      "target_start": 50.05,
+      "audio": {
+        "dur": 2.37,
+        "start": 50.05,
+        "end": 52.42,
+        "speaker": "GUEST-BRODY",
+        "lead": 0.3,
+        "tail": 0.6,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 1.067,
+        "clip_lens": [
+          0.4456,
+          0.6211
+        ],
+        "first_word_t": 50.35,
+        "tail_measured": 0.599,
+        "clips": [
+          {
+            "file": "B15_GUEST-BRODY_s1.wav",
+            "sentence": 1,
+            "text": "Bro?",
+            "speaker": "GUEST-BRODY",
+            "start": 50.35,
+            "end": 50.7956,
+            "pan": 0.0
+          },
+          {
+            "file": "B15_GUEST-BRODY_s2.wav",
+            "sentence": 2,
+            "text": "Where you at?",
+            "speaker": "GUEST-BRODY",
+            "start": 51.2,
+            "end": 51.8211,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 2.4,
+        "approved_start": 50.29,
+        "moved_start": -0.24,
+        "moved_dur": -0.03,
+        "heard_beat": "YOU GROGUE WHERE YOU AT",
+        "heard_beat_ok": false
+      },
       "source": "from the closet's back wall, far down the hall",
       "hold": 0.0,
       "lead": 0.3,
       "tail": 0.6,
       "clips": [
-        0.46,
-        0.64
+        0.45,
+        0.62
       ],
       "sentences": [
         "Bro?",
         "Where you at?"
       ],
       "sentence_starts": [
-        50.59,
-        51.45
+        50.35,
+        51.2
       ],
       "words": 4,
-      "wps": 1.67,
+      "wps": 1.69,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B16",
-      "start": 52.69,
-      "end": 54.22,
+      "start": 52.42,
+      "end": 53.93,
       "narration": "Couch, bro.",
       "shots": [
         "S11"
@@ -790,31 +1410,63 @@
       "location": "The living room in the dark",
       "camera": "S11 continues, locked off (no push or snap zoom: this is the rule break, not a gag)",
       "captions": "COUCH, BRO. (green) with a small white italic tag '(ASLEEP)' above it",
-      "target_dur": 1.53,
-      "target_start": 52.69,
-      "audio": null,
+      "target_dur": 1.51,
+      "target_start": 52.42,
+      "audio": {
+        "dur": 1.51,
+        "start": 52.42,
+        "end": 53.93,
+        "speaker": "BRODY",
+        "lead": 0.2,
+        "tail": 0.6,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 0.715,
+        "clip_lens": [
+          0.7147
+        ],
+        "first_word_t": 52.62,
+        "tail_measured": 0.595,
+        "clips": [
+          {
+            "file": "B16_BRODY_s1.wav",
+            "sentence": 1,
+            "text": "Couch, bro.",
+            "speaker": "BRODY",
+            "start": 52.62,
+            "end": 53.3347,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 1.53,
+        "approved_start": 52.69,
+        "moved_start": -0.27,
+        "moved_dur": -0.02,
+        "heard_beat": "AND COUCH BROAD",
+        "heard_beat_ok": false
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.2,
       "tail": 0.6,
       "clips": [
-        0.73
+        0.71
       ],
       "sentences": [
         "Couch, bro."
       ],
       "sentence_starts": [
-        52.89
+        52.62
       ],
       "words": 2,
-      "wps": 1.31,
+      "wps": 1.32,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B17",
-      "start": 54.22,
-      "end": 59.36,
+      "start": 53.93,
+      "end": 59.04,
       "narration": "He answered his own voice. In his sleep. Now it knows where he is.",
       "shots": [
         "S11"
@@ -836,17 +1488,69 @@
       "location": "The living room in the dark",
       "camera": "S11 continues, locked off",
       "captions": "HE ANSWERED / HIS OWN VOICE. / IN HIS SLEEP. / NOW IT KNOWS / WHERE HE IS. (red on 'voice' and 'is')",
-      "target_dur": 5.14,
-      "target_start": 54.22,
-      "audio": null,
+      "target_dur": 5.11,
+      "target_start": 53.93,
+      "audio": {
+        "dur": 5.11,
+        "start": 53.93,
+        "end": 59.04,
+        "speaker": "NARRATOR",
+        "lead": 0.0,
+        "tail": 0.9,
+        "hold": 0.5,
+        "gap": 0.4,
+        "clip": 3.406,
+        "clip_lens": [
+          1.3701,
+          0.8061,
+          1.2299
+        ],
+        "first_word_t": 53.93,
+        "tail_measured": 0.9,
+        "clips": [
+          {
+            "file": "B17_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "He answered his own voice.",
+            "speaker": "NARRATOR",
+            "start": 53.93,
+            "end": 55.3001,
+            "pan": 0.0
+          },
+          {
+            "file": "B17_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "In his sleep.",
+            "speaker": "NARRATOR",
+            "start": 55.7,
+            "end": 56.5061,
+            "pan": 0.0
+          },
+          {
+            "file": "B17_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "Now it knows where he is.",
+            "speaker": "NARRATOR",
+            "start": 56.91,
+            "end": 58.1399,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 5.14,
+        "approved_start": 54.22,
+        "moved_start": -0.29,
+        "moved_dur": -0.03,
+        "heard_beat": "YES HE ANSWERED HIS OWN VOICE IN HIS SLEEP NOW IT KNOWS WHERE HE IS",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.5,
       "lead": 0.0,
       "tail": 0.9,
       "clips": [
-        1.38,
-        0.82,
-        1.24
+        1.37,
+        0.81,
+        1.23
       ],
       "sentences": [
         "He answered his own voice.",
@@ -854,19 +1558,19 @@
         "Now it knows where he is."
       ],
       "sentence_starts": [
-        54.22,
-        56.0,
-        57.22
+        53.93,
+        55.7,
+        56.91
       ],
       "words": 14,
-      "wps": 2.72,
+      "wps": 2.74,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B18",
-      "start": 59.36,
-      "end": 65.2,
+      "start": 59.04,
+      "end": 64.87,
       "narration": "Brody. It's me. Open the door.",
       "shots": [
         "S11",
@@ -888,16 +1592,68 @@
       "location": "Milo's bedroom door, beside the couch (5:59 AM)",
       "camera": "S11 for the knocks; cut on the third knock to S01: extreme close-up of the bedroom door (the hook's take)",
       "captions": "Sound captions: KNOCK. / KNOCK. / KNOCK. (the third bigger, red). Then: BRODY. / IT'S ME. / OPEN THE DOOR. (purple italic, jitter; red on 'DOOR')",
-      "target_dur": 5.84,
-      "target_start": 59.36,
-      "audio": null,
+      "target_dur": 5.83,
+      "target_start": 59.04,
+      "audio": {
+        "dur": 5.83,
+        "start": 59.04,
+        "end": 64.87,
+        "speaker": "GUEST-MILO",
+        "lead": 2.35,
+        "tail": 0.5,
+        "hold": 2.35,
+        "gap": 0.4,
+        "clip": 2.183,
+        "clip_lens": [
+          0.5733,
+          0.6576,
+          0.9524
+        ],
+        "first_word_t": 61.39,
+        "tail_measured": 0.498,
+        "clips": [
+          {
+            "file": "B18_GUEST-MILO_s1.wav",
+            "sentence": 1,
+            "text": "Brody.",
+            "speaker": "GUEST-MILO",
+            "start": 61.39,
+            "end": 61.9633,
+            "pan": -0.2
+          },
+          {
+            "file": "B18_GUEST-MILO_s2.wav",
+            "sentence": 2,
+            "text": "It's me.",
+            "speaker": "GUEST-MILO",
+            "start": 62.36,
+            "end": 63.0176,
+            "pan": -0.2
+          },
+          {
+            "file": "B18_GUEST-MILO_s3.wav",
+            "sentence": 3,
+            "text": "Open the door.",
+            "speaker": "GUEST-MILO",
+            "start": 63.42,
+            "end": 64.3724,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 5.84,
+        "approved_start": 59.36,
+        "moved_start": -0.32,
+        "moved_dur": -0.01,
+        "heard_beat": "IT'S BRODIE IT'S ME OPEN THE DOOR",
+        "heard_beat_ok": true
+      },
       "source": "through Milo's bedroom door, beside the couch",
       "hold": 2.35,
       "lead": 2.35,
       "tail": 0.5,
       "clips": [
         0.57,
-        0.67,
+        0.66,
         0.95
       ],
       "sentences": [
@@ -906,9 +1662,9 @@
         "Open the door."
       ],
       "sentence_starts": [
-        61.71,
-        62.68,
-        63.75
+        61.39,
+        62.36,
+        63.42
       ],
       "words": 6,
       "wps": 1.03,
@@ -917,8 +1673,8 @@
     },
     {
       "id": "B19",
-      "start": 65.2,
-      "end": 70.05,
+      "start": 64.87,
+      "end": 69.7,
       "narration": "That's my bedroom. I'm not in it. If I yell, it finds me too.",
       "shots": [
         "S13",
@@ -942,16 +1698,68 @@
       "location": "The hall floor, then Milo's bedroom door (5:59 AM)",
       "camera": "S13 (Milo, locked off); cut on 'If I yell' to S12: close on the bedroom door, the peephole high, the knob below, static",
       "captions": "THAT'S MY / BEDROOM. / I'M NOT / IN IT. / IF I YELL, / IT FINDS / ME TOO. (red on 'not' and 'finds')",
-      "target_dur": 4.85,
-      "target_start": 65.2,
-      "audio": null,
+      "target_dur": 4.83,
+      "target_start": 64.87,
+      "audio": {
+        "dur": 4.83,
+        "start": 64.87,
+        "end": 69.7,
+        "speaker": "NARRATOR",
+        "lead": 0.2,
+        "tail": 0.35,
+        "hold": 0.0,
+        "gap": 0.4,
+        "clip": 3.478,
+        "clip_lens": [
+          1.0402,
+          0.9326,
+          1.5057
+        ],
+        "first_word_t": 65.07,
+        "tail_measured": 0.354,
+        "clips": [
+          {
+            "file": "B19_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "That's my bedroom.",
+            "speaker": "NARRATOR",
+            "start": 65.07,
+            "end": 66.1102,
+            "pan": 0.0
+          },
+          {
+            "file": "B19_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "I'm not in it.",
+            "speaker": "NARRATOR",
+            "start": 66.51,
+            "end": 67.4426,
+            "pan": 0.0
+          },
+          {
+            "file": "B19_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "If I yell, it finds me too.",
+            "speaker": "NARRATOR",
+            "start": 67.84,
+            "end": 69.3457,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.85,
+        "approved_start": 65.2,
+        "moved_start": -0.33,
+        "moved_dur": -0.02,
+        "heard_beat": "WELL THAT'S MY BEDROOM I'M NOT IN IT IF I YELL IT FINDS ME TO COME",
+        "heard_beat_ok": false
+      },
       "source": null,
       "hold": 0.0,
       "lead": 0.2,
       "tail": 0.35,
       "clips": [
         1.04,
-        0.95,
+        0.93,
         1.51
       ],
       "sentences": [
@@ -960,19 +1768,19 @@
         "If I yell, it finds me too."
       ],
       "sentence_starts": [
-        65.4,
-        66.84,
-        68.19
+        65.07,
+        66.51,
+        67.84
       ],
       "words": 14,
-      "wps": 2.89,
+      "wps": 2.9,
       "laugh": false,
       "peak_at": null
     },
     {
       "id": "B20",
-      "start": 70.05,
-      "end": 74.76,
+      "start": 69.7,
+      "end": 74.4,
       "narration": "Hit one thousand likes for part three. Before Brody opens my door.",
       "shots": [
         "S12"
@@ -993,24 +1801,66 @@
       "location": "Milo's bedroom door (5:59 AM)",
       "camera": "S12 frozen (the freeze frame)",
       "captions": "HIT 1K LIKES / FOR PART 3. / BEFORE BRODY / OPENS MY DOOR. (red on 'door')",
-      "target_dur": 4.71,
-      "target_start": 70.05,
-      "audio": null,
+      "target_dur": 4.7,
+      "target_start": 69.7,
+      "audio": {
+        "dur": 4.7,
+        "start": 69.7,
+        "end": 74.4,
+        "speaker": "NARRATOR",
+        "lead": 0.5,
+        "tail": 0.2,
+        "hold": 0.5,
+        "gap": 0.4,
+        "clip": 3.599,
+        "clip_lens": [
+          1.9278,
+          1.6716
+        ],
+        "first_word_t": 70.2,
+        "tail_measured": 0.198,
+        "clips": [
+          {
+            "file": "B20_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Hit one thousand likes for part three.",
+            "speaker": "NARRATOR",
+            "start": 70.2,
+            "end": 72.1278,
+            "pan": 0.0
+          },
+          {
+            "file": "B20_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Before Brody opens my door.",
+            "speaker": "NARRATOR",
+            "start": 72.53,
+            "end": 74.2016,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.71,
+        "approved_start": 70.05,
+        "moved_start": -0.35,
+        "moved_dur": -0.01,
+        "heard_beat": "BUT HIT ONE THOUSAND LIKES FOR PART THREE BEFORE BRODIE OPENS MY DOOR",
+        "heard_beat_ok": true
+      },
       "source": null,
       "hold": 0.5,
       "lead": 0.5,
       "tail": 0.2,
       "clips": [
         1.93,
-        1.68
+        1.67
       ],
       "sentences": [
         "Hit one thousand likes for part three.",
         "Before Brody opens my door."
       ],
       "sentence_starts": [
-        70.55,
-        72.88
+        70.2,
+        72.53
       ],
       "words": 12,
       "wps": 2.55,

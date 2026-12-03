@@ -1,6 +1,6 @@
 # Don't Open The Door: Series Bible
 
-Vertical horror-comedy shorts for YouTube Shorts and TikTok. The characters are blocky toy figures made with AI video, there's a fast AI narrator, burned-in captions, and every episode ends with a like goal for the next part.
+Vertical horror-comedy shorts for YouTube Shorts and TikTok. The characters are blocky toy figures animated in 3D, there's one steady first-person narrator, burned-in captions, and every episode ends with a like goal for the next part.
 
 ---
 
@@ -24,7 +24,7 @@ The long mystery is what happened to H.
 
 ## 2. Tone
 
-**Horror-comedy brainrot, at roughly 60:40 scare to laugh.** In practice that's a joke every 6-10 seconds in the first two thirds, and almost none in the last 12 seconds.
+**Horror-comedy brainrot, at roughly 60:40 scare to laugh.** From Part 2 on (the creator's direction, production/VIDEO_RULES.md), that's 2-4 laughs per episode, the first by about 30 s, all of them before the dread starts, and none after it (Ep 1 ran a joke every 6-10 seconds; Ep 2 has two laughs plus three flat verdicts).
 
 - **Laughs are pressure valves.** A joke lands right *before* an escalation, never on top of a scare. The last laugh comes just before the drop (Ep 1: "Bro. It left with my nuggets.").
 - **The humans are funny. The monster never is.** The Late Guest never jokes, runs, yells or does anything goofy.
@@ -41,34 +41,39 @@ The long mystery is what happened to H.
 
 ## 3. Episode format spec
 
-**Length:** 50-60 s (target 56-59 s).
-- 150-180 spoken words, with numbers written as words for the TTS.
-- 2-5.5 s of sound-only beats (knocks, silence, stinger). Ep 1: {{SILENT}} s.
-- Narrator at about 3.3 words per second (195-205 wpm). Door voices slower (about 2.9).
+From Part 2 on, these numbers follow the creator's direction (production/VIDEO_RULES.md). They replace Ep 1's ({{RUNTIME}} s, {{BEATS}} beats, a narrator at about 3.3 words per second).
 
-**Beat skeleton** (fill this in for every episode):
+**Length:** whatever the story needs, up to about 75 s, never padded (Ep 2: 74.76 s).
+- About 14-20 beats, each with one new fact or event. Spoken beats run about 3-6 s, with a real pause between sentences (Ep 2: 20 beats, 0.4 s after each sentence).
+- The word count follows from the pace and the holds (Ep 2: 165 words). Numbers are written as words for the TTS.
+- A hold or a silence after each scare (knocks, a cut to black, a stamp, a stinger), inside the beat it belongs to (Ep 2: 9.1 s of scripted holds in 8 beats, and no standalone sound-only beat; Ep 1 had {{SILENT}} s of sound-only beats).
+- Narrator at 2.5-2.9 words per second averaged over his beats with the scripted holds taken out, and no beat over 3.0 (Ep 2: 2.77). The pace comes from the pauses, never from speeding a line up: every voice has one fixed speed (section 4).
+- 2-4 laughs (section 2). No whispered lines.
 
-| # | Beat | Target time | Spoken words | Job | Episode 1 |
-|---|---|---|---|---|---|
-| 1 | **HOOK** | 0.0-1.5 | 4-8 | A claim or threat that raises an instant question. A knock on frame 1. No intro, no channel name | "It's using my mom's voice." over Brody's hand turning the front knob (a flash-forward) |
-| 2 | **HOOK 2** | 1.5-3.5 | 5-7 | Sharpen the question | "My mom lives four hours away." |
-| 3 | **SETUP + RULE** | 3.5-10 | 18-24 | Say tonight's rule out loud. Show the rules overlay for at least 4 s (pause-bait). Plant one hidden thing | "Then he vanished." Rule two, the torn rule eight, the closet standing open a crack (shut by 0:40) |
-| 4 | **BRODY** | 10-15 | 12-18 | Brody's dumb plan for the night, which will break the rule | "He reads menus." Forty nuggets at 2:59 |
-| 5 | **3 AM TEST** | 15-20 | 8-12 plus 2 s of knocks | The signature knock. The rule is tested or broken. A "RULE X: BROKEN" stamp | "Coming!" Rule two broken in one second |
-| 6 | **ESCALATION** | 20-36 | 45-55 | Voice mimicry and the threat getting closer, with a joke every 3-5 s between scares | Tackle, Mom's voice, "text 'outside'", Brody's copied voice, shadows too far apart |
-| 7 | **TURN** | 36-42 | 12-16 plus 1 s | The pattern breaks (a missing knock, a light going out, silence). The last laugh | "Two is legal." The knocking stops and the hallway light dies (then the 10-frame glint between the now-shut closet's slats at 0:40.6, a rewatch plant). "It left with my nuggets." |
-| 8 | **CLIFFHANGER** | 42-54 | 25-32 plus 1-2 s | The planted thing pays off, then the consequence, then someone in danger, then a freeze-frame | The rule-eight half, the inside knock, "Sweetie... you let me in.", the knob |
-| 9 | **CTA** | last 4-5 s | 10-12 | "Hit [goal] likes for part [N+1]." plus a stakes line, over the freeze and the end card (the card pops on the freeze frame and stays at least 4.5 s). It must flow back into the hook on replay | "Hit one thousand likes for part two. Before Brody opens that door." |
+**Beat skeleton** (fill this in for every episode). From Part 2 on, the order is a guide, not a timing: beats can repeat or swap (Ep 2 puts Brody's lines inside the setup and the escalation, and saves the rule's break for the cliffhanger).
+
+| # | Beat | Job | Episode 1 | Episode 2 |
+|---|---|---|---|---|
+| 1 | **HOOK** | A claim or threat that raises an instant question. A knock on frame 1. No intro, no channel name | "It's using my mom's voice." over Brody's hand turning the front knob (a flash-forward) | The late third knock on Milo's bedroom door and his own voice through it: "Brody. It's me." (a flash-forward to 5:59) |
+| 2 | **HOOK 2** | Sharpen the question | "My mom lives four hours away." | "I didn't say that." |
+| 3 | **SETUP + RULE** | Say tonight's rule out loud. Show the rule on screen for at least 4 s (pause-bait). Plant one hidden thing | "Then he vanished." Rule two, the torn rule eight, the closet standing open a crack (shut by 0:40) | The closet opens into Milo's beam: coats, and a new peephole that blinks. How it got there: the rule 2 strip and the door-to-door arrow |
+| 4 | **BRODY** | Brody's dumb plan or line for the night, which will break the rule | "He reads menus." Forty nuggets at 2:59 | "Bro. Why are you in the wall?" / "Mine's dead. I was tracking my nuggets." |
+| 5 | **3 AM TEST** | The signature knock or voice. The rule is tested or broken. A "RULE X: BROKEN" stamp where it breaks | "Coming!" Rule two broken in one second | The wall plays back Milo's goodbye in his exact voice. Rule 4 strip: "So I don't." (kept) |
+| 6 | **ESCALATION** | The threat getting closer, one fact per beat, with a laugh between scares | Tackle, Mom's voice, "text 'outside'", Brody's copied voice, shadows too far apart | No power; the phone has to hold it till sunrise; Brody falls asleep; the battery races to 1% |
+| 7 | **TURN** | The pattern breaks (a missing knock, a light going out, silence). The last laugh comes before it | "Two is legal." The knocking stops and the hallway light dies (then the 10-frame glint between the now-shut closet's slats at 0:40.6, a rewatch plant). "It left with my nuggets." | The phone dies at 5:58: one cut to black. "Now it can move. So I keep my mouth shut." |
+| 8 | **CLIFFHANGER** | The planted thing pays off, then the consequence, then someone in danger, then a freeze-frame | The rule-eight half, the inside knock, "Sweetie... you let me in.", the knob | "Bro? Where you at?" / "Couch, bro." (RULE 4: BROKEN), the late knocks on Milo's bedroom door, "Brody. It's me. Open the door.", "That's my bedroom. I'm not in it.", the knob |
+| 9 | **CTA** | The last 4-5 s, 10-13 words: "Hit [goal] likes for part [N+1]." plus a stakes line, over the freeze and the end card (the card pops on the freeze frame and stays at least 4.5 s). It must flow back into the hook on replay | "Hit one thousand likes for part two. Before Brody opens that door." | "Hit one thousand likes for part three. Before Brody opens my door." |
 
 **Writing rules:**
 - Sentences of 9 words or fewer, with the key word last.
 - At most 3 "..." pauses per episode.
 - Narrate in the present tense; use the past tense only for backstory.
-- The narrator never reads door voices or Brody's lines. Each has its own TTS voice and caption color.
-- Every borrowed voice must be motivated: the Late Guest only uses voices it has heard near a door. Ep 1: Mom dropped the boys off at the front door that evening (section 11), paid off in Ep 2's phone call. Ep 2: Milo's own voice: he said goodbye to her at that same front door ("Love you, Mom. Drive safe."), heard on screen at the start of the closet's murmur in Ep 2.
+- The narrator never reads Brody's lines or the copies. Brody has his own TTS voice and caption color; a copy is the copied person's own voice with the wall muffle and purple jitter captions (section 4).
+- Write every line to work read flat: the words and the pauses carry the scare.
+- Every borrowed voice must be motivated: the Late Guest only uses voices it has heard near a door. Ep 1: Mom dropped the boys off at the front door that evening (section 11), paid off in Ep 2 ("It heard her too."). Ep 2: Milo's own voice: he said goodbye to her at that same front door ("Love you, Mom. Drive safe."), played back from the closet's back wall in Ep 2; Brody's: heard at the front door in Ep 1 and right at the closet in Ep 2.
 
 **Production rules:**
-- 16-20 main shots of 1.5-6 s each, plus at most two sub-second prop inserts (Ep 1: S09B, the sandal drop). One action per shot and one light source per shot.
+- 12-16 camera setups, each held longer, so fewer cuts (Ep 2: 13 setups, 19 cuts; Ep 1 had {{MAIN_SHOTS}} main shots of 1.5-6 s each), plus at most two sub-second prop inserts (Ep 1: S09B, the sandal drop). One action per shot and one light source per shot.
 - At most two characters in a shot, and **never contact between characters in one generation**. Show the aftermath instead.
 - Faces are printed decals: show emotion with body language and keep the decal constant ("His printed face decal stays exactly the same."). For a new expression, make a second start frame with a different decal and hard-cut to it.
 - Every shot gets a START FRAME text (frame 1 only, nothing moving, no Audio line) for the image tool, separate from its video prompt.
@@ -76,7 +81,7 @@ The long mystery is what happened to H.
 - The monster is mostly unseen (see section 6).
 - Each episode gets a new plot, a new rule and freshly generated shots (YouTube's inauthentic-content policy). Reusing a shot inside one episode as a callback is fine. Never recycle clips across episodes.
 
-**Cliffhanger variety:** rotate the type of cliffhanger. In Season 1: a hand on a knob (1), a voice on the phone (2), "don't turn around" (3), someone missing (4), every door goes quiet but one (5), a laugh you didn't make (6), a text message (7), the impossible text (8).
+**Cliffhanger variety:** rotate the type of cliffhanger. In Season 1: a hand on a knob (1), a voice where it shouldn't be (2: Milo's voice from the room he isn't in, and a warning he can't shout), "don't turn around" (3), someone missing (4), every door goes quiet but one (5), a laugh you didn't make (6), a text message (7), the impossible text (8).
 
 ---
 
@@ -86,25 +91,27 @@ The long mystery is what happened to H.
 - **Tense:** present tense, storytime style ("He grabs the knob. I tackle him."). Past tense only for backstory ("The last tenant left rules. Then he vanished.").
 - **Personality:**
   - Anxious but deadpan and sarcastic. He's the straight man.
-  - He never screams. He speeds up on jokes and drops to a near-whisper on the scary lines.
+  - He never screams. (From Part 2 on, the creator's direction: his voice stays exactly the same on every line, with no whispering and no speed changes. The words and the pauses carry the scare.)
   - He makes the smart call one second too late, and he roasts Brody while protecting him.
 - **Signature constructions:**
   - "[Thing]. [Flat verdict]." ("Rule two. Broken in one second.")
   - "Real [X] don't [Y]." ("Real moms don't knock.")
   - "Of course, [Brody doing the worst thing]."
-- **TTS:** one narrator voice for the whole series (ElevenLabs Multilingual v2, Speed 1.15-1.20, Stability 45%, Similarity 75%, Style 0). Never switch it. Avoid voices that expire on Dec 31, 2026. Episode 1's SCRIPT.md has the full voice cast.
+- **TTS:** one narrator voice for the whole series: Kokoro am_adam at a fixed speed of 1.09 (Part 1's base speed), the same speed and level on every line, never fitted per line (Part 1 fitted some lines up to about 1.35x; from Part 2 on, never). Never switch it. Episode 1's SCRIPT.md has Part 1's voice cast; from Part 2 on, each episode's SCRIPT.md (section 4) has its cast.
 
 **Voice cast for the series:**
 
+**From Part 2 on (the creator's direction, production/VIDEO_RULES.md):** every voice stays the same the whole time: one voice, one speed, one level, with no whispering, no pitch shifts and no emotional delivery. A copy uses the person's exact voice. Only a light through-the-wall muffle or a phone-speaker filter may change where a voice seems to come from. Where the table below says otherwise, this note wins.
+
 | Voice | Use | Treatment |
 |---|---|---|
-| NARRATOR | Milo | Dry, the loudest steady element |
-| BRODY | Brody's real lines | Its own upbeat voice, dry and close. Green captions |
-| DOOR-[NAME] | The Late Guest wearing someone's voice through a door | The same TTS voice as that person (or a stock voice for new people), Speed 1.0, Stability 75-85%, pitched down 1-3 semitones, muffled through wood. Purple jitter captions |
-| INSIDE-[NAME] | The Late Guest wearing a voice inside the room (Ep 1: INSIDE-MOM) | The same voice with no muffle and no reverb, close and centered. Red italic captions |
-| PHONE-[NAME] | A real person's voice through a phone speaker (Ep 2: Mom) | Their own voice at natural speed, band-passed 300-3400 Hz, light saturation, a faint line hiss. Phone-blue (#7FB8FF) italic captions |
+| NARRATOR | Milo | Kokoro am_adam at a fixed 1.09 (Part 1's base speed), never fitted per line. Dry, centered and close, no muffle, the reference loudness. White captions |
+| BRODY | Brody's real lines | Kokoro am_puck at a fixed 1.15 with his fixed bright EQ (high-pass 120 Hz, treble +3 dB), exactly as Part 1 shipped. Dry and close, the same loudness as the narrator. Green captions |
+| MOM | Mom's real voice, in person (Eps 7-8) | Kokoro af_heart at one fixed speed. Her copies are GUEST-MOM |
+| GUEST-[NAME] | The Late Guest using someone's voice from behind a wall or a door (Ep 2: GUEST-MILO, GUEST-BRODY). It replaces Ep 1's pitched DOOR- and whispered INSIDE- voices | That person's exact chain (voice, speed, EQ, level), plus the same light wall muffle on every copy line: low-pass about 3 kHz at 12 dB/octave, no reverb, no pitch change, panned toward its wall or door, normalized to the same loudness as every other line. Purple (#B58CFF) italic captions with a 2-frame jitter |
+| PHONE-[NAME] | Only a real person on a real phone | Their own voice at its one fixed speed, band-passed 300-3400 Hz, light saturation, a faint line hiss. Phone-blue (#7FB8FF) italic captions |
 
-The exact TTS settings for every voice are in `production/locks.txt`, generated with Episode 1's SCRIPT.md voice cast from the same source. The local Kokoro renders (voice, base speed, pitch, effects) are locked per episode in `epNN/src/voices.py` (Ep 2 adds DOOR-MILO, INSIDE-MILO, PHONE-MOM and the INSIDE-MOM sync layer).
+Part 1's TTS settings are in `production/locks.txt`, generated with Episode 1's SCRIPT.md voice cast from the same source. From Part 2 on, the local Kokoro renders (voice, fixed speed, effects) are locked per episode in `epNN/src/voices.py` and listed in that episode's SCRIPT.md (Ep 2: NARRATOR, BRODY, GUEST-MILO and GUEST-BRODY).
 
 ---
 
@@ -144,10 +151,10 @@ The exact TTS settings for every voice are in `production/locks.txt`, generated 
 
 ### Mom, Milo's mom
 
-- **Role:** the voice the Late Guest borrows most. She is voice-only in Episode 1: that evening she dropped the boys off and said goodbye at the apartment's front door, which is where the Late Guest heard her voice, then drove the four hours home (never shown in Ep 1; Ep 2's phone call pays it off). She's on the phone in Episode 2 and appears in Episodes 7-8.
+- **Role:** the voice the Late Guest borrows most. She is voice-only in Episode 1: that evening she dropped the boys off and said goodbye at the apartment's front door, which is where the Late Guest heard her voice, then drove the four hours home (never shown in Ep 1; Ep 2 pays it off: "I said that to Mom at our door. It heard her too."). She isn't heard in Episode 2. She texts in Episode 3 (her morning text plants the weekend visit) and appears in Episodes 7-8.
 - **Personality:** warm, sleepy and practical. She calls Milo "sweetie", which is why the fake is so convincing. She never knocks: she texts "outside" from the car. That tell pays off in the season finale.
 
-**CHARACTER LOCK: MOM** (paste verbatim, from Episode 2 on):
+**CHARACTER LOCK: MOM** (paste verbatim whenever she is on screen):
 
 ```text
 {{LOCK_MOM}}
@@ -167,20 +174,26 @@ The exact TTS settings for every voice are in `production/locks.txt`, generated 
 
 **How it works** (the writers' rules; never break these):
 1. It arrives at exactly **3:00 AM** and always knocks in threes: **KNOCK... KNOCK... ......KNOCK**, with the third about half a second late. Any change to the count means something.
-2. It **keeps every voice ever spoken near a door** and plays voices back too calm, too even and a beat too slow. It listens at the doors of a home it will visit at any hour, long before it knocks. It only uses voices it has heard near a door, so a borrowed voice has to be motivated: on screen, or set up in this bible and paid off on screen by the next episode (Ep 1's Mom voice: she dropped the boys off at the front door that evening, paid off in Ep 2's phone call; Ep 2's Milo voice: his goodbye to her at that door, "Love you, Mom. Drive safe.", which opens the closet's murmur in Ep 2). It can make new sentences in a borrowed voice.
+2. It **keeps every voice ever spoken near a door** and plays it back exactly: the person's own voice, speed and level, muffled only by the wall or door it's behind. It listens at the doors of a home it will visit at any hour, long before it knocks. It only uses voices it has heard near a door, so a borrowed voice has to be motivated: on screen, or set up in this bible and paid off on screen by the next episode (Ep 1's Mom voice: she dropped the boys off at the front door that evening, paid off in Ep 2: "It heard her too."; Ep 2's Milo voice: his goodbye to her at that door, "Love you, Mom. Drive safe.", played back from the closet's back wall in Ep 2). It can make new sentences in a borrowed voice (Ep 2: "Bro? Where you at?", "Brody. It's me. Open the door.").
 3. **It can't come in unless invited.** Answering a three-knock counts as an invitation ("Answering lets it in"). Opening the door is worse.
-4. Once it's invited, it can use **any door in the home**: closets, bedrooms, the bathroom, cabinets, even the fridge. **When the knocking stops, it's already inside.** It is only ever behind one door at a time, and it changes doors only in the dark (Ep 1: the moment the hallway light dies at 0:39.3, it slips into the closet and shuts it from inside, unseen; its glint shows between the shut slats at 0:40.6). Once inside, it can throw a borrowed voice through every door at once (Ep 5).
-5. **It sees through doors.** Its face is a peephole. Anywhere it has been, a small brass peephole appears where there wasn't one. Looking through a peephole after 3 AM lets it look back.
-6. **It only moves in the dark.** It's never seen moving in light, so the boys' phone flashlights are their one tool, and lights going out is always bad.
-7. **It takes whoever says the headcount out loud when there's one extra (fridge rule 5), or opens a door for it after 3 AM**, and keeps them "behind the doors". Anyone it keeps long enough becomes the next guest. That's what happened to H. (revealed in Ep 7).
+4. Once it's invited, it can use **any door in the home**: closets, bedrooms, the bathroom, cabinets, even the fridge. **When the knocking stops, it's already inside.** It is only ever behind one door at a time, and it changes doors only in the dark (Ep 1: the moment the hallway light dies at 0:39.3, it slips into the closet and shuts it from inside, unseen; its glint shows between the shut slats at 0:40.6. Ep 2: when the phone dies at 5:58, it moves from the closet to Milo's bedroom door). "Behind a door" includes the back wall of that door's closet or room: in Ep 2 it sits behind the closet's back wall and looks through a new peephole there, which is why the open closet looks empty. Once inside, it can throw a borrowed voice through every door at once (Ep 5).
+5. **It sees through doors.** Its face is a peephole. Anywhere it has been, a small brass peephole appears where there wasn't one. Looking through a peephole after 3 AM lets it look back. It sees only what light shows its peephole. From Ep 2 on there are two permanent brass peepholes, both high up, at the height of something very tall: on the closet's back wall (exactly where Ep 1's glint was) and on Milo's bedroom door.
+6. **It only moves in the dark, and light holds it:** while light is on it, it can't move or take anyone (it can still blink). In the dark it can switch doors, and it finds people by what they say: an answer, or saying where you are, tells it where you are; a silent person is hidden from it. Never by footsteps, breathing or snoring. It never hunts or runs; it stays behind doors and asks to be let out. It's never seen moving in light, so the boys' phone flashlights are their one tool, and lights going out is always bad.
+7. **It takes whoever says the headcount out loud when there's one extra (fridge rule 5), or opens a door it is behind after 3 AM, unless light is on it**, and keeps them "behind the doors". Anyone it keeps long enough becomes the next guest. That's what happened to H. (revealed in Ep 7). (Ep 2: Brody opens the closet at 3:01 in Milo's beam and isn't taken. Ep 8: Milo opens the front door under the lit building hallway and isn't taken.)
 8. **It can't laugh.** It wants to learn a laugh (rule 7).
+
+**Writers' notes on the night:**
+- **Timing.** Rule 1 above holds: every Ep 2 event happens inside the home after 3:00 AM (3:01 to 5:59 AM). Nothing in the season relies on it visiting Mom's house.
+- **Sunrise ends its night.** It follows from rule 6: daylight is light. At sunrise (6:00 in Season 1) it stops until the next 3:00 AM, when it knocks at the front door again (rule 1 unchanged). Ep 2 states it only as Milo's plan ("My phone has to hold it till sunrise."); Ep 3's cold open resolves on it. Every night has a hard end.
+- **Power** (never explained on screen). From the fridge-hum cut in Ep 1 (48.5 s), the home's power is out for the rest of that night, and it's back by Night 2. Ep 2 shows it only through the dead wall switch; section 10.8 stays (the hum is never explained). Ep 3 has power and lamps; Ep 4's bulbs dying at 2:58 is a new event.
 
 **What we're allowed to show:**
 
 | Episodes | Allowed |
 |---|---|
 | 1 | Foot shadows under the door (too far apart, still when the light dies), the mail-slot flap lifting, one long gray fingertip that never leaves the dark gap under the closet, brass lens glints between the shut closet's slats (a 10-frame rewatch plant at 0:40.6, then the cliffhanger glint) |
-| 2-3 | The brass peephole lens through a peephole (it blinks), a peephole appearing in a wall, one hand curling around a door frame |
+| 2 | Peepholes only: the two new ones (the closet's back wall and Milo's bedroom door), the closet's lens blinking once in the beam |
+| 3 | The brass peephole lens through a peephole (it blinks), a peephole appearing in a wall, one hand curling around a door frame |
 | 4-6 | A stooped silhouette in a dark doorway, backlit and still. A shape under a blanket. The navy blazer sleeve |
 | 7-8 | The peephole head and blazer in shadow for one or two frames at most |
 | Never | Its full body in clear light, a mouth or teeth, gore, it touching anyone on screen, it moving while lit |
@@ -189,14 +202,14 @@ The exact TTS settings for every voice are in `production/locks.txt`, generated 
 - **The knock.** Heavy knuckles on hollow wood with a sub-bass thump; the third knock is late.
 - **When it talks through the front door:** a mail-slot squeak, then a metal CLACK.
 - **Its presence kills appliance hum:** the fridge hum cuts out right before it's close.
-- **Borrowed voices are muffled through wood.** When it's inside the room the voice turns dry, close and centered.
+- **Borrowed voices come through the wall or the door it's behind:** the person's exact voice with the same light muffle on every copy line (no reverb, no pitch change), panned toward that wall or door. From Part 2 on there is no separate "inside the room" voice.
 
 **Voice mimicry, for writers:**
 - It's polite: "sweetie", "let me in", "open the door".
-- Its "you" means whoever is listening, not whoever answered. In Ep 1, "Sweetie... you let me in." is whispered to Milo although Brody answered: to it, the whole home let it in (and the comments get to argue about whose fault it is).
-- It never says its own name and never laughs.
+- Its "you" means whoever is listening, not whoever answered. In Ep 1, "Sweetie... you let me in." is aimed at Milo although Brody answered: to it, the whole home let it in (and the comments get to argue about whose fault it is).
+- It never says its own name, never laughs and never jokes, so a joke is the one thing a copy never says (Ep 3's cold open).
 - It can copy a line within seconds of hearing it (Ep 1: Brody speaks, then the door says "Yo, it's Brody").
-- Each copy is a little deeper than the original, so Brody always notices.
+- Each copy is exact: the person's own voice, speed and level, with only the light muffle of the wall or door and purple jitter captions. Nobody can tell a copy by its sound (Ep 2: Brody asks the real Milo why he's in the wall); only what it says and where it comes from give it away. Write copy lines to work read flat.
 
 **MONSTER LOCK: THE LATE GUEST** (paste verbatim, and only into prompts where part of it is visible. Add "show only ..." to the action. In partial reveals, such as Ep 1's single fingertip, paste only the sentences for what is visible: see the partial locks in section 9):
 
@@ -204,7 +217,7 @@ The exact TTS settings for every voice are in `production/locks.txt`, generated 
 {{LOCK_MONSTER}}
 ```
 
-**Hands (locked from Ep 2):** each hand has three extra-long gray fingers, each with one joint too many. This matches the 3D model; never draw four or five.
+**Hands (locked; Ep 1 shows one fingertip, and the first whole hand is Ep 3's at the earliest):** each hand has three extra-long gray fingers, each with one joint too many. This matches the 3D model; never draw four or five.
 
 ---
 
@@ -217,43 +230,54 @@ These are written in H.'s marker handwriting, which gets shakier down the page, 
 | 1 | NEVER OPEN THE DOOR AFTER 3 AM. NO MATTER WHO. | Ep 8 (the finale: Mom is really outside) |
 | 2 | IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN. | Ep 1 (Brody yells "Coming!") |
 | 3 | NEVER LOOK THROUGH THE PEEPHOLE. IT LOOKS BACK. | Ep 3 |
-| 4 | IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER. | Ep 2 |
+| 4 | IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER. | Ep 2 (Milo keeps it; Brody, asleep, answers his own voice: "Couch, bro.") |
 | 5 | COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT. | Ep 4 (Brody is taken) |
 | 6 | NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE. | Ep 1 (setup and joke: Brody orders at 2:59), Ep 5 (Milo turns it into bait) |
 | 7 | NEVER LET IT HEAR YOU LAUGH. | Ep 6 |
 | 8 | IF THE KNOCKING STOPS- (torn). The bottom half: ...IT'S ALREADY INSIDE. | Ep 1 (the bottom half slides out from under the closet). The back of the scrap names the Late Guest in Ep 3 |
 
+**Writers' note, rule 1:** "the door" in rule 1 means the front door. Brody opens the closet at 3:01 in Ep 2 without breaking it, and Ep 2 shows single rule strips (rules 2 and 4) over the shot, never the full note, so rule 1 isn't on screen there. Ep 8's rule-1 finale is untouched, and the tally still ends Ep 2 at 2 (section 10.3).
+
 ---
 
 ## 8. Setting: the apartment
 
-A small, cheap, one-floor city apartment, always at night. Keep the geography fixed. Every wide shot is generated from the REF-SET master image.
+A small, cheap, one-floor city apartment, always at night. Keep the geography fixed. Every wide shot uses the geography of the built 3D set (`tools/storyboard/lib/set.js`), which the map below is drawn from.
 
-The map is **drawn as seen from behind the couch, facing the front door** (the front door is at the top). Its left and right are your left and right when you stand there, the same as REF-SET and every lock: the kitchen and fridge on the left, the closet on the hallway's right wall.
+The map is **drawn as seen from behind the couch, facing the front door** (the front door is at the top). Its left and right are your left and right when you stand there, the same as REF-SET and every lock: the kitchen and fridge on the left, the closet on the hallway's right wall. It is not to scale.
 
 ```text
-      peephole (eye height), deadbolt, round knob (right side),
-      mail-slot flap (waist height), light gap at the bottom
-                 +-[FRONT DOOR]--+
-                 |               |
-                 |  ENTRY HALL   [CLOSET] <- white slatted door
-                 |               |           on the hall's right wall
-+----------+-----+               +-----+----------+
-| [FRIDGE] |   [ COUCH ]  faces the    | BRODY'S  |
-|          |   front door, above       |  ROOM    |
-| KITCHEN  |                           |          |
-| CORNER   |        LIVING ROOM        |          |
-+----------+-------------+-------------+----------+
-|      MILO'S ROOM       |        BATHROOM        |
-+------------------------+------------------------+
+  peephole (eye height), deadbolt, round knob (right side),
+  mail-slot flap (waist height), light gap at the bottom
++-------------------+-[FRONT DOOR]-+--------------+
+|                   |              |   BATHROOM   |
+|                   |  coat hooks  |              |
+|    MILO'S ROOM    |  (left wall) +--------+     |
+|                   |  ENTRY HALL  =CLOSET o|     |  <- "=" is the white slatted closet
+|                   |              +--------+     |     door on the hall's right wall;
+|                   |              |              |     the closet's depth is inside
++------[MILO'S DOOR]+  hall mouth  +-[BATH DOOR]--+     the bathroom block
+| [FRIDGE]                                   [TV] |
+| KITCHEN                                         |
+| CORNER                                          +-----------+
+| (counter,           [coffee table]              |           |
+|  sink,                                          |  BRODY'S  |
+|  stove)              [ COUCH ]     [BRODY'S DOOR]   ROOM    |
+|                  faces the front door           |           |
+| [WINDOW]              LIVING ROOM               |           |
++-------------------------------------------------+-----------+
 ```
+
+"o" is the brass peephole high on the closet's back wall (from Ep 2 on). Milo's bedroom door carries the other one from Ep 2's 5:59 AM on.
 
 **Continuity rules:**
 - The couch faces straight down the entry hallway to the front door.
-- The closet is on the hallway's right wall, between the couch and the front door. It's visible from the couch and, diagonally, from the fridge. Its small round brass knob is on its right edge.
+- The closet is on the hallway's right wall, between the couch and the front door. It's visible from the couch and, diagonally, from the fridge. Its small round brass knob is on its right edge. Its depth sits inside the bathroom block.
+- Milo's room is left of the entry hall. Its door is on the living room's front wall, just left of the hall mouth, a few steps from the couch (Ep 2's ending depends on it). The bathroom is right of the hall, its door on the front wall just right of the hall mouth. Brody's room is off the living room's right wall.
+- **The peepholes.** The front door has its normal one at eye height. From Ep 2 on there are two more, permanent and both high up, at the height of something very tall: on the closet's back wall (exactly where Ep 1's glint was) and on Milo's bedroom door (it appears there at 5:59 AM in Ep 2; the door is plain before that). Every later set carries both.
 - The front door has a peephole, a deadbolt, a round knob on the right side, a mail slot and a gap at the bottom.
 - Outside the front door is a building hallway with one warm, buzzing light that leaks under the door. When that light goes out, nothing of it is left in the hallway: by then it is already inside.
-- **The light sources we use:** the light leaking under the door, phone glow and phone flashlights, the fridge's interior light, the stove light, and moonlight through the living-room blinds. Use one per shot as the key light. A faint second source is allowed only to make a plant readable at phone size (Ep 1's S03: a sliver of moonlight across the cracked closet).
+- **The light sources we use:** the light leaking under the door, phone glow and phone flashlights, the fridge's interior light, the stove light, and moonlight through the living-room blinds. Use one per shot as the key light. A faint second source is allowed only to make a plant readable at phone size (Ep 1's S03: a sliver of moonlight across the cracked closet). While the power is out (section 6, writers' notes) the fridge and stove lights are dead. In a dark section, where it can move, there is no in-world light at all, not even moonlight or dawn, because any light would hold it (section 6, rule 6): use a faint render fill with no source so shapes read on a phone (Ep 2's 'dark' ambient, B14-B20).
 - **Props:** every phone is a plain black slab with a blank back (PHONE lock), and the fridge has a plain, blank door. No logos, badges or camera bumps.
 
 **SET LOCK** (apartment master, paste verbatim into wide and medium shots):
@@ -340,7 +364,7 @@ Paste the STYLE LOCK verbatim into **every shot prompt** (video prompts and STAR
 - Warm orange hallway light (`#FF9A3C`-ish).
 - Cold blue phone glow (`#7FB8FF`-ish).
 - The characters' saturated base colors: Milo's charcoal, Brody's orange, mustard and red, the Guest's putty-gray and navy.
-- Captions: white, with yellow `#FFE600`, red `#FF2E2E` and green `#3DFF6E`, plus purple `#B58CFF` for door voices.
+- Captions: white, with yellow `#FFE600`, red `#FF2E2E` and green `#3DFF6E`, plus purple `#B58CFF` italic with a 2-frame jitter for every copy line (GUEST- voices) and phone-blue `#7FB8FF` italic for a real phone (section 4).
 
 ---
 
@@ -354,11 +378,11 @@ Paste the STYLE LOCK verbatim into **every shot prompt** (video prompts and STAR
    - "MISSING" in Ep 5.
    - "HONEY MUSTARD" in Ep 6.
 5. **The mismatched slides** fly off at every tackle. In Ep 4, one green slide is all that's left of him.
-6. **The orange wristband on a knob** is the image every Brody cliffhanger is built on. In Ep 1 it opens the episode (front door) and closes it (closet).
+6. **The orange wristband on a knob** is the image every Brody cliffhanger is built on. In Ep 1 it opens the episode (front door) and closes it (closet). Ep 2 freezes on it closing on Milo's bedroom door.
 7. **The mail-slot squeak and CLACK** every time the front door talks.
 8. **The fridge hum cutting out** means it's inside. This is a sound-only callback; never explain it.
 9. **"Real moms don't knock. They text 'outside.'"** In Ep 1 it's a joke. In Ep 7 it becomes the scare, and in Ep 8 it's the season-ending twist.
-10. **The copy is always deeper.** Brody: "Is my voice that deep?" (Ep 1), then "Bro, why do I sound so calm?" (later).
+10. **Retired from Part 2 on: "the copy is always deeper".** Copies are exact now (section 6), so Brody can't tell one by its sound (Ep 2: "Bro. Why are you in the wall?"), which makes Eps 5-6 harder for him. Ep 1's "Is my voice that deep?" was the gag's only use; never call it back. The number stays free so the other gags keep theirs.
 11. **Milo's flat verdicts:** "Two knocks. Two is legal." / "Rule two. Broken in one second."
 12. **The loop:** the CTA line always flows into that episode's hook on replay. Ep 1: "...Before Brody opens that door." flows into the knock and "It's using my mom's voice." over a hand on a knob.
 
@@ -366,23 +390,23 @@ Paste the STYLE LOCK verbatim into **every shot prompt** (video prompts and STAR
 
 ## 11. Season 1 arc (Episodes 1-8)
 
-**Ep 1, "Three Knocks"** (Night 1; rule 2: never answer three knocks). That evening Mom dropped the boys off and said goodbye at the apartment's front door (Milo: "Love you, Mom. Drive safe."), which is where the Late Guest heard her voice, and Milo's, then drove the four hours home; it is never shown in Ep 1 and is paid off in Ep 2's phone call. At 2:59 Brody orders forty nuggets. At 3:00 the late third knock lands, and Brody yells "Coming!" before Milo can stop him. Milo tackles him before the door opens, but answering was enough. The door tries Mom's voice, then Brody's own, deeper. Two more knocks come, and the third never does. Instead, the torn half of rule eight slides out from under the closet: "If the knocking stops... it's already inside." **Cliffhanger:** the missing third knock lands inside the closet, Mom's voice whispers "Sweetie... you let me in," and Brody is already turning the closet knob.
+**Ep 1, "Three Knocks"** (Night 1; rule 2: never answer three knocks). That evening Mom dropped the boys off and said goodbye at the apartment's front door (Milo: "Love you, Mom. Drive safe."), which is where the Late Guest heard her voice, and Milo's, then drove the four hours home; it is never shown in Ep 1 and is paid off in Ep 2 ("I said that to Mom at our door. It heard her too."). At 2:59 Brody orders forty nuggets. At 3:00 the late third knock lands, and Brody yells "Coming!" before Milo can stop him. Milo tackles him before the door opens, but answering was enough. The door tries Mom's voice, then Brody's own, deeper. Two more knocks come, and the third never does. Instead, the torn half of rule eight slides out from under the closet: "If the knocking stops... it's already inside." **Cliffhanger:** the missing third knock lands inside the closet, Mom's voice whispers "Sweetie... you let me in," and Brody is already turning the closet knob.
 
-**Ep 2, "Your Own Voice"** (Night 1, continued; rule 4: if you hear your own voice, don't answer). Straight on from Ep 1: the glint between the slats blinks shut, and Brody opens the closet. It's just coats (and an old brown wool coat that isn't theirs), except for a small brass peephole in the back wall that wasn't there before. The back wall knocks three times, the peephole blinks, and Milo's own voice comes out of it: "Milo. It's me. Your turn." Milo doesn't answer; Brody answers for him ("He's busy, bro! Leave a message!"): rule 4, broken on Milo's behalf (tally: 2). Three long gray fingers curl around the frame by Brody's head; the boys slam the closet and barricade it with the couch (and one throw blanket). Right behind Milo's head, the closet rehearses his voice for someone else: "Mom? It's me. Open the door." Milo calls his real mom. She picks up, sleepy: "Sweetie? I dropped you off six hours ago." The closet says it with her, word for word, in the same second. Then, through the phone: KNOCK... KNOCK... ......KNOCK. "Hold on. Someone's at my door." The closet doesn't say that one, and the fridge hum comes back. **Cliffhanger:** Milo snaps the phone up to shout her name, a second too late: "And it'll sound exactly like me." **Continuity:** the couch barricade is dragged back to its usual place before Night 2, so the fixed geography holds from Ep 3.
+**Ep 2, "Your Own Voice"** (Night 1, continued, 3:01 to 5:59 AM; rule 4: if you hear your own voice, don't answer). Hook, a flash-forward to 5:59 AM: through Milo's bedroom door, in Milo's own voice: "Brody. It's me." Milo didn't say that. Three hours earlier, straight on from Ep 1: Brody opens the closet into Milo's flashlight beam. Just coats, and a brass peephole that was never there, high on the back wall where the glint was. It blinks: the thing is behind that wall. Brody's "Coming!" let it in (rule 2), and when the light outside the front door died, it switched doors, front door to closet. It only moves in the dark, and Milo's beam is on it. The wall plays back "Love you, Mom. Drive safe." in Milo's exact voice: what he said to Mom at the front door that evening (it heard her too, which is where Ep 1's Mom voice came from). Brody can't tell it from Milo ("Bro. Why are you in the wall?"). Rule 4: if you hear your own voice, don't answer. Milo doesn't. The power is out and Brody's phone is dead, so Milo's phone has to hold it till sunrise. Brody falls asleep on the couch. At 5:58 the phone dies. Now it can move, so Milo keeps his mouth shut. From the closet, in Brody's own voice: "Bro? Where you at?" Brody, asleep: "Couch, bro." Rule 4, broken (tally: 2): now it knows where he is. **Cliffhanger:** three knocks, the third late, on Milo's bedroom door beside the couch, which now has a peephole, and Milo's voice: "Brody. It's me. Open the door." Milo isn't in there. He's on the hall floor, and if he yells, it finds him too. Brody's hand closes on the knob. Freeze at 5:59. **Plants:** an old brown wool coat hangs among the coats, never singled out (Ep 7), and Ep 1's torn scrap still lies on the closet floor (Ep 3 reads its back). From Ep 2 on the apartment has the two high peepholes (section 8).
 
-**Ep 3, "It Looks Back"** (Night 2; rule 3: never look through the peephole). Cold open: Mom's fine. She didn't answer, and texted "who knocks at 3am lol". But she's coming to visit this weekend. The back of the torn scrap finally names it: THE LATE GUEST. Tonight the boys agree on no answering and no peeking. At 3:00 the late knocks come, then a soft tapping right on the peephole glass. Brody bets Milo forty nuggets he can look for one second. He looks: "Pitch black. Until the black blinked." **Cliffhanger:** Brody stumbles back, pale. Through the peephole he didn't see the building hallway. He saw their own living room, from outside, with Milo standing in it and something tall standing right behind him. "Bro. Don't turn around."
+**Ep 3, "It Looks Back"** (Night 2; rule 3: never look through the peephole). Cold open, straight on from Ep 2 at 5:59: Brody's hand is on Milo's knob, and Milo is silent on the hall floor. Milo speaks anyway, and says the one thing the copy never would, because it never jokes: "Brody. You fell asleep during a monster." Brody lets go: "...Yeah. That's Milo." Now it knows where Milo is: KNOCK... KNOCK... on the closet, and the sun comes up at 6:00 before the third. Light holds it, so the night is over; by daylight the bedroom door is just a door with a peephole in it. Mom's morning text: she's coming to visit this weekend. The back of the torn scrap finally names it: THE LATE GUEST. Tonight (Night 2, the power back on) the boys agree on no answering and no peeking. At 3:00 the late knocks come, then a soft tapping right on the peephole glass. Brody bets Milo forty nuggets he can look for one second. He looks: "Pitch black. Until the black blinked." **Cliffhanger:** Brody stumbles back, pale. Through the peephole he didn't see the building hallway. He saw their own living room, from outside, with Milo standing in it and something tall standing right behind him. "Bro. Don't turn around."
 
 **Ep 4, "One Extra"** (Night 3; rule 5: count everyone, and if there's one extra, don't say it). Too scared to sleep apart, they camp on the couch with every lamp on, until every bulb dies at once at 2:58 and only their phone flashlights are left. Milo counts everyone before bed: him, Brody... and a third shape under a blanket at the end of the couch. Don't say it out loud. Milo texts Brody instead. Brody, who reads everything out loud, reads the text: "There's three of us—" Both flashlights cut out: a single cut to black, with no flicker sequence. **Cliffhanger (mid-season, real danger):** when Milo's flashlight comes back on, there are two shapes on the couch: Milo, and the blanket. Brody is gone. One green slide sandal sits on the floor. The grab is never shown.
 
-**Ep 5, "Every Door Is Brody"** (Night 4; rule 6: no deliveries after midnight, it learns the driver's voice). Milo, alone, flips rule six into bait. The Late Guest can't resist a new voice at the front door, so he orders forty nuggets after midnight on purpose, to pull it to the real driver while the inside doors are unguarded. It works. Then every door in the apartment starts talking in Brody's voice at once (the closet, the bathroom, Brody's bedroom, even the fridge): "Bro? I'm in here." **Cliffhanger:** Milo reaches for Brody's bedroom door. The second his hand touches the knob, every door in the apartment goes silent at once, except the one under his hand. Through it, in Brody's voice, slow and too calm: "Bro. Open it."
+**Ep 5, "Every Door Is Brody"** (Night 4; rule 6: no deliveries after midnight, it learns the driver's voice). Milo, alone, flips rule six into bait. The Late Guest can't resist a new voice at the front door, so he orders forty nuggets after midnight on purpose, to pull it to the real driver while the inside doors are unguarded. It works. Then every door in the apartment starts talking in Brody's voice at once (the closet, the bathroom, Brody's bedroom, even the fridge): "Bro? I'm in here." **Cliffhanger:** Milo reaches for Brody's bedroom door. The second his hand touches the knob, every door in the apartment goes silent at once, except the one under his hand. Through it, in Brody's exact voice: "Bro. Open it."
 
-**Ep 6, "Honey Mustard"** (Night 4, continued; rule 7: never let it hear you laugh). Milo lets go of the knob, and the other doors start up again, every one claiming to be Brody. So Milo asks the one thing the Late Guest never heard near a door: "What sauce?" Every voice says "Ketchup." One small voice from under the bathroom door says, "Bro. Honey mustard. Obviously." Milo yanks that door open (cut to black, a slam), and Brody tumbles out, freezing, clutching forty cold nuggets. But the Guest is now hunting them through the dark apartment, and rule seven says never let it hear you laugh. Brody, giddy to be alive, starts losing it at Milo's terrified face. **Cliffhanger:** Brody clamps both hands over his mouth and holds it... and his laugh plays anyway, slow and too calm, from inside the kitchen cabinet.
+**Ep 6, "Honey Mustard"** (Night 4, continued; rule 7: never let it hear you laugh). Milo lets go of the knob, and the other doors start up again, every one claiming to be Brody. So Milo asks the one thing the Late Guest never heard near a door: "What sauce?" Every voice says "Ketchup." One small voice from under the bathroom door says, "Bro. Honey mustard. Obviously." Milo yanks that door open (cut to black, a slam), and Brody tumbles out, freezing, clutching forty cold nuggets. But the Guest is now listening at every door of the dark apartment, and rule seven says never let it hear you laugh. Brody, giddy to be alive, starts losing it at Milo's terrified face. **Cliffhanger:** Brody clamps both hands over his mouth and holds it... and his own laugh plays anyway, exactly his, from inside the kitchen cabinet.
 
 **Ep 7, "The Last Tenant"** (Night 5; rule 8 and H.). Searching the closet for anything H. left behind, Milo finds an old coat with a photo in the pocket. It's H., smiling, in a neat dark-navy blazer with tiny brass buttons: the same blazer the Late Guest wears, now one size too small. Rule one wasn't a warning. It was a confession: H. opened the door after 3 AM, and now he's the one who knocks. **Cliffhanger:** at 3:00 Milo's phone buzzes with a text from Mom: "outside." Real moms don't knock. They text "outside." Then KNOCK... KNOCK... ......KNOCK.
 
-**Ep 8, "No Matter Who"** (Night 5, continued; rule 1: never open the door after 3 AM, no matter who). It really is Mom. She drove all night after the phone call. Under the door are her two feet, and behind them, two shadows way too far apart. Rule one says no matter who. For the first time ever, Brody reads a rule out loud: "Bro... no matter who." Milo opens the door anyway and pulls her inside (cut to black, a slam). Morning: Mom is safe on the couch, Brody is cooking her nuggets, and nobody got taken. **Season cliffhanger:** KNOCK... KNOCK... ......KNOCK. Milo's phone buzzes: a text from Mom, "outside." On the couch, Mom smiles. "Sweetie... don't answer that." (Season 2 seed: Milo opened the door after 3 AM, and we know what happened to H.)
+**Ep 8, "No Matter Who"** (Night 5, continued; rule 1: never open the door after 3 AM, no matter who). It really is Mom. She came early for the weekend visit. Under the door are her two feet, and behind them, two shadows way too far apart. Rule one says no matter who. For the first time ever, Brody reads a rule out loud: "Bro... no matter who." Milo opens the door anyway, under the lit building hallway, so the light holds it and he isn't taken (section 6, rule 7), and pulls her inside (cut to black, a slam). Morning: Mom is safe on the couch, Brody is cooking her nuggets, and nobody got taken. **Season cliffhanger:** KNOCK... KNOCK... ......KNOCK. Milo's phone buzzes: a text from Mom, "outside." On the couch, Mom smiles. "Sweetie... don't answer that." (Read flat, in Mom's exact voice.) (Season 2 seed: Milo opened the door after 3 AM, and we know what happened to H.)
 
-**How the stakes escalate:** it gets in (1), then it's in the walls and near Mom (2), then it's watching from inside (3), then it takes Brody (4). Milo has to fight back (5-6), learns the truth about H. (7), and has to break rule one for Mom (8).
+**How the stakes escalate:** it gets in (1), then it's in the walls, wearing our voices (2), then it's watching from inside (3), then it takes Brody (4). Milo has to fight back (5-6), learns the truth about H. (7), and has to break rule one for Mom (8).
 
 ---
 
@@ -430,7 +454,7 @@ The series is original IP. Use film and game influences as **vibes and tropes on
 - **Slender Man:** the Late Guest is never a tall thin figure in a black suit and tie with a blank white face. No tentacles. Ours is putty-gray, with a door-shaped torso, a too-small navy blazer and a toy-figure head with its face decal missing and a brass peephole where the face should be.
 - **Lights Out:** never stage a light-on/light-off flicker reveal where the figure is closer each time the light returns. When the lights die, use a single cut to black.
 - **Coraline / Narnia:** no small secret doors into another world, no button eyes, no "other mother", no world at the back of the closet. Our closet gets a peephole, never a portal.
-- **The Strangers:** no masks and no "Is Tamara home?". **Bird Box:** no blindfolds. **Us:** no red jumpsuits, scissors or tethered doubles. **A Quiet Place:** no sound-hunting creature designs, sand paths or red-light signals. **Barbarian:** no double-booked rental and no basement tunnels. **Scary Movie:** no spoofs of specific scenes.
+- **The Strangers:** no masks and no "Is Tamara home?". **Bird Box:** no blindfolds. **Us:** no red jumpsuits, scissors or tethered doubles. **A Quiet Place:** no sound-hunting creature designs, sand paths or red-light signals. Ours finds people only by what they say (an answer, or where they are), never by noise, and never hunts; nobody says "don't make a sound". **Barbarian:** no double-booked rental and no basement tunnels. **Scary Movie:** no spoofs of specific scenes.
 - **Roblox branding:** no logo, no "R" mark, no default-avatar color scheme, no classic smiley decal, no catalog items, no game UI (chat bubbles, health bars, leaderboards). No "Roblox" in prompts, and preferably none in metadata.
 - **Real brands:** never show a real delivery app's name or interface. Ours is SnackSprint (search the name before posting; the backup name is GrubGoblin). A real brand may appear in a spoken joke at most.
 - **Culture:** don't use the word "skinwalker" or other sacred or cultural terms for the monster.

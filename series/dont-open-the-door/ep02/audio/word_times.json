@@ -2,1394 +2,2183 @@
  "lines": [
   {
    "beat": "B01",
-   "speaker": "NARRATOR",
-   "file": "B01_NARRATOR.wav",
-   "t0": 0.0318,
-   "t1": 1.343,
-   "text": "Now it's using my voice.",
+   "sentence": 1,
+   "speaker": "GUEST-MILO",
+   "file": "B01_GUEST-MILO_s1.wav",
+   "t0": 0.45,
+   "t1": 1.0233,
+   "text": "Brody.",
    "gain_db": 0.0,
-   "heard": "NOW IT'S USING MY VOICE",
+   "pan": -0.2,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "Brody.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.89,
+   "heard": "AND BRODIE",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -16.752,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.5733,
+   "reused_from": "B18_s1",
    "match": 1.0,
    "words": [
     {
-     "w": "Now",
-     "start": 0.052,
-     "end": 0.185,
-     "heard": "NOW"
-    },
+     "w": "Brody.",
+     "start": 0.471,
+     "end": 1.023,
+     "heard": "BRODIE"
+    }
+   ]
+  },
+  {
+   "beat": "B01",
+   "sentence": 2,
+   "speaker": "GUEST-MILO",
+   "file": "B01_GUEST-MILO_s2.wav",
+   "t0": 1.42,
+   "t1": 2.0776,
+   "text": "It's me.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "It's me.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.22,
+   "heard": "YES IT'S ME SAID THE MAN",
+   "heard_ok": true,
+   "lufs": -16.207,
+   "lufs_padded": -16.332,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6576,
+   "reused_from": "B18_s2",
+   "match": 1.0,
+   "words": [
     {
-     "w": "it's",
-     "start": 0.185,
-     "end": 0.352,
+     "w": "It's",
+     "start": 1.438,
+     "end": 1.66,
      "heard": "IT'S"
     },
     {
-     "w": "using",
-     "start": 0.352,
-     "end": 0.712,
-     "heard": "USING"
-    },
-    {
-     "w": "my",
-     "start": 0.712,
-     "end": 0.952,
-     "heard": "MY"
-    },
-    {
-     "w": "voice.",
-     "start": 0.952,
-     "end": 1.343,
-     "heard": "VOICE"
+     "w": "me.",
+     "start": 1.66,
+     "end": 2.078,
+     "heard": "ME"
     }
    ]
   },
   {
    "beat": "B02",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B02_NARRATOR.wav",
-   "t0": 1.5026,
-   "t1": 2.8157,
-   "text": "And it says it's my turn.",
+   "file": "B02_NARRATOR_s1.wav",
+   "t0": 2.58,
+   "t1": 3.5582,
+   "text": "I didn't say that.",
    "gain_db": 0.0,
-   "heard": "AND IT SAYS IT'S MY TURN",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "I didn't say that.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.64,
+   "heard": "NO I DIDN'T SAY THAT HE",
+   "heard_ok": true,
+   "lufs": -16.197,
+   "lufs_padded": -16.186,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9782,
    "match": 1.0,
    "words": [
     {
-     "w": "And",
-     "start": 1.52,
-     "end": 1.634,
-     "heard": "AND"
+     "w": "I",
+     "start": 2.598,
+     "end": 2.678,
+     "heard": "I"
     },
     {
-     "w": "it",
-     "start": 1.634,
-     "end": 1.72,
-     "heard": "IT"
+     "w": "didn't",
+     "start": 2.674,
+     "end": 2.94,
+     "heard": "DIDN'T"
     },
     {
-     "w": "says",
-     "start": 1.72,
-     "end": 1.863,
-     "heard": "SAYS"
+     "w": "say",
+     "start": 2.94,
+     "end": 3.26,
+     "heard": "SAY"
     },
     {
-     "w": "it's",
-     "start": 1.863,
-     "end": 2.143,
-     "heard": "IT'S"
-    },
-    {
-     "w": "my",
-     "start": 2.143,
-     "end": 2.423,
-     "heard": "MY"
-    },
-    {
-     "w": "turn.",
-     "start": 2.423,
-     "end": 2.816,
-     "heard": "TURN"
+     "w": "that.",
+     "start": 3.26,
+     "end": 3.558,
+     "heard": "THAT"
     }
    ]
   },
   {
    "beat": "B03",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B03_NARRATOR.wav",
-   "t0": 3.13,
-   "t1": 5.2302,
-   "text": "Just coats. And a peephole that wasn't there.",
+   "file": "B03_NARRATOR_s1.wav",
+   "t0": 6.11,
+   "t1": 6.9117,
+   "text": "Just coats.",
    "gain_db": 0.0,
-   "heard": "I HAD JUST COATS AND A PEEP HOLE THAT WASN'T THERE I",
-   "match": 0.88,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Just coats.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.72,
+   "heard": "JUST COATS JUST",
+   "heard_ok": true,
+   "lufs": -16.2,
+   "lufs_padded": -16.617,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8017,
+   "match": 1.0,
    "words": [
     {
      "w": "Just",
-     "start": 3.155,
-     "end": 3.33,
+     "start": 6.137,
+     "end": 6.39,
      "heard": "JUST"
     },
     {
      "w": "coats.",
-     "start": 3.33,
-     "end": 3.835,
+     "start": 6.39,
+     "end": 6.912,
      "heard": "COATS"
-    },
+    }
+   ]
+  },
+  {
+   "beat": "B04",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B04_NARRATOR_s1.wav",
+   "t0": 8.01,
+   "t1": 9.7029,
+   "text": "And a peephole that was never there.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "And a peephole that was never there.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.12,
+   "heard": "AND A PEEP HOLE THAT WAS NEVER THERE",
+   "heard_ok": true,
+   "lufs": -16.196,
+   "lufs_padded": -16.133,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.6929,
+   "match": 0.86,
+   "words": [
     {
      "w": "And",
-     "start": 3.835,
-     "end": 3.915,
-     "heard": "AND",
-     "stamp": 3.73
+     "start": 8.028,
+     "end": 8.194,
+     "heard": "AND"
     },
     {
      "w": "a",
-     "start": 3.89,
-     "end": 3.992,
+     "start": 8.194,
+     "end": 8.277,
      "heard": "A"
     },
     {
      "w": "peephole",
-     "start": 3.992,
-     "end": 4.45,
+     "start": 8.277,
+     "end": 8.65,
      "heard": null
     },
     {
      "w": "that",
-     "start": 4.45,
-     "end": 4.667,
+     "start": 8.65,
+     "end": 8.81,
      "heard": "THAT"
     },
     {
-     "w": "wasn't",
-     "start": 4.667,
-     "end": 4.97,
-     "heard": "WASN'T"
+     "w": "was",
+     "start": 8.81,
+     "end": 9.01,
+     "heard": "WAS"
+    },
+    {
+     "w": "never",
+     "start": 9.01,
+     "end": 9.41,
+     "heard": "NEVER"
     },
     {
      "w": "there.",
-     "start": 4.97,
-     "end": 5.23,
+     "start": 9.41,
+     "end": 9.703,
      "heard": "THERE"
     }
    ]
   },
   {
    "beat": "B04",
+   "sentence": 2,
    "speaker": "NARRATOR",
-   "file": "B04_NARRATOR.wav",
-   "t0": 5.39,
-   "t1": 7.5498,
-   "text": "Rule four. Hear your own voice? Don't answer.",
+   "file": "B04_NARRATOR_s2.wav",
+   "t0": 10.1,
+   "t1": 11.3238,
+   "text": "It's behind that wall.",
    "gain_db": 0.0,
-   "heard": "RUM RULE FOUR HEAR YOUR OWN VOICE DON'T ANSWER",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It's behind that wall.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.42,
+   "heard": "YES IT'S BEHIND THAT WALL SAID",
+   "heard_ok": true,
+   "lufs": -16.2,
+   "lufs_padded": -16.305,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.2238,
    "match": 1.0,
    "words": [
     {
-     "w": "Rule",
-     "start": 5.41,
-     "end": 5.59,
-     "heard": "RULE"
+     "w": "It's",
+     "start": 10.115,
+     "end": 10.26,
+     "heard": "IT'S"
     },
     {
-     "w": "four.",
-     "start": 5.59,
-     "end": 6.05,
-     "heard": "FOUR"
+     "w": "behind",
+     "start": 10.26,
+     "end": 10.7,
+     "heard": "BEHIND"
     },
     {
-     "w": "Hear",
-     "start": 6.05,
-     "end": 6.16,
-     "heard": "HEAR",
-     "stamp": 5.91
+     "w": "that",
+     "start": 10.7,
+     "end": 10.94,
+     "heard": "THAT"
     },
     {
-     "w": "your",
-     "start": 6.16,
-     "end": 6.27,
-     "heard": "YOUR"
-    },
-    {
-     "w": "own",
-     "start": 6.27,
-     "end": 6.47,
-     "heard": "OWN"
-    },
-    {
-     "w": "voice?",
-     "start": 6.47,
-     "end": 6.915,
-     "heard": "VOICE"
-    },
-    {
-     "w": "Don't",
-     "start": 6.915,
-     "end": 7.19,
-     "heard": "DON'T",
-     "stamp": 6.79
-    },
-    {
-     "w": "answer.",
-     "start": 7.19,
-     "end": 7.55,
-     "heard": "ANSWER"
+     "w": "wall.",
+     "start": 10.94,
+     "end": 11.324,
+     "heard": "WALL"
     }
    ]
   },
   {
    "beat": "B05",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B05_NARRATOR.wav",
-   "t0": 7.9826,
-   "t1": 9.9236,
-   "text": "The last tenant wrote that from experience.",
+   "file": "B05_NARRATOR_s1.wav",
+   "t0": 12.07,
+   "t1": 13.1152,
+   "text": "Brody answered it.",
    "gain_db": 0.0,
-   "heard": "YES THE LAST TENANT WROTE THAT FROM EXPERIENCE",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Brody answered it.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.87,
+   "heard": "AND BRODIE ANSWERED IT AND",
+   "heard_ok": true,
+   "lufs": -16.197,
+   "lufs_padded": -16.824,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0453,
    "match": 1.0,
    "words": [
     {
-     "w": "The",
-     "start": 8.008,
-     "end": 8.121,
-     "heard": "THE"
+     "w": "Brody",
+     "start": 12.089,
+     "end": 12.55,
+     "heard": "BRODIE"
     },
     {
-     "w": "last",
-     "start": 8.121,
-     "end": 8.263,
-     "heard": "LAST"
+     "w": "answered",
+     "start": 12.55,
+     "end": 12.95,
+     "heard": "ANSWERED"
     },
     {
-     "w": "tenant",
-     "start": 8.263,
-     "end": 8.663,
-     "heard": "TENANT"
-    },
+     "w": "it.",
+     "start": 12.95,
+     "end": 13.115,
+     "heard": "IT"
+    }
+   ]
+  },
+  {
+   "beat": "B05",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B05_NARRATOR_s2.wav",
+   "t0": 13.52,
+   "t1": 14.3281,
+   "text": "That let it in.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "That let it in.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.95,
+   "heard": "YES THAT LET IT IN SAID",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -15.957,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8081,
+   "match": 1.0,
+   "words": [
     {
-     "w": "wrote",
-     "start": 8.663,
-     "end": 8.903,
-     "heard": "WROTE"
-    },
-    {
-     "w": "that",
-     "start": 8.903,
-     "end": 9.063,
+     "w": "That",
+     "start": 13.547,
+     "end": 13.732,
      "heard": "THAT"
     },
     {
-     "w": "from",
-     "start": 9.063,
-     "end": 9.223,
-     "heard": "FROM"
+     "w": "let",
+     "start": 13.732,
+     "end": 13.88,
+     "heard": "LET"
     },
     {
-     "w": "experience.",
-     "start": 9.223,
-     "end": 9.924,
-     "heard": "EXPERIENCE"
+     "w": "it",
+     "start": 13.88,
+     "end": 14.04,
+     "heard": "IT"
+    },
+    {
+     "w": "in.",
+     "start": 14.04,
+     "end": 14.328,
+     "heard": "IN"
     }
    ]
   },
   {
    "beat": "B06",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B06_NARRATOR.wav",
-   "t0": 10.06,
-   "t1": 12.0146,
-   "text": "My roommate's frisking coats for his driver.",
+   "file": "B06_NARRATOR_s1.wav",
+   "t0": 15.03,
+   "t1": 17.2696,
+   "text": "When the light outside died, it switched doors.",
    "gain_db": 0.0,
-   "heard": "I WANT MY ROOMMATE'S FRISKING COATS FOR HIS DRIVER SAID",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "When the light outside died, it switched doors.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.07,
+   "heard": "BUT WHEN THE LIGHT OUTSIDE DIED IT SWITCHED DOORS",
+   "heard_ok": true,
+   "lufs": -16.193,
+   "lufs_padded": -16.226,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 2.2396,
    "match": 1.0,
    "words": [
     {
-     "w": "My",
-     "start": 10.076,
-     "end": 10.184,
-     "heard": "MY"
+     "w": "When",
+     "start": 15.05,
+     "end": 15.237,
+     "heard": "WHEN"
     },
     {
-     "w": "roommate's",
-     "start": 10.184,
-     "end": 10.58,
-     "heard": "ROOMMATE'S"
+     "w": "the",
+     "start": 15.237,
+     "end": 15.387,
+     "heard": "THE"
     },
     {
-     "w": "frisking",
-     "start": 10.58,
-     "end": 10.98,
-     "heard": "FRISKING"
+     "w": "light",
+     "start": 15.387,
+     "end": 15.611,
+     "heard": "LIGHT"
     },
     {
-     "w": "coats",
-     "start": 10.98,
-     "end": 11.3,
-     "heard": "COATS"
+     "w": "outside",
+     "start": 15.611,
+     "end": 15.91,
+     "heard": "OUTSIDE"
     },
     {
-     "w": "for",
-     "start": 11.3,
-     "end": 11.46,
-     "heard": "FOR"
+     "w": "died,",
+     "start": 15.91,
+     "end": 16.325,
+     "heard": "DIED"
     },
     {
-     "w": "his",
-     "start": 11.46,
-     "end": 11.62,
-     "heard": "HIS"
+     "w": "it",
+     "start": 16.325,
+     "end": 16.405,
+     "heard": "IT",
+     "stamp": 16.19
     },
     {
-     "w": "driver.",
-     "start": 11.62,
-     "end": 12.015,
-     "heard": "DRIVER"
+     "w": "switched",
+     "start": 16.39,
+     "end": 16.83,
+     "heard": "SWITCHED"
+    },
+    {
+     "w": "doors.",
+     "start": 16.83,
+     "end": 17.27,
+     "heard": "DOORS"
+    }
+   ]
+  },
+  {
+   "beat": "B06",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B06_NARRATOR_s2.wav",
+   "t0": 17.67,
+   "t1": 19.1213,
+   "text": "It only moves in the dark.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It only moves in the dark.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.2,
+   "heard": "YES IT ONLY MOVES IN THE DARK",
+   "heard_ok": true,
+   "lufs": -16.209,
+   "lufs_padded": -16.077,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.4513,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 17.686,
+     "end": 17.815,
+     "heard": "IT"
+    },
+    {
+     "w": "only",
+     "start": 17.815,
+     "end": 18.03,
+     "heard": "ONLY"
+    },
+    {
+     "w": "moves",
+     "start": 18.03,
+     "end": 18.51,
+     "heard": "MOVES"
+    },
+    {
+     "w": "in",
+     "start": 18.51,
+     "end": 18.59,
+     "heard": "IN"
+    },
+    {
+     "w": "the",
+     "start": 18.59,
+     "end": 18.79,
+     "heard": "THE"
+    },
+    {
+     "w": "dark.",
+     "start": 18.79,
+     "end": 19.121,
+     "heard": "DARK"
     }
    ]
   },
   {
    "beat": "B07",
-   "speaker": "BRODY",
-   "file": "B07_BRODY.wav",
-   "t0": 12.42,
-   "t1": 13.7306,
-   "text": "Sir? I tipped you twenty percent!",
+   "sentence": 1,
+   "speaker": "GUEST-MILO",
+   "file": "B07_GUEST-MILO_s1.wav",
+   "t0": 20.07,
+   "t1": 20.9343,
+   "text": "Love you, Mom.",
    "gain_db": 0.0,
-   "heard": "YES SIR I TIPPED YOU TWENTY PER CENT",
-   "match": 0.83,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "Love you, Mom.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.42,
+   "heard": "LOVE YOU MA'AM SAID",
+   "heard_ok": false,
+   "lufs": -16.208,
+   "lufs_padded": -16.414,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8643,
+   "match": 0.67,
    "words": [
     {
-     "w": "Sir?",
-     "start": 12.465,
-     "end": 12.576,
-     "heard": "SIR"
+     "w": "Love",
+     "start": 20.088,
+     "end": 20.23,
+     "heard": "LOVE"
     },
     {
-     "w": "I",
-     "start": 12.576,
-     "end": 12.656,
-     "heard": "I"
-    },
-    {
-     "w": "tipped",
-     "start": 12.62,
-     "end": 12.849,
-     "heard": "TIPPED"
-    },
-    {
-     "w": "you",
-     "start": 12.849,
-     "end": 12.98,
+     "w": "you,",
+     "start": 20.23,
+     "end": 20.557,
      "heard": "YOU"
     },
     {
-     "w": "twenty",
-     "start": 12.98,
-     "end": 13.287,
-     "heard": "TWENTY"
+     "w": "Mom.",
+     "start": 20.557,
+     "end": 20.934,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B07",
+   "sentence": 2,
+   "speaker": "GUEST-MILO",
+   "file": "B07_GUEST-MILO_s2.wav",
+   "t0": 21.33,
+   "t1": 22.1893,
+   "text": "Drive safe.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "Drive safe.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.44,
+   "heard": "DRIVE DRIVE SAFE",
+   "heard_ok": true,
+   "lufs": -16.205,
+   "lufs_padded": -16.66,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8592,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Drive",
+     "start": 21.36,
+     "end": 21.73,
+     "heard": "DRIVE"
     },
     {
-     "w": "percent!",
-     "start": 13.287,
-     "end": 13.731,
+     "w": "safe.",
+     "start": 21.73,
+     "end": 22.189,
+     "heard": "SAFE"
+    }
+   ]
+  },
+  {
+   "beat": "B08",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B08_BRODY_s1.wav",
+   "t0": 22.89,
+   "t1": 23.3551,
+   "text": "Bro.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Bro.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.5,
+   "heard": "ABROAD",
+   "heard_ok": false,
+   "lufs": -16.206,
+   "lufs_padded": -17.37,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4651,
+   "match": 0.0,
+   "words": [
+    {
+     "w": "Bro.",
+     "start": 22.913,
+     "end": 23.355,
      "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B08",
+   "sentence": 2,
+   "speaker": "BRODY",
+   "file": "B08_BRODY_s2.wav",
+   "t0": 23.76,
+   "t1": 24.6421,
+   "text": "Why are you in the wall?",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Why are you in the wall?",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.73,
+   "heard": "WHY ARE YOU IN THE WALL SAID",
+   "heard_ok": true,
+   "lufs": -16.199,
+   "lufs_padded": -16.324,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8821,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Why",
+     "start": 23.78,
+     "end": 23.885,
+     "heard": "WHY"
+    },
+    {
+     "w": "are",
+     "start": 23.885,
+     "end": 23.991,
+     "heard": "ARE"
+    },
+    {
+     "w": "you",
+     "start": 23.991,
+     "end": 24.096,
+     "heard": "YOU"
+    },
+    {
+     "w": "in",
+     "start": 24.096,
+     "end": 24.176,
+     "heard": "IN"
+    },
+    {
+     "w": "the",
+     "start": 24.175,
+     "end": 24.28,
+     "heard": "THE"
+    },
+    {
+     "w": "wall?",
+     "start": 24.28,
+     "end": 24.642,
+     "heard": "WALL"
     }
    ]
   },
   {
    "beat": "B09",
-   "speaker": "DOOR-MILO",
-   "file": "B09_DOOR-MILO.wav",
-   "t0": 15.83,
-   "t1": 17.3974,
-   "text": "Milo. It's me. Your turn.",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B09_NARRATOR_s1.wav",
+   "t0": 25.29,
+   "t1": 25.9905,
+   "text": "Not me.",
    "gain_db": 0.0,
-   "heard": "MYLO IT'S ME YOUR TURN",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Not me.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.61,
+   "heard": "NOT ME I",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -16.26,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.7005,
    "match": 1.0,
    "words": [
     {
-     "w": "Milo.",
-     "start": 15.846,
-     "end": 16.15,
-     "heard": "MYLO"
-    },
-    {
-     "w": "It's",
-     "start": 16.15,
-     "end": 16.43,
-     "heard": "IT'S"
+     "w": "Not",
+     "start": 25.308,
+     "end": 25.49,
+     "heard": "NOT"
     },
     {
      "w": "me.",
-     "start": 16.43,
-     "end": 16.67,
+     "start": 25.49,
+     "end": 25.991,
      "heard": "ME"
+    }
+   ]
+  },
+  {
+   "beat": "B09",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B09_NARRATOR_s2.wav",
+   "t0": 26.39,
+   "t1": 28.0003,
+   "text": "I said that to Mom at our door.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "I said that to Mom at our door.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.11,
+   "heard": "WELL I SAID THAT TO MOM AT OUR DOOR",
+   "heard_ok": true,
+   "lufs": -16.198,
+   "lufs_padded": -16.172,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.6102,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "I",
+     "start": 26.413,
+     "end": 26.493,
+     "heard": "I"
     },
     {
-     "w": "Your",
-     "start": 16.67,
-     "end": 16.91,
-     "heard": "YOUR"
+     "w": "said",
+     "start": 26.475,
+     "end": 26.63,
+     "heard": "SAID"
     },
     {
-     "w": "turn.",
-     "start": 16.91,
-     "end": 17.397,
-     "heard": "TURN"
+     "w": "that",
+     "start": 26.63,
+     "end": 26.79,
+     "heard": "THAT"
+    },
+    {
+     "w": "to",
+     "start": 26.79,
+     "end": 26.99,
+     "heard": "TO"
+    },
+    {
+     "w": "Mom",
+     "start": 26.99,
+     "end": 27.31,
+     "heard": "MOM"
+    },
+    {
+     "w": "at",
+     "start": 27.31,
+     "end": 27.51,
+     "heard": "AT"
+    },
+    {
+     "w": "our",
+     "start": 27.51,
+     "end": 27.71,
+     "heard": "OUR"
+    },
+    {
+     "w": "door.",
+     "start": 27.71,
+     "end": 28.0,
+     "heard": "DOOR"
+    }
+   ]
+  },
+  {
+   "beat": "B09",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "file": "B09_NARRATOR_s3.wav",
+   "t0": 28.4,
+   "t1": 29.3633,
+   "text": "It heard her too.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It heard her too.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.25,
+   "heard": "BUT IT HURT HER TOO AND",
+   "heard_ok": false,
+   "lufs": -16.206,
+   "lufs_padded": -16.191,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9633,
+   "match": 0.75,
+   "words": [
+    {
+     "w": "It",
+     "start": 28.419,
+     "end": 28.546,
+     "heard": "IT"
+    },
+    {
+     "w": "heard",
+     "start": 28.546,
+     "end": 28.8,
+     "heard": null
+    },
+    {
+     "w": "her",
+     "start": 28.8,
+     "end": 29.0,
+     "heard": "HER"
+    },
+    {
+     "w": "too.",
+     "start": 29.0,
+     "end": 29.363,
+     "heard": "TOO"
     }
    ]
   },
   {
    "beat": "B10",
-   "speaker": "BRODY",
-   "file": "B10_BRODY.wav",
-   "t0": 17.5311,
-   "t1": 18.9474,
-   "text": "He's busy, bro! Leave a message!",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B10_NARRATOR_s1.wav",
+   "t0": 30.06,
+   "t1": 30.8552,
+   "text": "Rule four.",
    "gain_db": 0.0,
-   "heard": "HE IS BUSY BROUGH LEAVE A MESSAGE",
-   "match": 0.83,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Rule four.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.35,
+   "heard": "FOUR RULE FOUR",
+   "heard_ok": true,
+   "lufs": -16.2,
+   "lufs_padded": -16.99,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.7952,
+   "match": 1.0,
    "words": [
     {
-     "w": "He's",
-     "start": 17.564,
-     "end": 17.695,
-     "heard": null
+     "w": "Rule",
+     "start": 30.083,
+     "end": 30.38,
+     "heard": "RULE"
     },
     {
-     "w": "busy,",
-     "start": 17.695,
-     "end": 17.961,
-     "heard": "BUSY"
+     "w": "four.",
+     "start": 30.38,
+     "end": 30.855,
+     "heard": "FOUR"
+    }
+   ]
+  },
+  {
+   "beat": "B10",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B10_NARRATOR_s2.wav",
+   "t0": 31.26,
+   "t1": 33.0788,
+   "text": "If you hear your own voice, don't answer.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "If you hear your own voice, don't answer.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.95,
+   "heard": "BUT IF YOU HEAR YOUR OWN VOICE DON'T ANSWER",
+   "heard_ok": true,
+   "lufs": -16.199,
+   "lufs_padded": -16.013,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.8188,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 31.278,
+     "end": 31.363,
+     "heard": "IF"
     },
     {
-     "w": "bro!",
-     "start": 17.961,
-     "end": 18.171,
-     "heard": "BROUGH",
-     "stamp": 17.851
+     "w": "you",
+     "start": 31.363,
+     "end": 31.477,
+     "heard": "YOU"
     },
     {
-     "w": "Leave",
-     "start": 18.171,
-     "end": 18.371,
-     "heard": "LEAVE"
+     "w": "hear",
+     "start": 31.477,
+     "end": 31.62,
+     "heard": "HEAR"
     },
     {
-     "w": "a",
-     "start": 18.371,
-     "end": 18.491,
-     "heard": "A"
+     "w": "your",
+     "start": 31.62,
+     "end": 31.82,
+     "heard": "YOUR"
     },
     {
-     "w": "message!",
-     "start": 18.491,
-     "end": 18.947,
-     "heard": "MESSAGE"
+     "w": "own",
+     "start": 31.82,
+     "end": 32.02,
+     "heard": "OWN"
+    },
+    {
+     "w": "voice,",
+     "start": 32.02,
+     "end": 32.42,
+     "heard": "VOICE"
+    },
+    {
+     "w": "don't",
+     "start": 32.42,
+     "end": 32.7,
+     "heard": "DON'T",
+     "stamp": 32.34
+    },
+    {
+     "w": "answer.",
+     "start": 32.7,
+     "end": 33.079,
+     "heard": "ANSWER"
+    }
+   ]
+  },
+  {
+   "beat": "B10",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "file": "B10_NARRATOR_s3.wav",
+   "t0": 33.48,
+   "t1": 34.2704,
+   "text": "So I don't.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "So I don't.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.99,
+   "heard": "NO SO I DON'T SAID",
+   "heard_ok": true,
+   "lufs": -16.194,
+   "lufs_padded": -16.138,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.7904,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "So",
+     "start": 33.514,
+     "end": 33.6,
+     "heard": "SO"
+    },
+    {
+     "w": "I",
+     "start": 33.6,
+     "end": 33.84,
+     "heard": "I"
+    },
+    {
+     "w": "don't.",
+     "start": 33.84,
+     "end": 34.27,
+     "heard": "DON'T"
     }
    ]
   },
   {
    "beat": "B11",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B11_NARRATOR.wav",
-   "t0": 19.35,
-   "t1": 21.0191,
-   "text": "Rule four. Broken on my behalf.",
+   "file": "B11_NARRATOR_s1.wav",
+   "t0": 35.57,
+   "t1": 36.3349,
+   "text": "No power.",
    "gain_db": 0.0,
-   "heard": "I RULE FOUR BROKEN ON MY BEHALF AND",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "No power.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.72,
+   "heard": "NO POWER NORTH",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -16.8,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.7649,
    "match": 1.0,
    "words": [
     {
-     "w": "Rule",
-     "start": 19.368,
-     "end": 19.55,
-     "heard": "RULE"
+     "w": "No",
+     "start": 35.59,
+     "end": 35.85,
+     "heard": "NO"
     },
     {
-     "w": "four.",
-     "start": 19.55,
-     "end": 20.015,
-     "heard": "FOUR"
-    },
+     "w": "power.",
+     "start": 35.85,
+     "end": 36.335,
+     "heard": "POWER"
+    }
+   ]
+  },
+  {
+   "beat": "B11",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B11_NARRATOR_s2.wav",
+   "t0": 36.73,
+   "t1": 38.717,
+   "text": "My phone has to hold it till sunrise.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "My phone has to hold it till sunrise.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.03,
+   "heard": "WELL MY PHONE HAS TO HOLD IT TILL SUNRISE",
+   "heard_ok": true,
+   "lufs": -16.197,
+   "lufs_padded": -16.154,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.987,
+   "match": 1.0,
+   "words": [
     {
-     "w": "Broken",
-     "start": 20.015,
-     "end": 20.31,
-     "heard": "BROKEN",
-     "stamp": 19.87
-    },
-    {
-     "w": "on",
-     "start": 20.31,
-     "end": 20.39,
-     "heard": "ON"
-    },
-    {
-     "w": "my",
-     "start": 20.39,
-     "end": 20.59,
+     "w": "My",
+     "start": 36.75,
+     "end": 36.89,
      "heard": "MY"
     },
     {
-     "w": "behalf.",
-     "start": 20.59,
-     "end": 21.019,
-     "heard": "BEHALF"
+     "w": "phone",
+     "start": 36.89,
+     "end": 37.17,
+     "heard": "PHONE"
+    },
+    {
+     "w": "has",
+     "start": 37.17,
+     "end": 37.29,
+     "heard": "HAS"
+    },
+    {
+     "w": "to",
+     "start": 37.29,
+     "end": 37.45,
+     "heard": "TO"
+    },
+    {
+     "w": "hold",
+     "start": 37.45,
+     "end": 37.69,
+     "heard": "HOLD"
+    },
+    {
+     "w": "it",
+     "start": 37.69,
+     "end": 37.85,
+     "heard": "IT"
+    },
+    {
+     "w": "till",
+     "start": 37.85,
+     "end": 38.05,
+     "heard": "TILL"
+    },
+    {
+     "w": "sunrise.",
+     "start": 38.05,
+     "end": 38.717,
+     "heard": "SUNRISE"
     }
    ]
   },
   {
    "beat": "B12",
-   "speaker": "DOOR-MILO",
-   "file": "B12_DOOR-MILO.wav",
-   "t0": 21.15,
-   "t1": 22.8388,
-   "text": "Brody. It's me. Come closer.",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B12_BRODY_s1.wav",
+   "t0": 39.27,
+   "t1": 39.9212,
+   "text": "Mine's dead.",
    "gain_db": 0.0,
-   "heard": "BROTHER BRODIE IT'S ME COME CLOSER",
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Mine's dead.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.03,
+   "heard": "MINE MINE'S DEAD",
+   "heard_ok": true,
+   "lufs": -16.203,
+   "lufs_padded": -16.497,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6512,
    "match": 1.0,
    "words": [
     {
-     "w": "Brody.",
-     "start": 21.164,
-     "end": 21.51,
-     "heard": "BRODIE"
+     "w": "Mine's",
+     "start": 39.289,
+     "end": 39.59,
+     "heard": "MINE'S"
     },
     {
-     "w": "It's",
-     "start": 21.51,
-     "end": 21.75,
-     "heard": "IT'S"
-    },
-    {
-     "w": "me.",
-     "start": 21.75,
-     "end": 21.99,
-     "heard": "ME"
-    },
-    {
-     "w": "Come",
-     "start": 21.99,
-     "end": 22.23,
-     "heard": "COME"
-    },
-    {
-     "w": "closer.",
-     "start": 22.23,
-     "end": 22.839,
-     "heard": "CLOSER"
+     "w": "dead.",
+     "start": 39.59,
+     "end": 39.921,
+     "heard": "DEAD"
     }
    ]
   },
   {
-   "beat": "B13",
+   "beat": "B12",
+   "sentence": 2,
    "speaker": "BRODY",
-   "file": "B13_BRODY.wav",
-   "t0": 22.9315,
-   "t1": 24.5702,
-   "text": "Okay. Which Milo has my nuggets?",
+   "file": "B12_BRODY_s2.wav",
+   "t0": 40.32,
+   "t1": 41.4739,
+   "text": "I was tracking my nuggets.",
    "gain_db": 0.0,
-   "heard": "OH O K WHICH MAILOW HAS MY NUGGETS",
-   "match": 0.67,
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "I was tracking my nuggets.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 7.26,
+   "heard": "WELL I WAS TRACKING MY NUGGETS",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -16.616,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.1539,
+   "match": 1.0,
    "words": [
     {
-     "w": "Okay.",
-     "start": 22.95,
-     "end": 23.211,
-     "heard": null
+     "w": "I",
+     "start": 40.339,
+     "end": 40.419,
+     "heard": "I"
     },
     {
-     "w": "Which",
-     "start": 23.211,
-     "end": 23.517,
-     "heard": "WHICH"
+     "w": "was",
+     "start": 40.4,
+     "end": 40.523,
+     "heard": "WAS"
     },
     {
-     "w": "Milo",
-     "start": 23.517,
-     "end": 23.771,
-     "heard": null
-    },
-    {
-     "w": "has",
-     "start": 23.771,
-     "end": 23.931,
-     "heard": "HAS"
+     "w": "tracking",
+     "start": 40.523,
+     "end": 40.8,
+     "heard": "TRACKING"
     },
     {
      "w": "my",
-     "start": 23.931,
-     "end": 24.091,
+     "start": 40.8,
+     "end": 40.96,
      "heard": "MY"
     },
     {
-     "w": "nuggets?",
-     "start": 24.091,
-     "end": 24.57,
+     "w": "nuggets.",
+     "start": 40.96,
+     "end": 41.474,
      "heard": "NUGGETS"
     }
    ]
   },
   {
-   "beat": "B14",
+   "beat": "B13",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B14_NARRATOR.wav",
-   "t0": 24.9723,
-   "t1": 26.9119,
-   "text": "Three gray fingers. Right by his head.",
+   "file": "B13_NARRATOR_s1.wav",
+   "t0": 42.92,
+   "t1": 44.6307,
+   "text": "Brody falls asleep on the couch.",
    "gain_db": 0.0,
-   "heard": "HE HAD THREE GREY FINGERS RIGHT BY HIS HEAD",
-   "match": 0.86,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Brody falls asleep on the couch.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.39,
+   "heard": "BUT BRODIE FALLS ASLEEP ON THE COUCHES",
+   "heard_ok": false,
+   "lufs": -16.196,
+   "lufs_padded": -16.343,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.7107,
+   "match": 0.83,
    "words": [
     {
-     "w": "Three",
-     "start": 25.014,
-     "end": 25.231,
-     "heard": "THREE"
+     "w": "Brody",
+     "start": 42.942,
+     "end": 43.24,
+     "heard": "BRODIE"
     },
     {
-     "w": "gray",
-     "start": 25.231,
-     "end": 25.412,
+     "w": "falls",
+     "start": 43.24,
+     "end": 43.56,
+     "heard": "FALLS"
+    },
+    {
+     "w": "asleep",
+     "start": 43.56,
+     "end": 43.96,
+     "heard": "ASLEEP"
+    },
+    {
+     "w": "on",
+     "start": 43.96,
+     "end": 44.08,
+     "heard": "ON"
+    },
+    {
+     "w": "the",
+     "start": 44.08,
+     "end": 44.262,
+     "heard": "THE"
+    },
+    {
+     "w": "couch.",
+     "start": 44.262,
+     "end": 44.631,
      "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR_s1.wav",
+   "t0": 46.78,
+   "t1": 47.7593,
+   "text": "Now it can move.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Now it can move.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.58,
+   "heard": "NOW IT CAN MOVE",
+   "heard_ok": true,
+   "lufs": -16.203,
+   "lufs_padded": -16.398,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9793,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Now",
+     "start": 46.8,
+     "end": 46.949,
+     "heard": "NOW"
     },
     {
-     "w": "fingers.",
-     "start": 25.412,
-     "end": 26.022,
-     "heard": "FINGERS"
+     "w": "it",
+     "start": 46.949,
+     "end": 47.06,
+     "heard": "IT"
     },
     {
-     "w": "Right",
-     "start": 26.022,
-     "end": 26.252,
-     "heard": "RIGHT",
-     "stamp": 25.972
+     "w": "can",
+     "start": 47.06,
+     "end": 47.34,
+     "heard": "CAN"
     },
     {
-     "w": "by",
-     "start": 26.252,
-     "end": 26.452,
-     "heard": "BY"
+     "w": "move.",
+     "start": 47.34,
+     "end": 47.759,
+     "heard": "MOVE"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR_s2.wav",
+   "t0": 48.16,
+   "t1": 49.446,
+   "text": "So I keep my mouth shut.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "So I keep my mouth shut.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.1,
+   "heard": "SO I KEEP MY MOUTH SHUT SAID",
+   "heard_ok": true,
+   "lufs": -16.198,
+   "lufs_padded": -16.282,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.286,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "So",
+     "start": 48.193,
+     "end": 48.293,
+     "heard": "SO"
     },
     {
-     "w": "his",
-     "start": 26.452,
-     "end": 26.692,
-     "heard": "HIS"
+     "w": "I",
+     "start": 48.293,
+     "end": 48.373,
+     "heard": "I"
     },
     {
-     "w": "head.",
-     "start": 26.692,
-     "end": 26.912,
-     "heard": "HEAD"
+     "w": "keep",
+     "start": 48.36,
+     "end": 48.6,
+     "heard": "KEEP"
+    },
+    {
+     "w": "my",
+     "start": 48.6,
+     "end": 48.76,
+     "heard": "MY"
+    },
+    {
+     "w": "mouth",
+     "start": 48.76,
+     "end": 49.12,
+     "heard": "MOUTH"
+    },
+    {
+     "w": "shut.",
+     "start": 49.12,
+     "end": 49.446,
+     "heard": "SHUT"
     }
    ]
   },
   {
    "beat": "B15",
-   "speaker": "NARRATOR",
-   "file": "B15_NARRATOR.wav",
-   "t0": 27.0705,
-   "t1": 28.8712,
-   "text": "I slam it. Brody adds the couch.",
+   "sentence": 1,
+   "speaker": "GUEST-BRODY",
+   "file": "B15_GUEST-BRODY_s1.wav",
+   "t0": 50.35,
+   "t1": 50.7956,
+   "text": "Bro?",
    "gain_db": 0.0,
-   "heard": "I SLAM IT BRODIE ADDS THE COUCH IT",
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3,lowpass=f=3000:poles=2",
+   "copies": "BRODY",
+   "tts_text": "Bro?",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.42,
+   "heard": "AND BROAD AND",
+   "heard_ok": false,
+   "lufs": -16.203,
+   "lufs_padded": -17.645,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4456,
+   "match": 0.0,
+   "words": [
+    {
+     "w": "Bro?",
+     "start": 50.374,
+     "end": 50.796,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "sentence": 2,
+   "speaker": "GUEST-BRODY",
+   "file": "B15_GUEST-BRODY_s2.wav",
+   "t0": 51.2,
+   "t1": 51.8211,
+   "text": "Where you at?",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3,lowpass=f=3000:poles=2",
+   "copies": "BRODY",
+   "tts_text": "Where you at?",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 0.52,
+   "heard": "WHERE YOU AT ONCE",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -16.024,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6211,
    "match": 1.0,
    "words": [
     {
-     "w": "I",
-     "start": 27.089,
-     "end": 27.198,
-     "heard": "I"
+     "w": "Where",
+     "start": 51.223,
+     "end": 51.425,
+     "heard": "WHERE"
     },
     {
-     "w": "slam",
-     "start": 27.198,
-     "end": 27.47,
-     "heard": "SLAM"
+     "w": "you",
+     "start": 51.425,
+     "end": 51.56,
+     "heard": "YOU"
     },
     {
-     "w": "it.",
-     "start": 27.47,
-     "end": 27.765,
-     "heard": "IT"
-    },
-    {
-     "w": "Brody",
-     "start": 27.765,
-     "end": 28.07,
-     "heard": "BRODIE",
-     "stamp": 27.67
-    },
-    {
-     "w": "adds",
-     "start": 28.07,
-     "end": 28.35,
-     "heard": "ADDS"
-    },
-    {
-     "w": "the",
-     "start": 28.35,
-     "end": 28.511,
-     "heard": "THE"
-    },
-    {
-     "w": "couch.",
-     "start": 28.511,
-     "end": 28.871,
-     "heard": "COUCH"
+     "w": "at?",
+     "start": 51.56,
+     "end": 51.821,
+     "heard": "AT"
     }
    ]
   },
   {
    "beat": "B16",
-   "speaker": "NARRATOR",
-   "file": "B16_NARRATOR.wav",
-   "t0": 29.03,
-   "t1": 30.6834,
-   "text": "And one throw blanket. For safety.",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B16_BRODY_s1.wav",
+   "t0": 52.62,
+   "t1": 53.3347,
+   "text": "Couch, bro.",
    "gain_db": 0.0,
-   "heard": "ONE NIGHT AND ONE THROW BLANKET FOR SAFETY",
-   "match": 1.0,
+   "pan": 0.0,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Couch, bro.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.52,
+   "heard": "AND COUCH BROTHER",
+   "heard_ok": false,
+   "lufs": -16.196,
+   "lufs_padded": -16.399,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.7147,
+   "match": 0.5,
    "words": [
     {
-     "w": "And",
-     "start": 29.04,
-     "end": 29.175,
-     "heard": "AND"
+     "w": "Couch,",
+     "start": 52.656,
+     "end": 53.023,
+     "heard": "COUCH"
     },
     {
-     "w": "one",
-     "start": 29.175,
-     "end": 29.31,
-     "heard": "ONE"
-    },
-    {
-     "w": "throw",
-     "start": 29.31,
-     "end": 29.59,
-     "heard": "THROW"
-    },
-    {
-     "w": "blanket.",
-     "start": 29.59,
-     "end": 30.085,
-     "heard": "BLANKET"
-    },
-    {
-     "w": "For",
-     "start": 30.085,
-     "end": 30.23,
-     "heard": "FOR",
-     "stamp": 30.07
-    },
-    {
-     "w": "safety.",
-     "start": 30.23,
-     "end": 30.683,
-     "heard": "SAFETY"
+     "w": "bro.",
+     "start": 53.023,
+     "end": 53.335,
+     "heard": null
     }
    ]
   },
   {
    "beat": "B17",
-   "speaker": "INSIDE-MILO",
-   "file": "B17_INSIDE-MILO.wav",
-   "t0": 30.83,
-   "t1": 32.7561,
-   "text": "Mom? It's me. Open the door.",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s1.wav",
+   "t0": 53.93,
+   "t1": 55.3001,
+   "text": "He answered his own voice.",
    "gain_db": 0.0,
-   "heard": "HERE MOM IT'S ME OPEN THE DOOR",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "He answered his own voice.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.47,
+   "heard": "THEN HE ANSWERED HIS OWN VOICE",
+   "heard_ok": true,
+   "lufs": -16.205,
+   "lufs_padded": -16.645,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.3701,
    "match": 1.0,
    "words": [
     {
-     "w": "Mom?",
-     "start": 30.848,
-     "end": 31.15,
-     "heard": "MOM"
+     "w": "He",
+     "start": 53.955,
+     "end": 54.069,
+     "heard": "HE"
     },
     {
-     "w": "It's",
-     "start": 31.15,
-     "end": 31.51,
-     "heard": "IT'S"
+     "w": "answered",
+     "start": 54.069,
+     "end": 54.41,
+     "heard": "ANSWERED"
     },
     {
-     "w": "me.",
-     "start": 31.51,
-     "end": 31.91,
-     "heard": "ME"
+     "w": "his",
+     "start": 54.41,
+     "end": 54.65,
+     "heard": "HIS"
     },
     {
-     "w": "Open",
-     "start": 31.91,
-     "end": 32.15,
-     "heard": "OPEN",
-     "stamp": 31.83
+     "w": "own",
+     "start": 54.65,
+     "end": 54.93,
+     "heard": "OWN"
     },
     {
-     "w": "the",
-     "start": 32.15,
-     "end": 32.31,
-     "heard": "THE"
+     "w": "voice.",
+     "start": 54.93,
+     "end": 55.3,
+     "heard": "VOICE"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s2.wav",
+   "t0": 55.7,
+   "t1": 56.5061,
+   "text": "In his sleep.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "In his sleep.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.47,
+   "heard": "AND IN HIS SLEEP",
+   "heard_ok": true,
+   "lufs": -16.206,
+   "lufs_padded": -16.41,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8061,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "In",
+     "start": 55.72,
+     "end": 55.831,
+     "heard": "IN"
     },
     {
-     "w": "door.",
-     "start": 32.31,
-     "end": 32.756,
-     "heard": "DOOR"
+     "w": "his",
+     "start": 55.831,
+     "end": 55.98,
+     "heard": "HIS"
+    },
+    {
+     "w": "sleep.",
+     "start": 55.98,
+     "end": 56.506,
+     "heard": "SLEEP"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s3.wav",
+   "t0": 56.91,
+   "t1": 58.1399,
+   "text": "Now it knows where he is.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Now it knows where he is.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.49,
+   "heard": "NOW IT KNOWS WHERE HE IS",
+   "heard_ok": true,
+   "lufs": -16.203,
+   "lufs_padded": -16.801,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.2299,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Now",
+     "start": 56.93,
+     "end": 57.079,
+     "heard": "NOW"
+    },
+    {
+     "w": "it",
+     "start": 57.079,
+     "end": 57.19,
+     "heard": "IT"
+    },
+    {
+     "w": "knows",
+     "start": 57.19,
+     "end": 57.51,
+     "heard": "KNOWS"
+    },
+    {
+     "w": "where",
+     "start": 57.51,
+     "end": 57.71,
+     "heard": "WHERE"
+    },
+    {
+     "w": "he",
+     "start": 57.71,
+     "end": 57.91,
+     "heard": "HE"
+    },
+    {
+     "w": "is.",
+     "start": 57.91,
+     "end": 58.14,
+     "heard": "IS"
     }
    ]
   },
   {
    "beat": "B18",
-   "speaker": "NARRATOR",
-   "file": "B18_NARRATOR.wav",
-   "t0": 32.9121,
-   "t1": 34.2227,
-   "text": "It's practicing me. For Mom.",
+   "sentence": 1,
+   "speaker": "GUEST-MILO",
+   "file": "B18_GUEST-MILO_s1.wav",
+   "t0": 61.39,
+   "t1": 61.9633,
+   "text": "Brody.",
    "gain_db": 0.0,
-   "heard": "YES IT'S PRACTISING ME FOR MAM SAID",
-   "match": 0.8,
+   "pan": -0.2,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "Brody.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.89,
+   "heard": "AND BRODIE",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -16.752,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.5733,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Brody.",
+     "start": 61.411,
+     "end": 61.963,
+     "heard": "BRODIE"
+    }
+   ]
+  },
+  {
+   "beat": "B18",
+   "sentence": 2,
+   "speaker": "GUEST-MILO",
+   "file": "B18_GUEST-MILO_s2.wav",
+   "t0": 62.36,
+   "t1": 63.0176,
+   "text": "It's me.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "It's me.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.22,
+   "heard": "YES IT'S ME SAID THE MAN",
+   "heard_ok": true,
+   "lufs": -16.207,
+   "lufs_padded": -16.332,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6576,
+   "match": 1.0,
    "words": [
     {
      "w": "It's",
-     "start": 32.932,
-     "end": 33.101,
+     "start": 62.378,
+     "end": 62.6,
      "heard": "IT'S"
     },
     {
-     "w": "practicing",
-     "start": 33.101,
-     "end": 33.472,
-     "heard": null
-    },
-    {
      "w": "me.",
-     "start": 33.472,
-     "end": 33.672,
+     "start": 62.6,
+     "end": 63.018,
      "heard": "ME"
-    },
-    {
-     "w": "For",
-     "start": 33.672,
-     "end": 33.872,
-     "heard": "FOR"
-    },
-    {
-     "w": "Mom.",
-     "start": 33.872,
-     "end": 34.223,
-     "heard": "MAM"
     }
    ]
   },
   {
-   "beat": "B19",
-   "speaker": "NARRATOR",
-   "file": "B19_NARRATOR.wav",
-   "t0": 34.382,
-   "t1": 36.0285,
-   "text": "She's four hours away. Probably fine.",
+   "beat": "B18",
+   "sentence": 3,
+   "speaker": "GUEST-MILO",
+   "file": "B18_GUEST-MILO_s3.wav",
+   "t0": 63.42,
+   "t1": 64.3724,
+   "text": "Open the door.",
    "gain_db": 0.0,
-   "heard": "SHE'S FOUR HOURS AWAY PROBABLY FINE",
+   "pan": -0.2,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR",
+   "tts_text": "Opun the door.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.98,
+   "heard": "AND OPEN THE DOOR AND",
+   "heard_ok": true,
+   "lufs": -16.2,
+   "lufs_padded": -16.192,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9524,
    "match": 1.0,
    "words": [
     {
-     "w": "She's",
-     "start": 34.415,
-     "end": 34.601,
-     "heard": "SHE'S"
+     "w": "Open",
+     "start": 63.439,
+     "end": 63.78,
+     "heard": "OPEN"
     },
     {
-     "w": "four",
-     "start": 34.601,
-     "end": 34.756,
-     "heard": "FOUR"
-    },
-    {
-     "w": "hours",
-     "start": 34.756,
-     "end": 34.942,
-     "heard": "HOURS"
-    },
-    {
-     "w": "away.",
-     "start": 34.942,
-     "end": 35.287,
-     "heard": "AWAY"
-    },
-    {
-     "w": "Probably",
-     "start": 35.287,
-     "end": 35.702,
-     "heard": "PROBABLY",
-     "stamp": 35.182
-    },
-    {
-     "w": "fine.",
-     "start": 35.702,
-     "end": 36.029,
-     "heard": "FINE"
-    }
-   ]
-  },
-  {
-   "beat": "B20",
-   "speaker": "NARRATOR",
-   "file": "B20_NARRATOR.wav",
-   "t0": 36.17,
-   "t1": 37.8488,
-   "text": "I call my real mom. Immediately.",
-   "gain_db": 0.0,
-   "heard": "I CALL MY REAL MAM IMMEDIATELY",
-   "match": 1.0,
-   "words": [
-    {
-     "w": "I",
-     "start": 36.192,
-     "end": 36.272,
-     "heard": "I"
-    },
-    {
-     "w": "call",
-     "start": 36.243,
-     "end": 36.37,
-     "heard": "CALL"
-    },
-    {
-     "w": "my",
-     "start": 36.37,
-     "end": 36.53,
-     "heard": "MY"
-    },
-    {
-     "w": "real",
-     "start": 36.53,
-     "end": 36.81,
-     "heard": "REAL"
-    },
-    {
-     "w": "mom.",
-     "start": 36.81,
-     "end": 37.26,
-     "heard": "MAM"
-    },
-    {
-     "w": "Immediately.",
-     "start": 37.26,
-     "end": 37.849,
-     "heard": "IMMEDIATELY",
-     "stamp": 37.17
-    }
-   ]
-  },
-  {
-   "beat": "B22",
-   "speaker": "BRODY",
-   "file": "B22_BRODY.wav",
-   "t0": 39.2524,
-   "t1": 40.5491,
-   "text": "Honestly? It does a better you.",
-   "gain_db": 0.0,
-   "heard": "BUT HONESTLY IT DOES A BETTER YOU",
-   "match": 1.0,
-   "words": [
-    {
-     "w": "Honestly?",
-     "start": 39.272,
-     "end": 39.612,
-     "heard": "HONESTLY"
-    },
-    {
-     "w": "It",
-     "start": 39.612,
-     "end": 39.732,
-     "heard": "IT"
-    },
-    {
-     "w": "does",
-     "start": 39.732,
-     "end": 39.932,
-     "heard": "DOES"
-    },
-    {
-     "w": "a",
-     "start": 39.932,
-     "end": 40.012,
-     "heard": "A"
-    },
-    {
-     "w": "better",
-     "start": 40.012,
-     "end": 40.332,
-     "heard": "BETTER"
-    },
-    {
-     "w": "you.",
-     "start": 40.332,
-     "end": 40.549,
-     "heard": "YOU"
-    }
-   ]
-  },
-  {
-   "beat": "B23",
-   "speaker": "PHONE-MOM",
-   "file": "B23_PHONE-MOM.wav",
-   "t0": 40.8806,
-   "t1": 43.0215,
-   "text": "Sweetie? I dropped you off six hours ago.",
-   "gain_db": 0.0,
-   "heard": "SWEET SWEETY I DROPPED YOU OFF SIX HOURS AGO",
-   "match": 1.0,
-   "words": [
-    {
-     "w": "Sweetie?",
-     "start": 40.992,
-     "end": 41.536,
-     "heard": "SWEETY"
-    },
-    {
-     "w": "I",
-     "start": 41.536,
-     "end": 41.616,
-     "heard": "I",
-     "stamp": 41.361
-    },
-    {
-     "w": "dropped",
-     "start": 41.561,
-     "end": 41.841,
-     "heard": "DROPPED"
-    },
-    {
-     "w": "you",
-     "start": 41.841,
-     "end": 41.961,
-     "heard": "YOU"
-    },
-    {
-     "w": "off",
-     "start": 41.961,
-     "end": 42.161,
-     "heard": "OFF"
-    },
-    {
-     "w": "six",
-     "start": 42.161,
-     "end": 42.441,
-     "heard": "SIX"
-    },
-    {
-     "w": "hours",
-     "start": 42.441,
-     "end": 42.721,
-     "heard": "HOURS"
-    },
-    {
-     "w": "ago.",
-     "start": 42.721,
-     "end": 43.022,
-     "heard": "AGO"
-    }
-   ]
-  },
-  {
-   "beat": "B23",
-   "speaker": "INSIDE-MOM",
-   "file": "B23_INSIDE-MOM.wav",
-   "t0": 40.8806,
-   "t1": 43.0215,
-   "text": "Sweetie? I dropped you off six hours ago.",
-   "gain_db": 1.5,
-   "sync_of": "PHONE-MOM",
-   "heard": "SWEET SWEETY I DROPPED YOU OFF SIX HOURS AGO",
-   "match": 1.0,
-   "words": [
-    {
-     "w": "Sweetie?",
-     "start": 40.915,
-     "end": 41.526,
-     "heard": "SWEETY"
-    },
-    {
-     "w": "I",
-     "start": 41.526,
-     "end": 41.606,
-     "heard": "I",
-     "stamp": 41.361
-    },
-    {
-     "w": "dropped",
-     "start": 41.561,
-     "end": 41.841,
-     "heard": "DROPPED"
-    },
-    {
-     "w": "you",
-     "start": 41.841,
-     "end": 41.961,
-     "heard": "YOU"
-    },
-    {
-     "w": "off",
-     "start": 41.961,
-     "end": 42.201,
-     "heard": "OFF"
-    },
-    {
-     "w": "six",
-     "start": 42.201,
-     "end": 42.441,
-     "heard": "SIX"
-    },
-    {
-     "w": "hours",
-     "start": 42.441,
-     "end": 42.721,
-     "heard": "HOURS"
-    },
-    {
-     "w": "ago.",
-     "start": 42.721,
-     "end": 43.022,
-     "heard": "AGO"
-    }
-   ]
-  },
-  {
-   "beat": "B24",
-   "speaker": "NARRATOR",
-   "file": "B24_NARRATOR.wav",
-   "t0": 43.4816,
-   "t1": 45.7275,
-   "text": "Word for word. Same second. From our closet.",
-   "gain_db": 0.0,
-   "heard": "AND WORD FOR WORD SAME SECOND FROM OUR CLOSET",
-   "match": 1.0,
-   "words": [
-    {
-     "w": "Word",
-     "start": 43.5,
-     "end": 43.642,
-     "heard": "WORD"
-    },
-    {
-     "w": "for",
-     "start": 43.642,
-     "end": 43.842,
-     "heard": "FOR"
-    },
-    {
-     "w": "word.",
-     "start": 43.842,
-     "end": 44.262,
-     "heard": "WORD"
-    },
-    {
-     "w": "Same",
-     "start": 44.262,
-     "end": 44.522,
-     "heard": "SAME",
-     "stamp": 44.242
-    },
-    {
-     "w": "second.",
-     "start": 44.522,
-     "end": 45.047,
-     "heard": "SECOND"
-    },
-    {
-     "w": "From",
-     "start": 45.047,
-     "end": 45.127,
-     "heard": "FROM",
-     "stamp": 44.962
-    },
-    {
-     "w": "our",
-     "start": 45.122,
-     "end": 45.282,
-     "heard": "OUR"
-    },
-    {
-     "w": "closet.",
-     "start": 45.282,
-     "end": 45.727,
-     "heard": "CLOSET"
-    }
-   ]
-  },
-  {
-   "beat": "B26",
-   "speaker": "PHONE-MOM",
-   "file": "B26_PHONE-MOM.wav",
-   "t0": 48.78,
-   "t1": 50.5419,
-   "text": "Hold on. Someone's at my door.",
-   "gain_db": 0.0,
-   "heard": "THEN HOLD ON SOMEONE'S AT MY DOOR",
-   "match": 1.0,
-   "words": [
-    {
-     "w": "Hold",
-     "start": 48.814,
-     "end": 49.02,
-     "heard": "HOLD"
-    },
-    {
-     "w": "on.",
-     "start": 49.02,
-     "end": 49.57,
-     "heard": "ON"
-    },
-    {
-     "w": "Someone's",
-     "start": 49.57,
-     "end": 49.9,
-     "heard": "SOMEONE'S",
-     "stamp": 49.34
-    },
-    {
-     "w": "at",
-     "start": 49.9,
-     "end": 50.02,
-     "heard": "AT"
-    },
-    {
-     "w": "my",
-     "start": 50.02,
-     "end": 50.22,
-     "heard": "MY"
+     "w": "the",
+     "start": 63.78,
+     "end": 63.94,
+     "heard": "THE"
     },
     {
      "w": "door.",
-     "start": 50.22,
-     "end": 50.542,
+     "start": 63.94,
+     "end": 64.372,
      "heard": "DOOR"
     }
    ]
   },
   {
-   "beat": "B27",
+   "beat": "B19",
+   "sentence": 1,
    "speaker": "NARRATOR",
-   "file": "B27_NARRATOR.wav",
-   "t0": 50.6824,
-   "t1": 52.4217,
-   "text": "And it'll sound exactly like me.",
+   "file": "B19_NARRATOR_s1.wav",
+   "t0": 65.07,
+   "t1": 66.1102,
+   "text": "That's my bedroom.",
    "gain_db": 0.0,
-   "heard": "AND IT'LL SOUND EXACTLY LIKE ME",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "That's my bedroom.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.32,
+   "heard": "WELL THAT'S MY BEDROOM I",
+   "heard_ok": true,
+   "lufs": -16.206,
+   "lufs_padded": -16.492,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0402,
    "match": 1.0,
    "words": [
     {
-     "w": "And",
-     "start": 50.698,
-     "end": 50.804,
-     "heard": "AND"
+     "w": "That's",
+     "start": 65.093,
+     "end": 65.27,
+     "heard": "THAT'S"
     },
     {
-     "w": "it'll",
-     "start": 50.804,
-     "end": 50.962,
-     "heard": "IT'LL"
+     "w": "my",
+     "start": 65.27,
+     "end": 65.51,
+     "heard": "MY"
     },
     {
-     "w": "sound",
-     "start": 50.962,
-     "end": 51.362,
-     "heard": "SOUND"
-    },
-    {
-     "w": "exactly",
-     "start": 51.362,
-     "end": 51.962,
-     "heard": "EXACTLY"
-    },
-    {
-     "w": "like",
-     "start": 51.962,
-     "end": 52.242,
-     "heard": "LIKE"
-    },
-    {
-     "w": "me.",
-     "start": 52.242,
-     "end": 52.422,
-     "heard": "ME"
+     "w": "bedroom.",
+     "start": 65.51,
+     "end": 66.11,
+     "heard": "BEDROOM"
     }
    ]
   },
   {
-   "beat": "B29",
+   "beat": "B19",
+   "sentence": 2,
    "speaker": "NARRATOR",
-   "file": "B29_NARRATOR.wav",
-   "t0": 53.08,
-   "t1": 56.996,
-   "text": "Hit one thousand likes for part three. Before my mom opens her door.",
+   "file": "B19_NARRATOR_s2.wav",
+   "t0": 66.51,
+   "t1": 67.4426,
+   "text": "I'm not in it.",
    "gain_db": 0.0,
-   "heard": "I HIT ONE THOUSAND LIKES FOR PART THREE BEFORE MY MOM OPENS HER DOOR",
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "I'm not in it.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.09,
+   "heard": "NO I'M NOT IN IT SAID",
+   "heard_ok": true,
+   "lufs": -16.199,
+   "lufs_padded": -16.588,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9326,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 66.527,
+     "end": 66.71,
+     "heard": "I'M"
+    },
+    {
+     "w": "not",
+     "start": 66.71,
+     "end": 66.99,
+     "heard": "NOT"
+    },
+    {
+     "w": "in",
+     "start": 66.99,
+     "end": 67.19,
+     "heard": "IN"
+    },
+    {
+     "w": "it.",
+     "start": 67.19,
+     "end": 67.443,
+     "heard": "IT"
+    }
+   ]
+  },
+  {
+   "beat": "B19",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "file": "B19_NARRATOR_s3.wav",
+   "t0": 67.84,
+   "t1": 69.3457,
+   "text": "If I yell, it finds me too.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "If I yell, it finds me too.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.61,
+   "heard": "YES IF I YELL IT FINDS ME TOO",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -16.15,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.5057,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "If",
+     "start": 67.856,
+     "end": 67.966,
+     "heard": "IF"
+    },
+    {
+     "w": "I",
+     "start": 67.966,
+     "end": 68.046,
+     "heard": "I"
+    },
+    {
+     "w": "yell,",
+     "start": 68.04,
+     "end": 68.36,
+     "heard": "YELL"
+    },
+    {
+     "w": "it",
+     "start": 68.36,
+     "end": 68.52,
+     "heard": "IT"
+    },
+    {
+     "w": "finds",
+     "start": 68.52,
+     "end": 68.88,
+     "heard": "FINDS"
+    },
+    {
+     "w": "me",
+     "start": 68.88,
+     "end": 69.08,
+     "heard": "ME"
+    },
+    {
+     "w": "too.",
+     "start": 69.08,
+     "end": 69.346,
+     "heard": "TOO"
+    }
+   ]
+  },
+  {
+   "beat": "B20",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B20_NARRATOR_s1.wav",
+   "t0": 70.2,
+   "t1": 72.1278,
+   "text": "Hit one thousand likes for part three.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Hit one thousand likes for part three.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.32,
+   "heard": "I HIT ONE THOUSAND LIKES FOR PART THREE",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -16.351,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.9278,
    "match": 1.0,
    "words": [
     {
      "w": "Hit",
-     "start": 53.116,
-     "end": 53.258,
+     "start": 70.233,
+     "end": 70.376,
      "heard": "HIT"
     },
     {
      "w": "one",
-     "start": 53.258,
-     "end": 53.4,
+     "start": 70.376,
+     "end": 70.52,
      "heard": "ONE"
     },
     {
      "w": "thousand",
-     "start": 53.4,
-     "end": 53.88,
+     "start": 70.52,
+     "end": 71.0,
      "heard": "THOUSAND"
     },
     {
      "w": "likes",
-     "start": 53.88,
-     "end": 54.2,
+     "start": 71.0,
+     "end": 71.32,
      "heard": "LIKES"
     },
     {
      "w": "for",
-     "start": 54.2,
-     "end": 54.36,
+     "start": 71.32,
+     "end": 71.52,
      "heard": "FOR"
     },
     {
      "w": "part",
-     "start": 54.36,
-     "end": 54.64,
+     "start": 71.52,
+     "end": 71.8,
      "heard": "PART"
     },
     {
      "w": "three.",
-     "start": 54.64,
-     "end": 55.275,
+     "start": 71.8,
+     "end": 72.128,
      "heard": "THREE"
-    },
+    }
+   ]
+  },
+  {
+   "beat": "B20",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B20_NARRATOR_s2.wav",
+   "t0": 72.53,
+   "t1": 74.2016,
+   "text": "Before Brody opens my door.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Before Brody opens my door.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.65,
+   "heard": "BUT BEFORE BRODIE OPENS MY DOOR",
+   "heard_ok": true,
+   "lufs": -16.204,
+   "lufs_padded": -16.156,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.6716,
+   "match": 1.0,
+   "words": [
     {
      "w": "Before",
-     "start": 55.275,
-     "end": 55.44,
-     "heard": "BEFORE",
-     "stamp": 55.12
+     "start": 72.552,
+     "end": 72.949,
+     "heard": "BEFORE"
     },
     {
-     "w": "my",
-     "start": 55.44,
-     "end": 55.68,
-     "heard": "MY"
-    },
-    {
-     "w": "mom",
-     "start": 55.68,
-     "end": 56.04,
-     "heard": "MOM"
+     "w": "Brody",
+     "start": 72.949,
+     "end": 73.29,
+     "heard": "BRODIE"
     },
     {
      "w": "opens",
-     "start": 56.04,
-     "end": 56.4,
+     "start": 73.29,
+     "end": 73.61,
      "heard": "OPENS"
     },
     {
-     "w": "her",
-     "start": 56.4,
-     "end": 56.68,
-     "heard": "HER"
+     "w": "my",
+     "start": 73.61,
+     "end": 73.89,
+     "heard": "MY"
     },
     {
      "w": "door.",
-     "start": 56.68,
-     "end": 56.996,
+     "start": 73.89,
+     "end": 74.202,
      "heard": "DOOR"
     }
    ]

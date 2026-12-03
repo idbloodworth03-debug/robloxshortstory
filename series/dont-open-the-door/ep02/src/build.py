@@ -26,7 +26,8 @@ sys.path.insert(0, str(HERE))
 import data as D  # noqa: E402
 
 EP = HERE.parent
-STATUS_LINE = "Status: story v2 (rewrite after the creator's notes), awaiting approval."
+STATUS_LINE_DRAFT = "Status: story v2 (rewrite after the creator's notes), awaiting approval."
+STATUS_LINE_MEASURED = "Status: story v2, approved; step 2 done: every time below is measured from the rendered voices."
 
 NUM_WORDS = {250: "two hundred fifty", 500: "five hundred", 1000: "one thousand", 2500: "twenty-five hundred"}
 NEXT_PART = {2: "two", 3: "three", 4: "four", 5: "five"}
@@ -94,6 +95,7 @@ if TIMING_F.exists():
         TIMING = tj["beats"]
         timing_note = "times measured from the rendered lines (audio/timing.json)"
 MEASURED = TIMING is not None
+STATUS_LINE = STATUS_LINE_MEASURED if MEASURED else STATUS_LINE_DRAFT
 print("timing:", timing_note)
 
 beats = []
@@ -122,11 +124,14 @@ for i, src in enumerate(D.BEATS, 1):
     b["wps"] = b["words"] / b["dur"] if b["words"] else 0.0
     b["talk"] = b["dur"] - b["hold"]                     # the beat minus its scripted holds
     b["wps_talk"] = b["words"] / b["talk"] if b["words"] else 0.0
-    # sentence start times inside the beat (pre-measured layout: lead, clip, GAP, clip, ..., tail)
+    # sentence start times (each sentence clip's start): measured, from audio/timing.json; before step 2, the
+    # pre-measured layout (lead, clip, GAP, clip, ..., tail)
     s_t, starts = b["start"] + b.get("lead", 0.0), []
     for c in b.get("clips", []):
         starts.append(round(s_t, 2))
         s_t += c + D.GAP
+    if MEASURED and b["audio"].get("clips"):
+        starts = [round(c["start"], 2) for c in b["audio"]["clips"]]
     b["sentence_starts"] = starts
     b["first_word_t"] = starts[0] if starts else b["start"]
     b["premeasured"] = round(b.get("lead", 0.0) + sum(b.get("clips", [])) + D.GAP * max(0, len(b.get("clips", [])) - 1)
@@ -237,6 +242,13 @@ mism += [f"{b['id']} {len(b['sentences'])} sentences vs {len(b.get('clips', []))
          if len(b["sentences"]) != len(b.get("clips", []))]
 check(hard, not mism, f"Beat lengths add up (lead + clips + {D.GAP} s gaps + tail; one clip per sentence)",
       "; ".join(mism) or "all beats")
+if MEASURED:
+    off = [f"{b['id']} data {b['target_dur']:.2f}/{b.get('clips')} vs audio {b['dur']:.2f}/"
+           f"{[round(x, 2) for x in b['audio'].get('clip_lens', [])]}" for b in beats
+           if abs(b["target_dur"] - b["dur"]) > 0.005
+           or [round(x, 2) for x in b["audio"].get("clip_lens", [])] != [round(x, 2) for x in b.get("clips", [])]]
+    check(hard, not off, "data.py's dur and clips are the measured ones (audio/timing.json)",
+          "; ".join(off) or f"all {len(beats)} beats")
 
 
 def all_strings(x):
@@ -378,7 +390,14 @@ for b in beats:
     v = CAST[b["voice"]]
     a_ = b["audio"]
     if a_:
-        aud = f"{a_.get('clip', 0):.2f} s measured in a {b['dur']:.2f} s beat ({b['wps']:.2f} w/s)"
+        aud = (f"{b['dur']:.2f} s beat, measured = lead {b.get('lead', 0):.2f} + clips "
+               + " + ".join(f"{c:.2f}" for c in a_.get("clip_lens", []))
+               + (f" (+{D.GAP} s between)" if len(a_.get("clip_lens", [])) > 1 else "")
+               + f" + tail {b.get('tail', 0):.2f}; {v['kokoro']} x{v['speed']:.2f}"
+               + (", wall muffle" if v.get("copies") else "")
+               + f"; {b['words']} w, {b['wps']:.2f} w/s"
+               + (f"; hold {b['hold']:.2f} s" if b["hold"] else "")
+               + (f"; approved {a_['approved_dur']:.2f} s at {tc(a_['approved_start'])}" if "approved_dur" in a_ else ""))
     else:
         aud = (f"{b['dur']:.2f} s beat = lead {b.get('lead', 0):.2f} + clips "
                + " + ".join(f"{c:.2f}" for c in b.get("clips", []))

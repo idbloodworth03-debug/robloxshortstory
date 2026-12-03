@@ -1,866 +1,1090 @@
 {
- "runtime": 57.25,
+ "story_version": 2,
+ "mode": "fixed_sentences",
+ "runtime": 74.4,
+ "approved_runtime": 74.76,
+ "gap": 0.4,
+ "voices": {
+  "NARRATOR": {
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null
+  },
+  "BRODY": {
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null
+  },
+  "GUEST-MILO": {
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "NARRATOR"
+  },
+  "GUEST-BRODY": {
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3,lowpass=f=3000:poles=2",
+   "copies": "BRODY"
+  }
+ },
+ "loudness": {
+  "clip_lufs_min": -16.209,
+  "clip_lufs_max": -16.192,
+  "clip_true_peak_max": -5.02,
+  "clip_true_peak_max_as_panned": -5.02,
+  "clip_lufs_padded_min": -17.645,
+  "clip_lufs_padded_max": -15.957,
+  "measure": "lufs = speech_lufs (BS.1770 integrated on the stereo bus, the clip repeated to fill its 400 ms blocks); lufs_padded = SD.line_lufs style (0.5 s silence pad)",
+  "voice_track": {
+   "I": -16.7,
+   "LRA": 4.2,
+   "TP": -5.0
+  }
+ },
  "beats": {
   "B01": {
-   "target": 1.45,
-   "kind": "line",
-   "speed": 1.131,
-   "keep": null,
-   "line": 1.311,
-   "range": [
-    1.441,
-    1.471
-   ],
-   "gap_rule": [
-    0.09,
-    0.16
-   ],
-   "notes": [
-    "speed 1.09 -> 1.131"
-   ],
-   "words": 5,
-   "hard": [
-    1.3514,
-    1.5
-   ],
-   "dur": 1.47,
-   "whisper": 0.0,
-   "t0": 0.032,
-   "t1": 1.343,
-   "clip": 1.311,
-   "gap_after": 0.157,
+   "dur": 2.48,
    "start": 0.0,
-   "end": 1.47,
-   "target_start": 0,
-   "moved": 0.0
+   "end": 2.48,
+   "speaker": "GUEST-MILO",
+   "lead": 0.45,
+   "tail": 0.4,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 1.231,
+   "clip_lens": [
+    0.5733,
+    0.6576
+   ],
+   "first_word_t": 0.45,
+   "tail_measured": 0.402,
+   "clips": [
+    {
+     "file": "B01_GUEST-MILO_s1.wav",
+     "sentence": 1,
+     "text": "Brody.",
+     "speaker": "GUEST-MILO",
+     "start": 0.45,
+     "end": 1.0233,
+     "pan": -0.2
+    },
+    {
+     "file": "B01_GUEST-MILO_s2.wav",
+     "sentence": 2,
+     "text": "It's me.",
+     "speaker": "GUEST-MILO",
+     "start": 1.42,
+     "end": 2.0776,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 2.49,
+   "approved_start": 0.0,
+   "moved_start": 0.0,
+   "moved_dur": -0.01,
+   "heard_beat": "IT'S BRODIE IT'S ME",
+   "heard_beat_ok": true
   },
   "B02": {
-   "target": 1.75,
-   "kind": "line",
-   "speed": 1.09,
-   "keep": null,
-   "line": 1.313,
-   "range": [
-    1.622,
-    1.622
+   "dur": 1.58,
+   "start": 2.48,
+   "end": 4.06,
+   "speaker": "NARRATOR",
+   "lead": 0.1,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 0.978,
+   "clip_lens": [
+    0.9782
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 2.58,
+   "tail_measured": 0.502,
+   "clips": [
+    {
+     "file": "B02_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "I didn't say that.",
+     "speaker": "NARRATOR",
+     "start": 2.58,
+     "end": 3.5582,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "gap after 0.31 s (gap rule 0.09-0.16; held there by the 3.7 w/s limit)"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.63,
-   "whisper": 0.0,
-   "t0": 1.503,
-   "t1": 2.816,
-   "clip": 1.313,
-   "gap_after": 0.314,
-   "start": 1.47,
-   "end": 3.1,
-   "target_start": 1.45,
-   "moved": 0.02
+   "approved_dur": 1.58,
+   "approved_start": 2.49,
+   "moved_start": -0.01,
+   "moved_dur": -0.0,
+   "heard_beat": "NO I DIDN'T SAY THAT I",
+   "heard_beat_ok": true
   },
   "B03": {
-   "target": 2.4,
-   "kind": "line",
-   "speed": 1.09,
-   "keep": null,
-   "line": 2.1,
-   "range": [
-    2.23,
-    2.26
+   "dur": 3.35,
+   "start": 4.06,
+   "end": 7.41,
+   "speaker": "NARRATOR",
+   "lead": 2.05,
+   "tail": 0.5,
+   "hold": 2.05,
+   "gap": 0.4,
+   "clip": 0.802,
+   "clip_lens": [
+    0.8017
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 6.11,
+   "tail_measured": 0.498,
+   "clips": [
+    {
+     "file": "B03_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Just coats.",
+     "speaker": "NARRATOR",
+     "start": 6.11,
+     "end": 6.9117,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 8,
-   "hard": [
-    2.1622,
-    2.8571
-   ],
-   "dur": 2.26,
-   "whisper": 0.0,
-   "t0": 3.13,
-   "t1": 5.23,
-   "clip": 2.1,
-   "gap_after": 0.16,
-   "start": 3.1,
-   "end": 5.36,
-   "target_start": 3.2,
-   "moved": -0.1
+   "approved_dur": 3.36,
+   "approved_start": 4.07,
+   "moved_start": -0.01,
+   "moved_dur": -0.01,
+   "heard_beat": "JUST COATS",
+   "heard_beat_ok": true
   },
   "B04": {
-   "target": 2.4,
-   "kind": "line",
-   "speed": 1.09,
-   "keep": null,
-   "line": 2.16,
-   "range": [
-    2.56,
-    2.857
+   "dur": 4.36,
+   "start": 7.41,
+   "end": 11.77,
+   "speaker": "NARRATOR",
+   "lead": 0.6,
+   "tail": 0.45,
+   "hold": 0.6,
+   "gap": 0.4,
+   "clip": 2.917,
+   "clip_lens": [
+    1.6929,
+    1.2238
    ],
-   "gap_rule": [
-    0.4,
-    0.8
+   "first_word_t": 8.01,
+   "tail_measured": 0.446,
+   "clips": [
+    {
+     "file": "B04_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "And a peephole that was never there.",
+     "speaker": "NARRATOR",
+     "start": 8.01,
+     "end": 9.7029,
+     "pan": 0.0
+    },
+    {
+     "file": "B04_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It's behind that wall.",
+     "speaker": "NARRATOR",
+     "start": 10.1,
+     "end": 11.3238,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 8,
-   "hard": [
-    2.1622,
-    2.8571
-   ],
-   "dur": 2.59,
-   "whisper": 0.0,
-   "t0": 5.39,
-   "t1": 7.55,
-   "clip": 2.16,
-   "gap_after": 0.43,
-   "start": 5.36,
-   "end": 7.95,
-   "target_start": 5.6,
-   "moved": -0.24
+   "approved_dur": 4.38,
+   "approved_start": 7.43,
+   "moved_start": -0.02,
+   "moved_dur": -0.02,
+   "heard_beat": "THERE AND A PEEP HOLE THAT WAS NEVER THERE IT'S BEHIND THAT WALL",
+   "heard_beat_ok": true
   },
   "B05": {
-   "target": 2.1,
-   "kind": "line",
-   "speed": 1.09,
-   "keep": null,
-   "line": 1.941,
-   "range": [
-    2.071,
-    2.101
+   "dur": 3.06,
+   "start": 11.77,
+   "end": 14.83,
+   "speaker": "NARRATOR",
+   "lead": 0.3,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 1.853,
+   "clip_lens": [
+    1.0453,
+    0.8081
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 12.07,
+   "tail_measured": 0.502,
+   "clips": [
+    {
+     "file": "B05_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Brody answered it.",
+     "speaker": "NARRATOR",
+     "start": 12.07,
+     "end": 13.1152,
+     "pan": 0.0
+    },
+    {
+     "file": "B05_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "That let it in.",
+     "speaker": "NARRATOR",
+     "start": 13.52,
+     "end": 14.3281,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 7,
-   "hard": [
-    1.8919,
-    2.5
-   ],
-   "dur": 2.08,
-   "whisper": 0.0,
-   "t0": 7.983,
-   "t1": 9.924,
-   "clip": 1.941,
-   "gap_after": 0.136,
-   "start": 7.95,
-   "end": 10.03,
-   "target_start": 8.0,
-   "moved": -0.05
+   "approved_dur": 3.06,
+   "approved_start": 11.81,
+   "moved_start": -0.04,
+   "moved_dur": 0.0,
+   "heard_beat": "THEN BRODIE ANSWERED IT THAT LET IT IN THAT",
+   "heard_beat_ok": true
   },
   "B06": {
-   "target": 2.1,
-   "kind": "line",
-   "speed": 1.212,
-   "keep": null,
-   "line": 1.955,
-   "range": [
-    2.355,
-    2.5
+   "dur": 4.79,
+   "start": 14.83,
+   "end": 19.62,
+   "speaker": "NARRATOR",
+   "lead": 0.2,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 3.691,
+   "clip_lens": [
+    2.2396,
+    1.4513
    ],
-   "gap_rule": [
-    0.4,
-    0.8
+   "first_word_t": 15.03,
+   "tail_measured": 0.499,
+   "clips": [
+    {
+     "file": "B06_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "When the light outside died, it switched doors.",
+     "speaker": "NARRATOR",
+     "start": 15.03,
+     "end": 17.2696,
+     "pan": 0.0
+    },
+    {
+     "file": "B06_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It only moves in the dark.",
+     "speaker": "NARRATOR",
+     "start": 17.67,
+     "end": 19.1213,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "speed 1.09 -> 1.212"
-   ],
-   "words": 7,
-   "hard": [
-    1.8919,
-    2.5
-   ],
-   "dur": 2.36,
-   "whisper": 0.0,
-   "t0": 10.06,
-   "t1": 12.015,
-   "clip": 1.955,
-   "gap_after": 0.405,
-   "start": 10.03,
-   "end": 12.39,
-   "target_start": 10.1,
-   "moved": -0.07
+   "approved_dur": 4.81,
+   "approved_start": 14.87,
+   "moved_start": -0.04,
+   "moved_dur": -0.02,
+   "heard_beat": "BUT WHEN THE LIGHT OUTSIDE DIED IT SWITCHED DOORS IT ONLY MOVES IN THE DARK",
+   "heard_beat_ok": true
   },
   "B07": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.15,
-   "keep": null,
-   "line": 1.311,
-   "range": [
-    1.622,
-    1.622
+   "dur": 3.17,
+   "start": 19.62,
+   "end": 22.79,
+   "speaker": "GUEST-MILO",
+   "lead": 0.45,
+   "tail": 0.6,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 1.724,
+   "clip_lens": [
+    0.8643,
+    0.8592
    ],
-   "gap_rule": [
-    0.13,
-    0.3
+   "first_word_t": 20.07,
+   "tail_measured": 0.601,
+   "clips": [
+    {
+     "file": "B07_GUEST-MILO_s1.wav",
+     "sentence": 1,
+     "text": "Love you, Mom.",
+     "speaker": "GUEST-MILO",
+     "start": 20.07,
+     "end": 20.9343,
+     "pan": 0.0
+    },
+    {
+     "file": "B07_GUEST-MILO_s2.wav",
+     "sentence": 2,
+     "text": "Drive safe.",
+     "speaker": "GUEST-MILO",
+     "start": 21.33,
+     "end": 22.1893,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "gap after 0.31 s (gap rule 0.13-0.30; held there by the 3.7 w/s limit)"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.63,
-   "whisper": 0.0,
-   "t0": 12.42,
-   "t1": 13.731,
-   "clip": 1.311,
-   "gap_after": null,
-   "start": 12.39,
-   "end": 14.02,
-   "target_start": 12.2,
-   "moved": 0.19
+   "approved_dur": 3.19,
+   "approved_start": 19.68,
+   "moved_start": -0.06,
+   "moved_dur": -0.02,
+   "heard_beat": "LOVE YOU MAM DRIVE SAFE DRIVE",
+   "heard_beat_ok": true
   },
   "B08": {
-   "target": 2.0,
-   "kind": "sound",
-   "range": [
-    1.75,
-    1.789
+   "dur": 2.35,
+   "start": 22.79,
+   "end": 25.14,
+   "speaker": "BRODY",
+   "lead": 0.1,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 1.347,
+   "clip_lens": [
+    0.4651,
+    0.8821
    ],
-   "dur": 1.78,
-   "start": 14.02,
-   "end": 15.8,
-   "target_start": 14.0,
-   "moved": 0.02
+   "first_word_t": 22.89,
+   "tail_measured": 0.498,
+   "clips": [
+    {
+     "file": "B08_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Bro.",
+     "speaker": "BRODY",
+     "start": 22.89,
+     "end": 23.3551,
+     "pan": 0.0
+    },
+    {
+     "file": "B08_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "Why are you in the wall?",
+     "speaker": "BRODY",
+     "start": 23.76,
+     "end": 24.6421,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 2.38,
+   "approved_start": 22.87,
+   "moved_start": -0.08,
+   "moved_dur": -0.03,
+   "heard_beat": "OH BRO WHY ARE YOU IN THE WALL",
+   "heard_beat_ok": true
   },
   "B09": {
-   "target": 1.7,
-   "kind": "line",
-   "speed": 1.0,
-   "keep": null,
-   "line": 1.567,
-   "range": [
-    1.697,
-    1.727
+   "dur": 4.72,
+   "start": 25.14,
+   "end": 29.86,
+   "speaker": "NARRATOR",
+   "lead": 0.15,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 3.274,
+   "clip_lens": [
+    0.7005,
+    1.6102,
+    0.9633
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 25.29,
+   "tail_measured": 0.497,
+   "clips": [
+    {
+     "file": "B09_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Not me.",
+     "speaker": "NARRATOR",
+     "start": 25.29,
+     "end": 25.9905,
+     "pan": 0.0
+    },
+    {
+     "file": "B09_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "I said that to Mom at our door.",
+     "speaker": "NARRATOR",
+     "start": 26.39,
+     "end": 28.0003,
+     "pan": 0.0
+    },
+    {
+     "file": "B09_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "It heard her too.",
+     "speaker": "NARRATOR",
+     "start": 28.4,
+     "end": 29.3633,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 5,
-   "hard": [
-    1.3514,
-    1.7857
-   ],
-   "dur": 1.7,
-   "whisper": 0.0,
-   "t0": 15.83,
-   "t1": 17.397,
-   "clip": 1.567,
-   "gap_after": 0.133,
-   "start": 15.8,
-   "end": 17.5,
-   "target_start": 16.0,
-   "moved": -0.2
+   "approved_dur": 4.74,
+   "approved_start": 25.25,
+   "moved_start": -0.11,
+   "moved_dur": -0.02,
+   "heard_beat": "NO NOT ME I SAID THAT TO MAM AT OUR DOOR IT HURT HER TOO",
+   "heard_beat_ok": false
   },
   "B10": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.15,
-   "keep": null,
-   "line": 1.416,
-   "range": [
-    1.816,
-    2.143
+   "dur": 4.91,
+   "start": 29.86,
+   "end": 34.77,
+   "speaker": "NARRATOR",
+   "lead": 0.2,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 3.404,
+   "clip_lens": [
+    0.7952,
+    1.8188,
+    0.7904
    ],
-   "gap_rule": [
-    0.4,
-    0.8
+   "first_word_t": 30.06,
+   "tail_measured": 0.5,
+   "clips": [
+    {
+     "file": "B10_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Rule four.",
+     "speaker": "NARRATOR",
+     "start": 30.06,
+     "end": 30.8552,
+     "pan": 0.0
+    },
+    {
+     "file": "B10_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "If you hear your own voice, don't answer.",
+     "speaker": "NARRATOR",
+     "start": 31.26,
+     "end": 33.0788,
+     "pan": 0.0
+    },
+    {
+     "file": "B10_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "So I don't.",
+     "speaker": "NARRATOR",
+     "start": 33.48,
+     "end": 34.2704,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.82,
-   "whisper": 0.0,
-   "t0": 17.531,
-   "t1": 18.947,
-   "clip": 1.416,
-   "gap_after": 0.403,
-   "start": 17.5,
-   "end": 19.32,
-   "target_start": 17.7,
-   "moved": -0.2
+   "approved_dur": 4.91,
+   "approved_start": 29.99,
+   "moved_start": -0.13,
+   "moved_dur": 0.0,
+   "heard_beat": "RULE RULE FOUR IF YOU HEAR YOUR OWN VOICE DON'T ANSWER SO I DON'T",
+   "heard_beat_ok": true
   },
   "B11": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.188,
-   "keep": null,
-   "line": 1.669,
-   "range": [
-    1.799,
-    1.829
+   "dur": 4.4,
+   "start": 34.77,
+   "end": 39.17,
+   "speaker": "NARRATOR",
+   "lead": 0.8,
+   "tail": 0.45,
+   "hold": 0.8,
+   "gap": 0.4,
+   "clip": 2.752,
+   "clip_lens": [
+    0.7649,
+    1.987
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 35.57,
+   "tail_measured": 0.453,
+   "clips": [
+    {
+     "file": "B11_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "No power.",
+     "speaker": "NARRATOR",
+     "start": 35.57,
+     "end": 36.3349,
+     "pan": 0.0
+    },
+    {
+     "file": "B11_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "My phone has to hold it till sunrise.",
+     "speaker": "NARRATOR",
+     "start": 36.73,
+     "end": 38.717,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "speed 1.09 -> 1.188"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.8,
-   "whisper": 0.0,
-   "t0": 19.35,
-   "t1": 21.019,
-   "clip": 1.669,
-   "gap_after": 0.131,
-   "start": 19.32,
-   "end": 21.12,
-   "target_start": 19.5,
-   "moved": -0.18
+   "approved_dur": 4.43,
+   "approved_start": 34.9,
+   "moved_start": -0.13,
+   "moved_dur": -0.03,
+   "heard_beat": "NO POWER MY PHONE HAS TO HOLD IT TILL SUNRISE NO",
+   "heard_beat_ok": true
   },
   "B12": {
-   "target": 1.7,
-   "kind": "line",
-   "speed": 1.0,
-   "keep": null,
-   "line": 1.689,
-   "range": [
-    1.786,
-    1.786
+   "dur": 2.75,
+   "start": 39.17,
+   "end": 41.92,
+   "speaker": "BRODY",
+   "lead": 0.1,
+   "tail": 0.45,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 1.805,
+   "clip_lens": [
+    0.6512,
+    1.1539
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 39.27,
+   "tail_measured": 0.446,
+   "clips": [
+    {
+     "file": "B12_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Mine's dead.",
+     "speaker": "BRODY",
+     "start": 39.27,
+     "end": 39.9212,
+     "pan": 0.0
+    },
+    {
+     "file": "B12_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "I was tracking my nuggets.",
+     "speaker": "BRODY",
+     "start": 40.32,
+     "end": 41.4739,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "gap after 0.10 s (short of the gap rule: the beat cannot be longer)"
-   ],
-   "words": 5,
-   "hard": [
-    1.3514,
-    1.7857
-   ],
-   "dur": 1.78,
-   "whisper": 0.0,
-   "t0": 21.15,
-   "t1": 22.839,
-   "clip": 1.689,
-   "gap_after": 0.091,
-   "start": 21.12,
-   "end": 22.9,
-   "target_start": 21.3,
-   "moved": -0.18
+   "approved_dur": 2.81,
+   "approved_start": 39.33,
+   "moved_start": -0.16,
+   "moved_dur": -0.06,
+   "heard_beat": "I SAID MINE'S DEAD I WAS TRACKING MY NUGGETS I",
+   "heard_beat_ok": true
   },
   "B13": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.15,
-   "keep": null,
-   "line": 1.639,
-   "range": [
-    2.039,
-    2.143
+   "dur": 3.56,
+   "start": 41.92,
+   "end": 45.48,
+   "speaker": "NARRATOR",
+   "lead": 1.0,
+   "tail": 0.85,
+   "hold": 1.0,
+   "gap": 0.4,
+   "clip": 1.711,
+   "clip_lens": [
+    1.7107
    ],
-   "gap_rule": [
-    0.4,
-    0.8
+   "first_word_t": 42.92,
+   "tail_measured": 0.849,
+   "clips": [
+    {
+     "file": "B13_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Brody falls asleep on the couch.",
+     "speaker": "NARRATOR",
+     "start": 42.92,
+     "end": 44.6307,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 2.04,
-   "whisper": 0.0,
-   "t0": 22.932,
-   "t1": 24.57,
-   "clip": 1.639,
-   "gap_after": 0.4,
-   "start": 22.9,
-   "end": 24.94,
-   "target_start": 23.0,
-   "moved": -0.1
+   "approved_dur": 3.57,
+   "approved_start": 42.14,
+   "moved_start": -0.22,
+   "moved_dur": -0.01,
+   "heard_beat": "BUT BRODIE FALLS ASLEEP ON THE COUCHES",
+   "heard_beat_ok": false
   },
   "B14": {
-   "target": 2.1,
-   "kind": "line",
-   "speed": 1.147,
-   "keep": 0.08,
-   "line": 1.94,
-   "range": [
-    2.07,
-    2.1
+   "dur": 4.57,
+   "start": 45.48,
+   "end": 50.05,
+   "speaker": "NARRATOR",
+   "lead": 1.3,
+   "tail": 0.6,
+   "hold": 1.3,
+   "gap": 0.4,
+   "clip": 2.265,
+   "clip_lens": [
+    0.9793,
+    1.286
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 46.78,
+   "tail_measured": 0.604,
+   "clips": [
+    {
+     "file": "B14_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Now it can move.",
+     "speaker": "NARRATOR",
+     "start": 46.78,
+     "end": 47.7593,
+     "pan": 0.0
+    },
+    {
+     "file": "B14_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "So I keep my mouth shut.",
+     "speaker": "NARRATOR",
+     "start": 48.16,
+     "end": 49.446,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "pauses <= 0.08 s (longest was 0.17)",
-    "speed 1.09 -> 1.147"
-   ],
-   "words": 7,
-   "hard": [
-    1.8919,
-    2.5
-   ],
-   "dur": 2.1,
-   "whisper": 0.0,
-   "t0": 24.972,
-   "t1": 26.912,
-   "clip": 1.94,
-   "gap_after": 0.158,
-   "start": 24.94,
-   "end": 27.04,
-   "target_start": 24.8,
-   "moved": 0.14
+   "approved_dur": 4.58,
+   "approved_start": 45.71,
+   "moved_start": -0.23,
+   "moved_dur": -0.01,
+   "heard_beat": "BUT NOW IT CAN MOVE SO I KEEP MY MOUTH SHUT AND I",
+   "heard_beat_ok": true
   },
   "B15": {
-   "target": 2.1,
-   "kind": "line",
-   "speed": 1.09,
-   "keep": null,
-   "line": 1.801,
-   "range": [
-    1.931,
-    1.961
+   "dur": 2.37,
+   "start": 50.05,
+   "end": 52.42,
+   "speaker": "GUEST-BRODY",
+   "lead": 0.3,
+   "tail": 0.6,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 1.067,
+   "clip_lens": [
+    0.4456,
+    0.6211
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 50.35,
+   "tail_measured": 0.599,
+   "clips": [
+    {
+     "file": "B15_GUEST-BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Bro?",
+     "speaker": "GUEST-BRODY",
+     "start": 50.35,
+     "end": 50.7956,
+     "pan": 0.0
+    },
+    {
+     "file": "B15_GUEST-BRODY_s2.wav",
+     "sentence": 2,
+     "text": "Where you at?",
+     "speaker": "GUEST-BRODY",
+     "start": 51.2,
+     "end": 51.8211,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 7,
-   "hard": [
-    1.8919,
-    2.5
-   ],
-   "dur": 1.96,
-   "whisper": 0.0,
-   "t0": 27.07,
-   "t1": 28.871,
-   "clip": 1.801,
-   "gap_after": 0.159,
-   "start": 27.04,
-   "end": 29.0,
-   "target_start": 26.9,
-   "moved": 0.14
+   "approved_dur": 2.4,
+   "approved_start": 50.29,
+   "moved_start": -0.24,
+   "moved_dur": -0.03,
+   "heard_beat": "YOU GROGUE WHERE YOU AT",
+   "heard_beat_ok": false
   },
   "B16": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.264,
-   "keep": 0.08,
-   "line": 1.653,
-   "range": [
-    1.783,
-    1.813
+   "dur": 1.51,
+   "start": 52.42,
+   "end": 53.93,
+   "speaker": "BRODY",
+   "lead": 0.2,
+   "tail": 0.6,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 0.715,
+   "clip_lens": [
+    0.7147
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 52.62,
+   "tail_measured": 0.595,
+   "clips": [
+    {
+     "file": "B16_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Couch, bro.",
+     "speaker": "BRODY",
+     "start": 52.62,
+     "end": 53.3347,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "pauses <= 0.08 s (longest was 0.14)",
-    "speed 1.09 -> 1.264"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.8,
-   "whisper": 0.0,
-   "t0": 29.03,
-   "t1": 30.683,
-   "clip": 1.653,
-   "gap_after": 0.147,
-   "start": 29.0,
-   "end": 30.8,
-   "target_start": 29.0,
-   "moved": 0.0
+   "approved_dur": 1.53,
+   "approved_start": 52.69,
+   "moved_start": -0.27,
+   "moved_dur": -0.02,
+   "heard_beat": "AND COUCH BROAD",
+   "heard_beat_ok": false
   },
   "B17": {
-   "target": 2.05,
-   "kind": "line",
-   "speed": 0.9,
-   "keep": null,
-   "line": 1.926,
-   "range": [
-    2.056,
-    2.086
+   "dur": 5.11,
+   "start": 53.93,
+   "end": 59.04,
+   "speaker": "NARRATOR",
+   "lead": 0.0,
+   "tail": 0.9,
+   "hold": 0.5,
+   "gap": 0.4,
+   "clip": 3.406,
+   "clip_lens": [
+    1.3701,
+    0.8061,
+    1.2299
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 53.93,
+   "tail_measured": 0.9,
+   "clips": [
+    {
+     "file": "B17_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "He answered his own voice.",
+     "speaker": "NARRATOR",
+     "start": 53.93,
+     "end": 55.3001,
+     "pan": 0.0
+    },
+    {
+     "file": "B17_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "In his sleep.",
+     "speaker": "NARRATOR",
+     "start": 55.7,
+     "end": 56.5061,
+     "pan": 0.0
+    },
+    {
+     "file": "B17_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "Now it knows where he is.",
+     "speaker": "NARRATOR",
+     "start": 56.91,
+     "end": 58.1399,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 2.08,
-   "whisper": 0.45,
-   "t0": 30.83,
-   "t1": 32.756,
-   "clip": 1.926,
-   "gap_after": 0.154,
-   "start": 30.8,
-   "end": 32.88,
-   "target_start": 30.8,
-   "moved": 0.0
+   "approved_dur": 5.14,
+   "approved_start": 54.22,
+   "moved_start": -0.29,
+   "moved_dur": -0.03,
+   "heard_beat": "YES HE ANSWERED HIS OWN VOICE IN HIS SLEEP NOW IT KNOWS WHERE HE IS",
+   "heard_beat_ok": true
   },
   "B18": {
-   "target": 1.5,
-   "kind": "line",
-   "speed": 1.333,
-   "keep": null,
-   "line": 1.316,
-   "range": [
-    1.446,
-    1.476
+   "dur": 5.83,
+   "start": 59.04,
+   "end": 64.87,
+   "speaker": "GUEST-MILO",
+   "lead": 2.35,
+   "tail": 0.5,
+   "hold": 2.35,
+   "gap": 0.4,
+   "clip": 2.183,
+   "clip_lens": [
+    0.5733,
+    0.6576,
+    0.9524
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 61.39,
+   "tail_measured": 0.498,
+   "clips": [
+    {
+     "file": "B18_GUEST-MILO_s1.wav",
+     "sentence": 1,
+     "text": "Brody.",
+     "speaker": "GUEST-MILO",
+     "start": 61.39,
+     "end": 61.9633,
+     "pan": -0.2
+    },
+    {
+     "file": "B18_GUEST-MILO_s2.wav",
+     "sentence": 2,
+     "text": "It's me.",
+     "speaker": "GUEST-MILO",
+     "start": 62.36,
+     "end": 63.0176,
+     "pan": -0.2
+    },
+    {
+     "file": "B18_GUEST-MILO_s3.wav",
+     "sentence": 3,
+     "text": "Open the door.",
+     "speaker": "GUEST-MILO",
+     "start": 63.42,
+     "end": 64.3724,
+     "pan": -0.2
+    }
    ],
-   "notes": [
-    "speed 1.09 -> 1.333"
-   ],
-   "words": 5,
-   "hard": [
-    1.3514,
-    1.7857
-   ],
-   "dur": 1.47,
-   "whisper": 0.35,
-   "t0": 32.912,
-   "t1": 34.223,
-   "clip": 1.311,
-   "gap_after": 0.157,
-   "start": 32.88,
-   "end": 34.35,
-   "target_start": 32.85,
-   "moved": 0.03
+   "approved_dur": 5.84,
+   "approved_start": 59.36,
+   "moved_start": -0.32,
+   "moved_dur": -0.01,
+   "heard_beat": "IT'S BRODIE IT'S ME OPEN THE DOOR",
+   "heard_beat_ok": true
   },
   "B19": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.333,
-   "keep": 0.08,
-   "line": 1.647,
-   "range": [
-    1.777,
-    1.807
+   "dur": 4.83,
+   "start": 64.87,
+   "end": 69.7,
+   "speaker": "NARRATOR",
+   "lead": 0.2,
+   "tail": 0.35,
+   "hold": 0.0,
+   "gap": 0.4,
+   "clip": 3.478,
+   "clip_lens": [
+    1.0402,
+    0.9326,
+    1.5057
    ],
-   "gap_rule": [
-    0.09,
-    0.16
+   "first_word_t": 65.07,
+   "tail_measured": 0.354,
+   "clips": [
+    {
+     "file": "B19_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "That's my bedroom.",
+     "speaker": "NARRATOR",
+     "start": 65.07,
+     "end": 66.1102,
+     "pan": 0.0
+    },
+    {
+     "file": "B19_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "I'm not in it.",
+     "speaker": "NARRATOR",
+     "start": 66.51,
+     "end": 67.4426,
+     "pan": 0.0
+    },
+    {
+     "file": "B19_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "If I yell, it finds me too.",
+     "speaker": "NARRATOR",
+     "start": 67.84,
+     "end": 69.3457,
+     "pan": 0.0
+    }
    ],
-   "notes": [
-    "pauses <= 0.08 s (longest was 0.12)",
-    "speed 1.09 -> 1.333"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.79,
-   "whisper": 0.0,
-   "t0": 34.382,
-   "t1": 36.029,
-   "clip": 1.647,
-   "gap_after": 0.141,
-   "start": 34.35,
-   "end": 36.14,
-   "target_start": 34.35,
-   "moved": 0.0
+   "approved_dur": 4.85,
+   "approved_start": 65.2,
+   "moved_start": -0.33,
+   "moved_dur": -0.02,
+   "heard_beat": "WELL THAT'S MY BEDROOM I'M NOT IN IT IF I YELL IT FINDS ME TO COME",
+   "heard_beat_ok": false
   },
   "B20": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.3,
-   "keep": 0.12,
-   "line": 1.678,
-   "range": [
-    1.808,
-    1.978
+   "dur": 4.7,
+   "start": 69.7,
+   "end": 74.4,
+   "speaker": "NARRATOR",
+   "lead": 0.5,
+   "tail": 0.2,
+   "hold": 0.5,
+   "gap": 0.4,
+   "clip": 3.599,
+   "clip_lens": [
+    1.9278,
+    1.6716
    ],
-   "gap_rule": [
-    0.13,
-    0.3
+   "first_word_t": 70.2,
+   "tail_measured": 0.198,
+   "clips": [
+    {
+     "file": "B20_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Hit one thousand likes for part three.",
+     "speaker": "NARRATOR",
+     "start": 70.2,
+     "end": 72.1278,
+     "pan": 0.0
+    },
+    {
+     "file": "B20_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Before Brody opens my door.",
+     "speaker": "NARRATOR",
+     "start": 72.53,
+     "end": 74.2016,
+     "pan": 0.0
+    }
    ],
-   "notes": [],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.81,
-   "whisper": 0.35,
-   "t0": 36.17,
-   "t1": 37.849,
-   "clip": 1.679,
-   "gap_after": null,
-   "start": 36.14,
-   "end": 37.95,
-   "target_start": 36.15,
-   "moved": -0.01
-  },
-  "B21": {
-   "target": 1.1,
-   "kind": "sound",
-   "range": [
-    1.27,
-    1.3
-   ],
-   "dur": 1.27,
-   "start": 37.95,
-   "end": 39.22,
-   "target_start": 37.95,
-   "moved": 0.0
-  },
-  "B22": {
-   "target": 1.8,
-   "kind": "line",
-   "speed": 1.15,
-   "keep": null,
-   "line": 1.295,
-   "range": [
-    1.622,
-    1.622
-   ],
-   "gap_rule": [
-    0.09,
-    0.16
-   ],
-   "notes": [
-    "gap after 0.33 s (gap rule 0.09-0.16; held there by the 3.7 w/s limit)"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.63,
-   "whisper": 0.4,
-   "t0": 39.252,
-   "t1": 40.549,
-   "clip": 1.297,
-   "gap_after": 0.331,
-   "start": 39.22,
-   "end": 40.85,
-   "target_start": 39.05,
-   "moved": 0.17
-  },
-  "B23": {
-   "target": 2.6,
-   "kind": "line",
-   "speed": 1.0,
-   "keep": null,
-   "line": 2.141,
-   "range": [
-    2.541,
-    2.857
-   ],
-   "gap_rule": [
-    0.4,
-    0.8
-   ],
-   "notes": [],
-   "words": 8,
-   "hard": [
-    2.1622,
-    2.8571
-   ],
-   "dur": 2.6,
-   "whisper": 0.0,
-   "t0": 40.881,
-   "t1": 43.022,
-   "clip": 2.141,
-   "sync": "INSIDE-MOM (inside, -1 st, +1.5 dB), same clip",
-   "gap_after": 0.459,
-   "start": 40.85,
-   "end": 43.45,
-   "target_start": 40.85,
-   "moved": 0.0
-  },
-  "B24": {
-   "target": 2.4,
-   "kind": "line",
-   "speed": 1.175,
-   "keep": 0.08,
-   "line": 2.26,
-   "range": [
-    2.39,
-    2.56
-   ],
-   "gap_rule": [
-    0.13,
-    0.3
-   ],
-   "notes": [
-    "pauses <= 0.08 s (longest was 0.17)",
-    "speed 1.09 -> 1.175"
-   ],
-   "words": 8,
-   "hard": [
-    2.1622,
-    2.8571
-   ],
-   "dur": 2.4,
-   "whisper": 0.55,
-   "t0": 43.482,
-   "t1": 45.727,
-   "clip": 2.246,
-   "gap_after": null,
-   "start": 43.45,
-   "end": 45.85,
-   "target_start": 43.45,
-   "moved": 0.0
-  },
-  "B25": {
-   "target": 2.9,
-   "kind": "sound",
-   "range": [
-    2.9,
-    2.9
-   ],
-   "dur": 2.9,
-   "start": 45.85,
-   "end": 48.75,
-   "target_start": 45.85,
-   "moved": 0.0
-  },
-  "B26": {
-   "target": 1.9,
-   "kind": "line",
-   "speed": 1.054,
-   "keep": 0.08,
-   "line": 1.762,
-   "range": [
-    1.892,
-    1.922
-   ],
-   "gap_rule": [
-    0.09,
-    0.16
-   ],
-   "notes": [
-    "pauses <= 0.08 s (longest was 0.10)",
-    "speed 1.0 -> 1.054"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.9,
-   "whisper": 0.0,
-   "t0": 48.78,
-   "t1": 50.542,
-   "clip": 1.762,
-   "gap_after": 0.138,
-   "start": 48.75,
-   "end": 50.65,
-   "target_start": 48.75,
-   "moved": 0.0
-  },
-  "B27": {
-   "target": 1.9,
-   "kind": "line",
-   "speed": 1.175,
-   "keep": null,
-   "line": 1.745,
-   "range": [
-    1.875,
-    2.045
-   ],
-   "gap_rule": [
-    0.13,
-    0.3
-   ],
-   "notes": [
-    "speed 1.09 -> 1.175"
-   ],
-   "words": 6,
-   "hard": [
-    1.6216,
-    2.1429
-   ],
-   "dur": 1.9,
-   "whisper": 0.2,
-   "t0": 50.682,
-   "t1": 52.422,
-   "clip": 1.739,
-   "gap_after": null,
-   "start": 50.65,
-   "end": 52.55,
-   "target_start": 50.65,
-   "moved": 0.0
-  },
-  "B28": {
-   "target": 0.5,
-   "kind": "sound",
-   "range": [
-    0.5,
-    0.5
-   ],
-   "dur": 0.5,
-   "start": 52.55,
-   "end": 53.05,
-   "target_start": 52.55,
-   "moved": 0.0
-  },
-  "B29": {
-   "target": 4.2,
-   "kind": "cta",
-   "speed": 1.09,
-   "keep": null,
-   "line": 3.916,
-   "range": [
-    4.0,
-    4.5
-   ],
-   "gap_rule": [
-    0.08,
-    9.0
-   ],
-   "notes": [],
-   "words": 13,
-   "hard": [
-    4.0,
-    4.5
-   ],
-   "dur": 4.2,
-   "whisper": 0.0,
-   "t0": 53.08,
-   "t1": 56.996,
-   "clip": 3.916,
-   "gap_after": null,
-   "start": 53.05,
-   "end": 57.25,
-   "target_start": 53.05,
-   "moved": 0.0
+   "approved_dur": 4.71,
+   "approved_start": 70.05,
+   "moved_start": -0.35,
+   "moved_dur": -0.01,
+   "heard_beat": "BUT HIT ONE THOUSAND LIKES FOR PART THREE BEFORE BRODIE OPENS MY DOOR",
+   "heard_beat_ok": true
   }
- }
+ },
+ "cuts": [
+  {
+   "t": 2.48,
+   "what": "B01 -> B02 beat boundary (no picture cut: S01 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 4.06,
+   "what": "B02 -> B03 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 5.26,
+   "what": "B03: S02 -> S03 after the door swing (1.20 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 7.41,
+   "what": "B03 -> B04 beat boundary (no picture cut: S03 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 9.41,
+   "what": "B04: cut on 'there' to S04 (word start)",
+   "picture_cut": true,
+   "word": "there"
+  },
+  {
+   "t": 11.77,
+   "what": "B04 -> B05 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 14.83,
+   "what": "B05 -> B06 beat boundary (no picture cut: S05 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 19.62,
+   "what": "B06 -> B07 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 22.79,
+   "what": "B07 -> B08 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 25.14,
+   "what": "B08 -> B09 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 29.86,
+   "what": "B09 -> B10 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 34.77,
+   "what": "B10 -> B11 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 39.17,
+   "what": "B11 -> B12 beat boundary (no picture cut: S08 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 40.96,
+   "what": "B12: snap punch-in on 'nuggets' (word start)",
+   "picture_cut": true,
+   "word": "nuggets"
+  },
+  {
+   "t": 41.92,
+   "what": "B12 -> B13 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 43.56,
+   "what": "B13: hard cut to Brody's eyes-closed start frame on 'asleep' (word start)",
+   "picture_cut": true,
+   "word": "asleep"
+  },
+  {
+   "t": 45.48,
+   "what": "B13 -> B14 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 45.78,
+   "what": "B14: the phone dies: hard cut to black (0.30 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 48.193,
+   "what": "B14: cut on 'So I keep my mouth shut.' to S13 (word start)",
+   "picture_cut": true,
+   "word": "So"
+  },
+  {
+   "t": 50.05,
+   "what": "B14 -> B15 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 52.42,
+   "what": "B15 -> B16 beat boundary (no picture cut: S11 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 53.93,
+   "what": "B16 -> B17 beat boundary (no picture cut: S11 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 59.04,
+   "what": "B17 -> B18 beat boundary (no picture cut: S11 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 60.89,
+   "what": "B18: cut on the late third knock to S01 (1.85 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 64.87,
+   "what": "B18 -> B19 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 67.856,
+   "what": "B19: cut on 'If I yell' to S12 (word start)",
+   "picture_cut": true,
+   "word": "If"
+  },
+  {
+   "t": 69.7,
+   "what": "B19 -> B20 beat boundary",
+   "picture_cut": true
+  }
+ ],
+ "lines_under_0_1s_before_cut": [
+  {
+   "clip": "B04_NARRATOR_s1.wav",
+   "text": "And a peephole that was never there.",
+   "ends": 9.7029,
+   "cut": 9.41,
+   "cut_what": "B04: cut on 'there' to S04 (word start)",
+   "before_cut": -0.293,
+   "runs_through": true
+  },
+  {
+   "clip": "B12_BRODY_s2.wav",
+   "text": "I was tracking my nuggets.",
+   "ends": 41.4739,
+   "cut": 40.96,
+   "cut_what": "B12: snap punch-in on 'nuggets' (word start)",
+   "before_cut": -0.514,
+   "runs_through": true
+  },
+  {
+   "clip": "B13_NARRATOR_s1.wav",
+   "text": "Brody falls asleep on the couch.",
+   "ends": 44.6307,
+   "cut": 43.56,
+   "cut_what": "B13: hard cut to Brody's eyes-closed start frame on 'asleep' (word start)",
+   "before_cut": -1.071,
+   "runs_through": true
+  }
+ ]
 }

@@ -24,6 +24,12 @@ placed 30 ms after its beat starts.
 
 Writes: <ep>/audio/lines/<beat>_<speaker>.wav (48 kHz 24-bit, exactly as mixed), audio/lines/manifest.json,
 audio/voice-track.wav, audio/timing.json, audio/voice-timeline.png (a chart of the voice track on the beats).
+
+Fixed-speed mode (Part 2 on, the creator's direction: one voice, one speed, one level per character): when the
+episode's voices.py sets MODE = 'fixed_sentences', main_fixed() runs instead of the fitting above. Each sentence is
+its own clip at its speaker's one speed (no fitting, no whisper, no pitch), a copy is the copied speaker's exact clip
+plus the wall muffle, and the beats are laid out from the measured clips (lead + clip + GAP + clip ... + tail). See
+the 'fixed-speed mode' section below. Configs without MODE (Part 1's and Part 2 v1's) run exactly as before.
 """
 import argparse
 import importlib.util
@@ -363,13 +369,458 @@ def chart(path, beats, manifest, lines_dir, total):
     im.save(path)
 
 
+# ============================================================================ fixed-speed mode (Part 2 on)
+# The creator's direction from Part 2 on (production/VIDEO_RULES.md, "MY DIRECTION FROM PART 2 ON"): one voice, one
+# speed and one level per character, for every line. No whisper, no pitch shift, no per-line speed, no fitting. Each
+# SENTENCE is its own clip, rendered at its speaker's one speed; a copy is the copied speaker's exact clip plus the wall
+# muffle. The beats are laid out from the measured clips exactly as data.py scripts them: lead + clip + GAP + clip ...
+# + tail. Selected by MODE = 'fixed_sentences' in <ep>/src/voices.py; a config without MODE runs the fitting mode
+# above, unchanged.
+#
+# Config (see series/dont-open-the-door/ep02/src/voices.py): VOICES {speaker: (kokoro, speed, fx)}, COPIES {copy:
+# copied speaker}, FX, MUFFLE, PAN_BY_SOURCE, PAN_SPEAKER, REUSE, TTS_FIX {'<beat>_s<n>': {lead|text|phonemes}},
+# APPROVED_DUR, RUNTIME_MAX, CUTS.
+# Inputs: <ep>/beats.json (voice, narration, sentences, lead, tail, hold, source, shots per beat;
+# gap_between_sentences).
+# Writes: audio/lines/<beat>_<speaker>_s<n>.wav (48 kHz 24-bit mono, exactly as mixed) + manifest.json,
+# audio/voice-track.wav (48 kHz 24-bit stereo, the copies panned), audio/voice-track-preview.mp3,
+# audio/voice-timeline.png, audio/word_times.json (align_words.align on every clip), audio/timing.json; with
+# --update-data, each beat's dur= and clips=[...] in <ep>/src/data.py.
+LAST_LEVEL = {}  # clean48_fixed's last clip: the limiter's largest gain reduction (dB) and the loudness
+LEVEL_TOL = 0.01  # LU: every clip lands within this of VOICE_LUFS (so all of them sit well within D3's 0.1 dB)
+HEARD_AS_ONE = {('peep', 'hole'): 'peephole'}  # the recognizer writes some compounds as two words: the same word
+
+
+def split_sentences(text):
+    """The sentences of a line, split as the episode's build.py splits them (one clip each)."""
+    return [s for s in re.split(r'(?<=[.?!])\s+', text.strip()) if s]
+
+
+def bus_meter(y, gains=(1.0, 1.0)):
+    """(integrated LUFS, true peak dBTP) of a mono clip as it plays on the stereo bus, the mono copied to L and R with
+    these gains (L = R = 1: D3's 'as it plays on the stereo bus'), padded with 0.5 s of silence like SD.line_lufs.
+    Read from ffmpeg's ebur128 per-frame metadata (0.001 LU resolution; the summary SD.ebur128 reads is rounded to
+    0.1, too coarse to hold every clip within 0.1 dB)."""
+    import subprocess
+    z = np.concatenate([np.asarray(y, float), np.zeros(int(0.5 * SR48))])
+    st = np.stack([z * gains[0], z * gains[1]], 1).astype(np.float32)
+    p = subprocess.run(['ffmpeg', '-nostats', '-hide_banner', '-f', 'f32le', '-ar', str(SR48), '-ac', '2', '-i', '-',
+                        '-af', 'ebur128=metadata=1:peak=true,ametadata=print', '-f', 'null', '-'],
+                       input=st.tobytes(), capture_output=True, check=True)
+    err = p.stderr.decode()
+    I = [float(v) for v in re.findall(r'lavfi\.r128\.I=(-?[\d.]+|-inf)', err)]
+    tp = [float(v) for v in re.findall(r'lavfi\.r128\.true_peak=([\d.]+)', err)]
+    return I[-1], 20 * math.log10(max(max(tp), 1e-9))
+
+
+def pan_gains(p):
+    """Equal-power pan that keeps the loudness on the stereo bus: L = R = 1 at the centre, gL^2 + gR^2 = 2."""
+    th = (p + 1) * np.pi / 4
+    return np.sqrt(2) * np.array([np.cos(th), np.sin(th)])
+
+
+def speech_lufs(y, fill=3.0):
+    """A clip's loudness on the stereo bus (BS.1770 integrated, L = R, by bus_meter) measured on the clip repeated
+    back to back to fill `fill` s, so that every 400 ms block holds the clip's own sound. For a clip longer than about
+    1.2 s this reads the same as SD.line_lufs (within about 0.1 LU); for a one-word clip SD.line_lufs's blocks are part
+    silence (its 0.5 s pad) and read it up to 1.4 LU low, and normalizing to that takes 13-15 dB of limiting ('Bro.')."""
+    y = np.asarray(y, float)
+    return bus_meter(np.tile(y, int(math.ceil(fill * SR48 / len(y)))))[0]
+
+
+def clean48_fixed(x24, pan=0.0):
+    """clean48's D3 chain, with its level stage made exact: one resample (24 -> 48 kHz), the 75 Hz high-pass, the
+    compression of only the syllables 4 dB over the line's active RMS (3:1, 6 dB knee, 4 ms attack, 80 ms release),
+    then ONE gain into ONE true-peak limiter pass (-5 dBTP) and the clip fades, the gain found by bisection so the
+    finished clip plays at VOICE_LUFS on the stereo bus (speech_lufs) to within LEVEL_TOL. (clean48's four gain +
+    limiter rounds leave a one-word clip like 'Bro.' 0.5 LU short: each round's limiter takes most of its gain back.)
+    A panned clip is limited so its LOUDER channel stays at -5 dBTP; its loudness on the bus is the same as a centred
+    one's. LAST_LEVEL gets the limiter's largest gain reduction."""
+    z = SD.minphase(SD.resample_2x(x24), SD.hp(75, 2))
+    z = SD.compress(z, SD.active_rms_db(z) + 4.0)
+    ceiling = SD.VOICE_PEAK - 20 * math.log10(max(pan_gains(pan)))
+
+    def finish(g):
+        y, gr = SD.true_peak_limit(z * SD.undb(g), ceiling - 0.02, release=0.05)  # 0.02 dB for the 24-bit write
+        return SD.fades(y, a=SD.CLIP_FADE_IN, r=SD.CLIP_FADE_OUT), gr
+
+    lo = SD.VOICE_LUFS - speech_lufs(SD.fades(z, a=SD.CLIP_FADE_IN, r=SD.CLIP_FADE_OUT))  # unlimited: on target
+    y, gr = finish(lo)  # the limiter can only take loudness away, so lo is the least gain
+    I, hi = speech_lufs(y), lo + 14.0
+    for _ in range(30):
+        if abs(I - SD.VOICE_LUFS) <= LEVEL_TOL:
+            break
+        g = (lo + hi) / 2
+        y, gr = finish(g)
+        I = speech_lufs(y)
+        if I < SD.VOICE_LUFS:
+            lo = g
+        else:
+            hi = g
+    LAST_LEVEL.clear()
+    LAST_LEVEL.update(limiter_db=round(-gr, 2), lufs=round(I, 3))
+    return y
+
+
+def heard_every_word(L, y, text, sr):
+    """(every script word heard?, what the recognizer heard): Lines.heard_all, with the recognizer's two-word
+    spellings of one word (HEARD_AS_ONE) joined first."""
+    import align_words as AW
+    import difflib
+    if L.rec is None:
+        L.rec = AW.recognizer()
+    heard, _ = AW.asr_words(L.rec, np.asarray(y, np.float32), sr)
+    hn = [SPELLING.get(AW.norm(w), AW.norm(w)).replace("'", '') for w in heard.split()]
+    i, out = 0, []
+    while i < len(hn):
+        if tuple(hn[i:i + 2]) in HEARD_AS_ONE:
+            out.append(HEARD_AS_ONE[tuple(hn[i:i + 2])])
+            i += 2
+        else:
+            out.append(hn[i])
+            i += 1
+    sn = [SPELLING.get(AW.norm(w), AW.norm(w)).replace("'", '') for w in text.split()]
+    sn, out = [w for w in sn if w], [w for w in out if w]
+    got = sum(n for _, _, n in difflib.SequenceMatcher(None, sn, out, autojunk=False).get_matching_blocks())
+    return got == len(sn), heard
+
+
+def fixed_clip(L, cfg, speaker, text, key, pan=0.0):
+    """One sentence clip at 48 kHz, finished. The copied speaker's exact render (TTS_FIX applied, its fx chain, its
+    trim points), then for a copy the muffle on the whole render cut at those same trim points, the clip fades and the
+    D3 chain (clean48_fixed). Returns (clip, info)."""
+    src = cfg.COPIES.get(speaker, speaker)
+    voice, speed, chain = cfg.VOICES[src]
+    fix = {k: v for k, v in cfg.TTS_FIX.get(key, {}).items() if k in ('lead', 'text', 'phonemes')}
+    say = fix.get('text', text)
+    raw = L.tts.say(say, voice, speed, lead=fix.get('lead'), phonemes=fix.get('phonemes'))
+    y = MA.ffmpeg_filter(raw, SR24, cfg.FX[chain]) if chain else raw
+    clip, lead = MA.trim_clip(y)  # the trim is found on the un-muffled signal: a copy is the speaker's exact clip
+    if speaker in cfg.COPIES:
+        i0 = int(round(lead * SR24))
+        clip = MA.ffmpeg_filter(y, SR24, cfg.MUFFLE)[i0:i0 + len(clip)]
+    y48 = clean48_fixed(MA.clip_fades(clip), pan)
+    limiter_db = LAST_LEVEL['limiter_db']
+    fx = [cfg.FX[chain]] if chain else []
+    if speaker in cfg.COPIES:
+        fx.append(cfg.MUFFLE)
+    info = {'kokoro': voice, 'speed': speed, 'fx': ','.join(fx) or 'none', 'copies': cfg.COPIES.get(speaker),
+            'tts_text': say if not fix.get('phonemes') else None, 'tts_lead': fix.get('lead'),
+            'tts_phonemes': fix.get('phonemes'), 'limiter_db': limiter_db}
+    return y48.astype(np.float32), info
+
+
+def clip_pan(cfg, b):
+    """Where a beat's voice sits in the voice track: a copy by where it comes from (PAN_BY_SOURCE), else its speaker."""
+    if b['voice'] in cfg.COPIES:
+        return next(p for key, p in cfg.PAN_BY_SOURCE if key in (b.get('source') or ''))
+    return cfg.PAN_SPEAKER.get(b['voice'], 0.0)
+
+
+def update_data_py(path, durs, clips):
+    """Write each beat's measured dur= and clips=[...] into data.py's BEATS (in order; nothing else is touched)."""
+    src = path.read_text()
+    a = src.index('\nBEATS = [')
+    b = src.index('\n]\n', a)
+    block = src[a:b]
+    parts = re.split(r'(?=\n    dict\()', block)
+    head, entries = parts[0], parts[1:]
+    if len(entries) != len(durs):
+        raise SystemExit(f'data.py has {len(entries)} beats in BEATS, the measure has {len(durs)}')
+    out = []
+    for e, d, c in zip(entries, durs, clips):
+        e, n1 = re.subn(r'\bdur=[0-9.]+', f'dur={d:.2f}', e, count=1)
+        e, n2 = re.subn(r'\bclips=\[[^\]]*\]', 'clips=[' + ', '.join(f'{x:.2f}' for x in c) + ']', e, count=1)
+        if n1 != 1 or n2 != 1:
+            raise SystemExit('data.py: a beat without exactly one dur= and one clips=[...]')
+        out.append(e)
+    path.write_text(src[:a] + head + ''.join(out) + src[b:])
+
+
+def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None):
+    """A readable picture of the voice track: the approved beats, the measured beats (with how far each start moved),
+    each sentence clip as a labelled box, and every clip's loudness envelope, in the speakers' caption colours."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, Hh, pad = 3000, 1120, 70
+    bg, ink, ink2, grid = (14, 16, 24), (232, 232, 236), (160, 162, 176), (44, 46, 58)
+    im = Image.new('RGB', (W, Hh), bg)
+    d = ImageDraw.Draw(im)
+    f = lambda s: ImageFont.truetype(MA.FONT_UI, s)
+    F28, F22, F18, F16 = f(28), f(22), f(18), f(16)
+    X = lambda t: pad + (W - 2 * pad) * t / total
+    col = {'NARRATOR': (235, 235, 235), 'BRODY': (61, 255, 110), 'GUEST-MILO': (181, 140, 255),
+           'GUEST-BRODY': (181, 140, 255)}
+    short = {'NARRATOR': 'N', 'BRODY': 'BR', 'GUEST-MILO': 'G-M', 'GUEST-BRODY': 'G-B'}
+    d.text((pad, 16), f'Voice track: {total:.2f} s, {len(manifest)} sentence clips in {len(beats)} beats', font=F28, fill=ink)
+    d.text((pad, 54), 'Row 1: approved beats (story v2, pre-measured). Row 2: beats as measured from the clips '
+                      '(yellow: start moved). Row 3: each sentence clip. Below: each clip\'s loudness (20 ms RMS).',
+           font=F18, fill=ink2)
+    for s in range(0, int(total) + 1):  # time grid
+        x = X(s)
+        d.line([x, 96, x, Hh - 90], fill=grid if s % 5 else (70, 72, 88))
+        if s % 5 == 0:
+            d.text((x - 8, Hh - 84), f'{s}', font=F18, fill=ink2)
+    d.text((W - pad - 60, Hh - 84), 'sec', font=F18, fill=ink2)
+    ta = 0.0
+    for b in beats:
+        x0, x1 = X(ta), X(ta + approved[b['id']])
+        d.rectangle([x0 + 1, 100, x1 - 1, 150], outline=(100, 102, 116), fill=(34, 36, 46))
+        d.text((x0 + 5, 106), b['id'], font=F18, fill=ink2)
+        ta += approved[b['id']]
+        x0, x1 = X(b['start']), X(b['end'])
+        d.rectangle([x0 + 1, 166, x1 - 1, 246], outline=(200, 200, 212), fill=(56, 60, 78))
+        d.text((x0 + 5, 170), b['id'], font=F22, fill=(255, 255, 255))
+        d.text((x0 + 5, 198), f"{b['end'] - b['start']:.2f}", font=F16, fill=ink)
+        mv = b['start'] - b['approved_start']
+        if abs(mv) >= 0.05:
+            d.text((x0 + 5, 222), f'{mv:+.2f}', font=F16, fill=(255, 210, 0))
+    mid, amp, floor_db = 650, 250, 40.0
+    for m in manifest:
+        x0, x1 = X(m['t0']), X(m['t1'])
+        c = col.get(m['speaker'], (200, 200, 200))
+        d.rectangle([x0, 262, x1, 312], fill=tuple(int(v * 0.35) for v in c), outline=c)
+        if m['speaker'].startswith('GUEST'):  # copies: hatched (secondary encoding: both copies share the purple)
+            for k in range(int(x0) - 50, int(x1), 9):
+                d.line([max(x0, k), 312 - max(0, x0 - k), min(x1, k + 50), 262 + max(0, k + 50 - x1)], fill=c)
+        lab = f"{short[m['speaker']]}{m['sentence']}"
+        if d.textlength(lab, font=F16) + 6 > x1 - x0:  # too narrow for the speaker tag: the sentence number only
+            lab = str(m['sentence'])
+        d.text((x0 + 3, 266), lab, font=F16, fill=(255, 255, 255))
+    for c in cuts or []:  # the picture cuts inside beats (red): a line should not run through one
+        if 'beat boundary' in c['what']:
+            continue
+        x = X(c['t'])
+        for yy in range(160, mid + amp + 10, 12):
+            d.line([x, yy, x, yy + 6], fill=(255, 70, 70), width=2)
+    d.line([pad, mid, W - pad, mid], fill=(60, 62, 76))
+    for m in manifest:
+        y, _ = sf.read(lines_dir / m['file'], dtype='float64')
+        k = int(0.02 * SR48)
+        n = len(y) // k
+        rms = np.sqrt((y[:n * k].reshape(n, k) ** 2).mean(1) + 1e-12)
+        h = np.clip((20 * np.log10(rms) + floor_db + 5) / floor_db, 0, 1) * amp  # -5 dBFS RMS reaches the edge
+        c = col.get(m['speaker'], (200, 200, 200))
+        for q, v in enumerate(h):
+            x = X(m['t0'] + (q + 0.5) * 0.02)
+            d.line([x, mid - v, x, mid + v], fill=c)
+    yl = Hh - 44
+    for i, (s_, lab) in enumerate([('NARRATOR', 'NARRATOR (Milo, am_adam x1.09)'), ('BRODY', 'BRODY (am_puck x1.15, bright EQ)'),
+                                   ('GUEST-MILO', 'GUEST-MILO / GUEST-BRODY: exact copies + wall muffle (hatched)')]):
+        x = pad + i * 760
+        d.rectangle([x, yl, x + 26, yl + 26], fill=col[s_])
+        d.text((x + 36, yl), lab, font=F18, fill=ink)
+    x = pad + 3 * 760 - 40
+    d.line([x, yl, x, yl + 26], fill=(255, 70, 70), width=3)
+    d.text((x + 12, yl), 'a picture cut inside a beat', font=F18, fill=ink)
+    im.save(path)
+
+
+def main_fixed(ep, cfg, a):
+    import align_words as AW
+    data = json.loads((ep / 'beats.json').read_text())
+    beats, GAP = data['beats'], data['gap_between_sentences']
+    L = Lines(cfg)
+    clips, report = {}, []
+    for b in beats:  # 1. render, finish and check every sentence clip
+        if not b['voice'] or b['id'] in cfg.REUSE:
+            continue
+        sents = split_sentences(b['narration'])
+        assert sents == b['sentences'], (b['id'], sents)
+        for k, s in enumerate(sents, 1):
+            key = f"{b['id']}_s{k}"
+            y48, info = fixed_clip(L, cfg, b['voice'], s, key, clip_pan(cfg, b))
+            ok, heard = (True, '') if a.no_asr else heard_every_word(L, y48, s, SR48)
+            clips[key] = {'y': y48, 'info': info, 'heard': heard, 'heard_ok': ok, 'text': s}
+    for bid, (src, ks) in cfg.REUSE.items():  # 2. a beat that IS another beat's take: the same samples
+        b = next(x for x in beats if x['id'] == bid)
+        for k, ksrc in enumerate(ks, 1):
+            c = clips[f'{src}_s{ksrc}']
+            assert c['text'] == b['sentences'][k - 1], (bid, k, c['text'])
+            assert clip_pan(cfg, b) == clip_pan(cfg, next(x for x in beats if x['id'] == src)), (bid, src)
+            clips[f'{bid}_s{k}'] = {**c, 'reused_from': f'{src}_s{ksrc}'}
+    # 3. measure: each clip's length; each beat = lead + clips (GAP apart) + tail, in whole centiseconds
+    t, total_approved = 0.0, 0.0
+    for b in beats:
+        n = len(b['sentences']) if b['voice'] else 0
+        lens = [len(clips[f"{b['id']}_s{k}"]['y']) / SR48 for k in range(1, n + 1)]
+        b['clip_lens'] = lens
+        b['clips_cs'] = [round(x, 2) for x in lens]
+        dur = round(b['lead'] + sum(b['clips_cs']) + GAP * max(0, n - 1) + b['tail'], 2) if n else b['target_dur']
+        b['approved_start'] = round(total_approved, 2)
+        total_approved += cfg.APPROVED_DUR[b['id']]
+        b['start'] = round(t, 2)
+        t = round(t + dur, 2)
+        b['end'] = t
+    total = t
+    # 4. place: each clip starts at beat start + lead + the clips before it (centisecond lengths, as data.py) + GAPs
+    lines_dir = ep / 'audio' / 'lines'
+    lines_dir.mkdir(parents=True, exist_ok=True)
+    for f in list(lines_dir.glob('*.wav')) + [lines_dir / 'manifest.json']:
+        if f.exists():
+            f.unlink()
+    track = np.zeros((int(round(total * SR48)) + 1, 2))
+    manifest = []
+    for b in beats:
+        s_t = b['start'] + b['lead']
+        b['placed'] = []
+        for k in range(1, len(b['sentences']) + 1):
+            c = clips[f"{b['id']}_s{k}"]
+            y = c['y']
+            spk = b['voice']
+            pan = clip_pan(cfg, b)
+            fname = f"{b['id']}_{spk}_s{k}.wav"
+            sf.write(lines_dir / fname, y, SR48, subtype='PCM_24')
+            i0 = int(round(s_t * SR48))
+            track[i0:i0 + len(y)] += y[:, None] * pan_gains(pan)[None, :]
+            y_file = sf.read(lines_dir / fname, dtype='float64')[0]  # the file as written (24-bit)
+            I_pad, TP = bus_meter(y_file)
+            I = speech_lufs(y_file)
+            TPp = bus_meter(y_file, pan_gains(pan))[1]
+            t0, t1 = i0 / SR48, (i0 + len(y)) / SR48
+            m = {'beat': b['id'], 'sentence': k, 'speaker': spk, 'file': fname, 't0': round(t0, 4), 't1': round(t1, 4),
+                 'text': c['text'], 'gain_db': 0.0, 'pan': pan, **c['info'], 'heard': c['heard'],
+                 'heard_ok': c['heard_ok'], 'lufs': round(I, 3), 'lufs_padded': round(I_pad, 3),
+                 'true_peak_dbtp': round(TP, 2),
+                 'true_peak_panned_dbtp': round(TPp, 2),
+                 'dur': round(len(y) / SR48, 4)}
+            if 'reused_from' in c:
+                m['reused_from'] = c['reused_from']
+            manifest.append(m)
+            b['placed'].append(m)
+            s_t += round(len(y) / SR48, 2) + GAP
+    track = track[:int(round(total * SR48))]
+    (lines_dir / 'manifest.json').write_text(json.dumps(manifest, indent=1))
+    sf.write(ep / 'audio' / 'voice-track.wav', track.astype(np.float32), SR48, subtype='PCM_24')
+    import subprocess
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(ep / 'audio' / 'voice-track.wav'), '-codec:a',
+                    'libmp3lame', '-b:a', '192k', str(ep / 'audio' / 'voice-track-preview.mp3')], check=True)
+    # 4b. the recognizer on each whole beat as it plays (its clips in place, GAP apart): the context a viewer hears
+    beat_heard = {}
+    for b in beats:
+        if not b['placed'] or a.no_asr:
+            continue
+        i_b = int(round(b['start'] * SR48))
+        z = np.zeros(int(round((b['end'] - b['start']) * SR48)) + 1, np.float32)
+        for m in b['placed']:
+            y = sf.read(lines_dir / m['file'], dtype='float32')[0]
+            i0 = int(round(m['t0'] * SR48)) - i_b
+            z[i0:i0 + len(y)] += y[:len(z) - i0]
+        beat_heard[b['id']] = heard_every_word(L, z, b['narration'], SR48)
+    # 5. word times (align_words.align on every clip, exactly as align_words.py writes them)
+    if L.rec is None:
+        L.rec = AW.recognizer()
+    wt = []
+    for m in manifest:
+        x, sr = sf.read(lines_dir / m['file'], dtype='float32')
+        wt.append(AW.align(L.rec, m, x, sr))
+    (ep / 'audio' / 'word_times.json').write_text(json.dumps({'lines': wt}, indent=1))
+    # 6. cuts: every beat boundary plus the in-beat cuts (cfg.CUTS); a line ending < 0.1 s before one is listed
+    words = {}
+    for ln in wt:
+        for w in ln['words']:
+            words.setdefault(ln['beat'], []).append((AW.norm(w['w']), w['start']))
+    cuts = []
+    for i, b in enumerate(beats[1:], 1):
+        p = beats[i - 1]
+        real = b.get('freeze') or b['shots'][0] != p['shots'][-1]
+        cuts.append({'t': b['start'], 'what': f"{p['id']} -> {b['id']} beat boundary"
+                     + ('' if real else f" (no picture cut: {b['shots'][0]} continues)"), 'picture_cut': bool(real)})
+    for bid, anchor, what in cfg.CUTS:
+        b = next(x for x in beats if x['id'] == bid)
+        if isinstance(anchor, str):
+            tt = next(s for w, s in words[bid] if w == AW.norm(anchor))
+            cuts.append({'t': round(float(tt), 3), 'what': f"{bid}: {what} (word start)", 'picture_cut': True, 'word': anchor})
+        else:
+            cuts.append({'t': round(b['start'] + anchor, 3), 'what': f'{bid}: {what} ({anchor:.2f} s in)', 'picture_cut': True})
+    cuts.sort(key=lambda c: c['t'])
+    first_word = {(ln['beat'], ln['sentence']): ln['words'][0]['start'] for ln in wt}
+    tight = []  # D3: every line that ends less than 0.1 s before the next cut (or runs through one)
+    for c in cuts:
+        before = [m for m in manifest if first_word[(m['beat'], m['sentence'])] < c['t'] - 0.005]  # speech began
+        if not before:
+            continue
+        m = max(before, key=lambda m: m['t0'])
+        gap = float(c['t'] - m['t1'])
+        if gap < 0.1:
+            tight.append({'clip': m['file'], 'text': m['text'], 'ends': m['t1'], 'cut': c['t'], 'cut_what': c['what'],
+                          'before_cut': round(gap, 3), 'runs_through': gap < 0})
+    # 7. timing.json, the chart, data.py
+    approved = cfg.APPROVED_DUR
+    tb = {}
+    for b in beats:
+        pl = b['placed']
+        tb[b['id']] = {
+            'dur': round(b['end'] - b['start'], 2), 'start': b['start'], 'end': b['end'], 'speaker': b['voice'],
+            'lead': b['lead'], 'tail': b['tail'], 'hold': b['hold'], 'gap': GAP,
+            'clip': round(sum(b['clip_lens']), 3), 'clip_lens': [round(x, 4) for x in b['clip_lens']],
+            'first_word_t': round(pl[0]['t0'], 3) if pl else b['start'],
+            'tail_measured': round(b['end'] - pl[-1]['t1'], 3) if pl else None,
+            'clips': [{'file': m['file'], 'sentence': m['sentence'], 'text': m['text'], 'speaker': m['speaker'],
+                       'start': m['t0'], 'end': m['t1'], 'pan': m['pan']} for m in pl],
+            'approved_dur': approved[b['id']], 'approved_start': b['approved_start'],
+            'moved_start': round(b['start'] - b['approved_start'], 2),
+            'moved_dur': round(b['end'] - b['start'] - approved[b['id']], 2)}
+        if b['id'] in beat_heard:
+            tb[b['id']].update(heard_beat=beat_heard[b['id']][1], heard_beat_ok=beat_heard[b['id']][0])
+    lufs = [m['lufs'] for m in manifest]
+    lufs_pad = [m['lufs_padded'] for m in manifest]
+    tps = [m['true_peak_dbtp'] for m in manifest]
+    tps_pan = [m['true_peak_panned_dbtp'] for m in manifest]
+    trk = SD.ebur128(track)
+    timing = {'story_version': data['story_version'], 'mode': 'fixed_sentences', 'runtime': total,
+              'approved_runtime': round(total_approved, 2), 'gap': GAP,
+              'voices': {k: {'kokoro': cfg.VOICES[cfg.COPIES.get(k, k)][0], 'speed': cfg.VOICES[cfg.COPIES.get(k, k)][1],
+                             'fx': next((m['fx'] for m in manifest if m['speaker'] == k), None),
+                             'copies': cfg.COPIES.get(k)} for k in list(cfg.VOICES) + list(cfg.COPIES)},
+              'loudness': {'clip_lufs_min': min(lufs), 'clip_lufs_max': max(lufs), 'clip_true_peak_max': max(tps),
+                           'clip_true_peak_max_as_panned': max(tps_pan), 'clip_lufs_padded_min': min(lufs_pad),
+                           'clip_lufs_padded_max': max(lufs_pad),
+                           'measure': 'lufs = speech_lufs (BS.1770 integrated on the stereo bus, the clip repeated to '
+                                      'fill its 400 ms blocks); lufs_padded = SD.line_lufs style (0.5 s silence pad)',
+                           'voice_track': trk},
+              'beats': tb, 'cuts': cuts, 'lines_under_0_1s_before_cut': tight}
+    (ep / 'audio' / 'timing.json').write_text(json.dumps(timing, indent=1))
+    chart_fixed(ep / 'audio' / 'voice-timeline.png', beats, manifest, lines_dir, total, approved, cuts)
+    if a.update_data:
+        update_data_py(ep / 'src' / 'data.py', [tb[b['id']]['dur'] for b in beats], [b['clips_cs'] for b in beats])
+    # 8. report
+    for b in beats:
+        x = tb[b['id']]
+        report.append(f"{b['id']} {b['voice']:11s} approved {x['approved_dur']:.2f} measured {x['dur']:.2f} "
+                      f"start {x['start']:6.2f} (moved {x['moved_start']:+.2f}, length {x['moved_dur']:+.2f})  clips "
+                      + ' + '.join(f'{c:.3f}' for c in b['clip_lens']))
+    print('\n'.join(report))
+    print(f'runtime {total:.2f} s (approved {total_approved:.2f} s, max {cfg.RUNTIME_MAX:.1f} s)'
+          + ('' if total <= cfg.RUNTIME_MAX else '   <-- OVER'))
+    for m in manifest:
+        print(f"{m['file']:24s} {'ok ' if m['heard_ok'] else 'XX '} {m['text']!r:34s} heard {m['heard']!r}"
+              + (f"  (= {m['reused_from']})" if 'reused_from' in m else ''))
+    print(f'clip loudness {min(lufs):.3f} .. {max(lufs):.3f} LUFS (spread {max(lufs) - min(lufs):.3f} dB; padded '
+          f'measure {min(lufs_pad):.2f} .. {max(lufs_pad):.2f}); true peak max {max(tps):.2f} dBTP (as panned '
+          f'{max(tps_pan):.2f}); limiter {min(m["limiter_db"] for m in manifest):.1f}-'
+          f'{max(m["limiter_db"] for m in manifest):.1f} dB; voice track {trk}')
+    print('lines ending < 0.1 s before the next cut: ' + ('none' if not tight else ''))
+    for x in tight:
+        print(f"  {x['clip']} ends {x['ends']:.3f}, cut {x['cut']:.3f} ({x['cut_what']}): "
+              + (f"runs through it by {-x['before_cut']:.3f} s" if x['runs_through'] else f"{x['before_cut']:.3f} s before"))
+    for bid, (ok, heard) in beat_heard.items():
+        print(f"{bid} whole beat {'ok ' if ok else 'XX '} heard {heard!r}")
+    bad = [m['file'] for m in manifest if not m['heard_ok']]
+    if bad:
+        print('NOT HEARD IN FULL: ' + ', '.join(bad))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('episode_dir')
     ap.add_argument('--no-asr', action='store_true', help='skip the whisper-share search (use 0.3)')
+    ap.add_argument('--update-data', action='store_true', help="fixed-speed mode: write the measured dur= and "
+                    "clips=[...] into <ep>/src/data.py's BEATS")
     a = ap.parse_args()
     ep = Path(a.episode_dir)
     cfg = load_config(ep)
+    if getattr(cfg, 'MODE', None) == 'fixed_sentences':  # Part 2 on (see main_fixed); older configs run on below
+        return main_fixed(ep, cfg, a)
     data = json.loads((ep / 'beats.json').read_text())
     beats = data['beats']
     for b in beats:

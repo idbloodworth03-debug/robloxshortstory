@@ -7,9 +7,10 @@
 # explained about how the monster gets in the closet", "the voices should stay the same the whole time"), revised
 # after a first-time-viewer check (every rule Milo states is now something he saw or deduced on screen; the fridge
 # cutaway, "in the dark it can't see" and "my light got in first" are gone; Milo stays on screen to the end).
-# Status: awaiting story approval. Nothing has been rendered for v2. The beat lengths below come from local Kokoro
-# test renders of every sentence at each voice's one fixed speed (no fitting, no effects), placed as at step 2:
-# each sentence is its own clip, GAP seconds apart, with the scripted lead and tail silences. Step 2 re-measures.
+# Status: story v2 approved. Step 2 (audio first) is done: every sentence was rendered at its voice's one fixed speed,
+# cleaned (VIDEO_RULES D3) and measured by tools/animatic/voice_lines.py with src/voices.py. The dur and clips below
+# are those measured clips (audio/timing.json), each sentence its own clip, GAP seconds apart, with the scripted lead
+# and tail silences. The approved pre-measured lengths are kept in src/voices.py (APPROVED_DUR).
 
 STORY_VERSION = 2
 SERIES = "Don't Open The Door"
@@ -46,8 +47,8 @@ NOTES_RESPONSE = [
      "her), the side gags (the fingers, the barricade, the blanket, frisking the coats) and the cutaway to the fridge "
      "are gone. The scene never leaves the hall and the living room."),
     ("\"The plot needs more pacing; it is moving too quickly.\"",
-     "20 beats in 74.76 s instead of 29 in 57.25 s. The narrator averages 2.77 words per second with the scripted "
-     "silences taken out (2.42 with them in), and no beat goes over 3.0 (v1: about 3.3). Each sentence is its own clip "
+     "20 beats in 74.40 s instead of 29 in 57.25 s. The narrator averages 2.78 words per second with the scripted "
+     "silences taken out (2.43 with them in), and no beat goes over 3.0 (v1: about 3.3). Each sentence is its own clip "
      "with 0.4 s after it, each beat carries one new fact, and each scare gets a hold: the closet swing (2.05 s before "
      "the first word), the black (1.3 s), the stamp (0.5 s), the knocks (2.35 s)."),
     ("\"Nothing is explained about how the monster gets in the closet.\"",
@@ -143,7 +144,7 @@ OVERLAYS = [
     "B18: the knock counter top-center, one dot filling per knock (o o o), the third filling late; a red marker arrow "
     "from the hall mouth (the closet) to Milo's bedroom door on the first knock, in B06's style, gone at the cut.",
     "B20: a red flash on the freeze, a red marker circle around the bedroom-door peephole, and the end card "
-    "'1K LIKES = PART 3', on from the freeze to the end (4.71 s).",
+    "'1K LIKES = PART 3', on from the freeze to the end (4.70 s).",
     "Caption colours: narrator white with one yellow or red key word; Brody green; every copy line purple italic with a "
     "2-frame jitter (Part 1's door-voice style); sound captions red.",
     "Not used in v2: the full rules note, the corner pops ('NOPE.', 'BRODY NO.'), the call screen, the goofy music.",
@@ -194,16 +195,17 @@ SHOT_PLAN = [
 ]
 
 # ---------------------------------------------------------------- BEATS
-# dur = seconds (pre-measured: lead + clips + GAP between sentences + tail). voice: NARRATOR / BRODY / GUEST-MILO /
+# dur = seconds (measured at step 2: lead + clips + GAP between sentences + tail). voice: NARRATOR / BRODY / GUEST-MILO /
 # GUEST-BRODY. part = the section, in the house beat map's order (VIDEO_RULES A2). whisper is False on every beat (the
 # creator's direction). hold = scripted seconds inside the beat with no voice and a picture or sound event (already
 # counted in dur). lead/tail = silence before the first and after the last sentence. clips = each sentence's
-# measured speech length. source = where a copy's voice comes from. laugh = a comic beat. peak_at = seconds into the
-# beat of the loudest hit (the scare peak). freeze = the beat plays over the frozen last frame.
+# measured clip length (audio/lines/B##_SPEAKER_s#.wav: the speech plus D3's 15 ms / 40 ms trim margins). source =
+# where a copy's voice comes from. laugh = a comic beat. peak_at = seconds into the beat of the loudest hit (the scare
+# peak). freeze = the beat plays over the frozen last frame.
 BEATS = [
-    dict(part="HOOK", dur=2.49, voice="GUEST-MILO", source="through Milo's bedroom door (flash-forward to 5:59 AM)",
+    dict(part="HOOK", dur=2.48, voice="GUEST-MILO", source="through Milo's bedroom door (flash-forward to 5:59 AM)",
          narration="Brody. It's me.",
-         lead=0.45, clips=[0.57, 0.67], tail=0.4, hold=0.0, whisper=False,
+         lead=0.45, clips=[0.57, 0.66], tail=0.4, hold=0.0, whisper=False,
          emotion="None shown: the threat's only face is the peephole. Body: the door jumps on the knock; the lens "
                  "blinks on 'me'",
          action="Flash-forward to 5:59 AM: the same take as B18. Pitch dark. Extreme close-up of Milo's bedroom door: "
@@ -234,9 +236,9 @@ BEATS = [
          captions="I DIDN'T / SAY THAT. (white, red on 'that')",
          onscreen="Clock '5:59 AM' stays. Nothing else.",
          emphasis=["that"]),
-    dict(part="SETUP", dur=3.36, voice="NARRATOR",
+    dict(part="SETUP", dur=3.35, voice="NARRATOR",
          narration="Just coats.",
-         lead=2.05, clips=[0.81], tail=0.5, hold=2.05, whisper=False,
+         lead=2.05, clips=[0.80], tail=0.5, hold=2.05, whisper=False,
          emotion="Uneasy. Body: Milo, kneeling, holds his phone out at arm's length; Brody swings the door wide with a "
                  "big ta-da arm at the empty closet",
          action="Hard cut back to 3:01 AM on Part 1's exact last composition, re-rendered (S02): in the hall, Brody's "
@@ -259,9 +261,9 @@ BEATS = [
                   "PART 2' fades in and stays to the freeze. Corner tally 'RULES BROKEN: 1' (carried over from Part "
                   "1), top-right.",
          emphasis=["coats"]),
-    dict(part="SETUP", dur=4.38, voice="NARRATOR",
+    dict(part="SETUP", dur=4.36, voice="NARRATOR",
          narration="And a peephole that was never there. It's behind that wall.",
-         lead=0.6, clips=[1.70, 1.23], tail=0.45, hold=0.6, whisper=False,
+         lead=0.6, clips=[1.69, 1.22], tail=0.45, hold=0.6, whisper=False,
          emotion="Dread. Body: Milo's hand locks; the beam goes dead still on the peephole",
          action="S03 continues: the beam climbs the back wall above the coats and lands on a small round brass "
                 "peephole high up, in a ring of fresh cracked plaster, exactly where Part 1's glint was. 0.6 s of "
@@ -292,9 +294,9 @@ BEATS = [
          onscreen="Rule strip: '2. IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.', held the whole beat, "
                   "with the red circle on 'ANSWERING LETS IT IN'.",
          emphasis=["Brody", "in"]),
-    dict(part="SETUP", dur=4.81, voice="NARRATOR",
+    dict(part="SETUP", dur=4.79, voice="NARRATOR",
          narration="When the light outside died, it switched doors. It only moves in the dark.",
-         lead=0.2, clips=[2.25, 1.46], tail=0.5, hold=0.0, whisper=False,
+         lead=0.2, clips=[2.24, 1.45], tail=0.5, hold=0.0, whisper=False,
          emotion="Flat explanation; the picture does the work",
          action="The strip slides off. The camera pans slowly from the front door along the hall to the open closet "
                 "glowing with Milo's beam. In sync with 'switched doors' a red marker circle lands on the front door, "
@@ -309,9 +311,9 @@ BEATS = [
          onscreen="The red door-to-door arrow (front door to closet door), drawn over 'switched doors', gone by "
                   "'dark'.",
          emphasis=["doors", "dark"]),
-    dict(part="VOICE + RULE", dur=3.19, voice="GUEST-MILO", source="through the closet's back wall",
+    dict(part="VOICE + RULE", dur=3.17, voice="GUEST-MILO", source="through the closet's back wall",
          narration="Love you, Mom. Drive safe.",
-         lead=0.45, clips=[0.88, 0.86], tail=0.6, hold=0.0, whisper=False,
+         lead=0.45, clips=[0.86, 0.86], tail=0.6, hold=0.0, whisper=False,
          emotion="None: the copy has no face. The peephole holds still in the beam",
          action="Back on the peephole in the beam, a tighter frame. Out of the wall, muffled, comes Milo's own voice: "
                 "the goodbye he said to Mom at the front door that evening. The lens doesn't move.",
@@ -323,9 +325,9 @@ BEATS = [
          captions="LOVE YOU, MOM. / DRIVE SAFE. (purple italic, jitter)",
          onscreen="(none)",
          emphasis=["safe"]),
-    dict(part="VOICE + RULE", dur=2.38, voice="BRODY", laugh=True,
+    dict(part="VOICE + RULE", dur=2.35, voice="BRODY", laugh=True,
          narration="Bro. Why are you in the wall?",
-         lead=0.1, clips=[0.48, 0.90], tail=0.5, hold=0.0, whisper=False,
+         lead=0.1, clips=[0.47, 0.88], tail=0.5, hold=0.0, whisper=False,
          emotion="Puzzled. Body: Brody turns from the wall to Milo, right next to him, and jabs a thumb at the wall, "
                  "head tilted (his printed grin never changes)",
          action="Brody asks the Milo kneeling beside him why he's in the wall. Milo, very obviously not in the wall, "
@@ -338,9 +340,9 @@ BEATS = [
          captions="BRO. / WHY ARE YOU / IN THE WALL? (green, Brody's colour)",
          onscreen="(none)",
          emphasis=["wall"]),
-    dict(part="VOICE + RULE", dur=4.74, voice="NARRATOR",
+    dict(part="VOICE + RULE", dur=4.72, voice="NARRATOR",
          narration="Not me. I said that to Mom at our door. It heard her too.",
-         lead=0.15, clips=[0.71, 1.61, 0.97], tail=0.5, hold=0.0, whisper=False,
+         lead=0.15, clips=[0.70, 1.61, 0.96], tail=0.5, hold=0.0, whisper=False,
          emotion="Dread. Body: Milo doesn't blink; on 'door' his eyes slide down the hall to the front door, and back "
                  "to the wall on 'too'",
          action="Close-up on Milo, phone glow under his face, eyes on the wall. On 'door' his eyes slide down the hall "
@@ -368,9 +370,9 @@ BEATS = [
          onscreen="Rule strip: '4. IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.', held the whole beat (4.9 s, pause-bait), "
                   "with the red circle drawn from 'four'.",
          emphasis=["four", "answer", "don't"]),
-    dict(part="PLAN", dur=4.43, voice="NARRATOR",
+    dict(part="PLAN", dur=4.40, voice="NARRATOR",
          narration="No power. My phone has to hold it till sunrise.",
-         lead=0.8, clips=[0.78, 2.00], tail=0.45, hold=0.8, whisper=False,
+         lead=0.8, clips=[0.76, 1.99], tail=0.45, hold=0.8, whisper=False,
          emotion="Brody: hopeful flick, then a shrug (body). Narrator: flat",
          action="A couple of minutes later (3:03). Both boys sit on the hall floor against the coat-hook wall, facing "
                 "the open closet. Milo's phone is propped on the floor, its flashlight on the peephole. Brody reaches "
@@ -383,9 +385,9 @@ BEATS = [
          captions="NO POWER. / MY PHONE / HAS TO HOLD IT / TILL SUNRISE. (red on 'power', yellow on 'sunrise')",
          onscreen="Corner clock '3:03 AM' (no flip). Battery icon by the propped phone: '61%'.",
          emphasis=["power", "sunrise"]),
-    dict(part="PLAN", dur=2.81, voice="BRODY", laugh=True,
+    dict(part="PLAN", dur=2.75, voice="BRODY", laugh=True,
          narration="Mine's dead. I was tracking my nuggets.",
-         lead=0.1, clips=[0.69, 1.17], tail=0.45, hold=0.0, whisper=False,
+         lead=0.1, clips=[0.65, 1.15], tail=0.45, hold=0.0, whisper=False,
          emotion="Mourning his order. Body: Brody holds up his black phone in both hands like a dead pet; his "
                  "shoulders sag",
          action="Brody holds up his own phone, offering it as a backup light: a black, dead screen. Snap punch-in "
@@ -397,9 +399,9 @@ BEATS = [
          captions="MINE'S DEAD. / I WAS TRACKING / MY NUGGETS. (green)",
          onscreen="Name tag with an arrow beside Brody's head: 'BRODY - SURVIVAL SKILLS: -1'.",
          emphasis=["nuggets"]),
-    dict(part="TURN", dur=3.57, voice="NARRATOR",
+    dict(part="TURN", dur=3.56, voice="NARRATOR",
          narration="Brody falls asleep on the couch.",
-         lead=1.0, clips=[1.72], tail=0.85, hold=1.0, whisper=False,
+         lead=1.0, clips=[1.71], tail=0.85, hold=1.0, whisper=False,
          emotion="Exhausted stillness. Body: Brody flops onto the couch and is asleep in seconds; Milo never moves",
          action="Time-lapse, locked off, from the living room. Brody gets up, walks out of the hall and flops onto the "
                 "couch in the foreground (1.0 s, no voice). On 'asleep' a hard cut to his eyes-closed decal (a second "
@@ -414,9 +416,9 @@ BEATS = [
          captions="BRODY FALLS / ASLEEP / ON THE COUCH. (green on 'Brody', yellow on 'asleep')",
          onscreen="Clock races '3:03 AM' to '5:58 AM'; battery icon '61%' to '1%' (red); both land as the line ends.",
          emphasis=["asleep"]),
-    dict(part="TURN", dur=4.58, voice="NARRATOR",
+    dict(part="TURN", dur=4.57, voice="NARRATOR",
          narration="Now it can move. So I keep my mouth shut.",
-         lead=1.3, clips=[0.99, 1.29], tail=0.6, hold=1.3, whisper=False, extra_cuts=1,
+         lead=1.3, clips=[0.98, 1.29], tail=0.6, hold=1.3, whisper=False, extra_cuts=1,
          emotion="Dread. Body: Milo's hands come up and clamp over his mouth",
          action="Extreme close-up of the propped phone at 1%: at 0.3 s the screen and the flashlight die. Hard cut to "
                 "black: one single cut, no flicker. 1.0 s of black silence, then 'Now it can move.' over the black. "
@@ -432,9 +434,9 @@ BEATS = [
          captions="NOW IT / CAN MOVE. / SO I KEEP / MY MOUTH SHUT. (red on 'move')",
          onscreen="The battery icon blinks '1%' and dies with the phone. Clock '5:58 AM'.",
          emphasis=["move", "shut"]),
-    dict(part="RULE BROKEN", dur=2.4, voice="GUEST-BRODY", source="from the closet's back wall, far down the hall",
+    dict(part="RULE BROKEN", dur=2.37, voice="GUEST-BRODY", source="from the closet's back wall, far down the hall",
          narration="Bro? Where you at?",
-         lead=0.3, clips=[0.46, 0.64], tail=0.6, hold=0.0, whisper=False,
+         lead=0.3, clips=[0.45, 0.62], tail=0.6, hold=0.0, whisper=False,
          emotion="Brody stirs: one hand moves on the couch (body only); his eyes stay shut",
          action="The pitch-dark couch: Brody asleep in the foreground, his eyes-closed decal just readable, the black "
                 "hall mouth beyond. From far down the hall, muffled through the closet's back wall, Brody's own voice "
@@ -447,9 +449,9 @@ BEATS = [
          captions="BRO? / WHERE YOU AT? (purple italic, jitter)",
          onscreen="(none)",
          emphasis=["at"]),
-    dict(part="RULE BROKEN", dur=1.53, voice="BRODY",
+    dict(part="RULE BROKEN", dur=1.51, voice="BRODY",
          narration="Couch, bro.",
-         lead=0.2, clips=[0.73], tail=0.6, hold=0.0, whisper=False,
+         lead=0.2, clips=[0.71], tail=0.6, hold=0.0, whisper=False,
          emotion="Asleep. Body: eyes stay shut (the eyes-closed decal); one lazy arm lifts off the couch",
          action="Brody, still asleep with his eyes shut, answers his own voice and lifts a lazy arm. 0.8 s of silence "
                 "separates the call from the answer.",
@@ -461,9 +463,9 @@ BEATS = [
          captions="COUCH, BRO. (green) with a small white italic tag '(ASLEEP)' above it",
          onscreen="The '(ASLEEP)' tag above the caption.",
          emphasis=["couch"]),
-    dict(part="RULE BROKEN", dur=5.14, voice="NARRATOR",
+    dict(part="RULE BROKEN", dur=5.11, voice="NARRATOR",
          narration="He answered his own voice. In his sleep. Now it knows where he is.",
-         lead=0.0, clips=[1.38, 0.82, 1.24], tail=0.9, hold=0.5, whisper=False,
+         lead=0.0, clips=[1.37, 0.81, 1.23], tail=0.9, hold=0.5, whisper=False,
          emotion="A flat verdict, then dread. Body: Brody's arm drops back; he sleeps on",
          action="Locked on the dark couch. The 'RULE 4: BROKEN' stamp slams on 'voice' and shrinks into the corner "
                 "tally, which ticks to 2. After 'is', a 0.5 s hold on the still, dark couch.",
@@ -476,9 +478,9 @@ BEATS = [
          onscreen="Stamp 'RULE 4: BROKEN' slams center on 'voice' and shrinks into the corner tally: "
                   "'RULES BROKEN: 2'.",
          emphasis=["voice", "is"]),
-    dict(part="CLIFFHANGER", dur=5.84, voice="GUEST-MILO", source="through Milo's bedroom door, beside the couch",
+    dict(part="CLIFFHANGER", dur=5.83, voice="GUEST-MILO", source="through Milo's bedroom door, beside the couch",
          narration="Brody. It's me. Open the door.",
-         lead=2.35, clips=[0.57, 0.67, 0.95], tail=0.5, hold=2.35, peak_at=1.85, whisper=False,
+         lead=2.35, clips=[0.57, 0.66, 0.95], tail=0.5, hold=2.35, peak_at=1.85, whisper=False,
          emotion="Brody: sits up on the second knock (body). The copy: none",
          action="0.2 s of silence on the dark couch. Then knocks on Milo's bedroom door, a few steps from the couch: "
                 "KNOCK (0.20)... KNOCK (0.75)... ......KNOCK (1.85, late). On the first knock a red marker arrow draws "
@@ -499,9 +501,9 @@ BEATS = [
          onscreen="The knock counter top-center fills one dot per knock (o o o), the third late. The red arrow, closet "
                   "to bedroom door, on the first knock (gone at the cut). Clock flips to '5:59 AM' on the first knock.",
          emphasis=["door"]),
-    dict(part="CLIFFHANGER", dur=4.85, voice="NARRATOR",
+    dict(part="CLIFFHANGER", dur=4.83, voice="NARRATOR",
          narration="That's my bedroom. I'm not in it. If I yell, it finds me too.",
-         lead=0.2, clips=[1.04, 0.95, 1.51], tail=0.35, hold=0.0, whisper=False,
+         lead=0.2, clips=[1.04, 0.93, 1.51], tail=0.35, hold=0.0, whisper=False,
          emotion="Dread. Body: Milo, hands clamped over his mouth, doesn't move; Brody's hand is steady and trusting",
          action="S13 again: Milo on the hall floor by the open closet, far from his bedroom, hands still clamped over "
                 "his mouth. 'That's my bedroom. I'm not in it.' Cut on 'If I yell' to S12: close on the bedroom door "
@@ -517,9 +519,9 @@ BEATS = [
                   "'finds')",
          onscreen="(none)",
          emphasis=["bedroom", "not", "finds"]),
-    dict(part="FREEZE + CTA", dur=4.71, voice="NARRATOR", freeze=True,
+    dict(part="FREEZE + CTA", dur=4.70, voice="NARRATOR", freeze=True,
          narration="Hit one thousand likes for part three. Before Brody opens my door.",
-         lead=0.5, clips=[1.93, 1.68], tail=0.2, hold=0.5, whisper=False,
+         lead=0.5, clips=[1.93, 1.67], tail=0.2, hold=0.5, whisper=False,
          emotion="Frozen: Brody's hand on the knob, a quarter turned",
          action="Freeze on S12's last frame with a red flash: the peephole high on Milo's bedroom door, Brody's "
                 "wristband hand on the knob, a quarter turned. The end card pops.",
@@ -696,11 +698,11 @@ CANON_CHECKS = [
 
 # ---------------------------------------------------------------- DEPARTURES FROM THE HOUSE RULES OR THE BIBLE
 DEVIATIONS = [
-    "The format follows the creator's direction, not the old numbers: 74.76 s (A1: 56-59 s), 20 beats (A1: about 30), "
-    "165 words, the narrator at 2.77 words per second with the scripted silences out (A1: about 3.3), no beat at 3.0 "
+    "The format follows the creator's direction, not the old numbers: 74.40 s (A1: 56-59 s), 20 beats (A1: about 30), "
+    "165 words, the narrator at 2.78 words per second with the scripted silences out (A1: about 3.3), no beat at 3.0 "
     "or over.",
     "The hook is two beats and opens on the copy, not the narrator: the late third knock at full level on frame 1, the "
-    "copy's 'Brody. It's me.' at 0.45 s, then the narrator's 'I didn't say that.' (done by 4.07 s). A3 asks for the "
+    "copy's 'Brody. It's me.' at 0.45 s, then the narrator's 'I didn't say that.' (done by 4.06 s). A3 asks for the "
     "narrator within 0.1 s and the hook's knocks ducked. Reason: the hook is B18's exact take, and the copied voice "
     "has to be heard clean, right after the hit.",
     "No standalone sound-only beats (A2 asks for about 2 s at the TEST, 1.2 s at the TURN, 1.5-2 s in the "
