@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--cols", type=int, default=7)
     ap.add_argument("--tile", type=int, default=270, help="tile width in px (9:16)")
     ap.add_argument("--out")
+    ap.add_argument("--prefix", default="Ep", help='episode word in the title, e.g. "Part"')
     a = ap.parse_args()
     ep = Path(a.ep)
     sb = ep / "storyboard"
@@ -56,7 +57,7 @@ def main():
     H = 90 + rows * (th + lab) + (rows + 1) * pad
     sheet = Image.new("RGB", (W, H), (16, 16, 20))
     d = ImageDraw.Draw(sheet)
-    title = f"{data.get('series', '')} - Ep {data.get('episode', '')} \"{data.get('title', '')}\" - 3D storyboard mockup (not AI output)"
+    title = f"{data.get('series', '')} - {a.prefix} {data.get('episode', '')} \"{data.get('title', '')}\" - 3D storyboard mockup (not AI output)"
     d.text((pad + 4, 28), title, fill=(235, 235, 235), font=font(30))
     f1, f2 = font(22), font(17)
     for i, (p, label, when) in enumerate(tiles):

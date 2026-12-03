@@ -1647,71 +1647,134 @@
   "shots": [
     {
       "id": "S01",
-      "setup": "Extreme close-up: the small brass peephole in the closet's back wall between two coat sleeves, in Milo's flashlight beam; very slow push-in. Flash-forward in B01, the same take for real in B09."
+      "setup": "Extreme close-up: the small brass peephole in the closet's back wall between two coat sleeves, in Milo's flashlight beam; very slow push-in. Flash-forward in B01, the same take for real in B09.",
+      "beats": [
+        "B01",
+        "B09"
+      ]
     },
     {
       "id": "S02",
-      "setup": "Close-up: Milo at the open closet, lit from below by his phone flashlight; static (a reaction shot)."
+      "setup": "Close-up: Milo at the open closet, lit from below by his phone flashlight; static (a reaction shot).",
+      "beats": [
+        "B02"
+      ]
     },
     {
       "id": "S03",
-      "setup": "Medium from behind Milo's shoulder into the closet, opening on Part 1's last composition (glint between the slats); after the door swings open, a slow push-in (about 10%) toward the back wall so the peephole reads."
+      "setup": "Medium from behind Milo's shoulder into the closet, opening on Part 1's last composition (glint between the slats); after the door swings open, a slow push-in (about 10%) toward the back wall so the peephole reads.",
+      "beats": [
+        "B03"
+      ]
     },
     {
       "id": "S04",
-      "setup": "Cheated insert: the fridge note lit by the beam from off-screen, never in one wide with the closet; static (plus a snap punch-in)."
+      "setup": "Cheated insert: the fridge note lit by the beam from off-screen, never in one wide with the closet; static (plus a snap punch-in).",
+      "beats": [
+        "B04",
+        "B05"
+      ]
     },
     {
       "id": "S05",
-      "setup": "Medium from the hallway at an angle: Brody frisking the coats."
+      "setup": "Medium from the hallway at an angle: Brody frisking the coats.",
+      "beats": [
+        "B06"
+      ]
     },
     {
       "id": "S06",
-      "setup": "Medium close-up on Brody from the closet's left edge, hands cupped, yelling into the coats; static."
+      "setup": "Medium close-up on Brody from the closet's left edge, hands cupped, yelling into the coats; static.",
+      "beats": [
+        "B07",
+        "B10"
+      ]
     },
     {
       "id": "S07",
-      "setup": "The back wall's point of view, out through a gap in the coats at Brody; wide lens, slight fisheye, locked off."
+      "setup": "The back wall's point of view, out through a gap in the coats at Brody; wide lens, slight fisheye, locked off.",
+      "beats": [
+        "B08",
+        "B12"
+      ]
     },
     {
       "id": "S08",
-      "setup": "Two-shot at the closet from the front-door side: Brody and Milo; static (plus a snap punch-in on 'nuggets')."
+      "setup": "Two-shot at the closet from the front-door side: Brody and Milo; static (plus a snap punch-in on 'nuggets').",
+      "beats": [
+        "B11",
+        "B13"
+      ]
     },
     {
       "id": "S09",
-      "setup": "Close-up on the closet door frame's inside edge, the back of Brody's beanie at frame left: three long gray fingers."
+      "setup": "Close-up on the closet door frame's inside edge, the back of Brody's beanie at frame left: three long gray fingers.",
+      "beats": [
+        "B14"
+      ]
     },
     {
       "id": "S10",
-      "setup": "Wide from the living room into the hallway: the closet shut, the couch turned lengthwise and pinning it (plus a snap punch-in)."
+      "setup": "Wide from the living room into the hallway: the closet shut, the couch turned lengthwise and pinning it (plus a snap punch-in).",
+      "beats": [
+        "B15",
+        "B16"
+      ]
     },
     {
       "id": "S11",
-      "setup": "Medium on Milo sitting on the barricade couch, the closet slats filling the background."
+      "setup": "Medium on Milo sitting on the barricade couch, the closet slats filling the background.",
+      "beats": [
+        "B17"
+      ]
     },
     {
       "id": "S12",
-      "setup": "Close-up on Milo on the couch, phone glow under his face; static."
+      "setup": "Close-up on Milo on the couch, phone glow under his face; static.",
+      "beats": [
+        "B18",
+        "B19"
+      ]
     },
     {
       "id": "S13",
-      "setup": "Insert, extreme close-up: the phone in Milo's hand, thumb on MOM; static (tracked overlay)."
+      "setup": "Insert, extreme close-up: the phone in Milo's hand, thumb on MOM; static (tracked overlay).",
+      "beats": [
+        "B20"
+      ]
     },
     {
       "id": "S14",
-      "setup": "Medium-wide two-shot from the coat-hook wall: both boys on the couch, backs to the slats, phone on speaker between them; static."
+      "setup": "Medium-wide two-shot from the coat-hook wall: both boys on the couch, backs to the slats, phone on speaker between them; static.",
+      "beats": [
+        "B21",
+        "B23",
+        "B26"
+      ]
     },
     {
       "id": "S15",
-      "setup": "Medium close-up on Brody leaning in to whisper; static."
+      "setup": "Medium close-up on Brody leaning in to whisper; static.",
+      "beats": [
+        "B22"
+      ]
     },
     {
       "id": "S16",
-      "setup": "Close-up on Milo with the dark slats right behind him; static, pitched about 1.7 degrees so the phone sits above y 700 after the freeze punch-in. The final shot (it becomes the freeze)."
+      "setup": "Close-up on Milo with the dark slats right behind him; static, pitched about 1.7 degrees so the phone sits above y 700 after the freeze punch-in. The final shot (it becomes the freeze).",
+      "beats": [
+        "B24",
+        "B27",
+        "B28",
+        "B29"
+      ]
     },
     {
       "id": "S17",
-      "setup": "Extreme close-up: the phone in Milo's hand, call timer running; static (tracked overlay)."
+      "setup": "Extreme close-up: the phone in Milo's hand, call timer running; static (tracked overlay).",
+      "beats": [
+        "B25"
+      ]
     }
   ],
   "references": []

@@ -232,7 +232,7 @@ out = {
         "captions": b["captions"], "target_dur": b["target_dur"], "target_start": b["target_start"],
         "audio": b["audio"],
     } for b in beats],
-    "shots": [{"id": s, "setup": d} for s, d in D.SHOT_PLAN],
+    "shots": [{"id": s, "setup": d, "beats": [b["id"] for b in beats if s in b["shots"]]} for s, d in D.SHOT_PLAN],
     "references": [],
 }
 
