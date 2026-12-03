@@ -19,6 +19,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import data as D  # noqa: E402
 
+try:
+    import voices as V  # noqa: E402
+    D_VOICE_NAME = {k: v[0] for k, v in V.VOICES.items()}
+except ImportError:
+    D_VOICE_NAME = {}
+
 EP = HERE.parent
 
 NUM_WORDS = {250: "two hundred fifty", 500: "five hundred", 1000: "one thousand", 2500: "twenty-five hundred"}
@@ -49,11 +55,26 @@ def pct(t, total):
 
 
 # ---------------------------------------------------------------- timeline
+# Step 2 (audio first) writes audio/timing.json from the rendered lines (tools/animatic/voice_lines.py): the beats
+# then take their measured lengths; data.py's dur stays as the approved target.
+TIMING_F = EP / "audio" / "timing.json"
+TIMING = json.loads(TIMING_F.read_text())["beats"] if TIMING_F.exists() else None
+if TIMING is not None and len(TIMING) != len(D.BEATS):
+    print(f"!! audio/timing.json has {len(TIMING)} beats, data.py {len(D.BEATS)}: ignoring it (re-run voice_lines.py)")
+    TIMING = None
+MEASURED = TIMING is not None
 beats = []
 t = 0.0
+tt = 0.0
 for i, b in enumerate(D.BEATS, 1):
     b = dict(b)
     b["id"] = f"B{i:02d}"
+    b["target_dur"] = b["dur"]
+    b["target_start"] = round(tt, 2)
+    tt += b["dur"]
+    b["audio"] = TIMING[b["id"]] if MEASURED else None
+    if MEASURED:
+        b["dur"] = TIMING[b["id"]]["dur"]
     b["start"] = round(t, 2)
     t += b["dur"]
     b["end"] = round(t, 2)
@@ -200,14 +221,16 @@ def voice_tag(b):
 
 out = {
     "series": D.SERIES, "episode": D.EPISODE, "title": D.TITLE, "like_goal": D.LIKE_GOAL, "target_wps": 3.3,
-    "status": "step 1: story draft, waiting for approval; times are targets until step 2",
+    "status": ("step 2: story approved; times measured from the rendered voice lines" if MEASURED
+               else "step 1: story draft, waiting for approval; times are targets until step 2"),
     "beats": [{
         "id": b["id"], "start": b["start"], "end": b["end"], "narration": b["narration"], "shots": b["shots"],
         "sfx": (voice_tag(b) + " " + b["sfx"]).strip(), "music": b["music"],
         "onscreen_text": (b["onscreen"] + " Captions: " + b["captions"]).strip(), "emphasis": b["emphasis"],
         "voice": b["voice"], "sync_voice": b["sync"], "part": b["part"], "whisper": b["whisper"], "freeze": b["freeze"],
         "emotion": b["emotion"], "action": b["action"], "location": b["location"], "camera": b["camera"],
-        "captions": b["captions"],
+        "captions": b["captions"], "target_dur": b["target_dur"], "target_start": b["target_start"],
+        "audio": b["audio"],
     } for b in beats],
     "shots": [{"id": s, "setup": d} for s, d in D.SHOT_PLAN],
     "references": [],
@@ -219,13 +242,17 @@ def esc(x):
 
 
 bs = [
-    f"# Part {D.EPISODE} beat sheet: \"{D.TITLE}\" (STEP 1 DRAFT, waiting for approval)",
+    f"# Part {D.EPISODE} beat sheet: \"{D.TITLE}\" "
+    + ("(STEP 2: story approved, times measured from the voices)" if MEASURED else "(STEP 1 DRAFT, waiting for approval)"),
     "",
     f"Generated from `ep02/src/data.py` by `ep02/src/build.py`; never edit by hand. Rule {D.RULE_NO}: "
     f"\"{D.RULE_TEXT}\" Story clock: {D.CLOCK}.",
     "",
-    "After approval, the lines, their order, the speakers, the actions and the locations are locked. The Start-End times "
-    "and Audio durations below are TARGETS until step 2 renders and measures every line. V.O. = heard, not on screen.",
+    ("Story approved: the lines, their order, the speakers, the actions and the locations are locked. The Start-End times "
+     "and Audio durations below come from the rendered, cleaned voice lines (tools/animatic/voice_lines.py, "
+     "audio/timing.json); from here on the audio sets every cut. V.O. = heard, not on screen." if MEASURED else
+     "After approval, the lines, their order, the speakers, the actions and the locations are locked. The Start-End times "
+     "and Audio durations below are TARGETS until step 2 renders and measures every line. V.O. = heard, not on screen."),
     "",
     "| Beat # | Start-End | Speaker | Exact line | Emotion + its visible body cue | On-screen action | Location | "
     "Camera shot | SFX (or \"none\") | Music mood | Captions plan | Audio duration |",
@@ -234,8 +261,18 @@ bs = [
 for b in beats:
     line = f"\"{b['narration']}\"" if b["narration"] else "none (sound-only)"
     spk = SPEAKER_LABEL[b["voice"]] + (f" + {b['sync']} sync" if b["sync"] else "") + (", whispered" if b["whisper"] else "")
-    aud = (f"target {b['dur']:.2f} s ({b['words']} w, {b['wps']:.2f} w/s); measured at step 2" if b["voice"]
-           else "no voice")
+    a_ = b["audio"]
+    if a_ and b["voice"]:
+        aud = (f"{a_['clip']:.2f} s measured ({D_VOICE_NAME.get(b['voice'], '')} x{a_['speed']:.2f}"
+               + (f", whisper {a_['whisper']:.2f}" if a_.get("whisper") else "") + f") in a {b['dur']:.2f} s beat "
+               f"({b['wps']:.2f} w/s; target {b['target_dur']:.2f} s"
+               + (f", moved {b['start'] - b['target_start']:+.2f} s" if abs(b['start'] - b['target_start']) >= 0.005 else "")
+               + ")")
+    elif a_:
+        aud = f"no voice; {b['dur']:.2f} s (target {b['target_dur']:.2f} s)"
+    else:
+        aud = (f"target {b['dur']:.2f} s ({b['words']} w, {b['wps']:.2f} w/s); measured at step 2" if b["voice"]
+               else "no voice")
     bs.append("| " + " | ".join(esc(x) for x in [
         f"{b['id'][1:].lstrip('0')} ({b['part']})", f"{tc(b['start'])}-{tc(b['end'])}", spk, line, b["emotion"],
         b["action"] + ("" if b["onscreen"] in ("", "(none)") else f" OVERLAYS: {b['onscreen']}"), b["location"], b["camera"], b["sfx"] or "none", b["music"], b["captions"], aud]) + " |")
@@ -280,8 +317,10 @@ assert D.CTA_ALTERNATES[0][1] == cta["narration"], "CTA_ALTERNATES[0] must equal
 
 S = []
 S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
-      "**Status: STEP 1 draft, waiting for your story approval.** No audio or animation has been made for Part 2. "
-      "Times are targets until step 2 (audio first) measures the rendered lines.", "",
+      ("**Status: story approved. Step 2 done: every time below is measured from the rendered voice lines.** "
+       "Next: step 3, the storyboard stills (look approval)." if MEASURED else
+       "**Status: STEP 1 draft, waiting for your story approval.** No audio or animation has been made for Part 2. "
+       "Times are targets until step 2 (audio first) measures the rendered lines."), "",
       "| | |", "|---|---|",
       f"| **Series** | {D.SERIES} |",
       f"| **Episode** | Part {D.EPISODE}, \"{D.TITLE}\" |",

@@ -52,7 +52,7 @@ VOICE_CAST = [
          mix="Pitch -2 semitones, muffled through plaster and coats (darker than Part 1's door voices), short closet reverb. "
              "Purple jitter captions. B09 and B12."),
     dict(voice="INSIDE-MILO", who="NEW. The same copy of Milo's voice once it is in the closet right behind him",
-         plan="The DOOR-MILO voice and speed, delivered soft and close.",
+         plan="Kokoro am_adam at 0.9 (the house rule for a close threat voice), whispered: the slowest voice in the episode.",
          mix="Part 1's INSIDE treatment: no muffle and no reverb, dry, centered and close, 2 semitones down. Red italic "
              "captions at 90%, no jitter. B17 only. Muffled-in-the-wall to dry-behind-your-head is the escalation."),
     dict(voice="PHONE-MOM", who="NEW. Mom's real voice on the phone",
@@ -209,9 +209,10 @@ BEATS = [
                 "each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move.",
          location="Inside the closet", camera="S07: the back wall's point of view through a gap in the coats, locked off; a "
                                               "small shake on each knock", shots=["S07"],
-         sfx="NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera: KNOCK (+0.15) ... KNOCK (+0.70) "
-             "...... KNOCK (+1.80, a beat late); the same knock files as the hook. Heavy, hollow, sub-bass thump, hanger rattle "
-             "on each.",
+         sfx="NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera, in the hook's rhythm: KNOCK "
+             "(+0.12) ... KNOCK (+0.62) ...... KNOCK (+1.57, a beat late); the same knock files as the hook. Heavy, hollow, "
+             "sub-bass thump, hanger rattle on each. The beat ends where the voice gap rule puts it (about 0.2 s after the "
+             "third knock).",
          music="Total music cut. Room tone only.",
          captions="KNOCK. / KNOCK. / KNOCK. (red sound captions on each knock; the third bigger)",
          onscreen="Corner clock flips from '3:01' to '3:02 AM' (red) on the tick.",

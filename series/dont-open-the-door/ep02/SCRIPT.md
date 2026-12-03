@@ -1,12 +1,12 @@
 # Don't Open The Door, Part 2: "Your Own Voice" (Script)
 
-**Status: STEP 1 draft, waiting for your story approval.** No audio or animation has been made for Part 2. Times are targets until step 2 (audio first) measures the rendered lines.
+**Status: story approved. Step 2 done: every time below is measured from the rendered voice lines.** Next: step 3, the storyboard stills (look approval).
 
 | | |
 |---|---|
 | **Series** | Don't Open The Door |
 | **Episode** | Part 2, "Your Own Voice" |
-| **Rule** | 4: "IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER." (broken on screen, stamp at 0:19.50) |
+| **Rule** | 4: "IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER." (broken on screen, stamp at 0:19.32) |
 | **Story clock** | Night 1, continued: about 3:01-3:05 AM, straight on from Part 1's freeze |
 | **Runtime (target)** | 57.25 s, one cut for YouTube Shorts and TikTok |
 | **Spoken words** | 165 (narrator 111, brody 24, door-milo 10, inside-milo 6, phone-mom 14) |
@@ -28,55 +28,55 @@ Every line in order, with what we see. The full per-beat production columns are 
 **MILO (V.O.):** Now it's using my voice.  
 *Overlays:* Only overlay: a small red corner clock '3:02 AM' (top-left). Nothing covers the peephole.
 
-**B02** `0:01.45` _Cut on the late third knock: Milo at the open closet, lit from below by his own flashlight, flinches and freezes, the beam trembling._  
+**B02** `0:01.47` _Cut on the late third knock: Milo at the open closet, lit from below by his own flashlight, flinches and freezes, the beam trembling._  
 **MILO (V.O.):** And it says it's my turn.  
 *Overlays:* Top label 'DON'T OPEN THE DOOR - PART 2' fades in at 1.45 s and stays to the freeze. Corner tally 'RULES BROKEN: 1' (carried over from Part 1) top-right from 1.45 s.
 
-**B03** `0:03.20` _Opens on Part 1's freeze, glint and all: the brass glint high between the slats blinks shut (Part 1's 3-frame dip) and never comes back. The latch gives; Brody (orange wristband on the knob) swings the slatted door wide. Milo's beam sweeps three coats on hangers (Milo's charcoal parka, Brody's orange puffer, and at the back an old brown wool coat that isn't theirs, never mentioned) and settles on a small brass peephole in a ring of cracked plaster in the back wall, lit so it reads on a phone. The torn rule-eight strip lies front-up on the floor by the closet._  
+**B03** `0:03.10` _Opens on Part 1's freeze, glint and all: the brass glint high between the slats blinks shut (Part 1's 3-frame dip) and never comes back. The latch gives; Brody (orange wristband on the knob) swings the slatted door wide. Milo's beam sweeps three coats on hangers (Milo's charcoal parka, Brody's orange puffer, and at the back an old brown wool coat that isn't theirs, never mentioned) and settles on a small brass peephole in a ring of cracked plaster in the back wall, lit so it reads on a phone. The torn rule-eight strip lies front-up on the floor by the closet._  
 **MILO (V.O.):** Just coats. And a peephole that wasn't there.  
 *Overlays:* Corner clock '3:01 AM' (white).
 
-**B04** `0:05.60` _The beam swings off the closet; cut to the fridge note across the room under it. The handwritten rules overlay tracks onto the blank paper; a red marker circle draws around rule 4 on 'Rule four'._  
+**B04** `0:05.36` _The beam swings off the closet; cut to the fridge note across the room under it. The handwritten rules overlay tracks onto the blank paper; a red marker circle draws around rule 4 on 'Rule four'._  
 **MILO (V.O.):** Rule four. Hear your own voice? Don't answer.  
 *Overlays:* PAUSE-BAIT: the full rules overlay (the same note as Part 1: rule 8 still torn, signed '- H.' top-right) held from this beat's start to the end of the next one (about 4.5 s), inside y 260-1250. Red circle around rule 4 over 0.4 s from 'Rule four'. Hidden for pausers: rule 2 ('IF IT KNOCKS 3 TIMES, NEVER ANSWER'), which Brody is about to break again when the back wall knocks three times.
 
-**B05** `0:08.00` _Snap punch-in (100 to 122%) on rule 4: its letters are visibly shakier than the rules above it._  
+**B05** `0:07.95` _Snap punch-in (100 to 122%) on rule 4: its letters are visibly shakier than the rules above it._  
 **MILO (V.O.):** The last tenant wrote that from experience.  
 *Overlays:* Rules overlay still held, punched in with the clip; the red circle stays on rule 4.
 
-**B06** `0:10.10` _Brody, barefoot (his slides flew off in Part 1), frisks the coats one by one, arms out, patting them down and peeking into pockets, even the old brown one._  
+**B06** `0:10.03` _Brody, barefoot (his slides flew off in Part 1), frisks the coats one by one, arms out, patting them down and peeking into pockets, even the old brown one._  
 **MILO (V.O.):** My roommate's frisking coats for his driver.  
 *Overlays:* Name tag with an arrow to Brody: 'BRODY - SURVIVAL SKILLS: -1'.
 
-**B07** `0:12.20` _Brody yells into the coats, hands cupped._  
+**B07** `0:12.39` _Brody yells into the coats, hands cupped._  
 **BRODY:** Sir? I tipped you twenty percent!  
 *Overlays:* Corner pop 'NOPE.' (small).
 
-**B08** `0:14.00` _A breath of silence, then the back wall knocks right behind the camera: the coats jolt away from the lens on each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move._  
-**(SOUND ONLY)** NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera: KNOCK (+0.15) ... KNOCK (+0.70) ...... KNOCK (+1.80, a beat late); the same knock files as the hook. Heavy, hollow, sub-bass thump, hanger rattle on each.  
+**B08** `0:14.02` _A breath of silence, then the back wall knocks right behind the camera: the coats jolt away from the lens on each knock and the hangers rattle. Brody, silhouetted in the doorway against Milo's beam, doesn't move._  
+**(SOUND ONLY)** NO VOICE. Clock tick at 0.00. The signature knock from right behind the camera, in the hook's rhythm: KNOCK (+0.12) ... KNOCK (+0.62) ...... KNOCK (+1.57, a beat late); the same knock files as the hook. Heavy, hollow, sub-bass thump, hanger rattle on each. The beat ends where the voice gap rule puts it (about 0.2 s after the third knock).  
 *Overlays:* Corner clock flips from '3:01' to '3:02 AM' (red) on the tick.
 
-**B09** `0:16.00` _The flash-forward, for real: the same S01 take. The brass peephole between the coat sleeves blinks once on 'turn'._  
+**B09** `0:15.80` _The flash-forward, for real: the same S01 take. The brass peephole between the coat sleeves blinks once on 'turn'._  
 **THE BACK WALL, in Milo's voice, muffled:** Milo. It's me. Your turn.
 
-**B10** `0:17.70` _Brody answers for Milo like a receptionist. Milo's hand lunges into frame for his sleeve and stops short (no contact)._  
+**B10** `0:17.50` _Brody answers for Milo like a receptionist. Milo's hand lunges into frame for his sleeve and stops short (no contact)._  
 **BRODY:** He's busy, bro! Leave a message!  
 *Overlays:* Corner pop 'BRODY NO.' (small).
 
-**B11** `0:19.50` _Two-shot: Brody beams a thumbs-up at Milo. Milo, flashlight in hand, gives the camera a flat look._  
+**B11** `0:19.32` _Two-shot: Brody beams a thumbs-up at Milo. Milo, flashlight in hand, gives the camera a flat look._  
 **MILO (V.O.):** Rule four. Broken on my behalf.  
 *Overlays:* Red stamp 'RULE 4: BROKEN' slams on 'Broken' with a small shake, then flies into the corner tally, which ticks to 'RULES BROKEN: 2' (stays to the freeze).
 
-**B12** `0:21.30` _The back wall's point of view again: Brody turns back to the coats, tilts his head, and leans in, closer to the lens._  
+**B12** `0:21.12` _The back wall's point of view again: Brody turns back to the coats, tilts his head, and leans in, closer to the lens._  
 **THE BACK WALL, in Milo's voice, muffled:** Brody. It's me. Come closer.
 
-**B13** `0:23.00` _Two-shot: Brody does the math with one pointing finger, coats, Milo, coats. Snap punch-in on 'nuggets'._  
+**B13** `0:22.90` _Two-shot: Brody does the math with one pointing finger, coats, Milo, coats. Snap punch-in on 'nuggets'._  
 **BRODY:** Okay. Which Milo has my nuggets?
 
-**B14** `0:24.80` _Milo's beam swings up to the inside edge of the closet door frame. Three extra-long gray fingers, one joint too many, are already curled around it at the height of Brody's beanie, perfectly still. They never move while lit._  
+**B14** `0:24.94` _Milo's beam swings up to the inside edge of the closet door frame. Three extra-long gray fingers, one joint too many, are already curled around it at the height of Brody's beanie, perfectly still. They never move while lit._  
 **MILO (V.O.):** Three gray fingers. Right by his head.
 
-**B15** `0:26.90` _Hard cut to the aftermath (the slam itself is never shown): the closet is shut and the fingers are gone. Milo stands at the knob edge, both palms high on the slats. Brody has turned the couch lengthwise down the hallway and shoves it the last inch until its back pins the lower half of the door. The torn strip lies front-up by a couch leg (its back is never shown)._  
+**B15** `0:27.04` _Hard cut to the aftermath (the slam itself is never shown): the closet is shut and the fingers are gone. Milo stands at the knob edge, both palms high on the slats. Brody has turned the couch lengthwise down the hallway and shoves it the last inch until its back pins the lower half of the door. The torn strip lies front-up by a couch leg (its back is never shown)._  
 **MILO (V.O.):** I slam it. Brody adds the couch.
 
 **B16** `0:29.00` _Snap punch-in: Brody spreads the couch's gray throw blanket over the couch back, against the slats, smooths it, pats it twice._  
@@ -85,20 +85,20 @@ Every line in order, with what we see. The full per-beat production columns are 
 **B17** `0:30.80` _Milo has sat down on the barricade, his back to the closet. Right behind his head, through the slats, his own voice speaks, close and dry, sweet and slow._  
 **THE CLOSET, in Milo's voice, right behind him:** Mom? It's me. Open the door.
 
-**B18** `0:32.85` _Close-up: Milo grips his phone, its glow under his face. Behind him the closet murmurs on, too low to read._  
+**B18** `0:32.88` _Close-up: Milo grips his phone, its glow under his face. Behind him the closet murmurs on, too low to read._  
 **MILO (V.O.), whispering:** It's practicing me. For Mom.
 
 **B19** `0:34.35` _Same close-up: Milo nods once, as if that settles it. It doesn't._  
 **MILO (V.O.):** She's four hours away. Probably fine.
 
-**B20** `0:36.15` _Insert: Milo's thumb taps MOM. The blank screen gets the call overlay: Mom's round contact photo (a still of her figure) and 'MOM - calling...'._  
+**B20** `0:36.14` _Insert: Milo's thumb taps MOM. The blank screen gets the call overlay: Mom's round contact photo (a still of her figure) and 'MOM - calling...'._  
 **MILO (V.O.), whispering:** I call my real mom. Immediately.  
 *Overlays:* Call overlay tracked onto the blank screen (made-up UI, no real logos). Corner clock '3:04 AM'.
 
 **B21** `0:37.95` _Two-shot: the boys side by side on the barricade couch, backs to the slats, the phone on speaker held between them. Nothing else moves._  
 **(SOUND ONLY)** NO VOICE. The closet's murmuring stops dead the instant the first ring starts. Two rings of an original ringback tone (brr-brr ... brr-brr). Otherwise total silence.
 
-**B22** `0:39.05` _Brody leans close to Milo and whispers his review of the impression._  
+**B22** `0:39.22` _Brody leans close to Milo and whispers his review of the impression._  
 **BRODY, whispering:** Honestly? It does a better you.
 
 **B23** `0:40.85` _Two-shot: Mom picks up on speaker. Her voice comes from the phone AND, word for word in the same second, from the closet right behind their heads. TELL plant: a 6-10 px brass glint between two slats above their heads for exactly 10 frames, never pointed at._  
@@ -138,7 +138,7 @@ Every line in order, with what we see. The full per-beat production columns are 
 | **NARRATOR** | Milo, first person (voice F) | Kokoro am_adam, base speed 1.09. Locked for the series; never re-voiced. | Dry, the loudest steady element. |
 | **BRODY** | Brody's own voice | Kokoro am_puck, base speed 1.15, 'bright' treatment (as in Part 1). | Dry, close, a little brighter than the narrator. B22 is a loud whisper. |
 | **DOOR-MILO** | NEW. The Late Guest wearing Milo's own voice from behind the closet's back wall | Kokoro am_adam (the narrator's own voice, so the viewer hears the storyteller coming out of the wall), speed 1.0 so it lands about 2.9-3.0 w/s, too slow and too even next to the narrator. | Pitch -2 semitones, muffled through plaster and coats (darker than Part 1's door voices), short closet reverb. Purple jitter captions. B09 and B12. |
-| **INSIDE-MILO** | NEW. The same copy of Milo's voice once it is in the closet right behind him | The DOOR-MILO voice and speed, delivered soft and close. | Part 1's INSIDE treatment: no muffle and no reverb, dry, centered and close, 2 semitones down. Red italic captions at 90%, no jitter. B17 only. Muffled-in-the-wall to dry-behind-your-head is the escalation. |
+| **INSIDE-MILO** | NEW. The same copy of Milo's voice once it is in the closet right behind him | Kokoro am_adam at 0.9 (the house rule for a close threat voice), whispered: the slowest voice in the episode. | Part 1's INSIDE treatment: no muffle and no reverb, dry, centered and close, 2 semitones down. Red italic captions at 90%, no jitter. B17 only. Muffled-in-the-wall to dry-behind-your-head is the escalation. |
 | **PHONE-MOM** | NEW. Mom's real voice on the phone | Kokoro af_heart (the voice Part 1's DOOR-MOM and INSIDE-MOM borrowed), natural speed (about 3.1-3.2 w/s, NOT slowed: the real one sounds normal), sleepy and warm. | Phone speaker: band-pass about 300-3400 Hz, light compression, a little line hiss, from the phone between the boys, slightly off-center. Phone-blue italic captions (see deviation 6). |
 | **INSIDE-MOM (sync)** | The Late Guest saying Mom's words with her, in the same second | The SAME rendered clip as B23's PHONE-MOM line, sample-aligned, so the sync is perfect. | Part 1's INSIDE treatment (dry, centered, close, 1 semitone down), right behind the boys' heads and a little LOUDER than the phone, so the double is unmistakable. B23 only. |
 
@@ -146,38 +146,38 @@ Every line in order, with what we see. The full per-beat production columns are 
 
 **NARRATOR** (111 words)
 
-- B01 @ 0:00.00 (1.45 s): Now it's using my voice.
-- B02 @ 0:01.45 (1.75 s): And it says it's my turn.
-- B03 @ 0:03.20 (2.40 s): Just coats. And a peephole that wasn't there.
-- B04 @ 0:05.60 (2.40 s): Rule four. Hear your own voice? Don't answer.
-- B05 @ 0:08.00 (2.10 s): The last tenant wrote that from experience.
-- B06 @ 0:10.10 (2.10 s): My roommate's frisking coats for his driver.
-- B11 @ 0:19.50 (1.80 s): Rule four. Broken on my behalf.
-- B14 @ 0:24.80 (2.10 s): Three gray fingers. Right by his head.
-- B15 @ 0:26.90 (2.10 s): I slam it. Brody adds the couch.
+- B01 @ 0:00.00 (1.47 s): Now it's using my voice.
+- B02 @ 0:01.47 (1.63 s): And it says it's my turn.
+- B03 @ 0:03.10 (2.26 s): Just coats. And a peephole that wasn't there.
+- B04 @ 0:05.36 (2.59 s): Rule four. Hear your own voice? Don't answer.
+- B05 @ 0:07.95 (2.08 s): The last tenant wrote that from experience.
+- B06 @ 0:10.03 (2.36 s): My roommate's frisking coats for his driver.
+- B11 @ 0:19.32 (1.80 s): Rule four. Broken on my behalf.
+- B14 @ 0:24.94 (2.10 s): Three gray fingers. Right by his head.
+- B15 @ 0:27.04 (1.96 s): I slam it. Brody adds the couch.
 - B16 @ 0:29.00 (1.80 s): And one throw blanket. For safety.
-- B18 @ 0:32.85 (1.50 s): It's practicing me. For Mom.
-- B19 @ 0:34.35 (1.80 s): She's four hours away. Probably fine.
-- B20 @ 0:36.15 (1.80 s): I call my real mom. Immediately.
+- B18 @ 0:32.88 (1.47 s): It's practicing me. For Mom.
+- B19 @ 0:34.35 (1.79 s): She's four hours away. Probably fine.
+- B20 @ 0:36.14 (1.81 s): I call my real mom. Immediately.
 - B24 @ 0:43.45 (2.40 s): Word for word. Same second. From our closet.
 - B27 @ 0:50.65 (1.90 s): And it'll sound exactly like me.
 - B29 @ 0:53.05 (4.20 s): Hit one thousand likes for part three. Before my mom opens her door.
 
 **BRODY** (24 words)
 
-- B07 @ 0:12.20 (1.80 s): Sir? I tipped you twenty percent!
-- B10 @ 0:17.70 (1.80 s): He's busy, bro! Leave a message!
-- B13 @ 0:23.00 (1.80 s): Okay. Which Milo has my nuggets?
-- B22 @ 0:39.05 (1.80 s): Honestly? It does a better you.
+- B07 @ 0:12.39 (1.63 s): Sir? I tipped you twenty percent!
+- B10 @ 0:17.50 (1.82 s): He's busy, bro! Leave a message!
+- B13 @ 0:22.90 (2.04 s): Okay. Which Milo has my nuggets?
+- B22 @ 0:39.22 (1.63 s): Honestly? It does a better you.
 
 **DOOR-MILO** (10 words)
 
-- B09 @ 0:16.00 (1.70 s): Milo. It's me. Your turn.
-- B12 @ 0:21.30 (1.70 s): Brody. It's me. Come closer.
+- B09 @ 0:15.80 (1.70 s): Milo. It's me. Your turn.
+- B12 @ 0:21.12 (1.78 s): Brody. It's me. Come closer.
 
 **INSIDE-MILO** (6 words)
 
-- B17 @ 0:30.80 (2.05 s): Mom? It's me. Open the door.
+- B17 @ 0:30.80 (2.08 s): Mom? It's me. Open the door.
 
 **PHONE-MOM** (14 words)
 
@@ -311,7 +311,7 @@ Hard checks (production/VIDEO_RULES.md, Part S; the build fails on any):
 | PASS | 150-180 spoken words | 165 |
 | PASS | Every spoken beat but the CTA at 2.8-3.7 w/s | all in range |
 | PASS | No digits in the narration | none |
-| PASS | Hook <= 1.5 s and <= 8 words | 1.45 s, 5 words |
+| PASS | Hook <= 1.5 s and <= 8 words | 1.47 s, 5 words |
 | PASS | Last beat names the like goal and the next part | Hit one thousand likes for part three. Before my mom opens her door. |
 | PASS | Freeze >= 4.5 s | 4.70 s |
 | PASS | 12-20 main shots, <= 2 inserts (0.4-1.0 s clips) | 17 main shots, 0 short inserts (tentative) |
@@ -325,7 +325,7 @@ Targets (Part A; reported, not fatal):
 | PASS | A1 sentences <= 9 words | all in range |
 | PASS | A1 CTA 4.0-4.5 s with 10-13 words | 4.20 s, 13 words |
 | PASS | A1 about 30 beats (about 26 spoken, 4 sound-only) | 29 beats: 25 spoken, 4 sound-only |
-| **CHECK** | Sound-only time (TEST 2.0 + TURN 1.2 + CLIFF 1.5-2.0 + FREEZE 0.5) | 6.50 s |
+| **CHECK** | Sound-only time (TEST 2.0 + TURN 1.2 + CLIFF 1.5-2.0 + FREEZE 0.5) | 6.45 s |
 | **CHECK** | A1 about 22-26 cuts | 27 |
 | PASS | A1 word shares (narrator ~75% minus the adult's <= 8%, friend ~13%, threat ~10%) | NARRATOR 111 (67.3%), BRODY 24 (14.5%), DOOR-MILO 10 (6.1%), INSIDE-MILO 6 (3.6%), PHONE-MOM 14 (8.5%) |
 | **CHECK** | A1 a speaking adult takes at most 8% of the words | PHONE-MOM 8.5% |
@@ -333,21 +333,21 @@ Targets (Part A; reported, not fatal):
 | PASS | A4 no two lines within ~3 s start with the same word | none |
 | PASS | A4 4-5 whispered narrator lines, second half | B18, B20, B24, B27 |
 | PASS | A5 friend: 3-4 lines of 5-6 words, at most one 'bro' each | B07 6 w, B10 6 w, B13 6 w, B22 6 w |
-| PASS | A6 threat lines 5-7 words at about 2.9-3.0 w/s (the slowest voice) | B09 5 w 2.94, B12 5 w 2.94, B17 6 w 2.93 |
+| PASS | A6 threat lines 5-7 words at about 2.9-3.0 w/s (the slowest voice) | B09 5 w 2.94, B12 5 w 2.81, B17 6 w 2.88 |
 | PASS | CTA over the last 4.0-4.5 s | 4.20 s |
 
 Beat-map checkpoints (A2, percent of runtime):
 
 | Result | Checkpoint | Value |
 |---|---|---|
-| PASS | HOOK ends (0-2.5%) | 1.45 s = 2.5% |
-| PASS | HOOK 2 ends (to about 5.5%) | 3.20 s = 5.6% |
-| PASS | SETUP + RULE ends (to about 17%) | 10.10 s = 17.6% |
-| PASS | FRIEND + PLAN ends (17-25%) | 14.00 s = 24.5% |
-| PASS | TEST starts (25-34%) | 14.00 s = 24.5% |
-| PASS | RULE BROKEN stamp (verdict beat) | 19.50 s = 34.1% |
-| PASS | ESCALATION (34-62%) | 19.50 s = 34.1% |
-| PASS | TURN starts (62-72%) | 36.15 s = 63.1% |
+| PASS | HOOK ends (0-2.5%) | 1.47 s = 2.6% |
+| PASS | HOOK 2 ends (to about 5.5%) | 3.10 s = 5.4% |
+| PASS | SETUP + RULE ends (to about 17%) | 10.03 s = 17.5% |
+| PASS | FRIEND + PLAN ends (17-25%) | 14.02 s = 24.5% |
+| PASS | TEST starts (25-34%) | 14.02 s = 24.5% |
+| PASS | RULE BROKEN stamp (verdict beat) | 19.32 s = 33.7% |
+| PASS | ESCALATION (34-62%) | 19.32 s = 33.7% |
+| PASS | TURN starts (62-72%) | 36.14 s = 63.1% |
 | PASS | Last laugh ends (69-72%) | 40.85 s = 71.4% |
 | PASS | CLIFFHANGER starts (about 72%) | 40.85 s = 71.4% |
 | PASS | Reveal word, all sound cut dead (about 83%) | 45.85 s = 80.1% |

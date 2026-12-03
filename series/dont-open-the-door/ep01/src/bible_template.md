@@ -102,8 +102,9 @@ The long mystery is what happened to H.
 | BRODY | Brody's real lines | Its own upbeat voice, dry and close. Green captions |
 | DOOR-[NAME] | The Late Guest wearing someone's voice through a door | The same TTS voice as that person (or a stock voice for new people), Speed 1.0, Stability 75-85%, pitched down 1-3 semitones, muffled through wood. Purple jitter captions |
 | INSIDE-[NAME] | The Late Guest wearing a voice inside the room (Ep 1: INSIDE-MOM) | The same voice with no muffle and no reverb, close and centered. Red italic captions |
+| PHONE-[NAME] | A real person's voice through a phone speaker (Ep 2: Mom) | Their own voice at natural speed, band-passed 300-3400 Hz, light saturation, a faint line hiss. Phone-blue (#7FB8FF) italic captions |
 
-The exact TTS settings for every voice are in `production/locks.txt`, generated with Episode 1's SCRIPT.md voice cast from the same source.
+The exact TTS settings for every voice are in `production/locks.txt`, generated with Episode 1's SCRIPT.md voice cast from the same source. The local Kokoro renders (voice, base speed, pitch, effects) are locked per episode in `epNN/src/voices.py` (Ep 2 adds DOOR-MILO, INSIDE-MILO, PHONE-MOM and the INSIDE-MOM sync layer).
 
 ---
 

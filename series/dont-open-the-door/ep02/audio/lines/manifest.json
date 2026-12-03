@@ -1,0 +1,237 @@
+[
+ {
+  "beat": "B01",
+  "speaker": "NARRATOR",
+  "file": "B01_NARRATOR.wav",
+  "t0": 0.0318,
+  "t1": 1.343,
+  "text": "Now it's using my voice.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B02",
+  "speaker": "NARRATOR",
+  "file": "B02_NARRATOR.wav",
+  "t0": 1.5026,
+  "t1": 2.8157,
+  "text": "And it says it's my turn.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B03",
+  "speaker": "NARRATOR",
+  "file": "B03_NARRATOR.wav",
+  "t0": 3.13,
+  "t1": 5.2302,
+  "text": "Just coats. And a peephole that wasn't there.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B04",
+  "speaker": "NARRATOR",
+  "file": "B04_NARRATOR.wav",
+  "t0": 5.39,
+  "t1": 7.5498,
+  "text": "Rule four. Hear your own voice? Don't answer.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B05",
+  "speaker": "NARRATOR",
+  "file": "B05_NARRATOR.wav",
+  "t0": 7.9826,
+  "t1": 9.9236,
+  "text": "The last tenant wrote that from experience.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B06",
+  "speaker": "NARRATOR",
+  "file": "B06_NARRATOR.wav",
+  "t0": 10.06,
+  "t1": 12.0146,
+  "text": "My roommate's frisking coats for his driver.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B07",
+  "speaker": "BRODY",
+  "file": "B07_BRODY.wav",
+  "t0": 12.42,
+  "t1": 13.7306,
+  "text": "Sir? I tipped you twenty percent!",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B09",
+  "speaker": "DOOR-MILO",
+  "file": "B09_DOOR-MILO.wav",
+  "t0": 15.83,
+  "t1": 17.3974,
+  "text": "Milo. It's me. Your turn.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B10",
+  "speaker": "BRODY",
+  "file": "B10_BRODY.wav",
+  "t0": 17.5311,
+  "t1": 18.9474,
+  "text": "He's busy, bro! Leave a message!",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B11",
+  "speaker": "NARRATOR",
+  "file": "B11_NARRATOR.wav",
+  "t0": 19.35,
+  "t1": 21.0191,
+  "text": "Rule four. Broken on my behalf.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B12",
+  "speaker": "DOOR-MILO",
+  "file": "B12_DOOR-MILO.wav",
+  "t0": 21.15,
+  "t1": 22.8388,
+  "text": "Brody. It's me. Come closer.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B13",
+  "speaker": "BRODY",
+  "file": "B13_BRODY.wav",
+  "t0": 22.9315,
+  "t1": 24.5702,
+  "text": "Okay. Which Milo has my nuggets?",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B14",
+  "speaker": "NARRATOR",
+  "file": "B14_NARRATOR.wav",
+  "t0": 24.9723,
+  "t1": 26.9119,
+  "text": "Three gray fingers. Right by his head.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B15",
+  "speaker": "NARRATOR",
+  "file": "B15_NARRATOR.wav",
+  "t0": 27.0705,
+  "t1": 28.8712,
+  "text": "I slam it. Brody adds the couch.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B16",
+  "speaker": "NARRATOR",
+  "file": "B16_NARRATOR.wav",
+  "t0": 29.03,
+  "t1": 30.6834,
+  "text": "And one throw blanket. For safety.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B17",
+  "speaker": "INSIDE-MILO",
+  "file": "B17_INSIDE-MILO.wav",
+  "t0": 30.83,
+  "t1": 32.7561,
+  "text": "Mom? It's me. Open the door.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B18",
+  "speaker": "NARRATOR",
+  "file": "B18_NARRATOR.wav",
+  "t0": 32.9121,
+  "t1": 34.2227,
+  "text": "It's practicing me. For Mom.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B19",
+  "speaker": "NARRATOR",
+  "file": "B19_NARRATOR.wav",
+  "t0": 34.382,
+  "t1": 36.0285,
+  "text": "She's four hours away. Probably fine.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B20",
+  "speaker": "NARRATOR",
+  "file": "B20_NARRATOR.wav",
+  "t0": 36.17,
+  "t1": 37.8488,
+  "text": "I call my real mom. Immediately.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B22",
+  "speaker": "BRODY",
+  "file": "B22_BRODY.wav",
+  "t0": 39.2524,
+  "t1": 40.5491,
+  "text": "Honestly? It does a better you.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B23",
+  "speaker": "PHONE-MOM",
+  "file": "B23_PHONE-MOM.wav",
+  "t0": 40.8806,
+  "t1": 43.0215,
+  "text": "Sweetie? I dropped you off six hours ago.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B23",
+  "speaker": "INSIDE-MOM",
+  "file": "B23_INSIDE-MOM.wav",
+  "t0": 40.8806,
+  "t1": 43.0215,
+  "text": "Sweetie? I dropped you off six hours ago.",
+  "gain_db": 1.5,
+  "sync_of": "PHONE-MOM"
+ },
+ {
+  "beat": "B24",
+  "speaker": "NARRATOR",
+  "file": "B24_NARRATOR.wav",
+  "t0": 43.4816,
+  "t1": 45.7275,
+  "text": "Word for word. Same second. From our closet.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B26",
+  "speaker": "PHONE-MOM",
+  "file": "B26_PHONE-MOM.wav",
+  "t0": 48.78,
+  "t1": 50.5419,
+  "text": "Hold on. Someone's at my door.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B27",
+  "speaker": "NARRATOR",
+  "file": "B27_NARRATOR.wav",
+  "t0": 50.6824,
+  "t1": 52.4217,
+  "text": "And it'll sound exactly like me.",
+  "gain_db": 0.0
+ },
+ {
+  "beat": "B29",
+  "speaker": "NARRATOR",
+  "file": "B29_NARRATOR.wav",
+  "t0": 53.08,
+  "t1": 56.996,
+  "text": "Hit one thousand likes for part three. Before my mom opens her door.",
+  "gain_db": 0.0
+ }
+]
