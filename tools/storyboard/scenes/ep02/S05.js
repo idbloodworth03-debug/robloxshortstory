@@ -1,4 +1,5 @@
-// S05 (B06 0:10.03-0:12.39, 2.36 s): MEDIUM from the hallway at an angle on Brody frisking the coats, static. Comedy.
+// S05 (B06 0:10.03-0:12.39, 71 frames = 2.367 s): MEDIUM from the hallway at an angle on Brody frisking the coats,
+// static (comedy: the camera is locked off).
 // Story: B06 "My roommate's frisking coats for his driver." (V.O.) Brody, barefoot, frisks the coats one by one like a
 // bouncer: arms out, patting each one down, peeking into pockets, even the old brown one. The name tag
 // 'BRODY - SURVIVAL SKILLS: -1' is a 2D overlay (not in the 3D); the dark hallway wall above-left of him is free for it.
@@ -9,18 +10,17 @@
 // the old brown coat on its back-wall hook behind it, Brody's bright orange puffer (knob side, right). Brody stands in
 // the doorway's knob half, side-on to us and turned three-quarters to the coats (we see his LEFT side), head in the
 // upper middle (y ~800-900); nothing important below y 1450 (his shorts and legs); hands above y ~1130.
-// START (S05.png, t 0.25): his own puffer first: he has yanked it out on its hanger (it hangs swung out toward the
-//   hallway, slid along the rod to the gap) and pats it down with BOTH block palms (right on its chest, left low on its
-//   belly so his near arm clears his face), grinning back over his shoulder at Milo (the bouncer's "you're clear").
-// END (S05-end.png, t 2.2): on to the old brown coat: the puffer hangs home, Milo's parka is shoved aside on its hanger
-//   (hem swung toward the puffer), which uncovers the old brown coat on its back-wall hook (Milo's beam follows: the
-//   brown wool is lit), and his RIGHT hand (orange wristband) is in its knob-side pocket while his left shoves the
-//   parka's hem; he leans in after it, side-on, peeking (his near arm hides his mouth; the action is the hand).
+// START (S05.png): his own puffer: yanked out on its hanger (swung out toward the hallway, slid along the rod to the
+//   gap), patted down with both block palms, grinning back over his shoulder at Milo.
+// END (S05-end.png, set state): the puffer hangs home, Milo's parka is shoved aside on its hanger (hem swung toward the
+//   puffer), which uncovers the old brown coat on its back-wall hook (Milo's beam follows: the brown wool is lit).
+//   Pose deviation (timeline): the boing at f61 has him POP back out of the coats empty-handed, so the last frame shows
+//   him popped upright, arms out in an empty-handed shrug, grinning back at Milo (the still had his hand in the pocket).
 // B5 cheats: the lens sits 5.4 behind the hallway's left wall (wild wall, clipped by NEAR) to get a medium on a 9:16
 // frame. The coats swing / slide on their hangers (hooks stay put).
 // LIGHT: Milo's cold #f4f7ff phone flashlight from the hinge end of the hallway (Milo kneels there, off frame left),
-// aimed at the coat Brody is frisking (start: the puffer; end: the brown coat's pocket); its cold bounce off the
-// white closet back onto Brody; faint cold night fill from the living room, a cold rim from the front-door end.
+// aimed at the coat Brody is frisking (the puffer, then the parka, then the brown coat's pocket); its cold bounce off
+// the white closet back onto Brody; faint cold night fill from the living room, a cold rim from the front-door end.
 // Ceiling lights OFF. Fog 0.012. DoF on his head.
 //
 // CHARACTER LOCKS (VIDEO_RULES B4; SERIES_BIBLE):
@@ -29,26 +29,55 @@
 //   happy eyes. Mustard-yellow t-shirt with a plain nugget-shaped graphic and red basketball shorts. Barefoot.
 // PROPS: Milo's charcoal parka (hinge side), Brody's bright orange puffer (knob side), the old brown wool coat on the
 //   back-wall hook behind the parka (CLOSET.coats).
-// params: { tag: ''|'end', t (local s) } (+ tuning knobs, defaults locked)
+//
+// ANIMATION PLAN (local frames, 30 fps; events from edit/timeline.json; camera LOCKED OFF; focus on his head every frame)
+//   A PAT = the palm comes back ~4 frames before (anticipation: the arm lifts and draws back), SLAMS onto the coat ON
+//   the event frame (apex = contact), the coat jolts away from the hand ON that frame (one-sided ring, 8 Hz, ~6
+//   frames) and its hanger clacks (a two-sided 11 Hz rattle along the rod), the palm rebounds 3-4 frames.
+//   f0-f22   the puffer (yanked out, as the start still); he grins back over his shoulder at Milo (head held at 1.35)
+//     f3  pat-1  RIGHT palm on the puffer's chest
+//     f13 pat-2  LEFT palm low on its belly
+//     f21 pat-3  RIGHT palm on its lower chest
+//   f14-f50  head turn back to the coats (1.2 s, sine ease, 3 deg overshoot), 1.35 -> 0.30 rad.
+//   f22-f30  he lets the puffer swing home (swing + 6% overshoot, settled ~f40) and sidesteps toward the parka
+//            (root 0.7 toward the hinge side: right foot f23-f27, left foot f26-f30; planted feet pinned, the hips drop
+//            to keep both soles on the boards).
+//     f31 pat-4  RIGHT palm on the parka's chest
+//     f39 pat-5  LEFT palm on the parka's hem
+//   f40-f47  LEFT hand shoves the parka along the rod (EASE.out, 5% overshoot) uncovering the brown coat; second
+//            sidestep (right foot f40-f44, left f43-f47); the beam follows onto the brown coat.
+//     f48 pocket  RIGHT hand DIVES into the brown coat's pocket: drawn back f43-f45 (anticipation), in ON f48 (on
+//            "driver"), the brown coat jolts; f48-f56 rummage (small hand jiggle, the coat twitches), he leans in to peek.
+//   f57-f60  dead still (comic hold: nothing in there). No breathing.
+//     f61 boing  POP: full displacement ON f61: the hand yanks out, the body snaps upright and back (lean 0.14 ->
+//            -0.06, springs to -0.01), both empty hands fly out in a 'nothing!' spread in the picture plane, the head pops round toward Milo (0.3 -> 0.95 rad, a
+//            cartoon snap, deliberately faster than a head turn), then a springy 4.5 Hz ring (~8 frames) settles to the
+//            hold. f66-f70 held (light breathing only).
+//   breathing: calm (3.2 s) through the frisk, off f57-f60.
+//   blinks: none (Brody never blinks). decals: the one Brody face, no swaps.
+//   mb: pats te-3..te+2 4; sidesteps 3; shove/dive f40-f49 4; pop f60-f63 8, f64-f68 4; else 2.
+// params (still mode): { tag: ''|'end', t (local s) }; (animate.js) { segment: 'S05', dur, fps } (+ tuning knobs)
 import * as THREE from 'three';
-import { makeBrody, pose, setFace, FACE_VARIANTS } from '../../lib/figures.js';
+import { makeBrody, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { CLOSET, flashlightRig } from '../../lib/ep02-set.js';
-import { nightLook, buildSet, finishSet, phoneAt, nightFill, beamMotes, swingCoat, poolEnv, litBrass, reachTo } from '../../lib/ep02-open.js';
+import { nightLook, buildSet, finishSet, phoneAt, nightFill, beamMotes, swingCoat, poolEnv, litBrass } from '../../lib/ep02-open.js';
 import { aimLimb, handPos, limbPoint, report, debugCamera } from '../../lib/helpers-g4.js';
-import { liveBake } from '../../lib/anim-g4.js';
+import { liveBake, breath, EASE, remap, clamp01, lerp, swing as swingF } from '../../lib/anim-g4.js';
+import { F, ring, rattle, tremble, subframes, footAt, plantLeg, settleTail } from '../../lib/ep02-anim-open.js';
 
 const CAM = new THREE.Vector3(-9.0, 5.6, -6.6), LOOK = new THREE.Vector3(3.0, 4.3, -8.1);
 const FOV = 40, NEAR = 6.5; // the lens stands behind the hallway's left wall (x -3.6..-3.95); NEAR clips the wall away
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: 'Medium across the hallway, near square on: Brody frisking the coats (static)' };
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const arr = (a, d) => (a ? V(...a) : d);
-const P = (p, k, d) => (p[k] ?? d);
+const PATS = [3, 13, 21, 31, 39], POCKET = 48, BOING = 61;
+const ROOTS = [{ p: V(2.2, 0, -6.9), yaw: 1.3 }, { p: V(2.7, 0, -7.4), yaw: 1.38 }, { p: V(3.2, 0, -7.9), yaw: 1.45 }];
+const STEP1 = [F(23), F(30)], STEP2 = [F(40), F(47)];
 
 export default async function ({ W, H, params, renderer }) {
-  const end = params.tag === 'end';
-  const t = params.t ?? (end ? 2.2 : 0.25);
-  const late = t > 1.2;
+  const fps = params.fps || 30;
+  const animated = !!params.segment;
+  const tStill = params.t ?? (params.tag === 'end' ? 2.2 : 0.25);
   const scene = new THREE.Scene();
   const env = nightLook(renderer, scene, { fog: 0.012, hemi: 0.24, env: 0.2 });
   const apt = buildSet(scene, 'B06', { ceilingLights: false });
@@ -57,65 +86,183 @@ export default async function ({ W, H, params, renderer }) {
   const brody = makeBrody({ sandals: false }); scene.add(brody);
   const br = brody.userData.rig;
   setFace(brody, FACE_VARIANTS.brody);
-  let yaw, tgtL, tgtR, aim;
-  if (!late) {
-    // his own puffer, yanked out on its hanger into the doorway; both palms on it; a grin back over his shoulder
-    swingCoat(coats.brody, { out: P(params, 'out', 0.55), along: P(params, 'along', -0.1), slide: P(params, 'slide', -0.5) });
-    yaw = P(params, 'byaw', 1.3);
-    brody.rotation.y = Math.PI / 2 + yaw;
-    brody.position.set(P(params, 'bx', 2.2), 0, P(params, 'bz', -6.9));
-    pose(brody, { body: [P(params, 'lean', 0.1), 0, 0], head: [P(params, 'hx', -0.1), P(params, 'hy', 1.35), P(params, 'hz', 0.06)], legL: [0.04, 0, 0.03], legR: [-0.04, 0, -0.03] });
-    scene.updateMatrixWorld(true);
-    tgtL = limbPoint(coats.brody, P(params, 'lx', -0.2), P(params, 'ly', -2.9), P(params, 'lz', 0.5)); // the puffer's belly (his near arm, kept low so it clears his grin)
-    tgtR = limbPoint(coats.brody, P(params, 'rx', 0.5), P(params, 'ry', -1.9), P(params, 'rz', 0.45)); // its chest
-    if (params.solve) reachTo(brody, br.armL, tgtL, { twist: 0.3 });
-    aimLimb(br.armL, tgtL, P(params, 'twL', 0.3));
-    aim = limbPoint(coats.brody, 0, -1.8, 0.3);
-  } else {
-    // on to the old brown coat: the parka shoved along the rod toward the puffer, the brown coat's pocket
-    swingCoat(coats.brody, { out: P(params, 'out', 0.0), along: P(params, 'along', 0.08), slide: P(params, 'slide', 0.1) });
-    swingCoat(coats.milo, { along: P(params, 'palong', 0.5), out: P(params, 'pout', 0.1), slide: P(params, 'pslide', 0.2) });
-    yaw = P(params, 'byaw', 1.45);
-    brody.rotation.y = Math.PI / 2 + yaw;
-    brody.position.set(P(params, 'bx', 3.2), 0, P(params, 'bz', -7.9));
-    pose(brody, { body: [P(params, 'lean', 0.05), 0, 0], head: [P(params, 'hx', 0.25), P(params, 'hy', 0.3), P(params, 'hz', 0.0)], legL: [0.04, 0, 0.03], legR: [-0.06, 0, -0.03] });
-    scene.updateMatrixWorld(true);
-    tgtR = limbPoint(coats.brown, P(params, 'rx', 0.3), P(params, 'ry', -2.75), P(params, 'rz', 0.2)); // the brown coat's pocket
-    tgtL = params.tgtLw ? V(...params.tgtLw) : limbPoint(coats.milo, P(params, 'lx', 0.6), P(params, 'ly', -3.2), P(params, 'lz', 0.45)); // low, shoving the parka's hem aside
-    if (params.solve) reachTo(brody, br.armR, tgtR, { twist: -0.3 });
-    aimLimb(br.armL, tgtL, P(params, 'twL', 0.3));
-    aim = limbPoint(coats.brown, 0, -2.4, 0.2);
+  const LEG = 2.0 * 1.08;
+
+  // ---------------------------------------------------------------- the coats over time
+  function coatState(t) {
+    // the puffer: yanked out (start), let go at f22 -> swings home with an overshoot; jolts on its three pats
+    const home = EASE.inOut(remap(t, F(22), F(30)));
+    const tail = t > F(30) ? swingF(t, F(30), { amp: 0.06, freq: 1.3, decay: 0.3 }) : 0;
+    let pOut = lerp(0.55, 0, home) - tail, pAlong = lerp(-0.1, 0.08, home), pSlide = lerp(-0.5, 0.1, home);
+    for (const f of PATS.slice(0, 3)) { pOut -= ring(t, F(f), { amp: 0.05, freq: 8, decay: 0.09 }); pAlong += rattle(t, F(f), { amp: 0.025, freq: 11, decay: 0.06 }); }
+    // the parka: two pats, then shoved along the rod (EASE.out + 5% overshoot), uncovering the brown coat
+    const sh = remap(t, F(40), F(47));
+    const shk = t < F(47) ? EASE.out(sh) : settleTail(t, F(47), { over: 0.05, settle: 0.3 });
+    let kAlong = 0.5 * shk, kOut = 0.1 * shk, kSlide = 0.2 * clamp01(shk);
+    for (const f of PATS.slice(3)) { kOut -= ring(t, F(f), { amp: 0.045, freq: 8, decay: 0.09 }); kAlong += rattle(t, F(f), { amp: 0.02, freq: 11, decay: 0.06 }); }
+    // the brown coat: the dive jolts it, the rummage twitches it, the yank-out tugs it
+    let bOut = -ring(t, F(POCKET), { amp: 0.035, freq: 8, decay: 0.1 }) + ring(t, F(BOING), { amp: 0.05, freq: 7, decay: 0.12 });
+    let bAlong = t > F(POCKET) && t < F(57) ? 0.012 * tremble(t, 9, 6).x * Math.sin(Math.PI * remap(t, F(POCKET), F(57))) : 0;
+    bAlong += rattle(t, F(BOING), { amp: 0.02, freq: 9, decay: 0.07 });
+    swingCoat(coats.brody, { out: pOut, along: pAlong, slide: pSlide });
+    swingCoat(coats.milo, { out: kOut, along: kAlong, slide: kSlide });
+    swingCoat(coats.brown, { out: bOut, along: bAlong });
   }
-  aimLimb(br.armR, tgtR, P(params, 'twR', -0.3));
-  scene.updateMatrixWorld(true);
-  const head = br.head.getWorldPosition(new THREE.Vector3());
+
+  // ---------------------------------------------------------------- feet (solved once: start, middle, end stances)
+  const stance = (r, legs) => { // the soles for root r with the approved leg splay
+    brody.position.copy(r.p); brody.rotation.y = Math.PI / 2 + r.yaw; br.body.rotation.set(0, 0, 0); br.body.position.set(0, 0, 0);
+    br.legL.rotation.set(...legs[0]); br.legR.rotation.set(...legs[1]); brody.updateMatrixWorld(true);
+    const s = (leg) => { const p = handPos(leg, 0); p.y = 0; return p; };
+    return { L: s(br.legL), R: s(br.legR) };
+  };
+  const S0 = stance(ROOTS[0], [[0.04, 0, 0.03], [-0.04, 0, -0.03]]);
+  const S1 = stance(ROOTS[1], [[0.04, 0, 0.03], [-0.05, 0, -0.03]]);
+  const S2 = stance(ROOTS[2], [[0.04, 0, 0.03], [-0.06, 0, -0.03]]);
+  const stepsR = [[F(23), F(27), S1.R], [F(40), F(44), S2.R]], stepsL = [[F(26), F(30), S1.L], [F(43), F(47), S2.L]];
+
+  // ---------------------------------------------------------------- body (pure function of t)
+  const shoulder = (arm) => limbPoint(arm, 0, 0, 0);
+  // pat offsets: anticipation (lift + draw back), contact, rebound
+  const patK = (t, f) => { // 1 = drawn back, 0 = on the coat; null when this pat is not active
+    const d = (t - F(f)) * fps; // frames from contact
+    if (d < -6 || d > 5) return null;
+    if (d < -4) return EASE.inOut(remap(d, -6, -4)) * 0.6;          // lift off the previous contact
+    if (d < -1.2) return 0.6 + 0.4 * EASE.inOut(remap(d, -4, -1.2)); // draw back (anticipation)
+    if (d <= 0) return 1 - EASE.in(remap(d, -1.2, 0));               // SLAM (accelerating into the coat)
+    return 0.3 * Math.sin(Math.PI * remap(d, 0, 5)) * (1 - remap(d, 0, 5) * 0.4); // rebound
+  };
+  const away = (coat, x, y, z, k) => limbPoint(coat, x, y + 0.35 * k, z + 0.55 * k); // drawn back toward Brody (+z local = out of the closet) and up
+  function armTargets(t) {
+    const C = coats;
+    // RIGHT arm
+    let R;
+    const pr = [[3, C.brody, [0.5, -1.9, 0.45]], [21, C.brody, [0.35, -2.5, 0.45]], [31, C.milo, [0.25, -1.7, 0.42]]];
+    for (const [f, c, p] of pr) { const k = patK(t, f); if (k !== null) R = away(c, ...p, k); }
+    if (!R) {
+      if (t < F(18)) R = away(C.brody, 0.5, -1.9, 0.45, 0.3);
+      else if (t < F(26)) R = away(C.brody, 0.35, -2.5, 0.45, 0.3).lerp(away(C.milo, 0.25, -1.7, 0.42, 0.6), EASE.inOut(remap(t, F(24), F(26))));
+      else if (t < F(41)) R = away(C.milo, 0.25, -1.7, 0.42, 0.3);
+      else if (t <= F(POCKET)) { // draw back (f43-f45), then DIVE into the pocket ON f48
+        const back = away(C.brown, 0.3, -2.75, 0.2, 0.9), pocket = limbPoint(C.brown, 0.3, -2.75, 0.2);
+        const from = away(C.milo, 0.25, -1.7, 0.42, 0.3);
+        R = t < F(45) ? from.lerp(back, EASE.inOut(remap(t, F(41), F(45)))) : back.lerp(pocket, EASE.in(remap(t, F(45), F(POCKET))));
+      } else if (t < F(BOING) - 0.3 / fps) { // rummaging, then dead still f57-f60
+        R = limbPoint(C.brown, 0.3, -2.75, 0.2);
+        if (t < F(57)) R.add(tremble(t, 12, 5).multiplyScalar(0.06 * Math.sin(Math.PI * remap(t, F(POCKET), F(57)))));
+      } else R = null; // the pop (below)
+    }
+    // LEFT arm
+    let Lt;
+    const pl = [[13, C.brody, [-0.2, -2.9, 0.5]], [39, C.milo, [0.0, -2.7, 0.45]]];
+    for (const [f, c, p] of pl) { const k = patK(t, f); if (k !== null) Lt = away(c, ...p, k); }
+    if (!Lt) {
+      if (t < F(24)) Lt = away(C.brody, -0.2, -2.9, 0.5, t < F(8) ? 0 : 0.25);
+      else if (t < F(33)) Lt = away(C.brody, -0.2, -2.9, 0.5, 0.25).lerp(away(C.milo, 0.0, -2.7, 0.45, 0.5), EASE.inOut(remap(t, F(24), F(33))));
+      else if (t < F(BOING) - 0.3 / fps) Lt = limbPoint(C.milo, 0.6, -3.2, 0.45); // on the parka's hem: shoving it, then holding it aside
+      else Lt = null;
+    }
+    return { R, L: Lt };
+  }
+
+  const head = new THREE.Vector3();
+  const popAt = (t) => (t < F(BOING) - 0.3 / fps ? 0 : 1);
+  function poseBrody(t) {
+    // root + yaw (sidesteps)
+    const k1 = EASE.inOut(remap(t, ...STEP1)), k2 = EASE.inOut(remap(t, ...STEP2));
+    const p = ROOTS[0].p.clone().lerp(ROOTS[1].p, k1).lerp(ROOTS[2].p, k2);
+    const yaw = lerp(lerp(ROOTS[0].yaw, ROOTS[1].yaw, k1), ROOTS[2].yaw, k2);
+    // lean: frisking 0.1 -> 0.08, diving in 0.12 -> peeking 0.17, POP -0.12 (springs to -0.05)
+    let lean = lerp(0.1, 0.08, k1);
+    lean = lerp(lean, 0.12, EASE.inOut(remap(t, F(44), F(POCKET)))); lean = lerp(lean, 0.14, EASE.inOut(remap(t, F(POCKET), F(56))));
+    const pop = popAt(t), d = t - (F(BOING) - 0.3 / fps);
+    const spring = pop ? Math.exp(-d / 0.12) * Math.cos(2 * Math.PI * 4.5 * d) : 0;
+    if (pop) lean = -0.01 - 0.05 * spring;
+    // head: grinning back at Milo, the turn to the coats (f14-f50, sine ease + 3 deg overshoot), the pop round to Milo
+    const ht = remap(t, F(14), F(50));
+    const hk = (1 - Math.cos(Math.PI * ht)) / 2 + 0.05 * Math.sin(Math.PI * clamp01((t - F(44)) / 0.3)) * (t > F(44) ? 1 : 0);
+    let hy = lerp(1.35, 0.3, hk), hx = lerp(-0.1, 0.25, hk), hz = lerp(0.06, 0, hk);
+    if (pop) { hy = 0.95 - 0.12 * spring; hx = -0.12 + 0.06 * spring; hz = 0.08 * spring; }
+    // pat bobs: the head nods a hair on each pat (ON the frame)
+    for (const f of PATS) hx += ring(t, F(f), { amp: 0.04, freq: 6, decay: 0.08 });
+    brody.position.copy(p); brody.rotation.y = Math.PI / 2 + yaw;
+    br.body.position.set(0, 0, 0);
+    br.body.rotation.set(lean, 0, 0);
+    br.head.rotation.set(hx, hy, hz);
+    const still = t >= F(57) && t < F(BOING) - 0.3 / fps; // the dead-still comic hold
+    if (animated && !still) breath(brody, still ? 0 : t, { amt: 0.8, rate: 3.2, seed: 1.3 });
+    brody.updateMatrixWorld(true);
+    // feet: planted soles stay pinned; the hips drop so both reach the boards
+    const fL = footAt(t, S0.L, stepsL, 0.32), fR = footAt(t, S0.R, stepsR, 0.32);
+    for (let i = 0; i < 2; i++) {
+      const eL = plantLeg(br.legL, fL, LEG), eR = plantLeg(br.legR, fR, LEG);
+      const liftL = fL.y > 0.01, liftR = fR.y > 0.01;
+      const ex = Math.max(liftL ? -1 : eL, liftR ? -1 : eR, 0);
+      br.body.position.y -= ex * 0.9; brody.updateMatrixWorld(true);
+    }
+    plantLeg(br.legL, fL, LEG); plantLeg(br.legR, fR, LEG);
+    // arms
+    const tg = armTargets(t);
+    if (pop) { // the boing: both empty hands fly out in a "nothing!" spread IN THE PICTURE PLANE (his left arm back =
+      // screen right, his right arm forward = screen left), never toward the lens and never across his face; springing
+      const fw = V(Math.cos(yaw), 0, -Math.sin(yaw)); // his front (screen left)
+      const s = 1 + 0.12 * spring;
+      tg.R = shoulder(br.armR).addScaledVector(fw, 1.6 * s).add(V(0, 0.95 + 0.25 * spring, 0));
+      tg.L = shoulder(br.armL).addScaledVector(fw, -1.35 * s).add(V(0, 0.95 + 0.25 * spring, 0));
+      aimLimb(br.armR, tg.R, 0); aimLimb(br.armL, tg.L, 0);
+    } else {
+      // (the left forearm rolls its flat face off Milo's beam during the shove, so it does not flare white)
+      aimLimb(br.armR, tg.R, -0.3); aimLimb(br.armL, tg.L, lerp(0.3, -0.5, EASE.inOut(remap(t, F(37), F(41)))));
+    }
+    brody.updateMatrixWorld(true);
+    br.head.getWorldPosition(head);
+  }
 
   // ---------------------------------------------------------------- light: Milo's flashlight from behind the lens
-  const phonePos = arr(params.phone, V(-1.5, 3.4, -9.6)); // Milo, kneeling at the hinge end of the hallway, off frame left
-  const phone = phoneAt(scene, phonePos, aim, { intensity: 1.2 });
-  const fl = flashlightRig(scene, phone, { target: aim, intensity: P(params, 'flash', late ? 40 : 28), angle: 0.4, penumbra: 0.85, spill: 0.3, cone: true, coneOpts: { radius: 0.45, strength: 0.05, length: 1.4 } });
+  const aimAt = (t) => { // the puffer -> the parka -> the brown coat's pocket
+    const a = limbPoint(coats.brody, 0, -1.8, 0.3), b = limbPoint(coats.milo, 0, -1.9, 0.3), c = limbPoint(coats.brown, 0, -2.4, 0.2);
+    return a.lerp(b, EASE.inOut(remap(t, F(23), F(30)))).lerp(c, EASE.inOut(remap(t, F(41), F(49))));
+  };
+  coatState(tStill); poseBrody(tStill);
+  const phonePos = V(-1.5, 3.4, -9.6); // Milo, kneeling at the hinge end of the hallway, off frame left
+  const phone = phoneAt(scene, phonePos, aimAt(tStill), { intensity: 1.2 });
+  const fl = flashlightRig(scene, phone, { target: aimAt(tStill), intensity: 28, angle: 0.4, penumbra: 0.85, spill: 0.3, cone: true, coneOpts: { radius: 0.45, strength: 0.05, length: 1.4 } });
   phone.visible = false; // in Milo's hand, off frame
-  nightFill(scene, { fillPos: V(-1.0, 6.5, -2.0), fillAt: head, fill: P(params, 'fill', 1.4), rimPos: V(-1.2, 8.4, -12.6), rimAt: head, rim: P(params, 'rim', 12) });
-  const bounce = new THREE.RectAreaLight(0xb8c8ee, P(params, 'bounce', 2.5), 1.6, 2.6); bounce.position.set(4.3, 4.8, -8.4); bounce.lookAt(head); scene.add(bounce);
+  nightFill(scene, { fillPos: V(-1.0, 6.5, -2.0), fillAt: head.clone(), fill: P_(params, 'fill', 1.4), rimPos: V(-1.2, 8.4, -12.6), rimAt: head.clone(), rim: P_(params, 'rim', 12) });
+  const bounce = new THREE.RectAreaLight(0xb8c8ee, P_(params, 'bounce', 2.5), 1.6, 2.6); bounce.position.set(4.3, 4.8, -8.4); bounce.lookAt(head); scene.add(bounce);
   finishSet(scene, env);
   litBrass(ud.peephole, poolEnv(renderer, { dir: [-1, -0.15, 0] }), 1.0);
 
   const camera = new THREE.PerspectiveCamera(params.fov ?? FOV, W / H, params.near ?? NEAR, 150);
-  camera.position.copy(arr(params.cam, CAM)); camera.lookAt(arr(params.look, LOOK)); camera.updateMatrixWorld(true);
-  const mupd = beamMotes(scene, camera, fl.ledPos.clone(), aim, { n: 80, box: [[-1.0, 4.6], [2.6, 5.6], [-10.0, -5.0]], angle: 0.45, size: [0.006, 0.016], opacity: 0.55 });
+  camera.position.copy(CAM); camera.lookAt(LOOK); camera.updateMatrixWorld(true);
+  const mupd = beamMotes(scene, camera, fl.ledPos.clone(), aimAt(0), { n: 80, box: [[-1.0, 4.6], [2.6, 5.6], [-10.0, -5.0]], angle: 0.45, size: [0.006, 0.016], opacity: 0.55 });
   function setState(tt) {
-    fl.update();
+    coatState(tt);
+    poseBrody(tt);
+    const a = aimAt(tt).add(tremble(tt, 21, 7).multiplyScalar(0.02)); // Milo's hand trembles a little
+    // his left forearm swings through the beam's core during the shove (f41-f47) and would flare white: the beam is
+    // eased down there (his arm shades it), a smooth bump, 55% at f44
+    const dip = Math.sin(Math.PI * remap(tt, F(40), F(48))) ** 2;
+    fl.spot.intensity = (params.spotK ?? 1) * 28 * (1 - 0.55 * dip);
+    fl.update(a);
+    bounce.lookAt(head);
     mupd(10.03 + tt);
     if (live && live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(head);
   }
   let live = null;
-  setState(t);
-  report(params, camera, W, H, { head, shL: limbPoint(br.armL, 0, 0, 0), shR: limbPoint(br.armR, 0, 0, 0), handL: handPos(br.armL), handR: handPos(br.armR), tgtL, tgtR, knobTrim: V(3.41, 4.5, -7.1), hingeTrim: V(3.41, 4.5, -10.1), feet: brody.position.clone(), brownPocket: limbPoint(coats.brown, 0.3, -2.75, 0.2), brownHem: limbPoint(coats.brown, 0, -3.9, 0.2), gapL: V(handPos(br.armL).distanceTo(tgtL), 0, 0), gapR: V(handPos(br.armR).distanceTo(tgtR), 0, 0) });
+  setState(tStill);
+  report(params, camera, W, H, { head, handL: handPos(br.armL), handR: handPos(br.armR), feet: brody.position.clone(), soleL: handPos(br.legL, 0), soleR: handPos(br.legR, 0) });
   const dbg = debugCamera(scene, params, W, H, head, camera);
   if (dbg) return { scene, camera: dbg, post: { grain: 0, vignette: 0 } };
-  live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(head), aperture: 0.0008, maxblur: 0.008 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.9 } });
+  live = liveBake(renderer, scene, camera, W, H, { fps, bokeh: { focus: camera.position.distanceTo(head), aperture: 0.0008, maxblur: 0.008 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.9 } });
+  const MB = [...PATS.map((f) => [f - 3, f + 2, 4]), [23, 30, 3], [40, 49, 4], [60, 63, 8], [64, 68, 4]];
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.25,
-    update() { live.frame(t, setState, 1); },
+    update(t) {
+      const tt = animated ? t : tStill;
+      if (params.report && animated) { setState(tt); report(params, camera, W, H, { head, handL: handPos(br.armL), handR: handPos(br.armR), soleL: handPos(br.legL, 0), soleR: handPos(br.legR, 0) }); }
+      live.frame(tt, setState, params.mb ?? (animated ? subframes(tt, MB, fps, 2) : 1));
+    },
   };
 }
+function P_(p, k, d) { return p[k] ?? d; }
