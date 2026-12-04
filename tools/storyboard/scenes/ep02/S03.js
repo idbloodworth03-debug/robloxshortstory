@@ -52,7 +52,7 @@
 //   f26 0.870  beam-drift ('Just'): the beam drifts across the hems: from the gap to the parka (1.25), across to the
 //              puffer (1.645), each leg eased (Milo's hand trembles a little throughout).
 //   f49 1.645  beam-climb (end of 'coats.'): Milo's arm lifts, the beam climbs the back wall from the puffer's hem past
-//              the coats; the camera tilts up with it (1.645-2.60, eased).
+//              the coats; the camera tilts up with it (1.645-2.60, eased; fix pass: smoothstep, half the old peak speed).
 //   f64 2.133  beam-lands (B04 starts): the beam arrives on the brass ON this frame with a 3% overshoot (settleTo),
 //              settled by 2.283 (B04 0.15); the brass flares with Part 1's glint look (warm core + halo, sized to
 //              Part 1's on-screen glint: ~33 px core, ~130 px halo) peaking on f64 and gone by ~2.45; the hot core
@@ -199,7 +199,10 @@ export default async function ({ W, H, params, renderer }) {
   let kt = 0;
   function poseCamera(T, dur) {
     const k = params.push ?? EASE.inOut(remap(T, 0, dur));
-    kt = EASE.inOut(remap(T, EV.climb, 2.6));
+    // fix pass (step 4 look review): in the animation the tilt eases with smoothstep (peak ~14 px/frame) instead of the
+    // cubic in-out (peak ~28 px/frame, and it seemed to start 4 frames late); same window 1.645-2.60, near-identical at
+    // the beam's landing (f64: 0.517 vs 0.520). Stills keep the cubic (their kt is 0 or 1 either way).
+    kt = (seg ? EASE.smooth : EASE.inOut)(remap(T, EV.climb, 2.6));
     camera.position.copy(camS).lerp(camE, k);
     camera.lookAt(lookS.clone().lerp(lookE, params.tilt ?? kt));
     camera.updateMatrixWorld(true);

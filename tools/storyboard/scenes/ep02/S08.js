@@ -46,10 +46,14 @@
 //   0.75-1.40 the arm comes down to his thigh; the SHRUG rises 0.88-1.083 (apex f33 on 'power': both shoulders up 0.12,
 //            head tilt 0.09 rad) and settles by 1.45. 2 sub-frames 0.5-1.45.
 //   0.8-3.95 the line: both breathe (3.02 s cycle, zero at f5 and f141), Milo looks at his propped phone.
-//   3.95-4.25 Brody's left hand drops to his shorts pocket; his dead phone is in it from f126 (4.20), screen out.
+//   3.45-3.93 (fix pass) Brody's left hand goes to his shorts pocket; his dead phone is in it from f118 (3.933), half
+//            hidden by his thigh.
 //   3.95-4.70 Milo's head turns from his propped phone to Brody's phone (lands f141).
-//   4.40-4.70 phone-up (f132): the left hand brings the phone up beside his head, screen to the lens, a 5% overshoot at
-//            4.62 settling ON f141 (4.70) = the approved S08-b12 still (B12 0.3). 3 sub-frames.
+//   4.00-4.70 (fix pass) phone-up: from f120 (after the narrator's 'sunrise.') a 0.12 s anticipation dip deeper into
+//            the pocket, then the left hand brings the phone out and up beside his head, easing out, screen to the lens, a
+//            2.5% overshoot at 4.63 settling ON f141 (4.70) = the approved S08-b12 still (B12 0.3). 3 sub-frames on the
+//            dip, 8 on the fast rise (4.15-4.50), 4 on the landing.
+//   0.52-0.86 (fix pass) Brody's head comes back round from the switch over 10 frames (was ~6).
 //   4.70-4.95 sag (f145 'dead'): shoulders and head drop, the torso slumps forward 0.07 rad (mostly down by f145).
 //   5.45-6.05 he perks back up through 'I was tracking my' (the phone rises with him) to the B12 pose: dead still from
 //            f185 (no breath) through the punch-in (f186) and the womp (f202) to the cut (the comic look holds).
@@ -143,11 +147,17 @@ const T = { click1: 5, click2: 15, b12: 141, punch: 186 };         // frames
 const ANCHOR = T.click1 / 30, RATE = (T.b12 - T.click1) / 30 / 1.5; // breathing: zero at f5 and f141 (3.02 s cycle)
 const UP = [[0, 0.35, 7], [0.1, 1, 0], [0.75, 1, 0], [1.4, 0, 0]];  // right arm: 0 = rest on the thigh, 1 = up at the switch
 const DY = [[0, 0.14, 0], [0.12, 0.14, 0], [0.1667, 0, 0], [0.40, 0, 0], [0.4333, -0.05, 0], [0.5, 0.14, 0]]; // the hand's press (world y)
-const LOOKSW = [[0, 0.6, 6], [0.13, 1, 0], [0.55, 1, 0], [0.83, -0.03, 0], [1.0, 0, 0]];                     // Brody's head: 1 = at the switch
-const POCKET = [[3.95, 0, 0], [4.25, 1, 0]], OFFER = [[4.4, 0, 0], [4.62, 1.05, 0], [4.7, 1, 0]];
+const LOOKSW = [[0, 0.6, 6], [0.13, 1, 0], [0.52, 1, 0], [0.86, -0.03, 0], [1.0, 0, 0]];                     // Brody's head: 1 = at the switch (fix pass: the return eased over 10 frames)
+// fix pass (step 4 reviews, B12's cause and effect): the hand goes to the shorts pocket earlier (3.45-3.93, under the
+// narrator's line) and the dead phone is in it, half hidden by the thigh, from L118; the lift starts at L120 (4.00, after
+// 'sunrise.' ends 38.717) with a 0.12 s anticipation dip (deeper into the pocket), then rises and eases out over ~0.58 s
+// (peak ~3.5/s, half the old snap) into the approved S08-b12 pose ON L141 (4.70) with a 2.5% overshoot; 8 sub-frames on
+// the fast part (no ghost copies).
+const POCKET = [[3.45, 0, 0], [3.9333, 1, 0]], OFFER = [[4.0, 0, 0], [4.12, -0.05, 0], [4.42, 0.78, 2.6], [4.63, 1.025, 0], [4.7, 1, 0]];
 const MILOTURN = [[3.95, 0, 0], [4.7, 1, 0]];
 const SAG = [[4.7, 0, 0], [4.8233, 0.85, 3.2], [4.95, 1, 0], [5.45, 1, 0], [6.05, 0, 0]];
-const PHONE_FROM = 126;                                             // the dead phone is in his hand from this frame (4.20)
+const PHONE_FROM = 118;                                             // the dead phone is in his hand (in the pocket) from this frame (3.933)
+const OFFER_FROM = 4.0;                                             // the lift (with its anticipation dip) starts here (L120)
 
 async function animate({ W, H, params, renderer }) {
   const s = setupState('S08', { beat: 'B11', t: 0.15 });
@@ -218,13 +228,13 @@ async function animate({ W, H, params, renderer }) {
     if (kUp > 1e-4) brodyFlick(brody, kUp, { at: SWITCH.clone().add(V(...FLICK)).add(V(0, hermite(DY, tt), 0)) });
     // left arm: rest -> pocket -> offer
     const kP = hermite(POCKET, tt), kO = hermite(OFFER, tt);
-    if (kO > 0) br.armL.quaternion.copy(qPocket).slerp(qOffer, kO); else br.armL.quaternion.copy(B0.qL).slerp(qPocket, kP);
+    if (tt >= OFFER_FROM) br.armL.quaternion.copy(qPocket).slerp(qOffer, kO); else br.armL.quaternion.copy(B0.qL).slerp(qPocket, kP);
     brody.updateMatrixWorld(true);
     // the dead phone rides the left hand (pocket pose -> the still's offer placement)
     held.phone.visible = fr >= PHONE_FROM;
     if (held.phone.visible) {
       br.armL.getWorldQuaternion(armQ);
-      const k = clamp01(kO), off = offPocket.clone().lerp(offOffer, kO);
+      const k = clamp01(kO), off = offPocket.clone().lerp(offOffer, k);
       held.phone.position.copy(handPos(br.armL)).add(off.applyQuaternion(armQ));
       held.phone.quaternion.copy(armQ).multiply(tmpQ.copy(qPhonePocket).slerp(qPhoneOffer, k));
       held.phone.updateMatrixWorld(true);
@@ -237,10 +247,14 @@ async function animate({ W, H, params, renderer }) {
     milo.updateMatrixWorld(true);
     // ---- the switch: up before click-1, down from f5, up from f15 (frame-exact; all sub-frames agree)
     sw.setToggle(fr < T.click1 || fr >= T.click2);
+    // fix pass (sync review nice): mid-turn (f126-f140) Milo's head side faced the cold rim and blew out; the rim dips
+    // to 50% over the turn (sine, 0 at f124 and f141, so both stills keep the full rim)
+    const rd = tt > 4.1333 && tt < 4.7 ? Math.sin(Math.PI * (tt - 4.1333) / (4.7 - 4.1333)) : 0;
+    rim.intensity = RIM * (1 - 0.5 * rd);
     motes(tt);
   };
   const job = shotBake(renderer, scene, camera, W, H, { focus, aperture: 0.0005, exposure: 1.25 });
-  const SUBS = [[0, 0.2, 3], [0.38, 0.55, 2], [0.5, 1.45, 2], [3.95, 4.3, 2], [4.38, 4.72, 3], [4.7, 5.0, 2], [5.45, 6.05, 2]];
+  const SUBS = [[0, 0.2, 3], [0.38, 0.55, 2], [0.5, 1.45, 2], [3.4, 3.98, 2], [3.98, 4.15, 3], [4.15, 4.5, 8], [4.5, 4.72, 4], [4.72, 5.0, 2], [5.45, 6.05, 2]];
   job.update = (t) => job.live.frame(t, setState, params.sub ?? subFrames(t, SUBS));
   return job;
 }

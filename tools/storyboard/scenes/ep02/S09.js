@@ -23,6 +23,12 @@
 // MOTION PLAN (step 4, as built; edit/timeline.json segment S09 wins: 106 frames = 3.533 s from 41.933 s; beat t =
 //   local + 0.013; local t = frame / 30). Camera LOCKED OFF. A time-lapse, so Brody moves fast (and blurred), the
 //   room does not. Milo, the propped phone, its beam and the plain bedroom door never change; motes drift.
+//   FIX PASS (step 4 look review): the blended moves below are replaced by a STEP-PRINTED time-lapse (key poses held
+//            3-4 frames, hard changes, no blends, no motion blur): f0-3 seated on the hall floor, f4-7 standing,
+//            f8-11 striding, f12-15 mid-hall (f15 = the S09 still), f16-19 nearer the couch, f20-23 at its end,
+//            f24-26 half-way down on it, f27-29 nearly down, f30 lying (the flop; S09-end's pose), the asleep decal
+//            on f49, f52 = S09-end; then the slow sleeping breath. The focus steps with the poses.
+//   (as first built, kept for reference:)
 //   f0-f4    (race-start f0 is the edit's clock / battery) Brody, sitting on the hall floor under the switch as in S08,
 //            gets up (sitting -> standing, turning toward the living room). 3 sub-frames.
 //   f4-f19   he walks out of the hall, right of Milo's line, curving toward the couch's left end: stride phase tied to
@@ -131,6 +137,10 @@ async function animate({ W, H, params, renderer }) {
   const couch = apt.userData.couch;
   brodyAsleepPose(brody, { couch, faceTo: camera.position, sit: 0.7, face: false });
   const P_SIT = snapPose(brody);
+  brodyAsleepPose(brody, { couch, faceTo: camera.position, sit: 0.35, face: false });
+  const P_HALF = snapPose(brody);                                    // (fix pass) the flop's steps: half-way down ...
+  brodyAsleepPose(brody, { couch, faceTo: camera.position, sit: 0.15, face: false });
+  const P_LOW = snapPose(brody);                                     // ... and nearly down (P_SIT, sat up at the arm, looms at the lens: unused)
   brodyAsleepPose(brody, { couch, faceTo: camera.position, face: false });
   const P_LIE = snapPose(brody);
   const s0 = atDistance(0);
@@ -150,30 +160,35 @@ async function animate({ W, H, params, renderer }) {
     const phase = Math.cos(Math.PI * (sd - S_STILL) / (2 * LEG * Math.sin(stride))) * (1 - clamp01((tt - 0.55) / (HOP[0] - 0.55)));
     walkPose(brody, a.p, a.yaw, { phase, stride });
   };
+  // fix pass (step 4 look review, option b): a STEP-PRINTED time-lapse. Brody's key poses are held 3-4 frames each
+  // with hard pose changes and no blends (the blended stand-up, hop and flop read as glitches): seated on the hall
+  // floor, standing, a stride, mid-hall (= the S09 still, held f12-f15), nearer the couch, at the couch's end, half-way
+  // down on it, nearly down, then lying (f30, the flop) = the S09-end pose; the asleep decal on f49. (Sat up at the
+  // couch's arm, his head looms at the lens, so that step is skipped.)
+  // [first frame, pose, focus time] (the focus steps with the poses: the hall until he reaches the couch, then his head)
   let P_WEND = null;
+  const STEPS = [[0, 'floor', 0], [4, 'up', 0.14], [8, 0.32, 0.32], [12, 0.5, 0.5], [16, 0.575, 0.575], [20, 'wend', 0.62], [24, 'half', 0.8], [27, 'low', 0.9], [F.flop, 'lie', 1.0]];
+  const stepAt = (fr) => { let i = 0; while (i + 1 < STEPS.length && fr >= STEPS[i + 1][0]) i++; return STEPS[i]; };
   const setState = (tt) => {
     const fr = frameOf(tt);
-    if (tt < STAND[1]) blendPose(brody, P_FLOOR, P_UP, EASE.inOut(remap(tt, STAND[0], STAND[1])));
-    else if (tt < HOP[0]) walkAt(tt);
-    else if (tt < FALL[0]) {
-      if (!P_WEND) { walkAt(HOP[0]); P_WEND = snapPose(brody); }
-      const e = EASE.inOut(remap(tt, HOP[0], HOP[1]));
-      blendPose(brody, P_WEND, P_SIT, e);
-      brody.position.y += 0.3 * Math.sin(Math.PI * e);                 // the hop up onto the seat
-    } else {
-      const e = EASE.in(remap(tt, FALL[0], FALL[1]));                    // he drops back, fastest as he lands
-      blendPose(brody, P_SIT, P_LIE, e);
-      const d = tt - (F.flop - 0.35) / 30;                               // the cushion's bounce after the landing
-      if (d > 0) { brody.position.y -= 0.06 * Math.exp(-d / 0.12) * Math.cos(2 * Math.PI * 3.2 * d); br.head.rotation.x += 0.03 * Math.exp(-d / 0.12) * Math.sin(2 * Math.PI * 3.2 * d); }
-      if (tt > F.flop / 30) breatheUpper(brody, tt, { amt: 0.6 * clamp01((tt - 1.3) / 0.4), rate: 3.0, anchor: F.end / 30, axis: 'z', nod: 0.004 });
+    const [, key, tf] = stepAt(fr);
+    if (key === 'floor') setPose(brody, P_FLOOR);
+    else if (key === 'up') setPose(brody, P_UP);
+    else if (typeof key === 'number') walkAt(key);
+    else if (key === 'wend') { if (!P_WEND) { walkAt(HOP[0]); P_WEND = snapPose(brody); } setPose(brody, P_WEND); }
+    else if (key === 'sit') setPose(brody, P_SIT);
+    else if (key === 'half') setPose(brody, P_HALF);
+    else if (key === 'low') setPose(brody, P_LOW);
+    else {
+      setPose(brody, P_LIE);
+      breatheUpper(brody, tt, { amt: 0.6 * clamp01((tt - 1.3) / 0.4), rate: 3.0, anchor: F.end / 30, axis: 'z', nod: 0.004 });
     }
     brody.updateMatrixWorld(true);
     setFace(brody, fr >= F.asleep ? BRODY_ASLEEP : FACE_VARIANTS.brody);
-    if (job.live.bokehPass) job.live.bokehPass.uniforms.focus.value = lerp(fHall, fLie, EASE.inOut(remap(tt, 0.55, 1.0)));
+    if (job.live.bokehPass) job.live.bokehPass.uniforms.focus.value = lerp(fHall, fLie, EASE.inOut(remap(tf, 0.55, 1.0)));
     motes(tt);
   };
   const job = shotBake(renderer, scene, camera, W, H, { focus: V(-2.6, 3, -4), aperture: 0.0003, exposure: 1.25 });
-  const SUBS = [[0, 0.45, 3], [0.45, 0.6, 2], [0.6, 1.05, 3], [1.05, 1.35, 2]];
-  job.update = (t) => job.live.frame(t, setState, params.sub ?? subFrames(t, SUBS));
+  job.update = (t) => job.live.frame(t, setState, params.sub ?? 1); // step-printed: every frame a crisp held pose (no blur)
   return job;
 }

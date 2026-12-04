@@ -51,6 +51,10 @@
 //            hold, only the push and the breath move.
 //   f275     knock-1: the leaf jolts (doorKnock: full on the frame, a short rattle, gone by ~f281; 3 sub-frames f275-f278)
 //            and the new peephole is on the door from this frame. He sleeps on.
+//   (fix pass) the knock jolt is KNOCK_AMP 7x S01's with a 0.1 s ring (it was invisible in this medium shot); the stir roll 0.15 rad
+//            and the hand shift 1.65x (they read at phone size); on knock 2 the head snaps away from the lens first
+//            (HEAD_AWAY 1.0 rad, f292-f296, ease-out) and the rise starts 2 frames later (f294), so the grin never lifts
+//            into view facing the lens; f310 (S11-b18) and f323 (S11-end) are unchanged.
 //   f292     knock-2: the leaf jolts; his decal swaps to awake ON f292 (whole decal, one frame); the breath stops.
 //   f292-f310 the sit-up: the torso rises about the hips first with a startle (fast start), the swing round to the
 //            door (2.35 rad about the hips) follows from f293 (his back clears the backrest: checked with oriented
@@ -86,8 +90,11 @@ const SWING = 2.35;                         // B18: the sit-up swings him about 
 const LEAN = -0.2;                          // B18: sat up, leaning a little forward toward the door (alert)
 const SCOOT = 0;                            // (spare) a shuffle along the seat as he comes up
 const DOOR_LOOK = BEDROOM_KNOB.clone().lerp(PEEPHOLE_BEDROOM, 0.5); // B18: his head on the knocking door
-const STIR_ROLL = 0.08, STIR_SIGN = -1;    // B15 'at': the head rolls toward the lens and back (animation)
-const HAND_SHIFT = [-0.1, -0.18];          // B15: the left hand's shift on the seat (armL rotation x, z; animation)
+const STIR_ROLL = 0.15, STIR_SIGN = -1;    // B15 'at': the head rolls toward the lens and back (animation; fix pass: 0.08 -> 0.15, it reads at phone size)
+const HAND_SHIFT = [-0.16, -0.3];          // B15: the left hand's shift on the seat (armL rotation x, z; animation; fix pass: 1.65x, it reads)
+const HEAD_AWAY = 1.0;                     // B18 knock 2 (fix pass): the head snaps away from the lens (+yaw) before he rises
+const KNOCK_AMP = 7;                       // fix pass: the bedroom door's knock jolt in this medium shot (1 = S01's XCU value,
+                                           // which moved the leaf ~0 px here; 7: the leaf, knob and peephole jump ~6-8 px at 1080x1920)
 const BREATH_RAD = 0.007;                   // the sleeper's breath: the torso about the hips (animation)
 const TAGS = { '': ['B15', 0], b16: ['B16', 0.9], b18: ['B18', 1.35], end: ['B18', 1.8] };
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: 'medium from behind the couch in the dark: Brody asleep, the black hall mouth, the bedroom door a dim shape on its left (locked off, slow push-in)' };
@@ -125,7 +132,7 @@ export default async function ({ W, H, params, renderer }) {
     brodyAsleepPose(brody, { couch: apt.userData.couch, faceTo: camera.position, lazyArm, sit, roll: params.roll ?? ROLL, face, ...(a ? { incline } : {}) });
     brody.position.z += params.bz ?? BZ; brody.updateMatrixWorld(true); // (review fix) a little off the backrest: a cushion strip shows between them
     if (a) { // asleep life (all 0 on the approved stills' frames)
-      r.head.rotation.y += STIR_SIGN * (params.stirRoll ?? STIR_ROLL) * a.stir;
+      r.head.rotation.y += STIR_SIGN * (params.stirRoll ?? STIR_ROLL) * a.stir + (params.headAway ?? HEAD_AWAY) * (a.away || 0);
       r.head.rotation.x += 0.02 * a.stir;
       r.armL.rotation.x += HAND_SHIFT[0] * a.handShift; r.armL.rotation.z += HAND_SHIFT[1] * a.handShift;
       brody.updateMatrixWorld(true);
@@ -183,9 +190,9 @@ export default async function ({ W, H, params, renderer }) {
     const m = s11Motion(T);
     camera.position.copy(cam0).lerp(look, (params.push ?? PUSH) * takeU(m.beat, m.bt)); camera.lookAt(look); camera.updateMatrixWorld(true);
     door.peephole.visible = m.peephole;
-    door.knock((params.knockAmp ?? 1) * m.knock);
+    door.knock((params.knockAmp ?? KNOCK_AMP) * m.knock);
     poseBrody({ lazyArm: invInOut(m.lazy), sit: m.sitting ? Math.max(1e-6, m.rise) : 0, face: m.awake ? 'awake' : 'asleep',
-      k: { rise: m.rise, swing: m.swing, arms: m.arms, head: m.head }, a: { stir: m.stir, handShift: m.handShift, breath: m.breath } });
+      k: { rise: m.rise, swing: m.swing, arms: m.arms, head: m.head }, a: { stir: m.stir, handShift: m.handShift, breath: m.breath, away: m.away } });
     r.head.getWorldPosition(bh);
     if (job.live.bokehPass) job.live.bokehPass.uniforms.focus.value = camera.position.distanceTo(bh);
   }

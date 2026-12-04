@@ -10,7 +10,7 @@
  "rendered_frames": 2019,
  "freeze_focus": [
   0.463,
-  0.3333
+  0.0859
  ],
  "circle_xy": [
   429,
@@ -37,17 +37,17 @@
    "t": 69.7,
    "frame": 2091,
    "to_frame": 2232,
-   "zoom": 1.2,
+   "zoom": 1.045,
    "ease_out_frames": 8,
    "fix_px": [
     500,
-    640
+    165
    ],
    "circle_after_punch_px": [
-    415,
-    122
+    426,
+    210
    ],
-   "note": "edit only: C5; freeze_focus/circle_xy measured on the approved still S12-end.png: re-measure on the rendered S12 last frame. Known conflict: the circle after the punch crosses the y 160 safe line."
+   "note": "edit only: C5; freeze_focus/circle_xy measured on the rendered S12 last frame (f55 = S12-end.png). Step 4 fix pass: 104.5% (not C5's 120%) about (500, 165), the most this framing allows with the circle (r 46 + 3 px stroke) at y >= 160 and the knob centre at y <= 700; 120% needs a re-framed S12 (creator's call)."
   }
  ],
  "how": "Build edit/timeline.json for Part 2 (story v2, \"Your Own Voice\"): the picture cut list every later step renders from\n(one rendered clip per segment, plus the edit-made black and freeze), every cut with its episode time and frame, and\nevery SYNC EVENT, i.e. each moment where picture and sound must land together (knocks, door jolts, blinks, the latch,\nthe beam landing, the switch clicks, the phone dying, the knob...).\n\n    python3 series/dont-open-the-door/ep02/src/timeline.py\n\nInputs (never hand-edit the outputs; re-run this after any of them changes):\n  ../audio/timing.json        the measured beat starts/ends (step 2, story_version 2) and the runtime (74.40 s)\n  ../beats.json               each beat's shots (src/build.py from src/data.py) and the freeze flag\n  ../audio/word_times.json    measured word starts/ends per line (episode seconds)\n  ../storyboard/frames.json   'beat_sheet': per beat, the approved stills on screen and each one's span in the beat\n                              ('black_to' = the picture holds full black until then); 'frames': each still's beat + t\n\nSegments: every appearance of a setup is one segment (a setup used more than once gets ids S01a, S01b, ...; its scene\nmodule receives params.seg 'a'/'b'/'c' and params.segment = the id). Continuous takes across beats are ONE segment\n(S01a B01-B02, S05 B05-B06, S08 B11-B12, S11 B15-B18). kind: 'clip' (rendered by tools/storyboard/animate.js via\ntools/storyboard/render_timeline.py into render/clips/<ID>.mp4), 'black' (B14's full black, made in the edit) or\n'freeze' (B20: the S12 clip's LAST frame held, made in the edit). Edit-made segments carry frozen: true, so\nrender_timeline.py skips them; their frames still count. Frame math (frame-exact, no gaps, no overlaps, asserted):\n  frame0 = round(start*30), frame1 = round(end*30), frames = frame1 - frame0; local time of frame i = i/30, measured\n  from the segment's FIRST FRAME (frame0/30, which can sit up to half a frame off the beat time 'start').\nEach segment lists 'beats': the beat-local time of its local 0 ('beat_t0': beat_t = local + beat_t0) for every beat it\ncovers, so a module that times itself in beat seconds (v2State(beat, t)) can convert.\n\nCuts: an in-beat cut comes from the beat_sheet span, except where CUT_RULES moves it off a spoken word (asserted: no cut\nframe lands inside a measured word; a cut 'on' a word sits on the last frame boundary at or before its onset, so the\npicture leads the word by < 1 frame). The beat_sheet must agree with the result within half a frame (asserted), so the\nstoryboard docs match this file.\n\nEvents: (id, anchor, picture, sound). Anchors: (beat, seconds) = beat start + seconds, snapped to its frame (t is\nthat frame's time, so the sound lands on the picture's frame); (beat, 'word') = that word's\nmeasured onset; (beat, 'word', +s) = onset + s; (beat, 'word', 'end', +s) = the word's measured end + s; ('@', SEG, n)\n= frame n of segment SEG. Word-anchored events follow the voice track automatically. A picture text starting with\n'(edit only)' is an overlay, punch-in, black or freeze made in the edit: nobody animates it (edit_only: true). The\nsound step places its effects at the SAME event times, so picture and sound stay in sync by construction. 'plan' notes\nwhere a scene module's MOTION PLAN timed the moment differently: this file (the locked script + measured audio) wins.",
@@ -1167,7 +1167,7 @@
     "local_frame": 55,
     "frame": 2090
    },
-   "note": "the last frame of the S12 clip held to the end, made in the edit (red flash, 120% punch-in about freeze_focus, the circle at circle_xy, the end card)",
+   "note": "the last frame of the S12 clip held to the end, made in the edit (red flash, 104.5% punch-in about freeze_focus, the circle at circle_xy, the end card)",
    "start": 69.7,
    "end": 74.4,
    "frame0": 2091,
@@ -1190,7 +1190,7 @@
      "t": 69.7,
      "frame": 2091,
      "edit_only": true,
-     "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 120% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
+     "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 104.5% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
      "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it"
     },
     {
@@ -2364,7 +2364,7 @@
    "beat_local": 0.0,
    "anchor": "B20 +0.00 s",
    "edit_only": true,
-   "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 120% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
+   "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 104.5% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
    "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it"
   },
   {

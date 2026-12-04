@@ -59,6 +59,7 @@ try {
   const out = document.createElement('canvas'); out.width = W; out.height = H;
   const g = out.getContext('2d', { willReadFrequently: true });
   const post = Object.assign({ grain: 0.05, vignette: 0.5 }, job.post || {});
+  const segSeed = params.segment ? [...String(params.segment)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261) : 0;
   const vig = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) / 2);
   vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, `rgba(0,0,0,${post.vignette})`);
 
@@ -82,7 +83,9 @@ try {
       const img = g.getImageData(0, 0, W, H), d = img.data;
       // 32-bit LCG in exact integer maths (Math.imul). The old `(s * 1103515245 + 12345) & 0x7fffffff` overflowed
       // double precision, so the sequence fell into short cycles: frame 31 repeated every 247 px (visible stripes).
-      let s = (1234567 + frame * 7919) >>> 0;
+      // seeded per segment too (VIDEO_RULES B2): two clips never share a grain pattern frame for frame. Callers without
+      // params.segment keep the old seed (segSeed 0), so their output is unchanged.
+      let s = (1234567 + frame * 7919 + segSeed) >>> 0;
       const amp = 255 * post.grain;
       for (let i = 0; i < d.length; i += 4) {
         s = (Math.imul(s, 1664525) + 1013904223) >>> 0;

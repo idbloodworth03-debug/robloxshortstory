@@ -60,16 +60,18 @@ REFERENCE_ONLY = {'S10-end.png'}
 # midpoint of Brody's head and his held dead phone, as S08.js tag 'punch' (punchIn). Measured by registering the
 # approved S08-punch.png against S08-b12.png (the crop is x 78, y 74, 900x1600).
 NUGGETS_ZOOM, NUGGETS_FIX = 1.2, (468, 444)
-# The freeze (B20, VIDEO_RULES C5): the 120% punch-in eases out over 8 frames about FREEZE_FOCUS (fractions of the S12
-# clip's last frame; that point stays put), centred on the action as S12.js plans it: Brody's wristband hand closed on
-# the knob. The red circle (r 46 px, 6 px stroke) goes around the TELL, the new brass peephole: CIRCLE_XY in pixels of
-# the unpunched frame (it tracks the punch). Measured on the approved still S12-end.png (peephole brass (429, 208),
-# knob (526-545, 659), the hand block x ~380-545, y ~530-735); RE-MEASURE both on the rendered S12 clip's last frame.
-# Known conflict (report): after the 120% punch about the hand the peephole sits at y ~122, so the circle (y ~76-168)
-# crosses the y 160 safe line; with this framing no fixed point keeps both the circle inside y >= 160 and the knob
-# above y 700 at 120% (only a punch of ~107% or less does). The edit (step 5) decides.
-FREEZE_ZOOM, FREEZE_EASE_FRAMES = 1.2, 8
-FREEZE_FOCUS = (round(500 / 1080, 4), round(640 / 1920, 4))
+# The freeze (B20, VIDEO_RULES C5): the punch-in eases out over 8 frames about FREEZE_FOCUS (fractions of the S12
+# clip's last frame; that point stays put). The red circle (r 46 px, 6 px stroke) goes around the TELL, the new brass
+# peephole: CIRCLE_XY in pixels of the unpunched frame (it tracks the punch). Measured on the RENDERED S12 clip's last
+# frame (f55, = S12-end.png): peephole brass (429, 208), knob ball centre (548, 676), hand block x ~300-540, y ~455-735.
+# Step 4 fix pass (both reviews' must-fix): C5's 120% cannot work on this approved framing. The peephole and the knob
+# are 468 px apart, so keeping the circle's OUTER edge (r 46 + half the 6 px stroke = 49) at y >= 160 (F1, the top
+# UI band) and the knob centre at y <= 700 (C5: the action above the card) allows at most (700 - 209) / 468 = 1.049x.
+# Chosen: 1.045x about (500, 165): the circle lands at ~(426, 210) (outer edge y ~161) and the knob at ~(550, 699).
+# (The review's 1.05x about (500, 220) leaves the stroke's outer edge at y ~158.) Keeping 120% would need a ~12%
+# wider, re-pitched S12 (it changes the approved S12/S12-end: the creator's call, not taken here).
+FREEZE_ZOOM, FREEZE_EASE_FRAMES = 1.045, 8
+FREEZE_FOCUS = (round(500 / 1080, 4), round(165 / 1920, 4))
 CIRCLE_XY = (429, 208)
 
 EVENTS = [
@@ -325,7 +327,7 @@ EVENTS = [
     # ---------------------------------------------------------------- B20 (the freeze)
     ('freeze', ('B20', 0.0),
      f"(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 "
-     f"frames, then an 18% red tint + vignette; the {round(FREEZE_ZOOM * 100)}% punch-in eased out over "
+     f"frames, then an 18% red tint + vignette; the {FREEZE_ZOOM * 100:g}% punch-in eased out over "
      f"{FREEZE_EASE_FRAMES} frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) "
      "tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
      'the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it'),
@@ -468,7 +470,7 @@ def main():
                    'source': {'segment': src['id'], 'clip': src['clip'], 'local_frame': src['frames'] - 1,
                               'frame': src['frame1'] - 1},
                    'note': f"the last frame of the {src['id']} clip held to the end, made in the edit (red flash, "
-                           f"{round(FREEZE_ZOOM * 100)}% punch-in about freeze_focus, the circle at circle_xy, the end card)"}
+                           f"{FREEZE_ZOOM * 100:g}% punch-in about freeze_focus, the circle at circle_xy, the end card)"}
         seg.update({'start': round(f0 / FPS, 4), 'end': round(f1 / FPS, 4), 'frame0': f0, 'frame1': f1, 'frames': f1 - f0,
                     'dur': round((f1 - f0) / FPS, 4)})
         # beat-local time at this segment's local 0, for every beat it covers
@@ -601,8 +603,10 @@ def main():
              'fix_px': [round(FREEZE_FOCUS[0] * SIZE[0]), round(FREEZE_FOCUS[1] * SIZE[1])],
              'circle_after_punch_px': [round(FREEZE_FOCUS[0] * SIZE[0] + FREEZE_ZOOM * (CIRCLE_XY[0] - FREEZE_FOCUS[0] * SIZE[0])),
                                        round(FREEZE_FOCUS[1] * SIZE[1] + FREEZE_ZOOM * (CIRCLE_XY[1] - FREEZE_FOCUS[1] * SIZE[1]))],
-             'note': 'edit only: C5; freeze_focus/circle_xy measured on the approved still S12-end.png: re-measure on the '
-                     'rendered S12 last frame. Known conflict: the circle after the punch crosses the y 160 safe line.'},
+             'note': 'edit only: C5; freeze_focus/circle_xy measured on the rendered S12 last frame (f55 = S12-end.png). '
+                     'Step 4 fix pass: 104.5% (not C5\'s 120%) about (500, 165), the most this framing allows with the '
+                     'circle (r 46 + 3 px stroke) at y >= 160 and the knob centre at y <= 700; 120% needs a re-framed S12 '
+                     '(creator\'s call).'},
         ],
         'how': __doc__.strip(),
         'segments': segs, 'cuts': cuts, 'events': events,

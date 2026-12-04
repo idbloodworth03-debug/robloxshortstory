@@ -48,7 +48,8 @@
 //            stopping there (no overshoot).
 //   f37-f52  the split wrist turns 0 -> 0.42 rad (sine in-out), knob-turned ON f52. 2 sub-frames.
 //   f52-f55  dead still, 1 sub-frame: f55 = S12-end = the FREEZE frame (no motion blur).
-//   The faint cold kick follows the hand (in both stills it sits on the hand). The hand's hidden corner sits in the
+//   The faint cold kick: two PINNED twins (S12.png's low hand, the freeze's hand) crossfaded f12-f26 (fix pass: it
+//   no longer slides with the hand). The hand's hidden corner sits in the
 //   door slab from ~f24 exactly as in the approved end pose (behind the hand from this lens; params.check prints it).
 // params (still mode): { tag: ''|'end', beat, t, turn, cam, look, fov, shift, fill, hemi, at, fillCam, band, kick, kickA,
 //   kickFrom, brass, gleam, knobS, peepS, bx, bz, yaw, grip, twist, sx, sy, sz, noteDebug, ap, exposure, report }
@@ -60,7 +61,7 @@ import { setupState, brodyHandOnKnob, peepholeGleam, PEEPHOLE_BEDROOM, BEDROOM_D
 const BEDROOM_DOOR_FACE_Z = BEDROOM_DOOR.faceZ;
 import { softBrassEnv, litMetal } from '../../lib/ep02v2-s0107.js';
 import { setV2, darkLook, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
-import { g4Segment, s12Motion, s12HandPath, subFramesS12, meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
+import { g4Segment, s12Motion, s12HandPath, subFramesS12, meshObbs, minGap, sineInOut, remap, F, G4_TIMES } from '../../lib/ep02v2-anim-g4.js';
 
 const CAM = V(0.2, 3.6, 0.56), LOOK = V(-5.6, 3.6, -3.8), FOV = 74; // level, at Brody's elbow height; SHIFT lifts the frame
 const SHIFT = 0.17;
@@ -143,21 +144,34 @@ export default async function ({ W, H, params, renderer }) {
   // reachTo put it for the grip (the same spot in both approved stills). The arm turns from S12.png's low aim to the
   // grip (slerp of the shoulder's rotation, twist included: the hand rises in an arc from below the knob and lands on
   // its hinge-side half ON f37), then the split wrist turns 0 -> 0.42 rad f37-f52 and holds; the faint cold kick
-  // follows the hand (as it sits on the hand in both stills). f52-f55 dead still: f55 = S12-end = the freeze.
+  // was on the hand in both stills: now two pinned twins crossfaded f12-f26 (fix pass). f52-f55 dead still: f55 = S12-end = the freeze.
   const inPeep = (o) => { for (let q = o; q; q = q.parent) if (q === door.peephole) return true; return false; };
   const doorObbs = params.check ? meshObbs(door.leaf, (o) => o !== door.knob && !inPeep(o)).map((b, i) => ({ ...b, name: `d${i}:${b.e.map((v) => v.toFixed(2)).join('x')}@z${b.c.z.toFixed(2)}` })) : null;
   const knobObbs = params.check ? meshObbs(door.knob) : null;
   if (params.check) { const sh = r.armR.getWorldPosition(V(0, 0, 0)), hL = handPos(r.armR); console.error('GEOM ' + JSON.stringify({ shoulder: sh.toArray().map((v) => +v.toFixed(3)), grip: grip.toArray().map((v) => +v.toFixed(3)), knob: knob.toArray().map((v) => +v.toFixed(3)), handLow: hL.toArray().map((v) => +v.toFixed(3)), R: +sh.distanceTo(hL).toFixed(3), doorFaceZ: BEDROOM_DOOR_FACE_Z, brody: brody.position.toArray().map((v) => +v.toFixed(3)), yaw: brody.rotation.y })); }
   const hW = V(0, 0, 0);
   const gripTwist = params.twist ?? TWIST, pathOpts = params.pre ? { pre: params.pre } : {};
-  function setState(T) {
+  function poseArm(T) {
     const m = s12Motion(T), p = s12HandPath(T, handLow, grip, pathOpts);
     aimLimb(r.armR, p.target, gripTwist * p.twistK); // f0: = S12.png's arm; from f37: exactly reachTo's grip
     r.wrist.rotation.set(0, -m.turn, 0);
     brody.updateMatrixWorld(true);
     hW.copy(handPos(r.armR));
-    kick.position.copy(params.kickFrom ? V(...params.kickFrom) : hW.clone().add(V(4.0, 3.0, 3.0))); kick.target.position.copy(hW);
-    kick.target.updateMatrixWorld(true);
+  }
+  // fix pass (step 4 reviews: the kick slid with the hand like a flashlight): the kick no longer follows the hand. Two
+  // PINNED twins: kick at S12.png's low hand (f0) and kickEnd at the freeze's hand on the knob (f55), crossfaded over 14
+  // frames mid-reach (C4: f12-f26), so f0 = S12.png and f55 = S12-end exactly, and no light moves.
+  const KICK_X = [12, 26];
+  const kick0 = kick.intensity;
+  poseArm(F(G4_TIMES.S12.frames - 1));
+  const kickEnd = kick.clone(); kickEnd.target = kick.target.clone(); scene.add(kickEnd, kickEnd.target);
+  kickEnd.position.copy(params.kickFrom ? V(...params.kickFrom) : hW.clone().add(V(4.0, 3.0, 3.0))); kickEnd.target.position.copy(hW); kickEnd.target.updateMatrixWorld(true);
+  poseArm(0);
+  kick.position.copy(params.kickFrom ? V(...params.kickFrom) : hW.clone().add(V(4.0, 3.0, 3.0))); kick.target.position.copy(hW); kick.target.updateMatrixWorld(true);
+  function setState(T) {
+    poseArm(T);
+    const x = sineInOut(remap(T, F(KICK_X[0]), F(KICK_X[1])));
+    kick.intensity = kick0 * (1 - x); kickEnd.intensity = kick0 * x;
   }
   job.update = (T) => {
     job.live.frame(T, setState, params.sub ?? subFramesS12(T));

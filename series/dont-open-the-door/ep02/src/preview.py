@@ -13,9 +13,10 @@ edit/timeline.json, plus the review sheets and the sync checks. Re-run it after 
    - kind 'black' (B14): true black, RGB 0, for the whole span;
    - kind 'freeze' (B20): the frame named by the segment's `source` (the S12 clip's last frame) held for its full length.
    timeline.json 'punch_ins' are applied, because they are part of the cut: punch-nuggets (S08: a snap to 120% about
-   fix_px on 'nuggets', held to the cut) and punch-freeze (100 -> 120% eased out over ease_out_frames about fix_px,
-   VIDEO_RULES C5). A punch scales the frame about fix_px, so that pixel stays put. Nothing else of the edit is here:
-   no captions, overlays, freeze flash/tint/circle, frame shakes, end card, sound effects or music (step 5).
+   fix_px on 'nuggets', held to the cut) and punch-freeze (100% -> the punch's zoom, eased out over ease_out_frames about
+   fix_px; VIDEO_RULES C5 asks 120%, the fix pass set 104.5% to keep the circle inside the safe zone). A punch
+   scales the frame about fix_px, so that pixel stays put. Nothing else of the edit is here: no captions, overlays,
+   freeze flash/tint/circle, frame shakes, end card, sound effects or music (step 5).
 2. Sound: audio/voice-track.wav (the locked voices) from t = 0, as AAC 48 kHz.
 3. Writes storyboard/anim/preview-v2-picture-voice.mp4 (1080x1920, 30 fps, yuv420p, H.264 crf --crf + AAC 192k) and
    storyboard/anim/preview-v2-540x960.mp4 (a smaller copy for showing in chat: crf --small-crf, capped under --small-mb).
@@ -571,7 +572,7 @@ def keyframes_sheet(tl, P, kept, keys, still_at, out):
             tag = ', '.join(ev.get(fi, [])) or ('first' if l == 0 else 'last' if l == s['frames'] - 1 else '')
             pu = punch_at(P, fi)
             if pu and abs(pu[0] - 1) > 1e-6:
-                tag = (tag + ' ' if tag else '') + f'[{pu[0] * 100:.0f}%]'
+                tag = (tag + ' ' if tag else '') + f'[{pu[0] * 100:.1f}%]'
             st = still_at.get(s['id'], {}).get(l)
             lines_in(d, (x, y + 4), [(f'f{fi}  {fi / FPS:.2f} s', YEL, True), (f'L{l}', GREY, False), (tag, WHITE, False),
                                      (f'= {st}' if st else '', (120, 220, 255), True)], TW, 19, 4)

@@ -31,6 +31,9 @@
 //   always     a slow calm breath (3.3 s cycle, 0 at 0.60 = the S07 still) and a faint hand tremor on the phone
 //              (+-0.006 units, ~7 Hz: the screen glow on his face trembles with it). 'Not me.' (0.17-0.86): dead still
 //              but for the breath.
+//   f0-f15     (fix pass, the S06 -> S07 eyeline) f0 = S06-end's look: head turned 0.72 rad toward Brody (screen left),
+//              pitch -0.088, eyes on him; on 'Not me.' he turns back to the wall (EASE.inOut f0-f15), the eyes leading by
+//              3 frames; f18 = the S07 still unchanged. 3 sub-frames f1-f14.
 //   f50-f52    one blink (3 frames, his locked blink decal), in 'that to', clear of every sync frame.
 //   f77        eyes-door ('door' 2.577): the eyes slide right toward the front door over 3 frames LANDING on f77
 //              (f75 30%, f76 75%, f77 100% of the S07-door look, decal 0.075); the head follows from f76, ~11 deg
@@ -43,7 +46,7 @@
 import * as THREE from 'three';
 import { report, aimLimb, handPos } from '../../lib/helpers-g4.js';
 import { liveBake } from '../../lib/anim-g4.js';
-import { segOf, hermite, poseClosetBoys, lookFace, tremor, frameOf, EASE, remap } from '../../lib/ep02v2-anim-g2.js';
+import { segOf, hermite, poseClosetBoys, lookFace, tremor, frameOf, EASE, remap, DECAL_PER_RAD } from '../../lib/ep02v2-anim-g2.js';
 import { nightFill } from '../../lib/ep02-open.js';
 import { v2State, matteHair } from '../../lib/ep02v2-set.js';
 import { setFace, FACE_VARIANTS } from '../../lib/figures.js';
@@ -124,6 +127,7 @@ export default async function ({ W, H, params, renderer }) {
   const EYES = (f) => (f < 75 ? 0 : f === 75 ? 0.3 : f === 76 ? 0.75 : f < 115 ? 1 : f === 115 ? 0.45 : 0);
   const YAW = [[2.5333, 0, 4.0], [2.9, 1.05, 0], [3.05, 1, 0], [3.8333, 1, 0], [4.3333, 0, 0]];
   const BLINK = [50, 51, 52];
+  const OPEN_YAW = -0.72, OPEN_PITCH = -0.22 * 0.4, OPEN_TURN = 0.5;   // S06-end's head (S06.js: yaw -0.72 k, pitch MILO_UP*(1-0.6k), k 1)
   const placePhone = (tt) => (milo, ph2) => {
     const g = grip0.clone().add(V(0, TREM * tremor(tt, 2, 7), TREM * tremor(tt, 5, 6.1)));
     aimLimb(mr.armR, g, ptw);
@@ -137,9 +141,14 @@ export default async function ({ W, H, params, renderer }) {
   const setState = (tt) => {
     if (!anim) return;
     const f = frameOf(tt);
-    const p = poseClosetBoys(boys, { t: tt, miloHead: [MILO_UP, DOOR.yaw * hermite(YAW, tt), 0], brodyHead: [0, 0.62, 0], brodyBody: 0.18,
+    // fix pass (step 4 sync review, the S06 -> S07 eyeline): f0 picks up S06-end's look (head turned 0.72 rad to Brody,
+    // screen left, pitch -0.088, eyes centred on him) and turns back to the wall on 'Not me.' over f0-f15 (EASE.inOut),
+    // the eyes leading by 3 frames (done by f12); from f15 on it is the plan above (f18 = the S07 still, exact).
+    const kBack = EASE.inOut(remap(tt, 0, OPEN_TURN)), kGaze = EASE.inOut(remap(tt, 0, OPEN_TURN - 0.1));
+    const hY = OPEN_YAW * (1 - kBack), gY = OPEN_YAW * (1 - kGaze);
+    const p = poseClosetBoys(boys, { t: tt, miloHead: [OPEN_PITCH + (MILO_UP - OPEN_PITCH) * kBack, hY + DOOR.yaw * hermite(YAW, tt), 0], brodyHead: [0, 0.62, 0], brodyBody: 0.18,
       breathMilo: { amt: 1, rate: 3.3, anchor: 0.6 }, phone: placePhone(tt) });
-    setFace(boys.milo, BLINK.includes(f) ? FACE_VARIANTS.miloBlink : lookFace(DOOR.look * EYES(f)));
+    setFace(boys.milo, BLINK.includes(f) ? FACE_VARIANTS.miloBlink : lookFace(DOOR.look * EYES(f) + (gY - hY) * DECAL_PER_RAD));
     // the screen's lights follow the phone (as built above)
     const sc = phone.localToWorld(V(0, 0, 0.04));
     glow.position.copy(sc).addScaledVector(n, params.glowD ?? 0.8);
@@ -151,7 +160,7 @@ export default async function ({ W, H, params, renderer }) {
     camera.near = near0 - d; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
     if (live.bokehPass) { live.bokehPass.uniforms.focus.value = camera.position.distanceTo(p.miloHeadPos) - 0.5; live.bokehPass.uniforms.nearClip.value = camera.near; }
   };
-  const subs = (tt) => ((tt > 2.52 && tt < 2.85) || (tt > 3.9 && tt < 4.25) ? 2 : 1);
+  const subs = (tt) => (tt > 0.02 && tt < 0.48 ? 3 : (tt > 2.52 && tt < 2.85) || (tt > 3.9 && tt < 4.25) ? 2 : 1);
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.6 }, exposure: params.exp ?? 1.2,
     update(tu) { if (anim) live.frame(tu, setState, subs(tu)); else live.frame(t, () => {}, 1); },

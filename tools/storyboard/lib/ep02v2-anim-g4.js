@@ -115,19 +115,25 @@ export function s11Motion(t) {
   // the hand-shift offset hands over to the lazy lift and is gone once the arm is down again
   o.handShift *= 1 - ramp(t, F(E.lazy - 0.7), F(E.lazy + 12), sineInOut);
   // B18 knocks: FULL on f275 / f292 (keyed 0.3 frame early, C4), the peephole on from f275 (exact frames)
-  o.knock = Math.min(1, doorKnock(t, F(E.knock1)) + doorKnock(t, F(E.knock2)));
+  // (fix pass: a slightly longer ring, decay 0.1 s, so the jolt reads over ~3 frames and settles in ~6; the module
+  // scales it by KNOCK_AMP for this medium shot)
+  o.knock = Math.min(1, doorKnock(t, F(E.knock1), { decay: 0.1 }) + doorKnock(t, F(E.knock2), { decay: 0.1 }));
   o.peephole = f >= E.knock1;
   // KNOCK 2 (f292): awake. The decal swaps ON f292 (whole decal, one frame, B4), breathing stops (a held breath), and
   // he comes up: the torso rises first with a startle (fast start: ~30% of the rise within 3 frames), then swings round
   // on his hips to the door once he is nearly upright (so his back never passes through the backrest), the head turning
   // to the door, the hands coming down onto the seat. All channels land on f310 (sat-up = S11-b18) and hold.
+  // Fix pass (step 4 reviews: the grin must not rise into view facing the lens): on the knock his head snaps AWAY from
+  // the lens first (o.away, ease-out, keyed 0.3 frame early, full by f295), and the torso's rise follows 2 frames later
+  // (f294 the first risen frame), so the face has turned away before it lifts; everything still lands on f310 (S11-b18).
   o.awake = f >= E.knock2;
-  const k0 = F(E.knock2 - 0.3), k1 = F(E.satUp);
-  o.rise = easeOutPow(remap(t, k0, k1), 2.0);
-  o.swing = ramp(t, F(E.knock2 + 1), k1, sineInOut);
-  o.head = ramp(t, F(E.knock2 + 0.7), F(E.satUp - 3), sineInOut);
+  const k0 = F(E.knock2 - 0.3), k1 = F(E.satUp), kr = F(E.knock2 + 1.7);
+  o.away = easeOutPow(remap(t, k0, F(E.knock2 + 3)), 2.4);
+  o.rise = easeOutPow(remap(t, kr, k1), 2.0);
+  o.swing = ramp(t, F(E.knock2 + 3), k1, sineInOut);
+  o.head = ramp(t, F(E.knock2 + 2), F(E.satUp - 3), sineInOut);
   o.arms = ramp(t, k0, F(E.satUp - 4), sineInOut);
-  o.sitting = t >= k0;
+  o.sitting = t >= kr;
   // the asleep breath, faded out as he comes up
   o.breath = sleepBreath(t) * (1 - o.rise);
   return o;

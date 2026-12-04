@@ -49,17 +49,26 @@
 //   f10    latch (0.333): the leaf kicks 1.6 deg ON this frame; the void box gives way to the real interior.
 //   f10-35 the swing: flingCurve (pulled, accelerating, over the first 30% of 0.333-1.2, then coasting and easing out)
 //          instead of the plan's EASE.inOut, so the yank reads; 102.8 deg on the last frame (103 at the cut).
-//   f10-18 glint fades (glintK), gone ON f18 (0.600).
+//   f10-18 glint fades (glintK), gone ON f18 (0.600). Fix pass: from the latch every glint part blends additively
+//          (depth-tested), the hard core and ring fade as glintK^4 (gone by f13) and only the soft halo fades on: no
+//          flat disc hangs over the moving leaf.
 //   f10-25 Brody walks it open: leans back on the yank, then sidesteps backward round the leaf's arc on a C1 Hermite
 //          root path (6 keys), his right hand kept on the knob each frame (2 reach iterations), the feet planted and
 //          stepping (footAt/plantLeg, alternating steps, the last two landing on the end pose's soles).
 //   f25.5  he lets go at the free edge (0.85) and spins to Milo; the right hand drops to the end rest in front of
 //          his belly over 0.16 s (in his own frame, so it turns with him).
-//   f26-33 the ta-da: the left arm comes up in front of him first (toward Milo and the lens), then swings out to the
-//          side at the open closet; apex ON f33 (1.100), a 5% overshoot settled by the last frame (= S02-end.png).
+//   f26-33 the ta-da (fix pass, C3: hands never cross a face decal): the left arm swings OUT TO HIS LEFT SIDE in his
+//          own frame (low, a little behind his front plane, so it stays at his side as he spins), then up to the ta-da;
+//          apex ON f33 (1.100), a 5% overshoot settled by the last frame (= S02-end.png). The hand stays >= ~180 px
+//          (1080 wide) from his face decal's centre on every frame (params.check prints it). From this lens the arm
+//          passes in front of the leaf's louvres (the OBB check reads it as an overlap up to 0.78 on f29-f31: behind
+//          the arm, not visible).
 //   Milo   lowers his reaching hand (0.4-0.9) and pushes the phone out at arm's length (0.5-1.0); the beam, spill,
 //          screen glow and rim kicks follow (the beam target eases to the end aim with the phone).
-//   blur   3 motion-blur sub-frames f11-f34, 1 on the freeze frames.
+//   blur   3 motion-blur sub-frames f11-f23 and f33-f34, 8 on the spin and ta-da f24-f32 (fix pass: no stepped
+//          ghost copies), 1 on the freeze frames.
+//   (fix pass, open) Brody's root still averages ~8 units/s over f26-f31: calming it needs the S02 -> S03 cut moved
+//          later (the creator's call, see the step-4 look review).
 //   check  params.check=1 logs a per-frame interpenetration table (OBB separating-axis gaps: Brody vs the leaf, vs
 //          Milo, the left wall, sole height); check=2 adds top-view footprints.
 //   Known contacts (all brief or out of view): the right hand sits on the knob through the leaf's face while he
@@ -70,7 +79,7 @@
 //   end), aim ([x,y,z] beam target at the end),
 //   report, exp }
 // params (animation, render_timeline.py): { segment: 'S02' } (+ keys, steps, rel, tEnd, kick, leafA, creep, yank,
-//   swing, retract, fwdV, sideFrom, gPre, gRise, gOver, gSettle, check)
+//   swing, retract, sideV, sideFrom, gPre, gRise, gOver, gSettle, sub, check)
 import * as THREE from 'three';
 import { makeMilo, makeBrody, pose, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { report, beamCone, nightBase, nightEnv, metalEnv, darkenCeiling, floors, softSpot, aimLimb, handPos, kneel, blankPhone, phoneGlow, phoneLed } from '../../lib/helpers-g4.js';
@@ -304,7 +313,7 @@ export default async function ({ W, H, params, renderer }) {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.6 }, exposure: params.exp ?? 1.28,
     update(tt) {
       if (!seg) { live.frame(t, () => {}, 1); return; } // still mode: the approved storyboard frame, unchanged
-      live.frame(tt, animState, subAt(tt, [[11, 34, 3]]));
+      live.frame(tt, animState, params.sub ?? subAt(tt, [[11, 23, 3], [24, 32, 8], [33, 34, 3]])); // fix pass: 8 on the spin + ta-da (no stepped ghosts)
     },
   };
 
@@ -347,6 +356,11 @@ export default async function ({ W, H, params, renderer }) {
     const restR = params.bRest ? V(...params.bRest) : V(0.55, -0.85, 0.55);
     const restRL = restR.clone().applyAxisAngle(Y, -BYAW); // the same rest, in his own frame (it turns with him)
     const TADA_V = params.taDa ? V(...params.taDa) : V(1.5, 1.1, 0.0);
+    // fix pass (step 4 look review, C3: hands never cross a face decal): the ta-da arm swings OUT TO HIS LEFT SIDE in his
+    // own frame (so it stays at his side while he spins), low and a little behind his front plane, then up to the end
+    // pose's ta-da (TADA_V at BYAW, unchanged): the hand never passes in front of his printed grin.
+    const TADA_L = TADA_V.clone().applyAxisAngle(Y, -BYAW);
+    const SIDE_L = params.sideV ? V(...params.sideV) : V(1.6, -0.45, -0.25);
     const rho0 = Math.PI / 2 + yaw;
     // root path [x, z, rotation.y]: from the freeze, a step back as he yanks the leaf toward himself, out of its arc
     // (the free edge passes in front of him), a turn to Milo and a backward shuffle down the hall into his end spot
@@ -412,8 +426,7 @@ export default async function ({ W, H, params, renderer }) {
       qA.copy(AL.armL);
       const gta = gesture(T, TADA_T, { pre: params.gPre ?? 0.06, rise: params.gRise ?? 0.24, antic: 0.05, over: params.gOver ?? 0.05, settle: params.gSettle ?? 0.065, ease: EASE.out }); // settled on the last frame (= S02-end)
       // the arm comes up in front of him first (toward Milo and the lens), then swings out to the side at the open closet
-      const FWD_V = params.fwdV ? V(...params.fwdV) : V(-0.25, 0.75, 1.55);
-      const aimV = FWD_V.clone().lerp(TADA_V, EASE.inOut(remap(T, params.sideFrom ?? 1.0, TADA_T)));
+      const aimV = SIDE_L.clone().lerp(TADA_L, EASE.inOut(remap(T, params.sideFrom ?? 0.93, TADA_T))).applyAxisAngle(Y, brody.rotation.y);
       aimLimb(br.armL, shL.clone().add(aimV), 0.4); qB.copy(br.armL.quaternion);
       br.armL.quaternion.slerpQuaternions(qA, qB, gta);
       if (gta <= 0) { // balance: a small swing out on the yank
@@ -467,7 +480,20 @@ export default async function ({ W, H, params, renderer }) {
       kickPos.copy(T <= LATCH ? kp0 : knobW).lerp(handPos(br.armL), EASE.inOut(remap(T, T_REL - 0.05, TADA_T)));
       handKick.position.copy(kickPos).add(V(-1.6, 1.6, 2.2)); handKick.target.position.copy(kickPos); handKick.target.updateMatrixWorld();
       bounce.intensity = (params.bounce ?? 2.4) * kOpen;
+      if (T >= LATCH - 0.3 / 30 && !glAdd) additiveGlint();
       gl.set(glintK * (1 + 0.12), camera);
+      if (glAdd) { // the hard-edged core and ring die fast (k^4: gone by f13); only the soft halo fades on to f18
+        const c3 = glintK ** 3;
+        gl.group.children[0].material.color.multiplyScalar(c3); gl.group.children[1].material.color.multiplyScalar(c3);
+      }
+    }
+    // fix pass (step 4 look review): glint()'s core disc and ring are opaque, so fading their colour drew a flat dark
+    // disc (f11-f17) hanging over the moving leaf. From the latch on, every glint part blends ADDITIVELY (it fades to
+    // nothing), depth-tested, no depth write. f0-f9 (= S02.png, glintK 1) keep the original materials.
+    let glAdd = false;
+    function additiveGlint() {
+      glAdd = true;
+      gl.group.traverse((o) => { if (o.isMesh) { o.material.blending = THREE.AdditiveBlending; o.material.transparent = true; o.material.depthWrite = false; o.material.depthTest = true; o.material.needsUpdate = true; } });
     }
 
     // ---------------------------------------------------------------- no-interpenetration check (params.check)
@@ -485,7 +511,13 @@ export default async function ({ W, H, params, renderer }) {
         const wallL = Math.min(...bro.map((b) => b.c.x - (b.e[0] * Math.abs(b.ax[0].x) + b.e[1] * Math.abs(b.ax[1].x) + b.e[2] * Math.abs(b.ax[2].x)))) - LAYOUT.hall.x0;
         const sole = Math.min(solePos(br.legL).y, solePos(br.legR).y);
         const ar = minGap(meshObbs(br.armR, undefined, partName), leaf);
-        if (s === 0 || a.gap < 0.02) rows.push([+(f + s).toFixed(2), +a.gap.toFixed(3), a.pair.join('|'), +m.gap.toFixed(2), +wallL.toFixed(2), +sole.toFixed(3), +(leafK(T) * 103).toFixed(1), +ar.gap.toFixed(3)]);
+        // face clearance (px at W x H): the left (ta-da) hand vs the face decal's centre, and how much the face is toward the lens
+        const px = (p) => { const q = p.clone().project(camera); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+        const fc = br.head.localToWorld(V(0, 0, 0.55)), hc = br.head.getWorldPosition(V(0, 0, 0));
+        const fwd = fc.clone().sub(hc).normalize(), toCam = camera.position.clone().sub(hc).normalize();
+        const hpx = px(handPos(br.armL)), fpx = px(fc);
+        const faceDist = Math.hypot(hpx[0] - fpx[0], hpx[1] - fpx[1]), facing = fwd.dot(toCam);
+        if (s === 0 || a.gap < 0.02) rows.push([+(f + s).toFixed(2), +a.gap.toFixed(3), a.pair.join('|'), +m.gap.toFixed(2), +wallL.toFixed(2), +sole.toFixed(3), +(leafK(T) * 103).toFixed(1), +ar.gap.toFixed(3), Math.round(faceDist), +facing.toFixed(2)]);
         if (s === 0 && params.check === 2) { // top-view footprints for a plot: OBB corners (x, z) of Brody, Milo, the leaf
           const fp = (list) => list.map((b) => { const pts = []; for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const sy of [-1, 1]) { const q = b.c.clone(); b.ax.forEach((ax, i) => q.addScaledVector(ax, [sx, sy, sz][i] * b.e[i])); pts.push([+q.x.toFixed(2), +q.z.toFixed(2), +q.y.toFixed(1)]); } return [b.name, pts]; });
           tops.push({ f, root: [+brody.position.x.toFixed(2), +brody.position.z.toFixed(2), +brody.rotation.y.toFixed(2)], bro: fp(bro), leaf: fp(meshObbs(ud.leaf, leafF)).map((x) => x[1]), milo: f % 6 === 0 ? fp(meshObbs(milo)).map((x) => x[1]) : null });

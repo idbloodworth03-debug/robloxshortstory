@@ -23,8 +23,9 @@
 //            a fast, shallow scared breath (1.5 s cycle).
 //            f2 (hands-rise, 0.067): both hands start up (a Hermite on the eased progress e: 0 at f2, 0.665 at f15 =
 //            the approved S13 still at B14 3.2 (k 0.5625), 1 at f29, still moving when they land). 2 sub-frames f2-f27.
-//            f18 ('mouth'): the decal swaps to scared (eyes wide) as the hands reach his chin (after the S13 still,
-//            which keeps the worried decal at k 0.56; the old plan's swap at k 0.5 would change that approved frame).
+//            f25 (fix pass, was f18 'mouth'): the decal swaps to scared (eyes wide) as the rising hands reach his mouth,
+//            so the mouth change hides behind them (after the S13 still, which keeps the worried decal at k 0.56; the
+//            old plan's swap at k 0.5 would change that approved frame).
 //            0.60-0.95: his head comes square to the lens (from the closet look) as the hands arrive.
 //            f29 (hands-clamp, 0.953 = 'shut'): CONTACT: the hands land over his mouth; the push carries his upper
 //            body and head back 0.035 rad (the 3-8% overshoot) settling by ~f38. 3 sub-frames f27-f33.
@@ -99,7 +100,7 @@ export default async function ({ W, H, params, renderer }) {
 // ============================================================================================ animation (step 4)
 // S13a (B14) and S13b (B19), from edit/timeline.json. Built once (the still mode's set-up), then each frame re-poses Milo
 // from his base pose: a pure function of local t (see MOTION PLAN).
-const A = { rise: 2, still: 15, face: 18, clamp: 29 };               // S13a frames
+const A = { rise: 2, still: 15, face: 25, clamp: 29 };               // S13a frames (fix pass: the scared swap f18 -> f25, under the rising hands)
 // e = the hands' eased progress (miloHandsOverMouth eases its k with EASE.inOut; we drive e directly and invert that
 // ease): moving from f2, 0.665 at f15 (= EASE.inOut(0.5625), the S13 still's remap(3.2, 2.75, 3.55)), and still
 // travelling when they land on f29 (the clamp: a slap over the mouth, stopped by the face).
