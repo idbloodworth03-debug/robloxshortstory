@@ -26,14 +26,20 @@
 //   1.0-1.7   the line; Brody lies still, eyes open (his printed grin), settling.
 //   ~1.7      'asleep': a hard cut to the same frame with his eyes-closed decal (BRODY_ASLEEP), held to 3.56 (0.85 s
 //             on Brody asleep after the line). Milo and the beam never change; motes drift.
+// Review fixes: Milo's hair is matte (matteHair: the fringe no longer reads as white goggles), and a little cold glow
+//   from the propped phone's screen lights his face (faceGlow 2.0), so his open eyes read. Not changed: the red hall
+//   jacket still rises behind his head (a tangent): it hangs a unit beyond him on the same wall, so shifting him along
+//   the hall barely moves it in frame; clearing it needs a re-blocked camera (a lower, longer-lens try put Brody over
+//   Milo and cut the bedroom door).
 // params (still mode): { tag: ''|'end', t, cam, look, fov, bpos [x, z], byaw, fill, fillPos, fillAt, bounce, beamK,
-//   ap, exposure, report }
+//   faceGlow, ap, exposure, report }
 import * as THREE from 'three';
 import { makeBrody } from '../../lib/figures.js';
-import { setupState, brodyAsleepPose, PEEPHOLE_BEDROOM } from '../../lib/ep02v2-set.js';
+import { setupState, brodyAsleepPose, PEEPHOLE_BEDROOM, matteHair } from '../../lib/ep02v2-set.js';
 import { setV2, propLook, propMotes, miloOnFloor, brodyWalk, lookAt, matteFace, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
 
 const CAM = V(-2.0, 7.0, 9.6), LOOK = V(-3.0, 0.5, -3.0), FOV = 80;
+const FACE_GLOW = 2.0; // review nice-fix: the phone screen's glow on his face
 const WALK = { pos: [-1.0, 0.6], yaw: -0.73 }; // B13 t 0.5: between the hall mouth and the couch, heading for its left end
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: 'time-lapse wide from the living room (locked off): the couch, the plain bedroom door, Milo deep in the hall' };
 
@@ -54,7 +60,10 @@ export default async function ({ W, H, params, renderer }) {
   if (end) brodyAsleepPose(brody, { couch: apt.userData.couch, faceTo: camera.position, face: 'asleep' });
   else { const p = params.bpos || WALK.pos; brodyWalk(brody, V(p[0], 0, p[1]), params.byaw ?? WALK.yaw, { phase: 1 }); }
   pl.finish();
-  matteFace(milo); matteFace(brody);
+  matteFace(milo); matteFace(brody); matteHair(milo); // review fix (hair highlights): his fringe stays black
+  { // review nice-fix: a little cold glow on his face from the propped phone's screen, so his open eyes read
+    const mh0 = milo.userData.rig.head.getWorldPosition(V(0, 0, 0));
+    const fg = new THREE.PointLight(0x9fc4ff, params.faceGlow ?? FACE_GLOW, 2.4, 2); fg.position.copy(mh0).lerp(pl.rig.phone.position, 0.3).add(V(0, -0.3, 0)); scene.add(fg); }
   const motes = propMotes(scene, camera, pl.rig, { H });
 
   const bh = brody.userData.rig.head.getWorldPosition(V(0, 0, 0)), mh = milo.userData.rig.head.getWorldPosition(V(0, 0, 0));

@@ -6,17 +6,21 @@
 // camera stands behind the wall and the near plane cuts through the wall, the coats and the closet's front wall, so
 // the frame starts at the closet's threshold). Both boys face the lens, kneeling in the doorway, lit by the beam's
 // spill off the closet's white walls; the dark hall and its coat-hook wall behind them.
+// Review fix: pulled back (FOV 58 -> 64) and panned a little toward Brody (look z -7.3 -> -7.0), and his RIGHT
+//   (wristband) hand rests on his thigh, forward and in, so the hand and the orange band are inside the frame (were cut
+//   by the left edge).
 // START (S06.png, local t 1.2, on 'Why are you in the wall?'): Brody (screen left, a step further back, head at
-//   x ~0.29, y ~0.40) turned to Milo, head and shoulders swung toward him, asking, the printed grin; his hands rest by
-//   his knees. Milo (screen right, nearer, head at x ~0.76, y ~0.43) faces the wall, his eyes on it (on the lens, a
-//   hair above it); his RIGHT arm out across his chest, the phone at chest height just under his chin, tilted up at
-//   the peephole: its flashlight LED a hot point under his mouth (y ~0.48), pointed past the lens.
+//   x ~0.36, y ~0.39) turned to Milo, head and shoulders swung toward him, asking, the printed grin; his right hand on
+//   his thigh (x ~0.14). Milo (screen right, nearer, head at x ~0.77, y ~0.42) faces the wall, his eyes on it (on the
+//   lens, a hair above it). Review fix: his RIGHT arm reaches down and forward toward the closet, the hand at belly
+//   height (y ~0.60), clear of his face, the phone tilted up at the peephole: its LED a hot point at his belly, pointed
+//   past the lens; the screen's spill lights his face from below. His hair is matte (matteHair): the fringe stays black.
 // END (S06-end.png, local t 2.35): Milo's head has turned slowly to Brody (~41 deg, his eyes on him, the locked
 //   face); Brody still turned to him. Nothing else has moved; the phone and the beam stay on the wall.
-// The caption band (y 1150-1270) holds only Brody's t-shirt and Milo's arm. The lower third is the dark hall floor.
+// The caption band (y 1150-1270) holds only the boys' laps and Milo's phone hand. The lower third is the dark hall floor.
 // LIGHT: ONE key, Milo's phone flashlight (its pool on the back wall behind the lens); the boys take its cold bounce
 //   off the white back wall and coats (a cold spot with fast falloff plus a soft area light, from the lens side, above), Milo's face also the
-//   phone screen's glow from below; Part 1's faint cold night fill from the living room on the hall behind them.
+//   phone screen's spill from below (a small cold point under his chin: the screen itself faces his lap); Part 1's faint cold night fill from the living room on the hall behind them.
 //   Ceiling lights OFF, fog 0.012.
 //
 // CHARACTER LOCKS (SERIES_BIBLE): BRODY: a young adult man as a tall, broad blocky toy figure. Pale peach skin. Bright
@@ -33,22 +37,26 @@
 //   1.20-2.20  Milo's head turns slowly to Brody (EASE.inOut, ~41 deg; his eyes lead by 0.15 s), then holds.
 //   2.20-2.35  dead still (the beat before B09's cut).
 // params (still mode): { tag: ''|'end', t, turn (0..1 Milo's head), brodyHead, brodyBody, brodyArm ('rest'|'thumb'),
-//   cam/look/fov/near/shift overrides, bounce, soft, fill, rim, hemi, flash, exp, report }
+//   cam/look/fov/near/shift overrides, grip (Milo's phone hand), brodyRest (Brody's right hand offset), chinGlow,
+//   bounce, soft, fill, rim, hemi, flash, exp, report }
 import * as THREE from 'three';
-import { report, handPos } from '../../lib/helpers-g4.js';
+import { report, handPos, aimLimb } from '../../lib/helpers-g4.js';
 import { liveBake, EASE, remap } from '../../lib/anim-g4.js';
 import { nightFill } from '../../lib/ep02-open.js';
-import { v2State, PEEPHOLE_CLOSET } from '../../lib/ep02v2-set.js';
+import { v2State, PEEPHOLE_CLOSET, matteHair } from '../../lib/ep02v2-set.js';
 import { nightSetV2, boysAtCloset } from '../../lib/ep02v2-s0107.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const DUR = 2.35, TURN = [1.2, 2.2];
 const CAM = V(11.0, 4.0, -7.3);             // behind the back wall (x 5.7), a hair above the kneeling heads, LEVEL
-const LOOK = V(1.2, 4.0, -7.3);             // straight out, between the two heads (level: the near plane stays vertical)
-const FOV = 58, NEAR = 7.7;                 // the near plane cuts at x 3.3: the wall, the coats and the closet's front
+const LOOK = V(1.2, 4.0, -7.0);             // straight out, between the two heads (level: the near plane stays vertical)
+const FOV = 64, NEAR = 7.7;                 // the near plane cuts at x 3.3: the wall, the coats and the closet's front
 const SHIFT = 0.15;                         // wall and trim are gone; a lens shift (view offset) drops the frame 15%
 const BRODY_HEAD = [0, 0.62, 0];            // turned to Milo (-z)
 const MILO_UP = -0.22;                      // Milo's eyes up on the wall (head tipped back)
+const MILO_GRIP = V(3.0, 1.55, -8.45);      // review fix: his phone arm down and forward toward the closet, the hand at
+                                            // belly height (was across his chest, the phone under his chin)
+const CHIN_GLOW = 1.2;                      // the screen's spill up onto his face from below
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: "Two-shot from the closet's back wall: Brody asks, Milo slowly turns his head to him (B08)" };
 
 export default async function ({ W, H, params, renderer }) {
@@ -66,7 +74,17 @@ export default async function ({ W, H, params, renderer }) {
   const boys = boysAtCloset(scene, {
     miloHead: [MILO_UP * (1 - 0.6 * k), -0.72 * k, 0], brodyHead: params.brodyHead ?? BRODY_HEAD, brodyBody: params.brodyBody ?? 0.18,
     brodyArm: params.brodyArm ?? 'rest', flash: params.flash ?? 1, spill: 0.3, angle: 0.18,
+    grip: params.grip ? V(...params.grip) : MILO_GRIP,
   });
+  { // review fix: Brody's RIGHT (wristband) hand rests on his thigh, forward and in, so hand and band are in frame
+    const br0 = boys.brody.userData.rig;
+    aimLimb(br0.armR, br0.armR.getWorldPosition(V(0, 0, 0)).add(params.brodyRest ? V(...params.brodyRest) : V(1.1, -1.05, -0.35)));
+    boys.brody.updateMatrixWorld(true);
+  }
+  matteHair(boys.milo); // review fix: hair roughness 0.45, low clearcoat: the beam no longer blows the fringe out to white
+  // the phone screen's cold spill up onto his face from below (the screen faces his lap; a small cheat so the glow reads)
+  const mh = boys.miloHeadPos;
+  const cg = new THREE.PointLight(0xa8c8ff, params.chinGlow ?? CHIN_GLOW, 1.8, 2); cg.position.copy(mh).add(V(0.75, -1.05, 0.05)); scene.add(cg);
   // the beam's pool on the white back wall and the coats, thrown back out at the boys (from the lens side, high); it
   // falls off fast (decay 2), so the hall behind them stays dark
   const bounce = new THREE.SpotLight(0xe4eaff, params.bounce ?? 36, 0, 0.95, 1.0, 2); bounce.position.set(4.9, 5.3, -8.1); bounce.target.position.set(1.0, 3.0, -7.0);

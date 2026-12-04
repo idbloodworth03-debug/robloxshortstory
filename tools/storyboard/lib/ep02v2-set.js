@@ -62,8 +62,12 @@
 //     update), screenGlow { rect, point }, bounce (the lit closet's spill back into the hallway: a RectAreaLight in the
 //     opening, facing the coat-hook wall), setOn(k) } (k 1 = on, 0 = dead: B14 at 0.3 s, one cut, no flicker).
 //   deadPhone({ scale = 1 }) -> Brody's phone: the plain black slab with a glossy black dead screen (userData.screen).
-//   BRODY_ASLEEP (also FACE_VARIANTS.brodyAsleep): his locked decal asleep: closed, curved eye lines where the
-//     half-lidded eyes sit, a small relaxed open mouth. Use setFace(brody, BRODY_ASLEEP).
+//   BRODY_ASLEEP (also FACE_VARIANTS.brodyAsleep): his locked decal asleep: the locked D-shaped grin unchanged, closed
+//     curved eye lines where the half-lidded eyes sit. Use setFace(brody, BRODY_ASLEEP).
+//   matteHair(milo, { roughness = 0.45, clearcoat = 0.1 }) -> this Milo's hair only (a per-instance material copy; Part 1
+//     and figures.js are untouched): the fringe tufts stop catching white speculars (no 'goggles' at phone size).
+//   sockAlbedo(fig, k = 0.55) -> this figure's white socks dimmed (a per-instance copy) so they never outshine the face
+//     in the dark.
 //   brodyAsleepPose(brody, { couch, hipX, incline = 0.3, roll = -0.2, faceTo, lazyArm = 0, sit = 0, face = true }) -> on his
 //     back on the couch seat, head on the folded throw on the left arm (toward the bedroom door), legs along the seat;
 //     faceTo (world point, e.g. the camera) turns the head toward it (limited); lazyArm 0..1 lifts the free (left)
@@ -88,7 +92,8 @@
 //   PEEPHOLE_CLOSET (5.7, 6.21, -8.45): on the back wall, exactly Part 1's glint height/z (glint at (3.588, 6.21, -8.45)
 //     between the slats). Coats (hooks on the rod, x 4.9 y 6.5): parka z -9.38, puffer z -7.6 (x-scale 0.9), the
 //     old brown wool coat on its back-wall hook (5.5, 6.85, -9.55): the sleeve gap z ~-8.6..-8.28 sits under it.
-//   Strip (Part 1's torn rule-eight scrap): closet floor (4.2, 0.012, -8.1), behind the shut leaf.
+//   Strip (Part 1's torn rule-eight scrap): on the closet's threshold, mid-opening (4.05, 0.012, -8.8), behind the shut
+//     leaf (it slid out under the door in Part 1 S17); clear of the near jamb casing from S02's lens, in the beam's pool.
 //   BEDROOM_DOOR: Milo's door, living room front wall left of the hall mouth: centre (-6.6, 0, -3.88), faces +z,
 //     slab x -8.1..-5.1, y 0.05..7.25. BEDROOM_KNOB (-5.45, 3.4, -3.68). PEEPHOLE_BEDROOM (-6.6, 6.21, -3.72).
 //   COUCH (0.5, 0, 3.2) facing -z; seat top 2.5, left arm (the throw) x -3.55..-2.65.
@@ -101,7 +106,7 @@ import { C, plastic, rbox, canvasTexture, shadowed } from './materials.js';
 import { makeApartment2, makePeephole, flashlightRig, CLOSET, OPEN_WIDE } from './ep02-set.js';
 import { aimLimb, handPos, sitOnFloor, blankPhone, phoneGlow, entryProps, metalEnv, slatGapY } from './helpers-g4.js';
 import { splitWrist, EASE, remap, clamp01, lerp } from './anim-g4.js';
-import { FACE_VARIANTS, setFace } from './figures.js';
+import { FACES, FACE_VARIANTS, setFace } from './figures.js';
 import { reachTo } from './ep02-open.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -116,7 +121,7 @@ export const COATS_V2 = {
   brody: { x: 4.9, y: 6.5, z: -7.6, rotY: -Math.PI / 2, sx: 0.9 },
   brown: { ...CLOSET.coats.brown, sx: 1 },
 };
-export const STRIP_V2 = { x: 4.2, z: -8.1, rotY: Math.PI / 2 + 0.3 };
+export const STRIP_V2 = { x: 4.05, z: -8.8, rotY: Math.PI / 2 + 0.3 }; // review fix: was (4.2, -8.1), hidden by the jamb casing in S02
 const BD_X = -6.6, BD_Z = L.room.z0 + 0.12;
 export const BEDROOM_DOOR = { pos: V(BD_X, 0, BD_Z), w: 3.0, h: 7.2, slabX: [BD_X - 1.5, BD_X + 1.5], faceZ: BD_Z + 0.11, panelZ: BD_Z + 0.16, hingeX: BD_X - 1.5 };
 export const BEDROOM_KNOB = V(BD_X + 1.15, 3.4, BD_Z + 0.2);       // (-5.45, 3.4, -3.68)
@@ -185,8 +190,8 @@ const PER = {
   B11: { ...PROP, clock: '3:03', note: 'Brody flicks the wall switch twice: nothing (power out)' },
   B12: { ...PROP, brodyPhone: 'deadHeld' },
   B13: { ...PROP, brody: 'toCouch', brodyEnd: 'asleep', note: "Brody walks to the couch (1.0 s) and flops; hard cut on 'asleep' to his eyes-closed decal. The bedroom door is PLAIN" },
-  B14: { ...DARK, light: 'flashlight', phoneOn: true, ambient: 'night', phoneDiesAt: 0.3, black: [0.3, 1.3], miloHands: 'comingUp',
-    note: "the propped phone dies at 0.3 s (one cut, no flicker), black; on 'So I keep my mouth shut.' S13: the hands come up" },
+  B14: { ...DARK, light: 'flashlight', phoneOn: true, ambient: 'night', phoneDiesAt: 0.3, black: [0.3, 2.71], miloHands: 'comingUp', handsUp: [2.75, 3.55],
+    note: "the propped phone dies at 0.3 s (one cut, no flicker), black under 'Now it can move.'; cut to S13 on 'So' (2.71 s): the hands rise 2.75-3.55 s and clamp by 'shut' (3.64 s)" },
   B15: { ...DARK, note: "Brody's voice from the closet's back wall; Brody stirs" },
   B16: { ...DARK, brodyLazyArm: true, note: 'asleep, eyes shut, he answers and lifts a lazy arm' },
   B17: { ...DARK },
@@ -248,6 +253,8 @@ export function setupState(sid, { beat = null, t = 0 } = {}) {
 let _paintTex = null;
 // 1024 px over 1.1 world units, centred on the peephole: splintered wood right around the brass head, a ring of chipped
 // paint (gray primer and bare wood showing), then crazing cracks in the off-white door paint out to r ~0.42.
+// Review fix (S01): shallower: paler raw wood in a thinner band, a softer shadow under the broken paint edge and a
+// tighter chip zone, so in the dark it reads as chipped paint and crazing, not a black crater.
 export function crackedPaintTexture() {
   if (_paintTex) return _paintTex;
   _paintTex = canvasTexture(1024, 1024, (g, w, h) => {
@@ -261,23 +268,23 @@ export function crackedPaintTexture() {
       g.closePath(); g.fillStyle = fill; g.fill();
     };
     // chipped paint: a ragged zone of gray primer, then bare wood nearer the hole (where the paint burst outward)
-    blob(0.255, 0.022, 'rgba(178,172,160,0.95)', 140, 7, 1.3);
+    blob(0.235, 0.02, 'rgba(184,178,166,0.95)', 140, 7, 1.3);
     for (let i = 0; i < 14; i++) { // flakes broken off further out (primer showing)
-      const a = rnd() * Math.PI * 2, r = 0.24 + rnd() * 0.07, s = 0.018 + rnd() * 0.03;
+      const a = rnd() * Math.PI * 2, r = 0.225 + rnd() * 0.065, s = 0.016 + rnd() * 0.026;
       g.save(); g.translate(...P(a, S * r)); g.rotate(a + rnd()); g.fillStyle = 'rgba(170,164,152,0.9)';
       g.beginPath(); g.moveTo(-S * s, 0); g.lineTo(-S * s * 0.2, -S * s * 0.6); g.lineTo(S * s, -S * s * 0.2); g.lineTo(S * s * 0.4, S * s * 0.5); g.closePath(); g.fill(); g.restore();
     }
-    blob(0.2, 0.02, 'rgba(122,86,54,1)', 120, 6, 0.4);                                     // bare wood
+    blob(0.183, 0.016, 'rgba(176,138,98,1)', 120, 6, 0.4);                                  // bare wood (pale raw wood)
     for (let i = 0; i < 70; i++) { // wood grain streaks (vertical, the door's grain)
       const x = cx + (rnd() - 0.5) * S * 0.42, y = cy + (rnd() - 0.5) * S * 0.42, l = S * (0.03 + rnd() * 0.08);
       if (Math.hypot(x - cx, y - cy) > S * 0.2) continue;
-      g.strokeStyle = `rgba(${rnd() < 0.5 ? '78,52,30' : '150,112,72'},0.55)`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); g.moveTo(x, y - l / 2); g.lineTo(x + (rnd() - 0.5) * 4, y + l / 2); g.stroke();
+      g.strokeStyle = `rgba(${rnd() < 0.5 ? '120,86,54' : '196,160,118'},0.4)`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); g.moveTo(x, y - l / 2); g.lineTo(x + (rnd() - 0.5) * 4, y + l / 2); g.stroke();
     }
     // splinters lifted around the hole (pale raw wood shards pointing outward)
     for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2 + rnd() * 0.3, r0 = S * 0.115, r1 = S * (0.15 + rnd() * 0.05);
+      const a = (i / 16) * Math.PI * 2 + rnd() * 0.3, r0 = S * 0.115, r1 = S * (0.145 + rnd() * 0.04);
       const [x0, y0] = P(a - 0.07, r0), [x1, y1] = P(a, r1), [x2, y2] = P(a + 0.07, r0);
-      g.fillStyle = rnd() < 0.5 ? 'rgba(196,160,112,0.95)' : 'rgba(92,62,36,0.95)';
+      g.fillStyle = rnd() < 0.5 ? 'rgba(206,172,126,0.95)' : 'rgba(150,112,76,0.95)';
       g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineTo(x2, y2); g.closePath(); g.fill();
     }
     // the dark gap where the wood split around the brass head
@@ -285,9 +292,9 @@ export function crackedPaintTexture() {
     rg.addColorStop(0, 'rgba(18,13,10,0.95)'); rg.addColorStop(1, 'rgba(30,22,16,0)'); g.fillStyle = rg;
     g.beginPath(); g.arc(cx, cy, S * 0.135, 0, Math.PI * 2); g.fill();
     // the paint's broken edge: a light lifted lip and a dark shadow line just outside the chipped zone
-    for (const [col, off, lw] of [['rgba(255,253,248,0.85)', -2, 3], ['rgba(70,60,50,0.75)', 2, 2.2]]) {
+    for (const [col, off, lw] of [['rgba(255,253,248,0.7)', -2, 2.4], ['rgba(70,60,50,0.4)', 2, 1.8]]) {
       g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
-      for (let i = 0; i <= 140; i++) { const a = (i / 140) * Math.PI * 2; const [x, y] = P(a, S * (0.255 + 0.022 * Math.sin(a * 7 + 1.3) + 0.013 * Math.sin(a * 11 + 2.6)) + off); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      for (let i = 0; i <= 140; i++) { const a = (i / 140) * Math.PI * 2; const [x, y] = P(a, S * (0.235 + 0.02 * Math.sin(a * 7 + 1.3) + 0.012 * Math.sin(a * 11 + 2.6)) + off); i ? g.lineTo(x, y) : g.moveTo(x, y); }
       g.stroke();
     }
     // crazing: cracks in the paint running out from the chipped ring, tapering and branching
@@ -300,7 +307,7 @@ export function crackedPaintTexture() {
       }
       lines.push({ pts, wd });
     };
-    for (let i = 0; i < 13; i++) { const a = (i / 13) * Math.PI * 2 + rnd() * 0.35; crack(...P(a, S * 0.25), a, S * (0.1 + rnd() * 0.16), 4.2, 2); }
+    for (let i = 0; i < 13; i++) { const a = (i / 13) * Math.PI * 2 + rnd() * 0.35; crack(...P(a, S * 0.23), a, S * (0.1 + rnd() * 0.16), 3.6, 2); }
     g.lineCap = 'round'; g.lineJoin = 'round';
     for (const [col, dx, extra] of [['rgba(255,253,247,0.6)', 1.6, 1.2], ['rgba(48,40,33,0.9)', 0, 0]]) {
       g.strokeStyle = col;
@@ -353,6 +360,18 @@ function wallSwitch() {
   const setToggle = (up = true) => { toggle.rotation.x = up ? -0.35 : 0.35; toggle.position.y = up ? 0.04 : -0.04; };
   setToggle(false); // the light was off already (power out)
   return { group: g, toggle, setToggle };
+}
+
+// Review fix (S10: 'the sneaker must read as a sneaker'): the set's black sneaker is a plain rounded box; give it a
+// white midsole, a dark collar opening at the heel and three pale laces, as children (they move with it). No marks.
+function sneakerDetail(s) {
+  if (s.userData.detailed) return s;
+  s.userData.detailed = true;
+  const sole = rbox(0.54, 0.1, 1.15, plastic(0xe9e7e1, { roughness: 0.6 }), 0.045); sole.position.set(0, -0.14, 0.0); s.add(sole);
+  const collar = rbox(0.32, 0.03, 0.34, plastic(0x050505, { roughness: 0.9 }), 0.012); collar.position.set(0, 0.168, -0.3); s.add(collar);
+  const heel = rbox(0.5, 0.08, 0.06, plastic(0x2b2b2b), 0.025); heel.position.set(0, 0.17, -0.5); s.add(heel);
+  for (const z of [0.0, 0.13, 0.26]) { const l = rbox(0.28, 0.025, 0.045, plastic(0xd8d6d0, { roughness: 0.7 }), 0.01); l.position.set(0, 0.176, z); s.add(l); }
+  return s;
 }
 
 // Milo's phone stood on its bottom edge with its back (LED, phone -z) toward `target`; the screen faces down toward
@@ -476,6 +495,7 @@ export function makeApartmentV2(beatOrState = 'B11', extra = {}) {
   const { shoes } = entryProps(apt);
   const sneaker = shoes.find((s) => Math.abs(s.position.x - 1.35) < 0.05) || null;
   const sneakerHome = sneaker ? { p: sneaker.position.clone(), r: sneaker.rotation.y, parent: sneaker.parent } : null;
+  if (sneaker) sneakerDetail(sneaker);
   const propPose = proppedPhonePose(PHONE_PROP.base, PHONE_PROP.target);
   // ---- the dynamic fields (one apartment can play a whole setup)
   function apply(stateOrBeat, t = 0) {
@@ -505,20 +525,41 @@ export function makeApartmentV2(beatOrState = 'B11', extra = {}) {
 }
 
 // ============================================================================================ faces + poses
-// Brody's locked decal, asleep: the closed eyes are soft downward-curved lines where his half-lidded eyes sit (same
-// centres, cy 0.42h, x +-0.09w), thick enough to read at phone size; a small relaxed open mouth instead of the grin.
+// Brody's locked decal, asleep: the LOCKED huge D-shaped grin exactly as FACES.brody draws it (same canvas path, size
+// and position: his printed grin never changes), and only the half-lidded eyes swapped for closed, downward-curved
+// lines at the same centres (cy 0.42h, x +-0.09w), thick enough to read at phone size.
 export function BRODY_ASLEEP(g, w, h) {
+  FACES.brody(g, w, h);
+  g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(0, 0, w, h * 0.55); g.restore(); // keep the grin only
   const cy = h * 0.42;
   g.strokeStyle = '#111'; g.lineCap = 'round'; g.lineWidth = h * 0.042;
   for (const s of [-1, 1]) {
     const x = w / 2 + s * w * 0.09, r = w * 0.043;
     g.beginPath(); g.arc(x, cy - r * 0.55, r, 0.16 * Math.PI, 0.84 * Math.PI); g.stroke();
   }
-  g.fillStyle = '#1a0d0d';
-  g.beginPath(); g.moveTo(w / 2 - w * 0.05, h * 0.69); g.quadraticCurveTo(w / 2, h * 0.665, w / 2 + w * 0.05, h * 0.69);
-  g.quadraticCurveTo(w / 2 + w * 0.045, h * 0.8, w / 2, h * 0.8); g.quadraticCurveTo(w / 2 - w * 0.045, h * 0.8, w / 2 - w * 0.05, h * 0.69); g.fill();
 }
 if (!FACE_VARIANTS.brodyAsleep) FACE_VARIANTS.brodyAsleep = BRODY_ASLEEP;
+
+// Per-instance material tweaks (copies: figures.js and Part 1 stay exactly as they were).
+export function matteHair(fig, { roughness = 0.45, clearcoat = 0.1 } = {}) {
+  const head = fig.userData.rig.head;
+  let m2 = null;
+  head.traverse((o) => {
+    if (!o.isMesh || o.name === 'FACE' || !o.material || !o.material.color || o.material.color.getHex() !== 0x141414) return;
+    if (!m2) { m2 = o.material.clone(); m2.roughness = roughness; m2.clearcoat = clearcoat; m2.clearcoatRoughness = 0.5; }
+    o.material = m2;
+  });
+  return fig;
+}
+export function sockAlbedo(fig, k = 0.55) {
+  let m2 = null;
+  fig.traverse((o) => {
+    if (!o.isMesh || !o.material || !o.material.color || o.material.color.getHex() !== 0xf2f2f2) return;
+    if (!m2) { m2 = o.material.clone(); m2.color.multiplyScalar(k); m2.roughness = Math.max(m2.roughness ?? 0.5, 0.85); if ('clearcoat' in m2) m2.clearcoat = 0; } // cloth: matte
+    o.material = m2;
+  });
+  return fig;
+}
 
 // Sitting on the hall floor with the back to the coat-hook wall (the hallway's left wall, x -3.6), facing +x (the
 // open closet). Legs straight out (toy sit). lean > 0 tips the torso back (keep it small: the head is against the wall).

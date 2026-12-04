@@ -14,7 +14,9 @@
 //     doors when the light outside died, B06) -> (3) Milo's bedroom door (it switched again in the dark, B18);
 //   - every v2 setup camera S01..S13 read from the shot modules' exported CAMERA {pos, target, fov (vertical, 9:16),
 //     label}: a wedge (apex = the lens, opening = the horizontal fov, pointing at the target), coloured by the light
-//     state of its beats; a hollow apex = the lens stands behind a wall the shot hides (B5 cheat). Labels are placed
+//     state of its beats; a hollow apex = the lens stands behind a wall the shot hides (B5 cheat). S05's pan (front door
+//     to the closet) is a curved arrow from its start wedge to the direction it ends on (MOVES below; a module's
+//     CAMERA.end wins). A wedge is shortened when another lens at a similar height stands inside it. Labels are placed
 //     automatically (no overlaps, leader lines when nudged).
 // Right side: two small elevation insets (second and third local renders): the open closet seen from the hall (the
 // peephole between the coats) and Milo's bedroom door seen from the living room (Brody at the knob, B19-B20), each with
@@ -56,12 +58,16 @@ const SHORT = {
   S01: 'XCU the bedroom-door peephole', S02: "Part 1's last frame: the closet swings open", S03: 'OTS Milo into the open closet, push-in',
   S04: 'XCU the closet peephole, coat sleeves', S05: 'down the hall, pans to the closet', S06: "two-shot from the closet's back wall",
   S07: "CU Milo from the closet's back wall", S08: 'floor-level two-shot, the propped phone', S09: 'time-lapse wide from the living room',
-  S10: 'XCU the propped phone (it dies)', S11: 'medium behind the couch in the dark', S12: "Brody's hand on the knob (freeze)",
+  S10: 'low past the propped phone (it dies)', S11: 'medium behind the couch in the dark', S12: "Brody's hand on the knob (freeze)",
   S13: 'medium Milo on the hall floor, hands up',
 };
 // Brody's spots outside the couch (2D marks): S08 sits him 0.5 further down the hall than FLOOR_SPOTS (its cheat);
 // at the bedroom door brodyHandOnKnob stands him at (knob.x - 1.4, knob.z + 2.0), as S12 uses it.
 const BRODY_FLOOR = { x: FLOOR_SPOTS.brody.x, z: FLOOR_SPOTS.brody.z - 0.5 };
+// A camera move big enough to change the plan: where it ENDS (a module's CAMERA.end wins when it exports one), drawn as a
+// curved arrow from the start wedge. S05 pans from the front door to the open closet (scenes/ep02/S05.js CAM1, LOOK1,
+// FOV1); the S03 push, the S01/S04 push-ins and the S11 dolly are small and are not drawn.
+const MOVES = { S05: { pos: [-3.2, 6.0, -7.6], target: [3.6, 4.2, -8.4], fov: 60, what: 'pan', to: 'the closet (B06)' } };
 const BRODY_DOOR = { x: BEDROOM_KNOB.x - 1.4, z: BEDROOM_KNOB.z + 2.0 };
 
 // where a lens stands (x, z on the plan): null = in a room a person could stand in; otherwise a short note
@@ -146,7 +152,7 @@ export default async function ({ W, H, params, renderer }) {
   for (const id of IDS) {
     try {
       const m = await import(`./${id}.js`);
-      if (m.CAMERA && m.CAMERA.pos && m.CAMERA.target) cams.push({ id, ...m.CAMERA });
+      if (m.CAMERA && m.CAMERA.pos && m.CAMERA.target) cams.push({ id, ...m.CAMERA, end: m.CAMERA.end || MOVES[id] || null });
       else missing.push(`${id} (no CAMERA export)`);
     } catch (e) { missing.push(`${id} (${String(e.message || e).slice(0, 60)})`); }
   }
@@ -315,7 +321,7 @@ function drawOverlay(g, w, h, D) {
   { const ph = P(PHONE_PROP.base.x, PHONE_PROP.base.z);
     line([ph, cp], { color: BEAM_C, width: 2, dash: [6, 6] });
     dot(ph, 6, '#0b0b0d', BEAM_C, 2.5);
-    callout('propped phone + its beam (B11-B14)', ph, [0, 92], { color: BEAM_C, font: 'bold 18px sans-serif', hgt: 27, align: 'center' }); }
+    callout('propped phone + its beam (B11-B14)', ph, [40, 150], { color: BEAM_C, font: 'bold 18px sans-serif', hgt: 27, align: 'center' }); }
 
   // ---- Milo's spot on the hall floor
   { const mp = P(D.milo.x, D.milo.z);
@@ -376,12 +382,18 @@ function drawOverlay(g, w, h, D) {
     const a = P(c.pos[0], c.pos[2]), t = P(c.target[0], c.target[2]);
     const dir = Math.atan2(t[1] - a[1], t[0] - a[0]);
     const half = Math.atan(Math.tan(c.fov * Math.PI / 360) * SHOT_ASPECT);
-    return { c, a, dir, half, col: COL[GROUP[c.id]] || '#cccccc', wall: (D.notes.find((n) => n.id === c.id) || {}).where };
+    let end = null;
+    if (c.end) { // where a pan ends: its own (unshortened) wedge
+      const ea = P(c.end.pos[0], c.end.pos[2]), et = P(c.end.target[0], c.end.target[2]);
+      end = { a: ea, t: et, dir: Math.atan2(et[1] - ea[1], et[0] - ea[0]), half: Math.atan(Math.tan(c.end.fov * Math.PI / 360) * SHOT_ASPECT) };
+    }
+    return { c, a, dir, half, end, col: COL[GROUP[c.id]] || '#cccccc', wall: (D.notes.find((n) => n.id === c.id) || {}).where };
   });
+
   for (const q of geo) {
     let L = L0;
     for (const o of geo) {
-      if (o === q) continue;
+      if (o === q || Math.abs(o.c.pos[1] - q.c.pos[1]) > 3) continue; // a lens far below/above is not in the way
       const d = Math.hypot(o.a[0] - q.a[0], o.a[1] - q.a[1]);
       let da = Math.abs(Math.atan2(o.a[1] - q.a[1], o.a[0] - q.a[0]) - q.dir); if (da > Math.PI) da = 2 * Math.PI - da;
       if (da < q.half + 0.35 && d < L / 0.45) L = Math.max(0.6 * S, Math.min(L, 0.45 * d));
@@ -394,6 +406,15 @@ function drawOverlay(g, w, h, D) {
     g.fillStyle = q.col + '66'; g.fill();
     g.strokeStyle = 'rgba(0,0,0,0.75)'; g.lineWidth = 6; g.stroke();
     g.strokeStyle = q.col; g.lineWidth = 3; g.stroke();
+    if (q.end) { // the pan: a curved arrow sweeping from the start direction to the direction it ends on (the end lens
+      //            stands within a unit of the start, under S10's wedge, so it gets no wedge of its own)
+      const e = q.end;
+      let a0 = q.dir, a1 = e.dir; while (a1 - a0 > Math.PI) a1 -= 2 * Math.PI; while (a0 - a1 > Math.PI) a1 += 2 * Math.PI;
+      const R = 1.18 * L0, arc = []; for (let i = 0; i <= 24; i++) { const an = a0 + (a1 - a0) * i / 24; arc.push([q.a[0] + R * Math.cos(an), q.a[1] + R * Math.sin(an)]); }
+      line(arc, { color: q.col, width: 3.5 }); arrowHead(arc[arc.length - 3], arc[arc.length - 1], q.col, 16);
+      const tip = arc[arc.length - 1]; tag(`${q.c.id} ${q.c.end.what || 'move'}s to ${q.c.end.to || 'here'}`, tip[0] + 12, tip[1] + 2, { font: 'bold 18px sans-serif', fg: q.col, hgt: 26, align: 'left' });
+      for (const [x, y] of arc) obstacles.push([x - 3, y - 3, x + 3, y + 3]);
+    }
   }
   for (const q of geo) { // apex: solid = the lens is in the room; hollow = behind a hidden wall (B5 cheat)
     g.beginPath(); g.arc(q.a[0], q.a[1], 9, 0, Math.PI * 2);
@@ -468,7 +489,8 @@ function drawOverlay(g, w, h, D) {
   { const sb = FIG * S; g.strokeStyle = '#f0f0f0'; g.lineWidth = 4; g.beginPath(); g.moveTo(lx, ly3); g.lineTo(lx + sb, ly3); g.moveTo(lx, ly3 - 10); g.lineTo(lx, ly3 + 10); g.moveTo(lx + sb, ly3 - 10); g.lineTo(lx + sb, ly3 + 10); g.stroke();
     g.font = 'bold 22px sans-serif'; g.fillStyle = '#f0f0f0'; g.fillText('5.25 = one figure tall (map scale)', lx + sb + 14, ly3 + 1);
     lx += sb + 14 + g.measureText('5.25 = one figure tall (map scale)').width + 30;
-    g.fillStyle = BRASS; g.fillText('brass dots = the two peepholes (both h 6.21)', lx, ly3 + 1); }
+    g.fillStyle = BRASS; g.fillText('brass dots = the two peepholes (both h 6.21)', lx, ly3 + 1); lx += g.measureText('brass dots = the two peepholes (both h 6.21)').width + 30;
+    if (D.cams.some((c) => c.end)) { g.fillStyle = '#e8e8e8'; g.fillText('curved arrow = a pan', lx, ly3 + 1); } }
   // shot key: id, beats, short name, lens height
   const cols = 3, colW = (w - 52) / cols, rowH = 32, ky = ly3 + 46;
   D.cams.forEach((c, i) => {

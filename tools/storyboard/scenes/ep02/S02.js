@@ -11,10 +11,13 @@
 // END (S02-end.png, t 1.20 = the cut): the latch has clicked (0.35 s) and Brody has swung the slatted door wide
 //   (0.35-1.2 s): it stands open into the hallway toward the front door (OPEN_WIDE, 103 deg). Brody walked it open,
 //   let go at its free edge and stands there by the front door (-0.3, -10.2), turned to Milo with a big ta-da arm
-//   flung out at the open closet (his printed grin; the wristband on the right wrist, now at his side). He stays out of
+//   flung out at the open closet (his printed grin; the wristband on the right wrist, now in front of his belly, clear
+//   of Milo's head in frame: review nice-fix). He stays out of
 //   the beam's path and out of S03's frame (S03 looks square-on into the closet from the hall's left wall). Milo, still kneeling, has lowered his
 //   reaching hand and holds his phone out at arm's length: the beam pours into the closet, over Part 1's torn scrap on
-//   the closet floor and the hems of the dark coats. The glint is gone (it faded as the leaf moved: glintK). No
+//   the closet floor (review fix: the scrap now lies at STRIP_V2 (4.05, -8.8), on the threshold mid-opening, a ~50x35 px
+//   torn yellow piece in the beam's pool at ~(860, 1110); its far end is still tucked behind the near jamb casing) and
+//   the hems of the dark coats. Milo's hair is matte (matteHair) in both frames. The glint is gone (it faded as the leaf moved: glintK). No
 //   peephole is seen in this shot (the back wall is out of view at this angle).
 // LIGHT (= S20): ONE key, Milo's cold #f4f7ff phone flashlight (soft spot + its wide spill, 2048 px shadows), Part 1's
 //   cheats (cold night fill from the living room, hall kick, cold rims from the front-door end, a kick on Brody's hand
@@ -40,13 +43,14 @@
 //              Milo lowers his reaching hand to his side (0.4-0.9) and pushes the phone out at arm's length (0.5-1.0);
 //              the beam follows the opening edge into the closet, over the scrap on the floor and onto the coat hems.
 //   1.20       cut to S03.
-// params (still mode): { tag: ''|'end', t (local s), bx/bz (Brody's end spot), aim ([x,y,z] beam target at the end),
+// params (still mode): { tag: ''|'end', t (local s), bx/bz (Brody's end spot), bRest (his right hand's offset at the
+//   end), aim ([x,y,z] beam target at the end),
 //   report, exp }
 import * as THREE from 'three';
 import { makeMilo, makeBrody, pose, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { report, beamCone, nightBase, nightEnv, metalEnv, darkenCeiling, floors, softSpot, aimLimb, handPos, kneel, blankPhone, phoneGlow, phoneLed } from '../../lib/helpers-g4.js';
 import { liveBake, wobble, remap, clamp01, EASE, lerp, breath, settleTo, splitWrist, glint } from '../../lib/anim-g4.js';
-import { makeApartmentV2, v2State, P1_FREEZE, STRIP_V2, OPEN_WIDE } from '../../lib/ep02v2-set.js';
+import { makeApartmentV2, v2State, P1_FREEZE, STRIP_V2, OPEN_WIDE, matteHair } from '../../lib/ep02v2-set.js';
 import { LAYOUT } from '../../lib/set.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -140,12 +144,13 @@ export default async function ({ W, H, params, renderer }) {
     brody.updateMatrixWorld(true);
     const sh = br.armL.getWorldPosition(V(0, 0, 0));
     aimLimb(br.armL, params.taDa ? sh.clone().add(V(...params.taDa)) : sh.clone().add(V(1.5, 1.1, 0.0)), 0.4);   // flung up and out along the leaf at the open closet: ta-da (the hand stays left of S03's frame)
-    aimLimb(br.armR, br.armR.getWorldPosition(V(0, 0, 0)).add(V(-0.35, -1.0, 0.25)), -0.2);           // loose, a little out
+    aimLimb(br.armR, br.armR.getWorldPosition(V(0, 0, 0)).add(params.bRest ? V(...params.bRest) : V(0.55, -0.85, 0.55)), -0.2); // review nice-fix: in front of his belly (was hanging loose, a little out: the wristband hand sat on Milo's head in frame)
     brody.updateMatrixWorld(true);
   }
 
   // ================================================================ Milo (ep01 S20, verbatim up to its last frame)
   const milo = makeMilo();
+  matteHair(milo); // review fix (hair highlights): the fringe stays black (no 'goggles' at phone size)
   const mc = P1_FREEZE.milo.pos.clone();
   scene.add(milo);
   const mr = milo.userData.rig;

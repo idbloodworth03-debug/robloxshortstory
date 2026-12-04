@@ -1,30 +1,35 @@
-// S10 (Part 2 story v2; B14 0:45.48, the first 0.3 s, then the hard cut to black): extreme close-up of Milo's propped
-// phone at 1%, 5:58 AM. A local three.js storyboard mockup (not AI output).
-// Composition: on the hall floor from Milo's side (between his knees and the propped phone), the lens just above the
-// floorboards, looking along the floor at the phone standing tilted back against the black sneaker. The phone's
-// blank screen glows in the upper middle of the frame (it fills about half the width; its centre at y ~700 of 1920)
-// over the black sneaker's toe, its cold glow pooling on the glossy floor in the foreground; behind it, the open
-// closet door's white louvres, softly out of focus (the flashlight on the phone's back burns away from us, into the
-// closet). The screen stays BLANK: the edit lays the '1%' battery over it.
-// START (S10.png, B14 t 0): the phone on: screen and flashlight lit.
-// END (S10-end.png, B14 t 0.35, just after it dies at 0.3): the same frame in the 'dark' ambient: the screen black
-//   glass, the flashlight out, the bounce gone; only the phone's black silhouette against the dim blue louvres. Near-
-//   black. (The edit hard-cuts to full black on the death frame; this frame is the 3D reference for it.)
-// LIGHT: start: propLook (the flashlight, the closet bounce, the screen glow as the key on the floor, a faint cold
+// S10 (Part 2 story v2; B14 0:45.48, the first 0.3 s, then the hard cut to black): Milo's propped phone at 1%, its
+// beam on the closet peephole, 5:58 AM. A local three.js storyboard mockup (not AI output).
+// Composition (review fix: S10 is now the LINK from S08's propped phone to the closet peephole, after
+// REF-V2-PROPPED-PHONE; it was an XCU of the blank screen at floor level with the closet a blur behind it): low on the
+// hall floor on Milo's side (his knee a dark shape at the left edge), on the beam's axis, looking up along it into the
+// open closet. In the lower frame the propped phone leaning on the black sneaker (white midsole, laces, heel collar:
+// it reads as a sneaker): the phone's top edge and the flashlight LED's corner glow at ~y 957, its blank glowing
+// screen above the sneaker (y ~960-1150, clear of the caption band; the edit's battery '1%' goes on the screen). From
+// the LED a cold shaft (beamK 0.14) rises across the frame into the lit closet; in the upper third, small, the brass
+// peephole in the beam's pool on the closet's back wall, between the two coats (~(634, 204)). (The phone leans ~44
+// degrees back to aim at the peephole 6 units up, so from the only side the peephole can be seen, along the beam,
+// its screen is foreshortened: it reads as a glowing slab over the sneaker rather than a tall portrait phone.)
+// START (S10.png, B14 t 0): the phone on: screen, LED, shaft and pool lit.
+// END (S10-end.png, B14 t 0.35, just after it dies at 0.3): the same frame in the 'dark' ambient: the LED, the shaft
+//   and the pool go out together with the screen (one cut: setOn 0); only dim shapes remain. (The edit hard-cuts to
+//   full black on the death frame; this frame is the 3D reference for it.)
+// LIGHT: start: propLook (the flashlight and its shaft with motes, the closet bounce, the screen glow, a faint cold
 //   fill). End: darkAmbient only (no in-world source). The death is one cut: no flicker, no fade.
 //
-// CHARACTER LOCKS: none in frame (Milo is behind the lens).
+// CHARACTER LOCKS: Milo (behind the lens; his knee at the left edge, unlit).
 //
-// MOTION PLAN (step 4; local seconds of B14): camera locked off, focus on the screen. 0.0-0.3: the phone on, the edit's
-//   battery '1%' blinks on the screen. 0.3: everything off in one frame (setOn 0 + the dark ambient), then the edit's
-//   black (0.3-1.3). Nothing moves.
-// params (still mode): { tag: ''|'end', t, cam, look, fov, fill, screen, ap, exposure, report }
+// MOTION PLAN (step 4; local seconds of B14): camera locked off, focus on the phone. 0.0-0.3: the phone on (the edit's
+//   battery '1%' blinks on its screen), motes drift in the shaft. 0.3: the LED, shaft, pool and screen all off in one
+//   frame (setOn 0 + the dark ambient), then the edit's black (0.3-2.71). Nothing else moves.
+// params (still mode): { tag: ''|'end', t, cam, look, fov, fill, hemi, screen, beamK, beamLen, beamR, ap, exposure, report }
 import * as THREE from 'three';
-import { setupState, proppedPhoneRig } from '../../lib/ep02v2-set.js';
+import { setupState, proppedPhoneRig, PEEPHOLE_CLOSET } from '../../lib/ep02v2-set.js';
 import { setV2, propLook, propMotes, darkLook, miloOnFloor, matteFace, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
 
-const CAM = V(-2.9, 0.35, -7.4), LOOK = V(-0.5, 0.35, -8.45), FOV = 36;
-export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: "XCU Milo's propped phone at 1% (the screen blank), floor level; it dies at 0.3 s" };
+const CAM = V(-2.6, 0.85, -7.75), LOOK = V(2.32, 0.55, -8.6), FOV = 86;
+const BEAM_K = 0.14;                         // the shaft's density (S08's beamK was 0.05: too faint to read as the link)
+export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: "low behind Milo's propped phone: its beam rising across the hall into the lit closet, the brass peephole in its pool; it all dies at 0.3 s" };
 
 export default async function ({ W, H, params, renderer }) {
   const end = params.tag === 'end' || !!params.end;
@@ -38,13 +43,14 @@ export default async function ({ W, H, params, renderer }) {
   const milo = miloOnFloor(scene); // out of frame (behind the lens), here for his shadow and the bounce
   let rig, finish, motes = () => {};
   if (on) {
-    const pl = propLook(renderer, scene, { fill: params.fill ?? 0.5, bounce: 2.2, beamLen: 7.5, beamK: 0.05, beamR: 1.2, screen: params.screen ?? 0.9 });
+    const pl = propLook(renderer, scene, { fill: params.fill ?? 0.5, bounce: 2.2, beamLen: params.beamLen ?? 7.5, beamK: params.beamK ?? BEAM_K, beamR: params.beamR ?? 1.2, screen: params.screen ?? 0.9 });
     rig = pl.rig; finish = pl.finish; motes = propMotes(scene, camera, rig, { H });
   } else {
-    const dl = darkLook(renderer, scene, { camera, at: LOOK, fill: params.fill ?? 0.8, hemi: params.hemi ?? 0.2 });
+    const dl = darkLook(renderer, scene, { camera, at: LOOK, fill: params.fill ?? 0.5, hemi: params.hemi ?? 0.2 }); // the dark section's common level (back wall ~28)
     rig = proppedPhoneRig(scene, { cone: false }); rig.setOn(0); finish = dl.finish;
   }
   finish(); matteFace(milo);
-  if (params.report) console.error('REPORT ' + JSON.stringify({ on, px: pixels(camera, W, H, { phone: rig.phone.position, led: rig.flash.ledPos }) }));
-  return shotBake(renderer, scene, camera, W, H, { focus: rig.phone.position, aperture: params.ap ?? 0.003, maxblur: 0.012, exposure: params.exposure ?? 1.2, setState: (tt) => motes(tt) });
+  if (params.report) console.error('REPORT ' + JSON.stringify({ on, px: pixels(camera, W, H, { phone: rig.phone.position, led: rig.flash.ledPos, peephole: PEEPHOLE_CLOSET,
+    phoneTop: rig.phone.localToWorld(V(0, 0.475, 0)), phoneBot: rig.phone.localToWorld(V(0, -0.475, 0)), jambNear: V(3.35, 7.4, -7.1), jambFar: V(3.35, 7.4, -10.1) }) }));
+  return shotBake(renderer, scene, camera, W, H, { focus: rig.phone.position, aperture: params.ap ?? 0.0015, maxblur: 0.01, exposure: params.exposure ?? 1.2, setState: (tt) => motes(tt) });
 }

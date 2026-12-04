@@ -15,8 +15,11 @@
 // square on, so the phone is held right on that line (z ~ -8.3).
 // Brody (S02's end: by the open leaf's free edge, his ta-da arm up toward the closet) is off frame LEFT and is not
 // built here: at his real spot his raised hand would graze the left edge of this frame (params.brody = 1 shows him).
-// START (S03.png, t 0 = the cut from S02, B03 1.20 s): the beam on the dark hanging coats at chest height, between the
-//   parka and the puffer; the brass peephole above it a dim gold dot in the dark (the beam's edge only).
+// START (S03.png, t 0 = the cut from S02, B03 1.20 s): review nice-fix: the beam low, on the coat hems and the mid back
+//   wall between the parka and the puffer (was chest height, whose spill already lit the brass); the peephole above
+//   it unlit (its brass at 0 until the hot core comes up), so B04's reveal is the beam landing on it. The phone's
+//   screen, which faces Milo and so faces us, is dimmed to a dim slab (was a white card under the coats). Milo gets
+//   B6's cold rim on hair and shoulder (mrim 14, was 7) and matte hair, so the over-the-shoulder reads.
 // END (S03-end.png, t 4.29 = the cut on 'there'): the camera pushed in 10% and tilted up; the beam has climbed the back
 //   wall above the coats and holds dead still on the peephole: brass, the lens, the ring of fresh cracked plaster,
 //   exactly where Part 1's glint was (y 6.21, z -8.45).
@@ -32,10 +35,12 @@
 //
 // MOTION PLAN (for step 4; local seconds; episode time = 5.26 + t):
 //   0.00-0.85  silence on the coats in the beam; the coats still sway a little from the door's swing (S02), settling.
-//   0.85-1.65  'Just coats.' The beam drifts slowly across the coats (parka -> puffer and back to the gap).
-//   1.65-2.15  the beam climbs the back wall above the coats (Milo's arm lifts), and lands on the peephole at 2.15
+//   0.85-1.65  'Just coats.' The beam drifts slowly across the coat hems (parka -> puffer and back to the gap).
+//   1.65-2.15  the beam climbs the back wall from the hems past the coats (Milo's arm lifts), and lands on the peephole at 2.15
 //              (B04 starts), a 3% overshoot settling by 2.3.
-//   2.15-2.75  0.6 s of silence on it; the hot core comes up 1.9-2.4.
+//   2.15-2.75  0.6 s of silence on it; the hot core comes up 1.9-2.4. Review nice-fix (step 4): as the beam lands
+//              (2.15-2.45) the brass flares for ~0.3 s with Part 1's glint() look (core 0.16, halo 1.3, warm), then
+//              settles to the normal brass: 'that glint was this'.
 //   2.75-4.29  'And a peephole that was never there.' Dead still; cut on 'there'.
 //   camera     a slow push-in, 10% of the distance to the back wall (EASE.inOut over 0-4.29), tilting up with the
 //              beam from the coats to the peephole between 1.65 and 2.6.
@@ -47,7 +52,7 @@ import { report, aimLimb, handPos, blankPhone, phoneGlow, softSpot } from '../..
 import { liveBake, EASE, remap, clamp01, lerp, breath, wobble } from '../../lib/anim-g4.js';
 import { flashlightRig } from '../../lib/ep02-set.js';
 import { nightFill, beamMotes } from '../../lib/ep02-open.js';
-import { v2State, PEEPHOLE_CLOSET, COATS_V2, STRIP_V2, OPEN_WIDE } from '../../lib/ep02v2-set.js';
+import { v2State, PEEPHOLE_CLOSET, COATS_V2, STRIP_V2, OPEN_WIDE, matteHair } from '../../lib/ep02v2-set.js';
 import { nightSetV2, softBrassEnv, litMetal, kneelAt, miloPhoneHand } from '../../lib/ep02v2-s0107.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -63,11 +68,13 @@ const CAM_E = CAM_S.clone().lerp(V(5.7, CAM_S.y, -8.45), PUSH);
 export const CAMERA = { pos: [CAM_S.x, CAM_S.y, CAM_S.z], target: [LOOK_S.x, LOOK_S.y, LOOK_S.z], fov: FOV, label: "Over Milo's shoulder into the open closet (camera behind the hidden left wall): the coats in the beam -> the beam on the back-wall peephole (push-in 10%, tilt up)" };
 
 // the beam's target over the take
+// review nice-fix: the beam starts low, on the coat hems and the mid back wall (was chest height, y 4.2-4.7, whose
+// spill already lit the brass), so the peephole sits in shadow until the beam climbs to it
 const BEAM_KEYS = [
-  [0.0, V(4.75, 4.2, -8.55)],
-  [0.85, V(4.75, 4.2, -8.55)],
-  [1.25, V(4.7, 4.6, -8.1)],
-  [1.65, V(4.75, 4.7, -8.5)],
+  [0.0, V(4.8, 3.1, -8.55)],
+  [0.85, V(4.8, 3.1, -8.55)],
+  [1.25, V(4.75, 3.4, -8.1)],
+  [1.65, V(4.8, 3.6, -8.5)],
   [2.15, V(P.x, P.y + 0.02, P.z)],
 ];
 function beamAt(t) {
@@ -93,6 +100,7 @@ export default async function ({ W, H, params, renderer }) {
 
   // ---------------------------------------------------------------- Milo (kneeling, back to the lens, right foreground)
   const milo = makeMilo(); scene.add(milo);
+  matteHair(milo); // review fix (hair highlights): the fringe stays black
   const mr = milo.userData.rig;
   setFace(milo, FACE_VARIANTS.miloScared);
   const SPOT = { x: params.mx ?? -0.6, z: params.mz ?? -9.1, rotY: Math.PI / 2 + (params.myaw ?? 0.0) };
@@ -112,7 +120,7 @@ export default async function ({ W, H, params, renderer }) {
   // RIGHT arm: the phone out at arm's length toward the closet, lifting as the beam climbs
   const shR = mr.armR.getWorldPosition(V(0, 0, 0));
   const grip = shR.clone().add(V(params.gx ?? 1.5, lerp(params.gy ?? 0.9, params.gy1 ?? 1.3, climb), params.gz ?? -0.6)).add(V(0, 0.012 * wobble(t, 5, 7), 0.012 * wobble(t, 6, 8)));
-  const phone = blankPhone({ glow: 0xbcd6ff, intensity: params.screen ?? 0.7 });
+  const phone = blankPhone({ glow: 0xbcd6ff, intensity: params.screen ?? 0.1 }); // review nice-fix: dim (was 0.7): a dim slab, not a white card under the coats
   scene.add(phone);
   miloPhoneHand(milo, phone, grip, bt, { twist: 0.3 });
   phoneGlow(phone, { rect: 1.2, point: 0.8, dist: 2.2 });
@@ -126,7 +134,7 @@ export default async function ({ W, H, params, renderer }) {
   br.body.position.set(0, 0, 0);
   brody.updateMatrixWorld(true);
   aimLimb(br.armL, br.armL.getWorldPosition(V(0, 0, 0)).add(params.taDa ? V(...params.taDa) : TADA), 0.4);
-  aimLimb(br.armR, br.armR.getWorldPosition(V(0, 0, 0)).add(V(-0.35, -1.0, 0.25)), -0.2);
+  aimLimb(br.armR, br.armR.getWorldPosition(V(0, 0, 0)).add(V(0.55, -0.85, 0.55)), -0.2); // as S02's end
   brody.updateMatrixWorld(true);
 
   // ---------------------------------------------------------------- light
@@ -141,13 +149,13 @@ export default async function ({ W, H, params, renderer }) {
   const hot = softSpot(scene, { color: 0xf8faff, intensity: (params.hot ?? 34) * hotK, distance: 30, angle: params.hotA ?? 0.075, penumbra: 0.6, decay: 1.45, pos: fl.ledPos.clone(), target: bt.clone(), mapSize: 1024 });
   nightFill(scene, { fillPos: V(-2.8, 6.6, -3.2), fillAt: V(2.5, 3.0, -9.0), fill: params.fill ?? 1.1, rimPos: V(-1.5, 8.4, -12.8), rimAt: V(-1.4, 3.2, -7.6), rim: params.rim ?? 12 });
   // a cold rim on Milo's hair and shoulder from the front-door end (separates him from the dark hallway floor)
-  const mrim = new THREE.SpotLight(0x8aa8e8, params.mrim ?? 7, 10, 0.4, 0.9, 1.5);
+  const mrim = new THREE.SpotLight(0x8aa8e8, params.mrim ?? 14, 10, 0.4, 0.9, 1.5); // review nice-fix: 7 -> 14 (B6's 10-22), so the over-the-shoulder reads
   mrim.position.set(SPOT.x + 0.6, 6.8, SPOT.z - 3.4); mrim.target.position.set(SPOT.x, 3.0, SPOT.z); scene.add(mrim, mrim.target);
   // the lit closet bounces a little cold light back out (the white walls in the beam)
   const bounce = new THREE.PointLight(0xb8c8ee, params.bounce ?? 2.2, 6, 1.6); bounce.position.set(3.3, 4.6, -8.5); scene.add(bounce);
   env && litMetal(scene, env, 2.5);
   // the brass in the beam: it mirrors the lit hall behind the lens (the beam's source side)
-  litMetal(ud.closetPeephole, softBrassEnv(renderer, { dir: [-1, -0.15, 0.05], panel: 1.6, room: 0x10141c }), lerp(params.brass0 ?? 0.45, 1.6, hotK));
+  litMetal(ud.closetPeephole, softBrassEnv(renderer, { dir: [-1, -0.15, 0.05], panel: 1.6, room: 0x10141c }), lerp(params.brass0 ?? 0, 1.6, hotK)); // review nice-fix: brass0 0 (was 0.45): the peephole stays dark until the beam lands
 
   // ---------------------------------------------------------------- camera
   const k = params.push ?? EASE.inOut(remap(t, 0, DUR));

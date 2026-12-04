@@ -14,6 +14,11 @@
 //   the open leaf in the middle; the red circle lands on the front door, the arrow arcs through the air over the hall
 //   to the closet leaf, the second circle lands on it. Plan the arrow on this frame (or on the start frame, which also
 //   holds both doors). The end frame cannot hold the front door: it is behind the lens's left edge by then.
+//   Review fix: Milo kneels a half step toward Brody in this shot (MILO_DZ 0.45 via boysAtCloset's miloDz; his phone
+//   hand moves with him), because at CLOSET_SPOTS his left arm passed through the open leaf and cut a jagged, stepped
+//   notch into the slats; now his left shoulder is a clean dark block at the right edge, given B6's cold rim (#8aa8e8,
+//   20: a narrow, shadow-casting spot from above on the shoulder only, so no pool lands on the slats). The leaf's upper
+//   half (y ~350-800), where the arrow's second circle lands, is clean slats. His hair is matte (matteHair).
 // END (S05-end.png, B06, after the pan): the open closet glowing with Milo's beam, nearly square on: the white trims, the
 //   back wall lit around the peephole between the charcoal parka and the orange puffer, the shelf above; Milo kneels in
 //   front of it seen from behind (black hair, charcoal hoodie, his phone up and lit), Brody's mustard shoulder in the
@@ -40,12 +45,12 @@
 //              'It only moves in the dark.' lands on the closet (from ~6.9 s).
 //   7.40-7.85  hold on the closet.
 // params (still mode): { tag: ''|'arrow'|'end', pan (0..1), t, cam/cam1/look0/look1/fov overrides, fill, rim, door,
-//   inner, bounce, spill, flash, exp, hide (debug), report }
+//   inner, bounce, spill, flash, miloDz, rim2/rimA/rimAim/rimOff/rimT (Milo's cold rim), exp, hide (debug), report }
 import * as THREE from 'three';
 import { report, handPos } from '../../lib/helpers-g4.js';
 import { liveBake, EASE, remap } from '../../lib/anim-g4.js';
 import { nightFill } from '../../lib/ep02-open.js';
-import { v2State, PEEPHOLE_CLOSET, FRONT_DOOR } from '../../lib/ep02v2-set.js';
+import { v2State, PEEPHOLE_CLOSET, FRONT_DOOR, matteHair } from '../../lib/ep02v2-set.js';
 import { nightSetV2, softBrassEnv, litMetal, boysAtCloset } from '../../lib/ep02v2-s0107.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -55,6 +60,8 @@ const CAM1 = V(-3.2, 6.0, -7.6);            // END: drifted 0.8 further down the
 const LOOK0 = V(0.9, 2.45, -13.84);          // the front door (its bottom gap at y ~0.74, inside the safe zone)
 const LOOK1 = V(3.6, 4.2, -8.4);            // the open closet, nearly square on, over Milo's head
 const FOV = 66, FOV1 = 60;                  // a hair tighter by the end of the pan
+const MILO_DZ = 0.45;                       // review fix: Milo a half step toward Brody, so his left arm clears the open leaf
+const RIM = 20;                             // review fix: Milo's cold rim (#8aa8e8, B6's 10-22)
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK0.x, LOOK0.y, LOOK0.z], fov: FOV, label: 'Eye level down the hall: the shut front door (B05), then a slow pan right to the open closet glowing with the beam (B06)' };
 
 export default async function ({ W, H, params, renderer }) {
@@ -70,7 +77,7 @@ export default async function ({ W, H, params, renderer }) {
   ud.apply(st);
 
   // ---------------------------------------------------------------- the boys at the closet, the beam on the peephole
-  const boys = boysAtCloset(scene, { miloHead: [-0.1, 0, 0], brodyHead: [0, 0.25, 0], flash: params.flash ?? 1, spill: params.spill ?? 0.42, angle: 0.2 });
+  const boys = boysAtCloset(scene, { miloHead: [-0.1, 0, 0], brodyHead: [0, 0.25, 0], flash: params.flash ?? 1, spill: params.spill ?? 0.42, angle: 0.2, miloDz: params.miloDz ?? MILO_DZ });
   for (const n of params.hide || []) boys[n].visible = false; // debug: hide 'milo' / 'brody' / 'phone'
   // the beam's light off the closet's white back wall and side walls: a soft cold fill on the coats' fronts
   const inner = new THREE.RectAreaLight(0xe6ecff, params.inner ?? 0.75, 2.8, 4.5); inner.position.set(3.9, 4.6, -8.6); inner.lookAt(6.0, 4.4, -8.6); scene.add(inner);
@@ -80,6 +87,16 @@ export default async function ({ W, H, params, renderer }) {
   // the front door's panels and knob catch a faint cold kick (it has to read in the dark, B05)
   const doorKick = new THREE.SpotLight(0x8aa0d0, params.door ?? 7, 20, 0.32, 0.95, 1.4);
   doorKick.position.set(-1.8, 7.5, -2.5); doorKick.target.position.set(0.0, 3.6, -13.8); scene.add(doorKick, doorKick.target);
+  // review fix (S05-arrow): B6's cold rim on Milo's left shoulder (the beam's spill off the closet's white walls), so his
+  // silhouette against the leaf reads as a person's shoulder, not a notch in the slats: a narrow, shadow-casting spot
+  // from above on the shoulder only (his body shadows the leaf behind him, so no pool lands on the slats)
+  matteHair(boys.milo);
+  { const mh = boys.miloHeadPos, ms = boys.milo.userData.rig.armL.getWorldPosition(V(0, 0, 0));
+    const aim = mh.clone().lerp(ms, params.rimAim ?? 0.85);
+    const rim = new THREE.SpotLight(0x8aa8e8, params.rim2 ?? RIM, 0, params.rimA ?? 0.14, 0.8, 0);
+    rim.position.copy(aim).add(params.rimOff ? V(...params.rimOff) : V(0.6, 2.6, 0.4)); rim.target.position.copy(aim); scene.add(rim, rim.target);
+    rim.castShadow = true; rim.shadow.mapSize.set(1024, 1024); rim.shadow.bias = -0.0006; // he shadows the leaf behind him: the rim stays on him
+    if (params.rimT) rim.target.position.add(V(...params.rimT)); }
   litMetal(scene, env, 2.5);
   litMetal(ud.closetPeephole, softBrassEnv(renderer, { dir: [-1, -0.2, 0.05], panel: 1.6, room: 0x10141c }), 1.4);
 

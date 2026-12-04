@@ -50,7 +50,8 @@ export function nightSetV2(renderer, scene, state, { fog = 0.012, hemi = 0.24, e
 // B05-B10: both boys kneel at the open closet, facing its back wall (+x). The figures are broad (Milo's shoulders are
 // +-1.5 from his centre, Brody's +-1.65), so they kneel staggered: Milo in front on the front-door side, on the line
 // square on to the coat gap (z -8.45), his left shoulder clear of the open leaf (x 0.5..3.45, z -10.1..-10.8); Brody a
-// step behind him on his right (+z), shoulder to shoulder, turned a little toward him.
+// step behind him on his right (+z), shoulder to shoulder, turned a little toward him. (His left arm block still
+// touches the open leaf; S05, the one shot that sees both, nudges him +0.45 z with boysAtCloset's miloDz.)
 // (rotation.y = PI/2 faces +x; PI/2 + d turns the figure toward -z, PI/2 - d toward +z.)
 export const CLOSET_SPOTS = {
   milo: { x: 1.75, z: -8.75, rotY: Math.PI / 2 - 0.05 },
@@ -101,19 +102,22 @@ export function miloPhoneHand(milo, phone, grip, target, { twist = 0.25, along =
 // pattern: a soft pool a hair under the lens + a narrow hot core on the brass). One function so S05, S06 and S07 agree.
 //   opts: miloHead [x,y,z] / brodyHead [x,y,z] (head rotations), miloFace / brodyFace (decal fns, null = the locked
 //   default), brodyArm ('rest' | 'thumb': his RIGHT thumb jabbed back at the wall, B08), brodyBody (yaw of his torso
-//   toward Milo), flash (beam scale), core (hot core intensity).
+//   toward Milo), flash (beam scale), core (hot core intensity), grip (Milo's phone hand, world), miloDz (a per-shot
+//   nudge of Milo's spot along the opening; 0 = CLOSET_SPOTS.milo).
 // Returns { milo, brody, phone, fl, hot, led, miloHeadPos, brodyHeadPos }.
 export const CLOSET_GRIP = V(3.3, 2.6, -8.4);      // Milo's phone hand (world): his right arm out level at chest height,
 // across to the coat gap's line, the phone tilted up at the peephole (below his face, so the closet POV (S06) and the
 // close-up (S07) see his face over it, the screen's glow under his chin)
 export function boysAtCloset(scene, { miloHead = [0, 0, 0], brodyHead = [0, 0, 0], miloFace = null, brodyFace = null,
-  brodyArm = 'rest', brodyBody = 0, flash = 1, core = 30, spill = 0.16, angle = 0.16, beam = true, grip = CLOSET_GRIP } = {}) {
+  brodyArm = 'rest', brodyBody = 0, flash = 1, core = 30, spill = 0.16, angle = 0.16, beam = true, grip = CLOSET_GRIP, miloDz = 0 } = {}) {
   const milo = makeMilo(); scene.add(milo);
   const brody = makeBrody({ sandals: false }); scene.add(brody);
   if (miloFace) setFace(milo, miloFace);
   if (brodyFace) setFace(brody, brodyFace);
   const mr = milo.userData.rig, br = brody.userData.rig;
-  kneelAt(milo, CLOSET_SPOTS.milo, { lean: -0.12 });
+  // miloDz: a per-shot nudge of Milo's spot along the closet opening (+z = toward Brody); his phone hand moves with him
+  kneelAt(milo, { ...CLOSET_SPOTS.milo, z: CLOSET_SPOTS.milo.z + miloDz }, { lean: -0.12 });
+  if (miloDz) grip = grip.clone().add(V(0, 0, miloDz));
   mr.head.rotation.set(...miloHead);
   milo.updateMatrixWorld(true);
   // LEFT hand on his knee
