@@ -24,20 +24,29 @@
 //   charcoal-gray hoodie with the hood down and no print. Black joggers, white socks, no shoes.
 //   (Brody kneels at his right, off frame left.)
 //
-// MOTION PLAN (for step 4; local seconds; episode 25.14 + t; the camera is locked off, a 2% push over the beat):
-//   0.15 'Not me.' (V.O.)  eyes on the wall, dead still (a slow breath).
-//   1.25-2.86 'I said that to Mom at our door.'  on 'door' (from 2.57) the eyes slide right (3 frames), the head follows
-//              ~11 deg over 0.4 s (EASE.out).
-//   3.26-4.22 'It heard her too.'  on 'too' (~3.9) the eyes snap back to the wall (2 frames), the head eases back over
-//              0.5 s. Hold to the cut.
+// MOTION PLAN (for step 4; local seconds = edit/timeline.json segment S07, 142 frames = 4.733 s from 25.133 s; the
+// beat's clock is local - 0.007; edit/timeline.json wins over the step-3 plan):
+//   camera     locked off with a 2% push over the segment (EASE.smooth; the near plane moves with it so it keeps
+//              cutting at x 3.3; the focus follows his head).
+//   always     a slow calm breath (3.3 s cycle, 0 at 0.60 = the S07 still) and a faint hand tremor on the phone
+//              (+-0.006 units, ~7 Hz: the screen glow on his face trembles with it). 'Not me.' (0.17-0.86): dead still
+//              but for the breath.
+//   f50-f52    one blink (3 frames, his locked blink decal), in 'that to', clear of every sync frame.
+//   f77        eyes-door ('door' 2.577): the eyes slide right toward the front door over 3 frames LANDING on f77
+//              (f75 30%, f76 75%, f77 100% of the S07-door look, decal 0.075); the head follows from f76, ~11 deg
+//              (0.19 rad) with an ease-out to 105% at 2.90, settled at 3.05 (S07-door pose, held to f115).
+//   f116       eyes-back ('too' 3.867): the eyes snap back to the wall over 2 frames (f115 45%, f116 0); the head
+//              eases back over 0.5 s (3.833 -> 4.333, EASE.inOut); then dead still but for the breath to the cut
+//              (f130-f141 = the S07 still's pose). 2 sub-frames while the head moves fast, else 1.
 // params (still mode): { tag: ''|'door', t, look (eye slide, decal fraction), yaw (head), cam/at/fov/near overrides,
 //   glow, glowD, glowRect, faceKey, pgrip, ptwist, tilt, along, pup, bounce, fill, exp, report }
 import * as THREE from 'three';
 import { report, aimLimb, handPos } from '../../lib/helpers-g4.js';
 import { liveBake } from '../../lib/anim-g4.js';
+import { segOf, hermite, poseClosetBoys, lookFace, tremor, frameOf, EASE, remap } from '../../lib/ep02v2-anim-g2.js';
 import { nightFill } from '../../lib/ep02-open.js';
 import { v2State, matteHair } from '../../lib/ep02v2-set.js';
-import { setFace } from '../../lib/figures.js';
+import { setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { nightSetV2, boysAtCloset, miloLook, CLOSET_SPOTS } from '../../lib/ep02v2-s0107.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -54,6 +63,7 @@ export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [AT.x, AT.y, AT.z], 
 
 export default async function ({ W, H, params, renderer }) {
   const tag = params.tag || '';
+  const { anim } = segOf(params);                // animation (render_timeline.py) vs still mode (render.js tags)
   const t = params.t ?? (tag === 'door' ? 2.57 : 0.6);
   const st = v2State('B09', t);
   const scene = new THREE.Scene();
@@ -104,8 +114,46 @@ export default async function ({ W, H, params, renderer }) {
   const hp = boys.miloHeadPos;
   report(params, camera, W, H, { miloHead: hp, miloTop: hp.clone().add(V(0, 0.9, 0)), miloChin: hp.clone().add(V(0.5, -0.5, 0)), miloL: hp.clone().add(V(0.5, 0, -0.6)), miloR: hp.clone().add(V(0.5, 0, 0.6)), led: boys.fl ? boys.fl.ledPos : boys.led, phoneTop: phone.localToWorld(V(0, 0.475, 0)), phoneBot: phone.localToWorld(V(0, -0.475, 0)), hand: handPos(mr.armR), brodyHead: boys.brodyHeadPos, brodyShL: boys.brody.userData.rig.armL.getWorldPosition(V(0, 0, 0)) });
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(hp) - 0.5, aperture: 0.0016, maxblur: 0.008 }, bloom: { strength: 0.4, radius: 0.5, threshold: 0.86 } });
+
+  // ---------------------------------------------------------------- motion (animation mode only; see MOTION PLAN)
+  const DUR = params.dur ?? 4.7333;
+  const cam0 = camera.position.clone(), at0 = params.at ? V(...params.at) : AT, near0 = camera.near;
+  const PUSH = 0.02 * cam0.distanceTo(hp);                                  // world units along the view axis
+  const grip0 = params.pgrip ? V(...params.pgrip) : PHONE_GRIP, TREM = params.trem ?? 0.006;
+  const along = params.along ?? -0.05, pup = params.pup ?? 0.22, ptw = params.ptwist ?? 0.3;
+  const EYES = (f) => (f < 75 ? 0 : f === 75 ? 0.3 : f === 76 ? 0.75 : f < 115 ? 1 : f === 115 ? 0.45 : 0);
+  const YAW = [[2.5333, 0, 4.0], [2.9, 1.05, 0], [3.05, 1, 0], [3.8333, 1, 0], [4.3333, 0, 0]];
+  const BLINK = [50, 51, 52];
+  const placePhone = (tt) => (milo, ph2) => {
+    const g = grip0.clone().add(V(0, TREM * tremor(tt, 2, 7), TREM * tremor(tt, 5, 6.1)));
+    aimLimb(mr.armR, g, ptw);
+    milo.updateMatrixWorld(true);
+    ph2.position.copy(handPos(mr.armR, along));
+    ph2.lookAt(ph2.position.clone().add(n));
+    ph2.updateMatrixWorld(true);
+    ph2.position.add(V(0, pup, 0).applyQuaternion(ph2.quaternion));
+    ph2.updateMatrixWorld(true);
+  };
+  const setState = (tt) => {
+    if (!anim) return;
+    const f = frameOf(tt);
+    const p = poseClosetBoys(boys, { t: tt, miloHead: [MILO_UP, DOOR.yaw * hermite(YAW, tt), 0], brodyHead: [0, 0.62, 0], brodyBody: 0.18,
+      breathMilo: { amt: 1, rate: 3.3, anchor: 0.6 }, phone: placePhone(tt) });
+    setFace(boys.milo, BLINK.includes(f) ? FACE_VARIANTS.miloBlink : lookFace(DOOR.look * EYES(f)));
+    // the screen's lights follow the phone (as built above)
+    const sc = phone.localToWorld(V(0, 0, 0.04));
+    glow.position.copy(sc).addScaledVector(n, params.glowD ?? 0.8);
+    glowRect.position.copy(sc).addScaledVector(n, 0.05); glowRect.lookAt(p.miloHeadPos.clone().add(V(0, 0.1, 0)));
+    fk.position.copy(sc).addScaledVector(n, 0.12); fk.target.position.copy(p.miloHeadPos).add(V(0.3, -0.1, 0)); fk.target.updateMatrixWorld();
+    // the 2% push (the near plane keeps cutting at the same x)
+    const d = PUSH * EASE.smooth(remap(tt, 0, DUR));
+    camera.position.copy(cam0).addScaledVector(at0.clone().sub(cam0).normalize(), d);
+    camera.near = near0 - d; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+    if (live.bokehPass) { live.bokehPass.uniforms.focus.value = camera.position.distanceTo(p.miloHeadPos) - 0.5; live.bokehPass.uniforms.nearClip.value = camera.near; }
+  };
+  const subs = (tt) => ((tt > 2.52 && tt < 2.85) || (tt > 3.9 && tt < 4.25) ? 2 : 1);
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.6 }, exposure: params.exp ?? 1.2,
-    update() { live.frame(t, () => {}, 1); },
+    update(tu) { if (anim) live.frame(tu, setState, subs(tu)); else live.frame(t, () => {}, 1); },
   };
 }

@@ -30,18 +30,30 @@
 //   with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain
 //   charcoal-gray hoodie with the hood down and no print. Black joggers, white socks, no shoes.
 //
-// MOTION PLAN (for step 4; local seconds; episode 22.79 + t; the camera is locked off):
-//   0.00-0.10  Brody already turned to Milo (the turn happened across the cut).
-//   0.10       'Bro.' a small head bob; 0.97-1.85 'Why are you in the wall?' a 4 Hz syllable nod, a small head tilt on
-//              'wall'.
-//   1.20-2.20  Milo's head turns slowly to Brody (EASE.inOut, ~41 deg; his eyes lead by 0.15 s), then holds.
-//   2.20-2.35  dead still (the beat before B09's cut).
+// MOTION PLAN (for step 4; local seconds = edit/timeline.json segment S06, 70 frames = 2.333 s from 22.800 s; the
+// beat's own clock is local + 0.01; the camera is locked off; edit/timeline.json wins over the step-3 plan):
+//   always     idle breathing (Milo 3.2 s cycle, Brody 3.4 s; both 0 at 1.20 = the S06 still), 1 sub-frame on holds.
+//   f0-f3      Brody (already turned to Milo across the cut) dips his head on 'Bro.' (bro-bob, apex f3 = 0.10 s,
+//              +0.09 rad), back up with a small lift by 0.25 s, settled by 0.40 s.
+//   f29 / f39  'Why are you in the wall?' (why-nod 0.98): two small syllable nods (+0.035 rad) on 'Why' (f29) and
+//              'in' (f39); then on 'wall' (wall-tilt, f44 = 1.4667) a quizzical head tilt (roll -0.12 rad toward Milo,
+//              in from 1.33) and, NEW from the script (B08: 'jabs a thumb at the wall'), his RIGHT (wristband) hand
+//              jabs forward at the closet: rest on the thigh to f37 (the S06 still holds), a small pull-back 1.25-1.33,
+//              the jab out over 4 frames to its apex ON f44 (6% overshoot, settled by 1.58), held through the boop
+//              (f55 = 1.842, nothing new on the sound), back down on his thigh 1.75-2.10 (f63). The tilt eases out
+//              1.90-2.20. Motion blur 3 sub-frames on the jab, 2 on its return.
+//   f36-f66    milo-turn: Milo's head turns slowly to Brody (1.20 -> 2.02 EASE to 103%, settling to 100% at 2.20 =
+//              f66; ~41 deg of yaw, the tipped-back look relaxing with it); his eyes lead it (the decal's eyes slide
+//              ahead by up to ~0.03 of the decal, back to centre as the head arrives). 2 sub-frames mid-turn.
+//   f66-f69    dead still but for the breath (S06-end); the cut to S07.
 // params (still mode): { tag: ''|'end', t, turn (0..1 Milo's head), brodyHead, brodyBody, brodyArm ('rest'|'thumb'),
 //   cam/look/fov/near/shift overrides, grip (Milo's phone hand), brodyRest (Brody's right hand offset), chinGlow,
 //   bounce, soft, fill, rim, hemi, flash, exp, report }
 import * as THREE from 'three';
 import { report, handPos, aimLimb } from '../../lib/helpers-g4.js';
 import { liveBake, EASE, remap } from '../../lib/anim-g4.js';
+import { segOf, hermite, poseClosetBoys, lookFace, DECAL_PER_RAD } from '../../lib/ep02v2-anim-g2.js';
+import { setFace } from '../../lib/figures.js';
 import { nightFill } from '../../lib/ep02-open.js';
 import { v2State, PEEPHOLE_CLOSET, matteHair } from '../../lib/ep02v2-set.js';
 import { nightSetV2, boysAtCloset } from '../../lib/ep02v2-s0107.js';
@@ -61,6 +73,7 @@ export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOO
 
 export default async function ({ W, H, params, renderer }) {
   const tag = params.tag || '';
+  const { anim } = segOf(params);                // animation (render_timeline.py) vs still mode (render.js tags)
   const t = params.t ?? (tag === 'end' ? DUR : 1.2);
   const st = v2State('B08', t);
   const scene = new THREE.Scene();
@@ -103,8 +116,34 @@ export default async function ({ W, H, params, renderer }) {
     brodyHandR: handPos(br.armR), led: boys.led, phone: boys.phone.getWorldPosition(V(0, 0, 0)), brodyShR: br.armR.getWorldPosition(V(0, 0, 0)), brodyShL: br.armL.getWorldPosition(V(0, 0, 0)),
     miloShL: mr.armL.getWorldPosition(V(0, 0, 0)), miloShR: mr.armR.getWorldPosition(V(0, 0, 0)), miloKnee: V(1.75, 0.3, -8.75), peephole: PEEPHOLE_CLOSET });
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(boys.miloHeadPos), aperture: 0.0006, maxblur: 0.006 }, bloom: { strength: 0.4, radius: 0.5, threshold: 0.86 } });
+
+  // ---------------------------------------------------------------- motion (animation mode only; see MOTION PLAN)
+  const BOB = [[0, 0, 0], [0.1, 0.09, 0], [0.25, -0.015, 0], [0.4, 0, 0]];                      // Brody's 'Bro.' dip (rad)
+  const nod = (tt, tc) => 0.035 * Math.exp(-(((tt - tc) / 0.055) ** 2));                        // a syllable nod pulse
+  const TILT = [[1.33, 0, 0], [1.4667, -0.12, 0], [1.9, -0.12, 0], [2.2, 0, 0]];                 // the roll on 'wall'
+  const JAB = [[1.25, 0, 0], [1.33, -0.07, 0], [1.4667, 1.06, 0], [1.58, 1, 0], [1.75, 1, 0], [2.1, 0, 0]]; // 0 rest, 1 jab
+  const HEAD = [[1.2, 0, 0], [2.02, 1.03, 0], [2.2, 1, 0]];                                     // Milo's turn
+  const GAZE = [[1.2, 0, 0], [1.87, 1, 0]];                                                      // his eyes, leading
+  const REST = params.brodyRest ? V(...params.brodyRest) : V(1.1, -1.05, -0.35);                // the hand on his thigh
+  const JABTO = params.brodyJab ? V(...params.brodyJab) : V(1.35, -0.6, -1.05);                // forward at the closet (the lens), in front of his chest
+  const grip = params.grip ? V(...params.grip) : MILO_GRIP;
+  const setState = (tt) => {
+    if (!anim) return;
+    const kh = params.turn ?? hermite(HEAD, tt);
+    const bb = hermite(BOB, tt) + nod(tt, 0.98) + nod(tt, 1.296);
+    const p = poseClosetBoys(boys, {
+      t: tt, miloHead: [MILO_UP * (1 - 0.6 * kh), -0.72 * kh, 0],
+      brodyHead: [BRODY_HEAD[0] + bb, BRODY_HEAD[1], BRODY_HEAD[2] + hermite(TILT, tt)], brodyBody: params.brodyBody ?? 0.18,
+      brodyArmR: REST.clone().lerp(JABTO, hermite(JAB, tt)), miloGrip: grip,
+      breathMilo: { amt: 1, rate: 3.2, anchor: 1.2 }, breathBrody: { amt: 0.9, rate: 3.4, anchor: 1.2 },
+    });
+    setFace(boys.milo, lookFace(-0.72 * (hermite(GAZE, tt) - kh) * DECAL_PER_RAD));
+    cg.position.copy(p.miloHeadPos).add(V(0.75, -1.05, 0.05));
+    if (live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(p.miloHeadPos);
+  };
+  const subs = (tt) => (tt > 1.3 && tt < 1.6 ? 3 : (tt > 1.45 && tt < 2.15) ? 2 : 1);
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.55 }, exposure: params.exp ?? 1.2,
-    update() { live.frame(t, () => {}, 1); },
+    update(tu) { if (anim) live.frame(tu, setState, subs(tu)); else live.frame(t, () => {}, 1); },
   };
 }

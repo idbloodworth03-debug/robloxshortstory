@@ -22,16 +22,24 @@
 //
 // CHARACTER LOCKS: none in frame (the coats are props: Milo's charcoal parka, Brody's orange puffer).
 //
-// MOTION PLAN (for step 4; local seconds per use):
-//   B04 (2.22 s)  locked off, a very slow push-in (3%); the blink at 0.20-0.40 s: the lens closes over 2 frames,
-//                 dark 6 frames, opens over 2 (setOpen 1 -> 0 -> 1, a dry brass tick on the close); then dead still.
-//   B07 (3.17 s)  the tighter frame, locked off, 2% push; nothing moves (the beam holds; a 1-2 px hand tremor at most).
-//   B10 (4.91 s)  B04's framing, locked off; nothing moves; 0.5 s hold after 'So I don't.'
+// MOTION PLAN (for step 4; local seconds per use; edit/timeline.json wins over the step-3 times above):
+//   S04a = B04 (1.967 s, 59 frames, from 9.800 s; beat_t0 2.39): TIMELINE FIX: the cut moved from 9.55 to 9.80 (the
+//                 pause after 'there.'). Locked off with a very slow push-in (3% of the distance, EASE.smooth over the
+//                 clip, the focus following). The blink at f2 (0.067 s, blink-wall): the lens closes over f2-f3
+//                 (setOpen 0.55, 0.18; the dry brass tick on f2), dark f4-f9 (9.933-10.100 s, before 'It's' at 10.115;
+//                 S04-blink = f6), opens over f10-f11 (0.35, 0.78), open from f12; then dead still in the light.
+//   S04b = B07 (3.167 s, 95 frames, from 19.633 s): the tighter frame, locked off, a 2% push (EASE.smooth); the lens
+//                 doesn't move. copy-wall (f14, 'Love'): nothing new happens. Milo's hand tremor shows as a ~1.5 px
+//                 drift of the beam's pool and hot core (the LED and its aim translate +-0.0014 units at ~5 Hz).
+//   S04c = B10 (4.900 s, 147 frames, from 29.867 s): B04's framing, locked off (the edit's rule 4 strip + circle are
+//                 tracked on it), nothing moves; 0.5 s hold after 'So I don't.' (ends 34.27). Only the grain moves.
+//   One sub-frame everywhere (nothing moves faster than ~0.1 px/frame); the blink is per output frame.
 // params (still mode): { tag: ''|'blink'|'b07'|'b10', open (0..1), beam ('b04'|'closet'), cam/look/fov overrides,
 //   flash, hot, exp, report }
 import * as THREE from 'three';
 import { report, softSpot } from '../../lib/helpers-g4.js';
 import { liveBake } from '../../lib/anim-g4.js';
+import { segOf, lensBlink, tremor, frameOf, EASE, remap } from '../../lib/ep02v2-anim-g2.js';
 import { v2State, PEEPHOLE_CLOSET, COATS_V2 } from '../../lib/ep02v2-set.js';
 import { nightSetV2, softBrassEnv, litMetal } from '../../lib/ep02v2-s0107.js';
 
@@ -51,7 +59,9 @@ export const CAMERA = { pos: [FRAMES.b04.cam.x, FRAMES.b04.cam.y, FRAMES.b04.cam
 
 export default async function ({ W, H, params, renderer }) {
   const tag = params.tag || '';
-  const beat = tag === 'b07' ? 'B07' : tag === 'b10' ? 'B10' : 'B04';
+  const { anim, seg } = segOf(params);              // animation: seg a (B04) / b (B07) / c (B10); still mode: tags
+  const beat = anim ? ({ a: 'B04', b: 'B07', c: 'B10' })[seg] ?? 'B04' : tag === 'b07' ? 'B07' : tag === 'b10' ? 'B10' : 'B04';
+  const DUR = params.dur ?? 2;
   const st = v2State(beat, 0);
   const scene = new THREE.Scene();
   const { apt } = nightSetV2(renderer, scene, st, { fog: 0.012, hemi: params.hemi ?? 0.12, env: 0.12 });
@@ -83,8 +93,26 @@ export default async function ({ W, H, params, renderer }) {
   report(params, camera, W, H, { peephole: P, ringTop: P.clone().add(V(0, 0.42, 0)), ringBot: P.clone().add(V(0, -0.42, 0)), rod: V(COATS_V2.milo.x, COATS_V2.milo.y, -8.45),
     parkaEdge: V(4.9, 6.0, -8.64), pufferEdge: V(4.9, 6.0, -8.35), shelf: V(4.9, 7.0, -8.45), led });
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(P), aperture: params.ap ?? 0.0025, maxblur: 0.012 }, bloom: { strength: 0.35, radius: 0.5, threshold: 0.9 } });
+
+  // ---------------------------------------------------------------- motion (animation mode only)
+  const cam0 = camera.position.clone(), look0 = params.look ? V(...params.look) : F.look;
+  const push = beat === 'B04' ? 0.03 : beat === 'B07' ? 0.02 : 0;          // fraction of the camera-to-wall distance
+  const beamL = [main, spill, hot].map((l) => ({ l, p: l.position.clone(), q: l.target.position.clone() }));
+  const TREM = beat === 'B07' ? 0.0014 : 0;                                // world units (~1.5 px at B07's 19 deg)
+  const setState = (tt) => {
+    if (!anim) return;
+    const k = push * EASE.smooth(remap(tt, 0, DUR));
+    camera.position.copy(cam0).lerp(look0, k);
+    camera.lookAt(look0); camera.updateMatrixWorld(true);
+    if (live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(P);
+    if (beat === 'B04') ph.userData.setOpen(params.open ?? lensBlink(frameOf(tt), 2));
+    if (TREM) {
+      const d = V(0, TREM * tremor(tt, 1, 5), TREM * tremor(tt, 7, 4.3));
+      for (const b of beamL) { b.l.position.copy(b.p).add(d); b.l.target.position.copy(b.q).add(d); b.l.target.updateMatrixWorld(); }
+    }
+  };
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.62 }, exposure: params.exp ?? 1.2,
-    update() { live.frame(0, () => {}, 1); },
+    update(t) { live.frame(anim ? t : 0, setState, 1); },
   };
 }

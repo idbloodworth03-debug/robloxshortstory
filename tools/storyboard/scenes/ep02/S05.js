@@ -34,27 +34,34 @@
 //   with a short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain
 //   charcoal-gray hoodie with the hood down and no print. Black joggers, white socks, no shoes. (Both seen from behind.)
 //
-// MOTION PLAN (for step 4; local seconds; episode 11.77 + t):
-//   0.00-3.06  B05: locked off on the front door (the strip slides in over the door's upper half; the red circle on
-//              'let it in'). Nothing moves; the beam's spill on the leaf flickers 1-2% (hand tremor).
-//   3.06-3.30  the strip slides off (edit).
-//   3.30-7.40  the pan right (EASE.inOut) from the front door to the closet, ~54 deg of yaw, while the camera drifts
-//              0.8 further down the hall and rises 1.0 (to look over Milo's head into the closet), fov 66 -> 60.
-//              'switched doors' (~4.5-5.1 s) lands early in the pan, both doors still in frame (S05-arrow): the red
-//              circle on the front door, the arrow arcing to the leaf, the circle on it; the overlay tracks the doors.
-//              'It only moves in the dark.' lands on the closet (from ~6.9 s).
-//   7.40-7.85  hold on the closet.
+// MOTION PLAN (for step 4; local seconds; episode 11.767 + t; edit/timeline.json segment S05, 236 frames = 7.867 s):
+//   0.00-3.30  B05 (beat_t0 -0.003): locked off on the shut front door; the strip slides in (edit, f0), the red circle
+//              on 'let it in' (edit, f59), the strip slides off 3.067-3.30 (edit, f92). Nothing moves; the beam's spill
+//              (the flashlight, its spill, the closet's bounce and inner fill) flickers +-1.5% (hand tremor, ~7 Hz).
+//   3.30-7.40  the pan right (pan-start f99 .. pan-lands f222), ~54 deg of yaw while the camera drifts 0.8 down the
+//              hall and rises 1.0, fov 66 -> 60. TIMELINE FIX: the plan's EASE.inOut is at 60% of the pan when
+//              'doors.' ends (5.50, the front door already out of frame); the curve is now S05_PAN (lib
+//              ep02v2-anim-g2.js), a C1 Hermite: k 0.147 at 'switched' (4.623, f139, circle on the front door), k 0.170
+//              at 4.733 (f142 = S05-arrow, unchanged), k 0.247 at 'doors.' (5.063, f152, the arrow lands on the leaf),
+//              k 0.37 at 5.50 (f165: the front door's knob side still ~200 px in frame), k 0.53 at 'It' (5.92), then
+//              the rest through 'It only moves in the dark.' (peak ~24 deg/s at ~6.2 s), landing at 7.40 (f222,
+//              S05-end) with zero speed. The focus eases from the front door to the closet over k 0.30-0.75.
+//              Motion blur: 1-4 sub-frames by yaw speed (1 under 1.5 deg/s, 4 over 16 deg/s).
+//   7.40-7.87  hold on the closet (f222-f235); the beam's flicker goes on.
+//   (storyboard/anim/S05-track.json: per-frame pixel positions of the front door's knob and the leaf, for the
+//   edit's tracked circles and arrow.)
 // params (still mode): { tag: ''|'arrow'|'end', pan (0..1), t, cam/cam1/look0/look1/fov overrides, fill, rim, door,
 //   inner, bounce, spill, flash, miloDz, rim2/rimA/rimAim/rimOff/rimT (Milo's cold rim), exp, hide (debug), report }
 import * as THREE from 'three';
 import { report, handPos } from '../../lib/helpers-g4.js';
-import { liveBake, EASE, remap } from '../../lib/anim-g4.js';
+import { liveBake } from '../../lib/anim-g4.js';
+import { segOf, s05PanK, s05Camera, hermiteSlope, S05_PAN, tremor, subFrames, EASE, remap, lerp } from '../../lib/ep02v2-anim-g2.js';
 import { nightFill } from '../../lib/ep02-open.js';
 import { v2State, PEEPHOLE_CLOSET, FRONT_DOOR, matteHair } from '../../lib/ep02v2-set.js';
 import { nightSetV2, softBrassEnv, litMetal, boysAtCloset } from '../../lib/ep02v2-s0107.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const DUR = 7.85, PAN = [3.3, 7.4];
+const DUR = 7.85;                           // the take (the timeline cuts it at 7.867); the pan spans 3.30-7.40 (S05_PAN)
 const CAM = V(-3.1, 5.0, -6.8);            // START: down the hall on its LEFT side (the coat-hook wall), a toy figure's eye height
 const CAM1 = V(-3.2, 6.0, -7.6);            // END: drifted 0.8 further down the wall, across from the closet, raised 1.0 (to see over Milo)
 const LOOK0 = V(0.9, 2.45, -13.84);          // the front door (its bottom gap at y ~0.74, inside the safe zone)
@@ -66,6 +73,7 @@ export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK0.x, LOOK0.y, L
 
 export default async function ({ W, H, params, renderer }) {
   const tag = params.tag || '';
+  const { anim } = segOf(params);                // animation (render_timeline.py) vs still mode (render.js tags)
   const t = params.t ?? (tag === 'end' ? DUR : tag === 'arrow' ? 4.73 : 0); // 'arrow' = 'switched doors' (episode 16.5)
   const beat = t < 3.06 ? 'B05' : 'B06';
   const st = v2State(beat, beat === 'B05' ? t : t - 3.06);
@@ -101,25 +109,35 @@ export default async function ({ W, H, params, renderer }) {
   litMetal(ud.closetPeephole, softBrassEnv(renderer, { dir: [-1, -0.2, 0.05], panel: 1.6, room: 0x10141c }), 1.4);
 
   // ---------------------------------------------------------------- camera: a pan (yaw only) about a fixed point
-  const k = params.pan ?? EASE.inOut(remap(t, PAN[0], PAN[1]));
-  const cam = (params.cam ? V(...params.cam) : CAM).clone().lerp(params.cam1 ? V(...params.cam1) : CAM1, k);
-  const l0 = params.look0 ? V(...params.look0) : LOOK0, l1 = params.look1 ? V(...params.look1) : LOOK1;
-  const d0 = l0.clone().sub(cam), d1 = l1.clone().sub(cam);
-  const yaw0 = Math.atan2(d0.x, -d0.z), yaw1 = Math.atan2(d1.x, -d1.z);
-  const pit0 = Math.atan2(d0.y, Math.hypot(d0.x, d0.z)), pit1 = Math.atan2(d1.y, Math.hypot(d1.x, d1.z));
-  const yaw = yaw0 + (yaw1 - yaw0) * k, pit = pit0 + (pit1 - pit0) * k;
-  const camera = new THREE.PerspectiveCamera(params.fov ?? (FOV + (FOV1 - FOV) * k), W / H, 0.1, 120);
-  camera.position.copy(cam);
-  camera.lookAt(cam.clone().add(V(Math.sin(yaw) * Math.cos(pit), Math.sin(pit), -Math.cos(yaw) * Math.cos(pit))));
-  camera.updateMatrixWorld(true);
-
+  // (s05Camera = this module's original pan maths; the progress k follows S05_PAN, see the MOTION PLAN)
+  const camO = { cam: params.cam ? V(...params.cam) : CAM, cam1: params.cam1 ? V(...params.cam1) : CAM1, look0: params.look0 ? V(...params.look0) : LOOK0, look1: params.look1 ? V(...params.look1) : LOOK1, fov: params.fov };
+  const panK = (tt) => params.pan ?? s05PanK(tt);
+  const k = panK(t);
+  const camera = s05Camera(k, new THREE.PerspectiveCamera(FOV, W / H, 0.1, 120), camO);
   const FD = FRONT_DOOR.clone();
-  report(params, camera, W, H, { frontDoor: V(FD.x, 4.0, FD.z), frontDoorL: V(FD.x - 1.9, 4.0, FD.z), frontDoorR: V(FD.x + 1.9, 4.0, FD.z), doorGap: V(FD.x, 0.02, FD.z), doorTop: V(FD.x, 7.8, FD.z),
+  const leafBox = new THREE.Box3().setFromObject(ud.leaf);
+  report(params, camera, W, H, { frontKnob: ud.door.userData.knob.getWorldPosition(V(0, 0, 0)), leafMin: leafBox.min, leafMax: leafBox.max, frontDoor: V(FD.x, 4.0, FD.z), frontDoorL: V(FD.x - 1.9, 4.0, FD.z), frontDoorR: V(FD.x + 1.9, 4.0, FD.z), doorGap: V(FD.x, 0.02, FD.z), doorTop: V(FD.x, 7.8, FD.z),
     leafFree: V(0.53, 4.0, -10.78), closetHinge: V(3.6, 4.0, -10.1), closetKnob: V(3.6, 4.0, -7.1), closetTop: V(3.6, 7.8, -8.6), peephole: PEEPHOLE_CLOSET, miloHead: boys.miloHeadPos, brodyHead: boys.brodyHeadPos, led: boys.led,
     brodyShL: boys.brody.userData.rig.armL.getWorldPosition(V(0, 0, 0)), brodyHandL: handPos(boys.brody.userData.rig.armL), brodyTorso: boys.brody.userData.rig.body.getWorldPosition(V(0, 0, 0)), miloShL: boys.milo.userData.rig.armL.getWorldPosition(V(0, 0, 0)), miloHandL: handPos(boys.milo.userData.rig.armL), miloFootL: handPos(boys.milo.userData.rig.legL), miloFootR: handPos(boys.milo.userData.rig.legR), miloHipL: boys.milo.userData.rig.legL.getWorldPosition(V(0, 0, 0)) });
-  const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(k < 0.5 ? FD : V(3.6, 4, -8.6)), aperture: 0.0004, maxblur: 0.004 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.86 } });
+  const CLOSET_FOCUS = V(3.6, 4, -8.6);
+  const focusAt = (kk) => anim ? lerp(camera.position.distanceTo(FD), camera.position.distanceTo(CLOSET_FOCUS), EASE.smooth(remap(kk, 0.3, 0.75)))
+    : camera.position.distanceTo(kk < 0.5 ? FD : CLOSET_FOCUS);
+  const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: focusAt(k), aperture: 0.0004, maxblur: 0.004 }, bloom: { strength: 0.45, radius: 0.5, threshold: 0.86 } });
+  // the beam's life (animation only): Milo's hand tremor flickers everything the flashlight lights by +-1.5%
+  const beamLights = [boys.fl && boys.fl.spot, boys.fl && boys.fl.spill, boys.hot, inner, bounce].filter(Boolean).map((l) => [l, l.intensity]);
+  const setState = (tt) => {
+    const kk = panK(tt);
+    s05Camera(kk, camera, camO);
+    const f = anim ? 1 + 0.015 * tremor(tt, 3, 7) : 1;
+    for (const [l, i0] of beamLights) l.intensity = i0 * f;
+    if (live.bokehPass) live.bokehPass.uniforms.focus.value = focusAt(kk);
+  };
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.58 }, exposure: params.exp ?? 1.25,
-    update() { live.frame(t, () => {}, 1); },
+    update(tu) {
+      if (!anim) { live.frame(t, setState, 1); return; }
+      const yawSpeed = params.pan != null ? 0 : hermiteSlope(S05_PAN, tu) * 53.7; // deg/s
+      live.frame(tu, setState, subFrames(yawSpeed, [1.5, 8, 16]));
+    },
   };
 }
