@@ -4,1521 +4,2382 @@
   1080,
   1920
  ],
- "duration": 57.25,
- "rendered_frames": 1576,
+ "story_version": 2,
+ "duration": 74.4,
+ "frames": 2232,
+ "rendered_frames": 2019,
  "freeze_focus": [
-  0.509,
-  0.265
+  0.463,
+  0.3333
  ],
  "circle_xy": [
-  550,
-  508
+  429,
+  208
  ],
- "how": "Build edit/timeline.json for Part 2: the picture cut list (one rendered clip per segment) plus every SYNC EVENT,\ni.e. each moment where picture and sound must land together (knocks, the peephole blink, the glint, taps, rings...).\n\n    python3 series/dont-open-the-door/ep02/src/timeline.py\n\nInputs: ../beats.json (beats + shots, measured times from step 2) and ../audio/word_times.json (word times of the voice\nlines, from tools/animatic/align_words.py). Word-anchored events follow the voice track automatically: re-run this\nafter the voices change, then re-check the shots whose events moved.\n\nEvery segment is rendered by tools/storyboard/animate.js as its own clip, frame-exact:\n  frames = round(end*30) - round(start*30); local time of frame i is i/30 (0 = first frame of the segment).\nA shot that appears more than once gets one segment per appearance (S01a, S01b, ...); its scene module receives\nparams.seg ('a', 'b', 'c') and params.segment (the id). Punch-ins (B05, B13 'nuggets', B16) are edit effects on the\nsame clip, not new segments. The sound design places its effects at the SAME event times, so picture and sound stay\nin sync by construction. B28-B29 (52.55-57.25) are a freeze of the S16b clip's LAST frame, made in the edit.",
+ "punch_ins": [
+  {
+   "id": "punch-nuggets",
+   "segment": "S08",
+   "t": 40.96,
+   "frame": 1229,
+   "to_frame": 1258,
+   "zoom": 1.2,
+   "snap": true,
+   "fix_px": [
+    468,
+    444
+   ],
+   "note": "edit only: B12's snap punch-in on 'nuggets' (no camera move, no cut), held to the cut"
+  },
+  {
+   "id": "punch-freeze",
+   "segment": "FREEZE",
+   "t": 69.7,
+   "frame": 2091,
+   "to_frame": 2232,
+   "zoom": 1.2,
+   "ease_out_frames": 8,
+   "fix_px": [
+    500,
+    640
+   ],
+   "circle_after_punch_px": [
+    415,
+    122
+   ],
+   "note": "edit only: C5; freeze_focus/circle_xy measured on the approved still S12-end.png: re-measure on the rendered S12 last frame. Known conflict: the circle after the punch crosses the y 160 safe line."
+  }
+ ],
+ "how": "Build edit/timeline.json for Part 2 (story v2, \"Your Own Voice\"): the picture cut list every later step renders from\n(one rendered clip per segment, plus the edit-made black and freeze), every cut with its episode time and frame, and\nevery SYNC EVENT, i.e. each moment where picture and sound must land together (knocks, door jolts, blinks, the latch,\nthe beam landing, the switch clicks, the phone dying, the knob...).\n\n    python3 series/dont-open-the-door/ep02/src/timeline.py\n\nInputs (never hand-edit the outputs; re-run this after any of them changes):\n  ../audio/timing.json        the measured beat starts/ends (step 2, story_version 2) and the runtime (74.40 s)\n  ../beats.json               each beat's shots (src/build.py from src/data.py) and the freeze flag\n  ../audio/word_times.json    measured word starts/ends per line (episode seconds)\n  ../storyboard/frames.json   'beat_sheet': per beat, the approved stills on screen and each one's span in the beat\n                              ('black_to' = the picture holds full black until then); 'frames': each still's beat + t\n\nSegments: every appearance of a setup is one segment (a setup used more than once gets ids S01a, S01b, ...; its scene\nmodule receives params.seg 'a'/'b'/'c' and params.segment = the id). Continuous takes across beats are ONE segment\n(S01a B01-B02, S05 B05-B06, S08 B11-B12, S11 B15-B18). kind: 'clip' (rendered by tools/storyboard/animate.js via\ntools/storyboard/render_timeline.py into render/clips/<ID>.mp4), 'black' (B14's full black, made in the edit) or\n'freeze' (B20: the S12 clip's LAST frame held, made in the edit). Edit-made segments carry frozen: true, so\nrender_timeline.py skips them; their frames still count. Frame math (frame-exact, no gaps, no overlaps, asserted):\n  frame0 = round(start*30), frame1 = round(end*30), frames = frame1 - frame0; local time of frame i = i/30, measured\n  from the segment's FIRST FRAME (frame0/30, which can sit up to half a frame off the beat time 'start').\nEach segment lists 'beats': the beat-local time of its local 0 ('beat_t0': beat_t = local + beat_t0) for every beat it\ncovers, so a module that times itself in beat seconds (v2State(beat, t)) can convert.\n\nCuts: an in-beat cut comes from the beat_sheet span, except where CUT_RULES moves it off a spoken word (asserted: no cut\nframe lands inside a measured word; a cut 'on' a word sits on the last frame boundary at or before its onset, so the\npicture leads the word by < 1 frame). The beat_sheet must agree with the result within half a frame (asserted), so the\nstoryboard docs match this file.\n\nEvents: (id, anchor, picture, sound). Anchors: (beat, seconds) = beat start + seconds, snapped to its frame (t is\nthat frame's time, so the sound lands on the picture's frame); (beat, 'word') = that word's\nmeasured onset; (beat, 'word', +s) = onset + s; (beat, 'word', 'end', +s) = the word's measured end + s; ('@', SEG, n)\n= frame n of segment SEG. Word-anchored events follow the voice track automatically. A picture text starting with\n'(edit only)' is an overlay, punch-in, black or freeze made in the edit: nobody animates it (edit_only: true). The\nsound step places its effects at the SAME event times, so picture and sound stay in sync by construction. 'plan' notes\nwhere a scene module's MOTION PLAN timed the moment differently: this file (the locked script + measured audio) wins.",
  "segments": [
   {
    "id": "S01a",
+   "kind": "clip",
    "shot": "S01",
-   "seg": "a",
-   "start": 0.0,
-   "end": 1.47,
-   "frame0": 0,
-   "frames": 44,
-   "dur": 1.4667,
-   "beats": [
-    "B01"
-   ],
-   "clip": "render/clips/S01a.mp4",
    "scene": "scenes/ep02/S01.js",
+   "seg": "a",
+   "clip": "render/clips/S01a.mp4",
+   "start": 0.0,
+   "end": 4.0667,
+   "frame0": 0,
+   "frame1": 122,
+   "frames": 122,
+   "dur": 4.0667,
+   "beats": [
+    {
+     "beat": "B01",
+     "local_from": 0.0,
+     "local_to": 2.4667,
+     "beat_t0": 0.0
+    },
+    {
+     "beat": "B02",
+     "local_from": 2.4667,
+     "local_to": 4.0667,
+     "beat_t0": -2.48
+    }
+   ],
    "events": [
     {
-     "id": "knock-1",
+     "id": "knock-hook",
      "local": 0.0,
      "local_frame": 0,
-     "picture": "the back wall shudders faintly behind the peephole: a puff of plaster dust from the cracked ring, the coat sleeves sway",
-     "sound": "KNOCK 1 (quiet, no sub, ducked under the narrator)"
+     "t": 0.0,
+     "frame": 0,
+     "edit_only": false,
+     "picture": "the late third knock on frame 0: Milo's bedroom door's leaf jolts toward the lens (state.knock: keyed so the full jolt shows on f0-f1, gone by ~f6); the brass peephole already on the door. (edit) the frame shake of the scare peak (C4: 12 frames, 24 px, 6% bump), as knock-3",
+     "sound": "the late third KNOCK at full level with its sub-bass thump: the same file and take as B18's third knock; its tail ducks 6 dB under the copy from 0.45 s"
     },
     {
-     "id": "knock-2",
-     "local": 0.5,
-     "local_frame": 15,
-     "picture": "second faint shudder, a little more dust",
-     "sound": "KNOCK 2 (quiet)"
-    },
-    {
-     "id": "blink-1",
-     "local": 0.952,
-     "local_frame": 29,
-     "picture": "the peephole lens goes dark for 3 frames and comes back (it blinks)",
-     "sound": "tiny brass tick"
+     "id": "blink-hook",
+     "local": 1.66,
+     "local_frame": 50,
+     "t": 1.66,
+     "frame": 50,
+     "edit_only": false,
+     "picture": "the brass lens goes dark for exactly 4 frames from the word's onset frame (setOpen 0) and comes back: it blinks",
+     "sound": "a tiny dry brass tick"
     }
    ]
   },
   {
    "id": "S02",
+   "kind": "clip",
    "shot": "S02",
-   "seg": null,
-   "start": 1.47,
-   "end": 3.1,
-   "frame0": 44,
-   "frames": 49,
-   "dur": 1.6333,
-   "beats": [
-    "B02"
-   ],
-   "clip": "render/clips/S02.mp4",
    "scene": "scenes/ep02/S02.js",
+   "seg": null,
+   "clip": "render/clips/S02.mp4",
+   "start": 4.0667,
+   "end": 5.2667,
+   "frame0": 122,
+   "frame1": 158,
+   "frames": 36,
+   "dur": 1.2,
+   "beats": [
+    {
+     "beat": "B03",
+     "local_from": 0.0,
+     "local_to": 1.2,
+     "beat_t0": 0.0067
+    }
+   ],
    "events": [
     {
-     "id": "knock-3",
+     "id": "card-3h",
      "local": 0.0,
      "local_frame": 0,
-     "picture": "the late third knock lands ON the cut to S02: Milo flinches and freezes, his beam trembling",
-     "sound": "KNOCK 3, full level, sub-bass thump"
+     "t": 4.0667,
+     "frame": 122,
+     "edit_only": true,
+     "picture": "(edit only) on the cut back: the big centre card '3 HOURS EARLIER' under a large clock spinning back 5:59 -> 3:01, held 1.0 s over Part 1's freeze, then the clock shrinks into the corner ('3:01 AM'); the top label 'DON'T OPEN THE DOOR - PART 2' fades in (0.25 s) and the tally 'RULES BROKEN: 1' shows. Under it Part 1's freeze holds: breathing only, Brody's wrist creeps the last few degrees",
+     "sound": "(none at the cut: the latch click is at 0.35 s, see latch)"
+    },
+    {
+     "id": "latch",
+     "local": 0.3333,
+     "local_frame": 10,
+     "t": 4.4,
+     "frame": 132,
+     "edit_only": false,
+     "picture": "the latch gives: the leaf kicks a hair and the swing starts (closetOpen, EASE.inOut 0.35-1.20); Part 1's brass glint between the slats starts to fade as the leaf moves (glintK)",
+     "sound": "latch click (Part 1's latch file), then a short hinge creak through the swing",
+     "plan": "beats.json B02 sfx says 'On the cut to B03: Part 1's closet latch click'; B03's action, sfx, the state (latch 0.35) and S02.js put it at 0.35 s, with the picture: 0.35 s here"
+    },
+    {
+     "id": "glint-gone",
+     "local": 0.6,
+     "local_frame": 18,
+     "t": 4.6667,
+     "frame": 140,
+     "edit_only": false,
+     "picture": "Part 1's glint is gone for good (faded 0.35-0.60, never comes back); the closet interior is the real one",
+     "sound": "(none: under the creak)"
+    },
+    {
+     "id": "ta-da",
+     "local": 1.1,
+     "local_frame": 33,
+     "t": 5.1667,
+     "frame": 155,
+     "edit_only": false,
+     "picture": "Brody (let go of the leaf ~0.90 by the front door) has his big ta-da arm up at the open closet; Milo has lowered his reaching hand (0.40-0.90) and holds the phone out at arm's length (0.50-1.00): the beam has poured in over Part 1's torn scrap on the closet floor and onto the coat hems (S02-end)",
+     "sound": "(none)"
     }
    ]
   },
   {
    "id": "S03",
+   "kind": "clip",
    "shot": "S03",
-   "seg": null,
-   "start": 3.1,
-   "end": 5.36,
-   "frame0": 93,
-   "frames": 68,
-   "dur": 2.2667,
-   "beats": [
-    "B03"
-   ],
-   "clip": "render/clips/S03.mp4",
    "scene": "scenes/ep02/S03.js",
+   "seg": null,
+   "clip": "render/clips/S03.mp4",
+   "start": 5.2667,
+   "end": 9.8,
+   "frame0": 158,
+   "frame1": 294,
+   "frames": 136,
+   "dur": 4.5333,
+   "beats": [
+    {
+     "beat": "B03",
+     "local_from": 0.0,
+     "local_to": 2.1333,
+     "beat_t0": 1.2067
+    },
+    {
+     "beat": "B04",
+     "local_from": 2.1333,
+     "local_to": 4.5333,
+     "beat_t0": -2.1433
+    }
+   ],
    "events": [
     {
-     "id": "glint-shut",
-     "local": 0.03,
-     "local_frame": 1,
-     "picture": "Part 1's brass glint high between the slats dips and is gone for good (3-frame dip, then dark)",
-     "sound": "tiny brass tick"
+     "id": "coats-sway",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 5.2667,
+     "frame": 158,
+     "edit_only": false,
+     "picture": "S03's first frame (the cut at 1.2 s): the coats in the beam still sway a little from the swing and settle by ~0.85 s local; 0.85 s of silence before the line",
+     "sound": "hangers clink as the air moves (from the end of the swing into the first ~0.5 s of S03), then dead quiet (no hum)"
     },
     {
-     "id": "latch",
-     "local": 0.13,
-     "local_frame": 4,
-     "picture": "the latch gives: Brody's wrist finishes the turn, the leaf kicks a hair",
-     "sound": "latch click + knob creak (the same file as Part 1)"
+     "id": "beam-drift",
+     "local": 0.8703,
+     "local_frame": 26,
+     "t": 6.137,
+     "frame": 184,
+     "edit_only": false,
+     "picture": "the beam drifts slowly across the coat hems (parka -> puffer -> back to the gap between them) through 'Just coats.'",
+     "sound": "(voice)"
     },
     {
-     "id": "door-swing",
-     "local": 0.18,
-     "local_frame": 5,
-     "picture": "Brody swings the slatted door wide (eases out, fully open by \"And\")",
-     "sound": "slatted door swing + rattle"
+     "id": "beam-climb",
+     "local": 1.6453,
+     "local_frame": 49,
+     "t": 6.912,
+     "frame": 207,
+     "edit_only": false,
+     "picture": "Milo's arm lifts: the beam climbs the back wall from the hems past the coats; the camera tilts up with it",
+     "sound": "(none: silence)"
     },
     {
-     "id": "hangers",
-     "local": 0.675,
-     "local_frame": 20,
-     "picture": "the door reaches fully open; the coats on the rod swing a little and settle",
-     "sound": "hangers clink"
-    },
-    {
-     "id": "beam-settles",
-     "local": 0.892,
-     "local_frame": 27,
-     "picture": "Milo's beam settles on the brass peephole in its cracked ring; the slow push-in runs from here",
-     "sound": "(none)"
+     "id": "beam-lands",
+     "local": 2.1333,
+     "local_frame": 64,
+     "t": 7.4,
+     "frame": 222,
+     "edit_only": false,
+     "picture": "the beam lands on the brass peephole in its ring of fresh cracked plaster, exactly where Part 1's glint was (3% overshoot, settled by B04 0.15); the brass flares ~0.3 s with Part 1's glint look ('that glint was this'), then settles to plain brass; the hot core up by ~0.25. Then dead still: 0.6 s of silence, then the line",
+     "sound": "(none: silence, the drone only)"
     }
    ]
   },
   {
-   "id": "S04",
+   "id": "S04a",
+   "kind": "clip",
    "shot": "S04",
-   "seg": null,
-   "start": 5.36,
-   "end": 10.03,
-   "frame0": 161,
-   "frames": 140,
-   "dur": 4.6667,
-   "beats": [
-    "B04",
-    "B05"
-   ],
-   "clip": "render/clips/S04.mp4",
    "scene": "scenes/ep02/S04.js",
+   "seg": "a",
+   "clip": "render/clips/S04a.mp4",
+   "start": 9.8,
+   "end": 11.7667,
+   "frame0": 294,
+   "frame1": 353,
+   "frames": 59,
+   "dur": 1.9667,
+   "beats": [
+    {
+     "beat": "B04",
+     "local_from": 0.0,
+     "local_to": 1.9667,
+     "beat_t0": 2.39
+    }
+   ],
    "events": [
     {
-     "id": "beam-note",
-     "local": 0.0,
-     "local_frame": 0,
-     "picture": "the beam arrives on the note (it slides in from frame right over the first ~6 frames); the torn bottom edge flutters",
-     "sound": "soft beam whoosh + paper flutter"
-    },
-    {
-     "id": "circle-rule4",
-     "local": 0.05,
-     "local_frame": 1,
-     "picture": "(edit only) the red circle draws around rule 4 over 0.4 s",
-     "sound": "(none)"
-    },
-    {
-     "id": "piano",
-     "local": 1.555,
-     "local_frame": 46,
-     "picture": "(none)",
-     "sound": "one low piano note"
-    },
-    {
-     "id": "punch-rule4",
-     "local": 2.59,
-     "local_frame": 77,
-     "picture": "(edit only) snap punch-in 100 -> 122% on rule 4",
-     "sound": "(none)"
-    },
-    {
-     "id": "dun",
-     "local": 3.863,
-     "local_frame": 116,
-     "picture": "(none)",
-     "sound": "low 'dun'; the pulse drops out"
+     "id": "blink-wall",
+     "local": 0.0667,
+     "local_frame": 2,
+     "t": 9.8667,
+     "frame": 296,
+     "edit_only": false,
+     "picture": "the slow blink, in the pause after 'never there.': the lens closes over 2 frames (S04a f2-f3), stays dark 6 frames (f4-f9, 9.933-10.100 s, all before 'It's' at 10.115 s), opens over 2 frames (f10-f11); then dead still in the light through 'It's behind that wall.' (S04-blink = a dark frame)",
+     "sound": "a dry brass tick on the close (f2)",
+     "plan": "S04.js: 'B04 (2.22 s) the blink at 0.20-0.40 s' with the cut at 9.55 s; the cut is now 9.80 s and S04a runs 1.97 s, so the blink is at S04a 0.067-0.367 s (episode 9.867-10.167)"
     }
    ]
   },
   {
    "id": "S05",
+   "kind": "clip",
    "shot": "S05",
-   "seg": null,
-   "start": 10.03,
-   "end": 12.39,
-   "frame0": 301,
-   "frames": 71,
-   "dur": 2.3667,
-   "beats": [
-    "B06"
-   ],
-   "clip": "render/clips/S05.mp4",
    "scene": "scenes/ep02/S05.js",
+   "seg": null,
+   "clip": "render/clips/S05.mp4",
+   "start": 11.7667,
+   "end": 19.6333,
+   "frame0": 353,
+   "frame1": 589,
+   "frames": 236,
+   "dur": 7.8667,
+   "beats": [
+    {
+     "beat": "B05",
+     "local_from": 0.0,
+     "local_to": 3.0667,
+     "beat_t0": -0.0033
+    },
+    {
+     "beat": "B06",
+     "local_from": 3.0667,
+     "local_to": 7.8667,
+     "beat_t0": -3.0633
+    }
+   ],
    "events": [
     {
-     "id": "pat-1",
-     "local": 0.12,
-     "local_frame": 3,
-     "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-     "sound": "pat + hanger clack"
+     "id": "strip-2-in",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 11.7667,
+     "frame": 353,
+     "edit_only": true,
+     "picture": "(edit only) the rule 2 strip '2. IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.' slides in over the front door's upper half, held to the end of B05. Under it S05 is locked off on the shut front door: nothing moves (the beam's spill on the leaf flickers 1-2%)",
+     "sound": "paper rustle"
     },
     {
-     "id": "pat-2",
-     "local": 0.42,
-     "local_frame": 13,
-     "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-     "sound": "pat + hanger clack"
+     "id": "circle-rule2",
+     "local": 1.9653,
+     "local_frame": 59,
+     "t": 13.732,
+     "frame": 412,
+     "edit_only": true,
+     "picture": "(edit only) the red marker circle draws around 'ANSWERING LETS IT IN' on 'let it in'",
+     "sound": "marker squeak"
     },
     {
-     "id": "pat-3",
-     "local": 0.72,
-     "local_frame": 21,
-     "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-     "sound": "pat + hanger clack"
+     "id": "strip-2-out",
+     "local": 3.0666,
+     "local_frame": 92,
+     "t": 14.8333,
+     "frame": 445,
+     "edit_only": true,
+     "picture": "(edit only) the rule 2 strip slides off (0.00-0.24)",
+     "sound": "(none: the pan is silent)"
     },
     {
-     "id": "pat-4",
-     "local": 1.02,
-     "local_frame": 31,
-     "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-     "sound": "pat + hanger clack"
+     "id": "pan-start",
+     "local": 3.3,
+     "local_frame": 99,
+     "t": 15.0667,
+     "frame": 452,
+     "edit_only": false,
+     "picture": "the slow pan right starts (EASE.inOut to pan-lands: ~54 deg of yaw, the camera drifts 0.8 down the hall and rises 1.0, fov 66 -> 60); BOTH doors must stay in frame until 'doors.' ends (17.270 s = S05 local 5.50)",
+     "sound": "(none: the pan is silent)",
+     "plan": "S05.js: 'switched doors (~4.5-5.1 s)' and 'It only moves in the dark. from ~6.9 s': measured 'switched' 4.62-5.06, 'doors.' 5.06-5.50, 'It' 5.92, 'dark.' 7.02-7.35 (S05 local)"
     },
     {
-     "id": "pat-5",
-     "local": 1.32,
-     "local_frame": 39,
-     "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-     "sound": "pat + hanger clack"
+     "id": "circle-front-door",
+     "local": 4.6233,
+     "local_frame": 139,
+     "t": 16.39,
+     "frame": 492,
+     "edit_only": true,
+     "picture": "(edit only) a red marker circle lands on the front door, and the red arrow arcs through the air to the closet leaf over 'switched' (S05-arrow); the overlay tracks the doors through the pan",
+     "sound": "(none)"
     },
     {
-     "id": "pocket",
-     "local": 1.59,
-     "local_frame": 48,
-     "picture": "Brody's hand dives into the old brown coat's pocket",
-     "sound": "pocket rustle"
+     "id": "circle-closet",
+     "local": 5.0633,
+     "local_frame": 152,
+     "t": 16.83,
+     "frame": 505,
+     "edit_only": true,
+     "picture": "(edit only) the arrow lands: a second red circle on the open closet leaf (door to door)",
+     "sound": "(none)"
     },
     {
-     "id": "boing",
-     "local": 2.04,
-     "local_frame": 61,
-     "picture": "Brody pops back out of the coats, empty-handed, grinning (cartoon pop)",
-     "sound": "cartoon 'boing'"
+     "id": "arrow-gone",
+     "local": 7.0233,
+     "local_frame": 211,
+     "t": 18.79,
+     "frame": 564,
+     "edit_only": true,
+     "picture": "(edit only) the arrow and both circles are gone by 'dark'",
+     "sound": "(none)"
+    },
+    {
+     "id": "pan-lands",
+     "local": 7.4043,
+     "local_frame": 222,
+     "t": 19.171,
+     "frame": 575,
+     "edit_only": false,
+     "picture": "the pan settles on the open closet glowing with the beam, its back wall lit around the peephole (S05-end); hold to the cut. 'It only moves in the dark.' starts mid-pan (17.686 s, ~70% of the pan) and ends on the landing",
+     "sound": "(none)"
     }
    ]
   },
   {
-   "id": "S06a",
-   "shot": "S06",
-   "seg": "a",
-   "start": 12.39,
-   "end": 14.02,
-   "frame0": 372,
-   "frames": 49,
-   "dur": 1.6333,
+   "id": "S04b",
+   "kind": "clip",
+   "shot": "S04",
+   "scene": "scenes/ep02/S04.js",
+   "seg": "b",
+   "clip": "render/clips/S04b.mp4",
+   "start": 19.6333,
+   "end": 22.8,
+   "frame0": 589,
+   "frame1": 684,
+   "frames": 95,
+   "dur": 3.1667,
    "beats": [
-    "B07"
+    {
+     "beat": "B07",
+     "local_from": 0.0,
+     "local_to": 3.1667,
+     "beat_t0": 0.0133
+    }
    ],
-   "clip": "render/clips/S06a.mp4",
-   "scene": "scenes/ep02/S06.js",
    "events": [
     {
-     "id": "yell",
-     "local": 0.075,
-     "local_frame": 2,
-     "picture": "Brody leans into the coats, hands cupped, up on his toes",
+     "id": "copy-wall",
+     "local": 0.4547,
+     "local_frame": 14,
+     "t": 20.088,
+     "frame": 603,
+     "edit_only": false,
+     "picture": "nothing moves: the lens holds dead still in the beam (no blink, no reaction; a 1-2 px hand tremor at most); the 2% push only",
+     "sound": "(voice) GUEST-MILO through the closet's back wall (wall muffle, centred); the drone thins out"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "kind": "clip",
+   "shot": "S06",
+   "scene": "scenes/ep02/S06.js",
+   "seg": null,
+   "clip": "render/clips/S06.mp4",
+   "start": 22.8,
+   "end": 25.1333,
+   "frame0": 684,
+   "frame1": 754,
+   "frames": 70,
+   "dur": 2.3333,
+   "beats": [
+    {
+     "beat": "B08",
+     "local_from": 0.0,
+     "local_to": 2.3333,
+     "beat_t0": 0.01
+    }
+   ],
+   "events": [
+    {
+     "id": "bro-bob",
+     "local": 0.113,
+     "local_frame": 3,
+     "t": 22.913,
+     "frame": 687,
+     "edit_only": false,
+     "picture": "Brody (already turned to Milo across the cut) gives a small head bob on \"Bro.\"",
      "sound": "(voice)"
     },
     {
-     "id": "ka-ching",
-     "local": 1.347,
-     "local_frame": 40,
-     "picture": "(edit only) corner pop 'NOPE.'",
-     "sound": "small 'ka-ching'; the goofy beat stops dead at the end of the line"
+     "id": "why-nod",
+     "local": 0.98,
+     "local_frame": 29,
+     "t": 23.78,
+     "frame": 713,
+     "edit_only": false,
+     "picture": "Brody's 4 Hz syllable nod through 'Why are you in the wall?'",
+     "sound": "(voice)"
+    },
+    {
+     "id": "milo-turn",
+     "local": 1.2,
+     "local_frame": 36,
+     "t": 24.0,
+     "frame": 720,
+     "edit_only": false,
+     "picture": "Milo's head starts the slow turn to Brody (EASE.inOut ~41 deg, his eyes lead by 0.15 s), done by S06 local 2.20 (f66), then dead still to the cut (S06-end)",
+     "sound": "(none)"
+    },
+    {
+     "id": "wall-tilt",
+     "local": 1.48,
+     "local_frame": 44,
+     "t": 24.28,
+     "frame": 728,
+     "edit_only": false,
+     "picture": "Brody's small head tilt lands on 'wall'; with it the script's thumb jab at the wall (B08 body: 'jabs a thumb at the wall, head tilted'), a short jab back toward the closet, the hand back on his thigh by ~f63 so S06/S06-end hold",
+     "sound": "(voice)",
+     "plan": "S06.js has no thumb jab (Brody's right hand rests on his thigh): beats.json B08 asks for one"
+    },
+    {
+     "id": "boop",
+     "local": 1.842,
+     "local_frame": 55,
+     "t": 24.642,
+     "frame": 739,
+     "edit_only": false,
+     "picture": "nothing new on the sound: Brody holds the tilt, Milo is still turning (his look lands ~0.36 s later, then 0.15 s dead still: the 0.5 s reaction)",
+     "sound": "a small comic 'boop' just after 'wall' (the friend-gag sound); the drone dips under the gag"
     }
    ]
   },
   {
-   "id": "S07a",
+   "id": "S07",
+   "kind": "clip",
    "shot": "S07",
-   "seg": "a",
-   "start": 14.02,
-   "end": 15.8,
-   "frame0": 421,
-   "frames": 53,
-   "dur": 1.7667,
-   "beats": [
-    "B08"
-   ],
-   "clip": "render/clips/S07a.mp4",
    "scene": "scenes/ep02/S07.js",
+   "seg": null,
+   "clip": "render/clips/S07.mp4",
+   "start": 25.1333,
+   "end": 29.8667,
+   "frame0": 754,
+   "frame1": 896,
+   "frames": 142,
+   "dur": 4.7333,
+   "beats": [
+    {
+     "beat": "B09",
+     "local_from": 0.0,
+     "local_to": 4.7333,
+     "beat_t0": -0.0067
+    }
+   ],
    "events": [
     {
-     "id": "clock-tick",
+     "id": "eyes-door",
+     "local": 2.5767,
+     "local_frame": 77,
+     "t": 27.71,
+     "frame": 831,
+     "edit_only": false,
+     "picture": "on 'door' his eyes slide right toward the front door (3 frames); the head follows ~11 deg over 0.4 s (EASE.out) (S07-door)",
+     "sound": "(voice; 'door' red in the captions)"
+    },
+    {
+     "id": "eyes-back",
+     "local": 3.8667,
+     "local_frame": 116,
+     "t": 29.0,
+     "frame": 870,
+     "edit_only": false,
+     "picture": "on 'too' the eyes snap back to the wall (2 frames); the head eases back over 0.5 s; hold to the cut",
+     "sound": "(voice)"
+    }
+   ]
+  },
+  {
+   "id": "S04c",
+   "kind": "clip",
+   "shot": "S04",
+   "scene": "scenes/ep02/S04.js",
+   "seg": "c",
+   "clip": "render/clips/S04c.mp4",
+   "start": 29.8667,
+   "end": 34.7667,
+   "frame0": 896,
+   "frame1": 1043,
+   "frames": 147,
+   "dur": 4.9,
+   "beats": [
+    {
+     "beat": "B10",
+     "local_from": 0.0,
+     "local_to": 4.9,
+     "beat_t0": 0.0067
+    }
+   ],
+   "events": [
+    {
+     "id": "strip-4-in",
      "local": 0.0,
      "local_frame": 0,
-     "picture": "(edit only) the corner clock flips to '3:02 AM'",
-     "sound": "one clock tick"
+     "t": 29.8667,
+     "frame": 896,
+     "edit_only": true,
+     "picture": "(edit only) the rule 4 strip '4. IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.' slides in above the peephole (the dark y ~200-540), held the whole beat. Under it S04c is locked off: nothing moves; 0.5 s hold after 'So I don't.'",
+     "sound": "paper rustle"
     },
     {
-     "id": "knock-4",
-     "local": 0.12,
-     "local_frame": 3,
-     "picture": "the coats jolt away from the lens, hangers rattle, small camera shake; Brody does not move",
-     "sound": "KNOCK (full, sub, hanger rattle)"
-    },
-    {
-     "id": "knock-5",
-     "local": 0.62,
-     "local_frame": 18,
-     "picture": "coats jolt, hangers rattle, small shake",
-     "sound": "KNOCK (full, sub)"
-    },
-    {
-     "id": "knock-6",
-     "local": 1.57,
-     "local_frame": 47,
-     "picture": "coats jolt hardest, hangers rattle, bigger shake (a beat late)",
-     "sound": "KNOCK (full, sub, the loudest of the three)"
+     "id": "circle-rule4",
+     "local": 0.5133,
+     "local_frame": 15,
+     "t": 30.38,
+     "frame": 911,
+     "edit_only": true,
+     "picture": "(edit only) the red marker circle draws around the rule 4 strip from 'four'",
+     "sound": "marker squeak"
     }
    ]
   },
   {
-   "id": "S01b",
-   "shot": "S01",
-   "seg": "b",
-   "start": 15.8,
-   "end": 17.5,
-   "frame0": 474,
-   "frames": 51,
-   "dur": 1.7,
+   "id": "S08",
+   "kind": "clip",
+   "shot": "S08",
+   "scene": "scenes/ep02/S08.js",
+   "seg": null,
+   "clip": "render/clips/S08.mp4",
+   "start": 34.7667,
+   "end": 41.9333,
+   "frame0": 1043,
+   "frame1": 1258,
+   "frames": 215,
+   "dur": 7.1667,
    "beats": [
-    "B09"
+    {
+     "beat": "B11",
+     "local_from": 0.0,
+     "local_to": 4.4,
+     "beat_t0": -0.0033
+    },
+    {
+     "beat": "B12",
+     "local_from": 4.4,
+     "local_to": 7.1667,
+     "beat_t0": -4.4033
+    }
    ],
-   "clip": "render/clips/S01b.mp4",
-   "scene": "scenes/ep02/S01.js",
    "events": [
     {
-     "id": "blink-2",
-     "local": 1.11,
+     "id": "clock-303",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 34.7667,
+     "frame": 1043,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock reads '3:03 AM' (no flip) and the battery icon '61%' sits by the propped phone. Under it Brody's right (wristband) arm swings up beside the switch, his head turning to it (0.00-0.12)",
+     "sound": "(none)"
+    },
+    {
+     "id": "click-1",
+     "local": 0.1666,
+     "local_frame": 5,
+     "t": 34.9333,
+     "frame": 1048,
+     "edit_only": false,
+     "picture": "the toggle goes down under Brody's hand: nothing lights (S08)",
+     "sound": "light-switch click 1 over dead silence (no hum comes back)"
+    },
+    {
+     "id": "click-2",
+     "local": 0.5,
+     "local_frame": 15,
+     "t": 35.2667,
+     "frame": 1058,
+     "edit_only": false,
+     "picture": "the toggle goes back up: nothing",
+     "sound": "light-switch click 2"
+    },
+    {
+     "id": "shrug",
+     "local": 1.0833,
      "local_frame": 33,
-     "picture": "the peephole blinks once (lens dark for 3 frames)",
-     "sound": "tiny brass tick"
-    }
-   ]
-  },
-  {
-   "id": "S06b",
-   "shot": "S06",
-   "seg": "b",
-   "start": 17.5,
-   "end": 19.32,
-   "frame0": 525,
-   "frames": 55,
-   "dur": 1.8333,
-   "beats": [
-    "B10"
-   ],
-   "clip": "render/clips/S06b.mp4",
-   "scene": "scenes/ep02/S06.js",
-   "events": [
+     "t": 35.85,
+     "frame": 1076,
+     "edit_only": false,
+     "picture": "Brody's head is back round (by 'No') and his arm comes down (by S08 local 1.4) with a shrug, its apex on 'power' (the script: 'hopeful flick, then a shrug'); Milo looks at his propped phone through the line",
+     "sound": "(voice)",
+     "plan": "S08.js has no shrug (only 'his head comes back round by 0.8; his arm comes down by 1.4')"
+    },
     {
-     "id": "grab",
-     "local": 0.461,
-     "local_frame": 14,
-     "picture": "Milo's hand lunges into frame for Brody's sleeve and stops short (no contact)",
+     "id": "phone-up",
+     "local": 4.4,
+     "local_frame": 132,
+     "t": 39.1667,
+     "frame": 1175,
+     "edit_only": false,
+     "picture": "Brody's left hand brings his dead black phone up beside his head, screen to the lens, by B12 0.3 (S08-b12); Milo looks at it; hold",
      "sound": "(none)"
     },
     {
-     "id": "beep",
-     "local": 1.541,
-     "local_frame": 46,
-     "picture": "(edit only) corner pop 'BRODY NO.'",
-     "sound": "tiny answering-machine 'beep'"
-    }
-   ]
-  },
-  {
-   "id": "S08a",
-   "shot": "S08",
-   "seg": "a",
-   "start": 19.32,
-   "end": 21.12,
-   "frame0": 580,
-   "frames": 54,
-   "dur": 1.8,
-   "beats": [
-    "B11"
-   ],
-   "clip": "render/clips/S08a.mp4",
-   "scene": "scenes/ep02/S08.js",
-   "events": [
-    {
-     "id": "thumbs-up",
-     "local": 0.048,
-     "local_frame": 1,
-     "picture": "Brody shoots Milo a beaming thumbs-up",
-     "sound": "(none)"
-    },
-    {
-     "id": "deadpan",
-     "local": 0.23,
-     "local_frame": 6,
-     "picture": "Milo's head turn to the lens finishes: the flat look lands and holds dead still",
-     "sound": "(none)"
-    },
-    {
-     "id": "stamp",
-     "local": 0.695,
-     "local_frame": 20,
-     "picture": "(edit only) red stamp 'RULE 4: BROKEN' slams on with a small shake, flies to the tally",
-     "sound": "wrong-answer buzzer + stamp slam"
-    }
-   ]
-  },
-  {
-   "id": "S07b",
-   "shot": "S07",
-   "seg": "b",
-   "start": 21.12,
-   "end": 22.9,
-   "frame0": 634,
-   "frames": 53,
-   "dur": 1.7667,
-   "beats": [
-    "B12"
-   ],
-   "clip": "render/clips/S07b.mp4",
-   "scene": "scenes/ep02/S07.js",
-   "events": [
-    {
-     "id": "lean-in",
-     "local": 0.87,
-     "local_frame": 26,
-     "picture": "Brody, head tilted, leans in toward the lens (coats rustle)",
-     "sound": "coat rustle"
-    }
-   ]
-  },
-  {
-   "id": "S08b",
-   "shot": "S08",
-   "seg": "b",
-   "start": 22.9,
-   "end": 24.94,
-   "frame0": 687,
-   "frames": 61,
-   "dur": 2.0333,
-   "beats": [
-    "B13"
-   ],
-   "clip": "render/clips/S08b.mp4",
-   "scene": "scenes/ep02/S08.js",
-   "events": [
-    {
-     "id": "point-1",
-     "local": 0.311,
-     "local_frame": 9,
-     "picture": "Brody's pointing hand snaps to the coats",
-     "sound": "cartoon 'bwip'"
-    },
-    {
-     "id": "point-2",
-     "local": 0.617,
-     "local_frame": 19,
-     "picture": "Brody's pointing hand snaps to Milo (his chest, no contact)",
-     "sound": "cartoon 'bwip'"
-    },
-    {
-     "id": "point-3",
-     "local": 1.031,
-     "local_frame": 31,
-     "picture": "Brody's pointing hand snaps back to the coats",
-     "sound": "cartoon 'bwip'"
+     "id": "sag",
+     "local": 4.8233,
+     "local_frame": 145,
+     "t": 39.59,
+     "frame": 1188,
+     "edit_only": false,
+     "picture": "Brody's shoulders sag (mourning his order: the script's body cue)",
+     "sound": "(voice)",
+     "plan": "S08.js does not time the shoulder sag (beats.json B12 body cue)"
     },
     {
      "id": "punch-nuggets",
-     "local": 1.191,
-     "local_frame": 36,
-     "picture": "(edit only) snap punch-in to 122% on Brody",
-     "sound": "tiny 'boop' right after the word"
+     "local": 6.1933,
+     "local_frame": 186,
+     "t": 40.96,
+     "frame": 1229,
+     "edit_only": true,
+     "picture": "(edit only) snap punch-in 100 -> 120% on the word's frame about the pixel (468, 444) of the S08 frame (between Brody's head and his phone: S08-punch), held to the cut; the name tag 'BRODY - SURVIVAL SKILLS: -1' pops beside his head (right edge <= x 920)",
+     "sound": "(none)"
+    },
+    {
+     "id": "womp",
+     "local": 6.7373,
+     "local_frame": 202,
+     "t": 41.504,
+     "frame": 1245,
+     "edit_only": false,
+     "picture": "(nothing new: Brody's comic look is dead still on the frame before it and holds)",
+     "sound": "a tiny sad 'womp' just after 'nuggets'"
     }
    ]
   },
   {
    "id": "S09",
+   "kind": "clip",
    "shot": "S09",
-   "seg": null,
-   "start": 24.94,
-   "end": 27.04,
-   "frame0": 748,
-   "frames": 63,
-   "dur": 2.1,
-   "beats": [
-    "B14"
-   ],
-   "clip": "render/clips/S09.mp4",
    "scene": "scenes/ep02/S09.js",
+   "seg": null,
+   "clip": "render/clips/S09.mp4",
+   "start": 41.9333,
+   "end": 45.4667,
+   "frame0": 1258,
+   "frame1": 1364,
+   "frames": 106,
+   "dur": 3.5333,
+   "beats": [
+    {
+     "beat": "B13",
+     "local_from": 0.0,
+     "local_to": 3.5333,
+     "beat_t0": 0.0133
+    }
+   ],
    "events": [
     {
-     "id": "beam-fingers",
-     "local": 0.2,
-     "local_frame": 6,
-     "picture": "Milo's beam arrives on the frame's edge (frame 6): the three gray fingers are already there, perfectly still",
-     "sound": "sharp string sting; a heartbeat starts"
+     "id": "race-start",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 41.9333,
+     "frame": 1258,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock starts racing 3:03 -> 5:58 and the battery icon 61% -> 1%. Under it Brody gets up and walks out of the hall to the couch's left end (0.0-1.0, right of Milo's line); Milo never moves",
+     "sound": "a soft time-lapse whoosh starts (under the lead and the line)"
+    },
+    {
+     "id": "flop",
+     "local": 1.0,
+     "local_frame": 30,
+     "t": 42.9333,
+     "frame": 1288,
+     "edit_only": false,
+     "picture": "Brody flops onto the couch; he lies still, eyes open (the printed grin), settling",
+     "sound": "(none: under the whoosh)"
+    },
+    {
+     "id": "asleep",
+     "local": 1.6267,
+     "local_frame": 49,
+     "t": 43.56,
+     "frame": 1307,
+     "edit_only": false,
+     "picture": "'the hard cut on asleep' is a decal swap in the locked-off frame (NOT a camera cut): Brody's eyes-closed decal (BRODY_ASLEEP) from the word's frame, held to the end (S09-end)",
+     "sound": "(voice; 'asleep' yellow)",
+     "plan": "S09.js: '~1.7 asleep'; measured onset 43.560 s = B13 1.64 (S09-end at B13 1.75 is after it: still valid)"
+    },
+    {
+     "id": "race-lands",
+     "local": 2.6977,
+     "local_frame": 81,
+     "t": 44.631,
+     "frame": 1339,
+     "edit_only": true,
+     "picture": "(edit only) the racing clock lands on '5:58 AM' and the battery on '1%' (red) as the line ends; then 0.85 s on Brody asleep",
+     "sound": "the time-lapse whoosh stops dead; then silence"
     }
    ]
   },
   {
    "id": "S10",
+   "kind": "clip",
    "shot": "S10",
-   "seg": null,
-   "start": 27.04,
-   "end": 30.8,
-   "frame0": 811,
-   "frames": 113,
-   "dur": 3.7667,
-   "beats": [
-    "B15",
-    "B16"
-   ],
-   "clip": "render/clips/S10.mp4",
    "scene": "scenes/ep02/S10.js",
+   "seg": null,
+   "clip": "render/clips/S10.mp4",
+   "start": 45.4667,
+   "end": 45.7667,
+   "frame0": 1364,
+   "frame1": 1373,
+   "frames": 9,
+   "dur": 0.3,
+   "beats": [
+    {
+     "beat": "B14",
+     "local_from": 0.0,
+     "local_to": 0.3,
+     "beat_t0": -0.0133
+    }
+   ],
    "events": [
     {
-     "id": "whoosh-slam",
+     "id": "battery-1",
      "local": 0.0,
      "local_frame": 0,
-     "picture": "hard cut to the aftermath: the closet is already shut, the fingers gone",
-     "sound": "whoosh"
+     "t": 45.4667,
+     "frame": 1364,
+     "edit_only": true,
+     "picture": "(edit only) the battery '1%' blinks on the propped phone's screen. Under it S10 locked off: the phone on, motes drift in the shaft; nothing else moves",
+     "sound": "(none)"
+    }
+   ]
+  },
+  {
+   "id": "BLACK",
+   "kind": "black",
+   "frozen": true,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "note": "full black made in the edit (B14: the phone dies at 0.3 s, one cut, no flicker; 'Now it can move.' over it); nothing to render",
+   "start": 45.7667,
+   "end": 48.1667,
+   "frame0": 1373,
+   "frame1": 1445,
+   "frames": 72,
+   "dur": 2.4,
+   "beats": [
+    {
+     "beat": "B14",
+     "local_from": 0.0,
+     "local_to": 2.4,
+     "beat_t0": 0.2867
+    }
+   ],
+   "events": [
+    {
+     "id": "phone-dies",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 45.7667,
+     "frame": 1373,
+     "edit_only": true,
+     "picture": "(edit only) the phone dies = the hard cut to FULL BLACK on this frame (one cut, no flicker; the battery icon dies with it). S10's last rendered frame (f8) still shows the phone ON; S10-end is only the 3D reference",
+     "sound": "a tiny electronic fall-off as the phone dies, then total digital silence (no room tone); the drone cuts dead"
+    }
+   ]
+  },
+  {
+   "id": "S13a",
+   "kind": "clip",
+   "shot": "S13",
+   "scene": "scenes/ep02/S13.js",
+   "seg": "a",
+   "clip": "render/clips/S13a.mp4",
+   "start": 48.1667,
+   "end": 50.0667,
+   "frame0": 1445,
+   "frame1": 1502,
+   "frames": 57,
+   "dur": 1.9,
+   "beats": [
+    {
+     "beat": "B14",
+     "local_from": 0.0,
+     "local_to": 1.9,
+     "beat_t0": 2.6867
+    }
+   ],
+   "events": [
+    {
+     "id": "so-cut",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 48.1667,
+     "frame": 1445,
+     "edit_only": false,
+     "picture": "the cut out of the black to S13a, one frame before 'So' (the cut on 'So'): Milo on the hall floor in the dark, his arms forward on his knees, the worried decal, eyes on the dark closet",
+     "sound": "(voice: 'So I keep my mouth shut.')",
+     "plan": "S13.js/frames.json: 'the shot starts on So (2.71)' = a frame 7 ms INTO 'So'; now B14 2.687 (frame 1445)"
     },
     {
-     "id": "slam",
-     "local": 0.158,
-     "local_frame": 5,
-     "picture": "Milo's palms slap flat on the slats; the shut door rattles in its frame, a little dust",
-     "sound": "big door SLAM"
-    },
-    {
-     "id": "couch-scrape",
-     "local": 1.471,
-     "local_frame": 44,
-     "picture": "Brody shoves the couch the last inch until its back pins the door (it stops at about +0.4 s)",
-     "sound": "long couch-leg scrape"
-    },
-    {
-     "id": "punch-blanket",
-     "local": 1.96,
-     "local_frame": 59,
-     "picture": "(edit only) snap punch-in to 122% on Brody and the blanket",
+     "id": "hands-rise",
+     "local": 0.0666,
+     "local_frame": 2,
+     "t": 48.2333,
+     "frame": 1447,
+     "edit_only": false,
+     "picture": "both hands start up toward his mouth (EASE.inOut); the decal swaps to scared at k 0.5 (S13 at B14 3.2: under his chin, k ~0.5)",
      "sound": "(none)"
     },
     {
-     "id": "blanket-toss",
-     "local": 2.27,
-     "local_frame": 68,
-     "picture": "Brody whips the gray throw off the near arm and over the couch back, against the slats",
-     "sound": "cloth whoosh"
-    },
-    {
-     "id": "pat-a",
-     "local": 2.945,
-     "local_frame": 89,
-     "picture": "Brody pats the throw (1)",
-     "sound": "soft pat"
-    },
-    {
-     "id": "pat-b",
-     "local": 3.195,
-     "local_frame": 96,
-     "picture": "Brody pats the throw (2)",
-     "sound": "soft pat"
-    },
-    {
-     "id": "ding",
-     "local": 3.69,
-     "local_frame": 111,
-     "picture": "(none)",
-     "sound": "tiny 'ding'"
+     "id": "hands-clamp",
+     "local": 0.9533,
+     "local_frame": 29,
+     "t": 49.12,
+     "frame": 1474,
+     "edit_only": false,
+     "picture": "both hands clamp over his mouth: the contact (k 1, a 3-8% overshoot settling in 0.1-0.35 s) lands on 'shut' (C3: the apex on the stressed word); then held, a small breath only",
+     "sound": "(voice; 'shut' stressed; no effect)",
+     "plan": "S13.js: 'the hands rise 2.75-3.55 and are clamped by shut (3.64)': the contact now lands ON 'shut' (B14 3.64), 3 frames later"
     }
    ]
   },
   {
    "id": "S11",
+   "kind": "clip",
    "shot": "S11",
-   "seg": null,
-   "start": 30.8,
-   "end": 32.88,
-   "frame0": 924,
-   "frames": 62,
-   "dur": 2.0667,
-   "beats": [
-    "B17"
-   ],
-   "clip": "render/clips/S11.mp4",
    "scene": "scenes/ep02/S11.js",
-   "events": [
+   "seg": null,
+   "clip": "render/clips/S11.mp4",
+   "start": 50.0667,
+   "end": 60.9,
+   "frame0": 1502,
+   "frame1": 1827,
+   "frames": 325,
+   "dur": 10.8333,
+   "beats": [
     {
-     "id": "inside-voice",
-     "local": 0.048,
-     "local_frame": 1,
-     "picture": "Milo goes rigid (a breath-held stillness), eyes front",
-     "sound": "(voice, from right behind his head)"
+     "beat": "B15",
+     "local_from": 0.0,
+     "local_to": 2.3667,
+     "beat_t0": 0.0167
     },
     {
-     "id": "head-turn",
-     "local": 1.11,
-     "local_frame": 33,
-     "picture": "his eyes widen and his head turns a few degrees toward the slats (finishes by the end of the line)",
+     "beat": "B16",
+     "local_from": 2.3667,
+     "local_to": 3.8667,
+     "beat_t0": -2.3533
+    },
+    {
+     "beat": "B17",
+     "local_from": 3.8667,
+     "local_to": 8.9667,
+     "beat_t0": -3.8633
+    },
+    {
+     "beat": "B18",
+     "local_from": 8.9667,
+     "local_to": 10.8333,
+     "beat_t0": -8.9733
+    }
+   ],
+   "events": [
+    {
+     "id": "copy-closet",
+     "local": 0.3073,
+     "local_frame": 9,
+     "t": 50.374,
+     "frame": 1511,
+     "edit_only": false,
+     "picture": "Brody asleep, eyes shut; nothing moves but the slow push",
+     "sound": "(voice) GUEST-BRODY from the closet's back wall, far down the hall (wall muffle, centre, far)"
+    },
+    {
+     "id": "stir",
+     "local": 1.4933,
+     "local_frame": 45,
+     "t": 51.56,
+     "frame": 1547,
+     "edit_only": false,
+     "picture": "Brody stirs: one hand shifts on the couch (the script) with a small head roll toward the lens and back (~0.08 rad, the plan); eyes stay shut; then 0.6 s of stillness",
+     "sound": "(voice), then 0.6 s of silence",
+     "plan": "S11.js: 'a small head roll on at'; beats.json B15: 'one hand moves on the couch'"
+    },
+    {
+     "id": "lazy-arm",
+     "local": 2.5893,
+     "local_frame": 78,
+     "t": 52.656,
+     "frame": 1580,
+     "edit_only": false,
+     "picture": "eyes stay shut (the asleep decal): his LEFT arm starts its lazy lift on 'Couch,', up by B16 0.9 (S11-b16), held up through the line",
+     "sound": "(voice) BRODY dry and close; no comic sound, silence after it",
+     "plan": "S11.js: 'the left arm lifts lazily 0.3-0.9 s': 'Couch,' starts at B16 0.236 s (S11-b16 at 0.9 still holds)"
+    },
+    {
+     "id": "asleep-tag",
+     "local": 2.5893,
+     "local_frame": 78,
+     "t": 52.656,
+     "frame": 1580,
+     "edit_only": true,
+     "picture": "(edit only) the small white italic '(ASLEEP)' tag above the caption",
      "sound": "(none)"
+    },
+    {
+     "id": "arm-down",
+     "local": 3.8666,
+     "local_frame": 116,
+     "t": 53.9333,
+     "frame": 1618,
+     "edit_only": false,
+     "picture": "the lazy arm sinks back to the couch over B17 0.0-1.0; then a still hold, only the push moves",
+     "sound": "(none)"
+    },
+    {
+     "id": "stamp",
+     "local": 4.8633,
+     "local_frame": 146,
+     "t": 54.93,
+     "frame": 1648,
+     "edit_only": true,
+     "picture": "(edit only) the 'RULE 4: BROKEN' stamp slams in at centre (S11's clear zone x ~300-910, y ~240-470) with the small stamp shake (C4: 6 frames, 8 px, 2%), then flies into the corner tally, which ticks to 'RULES BROKEN: 2'",
+     "sound": "the stamp's dry thud"
+    },
+    {
+     "id": "knock-1",
+     "local": 9.1666,
+     "local_frame": 275,
+     "t": 59.2333,
+     "frame": 1777,
+     "edit_only": false,
+     "picture": "KNOCK 1 on Milo's bedroom door: its leaf jolts (state.knock); the new brass peephole is on the door from this frame (it switched doors in the dark); Brody sleeps on. (edit) the red marker arrow draws from the hall mouth (the closet) to the bedroom door; knock counter dot 1; the clock flips to '5:59 AM'; sound caption 'KNOCK.'",
+     "sound": "KNOCK 1 on the bedroom door (the signature knock, left of centre)"
+    },
+    {
+     "id": "knock-2",
+     "local": 9.7333,
+     "local_frame": 292,
+     "t": 59.8,
+     "frame": 1794,
+     "edit_only": false,
+     "picture": "KNOCK 2: the leaf jolts; Brody's decal swaps to awake and he starts to sit up (0.75-1.35, EASE.inOut), swinging round on his hips to face the door, his head turning to it. (edit) counter dot 2; sound caption 'KNOCK.'",
+     "sound": "KNOCK 2"
+    },
+    {
+     "id": "sat-up",
+     "local": 10.3333,
+     "local_frame": 310,
+     "t": 60.4,
+     "frame": 1812,
+     "edit_only": false,
+     "picture": "Brody has sat up facing the bedroom door, leaning a little toward it (S11-b18); held to the cut (S11-end)",
+     "sound": "(none)"
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "kind": "clip",
+   "shot": "S01",
+   "scene": "scenes/ep02/S01.js",
+   "seg": "b",
+   "clip": "render/clips/S01b.mp4",
+   "start": 60.9,
+   "end": 64.8667,
+   "frame0": 1827,
+   "frame1": 1946,
+   "frames": 119,
+   "dur": 3.9667,
+   "beats": [
+    {
+     "beat": "B18",
+     "local_from": 0.0,
+     "local_to": 3.9667,
+     "beat_t0": 1.86
+    }
+   ],
+   "events": [
+    {
+     "id": "knock-3",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 60.9,
+     "frame": 1827,
+     "edit_only": false,
+     "picture": "THE CUT on the late third knock: S01b frame 0 (the hook's take): the bedroom door's leaf jolts toward the lens (full on f0-f1, gone by ~f6). (edit) counter dot 3 (bigger, red), the red arrow gone at the cut, sound caption 'KNOCK.' (bigger, red), the frame shake of the scare peak (C4: 12 frames, 24 px, 6% bump). Then a 0.5 s hold",
+     "sound": "the late third KNOCK: the loudest sound in the episode, with its sub-bass (the scare peak); its tail rings into the 0.5 s hold; the same file and take as knock-hook",
+     "plan": "frames.json/S11.js: the cut at B18 1.85 s (60.890) rounds to frame 1827 (60.900)"
+    },
+    {
+     "id": "blink-door",
+     "local": 1.7,
+     "local_frame": 51,
+     "t": 62.6,
+     "frame": 1878,
+     "edit_only": false,
+     "picture": "the brass lens goes dark for exactly 4 frames from the word's onset frame and comes back (as blink-hook; in this use of the take 'me' falls 1 frame later than in B01)",
+     "sound": "a tiny dry brass tick",
+     "plan": "S01.js: 'in B18 the same take's me falls at take time 1.71 s': with the cut on frame 1827 (60.900) it is 1.700 s (f51)"
+    }
+   ]
+  },
+  {
+   "id": "S13b",
+   "kind": "clip",
+   "shot": "S13",
+   "scene": "scenes/ep02/S13.js",
+   "seg": "b",
+   "clip": "render/clips/S13b.mp4",
+   "start": 64.8667,
+   "end": 67.8333,
+   "frame0": 1946,
+   "frame1": 2035,
+   "frames": 89,
+   "dur": 2.9667,
+   "beats": [
+    {
+     "beat": "B19",
+     "local_from": 0.0,
+     "local_to": 2.9667,
+     "beat_t0": -0.0033
+    }
+   ],
+   "events": [
+    {
+     "id": "frozen-milo",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 64.8667,
+     "frame": 1946,
+     "edit_only": false,
+     "picture": "S13b: Milo, both hands clamped over his mouth, eyes wide (the scared decal), DEAD STILL but for a held breath. No head turn (the script: 'doesn't move'; the approved S13-end at B19 2.90 has the head square)",
+     "sound": "(none: silence under the lines)",
+     "plan": "S13.js B19: 'on the first word his eyes flick toward the living-room end as a head turn of ~0.15 rad, then hold': dropped (the script says he doesn't move; S13-end, approved at B19 2.90, has no turn)"
     }
    ]
   },
   {
    "id": "S12",
+   "kind": "clip",
    "shot": "S12",
-   "seg": null,
-   "start": 32.88,
-   "end": 36.14,
-   "frame0": 986,
-   "frames": 98,
-   "dur": 3.2667,
-   "beats": [
-    "B18",
-    "B19"
-   ],
-   "clip": "render/clips/S12.mp4",
    "scene": "scenes/ep02/S12.js",
-   "events": [
-    {
-     "id": "grip",
-     "local": 0.221,
-     "local_frame": 7,
-     "picture": "his hands tighten on the phone (a small squeeze, the glow shivers)",
-     "sound": "(none)"
-    },
-    {
-     "id": "nod",
-     "local": 2.407,
-     "local_frame": 73,
-     "picture": "one slow nod, as if that settles it (down by \"fine.\", back up after)",
-     "sound": "(none)"
-    },
-    {
-     "id": "bwomp",
-     "local": 3.122,
-     "local_frame": 94,
-     "picture": "(none)",
-     "sound": "tiny low 'bwomp'"
-    }
-   ]
-  },
-  {
-   "id": "S13",
-   "shot": "S13",
    "seg": null,
-   "start": 36.14,
-   "end": 37.95,
-   "frame0": 1084,
-   "frames": 54,
-   "dur": 1.8,
-   "beats": [
-    "B20"
-   ],
-   "clip": "render/clips/S13.mp4",
-   "scene": "scenes/ep02/S13.js",
-   "events": [
-    {
-     "id": "tap-1",
-     "local": 0.67,
-     "local_frame": 20,
-     "picture": "Milo's thumb taps the screen (the screen brightens for 2 frames)",
-     "sound": "screen tap"
-    },
-    {
-     "id": "tap-2",
-     "local": 1.12,
-     "local_frame": 34,
-     "picture": "second tap: the screen brightens for 2 frames; the call overlay appears (edit)",
-     "sound": "screen tap"
-    }
-   ]
-  },
-  {
-   "id": "S14a",
-   "shot": "S14",
-   "seg": "a",
-   "start": 37.95,
-   "end": 39.22,
-   "frame0": 1138,
-   "frames": 39,
-   "dur": 1.3,
-   "beats": [
-    "B21"
-   ],
-   "clip": "render/clips/S14a.mp4",
-   "scene": "scenes/ep02/S14.js",
-   "events": [
-    {
-     "id": "ring-1",
-     "local": 0.03,
-     "local_frame": 1,
-     "picture": "the phone screen pulses softly with the ring; the murmur stops dead (sound); nothing else moves",
-     "sound": "ringback brr-brr"
-    },
-    {
-     "id": "ring-2",
-     "local": 0.67,
-     "local_frame": 21,
-     "picture": "the screen pulses softly again",
-     "sound": "ringback brr-brr"
-    }
-   ]
-  },
-  {
-   "id": "S15",
-   "shot": "S15",
-   "seg": null,
-   "start": 39.22,
-   "end": 40.85,
-   "frame0": 1177,
-   "frames": 49,
-   "dur": 1.6333,
-   "beats": [
-    "B22"
-   ],
-   "clip": "render/clips/S15.mp4",
-   "scene": "scenes/ep02/S15.js",
-   "events": [
-    {
-     "id": "whisper",
-     "local": 0.052,
-     "local_frame": 1,
-     "picture": "Brody leans in to Milo, hand by his mouth",
-     "sound": "(voice, loud whisper; a third ring under it)"
-    },
-    {
-     "id": "womp",
-     "local": 1.512,
-     "local_frame": 45,
-     "picture": "(none)",
-     "sound": "tiny low 'womp'"
-    }
-   ]
-  },
-  {
-   "id": "S14b",
-   "shot": "S14",
-   "seg": "b",
-   "start": 40.85,
-   "end": 43.45,
-   "frame0": 1226,
-   "frames": 78,
-   "dur": 2.6,
-   "beats": [
-    "B23"
-   ],
-   "clip": "render/clips/S14b.mp4",
-   "scene": "scenes/ep02/S14.js",
-   "events": [
-    {
-     "id": "pickup",
-     "local": 0.082,
-     "local_frame": 2,
-     "picture": "the call connects: both boys lean in toward the phone (timer overlay starts in the edit)",
-     "sound": "pickup click; the ringback ends"
-    },
-    {
-     "id": "tell",
-     "local": 0.711,
-     "local_frame": 21,
-     "picture": "the [TELL]: a 6-10 px brass glint between two slats above their heads, for exactly 10 frames, never pointed at",
-     "sound": "(none)"
-    }
-   ]
-  },
-  {
-   "id": "S16a",
-   "shot": "S16",
-   "seg": "a",
-   "start": 43.45,
-   "end": 45.85,
-   "frame0": 1304,
-   "frames": 72,
-   "dur": 2.4,
-   "beats": [
-    "B24"
-   ],
-   "clip": "render/clips/S16a.mp4",
-   "scene": "scenes/ep02/S16.js",
-   "events": [
-    {
-     "id": "dead-air",
-     "local": 1.832,
-     "local_frame": 54,
-     "picture": "Milo goes completely still (no breathing, nothing moves) to the end of the shot",
-     "sound": "EVERYTHING cuts dead: room tone, drone, all of it"
-    }
-   ]
-  },
-  {
-   "id": "S17",
-   "shot": "S17",
-   "seg": null,
-   "start": 45.85,
-   "end": 48.75,
-   "frame0": 1376,
-   "frames": 86,
-   "dur": 2.8667,
-   "beats": [
-    "B25"
-   ],
-   "clip": "render/clips/S17.mp4",
-   "scene": "scenes/ep02/S17.js",
-   "events": [
-    {
-     "id": "knock-7",
-     "local": 1.0,
-     "local_frame": 30,
-     "picture": "a faint tremor in the phone (the speaker buzzes)",
-     "sound": "KNOCK through the phone speaker"
-    },
-    {
-     "id": "knock-8",
-     "local": 1.55,
-     "local_frame": 46,
-     "picture": "a faint tremor in the phone",
-     "sound": "KNOCK through the phone speaker"
-    },
-    {
-     "id": "knock-9",
-     "local": 2.65,
-     "local_frame": 79,
-     "picture": "the phone JOLTS in his hand (hard shake, motion blur), then holds",
-     "sound": "KNOCK, late: speaker crackle + deep sub hit (the loudest sound in the video)"
-    }
-   ]
-  },
-  {
-   "id": "S14c",
-   "shot": "S14",
-   "seg": "c",
-   "start": 48.75,
-   "end": 50.65,
-   "frame0": 1462,
-   "frames": 58,
-   "dur": 1.9333,
-   "beats": [
-    "B26"
-   ],
-   "clip": "render/clips/S14c.mp4",
-   "scene": "scenes/ep02/S14.js",
-   "events": [
-    {
-     "id": "hold-on",
-     "local": 0.064,
-     "local_frame": 2,
-     "picture": "both boys stare at the phone between them, frozen; the throw lies on the floor (never pointed at)",
-     "sound": "(voice) + sleepy breath and bedsheet rustle through the phone before it"
-    }
-   ]
-  },
-  {
-   "id": "S16b",
-   "shot": "S16",
-   "seg": "b",
-   "start": 50.65,
-   "end": 52.55,
-   "frame0": 1520,
+   "clip": "render/clips/S12.mp4",
+   "start": 67.8333,
+   "end": 69.7,
+   "frame0": 2035,
+   "frame1": 2091,
    "frames": 56,
    "dur": 1.8667,
    "beats": [
-    "B27"
+    {
+     "beat": "B19",
+     "local_from": 0.0,
+     "local_to": 1.8667,
+     "beat_t0": 2.9633
+    }
    ],
-   "clip": "render/clips/S16b.mp4",
-   "scene": "scenes/ep02/S16.js",
    "events": [
     {
-     "id": "phone-up",
-     "local": 0.312,
-     "local_frame": 9,
-     "picture": "Milo whips the phone up in front of his mouth, screen toward the lens (done in ~0.3 s, a small overshoot)",
-     "sound": "cloth whip"
+     "id": "hand-rises",
+     "local": 0.0227,
+     "local_frame": 1,
+     "t": 67.856,
+     "frame": 2036,
+     "edit_only": false,
+     "picture": "the cut on 'If' lands one frame before it: Brody at the bedroom door, his right (wristband) hand rising from his side toward the knob (EASE.inOut over ~0.9 s) (S12)",
+     "sound": "(voice)",
+     "plan": "S12.js: 'from If at 2.986 s'; the cut is now B19 2.963 (frame 2035), so S12 runs 1.867 s and 'If' is at S12 local 0.023"
     },
     {
-     "id": "breath",
-     "local": 1.312,
-     "local_frame": 39,
-     "picture": "he draws breath to shout her name (chest and shoulders rise, held at the top on the last frame)",
-     "sound": "fridge hum fades back in (since the start of B27); Mom's slippers shuffle away through the phone"
+     "id": "knob-grab",
+     "local": 1.2467,
+     "local_frame": 37,
+     "t": 69.08,
+     "frame": 2072,
+     "edit_only": false,
+     "picture": "the wristband hand closes on the knob on the word's frame; the wrist then twists 0 -> 0.42 rad (a quarter of a knob turn) until knob-turned",
+     "sound": "a knob rattle as the hand closes on it",
+     "plan": "S12.js: '~1.22 (too) the hand closes on the knob' (from 2.986); measured 'too.' = S12 local 1.247"
+    },
+    {
+     "id": "knob-turned",
+     "local": 1.7334,
+     "local_frame": 52,
+     "t": 69.5667,
+     "frame": 2087,
+     "edit_only": false,
+     "picture": "the twist is done (0.42 rad): the hand holds DEAD STILL f52-f55, so the last frame (f55, the freeze frame) is sharp, with no motion blur (S12-end)",
+     "sound": "(none: the rattle's tail)",
+     "plan": "S12.js: 'the wrist twists 1.22-1.85 s' (to the last frame): now done by f52 (1.733) and held, so the freeze frame carries no motion blur"
     }
    ]
   },
   {
    "id": "FREEZE",
-   "shot": "S16",
-   "start": 52.55,
-   "end": 57.25,
+   "kind": "freeze",
    "frozen": true,
+   "shot": "S12",
+   "source": {
+    "segment": "S12",
+    "clip": "render/clips/S12.mp4",
+    "local_frame": 55,
+    "frame": 2090
+   },
+   "note": "the last frame of the S12 clip held to the end, made in the edit (red flash, 120% punch-in about freeze_focus, the circle at circle_xy, the end card)",
+   "start": 69.7,
+   "end": 74.4,
+   "frame0": 2091,
+   "frame1": 2232,
+   "frames": 141,
+   "dur": 4.7,
    "beats": [
-    "B28",
-    "B29"
+    {
+     "beat": "B20",
+     "local_from": 0.0,
+     "local_to": 4.7,
+     "beat_t0": 0.0
+    }
    ],
-   "note": "freeze of the last frame of the S16b clip, made in the edit"
+   "events": [
+    {
+     "id": "freeze",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 69.7,
+     "frame": 2091,
+     "edit_only": true,
+     "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 120% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
+     "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it"
+    },
+    {
+     "id": "cta",
+     "local": 0.533,
+     "local_frame": 16,
+     "t": 70.233,
+     "frame": 2107,
+     "edit_only": true,
+     "picture": "(edit only) the CTA darken (40%) + 3 px blur below the card's top edge - 20 px (60 px feather, 4-frame ramp); the frozen hand and peephole above it stay sharp",
+     "sound": "(voice) the CTA; 'my door.' hands straight over to the hook's knock on the loop"
+    }
+   ]
+  }
+ ],
+ "cuts": [
+  {
+   "frame": 122,
+   "t": 4.0667,
+   "from": "S01a",
+   "to": "S02",
+   "kind": "beat",
+   "beat": "B03",
+   "beat_local": 0.0067,
+   "gap": {
+    "after": "B02 'that.' ends 3.558",
+    "before": "B03 'Just' starts 6.137",
+    "clear_after_ms": 509,
+    "clear_before_ms": 2070
+   }
+  },
+  {
+   "frame": 158,
+   "t": 5.2667,
+   "from": "S02",
+   "to": "S03",
+   "kind": "in-beat",
+   "beat": "B03",
+   "beat_local": 1.2067,
+   "gap": {
+    "after": "B02 'that.' ends 3.558",
+    "before": "B03 'Just' starts 6.137",
+    "clear_after_ms": 1709,
+    "clear_before_ms": 870
+   }
+  },
+  {
+   "frame": 294,
+   "t": 9.8,
+   "from": "S03",
+   "to": "S04a",
+   "kind": "in-beat",
+   "beat": "B04",
+   "beat_local": 2.39,
+   "gap": {
+    "after": "B04 'there.' ends 9.703",
+    "before": "B04 \"It's\" starts 10.115",
+    "clear_after_ms": 97,
+    "clear_before_ms": 315
+   },
+   "rule": "after 'there.' +0.10 s"
+  },
+  {
+   "frame": 353,
+   "t": 11.7667,
+   "from": "S04a",
+   "to": "S05",
+   "kind": "beat",
+   "beat": "B05",
+   "beat_local": -0.0033,
+   "gap": {
+    "after": "B04 'wall.' ends 11.324",
+    "before": "B05 'Brody' starts 12.089",
+    "clear_after_ms": 443,
+    "clear_before_ms": 322
+   }
+  },
+  {
+   "frame": 589,
+   "t": 19.6333,
+   "from": "S05",
+   "to": "S04b",
+   "kind": "beat",
+   "beat": "B07",
+   "beat_local": 0.0133,
+   "gap": {
+    "after": "B06 'dark.' ends 19.121",
+    "before": "B07 'Love' starts 20.088",
+    "clear_after_ms": 512,
+    "clear_before_ms": 455
+   }
+  },
+  {
+   "frame": 684,
+   "t": 22.8,
+   "from": "S04b",
+   "to": "S06",
+   "kind": "beat",
+   "beat": "B08",
+   "beat_local": 0.01,
+   "gap": {
+    "after": "B07 'safe.' ends 22.189",
+    "before": "B08 'Bro.' starts 22.913",
+    "clear_after_ms": 611,
+    "clear_before_ms": 113
+   }
+  },
+  {
+   "frame": 754,
+   "t": 25.1333,
+   "from": "S06",
+   "to": "S07",
+   "kind": "beat",
+   "beat": "B09",
+   "beat_local": -0.0067,
+   "gap": {
+    "after": "B08 'wall?' ends 24.642",
+    "before": "B09 'Not' starts 25.308",
+    "clear_after_ms": 491,
+    "clear_before_ms": 175
+   }
+  },
+  {
+   "frame": 896,
+   "t": 29.8667,
+   "from": "S07",
+   "to": "S04c",
+   "kind": "beat",
+   "beat": "B10",
+   "beat_local": 0.0067,
+   "gap": {
+    "after": "B09 'too.' ends 29.363",
+    "before": "B10 'Rule' starts 30.083",
+    "clear_after_ms": 504,
+    "clear_before_ms": 216
+   }
+  },
+  {
+   "frame": 1043,
+   "t": 34.7667,
+   "from": "S04c",
+   "to": "S08",
+   "kind": "beat",
+   "beat": "B11",
+   "beat_local": -0.0033,
+   "gap": {
+    "after": "B10 \"don't.\" ends 34.270",
+    "before": "B11 'No' starts 35.590",
+    "clear_after_ms": 497,
+    "clear_before_ms": 823
+   }
+  },
+  {
+   "frame": 1258,
+   "t": 41.9333,
+   "from": "S08",
+   "to": "S09",
+   "kind": "beat",
+   "beat": "B13",
+   "beat_local": 0.0133,
+   "gap": {
+    "after": "B12 'nuggets.' ends 41.474",
+    "before": "B13 'Brody' starts 42.942",
+    "clear_after_ms": 459,
+    "clear_before_ms": 1009
+   }
+  },
+  {
+   "frame": 1364,
+   "t": 45.4667,
+   "from": "S09",
+   "to": "S10",
+   "kind": "beat",
+   "beat": "B14",
+   "beat_local": -0.0133,
+   "gap": {
+    "after": "B13 'couch.' ends 44.631",
+    "before": "B14 'Now' starts 46.800",
+    "clear_after_ms": 836,
+    "clear_before_ms": 1333
+   }
+  },
+  {
+   "frame": 1373,
+   "t": 45.7667,
+   "from": "S10",
+   "to": "BLACK",
+   "kind": "in-beat",
+   "beat": "B14",
+   "beat_local": 0.2867,
+   "gap": {
+    "after": "B13 'couch.' ends 44.631",
+    "before": "B14 'Now' starts 46.800",
+    "clear_after_ms": 1136,
+    "clear_before_ms": 1033
+   }
+  },
+  {
+   "frame": 1445,
+   "t": 48.1667,
+   "from": "BLACK",
+   "to": "S13a",
+   "kind": "in-beat",
+   "beat": "B14",
+   "beat_local": 2.6867,
+   "gap": {
+    "after": "B14 'move.' ends 47.759",
+    "before": "B14 'So' starts 48.193",
+    "clear_after_ms": 408,
+    "clear_before_ms": 26
+   },
+   "rule": "before 'So'"
+  },
+  {
+   "frame": 1502,
+   "t": 50.0667,
+   "from": "S13a",
+   "to": "S11",
+   "kind": "beat",
+   "beat": "B15",
+   "beat_local": 0.0167,
+   "gap": {
+    "after": "B14 'shut.' ends 49.446",
+    "before": "B15 'Bro?' starts 50.374",
+    "clear_after_ms": 621,
+    "clear_before_ms": 307
+   }
+  },
+  {
+   "frame": 1827,
+   "t": 60.9,
+   "from": "S11",
+   "to": "S01b",
+   "kind": "in-beat",
+   "beat": "B18",
+   "beat_local": 1.86,
+   "gap": {
+    "after": "B17 'is.' ends 58.140",
+    "before": "B18 'Brody.' starts 61.411",
+    "clear_after_ms": 2760,
+    "clear_before_ms": 511
+   }
+  },
+  {
+   "frame": 1946,
+   "t": 64.8667,
+   "from": "S01b",
+   "to": "S13b",
+   "kind": "beat",
+   "beat": "B19",
+   "beat_local": -0.0033,
+   "gap": {
+    "after": "B18 'door.' ends 64.372",
+    "before": "B19 \"That's\" starts 65.093",
+    "clear_after_ms": 495,
+    "clear_before_ms": 226
+   }
+  },
+  {
+   "frame": 2035,
+   "t": 67.8333,
+   "from": "S13b",
+   "to": "S12",
+   "kind": "in-beat",
+   "beat": "B19",
+   "beat_local": 2.9633,
+   "gap": {
+    "after": "B19 'it.' ends 67.443",
+    "before": "B19 'If' starts 67.856",
+    "clear_after_ms": 390,
+    "clear_before_ms": 23
+   },
+   "rule": "before 'If'"
+  },
+  {
+   "frame": 2091,
+   "t": 69.7,
+   "from": "S12",
+   "to": "FREEZE",
+   "kind": "freeze",
+   "beat": "B20",
+   "beat_local": 0.0,
+   "gap": {
+    "after": "B19 'too.' ends 69.346",
+    "before": "B20 'Hit' starts 70.233",
+    "clear_after_ms": 354,
+    "clear_before_ms": 533
+   }
   }
  ],
  "events": [
   {
-   "id": "knock-1",
+   "id": "knock-hook",
    "t": 0.0,
+   "frame": 0,
    "segment": "S01a",
-   "picture": "the back wall shudders faintly behind the peephole: a puff of plaster dust from the cracked ring, the coat sleeves sway",
-   "sound": "KNOCK 1 (quiet, no sub, ducked under the narrator)",
    "local": 0.0,
-   "local_frame": 0
+   "local_frame": 0,
+   "beat": "B01",
+   "beat_local": 0.0,
+   "anchor": "B01 +0.00 s",
+   "edit_only": false,
+   "picture": "the late third knock on frame 0: Milo's bedroom door's leaf jolts toward the lens (state.knock: keyed so the full jolt shows on f0-f1, gone by ~f6); the brass peephole already on the door. (edit) the frame shake of the scare peak (C4: 12 frames, 24 px, 6% bump), as knock-3",
+   "sound": "the late third KNOCK at full level with its sub-bass thump: the same file and take as B18's third knock; its tail ducks 6 dB under the copy from 0.45 s"
   },
   {
-   "id": "knock-2",
-   "t": 0.5,
+   "id": "blink-hook",
+   "t": 1.66,
+   "frame": 50,
    "segment": "S01a",
-   "picture": "second faint shudder, a little more dust",
-   "sound": "KNOCK 2 (quiet)",
-   "local": 0.5,
-   "local_frame": 15
+   "local": 1.66,
+   "local_frame": 50,
+   "beat": "B01",
+   "beat_local": 1.66,
+   "anchor": "B01 'me.'",
+   "edit_only": false,
+   "picture": "the brass lens goes dark for exactly 4 frames from the word's onset frame (setOpen 0) and comes back: it blinks",
+   "sound": "a tiny dry brass tick"
   },
   {
-   "id": "blink-1",
-   "t": 0.952,
-   "segment": "S01a",
-   "picture": "the peephole lens goes dark for 3 frames and comes back (it blinks)",
-   "sound": "tiny brass tick",
-   "local": 0.952,
-   "local_frame": 29
-  },
-  {
-   "id": "knock-3",
-   "t": 1.47,
+   "id": "card-3h",
+   "t": 4.0667,
+   "frame": 122,
    "segment": "S02",
-   "picture": "the late third knock lands ON the cut to S02: Milo flinches and freezes, his beam trembling",
-   "sound": "KNOCK 3, full level, sub-bass thump",
    "local": 0.0,
-   "local_frame": 0
-  },
-  {
-   "id": "glint-shut",
-   "t": 3.13,
-   "segment": "S03",
-   "picture": "Part 1's brass glint high between the slats dips and is gone for good (3-frame dip, then dark)",
-   "sound": "tiny brass tick",
-   "local": 0.03,
-   "local_frame": 1
+   "local_frame": 0,
+   "beat": "B03",
+   "beat_local": 0.0067,
+   "anchor": "B03 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) on the cut back: the big centre card '3 HOURS EARLIER' under a large clock spinning back 5:59 -> 3:01, held 1.0 s over Part 1's freeze, then the clock shrinks into the corner ('3:01 AM'); the top label 'DON'T OPEN THE DOOR - PART 2' fades in (0.25 s) and the tally 'RULES BROKEN: 1' shows. Under it Part 1's freeze holds: breathing only, Brody's wrist creeps the last few degrees",
+   "sound": "(none at the cut: the latch click is at 0.35 s, see latch)"
   },
   {
    "id": "latch",
-   "t": 3.23,
-   "segment": "S03",
-   "picture": "the latch gives: Brody's wrist finishes the turn, the leaf kicks a hair",
-   "sound": "latch click + knob creak (the same file as Part 1)",
-   "local": 0.13,
-   "local_frame": 4
+   "t": 4.4,
+   "frame": 132,
+   "segment": "S02",
+   "local": 0.3333,
+   "local_frame": 10,
+   "beat": "B03",
+   "beat_local": 0.34,
+   "anchor": "B03 +0.35 s",
+   "edit_only": false,
+   "picture": "the latch gives: the leaf kicks a hair and the swing starts (closetOpen, EASE.inOut 0.35-1.20); Part 1's brass glint between the slats starts to fade as the leaf moves (glintK)",
+   "sound": "latch click (Part 1's latch file), then a short hinge creak through the swing",
+   "plan": "beats.json B02 sfx says 'On the cut to B03: Part 1's closet latch click'; B03's action, sfx, the state (latch 0.35) and S02.js put it at 0.35 s, with the picture: 0.35 s here"
   },
   {
-   "id": "door-swing",
-   "t": 3.28,
-   "segment": "S03",
-   "picture": "Brody swings the slatted door wide (eases out, fully open by \"And\")",
-   "sound": "slatted door swing + rattle",
-   "local": 0.18,
-   "local_frame": 5
+   "id": "glint-gone",
+   "t": 4.6667,
+   "frame": 140,
+   "segment": "S02",
+   "local": 0.6,
+   "local_frame": 18,
+   "beat": "B03",
+   "beat_local": 0.6067,
+   "anchor": "B03 +0.60 s",
+   "edit_only": false,
+   "picture": "Part 1's glint is gone for good (faded 0.35-0.60, never comes back); the closet interior is the real one",
+   "sound": "(none: under the creak)"
   },
   {
-   "id": "hangers",
-   "t": 3.775,
-   "segment": "S03",
-   "picture": "the door reaches fully open; the coats on the rod swing a little and settle",
-   "sound": "hangers clink",
-   "local": 0.675,
-   "local_frame": 20
+   "id": "ta-da",
+   "t": 5.1667,
+   "frame": 155,
+   "segment": "S02",
+   "local": 1.1,
+   "local_frame": 33,
+   "beat": "B03",
+   "beat_local": 1.1067,
+   "anchor": "B03 +1.10 s",
+   "edit_only": false,
+   "picture": "Brody (let go of the leaf ~0.90 by the front door) has his big ta-da arm up at the open closet; Milo has lowered his reaching hand (0.40-0.90) and holds the phone out at arm's length (0.50-1.00): the beam has poured in over Part 1's torn scrap on the closet floor and onto the coat hems (S02-end)",
+   "sound": "(none)"
   },
   {
-   "id": "beam-settles",
-   "t": 3.992,
+   "id": "coats-sway",
+   "t": 5.2667,
+   "frame": 158,
    "segment": "S03",
-   "picture": "Milo's beam settles on the brass peephole in its cracked ring; the slow push-in runs from here",
-   "sound": "(none)",
-   "local": 0.892,
-   "local_frame": 27
-  },
-  {
-   "id": "beam-note",
-   "t": 5.36,
-   "segment": "S04",
-   "picture": "the beam arrives on the note (it slides in from frame right over the first ~6 frames); the torn bottom edge flutters",
-   "sound": "soft beam whoosh + paper flutter",
    "local": 0.0,
-   "local_frame": 0
+   "local_frame": 0,
+   "beat": "B03",
+   "beat_local": 1.2067,
+   "anchor": "S03 frame 0",
+   "edit_only": false,
+   "picture": "S03's first frame (the cut at 1.2 s): the coats in the beam still sway a little from the swing and settle by ~0.85 s local; 0.85 s of silence before the line",
+   "sound": "hangers clink as the air moves (from the end of the swing into the first ~0.5 s of S03), then dead quiet (no hum)"
+  },
+  {
+   "id": "beam-drift",
+   "t": 6.137,
+   "frame": 184,
+   "segment": "S03",
+   "local": 0.8703,
+   "local_frame": 26,
+   "beat": "B03",
+   "beat_local": 2.077,
+   "anchor": "B03 'Just'",
+   "edit_only": false,
+   "picture": "the beam drifts slowly across the coat hems (parka -> puffer -> back to the gap between them) through 'Just coats.'",
+   "sound": "(voice)"
+  },
+  {
+   "id": "beam-climb",
+   "t": 6.912,
+   "frame": 207,
+   "segment": "S03",
+   "local": 1.6453,
+   "local_frame": 49,
+   "beat": "B03",
+   "beat_local": 2.852,
+   "anchor": "B03 'coats.' end",
+   "edit_only": false,
+   "picture": "Milo's arm lifts: the beam climbs the back wall from the hems past the coats; the camera tilts up with it",
+   "sound": "(none: silence)"
+  },
+  {
+   "id": "beam-lands",
+   "t": 7.4,
+   "frame": 222,
+   "segment": "S03",
+   "local": 2.1333,
+   "local_frame": 64,
+   "beat": "B04",
+   "beat_local": -0.01,
+   "anchor": "B04 +0.00 s",
+   "edit_only": false,
+   "picture": "the beam lands on the brass peephole in its ring of fresh cracked plaster, exactly where Part 1's glint was (3% overshoot, settled by B04 0.15); the brass flares ~0.3 s with Part 1's glint look ('that glint was this'), then settles to plain brass; the hot core up by ~0.25. Then dead still: 0.6 s of silence, then the line",
+   "sound": "(none: silence, the drone only)"
+  },
+  {
+   "id": "blink-wall",
+   "t": 9.8667,
+   "frame": 296,
+   "segment": "S04a",
+   "local": 0.0667,
+   "local_frame": 2,
+   "beat": "B04",
+   "beat_local": 2.4567,
+   "anchor": "S04a frame 2",
+   "edit_only": false,
+   "picture": "the slow blink, in the pause after 'never there.': the lens closes over 2 frames (S04a f2-f3), stays dark 6 frames (f4-f9, 9.933-10.100 s, all before 'It's' at 10.115 s), opens over 2 frames (f10-f11); then dead still in the light through 'It's behind that wall.' (S04-blink = a dark frame)",
+   "sound": "a dry brass tick on the close (f2)",
+   "plan": "S04.js: 'B04 (2.22 s) the blink at 0.20-0.40 s' with the cut at 9.55 s; the cut is now 9.80 s and S04a runs 1.97 s, so the blink is at S04a 0.067-0.367 s (episode 9.867-10.167)"
+  },
+  {
+   "id": "strip-2-in",
+   "t": 11.7667,
+   "frame": 353,
+   "segment": "S05",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B05",
+   "beat_local": -0.0033,
+   "anchor": "B05 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the rule 2 strip '2. IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.' slides in over the front door's upper half, held to the end of B05. Under it S05 is locked off on the shut front door: nothing moves (the beam's spill on the leaf flickers 1-2%)",
+   "sound": "paper rustle"
+  },
+  {
+   "id": "circle-rule2",
+   "t": 13.732,
+   "frame": 412,
+   "segment": "S05",
+   "local": 1.9653,
+   "local_frame": 59,
+   "beat": "B05",
+   "beat_local": 1.962,
+   "anchor": "B05 'let'",
+   "edit_only": true,
+   "picture": "(edit only) the red marker circle draws around 'ANSWERING LETS IT IN' on 'let it in'",
+   "sound": "marker squeak"
+  },
+  {
+   "id": "strip-2-out",
+   "t": 14.8333,
+   "frame": 445,
+   "segment": "S05",
+   "local": 3.0666,
+   "local_frame": 92,
+   "beat": "B06",
+   "beat_local": 0.0033,
+   "anchor": "B06 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the rule 2 strip slides off (0.00-0.24)",
+   "sound": "(none: the pan is silent)"
+  },
+  {
+   "id": "pan-start",
+   "t": 15.0667,
+   "frame": 452,
+   "segment": "S05",
+   "local": 3.3,
+   "local_frame": 99,
+   "beat": "B06",
+   "beat_local": 0.2367,
+   "anchor": "B06 +0.24 s",
+   "edit_only": false,
+   "picture": "the slow pan right starts (EASE.inOut to pan-lands: ~54 deg of yaw, the camera drifts 0.8 down the hall and rises 1.0, fov 66 -> 60); BOTH doors must stay in frame until 'doors.' ends (17.270 s = S05 local 5.50)",
+   "sound": "(none: the pan is silent)",
+   "plan": "S05.js: 'switched doors (~4.5-5.1 s)' and 'It only moves in the dark. from ~6.9 s': measured 'switched' 4.62-5.06, 'doors.' 5.06-5.50, 'It' 5.92, 'dark.' 7.02-7.35 (S05 local)"
+  },
+  {
+   "id": "circle-front-door",
+   "t": 16.39,
+   "frame": 492,
+   "segment": "S05",
+   "local": 4.6233,
+   "local_frame": 139,
+   "beat": "B06",
+   "beat_local": 1.56,
+   "anchor": "B06 'switched'",
+   "edit_only": true,
+   "picture": "(edit only) a red marker circle lands on the front door, and the red arrow arcs through the air to the closet leaf over 'switched' (S05-arrow); the overlay tracks the doors through the pan",
+   "sound": "(none)"
+  },
+  {
+   "id": "circle-closet",
+   "t": 16.83,
+   "frame": 505,
+   "segment": "S05",
+   "local": 5.0633,
+   "local_frame": 152,
+   "beat": "B06",
+   "beat_local": 2.0,
+   "anchor": "B06 'doors.'",
+   "edit_only": true,
+   "picture": "(edit only) the arrow lands: a second red circle on the open closet leaf (door to door)",
+   "sound": "(none)"
+  },
+  {
+   "id": "arrow-gone",
+   "t": 18.79,
+   "frame": 564,
+   "segment": "S05",
+   "local": 7.0233,
+   "local_frame": 211,
+   "beat": "B06",
+   "beat_local": 3.96,
+   "anchor": "B06 'dark.'",
+   "edit_only": true,
+   "picture": "(edit only) the arrow and both circles are gone by 'dark'",
+   "sound": "(none)"
+  },
+  {
+   "id": "pan-lands",
+   "t": 19.171,
+   "frame": 575,
+   "segment": "S05",
+   "local": 7.4043,
+   "local_frame": 222,
+   "beat": "B06",
+   "beat_local": 4.341,
+   "anchor": "B06 'dark.' end +0.05 s",
+   "edit_only": false,
+   "picture": "the pan settles on the open closet glowing with the beam, its back wall lit around the peephole (S05-end); hold to the cut. 'It only moves in the dark.' starts mid-pan (17.686 s, ~70% of the pan) and ends on the landing",
+   "sound": "(none)"
+  },
+  {
+   "id": "copy-wall",
+   "t": 20.088,
+   "frame": 603,
+   "segment": "S04b",
+   "local": 0.4547,
+   "local_frame": 14,
+   "beat": "B07",
+   "beat_local": 0.468,
+   "anchor": "B07 'Love'",
+   "edit_only": false,
+   "picture": "nothing moves: the lens holds dead still in the beam (no blink, no reaction; a 1-2 px hand tremor at most); the 2% push only",
+   "sound": "(voice) GUEST-MILO through the closet's back wall (wall muffle, centred); the drone thins out"
+  },
+  {
+   "id": "bro-bob",
+   "t": 22.913,
+   "frame": 687,
+   "segment": "S06",
+   "local": 0.113,
+   "local_frame": 3,
+   "beat": "B08",
+   "beat_local": 0.123,
+   "anchor": "B08 'Bro.'",
+   "edit_only": false,
+   "picture": "Brody (already turned to Milo across the cut) gives a small head bob on \"Bro.\"",
+   "sound": "(voice)"
+  },
+  {
+   "id": "why-nod",
+   "t": 23.78,
+   "frame": 713,
+   "segment": "S06",
+   "local": 0.98,
+   "local_frame": 29,
+   "beat": "B08",
+   "beat_local": 0.99,
+   "anchor": "B08 'Why'",
+   "edit_only": false,
+   "picture": "Brody's 4 Hz syllable nod through 'Why are you in the wall?'",
+   "sound": "(voice)"
+  },
+  {
+   "id": "milo-turn",
+   "t": 24.0,
+   "frame": 720,
+   "segment": "S06",
+   "local": 1.2,
+   "local_frame": 36,
+   "beat": "B08",
+   "beat_local": 1.21,
+   "anchor": "S06 frame 36",
+   "edit_only": false,
+   "picture": "Milo's head starts the slow turn to Brody (EASE.inOut ~41 deg, his eyes lead by 0.15 s), done by S06 local 2.20 (f66), then dead still to the cut (S06-end)",
+   "sound": "(none)"
+  },
+  {
+   "id": "wall-tilt",
+   "t": 24.28,
+   "frame": 728,
+   "segment": "S06",
+   "local": 1.48,
+   "local_frame": 44,
+   "beat": "B08",
+   "beat_local": 1.49,
+   "anchor": "B08 'wall?'",
+   "edit_only": false,
+   "picture": "Brody's small head tilt lands on 'wall'; with it the script's thumb jab at the wall (B08 body: 'jabs a thumb at the wall, head tilted'), a short jab back toward the closet, the hand back on his thigh by ~f63 so S06/S06-end hold",
+   "sound": "(voice)",
+   "plan": "S06.js has no thumb jab (Brody's right hand rests on his thigh): beats.json B08 asks for one"
+  },
+  {
+   "id": "boop",
+   "t": 24.642,
+   "frame": 739,
+   "segment": "S06",
+   "local": 1.842,
+   "local_frame": 55,
+   "beat": "B08",
+   "beat_local": 1.852,
+   "anchor": "B08 'wall?' end",
+   "edit_only": false,
+   "picture": "nothing new on the sound: Brody holds the tilt, Milo is still turning (his look lands ~0.36 s later, then 0.15 s dead still: the 0.5 s reaction)",
+   "sound": "a small comic 'boop' just after 'wall' (the friend-gag sound); the drone dips under the gag"
+  },
+  {
+   "id": "eyes-door",
+   "t": 27.71,
+   "frame": 831,
+   "segment": "S07",
+   "local": 2.5767,
+   "local_frame": 77,
+   "beat": "B09",
+   "beat_local": 2.57,
+   "anchor": "B09 'door.'",
+   "edit_only": false,
+   "picture": "on 'door' his eyes slide right toward the front door (3 frames); the head follows ~11 deg over 0.4 s (EASE.out) (S07-door)",
+   "sound": "(voice; 'door' red in the captions)"
+  },
+  {
+   "id": "eyes-back",
+   "t": 29.0,
+   "frame": 870,
+   "segment": "S07",
+   "local": 3.8667,
+   "local_frame": 116,
+   "beat": "B09",
+   "beat_local": 3.86,
+   "anchor": "B09 'too.'",
+   "edit_only": false,
+   "picture": "on 'too' the eyes snap back to the wall (2 frames); the head eases back over 0.5 s; hold to the cut",
+   "sound": "(voice)"
+  },
+  {
+   "id": "strip-4-in",
+   "t": 29.8667,
+   "frame": 896,
+   "segment": "S04c",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B10",
+   "beat_local": 0.0067,
+   "anchor": "B10 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the rule 4 strip '4. IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.' slides in above the peephole (the dark y ~200-540), held the whole beat. Under it S04c is locked off: nothing moves; 0.5 s hold after 'So I don't.'",
+   "sound": "paper rustle"
   },
   {
    "id": "circle-rule4",
-   "t": 5.41,
-   "segment": "S04",
-   "picture": "(edit only) the red circle draws around rule 4 over 0.4 s",
-   "sound": "(none)",
-   "local": 0.05,
-   "local_frame": 1
+   "t": 30.38,
+   "frame": 911,
+   "segment": "S04c",
+   "local": 0.5133,
+   "local_frame": 15,
+   "beat": "B10",
+   "beat_local": 0.52,
+   "anchor": "B10 'four.'",
+   "edit_only": true,
+   "picture": "(edit only) the red marker circle draws around the rule 4 strip from 'four'",
+   "sound": "marker squeak"
   },
   {
-   "id": "piano",
-   "t": 6.915,
-   "segment": "S04",
-   "picture": "(none)",
-   "sound": "one low piano note",
-   "local": 1.555,
-   "local_frame": 46
+   "id": "clock-303",
+   "t": 34.7667,
+   "frame": 1043,
+   "segment": "S08",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B11",
+   "beat_local": -0.0033,
+   "anchor": "B11 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock reads '3:03 AM' (no flip) and the battery icon '61%' sits by the propped phone. Under it Brody's right (wristband) arm swings up beside the switch, his head turning to it (0.00-0.12)",
+   "sound": "(none)"
   },
   {
-   "id": "punch-rule4",
-   "t": 7.95,
-   "segment": "S04",
-   "picture": "(edit only) snap punch-in 100 -> 122% on rule 4",
-   "sound": "(none)",
-   "local": 2.59,
-   "local_frame": 77
+   "id": "click-1",
+   "t": 34.9333,
+   "frame": 1048,
+   "segment": "S08",
+   "local": 0.1666,
+   "local_frame": 5,
+   "beat": "B11",
+   "beat_local": 0.1633,
+   "anchor": "B11 +0.15 s",
+   "edit_only": false,
+   "picture": "the toggle goes down under Brody's hand: nothing lights (S08)",
+   "sound": "light-switch click 1 over dead silence (no hum comes back)"
   },
   {
-   "id": "dun",
-   "t": 9.223,
-   "segment": "S04",
-   "picture": "(none)",
-   "sound": "low 'dun'; the pulse drops out",
-   "local": 3.863,
-   "local_frame": 116
+   "id": "click-2",
+   "t": 35.2667,
+   "frame": 1058,
+   "segment": "S08",
+   "local": 0.5,
+   "local_frame": 15,
+   "beat": "B11",
+   "beat_local": 0.4967,
+   "anchor": "B11 +0.50 s",
+   "edit_only": false,
+   "picture": "the toggle goes back up: nothing",
+   "sound": "light-switch click 2"
   },
   {
-   "id": "pat-1",
-   "t": 10.15,
-   "segment": "S05",
-   "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-   "sound": "pat + hanger clack",
-   "local": 0.12,
-   "local_frame": 3
-  },
-  {
-   "id": "pat-2",
-   "t": 10.45,
-   "segment": "S05",
-   "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-   "sound": "pat + hanger clack",
-   "local": 0.42,
-   "local_frame": 13
-  },
-  {
-   "id": "pat-3",
-   "t": 10.75,
-   "segment": "S05",
-   "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-   "sound": "pat + hanger clack",
-   "local": 0.72,
-   "local_frame": 21
-  },
-  {
-   "id": "pat-4",
-   "t": 11.05,
-   "segment": "S05",
-   "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-   "sound": "pat + hanger clack",
-   "local": 1.02,
-   "local_frame": 31
-  },
-  {
-   "id": "pat-5",
-   "t": 11.35,
-   "segment": "S05",
-   "picture": "one of Brody's pats on a coat (the puffer, then the parka), the hanger clacks",
-   "sound": "pat + hanger clack",
-   "local": 1.32,
-   "local_frame": 39
-  },
-  {
-   "id": "pocket",
-   "t": 11.62,
-   "segment": "S05",
-   "picture": "Brody's hand dives into the old brown coat's pocket",
-   "sound": "pocket rustle",
-   "local": 1.59,
-   "local_frame": 48
-  },
-  {
-   "id": "boing",
-   "t": 12.07,
-   "segment": "S05",
-   "picture": "Brody pops back out of the coats, empty-handed, grinning (cartoon pop)",
-   "sound": "cartoon 'boing'",
-   "local": 2.04,
-   "local_frame": 61
-  },
-  {
-   "id": "yell",
-   "t": 12.465,
-   "segment": "S06a",
-   "picture": "Brody leans into the coats, hands cupped, up on his toes",
+   "id": "shrug",
+   "t": 35.85,
+   "frame": 1076,
+   "segment": "S08",
+   "local": 1.0833,
+   "local_frame": 33,
+   "beat": "B11",
+   "beat_local": 1.08,
+   "anchor": "B11 'power.'",
+   "edit_only": false,
+   "picture": "Brody's head is back round (by 'No') and his arm comes down (by S08 local 1.4) with a shrug, its apex on 'power' (the script: 'hopeful flick, then a shrug'); Milo looks at his propped phone through the line",
    "sound": "(voice)",
-   "local": 0.075,
-   "local_frame": 2
-  },
-  {
-   "id": "ka-ching",
-   "t": 13.737,
-   "segment": "S06a",
-   "picture": "(edit only) corner pop 'NOPE.'",
-   "sound": "small 'ka-ching'; the goofy beat stops dead at the end of the line",
-   "local": 1.347,
-   "local_frame": 40
-  },
-  {
-   "id": "clock-tick",
-   "t": 14.02,
-   "segment": "S07a",
-   "picture": "(edit only) the corner clock flips to '3:02 AM'",
-   "sound": "one clock tick",
-   "local": 0.0,
-   "local_frame": 0
-  },
-  {
-   "id": "knock-4",
-   "t": 14.14,
-   "segment": "S07a",
-   "picture": "the coats jolt away from the lens, hangers rattle, small camera shake; Brody does not move",
-   "sound": "KNOCK (full, sub, hanger rattle)",
-   "local": 0.12,
-   "local_frame": 3
-  },
-  {
-   "id": "knock-5",
-   "t": 14.64,
-   "segment": "S07a",
-   "picture": "coats jolt, hangers rattle, small shake",
-   "sound": "KNOCK (full, sub)",
-   "local": 0.62,
-   "local_frame": 18
-  },
-  {
-   "id": "knock-6",
-   "t": 15.59,
-   "segment": "S07a",
-   "picture": "coats jolt hardest, hangers rattle, bigger shake (a beat late)",
-   "sound": "KNOCK (full, sub, the loudest of the three)",
-   "local": 1.57,
-   "local_frame": 47
-  },
-  {
-   "id": "blink-2",
-   "t": 16.91,
-   "segment": "S01b",
-   "picture": "the peephole blinks once (lens dark for 3 frames)",
-   "sound": "tiny brass tick",
-   "local": 1.11,
-   "local_frame": 33
-  },
-  {
-   "id": "grab",
-   "t": 17.961,
-   "segment": "S06b",
-   "picture": "Milo's hand lunges into frame for Brody's sleeve and stops short (no contact)",
-   "sound": "(none)",
-   "local": 0.461,
-   "local_frame": 14
-  },
-  {
-   "id": "beep",
-   "t": 19.041,
-   "segment": "S06b",
-   "picture": "(edit only) corner pop 'BRODY NO.'",
-   "sound": "tiny answering-machine 'beep'",
-   "local": 1.541,
-   "local_frame": 46
-  },
-  {
-   "id": "thumbs-up",
-   "t": 19.368,
-   "segment": "S08a",
-   "picture": "Brody shoots Milo a beaming thumbs-up",
-   "sound": "(none)",
-   "local": 0.048,
-   "local_frame": 1
-  },
-  {
-   "id": "deadpan",
-   "t": 19.55,
-   "segment": "S08a",
-   "picture": "Milo's head turn to the lens finishes: the flat look lands and holds dead still",
-   "sound": "(none)",
-   "local": 0.23,
-   "local_frame": 6
-  },
-  {
-   "id": "stamp",
-   "t": 20.015,
-   "segment": "S08a",
-   "picture": "(edit only) red stamp 'RULE 4: BROKEN' slams on with a small shake, flies to the tally",
-   "sound": "wrong-answer buzzer + stamp slam",
-   "local": 0.695,
-   "local_frame": 20
-  },
-  {
-   "id": "lean-in",
-   "t": 21.99,
-   "segment": "S07b",
-   "picture": "Brody, head tilted, leans in toward the lens (coats rustle)",
-   "sound": "coat rustle",
-   "local": 0.87,
-   "local_frame": 26
-  },
-  {
-   "id": "point-1",
-   "t": 23.211,
-   "segment": "S08b",
-   "picture": "Brody's pointing hand snaps to the coats",
-   "sound": "cartoon 'bwip'",
-   "local": 0.311,
-   "local_frame": 9
-  },
-  {
-   "id": "point-2",
-   "t": 23.517,
-   "segment": "S08b",
-   "picture": "Brody's pointing hand snaps to Milo (his chest, no contact)",
-   "sound": "cartoon 'bwip'",
-   "local": 0.617,
-   "local_frame": 19
-  },
-  {
-   "id": "point-3",
-   "t": 23.931,
-   "segment": "S08b",
-   "picture": "Brody's pointing hand snaps back to the coats",
-   "sound": "cartoon 'bwip'",
-   "local": 1.031,
-   "local_frame": 31
-  },
-  {
-   "id": "punch-nuggets",
-   "t": 24.091,
-   "segment": "S08b",
-   "picture": "(edit only) snap punch-in to 122% on Brody",
-   "sound": "tiny 'boop' right after the word",
-   "local": 1.191,
-   "local_frame": 36
-  },
-  {
-   "id": "beam-fingers",
-   "t": 25.14,
-   "segment": "S09",
-   "picture": "Milo's beam arrives on the frame's edge (frame 6): the three gray fingers are already there, perfectly still",
-   "sound": "sharp string sting; a heartbeat starts",
-   "local": 0.2,
-   "local_frame": 6
-  },
-  {
-   "id": "whoosh-slam",
-   "t": 27.04,
-   "segment": "S10",
-   "picture": "hard cut to the aftermath: the closet is already shut, the fingers gone",
-   "sound": "whoosh",
-   "local": 0.0,
-   "local_frame": 0
-  },
-  {
-   "id": "slam",
-   "t": 27.198,
-   "segment": "S10",
-   "picture": "Milo's palms slap flat on the slats; the shut door rattles in its frame, a little dust",
-   "sound": "big door SLAM",
-   "local": 0.158,
-   "local_frame": 5
-  },
-  {
-   "id": "couch-scrape",
-   "t": 28.511,
-   "segment": "S10",
-   "picture": "Brody shoves the couch the last inch until its back pins the door (it stops at about +0.4 s)",
-   "sound": "long couch-leg scrape",
-   "local": 1.471,
-   "local_frame": 44
-  },
-  {
-   "id": "punch-blanket",
-   "t": 29.0,
-   "segment": "S10",
-   "picture": "(edit only) snap punch-in to 122% on Brody and the blanket",
-   "sound": "(none)",
-   "local": 1.96,
-   "local_frame": 59
-  },
-  {
-   "id": "blanket-toss",
-   "t": 29.31,
-   "segment": "S10",
-   "picture": "Brody whips the gray throw off the near arm and over the couch back, against the slats",
-   "sound": "cloth whoosh",
-   "local": 2.27,
-   "local_frame": 68
-  },
-  {
-   "id": "pat-a",
-   "t": 29.985,
-   "segment": "S10",
-   "picture": "Brody pats the throw (1)",
-   "sound": "soft pat",
-   "local": 2.945,
-   "local_frame": 89
-  },
-  {
-   "id": "pat-b",
-   "t": 30.235,
-   "segment": "S10",
-   "picture": "Brody pats the throw (2)",
-   "sound": "soft pat",
-   "local": 3.195,
-   "local_frame": 96
-  },
-  {
-   "id": "ding",
-   "t": 30.73,
-   "segment": "S10",
-   "picture": "(none)",
-   "sound": "tiny 'ding'",
-   "local": 3.69,
-   "local_frame": 111
-  },
-  {
-   "id": "inside-voice",
-   "t": 30.848,
-   "segment": "S11",
-   "picture": "Milo goes rigid (a breath-held stillness), eyes front",
-   "sound": "(voice, from right behind his head)",
-   "local": 0.048,
-   "local_frame": 1
-  },
-  {
-   "id": "head-turn",
-   "t": 31.91,
-   "segment": "S11",
-   "picture": "his eyes widen and his head turns a few degrees toward the slats (finishes by the end of the line)",
-   "sound": "(none)",
-   "local": 1.11,
-   "local_frame": 33
-  },
-  {
-   "id": "grip",
-   "t": 33.101,
-   "segment": "S12",
-   "picture": "his hands tighten on the phone (a small squeeze, the glow shivers)",
-   "sound": "(none)",
-   "local": 0.221,
-   "local_frame": 7
-  },
-  {
-   "id": "nod",
-   "t": 35.287,
-   "segment": "S12",
-   "picture": "one slow nod, as if that settles it (down by \"fine.\", back up after)",
-   "sound": "(none)",
-   "local": 2.407,
-   "local_frame": 73
-  },
-  {
-   "id": "bwomp",
-   "t": 36.002,
-   "segment": "S12",
-   "picture": "(none)",
-   "sound": "tiny low 'bwomp'",
-   "local": 3.122,
-   "local_frame": 94
-  },
-  {
-   "id": "tap-1",
-   "t": 36.81,
-   "segment": "S13",
-   "picture": "Milo's thumb taps the screen (the screen brightens for 2 frames)",
-   "sound": "screen tap",
-   "local": 0.67,
-   "local_frame": 20
-  },
-  {
-   "id": "tap-2",
-   "t": 37.26,
-   "segment": "S13",
-   "picture": "second tap: the screen brightens for 2 frames; the call overlay appears (edit)",
-   "sound": "screen tap",
-   "local": 1.12,
-   "local_frame": 34
-  },
-  {
-   "id": "ring-1",
-   "t": 37.98,
-   "segment": "S14a",
-   "picture": "the phone screen pulses softly with the ring; the murmur stops dead (sound); nothing else moves",
-   "sound": "ringback brr-brr",
-   "local": 0.03,
-   "local_frame": 1
-  },
-  {
-   "id": "ring-2",
-   "t": 38.62,
-   "segment": "S14a",
-   "picture": "the screen pulses softly again",
-   "sound": "ringback brr-brr",
-   "local": 0.67,
-   "local_frame": 21
-  },
-  {
-   "id": "whisper",
-   "t": 39.272,
-   "segment": "S15",
-   "picture": "Brody leans in to Milo, hand by his mouth",
-   "sound": "(voice, loud whisper; a third ring under it)",
-   "local": 0.052,
-   "local_frame": 1
-  },
-  {
-   "id": "womp",
-   "t": 40.732,
-   "segment": "S15",
-   "picture": "(none)",
-   "sound": "tiny low 'womp'",
-   "local": 1.512,
-   "local_frame": 45
-  },
-  {
-   "id": "pickup",
-   "t": 40.932,
-   "segment": "S14b",
-   "picture": "the call connects: both boys lean in toward the phone (timer overlay starts in the edit)",
-   "sound": "pickup click; the ringback ends",
-   "local": 0.082,
-   "local_frame": 2
-  },
-  {
-   "id": "tell",
-   "t": 41.561,
-   "segment": "S14b",
-   "picture": "the [TELL]: a 6-10 px brass glint between two slats above their heads, for exactly 10 frames, never pointed at",
-   "sound": "(none)",
-   "local": 0.711,
-   "local_frame": 21
-  },
-  {
-   "id": "dead-air",
-   "t": 45.282,
-   "segment": "S16a",
-   "picture": "Milo goes completely still (no breathing, nothing moves) to the end of the shot",
-   "sound": "EVERYTHING cuts dead: room tone, drone, all of it",
-   "local": 1.832,
-   "local_frame": 54
-  },
-  {
-   "id": "knock-7",
-   "t": 46.85,
-   "segment": "S17",
-   "picture": "a faint tremor in the phone (the speaker buzzes)",
-   "sound": "KNOCK through the phone speaker",
-   "local": 1.0,
-   "local_frame": 30
-  },
-  {
-   "id": "knock-8",
-   "t": 47.4,
-   "segment": "S17",
-   "picture": "a faint tremor in the phone",
-   "sound": "KNOCK through the phone speaker",
-   "local": 1.55,
-   "local_frame": 46
-  },
-  {
-   "id": "knock-9",
-   "t": 48.5,
-   "segment": "S17",
-   "picture": "the phone JOLTS in his hand (hard shake, motion blur), then holds",
-   "sound": "KNOCK, late: speaker crackle + deep sub hit (the loudest sound in the video)",
-   "local": 2.65,
-   "local_frame": 79
-  },
-  {
-   "id": "hold-on",
-   "t": 48.814,
-   "segment": "S14c",
-   "picture": "both boys stare at the phone between them, frozen; the throw lies on the floor (never pointed at)",
-   "sound": "(voice) + sleepy breath and bedsheet rustle through the phone before it",
-   "local": 0.064,
-   "local_frame": 2
+   "plan": "S08.js has no shrug (only 'his head comes back round by 0.8; his arm comes down by 1.4')"
   },
   {
    "id": "phone-up",
-   "t": 50.962,
-   "segment": "S16b",
-   "picture": "Milo whips the phone up in front of his mouth, screen toward the lens (done in ~0.3 s, a small overshoot)",
-   "sound": "cloth whip",
-   "local": 0.312,
-   "local_frame": 9
+   "t": 39.1667,
+   "frame": 1175,
+   "segment": "S08",
+   "local": 4.4,
+   "local_frame": 132,
+   "beat": "B12",
+   "beat_local": -0.0033,
+   "anchor": "B12 +0.00 s",
+   "edit_only": false,
+   "picture": "Brody's left hand brings his dead black phone up beside his head, screen to the lens, by B12 0.3 (S08-b12); Milo looks at it; hold",
+   "sound": "(none)"
   },
   {
-   "id": "breath",
-   "t": 51.962,
-   "segment": "S16b",
-   "picture": "he draws breath to shout her name (chest and shoulders rise, held at the top on the last frame)",
-   "sound": "fridge hum fades back in (since the start of B27); Mom's slippers shuffle away through the phone",
-   "local": 1.312,
-   "local_frame": 39
+   "id": "sag",
+   "t": 39.59,
+   "frame": 1188,
+   "segment": "S08",
+   "local": 4.8233,
+   "local_frame": 145,
+   "beat": "B12",
+   "beat_local": 0.42,
+   "anchor": "B12 'dead.'",
+   "edit_only": false,
+   "picture": "Brody's shoulders sag (mourning his order: the script's body cue)",
+   "sound": "(voice)",
+   "plan": "S08.js does not time the shoulder sag (beats.json B12 body cue)"
+  },
+  {
+   "id": "punch-nuggets",
+   "t": 40.96,
+   "frame": 1229,
+   "segment": "S08",
+   "local": 6.1933,
+   "local_frame": 186,
+   "beat": "B12",
+   "beat_local": 1.79,
+   "anchor": "B12 'nuggets.'",
+   "edit_only": true,
+   "picture": "(edit only) snap punch-in 100 -> 120% on the word's frame about the pixel (468, 444) of the S08 frame (between Brody's head and his phone: S08-punch), held to the cut; the name tag 'BRODY - SURVIVAL SKILLS: -1' pops beside his head (right edge <= x 920)",
+   "sound": "(none)"
+  },
+  {
+   "id": "womp",
+   "t": 41.504,
+   "frame": 1245,
+   "segment": "S08",
+   "local": 6.7373,
+   "local_frame": 202,
+   "beat": "B12",
+   "beat_local": 2.334,
+   "anchor": "B12 'nuggets.' end +0.03 s",
+   "edit_only": false,
+   "picture": "(nothing new: Brody's comic look is dead still on the frame before it and holds)",
+   "sound": "a tiny sad 'womp' just after 'nuggets'"
+  },
+  {
+   "id": "race-start",
+   "t": 41.9333,
+   "frame": 1258,
+   "segment": "S09",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B13",
+   "beat_local": 0.0133,
+   "anchor": "B13 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock starts racing 3:03 -> 5:58 and the battery icon 61% -> 1%. Under it Brody gets up and walks out of the hall to the couch's left end (0.0-1.0, right of Milo's line); Milo never moves",
+   "sound": "a soft time-lapse whoosh starts (under the lead and the line)"
+  },
+  {
+   "id": "flop",
+   "t": 42.9333,
+   "frame": 1288,
+   "segment": "S09",
+   "local": 1.0,
+   "local_frame": 30,
+   "beat": "B13",
+   "beat_local": 1.0133,
+   "anchor": "B13 +1.00 s",
+   "edit_only": false,
+   "picture": "Brody flops onto the couch; he lies still, eyes open (the printed grin), settling",
+   "sound": "(none: under the whoosh)"
+  },
+  {
+   "id": "asleep",
+   "t": 43.56,
+   "frame": 1307,
+   "segment": "S09",
+   "local": 1.6267,
+   "local_frame": 49,
+   "beat": "B13",
+   "beat_local": 1.64,
+   "anchor": "B13 'asleep'",
+   "edit_only": false,
+   "picture": "'the hard cut on asleep' is a decal swap in the locked-off frame (NOT a camera cut): Brody's eyes-closed decal (BRODY_ASLEEP) from the word's frame, held to the end (S09-end)",
+   "sound": "(voice; 'asleep' yellow)",
+   "plan": "S09.js: '~1.7 asleep'; measured onset 43.560 s = B13 1.64 (S09-end at B13 1.75 is after it: still valid)"
+  },
+  {
+   "id": "race-lands",
+   "t": 44.631,
+   "frame": 1339,
+   "segment": "S09",
+   "local": 2.6977,
+   "local_frame": 81,
+   "beat": "B13",
+   "beat_local": 2.711,
+   "anchor": "B13 'couch.' end",
+   "edit_only": true,
+   "picture": "(edit only) the racing clock lands on '5:58 AM' and the battery on '1%' (red) as the line ends; then 0.85 s on Brody asleep",
+   "sound": "the time-lapse whoosh stops dead; then silence"
+  },
+  {
+   "id": "battery-1",
+   "t": 45.4667,
+   "frame": 1364,
+   "segment": "S10",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B14",
+   "beat_local": -0.0133,
+   "anchor": "B14 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the battery '1%' blinks on the propped phone's screen. Under it S10 locked off: the phone on, motes drift in the shaft; nothing else moves",
+   "sound": "(none)"
+  },
+  {
+   "id": "phone-dies",
+   "t": 45.7667,
+   "frame": 1373,
+   "segment": "BLACK",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B14",
+   "beat_local": 0.2867,
+   "anchor": "B14 +0.30 s",
+   "edit_only": true,
+   "picture": "(edit only) the phone dies = the hard cut to FULL BLACK on this frame (one cut, no flicker; the battery icon dies with it). S10's last rendered frame (f8) still shows the phone ON; S10-end is only the 3D reference",
+   "sound": "a tiny electronic fall-off as the phone dies, then total digital silence (no room tone); the drone cuts dead"
+  },
+  {
+   "id": "so-cut",
+   "t": 48.1667,
+   "frame": 1445,
+   "segment": "S13a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B14",
+   "beat_local": 2.6867,
+   "anchor": "S13a frame 0",
+   "edit_only": false,
+   "picture": "the cut out of the black to S13a, one frame before 'So' (the cut on 'So'): Milo on the hall floor in the dark, his arms forward on his knees, the worried decal, eyes on the dark closet",
+   "sound": "(voice: 'So I keep my mouth shut.')",
+   "plan": "S13.js/frames.json: 'the shot starts on So (2.71)' = a frame 7 ms INTO 'So'; now B14 2.687 (frame 1445)"
+  },
+  {
+   "id": "hands-rise",
+   "t": 48.2333,
+   "frame": 1447,
+   "segment": "S13a",
+   "local": 0.0666,
+   "local_frame": 2,
+   "beat": "B14",
+   "beat_local": 2.7533,
+   "anchor": "B14 +2.75 s",
+   "edit_only": false,
+   "picture": "both hands start up toward his mouth (EASE.inOut); the decal swaps to scared at k 0.5 (S13 at B14 3.2: under his chin, k ~0.5)",
+   "sound": "(none)"
+  },
+  {
+   "id": "hands-clamp",
+   "t": 49.12,
+   "frame": 1474,
+   "segment": "S13a",
+   "local": 0.9533,
+   "local_frame": 29,
+   "beat": "B14",
+   "beat_local": 3.64,
+   "anchor": "B14 'shut.'",
+   "edit_only": false,
+   "picture": "both hands clamp over his mouth: the contact (k 1, a 3-8% overshoot settling in 0.1-0.35 s) lands on 'shut' (C3: the apex on the stressed word); then held, a small breath only",
+   "sound": "(voice; 'shut' stressed; no effect)",
+   "plan": "S13.js: 'the hands rise 2.75-3.55 and are clamped by shut (3.64)': the contact now lands ON 'shut' (B14 3.64), 3 frames later"
+  },
+  {
+   "id": "copy-closet",
+   "t": 50.374,
+   "frame": 1511,
+   "segment": "S11",
+   "local": 0.3073,
+   "local_frame": 9,
+   "beat": "B15",
+   "beat_local": 0.324,
+   "anchor": "B15 'Bro?'",
+   "edit_only": false,
+   "picture": "Brody asleep, eyes shut; nothing moves but the slow push",
+   "sound": "(voice) GUEST-BRODY from the closet's back wall, far down the hall (wall muffle, centre, far)"
+  },
+  {
+   "id": "stir",
+   "t": 51.56,
+   "frame": 1547,
+   "segment": "S11",
+   "local": 1.4933,
+   "local_frame": 45,
+   "beat": "B15",
+   "beat_local": 1.51,
+   "anchor": "B15 'at?'",
+   "edit_only": false,
+   "picture": "Brody stirs: one hand shifts on the couch (the script) with a small head roll toward the lens and back (~0.08 rad, the plan); eyes stay shut; then 0.6 s of stillness",
+   "sound": "(voice), then 0.6 s of silence",
+   "plan": "S11.js: 'a small head roll on at'; beats.json B15: 'one hand moves on the couch'"
+  },
+  {
+   "id": "lazy-arm",
+   "t": 52.656,
+   "frame": 1580,
+   "segment": "S11",
+   "local": 2.5893,
+   "local_frame": 78,
+   "beat": "B16",
+   "beat_local": 0.236,
+   "anchor": "B16 'Couch,'",
+   "edit_only": false,
+   "picture": "eyes stay shut (the asleep decal): his LEFT arm starts its lazy lift on 'Couch,', up by B16 0.9 (S11-b16), held up through the line",
+   "sound": "(voice) BRODY dry and close; no comic sound, silence after it",
+   "plan": "S11.js: 'the left arm lifts lazily 0.3-0.9 s': 'Couch,' starts at B16 0.236 s (S11-b16 at 0.9 still holds)"
+  },
+  {
+   "id": "asleep-tag",
+   "t": 52.656,
+   "frame": 1580,
+   "segment": "S11",
+   "local": 2.5893,
+   "local_frame": 78,
+   "beat": "B16",
+   "beat_local": 0.236,
+   "anchor": "B16 'Couch,'",
+   "edit_only": true,
+   "picture": "(edit only) the small white italic '(ASLEEP)' tag above the caption",
+   "sound": "(none)"
+  },
+  {
+   "id": "arm-down",
+   "t": 53.9333,
+   "frame": 1618,
+   "segment": "S11",
+   "local": 3.8666,
+   "local_frame": 116,
+   "beat": "B17",
+   "beat_local": 0.0033,
+   "anchor": "B17 +0.00 s",
+   "edit_only": false,
+   "picture": "the lazy arm sinks back to the couch over B17 0.0-1.0; then a still hold, only the push moves",
+   "sound": "(none)"
+  },
+  {
+   "id": "stamp",
+   "t": 54.93,
+   "frame": 1648,
+   "segment": "S11",
+   "local": 4.8633,
+   "local_frame": 146,
+   "beat": "B17",
+   "beat_local": 1.0,
+   "anchor": "B17 'voice.'",
+   "edit_only": true,
+   "picture": "(edit only) the 'RULE 4: BROKEN' stamp slams in at centre (S11's clear zone x ~300-910, y ~240-470) with the small stamp shake (C4: 6 frames, 8 px, 2%), then flies into the corner tally, which ticks to 'RULES BROKEN: 2'",
+   "sound": "the stamp's dry thud"
+  },
+  {
+   "id": "knock-1",
+   "t": 59.2333,
+   "frame": 1777,
+   "segment": "S11",
+   "local": 9.1666,
+   "local_frame": 275,
+   "beat": "B18",
+   "beat_local": 0.1933,
+   "anchor": "B18 +0.20 s",
+   "edit_only": false,
+   "picture": "KNOCK 1 on Milo's bedroom door: its leaf jolts (state.knock); the new brass peephole is on the door from this frame (it switched doors in the dark); Brody sleeps on. (edit) the red marker arrow draws from the hall mouth (the closet) to the bedroom door; knock counter dot 1; the clock flips to '5:59 AM'; sound caption 'KNOCK.'",
+   "sound": "KNOCK 1 on the bedroom door (the signature knock, left of centre)"
+  },
+  {
+   "id": "knock-2",
+   "t": 59.8,
+   "frame": 1794,
+   "segment": "S11",
+   "local": 9.7333,
+   "local_frame": 292,
+   "beat": "B18",
+   "beat_local": 0.76,
+   "anchor": "B18 +0.75 s",
+   "edit_only": false,
+   "picture": "KNOCK 2: the leaf jolts; Brody's decal swaps to awake and he starts to sit up (0.75-1.35, EASE.inOut), swinging round on his hips to face the door, his head turning to it. (edit) counter dot 2; sound caption 'KNOCK.'",
+   "sound": "KNOCK 2"
+  },
+  {
+   "id": "sat-up",
+   "t": 60.4,
+   "frame": 1812,
+   "segment": "S11",
+   "local": 10.3333,
+   "local_frame": 310,
+   "beat": "B18",
+   "beat_local": 1.36,
+   "anchor": "B18 +1.35 s",
+   "edit_only": false,
+   "picture": "Brody has sat up facing the bedroom door, leaning a little toward it (S11-b18); held to the cut (S11-end)",
+   "sound": "(none)"
+  },
+  {
+   "id": "knock-3",
+   "t": 60.9,
+   "frame": 1827,
+   "segment": "S01b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B18",
+   "beat_local": 1.86,
+   "anchor": "S01b frame 0",
+   "edit_only": false,
+   "picture": "THE CUT on the late third knock: S01b frame 0 (the hook's take): the bedroom door's leaf jolts toward the lens (full on f0-f1, gone by ~f6). (edit) counter dot 3 (bigger, red), the red arrow gone at the cut, sound caption 'KNOCK.' (bigger, red), the frame shake of the scare peak (C4: 12 frames, 24 px, 6% bump). Then a 0.5 s hold",
+   "sound": "the late third KNOCK: the loudest sound in the episode, with its sub-bass (the scare peak); its tail rings into the 0.5 s hold; the same file and take as knock-hook",
+   "plan": "frames.json/S11.js: the cut at B18 1.85 s (60.890) rounds to frame 1827 (60.900)"
+  },
+  {
+   "id": "blink-door",
+   "t": 62.6,
+   "frame": 1878,
+   "segment": "S01b",
+   "local": 1.7,
+   "local_frame": 51,
+   "beat": "B18",
+   "beat_local": 3.56,
+   "anchor": "B18 'me.'",
+   "edit_only": false,
+   "picture": "the brass lens goes dark for exactly 4 frames from the word's onset frame and comes back (as blink-hook; in this use of the take 'me' falls 1 frame later than in B01)",
+   "sound": "a tiny dry brass tick",
+   "plan": "S01.js: 'in B18 the same take's me falls at take time 1.71 s': with the cut on frame 1827 (60.900) it is 1.700 s (f51)"
+  },
+  {
+   "id": "frozen-milo",
+   "t": 64.8667,
+   "frame": 1946,
+   "segment": "S13b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B19",
+   "beat_local": -0.0033,
+   "anchor": "B19 +0.00 s",
+   "edit_only": false,
+   "picture": "S13b: Milo, both hands clamped over his mouth, eyes wide (the scared decal), DEAD STILL but for a held breath. No head turn (the script: 'doesn't move'; the approved S13-end at B19 2.90 has the head square)",
+   "sound": "(none: silence under the lines)",
+   "plan": "S13.js B19: 'on the first word his eyes flick toward the living-room end as a head turn of ~0.15 rad, then hold': dropped (the script says he doesn't move; S13-end, approved at B19 2.90, has no turn)"
+  },
+  {
+   "id": "hand-rises",
+   "t": 67.856,
+   "frame": 2036,
+   "segment": "S12",
+   "local": 0.0227,
+   "local_frame": 1,
+   "beat": "B19",
+   "beat_local": 2.986,
+   "anchor": "B19 'If'",
+   "edit_only": false,
+   "picture": "the cut on 'If' lands one frame before it: Brody at the bedroom door, his right (wristband) hand rising from his side toward the knob (EASE.inOut over ~0.9 s) (S12)",
+   "sound": "(voice)",
+   "plan": "S12.js: 'from If at 2.986 s'; the cut is now B19 2.963 (frame 2035), so S12 runs 1.867 s and 'If' is at S12 local 0.023"
+  },
+  {
+   "id": "knob-grab",
+   "t": 69.08,
+   "frame": 2072,
+   "segment": "S12",
+   "local": 1.2467,
+   "local_frame": 37,
+   "beat": "B19",
+   "beat_local": 4.21,
+   "anchor": "B19 'too.'",
+   "edit_only": false,
+   "picture": "the wristband hand closes on the knob on the word's frame; the wrist then twists 0 -> 0.42 rad (a quarter of a knob turn) until knob-turned",
+   "sound": "a knob rattle as the hand closes on it",
+   "plan": "S12.js: '~1.22 (too) the hand closes on the knob' (from 2.986); measured 'too.' = S12 local 1.247"
+  },
+  {
+   "id": "knob-turned",
+   "t": 69.5667,
+   "frame": 2087,
+   "segment": "S12",
+   "local": 1.7334,
+   "local_frame": 52,
+   "beat": "B19",
+   "beat_local": 4.6967,
+   "anchor": "S12 frame 52",
+   "edit_only": false,
+   "picture": "the twist is done (0.42 rad): the hand holds DEAD STILL f52-f55, so the last frame (f55, the freeze frame) is sharp, with no motion blur (S12-end)",
+   "sound": "(none: the rattle's tail)",
+   "plan": "S12.js: 'the wrist twists 1.22-1.85 s' (to the last frame): now done by f52 (1.733) and held, so the freeze frame carries no motion blur"
   },
   {
    "id": "freeze",
-   "t": 52.55,
+   "t": 69.7,
+   "frame": 2091,
    "segment": "FREEZE",
-   "picture": "FREEZE on the S16b clip's last frame (phone up at his mouth, call screen); red flash, 120% punch-in on the phone, red circle around the call screen, CTA card (all in the edit)",
-   "sound": "string screech + deep boom, then one slow heartbeat per second"
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B20",
+   "beat_local": 0.0,
+   "anchor": "B20 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 120% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
+   "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it"
+  },
+  {
+   "id": "cta",
+   "t": 70.233,
+   "frame": 2107,
+   "segment": "FREEZE",
+   "local": 0.533,
+   "local_frame": 16,
+   "beat": "B20",
+   "beat_local": 0.533,
+   "anchor": "B20 'Hit'",
+   "edit_only": true,
+   "picture": "(edit only) the CTA darken (40%) + 3 px blur below the card's top edge - 20 px (60 px feather, 4-frame ramp); the frozen hand and peephole above it stay sharp",
+   "sound": "(voice) the CTA; 'my door.' hands straight over to the hook's knock on the loop"
   }
  ]
 }
