@@ -20,7 +20,22 @@
 //   1.1/1.08/1.1: red-orange beanie, yellow nugget shirt, red shorts, white sneakers (sandals: false), orange wristband
 //   on his RIGHT wrist; the printed grin awake, BRODY_ASLEEP (eyes-closed) decal asleep.
 //
-// MOTION PLAN (step 4; local seconds of B13; the camera LOCKED OFF all beat):
+// MOTION PLAN (step 4, as built; edit/timeline.json segment S09 wins: 106 frames = 3.533 s from 41.933 s; beat t =
+//   local + 0.013; local t = frame / 30). Camera LOCKED OFF. A time-lapse, so Brody moves fast (and blurred), the
+//   room does not. Milo, the propped phone, its beam and the plain bedroom door never change; motes drift.
+//   f0-f4    (race-start f0 is the edit's clock / battery) Brody, sitting on the hall floor under the switch as in S08,
+//            gets up (sitting -> standing, turning toward the living room). 3 sub-frames.
+//   f4-f19   he walks out of the hall, right of Milo's line, curving toward the couch's left end: stride phase tied to
+//            the distance walked (feet roughly pinned), fast then slowing; f15 (0.500) = the approved S09 still (mid-
+//            stride at (-1.0, 0.6), heading -0.73). 3 sub-frames, 2 around f15.
+//   f19-f25  he turns to face along the couch and hops up onto the seat (half sat back, legs along it, face to the lens).
+//   f25-f30  flop (f30, 1.000): he falls back into the asleep pose, his head on the folded throw on the left arm, face
+//            to the lens, EYES OPEN (his printed grin); a small cushion bounce settles by f40. 3 sub-frames.
+//   f49      'asleep' (1.627): the decal swaps to BRODY_ASLEEP on the word's frame (no camera cut), held to the end;
+//            f52 (1.733) = the approved S09-end still. Then a slow sleeping breath (zero at f52).
+//   focus    the hall mouth (the S09 still) until 0.55, then pulled to Brody's head as he lands (the S09-end still).
+//   (race-lands f81 is the edit's: the clock lands on 5:58, the battery on 1%.)
+// MOTION PLAN (step 3 plan, kept for reference; local seconds of B13; the camera LOCKED OFF all beat):
 //   0.0-1.0   Brody gets up from the hall floor, walks out of the hall (right of Milo's line, around the propped
 //             phone) to the couch's left end and flops onto it (no voice). The edit's clock and battery start racing.
 //   1.0-1.7   the line; Brody lies still, eyes open (his printed grin), settling.
@@ -36,7 +51,10 @@
 import * as THREE from 'three';
 import { makeBrody } from '../../lib/figures.js';
 import { setupState, brodyAsleepPose, PEEPHOLE_BEDROOM, matteHair } from '../../lib/ep02v2-set.js';
-import { setV2, propLook, propMotes, miloOnFloor, brodyWalk, lookAt, matteFace, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
+import { setV2, propLook, propMotes, miloOnFloor, brodyOnFloor, brodyWalk, lookAt, matteFace, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
+import { setFace, FACE_VARIANTS } from '../../lib/figures.js';
+import { BRODY_ASLEEP } from '../../lib/ep02v2-set.js';
+import { segOf, hermite, frameOf, subFrames, breatheUpper, snapPose, setPose, blendPose, walkPose, lerp, clamp01, remap, EASE } from '../../lib/ep02v2-anim-g3.js';
 
 const CAM = V(-2.0, 7.0, 9.6), LOOK = V(-3.0, 0.5, -3.0), FOV = 80;
 const FACE_GLOW = 2.0; // review nice-fix: the phone screen's glow on his face
@@ -44,6 +62,7 @@ const WALK = { pos: [-1.0, 0.6], yaw: -0.73 }; // B13 t 0.5: between the hall mo
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: 'time-lapse wide from the living room (locked off): the couch, the plain bedroom door, Milo deep in the hall' };
 
 export default async function ({ W, H, params, renderer }) {
+  if (segOf(params).anim) return animate({ W, H, params, renderer });
   const end = params.tag === 'end' || !!params.end;
   const t = params.t ?? (end ? 1.75 : 0.5);
   const s = setupState('S09', { beat: 'B13', t });
@@ -69,4 +88,92 @@ export default async function ({ W, H, params, renderer }) {
   const bh = brody.userData.rig.head.getWorldPosition(V(0, 0, 0)), mh = milo.userData.rig.head.getWorldPosition(V(0, 0, 0));
   if (params.report) console.error('REPORT ' + JSON.stringify(pixels(camera, W, H, { brodyHead: bh, miloHead: mh, peepholeSpot: PEEPHOLE_BEDROOM, doorTL: V(-8.1, 7.25, -3.8), doorBR: V(-5.1, 0, -3.8), phone: pl.rig.phone.position, closet: V(3.6, 3.0, -8.6) })));
   return shotBake(renderer, scene, camera, W, H, { focus: end ? bh : V(-2.6, 3, -4), aperture: params.ap ?? 0.0003, exposure: params.exposure ?? 1.25, setState: (tt) => motes(tt) });
+}
+
+// ============================================================================================ animation (step 4)
+// Built once (the still mode's set-up, both stills' lights), then every frame poses Brody from scratch: a pure
+// function of local t (see MOTION PLAN).
+const F = { still: 15, flop: 30, asleep: 49, end: 52 };              // frames
+const STAND = [0, 0.14], HOP = [0.62, 0.82], FALL = [0.82, 1.0];     // local seconds
+const LEG = 2 * 1.08;                                                // Brody's leg (hip pivot to sole), scaled
+// the walk's floor-plan curve (u 0..1 per span: [x, z], tangent) and its distance-time profile
+const CURVE = [[V(-2.55, 0, -5.45), V(2.6, 0, 6.0)], [V(-1.0, 0, 0.6), V(-0.667, 0, 0.745).multiplyScalar(4.5)], [V(-1.2, 0, 0.82), V(-0.667, 0, 0.745).multiplyScalar(0.4)]];
+function curveAt(u) { // u 0..2 over the two spans; cubic Hermite in space
+  const i = Math.min(1, Math.floor(u)), s = u - i, [p0, m0] = CURVE[i], [p1, m1] = CURVE[i + 1];
+  const s2 = s * s, s3 = s2 * s;
+  return p0.clone().multiplyScalar(2 * s3 - 3 * s2 + 1).addScaledVector(m0, s3 - 2 * s2 + s).addScaledVector(p1, -2 * s3 + 3 * s2).addScaledVector(m1, s3 - s2);
+}
+const TABLE = (() => { const n = 400, pts = [], len = [0]; for (let i = 0; i <= n; i++) pts.push(curveAt(2 * i / n)); for (let i = 1; i <= n; i++) len.push(len[i - 1] + pts[i].distanceTo(pts[i - 1])); return { n, pts, len }; })();
+const S_STILL = TABLE.len[TABLE.n / 2], S_END = TABLE.len[TABLE.n];
+function atDistance(sd) { // point + heading at arc length sd
+  const { n, pts, len } = TABLE; sd = Math.max(0, Math.min(S_END, sd));
+  let i = 1; while (i < n && len[i] < sd) i++;
+  const k = (sd - len[i - 1]) / Math.max(1e-9, len[i] - len[i - 1]);
+  const p = pts[i - 1].clone().lerp(pts[i], k), d = pts[Math.min(n, i + 1)].clone().sub(pts[Math.max(0, i - 2)]);
+  return { p, yaw: Math.atan2(d.x, d.z) };
+}
+const DIST = [[STAND[1], 0, 0], [F.still / 30, S_STILL, 5.0], [HOP[0], S_END, 0]];   // arc length vs t
+const STRIDE = [[STAND[1], 0.5, 0], [0.42, 0.5, 0], [F.still / 30, 0.42, 0]];
+
+async function animate({ W, H, params, renderer }) {
+  const s = setupState('S09', { beat: 'B13', t: 0.5 });
+  const scene = new THREE.Scene();
+  const apt = setV2(scene, s);
+  const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 100);
+  camera.position.copy(CAM); camera.lookAt(LOOK); camera.updateMatrixWorld(true);
+  const milo = miloOnFloor(scene);
+  const pl = propLook(renderer, scene, { fill: 1.3, fillPos: V(-2.5, 8.5, 8.0), fillAt: V(-5.0, 3.0, -1.0), bounce: 2.2, beamLen: 7.5, beamK: 0.05, beamR: 1.2 });
+  lookAt(milo, pl.rig.phone.position, { maxPitch: 0.4 });
+  // Brody's key poses (snapshots): on the hall floor (S08's sit, without S08's dz cheat), standing up, half sat back
+  // on the couch (brodyAsleepPose sit 0.7: the top of the flop), asleep (the S09-end pose)
+  const brody = brodyOnFloor(scene);
+  const P_FLOOR = snapPose(brody);
+  const couch = apt.userData.couch;
+  brodyAsleepPose(brody, { couch, faceTo: camera.position, sit: 0.7, face: false });
+  const P_SIT = snapPose(brody);
+  brodyAsleepPose(brody, { couch, faceTo: camera.position, face: false });
+  const P_LIE = snapPose(brody);
+  const s0 = atDistance(0);
+  walkPose(brody, s0.p, s0.yaw, { phase: 0, stride: 0.5 });
+  const P_UP = snapPose(brody);
+  pl.finish();
+  matteFace(milo); matteFace(brody); matteHair(milo);
+  { const mh0 = milo.userData.rig.head.getWorldPosition(V(0, 0, 0));
+    const fg = new THREE.PointLight(0x9fc4ff, FACE_GLOW, 2.4, 2); fg.position.copy(mh0).lerp(pl.rig.phone.position, 0.3).add(V(0, -0.3, 0)); scene.add(fg); }
+  const motes = propMotes(scene, camera, pl.rig, { H });
+  const br = brody.userData.rig;
+  setPose(brody, P_LIE);
+  const headLie = br.head.getWorldPosition(V(0, 0, 0));
+  const fHall = camera.position.distanceTo(V(-2.6, 3, -4)), fLie = camera.position.distanceTo(headLie);
+  const walkAt = (tt) => {
+    const sd = hermite(DIST, tt), a = atDistance(sd), stride = hermite(STRIDE, tt);
+    const phase = Math.cos(Math.PI * (sd - S_STILL) / (2 * LEG * Math.sin(stride))) * (1 - clamp01((tt - 0.55) / (HOP[0] - 0.55)));
+    walkPose(brody, a.p, a.yaw, { phase, stride });
+  };
+  let P_WEND = null;
+  const setState = (tt) => {
+    const fr = frameOf(tt);
+    if (tt < STAND[1]) blendPose(brody, P_FLOOR, P_UP, EASE.inOut(remap(tt, STAND[0], STAND[1])));
+    else if (tt < HOP[0]) walkAt(tt);
+    else if (tt < FALL[0]) {
+      if (!P_WEND) { walkAt(HOP[0]); P_WEND = snapPose(brody); }
+      const e = EASE.inOut(remap(tt, HOP[0], HOP[1]));
+      blendPose(brody, P_WEND, P_SIT, e);
+      brody.position.y += 0.3 * Math.sin(Math.PI * e);                 // the hop up onto the seat
+    } else {
+      const e = EASE.in(remap(tt, FALL[0], FALL[1]));                    // he drops back, fastest as he lands
+      blendPose(brody, P_SIT, P_LIE, e);
+      const d = tt - (F.flop - 0.35) / 30;                               // the cushion's bounce after the landing
+      if (d > 0) { brody.position.y -= 0.06 * Math.exp(-d / 0.12) * Math.cos(2 * Math.PI * 3.2 * d); br.head.rotation.x += 0.03 * Math.exp(-d / 0.12) * Math.sin(2 * Math.PI * 3.2 * d); }
+      if (tt > F.flop / 30) breatheUpper(brody, tt, { amt: 0.6 * clamp01((tt - 1.3) / 0.4), rate: 3.0, anchor: F.end / 30, axis: 'z', nod: 0.004 });
+    }
+    brody.updateMatrixWorld(true);
+    setFace(brody, fr >= F.asleep ? BRODY_ASLEEP : FACE_VARIANTS.brody);
+    if (job.live.bokehPass) job.live.bokehPass.uniforms.focus.value = lerp(fHall, fLie, EASE.inOut(remap(tt, 0.55, 1.0)));
+    motes(tt);
+  };
+  const job = shotBake(renderer, scene, camera, W, H, { focus: V(-2.6, 3, -4), aperture: 0.0003, exposure: 1.25 });
+  const SUBS = [[0, 0.45, 3], [0.45, 0.6, 2], [0.6, 1.05, 3], [1.05, 1.35, 2]];
+  job.update = (t) => job.live.frame(t, setState, params.sub ?? subFrames(t, SUBS));
+  return job;
 }
