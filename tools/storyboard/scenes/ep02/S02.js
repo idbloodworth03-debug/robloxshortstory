@@ -43,15 +43,41 @@
 //              Milo lowers his reaching hand to his side (0.4-0.9) and pushes the phone out at arm's length (0.5-1.0);
 //              the beam follows the opening edge into the closet, over the scrap on the floor and onto the coat hems.
 //   1.20       cut to S03.
+// ANIMATION (step 4; edit/timeline.json wins over the plan above; lib/ep02v2-anim-g1.js): one segment, S02, 36 frames
+//   (episode 4.067-5.267). The scene is built once; update(t) plays local t (the still path above is untouched).
+//   f0-9   Part 1's freeze (f0 = S02.png = ep01 S20's last frame): breathing; Brody's wrist creeps 0.07 rad.
+//   f10    latch (0.333): the leaf kicks 1.6 deg ON this frame; the void box gives way to the real interior.
+//   f10-35 the swing: flingCurve (pulled, accelerating, over the first 30% of 0.333-1.2, then coasting and easing out)
+//          instead of the plan's EASE.inOut, so the yank reads; 102.8 deg on the last frame (103 at the cut).
+//   f10-18 glint fades (glintK), gone ON f18 (0.600).
+//   f10-25 Brody walks it open: leans back on the yank, then sidesteps backward round the leaf's arc on a C1 Hermite
+//          root path (6 keys), his right hand kept on the knob each frame (2 reach iterations), the feet planted and
+//          stepping (footAt/plantLeg, alternating steps, the last two landing on the end pose's soles).
+//   f25.5  he lets go at the free edge (0.85) and spins to Milo; the right hand drops to the end rest in front of
+//          his belly over 0.16 s (in his own frame, so it turns with him).
+//   f26-33 the ta-da: the left arm comes up in front of him first (toward Milo and the lens), then swings out to the
+//          side at the open closet; apex ON f33 (1.100), a 5% overshoot settled by the last frame (= S02-end.png).
+//   Milo   lowers his reaching hand (0.4-0.9) and pushes the phone out at arm's length (0.5-1.0); the beam, spill,
+//          screen glow and rim kicks follow (the beam target eases to the end aim with the phone).
+//   blur   3 motion-blur sub-frames f11-f34, 1 on the freeze frames.
+//   check  params.check=1 logs a per-frame interpenetration table (OBB separating-axis gaps: Brody vs the leaf, vs
+//          Milo, the left wall, sole height); check=2 adds top-view footprints.
+//   Known contacts (all brief or out of view): the right hand sits on the knob through the leaf's face while he
+//          holds it (as the approved freeze); the hand leaves the knob within one frame of the release; the ta-da
+//          arm grazes the free edge (<= 0.11) f28.75-f31.25 and from f31.75 meets the leaf's top rail the way the
+//          approved S02-end.png pose does (behind the arm from this lens).
 // params (still mode): { tag: ''|'end', t (local s), bx/bz (Brody's end spot), bRest (his right hand's offset at the
 //   end), aim ([x,y,z] beam target at the end),
 //   report, exp }
+// params (animation, render_timeline.py): { segment: 'S02' } (+ keys, steps, rel, tEnd, kick, leafA, creep, yank,
+//   swing, retract, fwdV, sideFrom, gPre, gRise, gOver, gSettle, check)
 import * as THREE from 'three';
 import { makeMilo, makeBrody, pose, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { report, beamCone, nightBase, nightEnv, metalEnv, darkenCeiling, floors, softSpot, aimLimb, handPos, kneel, blankPhone, phoneGlow, phoneLed } from '../../lib/helpers-g4.js';
 import { liveBake, wobble, remap, clamp01, EASE, lerp, breath, settleTo, splitWrist, glint } from '../../lib/anim-g4.js';
 import { makeApartmentV2, v2State, P1_FREEZE, STRIP_V2, OPEN_WIDE, matteHair } from '../../lib/ep02v2-set.js';
 import { LAYOUT } from '../../lib/set.js';
+import { G1_TIMES, g1Segment, F, subAt, flingCurve, gesture, footAt, plantLeg, solePos, snapPose, blendPose, hermite, meshObbs, minGap, frameOf } from '../../lib/ep02v2-anim-g1.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const CUT = 1.2;
@@ -265,12 +291,211 @@ export default async function ({ W, H, params, renderer }) {
     bounce.intensity = (params.bounce ?? 2.4) * kOpen;
     gl.set(st.glintK * (1 + 0.12), camera);
   }
-  setState();
+  // ================================================================ animation (step 4): see ANIMATION in the header
+  const seg = g1Segment(params);
+  let animState = null, check = null;
+  if (seg) ({ animState, check } = buildAnim());
+  if (seg) animState(0); else setState();
   const stripEnds = (() => { const a = STRIP_V2.rotY, dx = Math.cos(a) * 0.75, dz = -Math.sin(a) * 0.75; return [V(STRIP_V2.x - dx, 0.02, STRIP_V2.z - dz), V(STRIP_V2.x + dx, 0.02, STRIP_V2.z + dz)]; })();
   report(params, camera, W, H, { knob: knob.getWorldPosition(V(0, 0, 0)), brodyHand: handPos(br.armR), brodyTaDa: handPos(br.armL), brodyHead: bh.clone(), miloHead: miloHead.clone(), miloHand: handPos(reachArm), phone: ph.clone(), glint: glintPos, strip: V(STRIP_V2.x, 0.02, STRIP_V2.z), stripA: stripEnds[0], stripB: stripEnds[1], frontDoor: V(0, 4, -13.8), beam: beamTarget });
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(V(bc.x, 3.5, bc.z)), aperture: 0.0005, maxblur: 0.004 }, bloom: { strength: 0.55, radius: 0.5, threshold: 0.85 } });
+  if (seg && params.check) check();
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.06, vignette: 0.6 }, exposure: params.exp ?? 1.28,
-    update() { live.frame(t, () => {}, 1); },
+    update(tt) {
+      if (!seg) { live.frame(t, () => {}, 1); return; } // still mode: the approved storyboard frame, unchanged
+      live.frame(tt, animState, subAt(tt, [[11, 34, 3]]));
+    },
   };
+
+  // ================================================================ the animation
+  function buildAnim() {
+    const EV = G1_TIMES.S02;
+    const LATCH = F(EV.latch), GONE = F(EV.glintGone), TADA_T = F(EV.taDa);   // 0.3333, 0.6, 1.1
+    const KICK = params.kick ?? 0.016;               // the latch gives: the leaf pops ~1.6 deg on f10
+    const LEAF_A = params.leafA ?? 0.3;              // flingCurve: pulled (accelerating) over the first 30%, then coasting
+    const T_REL = params.rel ?? 0.85;                // Brody lets go of the knob
+    const T_END = params.tEnd ?? 1.1;                // Brody's feet and body in the end pose
+    const Y = V(0, 1, 0);
+    const hingeW = ud.hinge.getWorldPosition(V(0, 0, 0));
+    const leafK = (T) => (T < LATCH - 0.3 / 30 ? 0 : Math.max(KICK, flingCurve(remap(T, LATCH, CUT), LEAF_A)));
+    const knobW = V(0, 0, 0);
+    // the closet leaf at T (and the dark void until the latch gives)
+    function setLeaf(T) {
+      const k = leafK(T);
+      const s = { ...v2State('B03', Math.min(T + 0.0067, 1.2)), closetOpen: OPEN_WIDE * k };
+      apt.userData.apply(s);
+      ud.leaf.position.z = ud.leafBaseZ;
+      const shut = k <= 0;
+      if (ud.voidBox) ud.voidBox.visible = shut;
+      ud.contents.visible = !shut;
+      apt.updateMatrixWorld(true);
+      knob.getWorldPosition(knobW);
+      return k;
+    }
+    const gripAt = () => knobW.clone().add(P1_FREEZE.brody.gripOffset.clone().applyAxisAngle(Y, ud.hinge.rotation.y));
+
+    // ---------------------------------------------------------------- Brody: snapshots of the freeze (at the latch) and the end
+    setLeaf(LATCH); poseBrodyFreeze(S20_LAST + LATCH);
+    const AL = snapPose(brody), alWrist = wrist.rotation.y;
+    const soleL0 = solePos(br.legL).setY(0), soleR0 = solePos(br.legR).setY(0);
+    const hipY = br.legL.getWorldPosition(V(0, 0, 0)).y;
+    const LEG = hipY - 0.0; // hip height when the figure stands straight (feet on the boards)
+    poseBrodyEnd();
+    const E = snapPose(brody);
+    const soleLE = solePos(br.legL).setY(0), soleRE = solePos(br.legR).setY(0);
+    const restR = params.bRest ? V(...params.bRest) : V(0.55, -0.85, 0.55);
+    const restRL = restR.clone().applyAxisAngle(Y, -BYAW); // the same rest, in his own frame (it turns with him)
+    const TADA_V = params.taDa ? V(...params.taDa) : V(1.5, 1.1, 0.0);
+    const rho0 = Math.PI / 2 + yaw;
+    // root path [x, z, rotation.y]: from the freeze, a step back as he yanks the leaf toward himself, out of its arc
+    // (the free edge passes in front of him), a turn to Milo and a backward shuffle down the hall into his end spot
+    // (behind the leaf as it swings on to 103 deg), arriving as the ta-da lands.
+    const K = params.keys || [[0.5, 0.75, -8.05, 2.05], [0.6, 0.0, -8.4, 2.1], [0.7, -0.6, -9.2, 2.0], [0.8, -1.0, -9.9, 1.9], [0.87, -1.15, -10.05, 1.45], [0.97, -1.2, -9.25, 0.6], [1.035, -0.8, -9.6, 0.05]];
+    const KEYS = [[0, [bc.x, bc.z, rho0]], [LATCH, [bc.x, bc.z, rho0], { hold: true }], ...K.map(([tk, x, z, r]) => [tk, [x, z, r]]), [T_END, [BEND.x, BEND.z, BYAW]]];
+    const rootAt = (T) => hermite(KEYS, T);
+    const hipOff = (side) => V(side * 0.55, 0, 0);
+    const homeAt = (side, T) => { const [x, z, r] = rootAt(T); return V(x, 0, z).add(hipOff(side).applyAxisAngle(Y, r)); };
+    // steps: [lift, land, plan time] alternating; the last two land on the end pose's soles
+    const ST = params.steps || { R: [[0.38, 0.5, 0.56], [0.62, 0.74, 0.8], [0.9, 1.04, 'end']], L: [[0.5, 0.62, 0.68], [0.75, 0.88, 0.95]] };
+    const plan = (side, list, endSole) => list.map(([a, b, c]) => [a, b, c === 'end' ? endSole.clone() : homeAt(side, c)]);
+    const stepsL = plan(1, ST.L, soleLE), stepsR = plan(-1, ST.R, soleRE);
+    if (!ST.L.some((x) => x[2] === 'end')) stepsL.push([T_END - 0.1, T_END, soleLE.clone()]);
+    if (!ST.R.some((x) => x[2] === 'end')) stepsR.push([T_END - 0.1, T_END, soleRE.clone()]);
+    // the right arm's pose (local) when he lets go, for the release blend
+    let qHold = null;
+    const qTmp = new THREE.Quaternion(), qA = new THREE.Quaternion(), qB = new THREE.Quaternion();
+    const d = V(0, 0, 0);
+    function poseBrodyAnim(T) {
+      if (T < LATCH) { // the freeze: breathing; the wrist creeps the last few degrees until the latch gives
+        poseBrodyFreeze(S20_LAST + T);
+        wrist.rotation.y -= (params.creep ?? 0.07) * EASE.inOut(remap(T, 0, LATCH));
+        return;
+      }
+      const [x, z, r] = rootAt(T);
+      brody.position.set(x, 0, z); brody.rotation.set(0, r, 0);
+      // body: the yank leans him back, the turn brings him to the end pose's lean; head follows the body to Milo
+      const kTurn = EASE.inOut(remap(T, 0.66, T_END));
+      const yank = Math.sin(Math.PI * remap(T, LATCH, 0.8)) * (T < 0.8 ? 1 : 0);
+      blendPose(brody, AL, E, { root: 0, body: kTurn, head: EASE.inOut(remap(T, 0.7, T_END)), armL: 0, armR: 0, legL: 0, legR: 0 });
+      brody.position.set(x, 0, z); brody.rotation.set(0, r, 0);
+      br.body.rotation.x -= (params.yank ?? 0.1) * yank;
+      br.body.position.set(0, 0, 0);
+      breath(brody, S20_LAST + T, { amt: 0.38 * (1 - EASE.inOut(remap(T, LATCH, 0.7))), rate: 3.0, seed: 2.2 }); // = the freeze's (tense 0.4)
+      brody.updateMatrixWorld(true);
+      const hold = T <= T_REL;
+      if (hold) { // the right hand stays on the knob as the leaf moves (the root follows a hair, as the freeze's solve)
+        const g = gripAt();
+        for (let i = 0; i < 2; i++) {
+          aimLimb(br.armR, g, SLEEVE_TWIST);
+          d.copy(g).sub(handPos(br.armR, 0.19)); d.y = 0;
+          brody.position.add(d); brody.updateMatrixWorld(true);
+        }
+        aimLimb(br.armR, g, SLEEVE_TWIST);
+        wrist.rotation.set(0, alWrist - (params.creep ?? 0.07), 0);
+      }
+      // legs: planted soles stay pinned (rigid block legs aimed at them), the stepping foot travels on a low arc
+      const fL = footAt(T, soleL0, stepsL, 0.3), fR = footAt(T, soleR0, stepsR, 0.3);
+      plantLeg(br.legL, fL, LEG); plantLeg(br.legR, fR, LEG);
+      const kLegE = EASE.inOut(remap(T, T_END - 0.05, T_END + 0.03));
+      if (kLegE > 0) { br.legL.quaternion.slerp(E.legL, kLegE); br.legR.quaternion.slerp(E.legR, kLegE); }
+      brody.updateMatrixWorld(true);
+      // right arm after he lets go: from the knob down to the end pose's rest in front of his belly
+      if (!hold) {
+        const shR = br.armR.getWorldPosition(V(0, 0, 0));
+        aimLimb(br.armR, shR.clone().add(restRL.clone().applyAxisAngle(Y, brody.rotation.y)), -0.2); qB.copy(br.armR.quaternion);
+        br.armR.quaternion.slerpQuaternions(qHold, qB, EASE.out(remap(T, T_REL, T_REL + (params.retract ?? 0.16))));
+        wrist.rotation.set(0, (alWrist - (params.creep ?? 0.07)) * (1 - EASE.inOut(remap(T, T_REL, T_REL + 0.16))), 0);
+      }
+      // left arm: the freeze's hang, a little swing out for balance on the yank, then the ta-da (apex ON f33)
+      const shL = br.armL.getWorldPosition(V(0, 0, 0));
+      qA.copy(AL.armL);
+      const gta = gesture(T, TADA_T, { pre: params.gPre ?? 0.06, rise: params.gRise ?? 0.24, antic: 0.05, over: params.gOver ?? 0.05, settle: params.gSettle ?? 0.065, ease: EASE.out }); // settled on the last frame (= S02-end)
+      // the arm comes up in front of him first (toward Milo and the lens), then swings out to the side at the open closet
+      const FWD_V = params.fwdV ? V(...params.fwdV) : V(-0.25, 0.75, 1.55);
+      const aimV = FWD_V.clone().lerp(TADA_V, EASE.inOut(remap(T, params.sideFrom ?? 1.0, TADA_T)));
+      aimLimb(br.armL, shL.clone().add(aimV), 0.4); qB.copy(br.armL.quaternion);
+      br.armL.quaternion.slerpQuaternions(qA, qB, gta);
+      if (gta <= 0) { // balance: a small swing out on the yank
+        const sw = Math.sin(Math.PI * remap(T, LATCH, 0.95));
+        br.armL.quaternion.multiply(qTmp.setFromAxisAngle(V(0, 0, 1), (params.swing ?? 0.25) * sw));
+      }
+      brody.updateMatrixWorld(true);
+    }
+    // capture the hold pose at the release
+    setLeaf(T_REL); poseBrodyAnim(T_REL); qHold = br.armR.quaternion.clone();
+
+    // ---------------------------------------------------------------- Milo: the freeze (live, breathing) -> the end pose
+    poseMiloEnd();
+    const ME = snapPose(milo, [phone]);
+    function poseMiloAnim(T) {
+      poseMiloFreeze(S20_LAST + T);
+      const MA = snapPose(milo, [phone]);
+      const kR = EASE.inOut(remap(T, 0.4, 0.9)), kP = EASE.inOut(remap(T, 0.5, 1.0)), kB = EASE.inOut(remap(T, 0.4, 1.0));
+      if (kB <= 0 && kR <= 0 && kP <= 0) return;
+      blendPose(milo, MA, ME, { root: kB, body: kB, head: kB, armL: kR, armR: kP, legL: kB, legR: kB, extra: [kP] }, [phone]);
+      ph.copy(handPos(phoneArm, -0.2)); phone.position.copy(ph); phone.updateMatrixWorld(true);
+      phone.localToWorld(ledPos.set(0.14, 0.36, -0.12));
+    }
+
+    // ---------------------------------------------------------------- the frame at local time T
+    const kickPos = V(0, 0, 0);
+    function animState(T) {
+      const kOpen = setLeaf(T);
+      const glintK = 1 - EASE.out(remap(T, LATCH, GONE));
+      poseBrodyAnim(T);
+      poseMiloAnim(T);
+      const kP = EASE.inOut(remap(T, 0.5, 1.0)), kR = EASE.inOut(remap(T, 0.4, 0.9));
+      scene.updateMatrixWorld(true);
+      const tt = S20_LAST + T;
+      const b0 = beamTarget0.clone().add(V(0, 0.03 * wobble(tt, 8, 7), 0.03 * wobble(tt, 9, 6)));
+      beamTarget = b0.lerp(BEAM_END, kP);
+      flash.position.copy(ledPos); flash.target.position.copy(beamTarget); flash.target.updateMatrixWorld();
+      spill.position.copy(ledPos); spill.target.position.copy(V(CL.x, 3.6, CL.z).lerp(beamTarget, kP)); spill.target.updateMatrixWorld();
+      cone.position.copy(ledPos);
+      coneDir.copy(beamTarget).sub(ledPos).normalize();
+      cone.quaternion.setFromUnitVectors(V(0, -1, 0), coneDir);
+      const glow = 1 + 0.04 * Math.sin(2 * Math.PI * tt / 1.2);
+      screenMat.emissiveIntensity = 1.6 * glow;
+      mr.head.getWorldPosition(miloHead);
+      screenGlow.position.copy(miloHead).add(V(1.0, -0.6, 0.6)).lerp(ph.clone().lerp(miloHead, 0.45), kP);
+      screenGlow.intensity = lerp(4, 1.6, kP) * glow;
+      armGlow.position.copy(handPos(reachArm)).add(V(-0.4, 1.1, 0.9)); armGlow.intensity = 7 * (1 - kR);
+      br.head.getWorldPosition(bh);
+      beanieKick.position.copy(bh).add(V(-1.6, 4.5, 3.0)); beanieKick.target.position.copy(bh).add(V(0, 0.5, 0)); beanieKick.target.updateMatrixWorld();
+      // the hand kick: on the knob hand while he holds it, then on the ta-da hand
+      kickPos.copy(T <= LATCH ? kp0 : knobW).lerp(handPos(br.armL), EASE.inOut(remap(T, T_REL - 0.05, TADA_T)));
+      handKick.position.copy(kickPos).add(V(-1.6, 1.6, 2.2)); handKick.target.position.copy(kickPos); handKick.target.updateMatrixWorld();
+      bounce.intensity = (params.bounce ?? 2.4) * kOpen;
+      gl.set(glintK * (1 + 0.12), camera);
+    }
+
+    // ---------------------------------------------------------------- no-interpenetration check (params.check)
+    function check() {
+      const rows = [], tops = [];
+      const leafF = (o) => o !== knob;
+      for (let f = 0; f < EV.frames; f++) for (const s of [-0.25, 0, 0.25]) {
+        const T = F(f + s);
+        animState(T);
+        const hold = T <= T_REL;
+        const bro = meshObbs(brody, (o) => !(hold && isUnder(o, br.armR)), partName);
+        const leaf = meshObbs(ud.leaf, leafF, (o) => `${o.geometry.type.replace('Geometry', '')}@${o.position.y.toFixed(1)}`);
+        const a = minGap(bro, leaf);
+        const m = minGap(meshObbs(brody), meshObbs(milo));
+        const wallL = Math.min(...bro.map((b) => b.c.x - (b.e[0] * Math.abs(b.ax[0].x) + b.e[1] * Math.abs(b.ax[1].x) + b.e[2] * Math.abs(b.ax[2].x)))) - LAYOUT.hall.x0;
+        const sole = Math.min(solePos(br.legL).y, solePos(br.legR).y);
+        const ar = minGap(meshObbs(br.armR, undefined, partName), leaf);
+        if (s === 0 || a.gap < 0.02) rows.push([+(f + s).toFixed(2), +a.gap.toFixed(3), a.pair.join('|'), +m.gap.toFixed(2), +wallL.toFixed(2), +sole.toFixed(3), +(leafK(T) * 103).toFixed(1), +ar.gap.toFixed(3)]);
+        if (s === 0 && params.check === 2) { // top-view footprints for a plot: OBB corners (x, z) of Brody, Milo, the leaf
+          const fp = (list) => list.map((b) => { const pts = []; for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const sy of [-1, 1]) { const q = b.c.clone(); b.ax.forEach((ax, i) => q.addScaledVector(ax, [sx, sy, sz][i] * b.e[i])); pts.push([+q.x.toFixed(2), +q.z.toFixed(2), +q.y.toFixed(1)]); } return [b.name, pts]; });
+          tops.push({ f, root: [+brody.position.x.toFixed(2), +brody.position.z.toFixed(2), +brody.rotation.y.toFixed(2)], bro: fp(bro), leaf: fp(meshObbs(ud.leaf, leafF)).map((x) => x[1]), milo: f % 6 === 0 ? fp(meshObbs(milo)).map((x) => x[1]) : null });
+        }
+      }
+      console.error('CHECK ' + JSON.stringify(rows));
+      if (params.check === 2) console.error('TOPS ' + JSON.stringify({ hinge: [hingeW.x, hingeW.z], bc: [bc.x, bc.z], bend: [BEND.x, BEND.z], tops }));
+    }
+    const isUnder = (o, root) => { for (let p = o; p; p = p.parent) if (p === root) return true; return false; };
+    const partName = (o) => { for (const k of ['armL', 'armR', 'legL', 'legR', 'head', 'body']) if (isUnder(o, br[k])) return k; return 'root'; };
+    return { animState, check };
+  }
 }

@@ -32,13 +32,26 @@
 //   'me'     (B01 'me' at 1.66 s; in B18 the same take's 'me' falls at take time 1.71 s) the lens goes dark for exactly
 //            4 frames from the word's onset and comes back: setOpen(0).
 //   no other movement.
+// ANIMATION (step 4, edit/timeline.json wins over the plan above; lib/ep02v2-anim-g1.js): the scene is built once and
+//   update(t) plays the take at local t (take time = local time, in both uses). S01a = B01-B02, 122 frames (episode
+//   0.000-4.067); S01b = B18 from its cut on the late third knock, 119 frames (60.900-64.867), the SAME take (frame for
+//   frame the same picture as S01a) except the blink, which follows its own word:
+//   f0        knock-hook / knock-3: the leaf jolts toward the lens. doorKnock(): the state machine's knockJolt value
+//             on f0 (0.79, = the approved S01.png) with a short 8 Hz rattle back in its stops: f1 0.33, f2 0.12,
+//             f3 0.14, f4 0.11, gone by f6 (the edit adds the scare-peak frame shake). 2 motion-blur sub-frames f0-f3.
+//   blink     S01a: frames 50-53 (1.667-1.767, from 'me' at 1.660); S01b: frames 51-54 (from 'me' at 1.700): the lens
+//             dark (setOpen 0) for exactly 4 frames, then open again. Never the knock frames.
+//   camera    the one straight push toward the peephole, 10% of the distance, EASE.inOut over the 4.06 s take (S01b
+//             ends 0.1 s before the take's end: 99.7% of the push), focus on the brass every frame. No other motion.
 // params (still mode): { tag: ''|'blink'|'end', t (take seconds), blink (0|1), push (0..1), cam, look, fill, hemi,
 //   env, pool, poolA, panel, brass, gleam, exp, fov, report }
+// params (animation, render_timeline.py): { segment: 'S01a'|'S01b', seg: 'a'|'b' } (+ knockAmp, a scale on the jolt)
 import * as THREE from 'three';
 import { liveBake, EASE, remap } from '../../lib/anim-g4.js';
 import { report, darkenCeiling, floors } from '../../lib/helpers-g4.js';
 import { makeApartmentV2, v2State, darkAmbient, peepholeGleam, PEEPHOLE_BEDROOM, BEDROOM_DOOR } from '../../lib/ep02v2-set.js';
 import { softBrassEnv, litMetal } from '../../lib/ep02v2-s0107.js';
+import { G1_TIMES, g1Segment, doorKnock, frameWindow, subAt } from '../../lib/ep02v2-anim-g1.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const TAKE = 4.06;                      // B01 + B02 (the B18 use is the same take, 3.98 s of it)
@@ -84,8 +97,24 @@ export default async function ({ W, H, params, renderer }) {
 
   report(params, camera, W, H, { peephole: P, doorTop: V(P.x, 7.25, P.z), knob: ud.bedroomDoor.knob.getWorldPosition(V(0, 0, 0)), slabL: V(BEDROOM_DOOR.slabX[0], 6.2, P.z), slabR: V(BEDROOM_DOOR.slabX[1], 6.2, P.z) });
   const live = liveBake(renderer, scene, camera, W, H, { bokeh: { focus: camera.position.distanceTo(P), aperture: 0.0012, maxblur: 0.008 }, bloom: { strength: 0.35, radius: 0.5, threshold: 0.92 } });
+
+  // ---------------------------------------------------------------- animation (step 4): the take at local time T
+  const seg = g1Segment(params);
+  const ev = seg ? G1_TIMES[seg] : null;
+  function setState(T) {
+    const kk = params.push ?? EASE.inOut(remap(T, 0, TAKE));
+    camera.position.copy(cam0).lerp(look, PUSH * kk);
+    camera.lookAt(look);
+    camera.updateMatrixWorld(true);
+    if (live.bokehPass) live.bokehPass.uniforms.focus.value = camera.position.distanceTo(P);
+    ud.bedroomDoor.knock((params.knockAmp ?? 1) * doorKnock(T, ev.knock / 30));
+    ph.userData.setOpen(frameWindow(T, ev.blink, ev.blink + 3) ? 0 : 1);
+  }
   return {
     scene: live.scene, camera: live.camera, post: { grain: 0.05, vignette: 0.5 }, exposure: params.exp ?? 1.2,
-    update() { live.frame(t, () => {}, 1); },
+    update(tt) {
+      if (!seg) { live.frame(t, () => {}, 1); return; } // still mode: the approved storyboard frame, unchanged
+      live.frame(tt, setState, subAt(tt, [[0, 3, 2]]));
+    },
   };
 }
