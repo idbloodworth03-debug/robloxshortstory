@@ -246,6 +246,43 @@ class Checker:
             report('boxes over the top of a head box (hair / beanie, above the face)', None,
                    '; '.join(f'{a} x {b} {fmt_runs(v, 3)}' for (a, b), v in sorted(hair.items())))
 
+    # ------------------------------------------------------------------ 2b. the freeze (C5)
+    def check_freeze(self):
+        """C5 on every freeze frame: the captions, the top label and the corner tally are off (the tally: the creator's
+        decision at the rough cut); the only captions are the CTA's (B20), under the end card; the corner clock stays (the
+        script: 'Clock 5:59 AM'); nothing else but the freeze circle and the end card's parts is drawn."""
+        f0 = self.ed.f_freeze
+        allowed = {'clock', 'freeze circle', 'end card', 'heart', 'CTA 1', 'CTA 2'}
+        off, other, not_cta, over_card, no_clock = defaultdict(set), defaultdict(set), defaultdict(set), set(), set()
+        for f in range(f0, self.N):
+            bs = self.boxes.get(f, [])
+            card = [b for _, el, kind, grp, b, _ in bs if el == 'end card']
+            card_bottom = max((b[3] for b in card), default=None)
+            if not any(el == 'clock' for _, el, *_ in bs):
+                no_clock.add(f)
+            for name, el, kind, grp, b, chk in bs:
+                if el in ('tally', 'label'):
+                    off[el].add(f)
+                elif kind in ('caption', 'sound'):
+                    if not name.startswith('B20 '):
+                        not_cta[name].add(f)
+                    elif card_bottom is not None and b[1] < card_bottom:
+                        over_card.add(f)
+                elif el not in allowed:
+                    other[el].add(f)
+            for el, txt in self.texts.get(f, []):
+                if el in ('tally', 'label'):
+                    off[el + ' text'].add(f)
+        ok = not (off or other or not_cta or over_card or no_clock)
+        report(f'C5 freeze f{f0}-{self.N - 1}: top label and corner tally off, captions off but the CTA\'s (under the end '
+               f'card), the corner clock on', ok,
+               '; '.join([f'{k} on {fmt_runs(v)}' for k, v in off.items()]
+                         + [f'{k} on {fmt_runs(v)}' for k, v in other.items()]
+                         + [f'caption {k} {fmt_runs(v)}' for k, v in not_cta.items()]
+                         + ([f'CTA caption over the card {fmt_runs(over_card)}'] if over_card else [])
+                         + ([f'no clock {fmt_runs(no_clock)}'] if no_clock else []))
+               or f"{self.N - f0} frames: clock, freeze circle, end card, B20's CTA captions only (each below the card)")
+
     # ------------------------------------------------------------------ 3. captions
     def check_captions(self):
         ed = self.ed
@@ -759,6 +796,7 @@ def main():
     ck = Checker()
     have = ck.check_file()
     ck.check_layout()
+    ck.check_freeze()
     ck.check_captions()
     ck.check_texts()
     ck.check_events()

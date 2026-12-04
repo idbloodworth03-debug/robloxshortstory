@@ -124,18 +124,20 @@ for i, src in enumerate(D.BEATS, 1):
     b["wps"] = b["words"] / b["dur"] if b["words"] else 0.0
     b["talk"] = b["dur"] - b["hold"]                     # the beat minus its scripted holds
     b["wps_talk"] = b["words"] / b["talk"] if b["words"] else 0.0
+    # the silence between sentences: GAP, or the beat's own gaps (one per pair of sentences; B14 only)
+    b["gaps"] = list(b.get("gaps") or [D.GAP] * max(0, len(b.get("clips", [])) - 1))
+    assert len(b["gaps"]) == max(0, len(b.get("clips", [])) - 1), (b["id"], "one gap per pair of sentences")
     # sentence start times (each sentence clip's start): measured, from audio/timing.json; before step 2, the
-    # pre-measured layout (lead, clip, GAP, clip, ..., tail)
+    # pre-measured layout (lead, clip, gap, clip, ..., tail)
     s_t, starts = b["start"] + b.get("lead", 0.0), []
-    for c in b.get("clips", []):
+    for k, c in enumerate(b.get("clips", [])):
         starts.append(round(s_t, 2))
-        s_t += c + D.GAP
+        s_t += c + (b["gaps"][k] if k < len(b["gaps"]) else 0.0)
     if MEASURED and b["audio"].get("clips"):
         starts = [round(c["start"], 2) for c in b["audio"]["clips"]]
     b["sentence_starts"] = starts
     b["first_word_t"] = starts[0] if starts else b["start"]
-    b["premeasured"] = round(b.get("lead", 0.0) + sum(b.get("clips", [])) + D.GAP * max(0, len(b.get("clips", [])) - 1)
-                             + b.get("tail", 0.0), 2)
+    b["premeasured"] = round(b.get("lead", 0.0) + sum(b.get("clips", [])) + sum(b["gaps"]) + b.get("tail", 0.0), 2)
     beats.append(b)
 TOTAL = round(t, 2)
 BY_ID = {b["id"]: b for b in beats}
@@ -240,8 +242,16 @@ mism = [f"{b['id']} data {b['target_dur']:.2f} vs layout {b['premeasured']:.2f}"
         if abs(b["premeasured"] - b["target_dur"]) > 0.011]
 mism += [f"{b['id']} {len(b['sentences'])} sentences vs {len(b.get('clips', []))} clips" for b in spoken
          if len(b["sentences"]) != len(b.get("clips", []))]
-check(hard, not mism, f"Beat lengths add up (lead + clips + {D.GAP} s gaps + tail; one clip per sentence)",
-      "; ".join(mism) or "all beats")
+check(hard, not mism, f"Beat lengths add up (lead + clips + {D.GAP} s gaps, or the beat's own gaps, + tail; one clip "
+      f"per sentence)", "; ".join(mism) or "all beats")
+own_gaps = [b for b in beats if b["gaps"] != [D.GAP] * len(b["gaps"])]
+check(info, True, f"Beats with their own gaps between sentences (every other beat: {D.GAP} s)",
+      "; ".join(f"{b['id']} {', '.join(f'{g:.2f}' for g in b['gaps'])} s" for b in own_gaps) or "none")
+if MEASURED:
+    gap_off = [f"{b['id']} data {b['gaps']} vs audio {b['audio'].get('gaps')}" for b in beats
+               if b["audio"].get("gaps", b["gaps"]) != b["gaps"]]
+    check(hard, not gap_off, "data.py's gaps are the ones the voices were placed with (audio/timing.json)",
+          "; ".join(gap_off) or "all beats")
 if MEASURED:
     off = [f"{b['id']} data {b['target_dur']:.2f}/{b.get('clips')} vs audio {b['dur']:.2f}/"
            f"{[round(x, 2) for x in b['audio'].get('clip_lens', [])]}" for b in beats
@@ -341,6 +351,12 @@ def voice_tag(b):
     return tag + ")."
 
 
+def gaps_txt(b):
+    """The silence between a beat's sentences, as the beat sheet prints it: '0.4', or each one where they differ."""
+    g = b["gaps"]
+    return f"{g[0]:g}" if len(set(g)) == 1 else " / ".join(f"{x:g}" for x in g)
+
+
 out = {
     "series": D.SERIES, "episode": D.EPISODE, "title": D.TITLE, "story_version": D.STORY_VERSION,
     "like_goal": D.LIKE_GOAL, "target_wps": 2.7, "target_wps_range": list(NARR_AVG_RANGE),
@@ -358,7 +374,7 @@ out = {
         "emotion": b["emotion"], "action": b["action"], "location": b["location"], "camera": b["camera"],
         "captions": b["captions"], "target_dur": b["target_dur"], "target_start": b["target_start"],
         "audio": b["audio"], "source": b["source"], "hold": b["hold"], "lead": b.get("lead", 0.0),
-        "tail": b.get("tail", 0.0), "clips": b.get("clips", []), "sentences": b["sentences"],
+        "tail": b.get("tail", 0.0), "gaps": b["gaps"], "clips": b.get("clips", []), "sentences": b["sentences"],
         "sentence_starts": b["sentence_starts"], "words": b["words"], "wps": round(b["wps"], 2),
         "laugh": b["laugh"], "peak_at": b["peak_at"],
     } for b in beats],
@@ -392,7 +408,7 @@ for b in beats:
     if a_:
         aud = (f"{b['dur']:.2f} s beat, measured = lead {b.get('lead', 0):.2f} + clips "
                + " + ".join(f"{c:.2f}" for c in a_.get("clip_lens", []))
-               + (f" (+{D.GAP} s between)" if len(a_.get("clip_lens", [])) > 1 else "")
+               + (f" (+{gaps_txt(b)} s between)" if len(a_.get("clip_lens", [])) > 1 else "")
                + f" + tail {b.get('tail', 0):.2f}; {v['kokoro']} x{v['speed']:.2f}"
                + (", wall muffle" if v.get("copies") else "")
                + f"; {b['words']} w, {b['wps']:.2f} w/s"
@@ -401,7 +417,7 @@ for b in beats:
     else:
         aud = (f"{b['dur']:.2f} s beat = lead {b.get('lead', 0):.2f} + clips "
                + " + ".join(f"{c:.2f}" for c in b.get("clips", []))
-               + (f" (+{D.GAP} s between)" if len(b.get("clips", [])) > 1 else "")
+               + (f" (+{gaps_txt(b)} s between)" if len(b.get("clips", [])) > 1 else "")
                + f" + tail {b.get('tail', 0):.2f}; {v['kokoro']} x{v['speed']:.2f}"
                + (", wall muffle" if v.get("copies") else "")
                + f"; {b['words']} w, {b['wps']:.2f} w/s"
@@ -477,7 +493,13 @@ S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
       "beats.json and narration.txt |", "",
       "**The episode in one breath:** " + D.SUMMARY, "", "---", "",
       "## What changed after your notes", "",
-      "| Your note on v1 | What v2 does |", "|---|---|", notes_rows, "", "---", "",
+      "| Your note on v1 | What v2 does |", "|---|---|", notes_rows, "", "---", ""] + ([
+      "## What changed at the rough cut", "",
+      "The rough cut was approved with these decisions; the voices were re-placed (no line re-rendered) and the "
+      "picture, the sound and the export rebuilt and re-checked.", "",
+      "| Decision | What it does |", "|---|---|",
+      "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in getattr(D, "ROUGH_CUT_DECISIONS", [])), "", "---", ""]
+      if getattr(D, "ROUGH_CUT_DECISIONS", None) else []) + [
       "## 1. Read-through", "",
       "Every line in order, with what we see. The full per-beat production columns are in `BEAT_SHEET.md`.", "",
       "\n\n".join(readthrough), "", "---", "",

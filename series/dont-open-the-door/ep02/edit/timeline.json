@@ -1190,8 +1190,8 @@
      "t": 69.7,
      "frame": 2091,
      "edit_only": true,
-     "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 104.5% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
-     "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it"
+     "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 104.5% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions, top label and corner tally off (C5; the clock stays)",
+     "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it (the CTA over silence: the creator's decision)"
     },
     {
      "id": "cta",
@@ -1368,9 +1368,9 @@
    "beat_local": -0.0133,
    "gap": {
     "after": "B13 'couch.' ends 44.631",
-    "before": "B14 'Now' starts 46.800",
+    "before": "B14 'Now' starts 46.900",
     "clear_after_ms": 836,
-    "clear_before_ms": 1333
+    "clear_before_ms": 1433
    }
   },
   {
@@ -1383,9 +1383,9 @@
    "beat_local": 0.2867,
    "gap": {
     "after": "B13 'couch.' ends 44.631",
-    "before": "B14 'Now' starts 46.800",
+    "before": "B14 'Now' starts 46.900",
     "clear_after_ms": 1136,
-    "clear_before_ms": 1033
+    "clear_before_ms": 1133
    }
   },
   {
@@ -1397,9 +1397,9 @@
    "beat": "B14",
    "beat_local": 2.6867,
    "gap": {
-    "after": "B14 'move.' ends 47.759",
+    "after": "B14 'move.' ends 47.859",
     "before": "B14 'So' starts 48.193",
-    "clear_after_ms": 408,
+    "clear_after_ms": 308,
     "clear_before_ms": 26
    },
    "rule": "before 'So'"
@@ -2364,8 +2364,8 @@
    "beat_local": 0.0,
    "anchor": "B20 +0.00 s",
    "edit_only": true,
-   "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 104.5% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
-   "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it"
+   "picture": "(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 frames, then an 18% red tint + vignette; the 104.5% punch-in eased out over 8 frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions, top label and corner tally off (C5; the clock stays)",
+   "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it (the CTA over silence: the creator's decision)"
   },
   {
    "id": "cta",

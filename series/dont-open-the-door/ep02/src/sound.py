@@ -72,6 +72,8 @@ WAV_CEILING = -1.8  # dBTP, this episode's WAV master ceiling (the shared TP_CEI
 #   pushes the signature knock take (f0 hook, knock-3) about 0.2 dB over the WAV, so -1.5 gave -1.39 dBTP in the MP4,
 #   over the brief's -1.5; -1.8 measured -1.60 (the overshoot is not monotonic: -1.6 gave -1.36, -1.7 gave -1.25)
 TP_MAX_MP4 = -1.5  # dBTP the exported MP4 must meet (the brief); check_sound.py tests it (tp_max_mp4)
+PHONE_FALLOFF = 0.10  # s: B14's electronic fall-off (rough cut: 0.15 -> 0.10, so 1.0 s of silence holds before 'Now')
+B14_SILENCE_MIN = 1.0  # s: B14's total digital silence, from the end of the fall-off to the first sample of 'Now' (script)
 FREEZE_PEAK = -7.0  # the stinger: under the scare by true peak and loudness (E1), checked by check_sound
 DRONE = {'hook': -31.5, 'bed': -32.0, 'low': -42.0, 'dip': -8.0, 'thin': -3.0}  # drone RMS (dBFS) / moves (dB)
 
@@ -223,8 +225,9 @@ def build():
        note=f'a soft time-lapse whoosh under the lead and the line ({wd:.2f} s), ducked 6 dB under the narrator; it stops dead (8 ms) on '
             'race-lands as the clock lands: then silence')
     # ------------------------------------------------ B14: the phone dies
-    ev('phone-dies', sfx.phone_falloff(), peak=-22,
-       note='a tiny electronic fall-off as the phone dies (0.15 s); then total digital silence: room tone and drone cut dead on this frame')
+    ev('phone-dies', sfx.phone_falloff(dur=PHONE_FALLOFF), peak=-22,
+       note=f'a tiny electronic fall-off as the phone dies ({PHONE_FALLOFF:.2f} s); then total digital silence (>= 1.0 s before '
+            "'Now', the script): room tone and drone cut dead on this frame")
     # ------------------------------------------------ B17: the stamp
     ev('stamp', sfx.stamp_thud(), peak=-11, duck=6, duck_after=0.035,
        note="the stamp's dry thud on 'voice.' (Part 1's stamp desk and paper, no sub: a hit on a spoken word); its tail ducks 6 dB")
@@ -388,15 +391,21 @@ def momentary_max(x, hpf=None):
 
 def silences(R):
     """The scripted silences, on the stems as built: B14 (from the end of the phone's fall-off, fx and music exact
-    digital silence; the lines play over it) and the hold before B18's knocks (E1: the whole mix silent >= 1.0 s
-    before the scare's run starts). Returns the windows check_sound.py tests and the measurements."""
+    digital silence; the lines play over it), B14's total digital silence before 'Now' (the script: 1.0 s from the end
+    of the fall-off to the first sample of 'Now it can move.', the whole mix) and the hold before B18's knocks (E1: the
+    whole mix silent >= 1.0 s before the scare's run starts). Returns the windows check_sound.py tests (with what each
+    window's end is: an event id or a time) and the measurements."""
     mx, EV, lines = R['mx'], R['EV'], R['lines']
     end_of = {c['event']: c['end'] for c in mx.cues if c['event'] in ('phone-dies', 'stamp')}
     fx_mu = mono(mx.bus['fx']) + mono(mx.bus['music'])
     v = mono(mx.bus['voice'])
+    now = min(L['t'] for L in lines if L['t'] >= end_of['phone-dies'])  # the first sample of 'Now it can move.'
     out = []
-    for name, s0, s1, need in (("B14: the phone dies -> total digital silence (no room tone), 'the lines over silence'", end_of['phone-dies'], EV['stamp'], 0.0),
-                               ("B17's hold before B18's knocks (E1: the silence before the biggest scare)", end_of['stamp'], EV['knock-1'], 1.0)):
+    for name, s0, s1, need, end_ref in (
+            ("B14: the phone dies -> total digital silence (no room tone), 'the lines over silence'", end_of['phone-dies'], EV['stamp'], 0.0, 'stamp'),
+            ("B14: total digital silence from the end of the phone's fall-off to the first sample of 'Now' (the script: 1.0 s)",
+             end_of['phone-dies'], now, B14_SILENCE_MIN, round(now, 4)),
+            ("B17's hold before B18's knocks (E1: the silence before the biggest scare)", end_of['stamp'], EV['knock-1'], 1.0, 'knock-1')):
         i0, i1 = n_(s0), n_(s1)
         v_end = max([L['t1'] for L in lines if L['t1'] <= s1] + [s0])
         v_start = min([L['t'] for L in lines if L['t'] >= s0] + [s1])
@@ -406,7 +415,8 @@ def silences(R):
         out.append({'name': name, 'start_s': round(s0, 4), 'end_s': round(s1, 4), 'stems_silent_s': round(s1 - s0, 3),
                     'fx_music_max': float(np.abs(fx_mu[i0:i1]).max()),
                     'mix_silent_span_s': [round(mix_quiet_from, 4), round(mix_quiet_to, 4)], 'mix_silent_s': round(mix_quiet_to - mix_quiet_from, 3),
-                    'voice_max_in_mix_silent_span': float(np.abs(v[j0:j1]).max()) if j1 > j0 else 0.0, 'mix_silent_min_s': need})
+                    'voice_max_in_mix_silent_span': float(np.abs(v[j0:j1]).max()) if j1 > j0 else 0.0, 'mix_silent_min_s': need,
+                    'end_ref': end_ref})
     return out
 
 
@@ -420,8 +430,8 @@ def check_config(R, sil):
             'voice_events': voice,
             'voice_onset_events': [e['id'] for e in ev if e['id'] in voice and not any(abs(s - e['t']) < 1e-3 for s in starts)],
             'offset_events': {k: list(v) for k, v in OFFSET_EVENTS.items()},
-            'silence': [{'name': s['name'], 'start': s['start_s'], 'end': ev_id, 'mix_silent_min_s': s['mix_silent_min_s']}
-                        for s, ev_id in zip(sil, ('stamp', 'knock-1'))],
+            'silence': [{'name': s['name'], 'start': s['start_s'], 'end': s['end_ref'], 'mix_silent_min_s': s['mix_silent_min_s'], 'from': 'start'}
+                        for s in sil],
             'mp4_marks': ['knock-hook', 'knock-1', 'knock-3', 'freeze'], 'tp_max_mp4': TP_MAX_MP4,
             'faint_beds': [],
             'music_under_voice_db': [15.0, 20.0],
@@ -441,7 +451,9 @@ def main():
                 'length_s': round(len(R['master']) / SR, 4), 'faint_beds': [],
                 'hard_cuts': hc, 'music_hard_cuts': [r for r in hc if r['music']],
                 'per_line': pl, 'music_adjusted_under_lines': R['duck_report'], 'big_hits': hits, 'silences': sil,
-                'no_cta_bed': "B20's music is 'Stinger only' and its sfx 'the CTA over silence' (timeline: 'no music after it'): no bed under the CTA",
+                'no_cta_bed': "The creator's decision at the rough-cut approval: the CTA stays over silence, no CTA music bed. B20's music "
+                              "is 'Stinger only' and its sfx 'the CTA over silence (no CTA bed: the creator's decision at the rough cut)'; "
+                              "timeline: 'no music after it'. After the freeze stinger the music stem is exact digital silence.",
                 'voice_placement': {'voice_stem_vs_voice_track_max_abs': R['voice_residual'],
                                     'lines': {L['name']: {'sample': L['i0'], 'residual_vs_voice_track_db': L['match_db']} for L in R['lines']}}})
     (EP / 'edit' / 'sound_cues.json').write_text(json.dumps(doc, indent=1))

@@ -636,26 +636,26 @@
    "id": "phone-dies",
    "stem": "fx",
    "t": 45.7667,
-   "end": 45.9167,
+   "end": 45.8667,
    "event": "phone-dies",
    "anchor": "event phone-dies",
    "peak_dbfs": -22.0,
    "attack_ms": 1.2,
-   "onset_ms": 0.77,
+   "onset_ms": 0.79,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "a tiny electronic fall-off as the phone dies (0.15 s); then total digital silence: room tone and drone cut dead on this frame",
-   "audible_db": 226.0,
+   "note": "a tiny electronic fall-off as the phone dies (0.10 s); then total digital silence (>= 1.0 s before 'Now', the script): room tone and drone cut dead on this frame",
+   "audible_db": 225.9,
    "audible_band_hz": 800,
    "audible_at_s": 0.0
   },
   {
    "id": "B14 s1 NARRATOR",
    "stem": "voice",
-   "t": 46.78,
-   "end": 47.7593,
+   "t": 46.88,
+   "end": 47.8593,
    "event": null,
-   "anchor": "manifest t0 46.78 (sample 2245440, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 46.88 (sample 2250240, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 25.1,
    "onset_ms": 23.29,
@@ -1368,8 +1368,8 @@
   },
   {
    "line": "B14 s1 NARRATOR",
-   "t0": 46.78,
-   "t1": 47.7593,
+   "t0": 46.88,
+   "t1": 47.8593,
    "voice_rms_db": -18.8,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1592,9 +1592,9 @@
     "t": 45.767,
     "peak_dbfs": -22.0,
     "true_peak_dbtp": -22.0,
-    "momentary_max_lufs": -36.0,
-    "hp250_peak_dbfs": -23.22,
-    "hp250_momentary_max_lufs": -36.0
+    "momentary_max_lufs": -36.1,
+    "hp250_peak_dbfs": -23.2,
+    "hp250_momentary_max_lufs": -36.1
    },
    "stamp": {
     "t": 54.93,
@@ -1648,17 +1648,33 @@
  "silences": [
   {
    "name": "B14: the phone dies -> total digital silence (no room tone), 'the lines over silence'",
-   "start_s": 45.9167,
+   "start_s": 45.8667,
    "end_s": 54.93,
-   "stems_silent_s": 9.013,
+   "stems_silent_s": 9.063,
    "fx_music_max": 0.0,
    "mix_silent_span_s": [
-    45.9167,
-    46.78
+    45.8667,
+    46.88
    ],
-   "mix_silent_s": 0.863,
+   "mix_silent_s": 1.013,
    "voice_max_in_mix_silent_span": 0.0,
-   "mix_silent_min_s": 0.0
+   "mix_silent_min_s": 0.0,
+   "end_ref": "stamp"
+  },
+  {
+   "name": "B14: total digital silence from the end of the phone's fall-off to the first sample of 'Now' (the script: 1.0 s)",
+   "start_s": 45.8667,
+   "end_s": 46.88,
+   "stems_silent_s": 1.013,
+   "fx_music_max": 0.0,
+   "mix_silent_span_s": [
+    45.8667,
+    46.88
+   ],
+   "mix_silent_s": 1.013,
+   "voice_max_in_mix_silent_span": 0.0,
+   "mix_silent_min_s": 1.0,
+   "end_ref": 46.88
   },
   {
    "name": "B17's hold before B18's knocks (E1: the silence before the biggest scare)",
@@ -1672,10 +1688,11 @@
    ],
    "mix_silent_s": 1.093,
    "voice_max_in_mix_silent_span": 0.0,
-   "mix_silent_min_s": 1.0
+   "mix_silent_min_s": 1.0,
+   "end_ref": "knock-1"
   }
  ],
- "no_cta_bed": "B20's music is 'Stinger only' and its sfx 'the CTA over silence' (timeline: 'no music after it'): no bed under the CTA",
+ "no_cta_bed": "The creator's decision at the rough-cut approval: the CTA stays over silence, no CTA music bed. B20's music is 'Stinger only' and its sfx 'the CTA over silence (no CTA bed: the creator's decision at the rough cut)'; timeline: 'no music after it'. After the freeze stinger the music stem is exact digital silence.",
  "voice_placement": {
   "voice_stem_vs_voice_track_max_abs": 1.3561951114904325e-07,
   "lines": {
@@ -1780,7 +1797,7 @@
     "residual_vs_voice_track_db": -299.9
    },
    "B14 s1 NARRATOR": {
-    "sample": 2245440,
+    "sample": 2250240,
     "residual_vs_voice_track_db": -299.9
    },
    "B14 s2 NARRATOR": {

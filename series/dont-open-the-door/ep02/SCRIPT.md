@@ -27,10 +27,22 @@ Every time below is measured from the rendered voice lines.
 | Your note on v1 | What v2 does |
 |---|---|
 | "Too all over the place." | One line of events, each caused by the one before: Brody's answer let it in; in the dark it switched doors to the closet; light holds it; the battery runs out; it finds Brody by his own answer; it knocks in Milo's voice on a door Milo isn't behind. The second plot (the call to Mom, the knocks at her house, the closet speaking with her), the side gags (the fingers, the barricade, the blanket, frisking the coats) and the cutaway to the fridge are gone. The scene never leaves the hall and the living room. |
-| "The plot needs more pacing; it is moving too quickly." | 20 beats in 74.40 s instead of 29 in 57.25 s. The narrator averages 2.78 words per second with the scripted silences taken out (2.43 with them in), and no beat goes over 3.0 (v1: about 3.3). Each sentence is its own clip with 0.4 s after it, each beat carries one new fact, and each scare gets a hold: the closet swing (2.05 s before the first word), the black (1.3 s), the stamp (0.5 s), the knocks (2.35 s). |
+| "The plot needs more pacing; it is moving too quickly." | 20 beats in 74.40 s instead of 29 in 57.25 s. The narrator averages 2.78 words per second with the scripted silences taken out (2.43 with them in), and no beat goes over 3.0 (v1: about 3.3). Each sentence is its own clip with 0.4 s after it (0.3 s in B14 since the rough cut), each beat carries one new fact, and each scare gets a hold: the closet swing (2.05 s before the first word), the black (1.4 s), the stamp (0.5 s), the knocks (2.35 s). |
 | "Nothing is explained about how the monster gets in the closet." | B05 and B06 say it in two steps, the way Milo worked it out from Part 1: Brody answered it, and that let it in (rule 2 on screen); when the light outside the front door died, it switched doors (a red arrow draws front door to closet door). B04 shows where it is now: the new peephole blinks, so it is behind the closet's back wall, which is why the open closet looks empty. |
 | "We need to do a better job with connecting the dots." | A 14-link cause-and-effect chain, every link said or shown on screen and tied to its beat (section 2), and the obvious viewer questions with the beat that answers each (section 3). Every rule Milo states is either on H.'s note or something he just saw happen; each is said once, before it matters. |
 | "The voices should stay the same the whole time." | One Kokoro voice, one speed and one level per character for every line: the narrator is am_adam at 1.09 (Part 1's own base speed, now never fitted faster), Brody is am_puck at 1.15 with Part 1's fixed EQ (what Part 1 shipped with). No whispers, no pitch shifts, no per-line speed changes, no acted delivery. When it copies someone it plays that person's exact render; the only change is the same light muffle on every copy line, because it is behind a wall or a door. The lines are written to work read flat. |
+
+---
+
+## What changed at the rough cut
+
+The rough cut was approved with these decisions; the voices were re-placed (no line re-rendered) and the picture, the sound and the export rebuilt and re-checked.
+
+| Decision | What it does |
+|---|---|
+| B14's silence after the phone dies | The script asks for 1.0 s of total digital silence; the rough cut had 0.869 s. 'Now it can move.' now starts 0.10 s later (lead 1.3 -> 1.4 s, the gap before 'So I keep my mouth shut.' 0.4 -> 0.3 s; the pause between 'move.' and 'So' 0.434 -> 0.334 s) and the phone's electronic fall-off is 0.10 s instead of 0.15 s: the silence under -90 dBFS, from the fall-off's last sample to the first sample of 'Now', measures 1.017 s on the mix and in the MP4. 'So I keep my mouth shut.', every cut, every event and every other line stay exactly where they were (the line was re-placed, not re-rendered); the 'NOW IT' / 'CAN MOVE' captions follow the words. |
+| The corner tally on the freeze | Off on the freeze, with the top label and the captions (VIDEO_RULES C5); the corner clock stays (the script), and the CTA captions sit under the end card. |
+| The CTA | Stays over silence: no CTA music bed (the script's 'the CTA over silence'). |
 
 ---
 
@@ -110,7 +122,7 @@ Every line in order, with what we see. The full per-beat production columns are 
 
 **B20** `1:09.70` _Freeze on S12's last frame with a red flash: the peephole high on Milo's bedroom door, Brody's wristband hand on the knob, a quarter turned. The end card pops._  
 **MILO (V.O.):** Hit one thousand likes for part three. Before Brody opens my door.  
-*Overlays:* End card '1K LIKES = PART 3' pops on the freeze and stays to the end. Red marker circle around the peephole. Clock '5:59 AM'. Tally 'RULES BROKEN: 2'.
+*Overlays:* End card '1K LIKES = PART 3' pops on the freeze and stays to the end. Red marker circle around the peephole. Clock '5:59 AM'. The corner tally, the top label and the captions are off on the freeze (C5); only the CTA captions, under the card.
 
 ---
 
@@ -232,7 +244,7 @@ Two single rule strips, never the whole note (no fridge cutaway, and rule 1 stay
 - Corner clock, small, red, top-left: '5:59 AM' in the hook (B01-B02); '3:01 AM' from B03; '3:03 AM' from B11 (no flip); races to '5:58 AM' in the B13 time-lapse; '5:59 AM' from B18's first knock to the end.
 - B03, on the cut back: a big center card '3 HOURS EARLIER' under a large clock that spins back '5:59' to '3:01', held 1.0 s, then the clock shrinks into the corner.
 - Top label 'DON'T OPEN THE DOOR - PART 2' (small, white, top safe zone) from B03 to the freeze.
-- Corner tally 'RULES BROKEN: 1' (carried over from Part 1) from B03; the 'RULE 4: BROKEN' stamp slams on 'voice' in B17 and shrinks into it: 'RULES BROKEN: 2'.
+- Corner tally 'RULES BROKEN: 1' (carried over from Part 1) from B03; the 'RULE 4: BROKEN' stamp slams on 'voice' in B17 and shrinks into it: 'RULES BROKEN: 2', on screen to the freeze, where it goes off with the top label (C5; the creator's decision at the rough cut).
 - B05: the rule 2 strip, a red marker circle around 'ANSWERING LETS IT IN' on 'let it in'.
 - B06: a red marker arrow, door to door: a circle on the front door, an arc through the air (never along the floor) to the closet door, a circle on it; drawn over 'switched doors'.
 - B10: the rule 4 strip, held the whole beat (4.9 s), a red marker circle drawn from 'four'.
@@ -279,7 +291,7 @@ Two single rule strips, never the whole note (no fridge cutaway, and rule 1 stay
 
 1. The format follows the creator's direction, not the old numbers: 74.40 s (A1: 56-59 s), 20 beats (A1: about 30), 165 words, the narrator at 2.78 words per second with the scripted silences out (A1: about 3.3), no beat at 3.0 or over.
 2. The hook is two beats and opens on the copy, not the narrator: the late third knock at full level on frame 1, the copy's 'Brody. It's me.' at 0.45 s, then the narrator's 'I didn't say that.' (done by 4.06 s). A3 asks for the narrator within 0.1 s and the hook's knocks ducked. Reason: the hook is B18's exact take, and the copied voice has to be heard clean, right after the hit.
-3. No standalone sound-only beats (A2 asks for about 2 s at the TEST, 1.2 s at the TURN, 1.5-2 s in the cliffhanger): the swing sits inside B03 (2.05 s), the black inside B14 (1.3 s), the knocks inside B18 (2.35 s), the stinger inside B20 (0.5 s). The creator asked for fewer, longer beats; each sound event lives in the beat it sets up.
+3. No standalone sound-only beats (A2 asks for about 2 s at the TEST, 1.2 s at the TURN, 1.5-2 s in the cliffhanger): the swing sits inside B03 (2.05 s), the black inside B14 (1.4 s), the knocks inside B18 (2.35 s), the stinger inside B20 (0.5 s). The creator asked for fewer, longer beats; each sound event lives in the beat it sets up.
 4. Voices: the narrator at one fixed speed, 1.09, Part 1's base (Part 1 fitted lines faster, up to 1.35). No whispered lines (A4 asked for 4-5). Copies are the person's exact render plus a light wall muffle and purple jitter captions on every copy line (bible section 4's pitch-down for DOOR voices and the whispered INSIDE voice are dropped, so Part 1's 'Is my voice that deep?' tell is not repeated).
 5. Part 1's freeze is matched exactly: ep01 S20's start frame has 'the cold white beam of the phone in Milo's other hand ... throwing long shadows across the closet slats', so B03 opens on that composition with the beam on the slats and the peephole in the dark behind them until the door swings open.
 6. The hook's clock jump is marked: a '3 HOURS EARLIER' card with the clock spinning back, held 1.0 s on B03's cut (the house rules keep overlays out of the opening shots; this is the first shot of the flashback, not the hook).
@@ -376,7 +388,8 @@ Hard checks (the creator's direction for Part 2 on, plus the house checks that s
 | PASS | 12-16 camera setups, every one used, none missing | 13 setups |
 | PASS | Every cause -> effect link names the beat(s) that show it, and they exist | 14 links, 19 beats referenced |
 | PASS | One 'RULE 4: BROKEN' stamp | B17 at 0:53.93 |
-| PASS | Beat lengths add up (lead + clips + 0.4 s gaps + tail; one clip per sentence) | all beats |
+| PASS | Beat lengths add up (lead + clips + 0.4 s gaps, or the beat's own gaps, + tail; one clip per sentence) | all beats |
+| PASS | data.py's gaps are the ones the voices were placed with (audio/timing.json) | all beats |
 | PASS | data.py's dur and clips are the measured ones (audio/timing.json) | all 20 beats |
 | PASS | No forbidden platform or brand words (A9) | none |
 
@@ -393,15 +406,16 @@ Targets (reported, not fatal):
 | PASS | Freeze at 92-95% | 69.70 s = 93.7% |
 | PASS | CTA 10-13 words over a 4.0-5.0 s freeze beat | 12 words, 4.70 s |
 | PASS | Every copy line says where it comes from (the muffle's direction) | B01: through Milo's bedroom door (flash-forward to 5:59 AM), B07: through the closet's back wall, B15: from the closet's back wall, far down the hall, B18: through Milo's bedroom door, beside the couch |
-| PASS | A hold or a silence after each scare (TURN onward) | B03 2.05 s, B04 0.60 s, B11 0.80 s, B13 1.00 s, B14 1.30 s, B17 0.50 s, B18 2.35 s, B20 0.50 s |
+| PASS | A hold or a silence after each scare (TURN onward) | B03 2.05 s, B04 0.60 s, B11 0.80 s, B13 1.00 s, B14 1.40 s, B17 0.50 s, B18 2.35 s, B20 0.50 s |
 
 Numbers for reference:
 
 | | Measure | Value |
 |---|---|---|
+| info | Beats with their own gaps between sentences (every other beat: 0.4 s) | B14 0.30 s |
 | info | Cuts (timeline segments, freeze excluded) | 19 cuts, one every 3.9 s on average |
-| info | Narrator pace per beat (words / beat length; with the holds taken out) | B02 2.53, B03 0.60 (1.54), B04 2.52 (2.93), B05 2.29, B06 2.92, B09 2.97, B10 2.65, B11 2.27 (2.78), B13 1.69 (2.34), B14 2.19 (3.06), B17 2.74 (3.04), B19 2.90, B20 2.55 (2.86) |
+| info | Narrator pace per beat (words / beat length; with the holds taken out) | B02 2.53, B03 0.60 (1.54), B04 2.52 (2.93), B05 2.29, B06 2.92, B09 2.97, B10 2.65, B11 2.27 (2.78), B13 1.69 (2.34), B14 2.19 (3.15), B17 2.74 (3.04), B19 2.90, B20 2.55 (2.86) |
 | info | Words per voice | NARRATOR 131 (79%), BRODY 16 (10%), GUEST-MILO 14 (8%), GUEST-BRODY 4 (2%) |
-| info | Scripted holds (no voice; a picture or sound event) | 9.10 s in 8 beats |
+| info | Scripted holds (no voice; a picture or sound event) | 9.20 s in 8 beats |
 | info | Last laugh (A7 guide 69-72%) | B12 ends at 56.3% |
 | info | Timing basis | times measured from the rendered lines (audio/timing.json) |

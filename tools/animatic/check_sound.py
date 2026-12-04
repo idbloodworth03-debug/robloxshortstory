@@ -55,7 +55,9 @@ DEFAULTS = {  # Part 1's values; an episode's edit/sound_check_config.json overr
     'silence': {'start': 'hum-cut', 'end': 'closet-knock'},  # the dead-silence window before the biggest scare; or a list of
     #   windows {'name', 'start', 'end', 'mix_silent_min_s'} (start/end: an event id or a time in s; mix_silent_min_s, default
     #   1.0: how long the mix must stay under -90 dBFS between the last voice line and the window's end; 0 = the lines may play
-    #   over the window, only fx and music must be exactly 0 there)
+    #   over the window, only fx and music must be exactly 0 there; 'from': 'start' = that silence is measured from the
+    #   window's start at the earliest, not from a voice line that ended before it; with --mp4 a window with a minimum is
+    #   tested on the MP4's audio too)
     'mp4_marks': ['knock-1', 'knock-4', 'closet-knock', 'freeze'],  # where the MP4's audio is cross-correlated
     'faint_beds': ['B13', 'B27'],  # beats whose (un-ducked) music the script calls faint: exempt from the 15-20 dB band
     'music_under_voice_db': [15.0, 20.0],
@@ -517,6 +519,8 @@ def main():
         i0, i1 = int(round(s0 * sr)), int(round(s1 * sr))
         over = [m for m in man if m['t0'] < s1 < m['t1']]  # a line still speaking at the window's end: no silent tail
         v_end = s1 if over else max(m['t1'] for m in man if m['t1'] <= s1)
+        if w.get('from') == 'start':  # (the silence counts from the window's start: something else ends there)
+            v_end = max(v_end, s0)
         j0 = int(np.ceil(v_end * sr))
         r = {'window': [s0, s1], 'fx_max': float(np.abs(stems['fx'][i0:i1]).max()), 'music_max': float(np.abs(stems['music'][i0:i1]).max()),
              'voice_ends': round(v_end, 3), 'mix_silent_from': round(v_end, 3), 'mix_silent_s': round(s1 - v_end, 3),
@@ -552,6 +556,28 @@ def main():
         offs = [v for v in mp4['offset_ms_at'].values() if v is not None]
         mp4['ok'] = bool(offs) and max(abs(v) for v in offs) <= 1000 * TOL and loud[Path(a.mp4).name]['TP_dBTP'] <= cfg['tp_max_mp4'] + 1e-9
         print('mp4:', mp4)
+    mp4_audio = None
+    if a.mp4 and Path(a.mp4).exists():
+        q = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(a.mp4), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'],
+                           capture_output=True, check=True)
+        mp4_audio = np.frombuffer(q.stdout, np.float32).reshape(-1, 2).astype(float)
+    if sil_list and mp4_audio is not None:  # the same silences on the MP4's audio: the longest run under -90 dBFS around
+        # the mix's silent span (50 ms either side: the AAC frames smear a sound's edges by a few ms, and the pre-echo of a
+        # hit can reach ~20 ms ahead of it), which must be as long as the window asks
+        thr = 10 ** (-90 / 20)
+        for w in sil:
+            if w['mix_silent_min_s'] > 0:
+                j0, i1 = int(np.ceil((w['mix_silent_from'] - 0.05) * sr)), int(round((w['window'][1] + 0.05) * sr))
+                q = np.abs(mp4_audio[j0:i1]).max(axis=1) < thr
+                best, run, at, start = 0, 0, j0, j0
+                for k, v in enumerate(q):
+                    run = run + 1 if v else 0
+                    if run == 1:
+                        start = j0 + k
+                    if run > best:
+                        best, at = run, start
+                w['mp4_silent_s'] = round(best / sr, 4)
+                w['mp4_silent_span'] = [round(at / sr, 4), round((at + best) / sr, 4)]
 
     # ------------------------------------------------ voices on top
     bg = mono['fx'] + mono['music']
@@ -661,6 +687,12 @@ def main():
         lm = loud[Path(a.mp4).name]
         chk(f"MP4: loudness and true peak <= {cfg['tp_max_mp4']} dBTP, audio within 1 frame of the mix", mp4['ok']
             and abs(lm['I_LUFS'] - cfg['lufs_target']) <= 0.1, f"{lm['I_LUFS']} LUFS, {lm['TP_dBTP']} dBTP, offsets {mp4['offset_ms_at']} ms")
+    mw = [w for w in (sil if sil_list else []) if 'mp4_silent_s' in w]
+    if mw:
+        chk('MP4: every silence window with a minimum holds that much silence (< -90 dBFS) on the MP4\'s audio too', all(
+            w['mp4_silent_s'] >= w['mix_silent_min_s'] for w in mw),
+            '; '.join(f"'{w['name']}': mix {w['mix_silent_s']:.3f} s, MP4 {w['mp4_silent_s']:.3f} s "
+                      f"({w['mp4_silent_span'][0]:.4f}-{w['mp4_silent_span'][1]:.4f} s), needs {w['mix_silent_min_s']:g} s" for w in mw))
     s = [r['sii_mix'] for r in vrows]
     chk(f'intelligibility: extended SII >= {SII_MIN} on every line (target 0.90)', out['all_voices_sii_ok'],
         f"min {min(s):.3f} ({vrows[int(np.argmin(s))]['beat']}), lines under 0.90: "
@@ -681,11 +713,7 @@ def main():
     pk = {b: round(float(20 * np.log10(np.abs(x).max() + 1e-12)), 2) for b, x in stems.items()}
     chk('no stem clipping (every stem < 0 dBFS)', max(pk.values()) < 0, f'stem peaks {pk} dBFS')
     if cfg['biggest_scare']:  # (an episode's config names it; Part 1's defaults do not, so its results are unchanged)
-        ma = None
-        if a.mp4 and Path(a.mp4).exists():
-            q = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(a.mp4), '-vn', '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'],
-                               capture_output=True, check=True)
-            ma = np.frombuffer(q.stdout, np.float32).reshape(-1, 2).astype(float)
+        ma = mp4_audio
         sc = scare_check(mix, sr, EV, man, cfg['biggest_scare'], cfg['stinger'], cfg['stinger_margin_db'], ma)
         out['biggest_scare'] = sc
         chk(f"the biggest scare ({cfg['biggest_scare']}) is the loudest moment on full range AND on a phone (250 Hz high-pass), "

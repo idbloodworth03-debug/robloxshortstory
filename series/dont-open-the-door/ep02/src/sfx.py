@@ -186,10 +186,11 @@ def timelapse_whoosh(dur, seed='time-lapse'):
     return lay((0, norm(flick), 1.0), (0, body, 0.55))
 
 
-def phone_falloff(seed='phone-falloff', dur=0.15):
+def phone_falloff(seed='phone-falloff', dur=0.10):
     """B14 'phone-dies': the phone's tiny electronic fall-off as it dies, on the cut to black: a small speaker's
-    square-ish beep (odd harmonics) falling fast from 1.25 kHz to 95 Hz and dying away, a tiny digital crackle as the
-    rail sags, a 3 ms raised-cosine start; over in `dur` s, then nothing at all."""
+    square-ish beep (odd harmonics) falling fast from 1.25 kHz toward 95 Hz and dying away, a tiny digital crackle as
+    the rail sags, a 3 ms raised-cosine start; over in `dur` s, then nothing at all. 0.10 s since the rough cut (was
+    0.15 s): with 'Now it can move.' 0.10 s later, the script's 1.0 s of total digital silence after it holds."""
     rng = seeded(seed)
     n = n_(dur)
     t = t_(n)

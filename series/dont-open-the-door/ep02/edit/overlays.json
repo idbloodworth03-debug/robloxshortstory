@@ -15229,8 +15229,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1404,
-    1404
+    1407,
+    1407
    ],
    "box": [
     357,
@@ -15245,8 +15245,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1405,
-    1405
+    1408,
+    1408
    ],
    "box": [
     329,
@@ -15261,8 +15261,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1406,
-    1406
+    1409,
+    1409
    ],
    "box": [
     302,
@@ -15277,8 +15277,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1407,
-    1411
+    1410,
+    1414
    ],
    "box": [
     312,
@@ -15293,8 +15293,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1412,
-    1412
+    1415,
+    1415
    ],
    "box": [
     274,
@@ -15309,8 +15309,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1413,
-    1413
+    1416,
+    1416
    ],
    "box": [
     232,
@@ -15325,8 +15325,8 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1414,
-    1414
+    1417,
+    1417
    ],
    "box": [
     193,
@@ -15341,7 +15341,7 @@
    "kind": "caption",
    "group": null,
    "frames": [
-    1415,
+    1418,
     1444
    ],
    "box": [
@@ -16558,7 +16558,7 @@
    "group": null,
    "frames": [
     1677,
-    2231
+    2090
    ],
    "box": [
     573,
@@ -32150,15 +32150,15 @@
    "element": "caption",
    "text": "NOW IT",
    "frames": [
-    1404,
-    1411
+    1407,
+    1414
    ]
   },
   {
    "element": "caption",
    "text": "CAN MOVE",
    "frames": [
-    1412,
+    1415,
     1444
    ]
   },
@@ -32239,7 +32239,7 @@
    "text": "RULES BROKEN: 2",
    "frames": [
     1671,
-    2231
+    2090
    ]
   },
   {

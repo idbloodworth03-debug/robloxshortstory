@@ -329,8 +329,10 @@ EVENTS = [
      f"(edit only) FREEZE on the S12 clip's last frame for the rest of the video: a red flash RGB(200,0,0) at 60% for 3 "
      f"frames, then an 18% red tint + vignette; the {FREEZE_ZOOM * 100:g}% punch-in eased out over "
      f"{FREEZE_EASE_FRAMES} frames about freeze_focus; the red circle (r 46, 6 px) around the peephole (circle_xy) "
-     "tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions and top label off",
-     'the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it'),
+     "tracking the punch; the end card '1K LIKES = PART 3' pops with a 0.32 s bounce; captions, top label and corner "
+     "tally off (C5; the clock stays)",
+     'the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it (the CTA over silence: '
+     "the creator's decision)"),
     ('cta', ('B20', 'Hit'),
      "(edit only) the CTA darken (40%) + 3 px blur below the card's top edge - 20 px (60 px feather, 4-frame ramp); the "
      "frozen hand and peephole above it stay sharp",

@@ -58,15 +58,24 @@
  "silence": [
   {
    "name": "B14: the phone dies -> total digital silence (no room tone), 'the lines over silence'",
-   "start": 45.9167,
+   "start": 45.8667,
    "end": "stamp",
-   "mix_silent_min_s": 0.0
+   "mix_silent_min_s": 0.0,
+   "from": "start"
+  },
+  {
+   "name": "B14: total digital silence from the end of the phone's fall-off to the first sample of 'Now' (the script: 1.0 s)",
+   "start": 45.8667,
+   "end": 46.88,
+   "mix_silent_min_s": 1.0,
+   "from": "start"
   },
   {
    "name": "B17's hold before B18's knocks (E1: the silence before the biggest scare)",
    "start": 55.43,
    "end": "knock-1",
-   "mix_silent_min_s": 1.0
+   "mix_silent_min_s": 1.0,
+   "from": "start"
   }
  ],
  "mp4_marks": [

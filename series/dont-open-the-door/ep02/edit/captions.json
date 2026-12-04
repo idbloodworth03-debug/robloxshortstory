@@ -1748,12 +1748,12 @@
      560
     ]
    },
-   "first_frame": 1404,
-   "last_frame": 1411,
-   "t0": 46.8,
-   "t1": 47.067,
-   "word_t": 46.8,
-   "word_frame": 1404,
+   "first_frame": 1407,
+   "last_frame": 1414,
+   "t0": 46.9,
+   "t1": 47.167,
+   "word_t": 46.9,
+   "word_frame": 1407,
    "pop_offset": 0,
    "short_frames": 0,
    "box": [
@@ -1785,12 +1785,12 @@
      560
     ]
    },
-   "first_frame": 1412,
+   "first_frame": 1415,
    "last_frame": 1444,
-   "t0": 47.067,
+   "t0": 47.167,
    "t1": 48.167,
-   "word_t": 47.06,
-   "word_frame": 1411,
+   "word_t": 47.16,
+   "word_frame": 1414,
    "pop_offset": 1,
    "short_frames": 0,
    "box": [

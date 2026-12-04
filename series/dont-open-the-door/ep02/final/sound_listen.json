@@ -592,8 +592,8 @@
     },
     "fx": {
      "hf_before_db": -68.5,
-     "hf_at_cut_db": -48.4,
-     "hf_jump_db": 20.1,
+     "hf_at_cut_db": -49.6,
+     "hf_jump_db": 18.9,
      "step_at_cut_vs_p99": 0.05,
      "cue_starts_here": [
       "phone-dies"
@@ -610,8 +610,8 @@
     },
     "mix": {
      "hf_before_db": -65.9,
-     "hf_at_cut_db": -45.7,
-     "hf_jump_db": 20.2,
+     "hf_at_cut_db": -46.9,
+     "hf_jump_db": 18.9,
      "step_at_cut_vs_p99": 0.05,
      "cue_starts_here": [
       "phone-dies"

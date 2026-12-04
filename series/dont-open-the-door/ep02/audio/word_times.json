@@ -1352,8 +1352,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B14_NARRATOR_s1.wav",
-   "t0": 46.78,
-   "t1": 47.7593,
+   "t0": 46.88,
+   "t1": 47.8593,
    "text": "Now it can move.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1376,26 +1376,26 @@
    "words": [
     {
      "w": "Now",
-     "start": 46.8,
-     "end": 46.949,
+     "start": 46.9,
+     "end": 47.049,
      "heard": "NOW"
     },
     {
      "w": "it",
-     "start": 46.949,
-     "end": 47.06,
+     "start": 47.049,
+     "end": 47.16,
      "heard": "IT"
     },
     {
      "w": "can",
-     "start": 47.06,
-     "end": 47.34,
+     "start": 47.16,
+     "end": 47.44,
      "heard": "CAN"
     },
     {
      "w": "move.",
-     "start": 47.34,
-     "end": 47.759,
+     "start": 47.44,
+     "end": 47.859,
      "heard": "MOVE"
     }
    ]

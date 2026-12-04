@@ -523,8 +523,8 @@
    "kind": "onset",
    "detected": 45.7666875,
    "err_ms": -0.0,
-   "own_onset_ms": 0.77,
-   "rise_db": 20.0,
+   "own_onset_ms": 0.79,
+   "rise_db": 19.9,
    "ok": true
   },
   {
@@ -752,7 +752,7 @@
   {
    "event": "freeze",
    "t": 69.7,
-   "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it",
+   "sound": "the freeze stinger (a 0.5 s dry hit with a short tail) on this frame; no music after it (the CTA over silence: the creator's decision)",
    "cues": [
     "freeze"
    ],
@@ -810,7 +810,7 @@
    "name": "B14: the phone dies -> total digital silence (no room tone), 'the lines over silence'",
    "mix_silent_min_s": 0.0,
    "window": [
-    45.9167,
+    45.8667,
     54.93
    ],
    "fx_max": 0.0,
@@ -821,10 +821,32 @@
    "mix_max_dbfs": null,
    "knock_onset_in_mix": 54.93,
    "ok": true,
-   "longest_voice_free_s": 0.904,
+   "longest_voice_free_s": 1.013,
    "longest_voice_free_span": [
-    49.446,
-    50.35
+    45.8667,
+    46.88
+   ],
+   "its_mix_max_dbfs": -240.0
+  },
+  {
+   "name": "B14: total digital silence from the end of the phone's fall-off to the first sample of 'Now' (the script: 1.0 s)",
+   "mix_silent_min_s": 1.0,
+   "window": [
+    45.8667,
+    46.88
+   ],
+   "fx_max": 0.0,
+   "music_max": 0.0,
+   "voice_ends": 45.867,
+   "mix_silent_from": 45.867,
+   "mix_silent_s": 1.013,
+   "mix_max_dbfs": -240.0,
+   "knock_onset_in_mix": 46.882,
+   "ok": true,
+   "longest_voice_free_s": 1.013,
+   "longest_voice_free_span": [
+    45.8667,
+    46.88
    ],
    "its_mix_max_dbfs": -240.0
   },
@@ -862,7 +884,7 @@
    "LRA_LU": 3.4,
    "TP_dBTP": -1.8,
    "loudnorm": {
-    "input_i": -14.03,
+    "input_i": -14.0,
     "input_tp": -1.8,
     "input_lra": 3.2,
     "input_thresh": -25.15
@@ -1290,7 +1312,7 @@
    "sii_ok": true,
    "heard_voice": "THEN BRODIE FALLS ASLEEP ON THE COUCHES",
    "match_voice": 0.83,
-   "heard_mix": "BUT BRODIE FALLS ASLEEP ON THE COUCH",
+   "heard_mix": "BROTHER BRODIE FALLS ASLEEP ON THE COUCH",
    "match_mix": 1.0,
    "dry_match": 0.83,
    "masked": false
@@ -1999,16 +2021,16 @@
   },
   {
    "stem": "fx",
-   "t": 45.9167,
+   "t": 45.8667,
    "edge": "phone-dies",
-   "hf_db": -136.9,
-   "hf_before_db": -98.7,
-   "jump_db": -38.2,
+   "hf_db": -149.2,
+   "hf_before_db": -79.2,
+   "jump_db": -70.0,
    "click": false
   },
   {
    "stem": "voice",
-   "t": 47.7593,
+   "t": 47.8593,
    "edge": "B14 s1 NARRATOR",
    "hf_db": -132.1,
    "hf_before_db": -97.2,
@@ -2337,7 +2359,12 @@
   {
    "name": "silence window 'B14: the phone dies -> total digital silence (no room tone), 'the lines over silence'': fx and music exactly 0; the mix < -90 dBFS for >= 0 s before its end",
    "pass": true,
-   "measured": "fx max 0.0, music max 0.0 over 45.917-54.930 s; mix n/a for 0.000 s from 54.930 s (longest voice-free span 0.904 s, [49.446, 50.35], mix max -240.0 dBFS)"
+   "measured": "fx max 0.0, music max 0.0 over 45.867-54.930 s; mix n/a for 0.000 s from 54.930 s (longest voice-free span 1.013 s, [45.8667, 46.88], mix max -240.0 dBFS)"
+  },
+  {
+   "name": "silence window 'B14: total digital silence from the end of the phone's fall-off to the first sample of 'Now' (the script: 1.0 s)': fx and music exactly 0; the mix < -90 dBFS for >= 1 s before its end",
+   "pass": true,
+   "measured": "fx max 0.0, music max 0.0 over 45.867-46.880 s; mix -240.0 dBFS for 1.013 s from 45.867 s (longest voice-free span 1.013 s, [45.8667, 46.88], mix max -240.0 dBFS)"
   },
   {
    "name": "silence window 'B17's hold before B18's knocks (E1: the silence before the biggest scare)': fx and music exactly 0; the mix < -90 dBFS for >= 1 s before its end",
@@ -2352,7 +2379,7 @@
   {
    "name": "loudness -14.0 LUFS +-0.05 (mix.wav)",
    "pass": true,
-   "measured": "-14.0 LUFS (loudnorm -14.03), LRA 3.4 LU"
+   "measured": "-14.0 LUFS (loudnorm -14.0), LRA 3.4 LU"
   },
   {
    "name": "true peak <= -1.5 dBTP (mix.wav)",

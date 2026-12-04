@@ -549,7 +549,7 @@ class Edit:
             words = [w for l in lines for w in l['words']]
             assert key(' '.join(w['w'] for w in words)) == key(b['narration']), b['id']
             spans = chunk_word_spans(b['id'], display_words(' '.join(w['w'] for w in words)), chunks)
-            # the beat's whole spoken line: a chunk holds across the 0.4 s gaps between its sentences
+            # the beat's whole spoken line: a chunk holds across the gaps between its sentences
             nxt_t = min(l['t0'] for l in self.WT[beats[bi + 1]['id']]) if bi + 1 < len(beats) else 1e9
             end = fr(min(lines[-1]['t1'] + 0.15, b['end'], nxt_t))
             occ = {}
@@ -827,10 +827,10 @@ class Edit:
             text_at(text(LABEL_TEXT, 38, stroke=5, shadow=3), W / 2, LABEL_Y, 'center', 'label', 'overlay', check=la >= 1,
                     alpha=la)
             texts.append(('label', LABEL_TEXT))
-        # ---- corner tally: 1 from card-3h, 2 when the stamp lands; off with the label in S08; kept on the freeze (B20's
-        # plan and the timeline's freeze event keep it; C5 would turn it off: listed)
+        # ---- corner tally: 1 from card-3h, 2 when the stamp lands; off with the label in S08; off on the freeze (C5,
+        # with the top label and the captions: the creator's decision at the rough cut; the clock stays)
         ta = 0.0
-        if fi >= self.f_label0:
+        if self.f_label0 <= fi < self.f_freeze:
             ta = min(1.0, (fi - self.f_label0 + 1) / (0.25 * FPS))
             if sid == 'S08':
                 ta *= self.label_alpha_s08[fi]

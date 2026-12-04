@@ -374,13 +374,18 @@ def chart(path, beats, manifest, lines_dir, total):
 # speed and one level per character, for every line. No whisper, no pitch shift, no per-line speed, no fitting. Each
 # SENTENCE is its own clip, rendered at its speaker's one speed; a copy is the copied speaker's exact clip plus the wall
 # muffle. The beats are laid out from the measured clips exactly as data.py scripts them: lead + clip + GAP + clip ...
-# + tail. Selected by MODE = 'fixed_sentences' in <ep>/src/voices.py; a config without MODE runs the fitting mode
-# above, unchanged.
+# + tail (a beat's own 'gaps', one per pair of sentences, replace GAP where data.py sets them). Selected by
+# MODE = 'fixed_sentences' in <ep>/src/voices.py; a config without MODE runs the fitting mode above, unchanged.
+# --place-only re-places the finished clips without rendering anything: each clip file stays as it is, and its
+# samples are moved, exactly as they sit in the current audio/voice-track.wav, from its current place (the current
+# manifest t0) to its new one, so every clip keeps its samples bit for bit (a re-sum of the 24-bit files would round
+# the panned copies differently by 1-2 LSB). Each clip's 'heard' (the recognizer on the clip alone) is kept from the
+# manifest; the word times, the whole-beat recognizer check, the cuts, timing.json and the chart are redone.
 #
 # Config (see series/dont-open-the-door/ep02/src/voices.py): VOICES {speaker: (kokoro, speed, fx)}, COPIES {copy:
 # copied speaker}, FX, MUFFLE, PAN_BY_SOURCE, PAN_SPEAKER, REUSE, TTS_FIX {'<beat>_s<n>': {lead|text|phonemes}},
 # APPROVED_DUR, RUNTIME_MAX, CUTS.
-# Inputs: <ep>/beats.json (voice, narration, sentences, lead, tail, hold, source, shots per beat;
+# Inputs: <ep>/beats.json (voice, narration, sentences, lead, tail, gaps, hold, source, shots per beat;
 # gap_between_sentences).
 # Writes: audio/lines/<beat>_<speaker>_s<n>.wav (48 kHz 24-bit mono, exactly as mixed) + manifest.json,
 # audio/voice-track.wav (48 kHz 24-bit stereo, the copies panned), audio/voice-track-preview.mp3,
@@ -615,14 +620,68 @@ def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None):
     im.save(path)
 
 
+def gaps_of(b, GAP):
+    """The silence after each sentence but the last: the beat's own 'gaps' (data.py), else GAP."""
+    n = len(b['sentences']) if b['voice'] else 0
+    g = list(b.get('gaps') or [GAP] * max(0, n - 1))
+    assert len(g) == max(0, n - 1), (b['id'], 'one gap per pair of sentences', g)
+    return g
+
+
+class PlaceOnly:
+    """--place-only: no TTS. The recognizer only (word times, the whole-beat check)."""
+    def __init__(self):
+        self.rec = None
+
+
+def load_placed(ep, beats):
+    """--place-only: the finished clips as they are (audio/lines + manifest.json + voice-track.wav). Returns
+    ({key: clip}, old manifest by key, the current voice track). Asserts that the track is exactly its clips: zero
+    outside every clip's span, no two spans overlapping, and each span equal to its clip file at its pan (within the
+    2 LSB the 24-bit file rounding can leave on a panned copy)."""
+    lines_dir = ep / 'audio' / 'lines'
+    old = json.loads((lines_dir / 'manifest.json').read_text())
+    track = sf.read(ep / 'audio' / 'voice-track.wav', dtype='float64', always_2d=True)[0]
+    clips, by_key, spans = {}, {}, []
+    for m in old:
+        key = f"{m['beat']}_s{m['sentence']}"
+        y = sf.read(lines_dir / m['file'], dtype='float32')[0]
+        i0 = int(round(m['t0'] * SR48))
+        assert abs(i0 / SR48 - m['t0']) < 1e-6, (key, 'manifest t0 off the sample grid')
+        seg = track[i0:i0 + len(y)]
+        err = np.abs(seg - y[:len(seg), None].astype(np.float64) * pan_gains(m['pan'])[None, :]).max()
+        assert len(seg) == len(y) and err <= 3 * 2.0 ** -23, (key, 'the voice track does not hold this clip here', err)
+        spans.append((i0, i0 + len(y), key))
+        info = {k: m[k] for k in ('kokoro', 'speed', 'fx', 'copies', 'tts_text', 'tts_lead', 'tts_phonemes', 'limiter_db')}
+        clips[key] = {'y': y, 'info': info, 'heard': m['heard'], 'heard_ok': m['heard_ok'], 'text': m['text'],
+                      'track': seg.copy()}
+        if 'reused_from' in m:
+            clips[key]['reused_from'] = m['reused_from']
+        by_key[key] = m
+    spans.sort()
+    assert all(a[1] <= b[0] for a, b in zip(spans, spans[1:])), 'two clips overlap in the voice track'
+    rest = track.copy()
+    for i0, i1, _ in spans:
+        rest[i0:i1] = 0.0
+    assert not rest.any(), 'the voice track holds something outside its clips'
+    for b in beats:
+        if b['voice']:
+            assert [clips[f"{b['id']}_s{k}"]['text'] for k in range(1, len(b['sentences']) + 1)] == b['sentences'], b['id']
+    return clips, by_key, track
+
+
 def main_fixed(ep, cfg, a):
     import align_words as AW
     data = json.loads((ep / 'beats.json').read_text())
     beats, GAP = data['beats'], data['gap_between_sentences']
-    L = Lines(cfg)
+    place_only = getattr(a, 'place_only', False)
+    L = PlaceOnly() if place_only else Lines(cfg)
     clips, report = {}, []
+    old_by_key, old_track = {}, None
+    if place_only:  # 1-2. nothing rendered: the finished clips, exactly as they are mixed now
+        clips, old_by_key, old_track = load_placed(ep, beats)
     for b in beats:  # 1. render, finish and check every sentence clip
-        if not b['voice'] or b['id'] in cfg.REUSE:
+        if place_only or not b['voice'] or b['id'] in cfg.REUSE:
             continue
         sents = split_sentences(b['narration'])
         assert sents == b['sentences'], (b['id'], sents)
@@ -631,34 +690,37 @@ def main_fixed(ep, cfg, a):
             y48, info = fixed_clip(L, cfg, b['voice'], s, key, clip_pan(cfg, b))
             ok, heard = (True, '') if a.no_asr else heard_every_word(L, y48, s, SR48)
             clips[key] = {'y': y48, 'info': info, 'heard': heard, 'heard_ok': ok, 'text': s}
-    for bid, (src, ks) in cfg.REUSE.items():  # 2. a beat that IS another beat's take: the same samples
+    for bid, (src, ks) in ({} if place_only else cfg.REUSE).items():  # 2. a beat that IS another beat's take
         b = next(x for x in beats if x['id'] == bid)
         for k, ksrc in enumerate(ks, 1):
             c = clips[f'{src}_s{ksrc}']
             assert c['text'] == b['sentences'][k - 1], (bid, k, c['text'])
             assert clip_pan(cfg, b) == clip_pan(cfg, next(x for x in beats if x['id'] == src)), (bid, src)
             clips[f'{bid}_s{k}'] = {**c, 'reused_from': f'{src}_s{ksrc}'}
-    # 3. measure: each clip's length; each beat = lead + clips (GAP apart) + tail, in whole centiseconds
+    # 3. measure: each clip's length; each beat = lead + clips (GAP or its own gaps apart) + tail, in centiseconds
     t, total_approved = 0.0, 0.0
     for b in beats:
         n = len(b['sentences']) if b['voice'] else 0
         lens = [len(clips[f"{b['id']}_s{k}"]['y']) / SR48 for k in range(1, n + 1)]
         b['clip_lens'] = lens
         b['clips_cs'] = [round(x, 2) for x in lens]
-        dur = round(b['lead'] + sum(b['clips_cs']) + GAP * max(0, n - 1) + b['tail'], 2) if n else b['target_dur']
+        b['gaps'] = gaps_of(b, GAP)
+        dur = round(b['lead'] + sum(b['clips_cs']) + sum(b['gaps']) + b['tail'], 2) if n else b['target_dur']
         b['approved_start'] = round(total_approved, 2)
         total_approved += cfg.APPROVED_DUR[b['id']]
         b['start'] = round(t, 2)
         t = round(t + dur, 2)
         b['end'] = t
     total = t
-    # 4. place: each clip starts at beat start + lead + the clips before it (centisecond lengths, as data.py) + GAPs
+    # 4. place: each clip starts at beat start + lead + the clips before it (centisecond lengths, as data.py) + gaps
     lines_dir = ep / 'audio' / 'lines'
     lines_dir.mkdir(parents=True, exist_ok=True)
-    for f in list(lines_dir.glob('*.wav')) + [lines_dir / 'manifest.json']:
-        if f.exists():
-            f.unlink()
+    if not place_only:  # (--place-only keeps every clip file as it is)
+        for f in list(lines_dir.glob('*.wav')) + [lines_dir / 'manifest.json']:
+            if f.exists():
+                f.unlink()
     track = np.zeros((int(round(total * SR48)) + 1, 2))
+    moved = []
     manifest = []
     for b in beats:
         s_t = b['start'] + b['lead']
@@ -669,9 +731,16 @@ def main_fixed(ep, cfg, a):
             spk = b['voice']
             pan = clip_pan(cfg, b)
             fname = f"{b['id']}_{spk}_s{k}.wav"
-            sf.write(lines_dir / fname, y, SR48, subtype='PCM_24')
             i0 = int(round(s_t * SR48))
-            track[i0:i0 + len(y)] += y[:, None] * pan_gains(pan)[None, :]
+            if place_only:  # the clip's own samples from the current voice track, moved to its new place
+                om = old_by_key[f"{b['id']}_s{k}"]
+                assert om['file'] == fname and om['pan'] == pan, (fname, om['file'], om['pan'], pan)
+                track[i0:i0 + len(y)] += c['track']
+                if i0 != int(round(om['t0'] * SR48)):
+                    moved.append((fname, om['t0'], round(i0 / SR48, 4)))
+            else:
+                sf.write(lines_dir / fname, y, SR48, subtype='PCM_24')
+                track[i0:i0 + len(y)] += y[:, None] * pan_gains(pan)[None, :]
             y_file = sf.read(lines_dir / fname, dtype='float64')[0]  # the file as written (24-bit)
             I_pad, TP = bus_meter(y_file)
             I = speech_lufs(y_file)
@@ -687,8 +756,13 @@ def main_fixed(ep, cfg, a):
                 m['reused_from'] = c['reused_from']
             manifest.append(m)
             b['placed'].append(m)
-            s_t += round(len(y) / SR48, 2) + GAP
+            s_t += round(len(y) / SR48, 2) + (b['gaps'][k - 1] if k <= len(b['gaps']) else 0.0)
     track = track[:int(round(total * SR48))]
+    if place_only:
+        if old_track is not None and len(old_track) != len(track):
+            raise SystemExit(f'--place-only: the runtime changed ({len(old_track)} -> {len(track)} samples)')
+        print('re-placed (no clip rendered): ' + ('; '.join(f'{f} {a_:.4f} -> {b_:.4f} s' for f, a_, b_ in moved)
+                                                  if moved else 'nothing moved'))
     (lines_dir / 'manifest.json').write_text(json.dumps(manifest, indent=1))
     sf.write(ep / 'audio' / 'voice-track.wav', track.astype(np.float32), SR48, subtype='PCM_24')
     import subprocess
@@ -751,7 +825,7 @@ def main_fixed(ep, cfg, a):
         pl = b['placed']
         tb[b['id']] = {
             'dur': round(b['end'] - b['start'], 2), 'start': b['start'], 'end': b['end'], 'speaker': b['voice'],
-            'lead': b['lead'], 'tail': b['tail'], 'hold': b['hold'], 'gap': GAP,
+            'lead': b['lead'], 'tail': b['tail'], 'hold': b['hold'], 'gap': GAP, 'gaps': b['gaps'],
             'clip': round(sum(b['clip_lens']), 3), 'clip_lens': [round(x, 4) for x in b['clip_lens']],
             'first_word_t': round(pl[0]['t0'], 3) if pl else b['start'],
             'tail_measured': round(b['end'] - pl[-1]['t1'], 3) if pl else None,
@@ -816,6 +890,9 @@ def main():
     ap.add_argument('--no-asr', action='store_true', help='skip the whisper-share search (use 0.3)')
     ap.add_argument('--update-data', action='store_true', help="fixed-speed mode: write the measured dur= and "
                     "clips=[...] into <ep>/src/data.py's BEATS")
+    ap.add_argument('--place-only', action='store_true', help="fixed-speed mode: render nothing; re-place the "
+                    "finished clips (audio/lines) on the beats.json layout, moving each clip's samples exactly as "
+                    "they sit in the current voice track")
     a = ap.parse_args()
     ep = Path(a.episode_dir)
     cfg = load_config(ep)

@@ -49,8 +49,9 @@ NOTES_RESPONSE = [
     ("\"The plot needs more pacing; it is moving too quickly.\"",
      "20 beats in 74.40 s instead of 29 in 57.25 s. The narrator averages 2.78 words per second with the scripted "
      "silences taken out (2.43 with them in), and no beat goes over 3.0 (v1: about 3.3). Each sentence is its own clip "
-     "with 0.4 s after it, each beat carries one new fact, and each scare gets a hold: the closet swing (2.05 s before "
-     "the first word), the black (1.3 s), the stamp (0.5 s), the knocks (2.35 s)."),
+     "with 0.4 s after it (0.3 s in B14 since the rough cut), each beat carries one new fact, and each scare gets a "
+     "hold: the closet swing (2.05 s before "
+     "the first word), the black (1.4 s), the stamp (0.5 s), the knocks (2.35 s)."),
     ("\"Nothing is explained about how the monster gets in the closet.\"",
      "B05 and B06 say it in two steps, the way Milo worked it out from Part 1: Brody answered it, and that let it in "
      "(rule 2 on screen); when the light outside the front door died, it switched doors (a red arrow draws front door "
@@ -66,6 +67,22 @@ NOTES_RESPONSE = [
      "shipped with). No whispers, no pitch shifts, no per-line speed changes, no acted delivery. When it copies "
      "someone it plays that person's exact render; the only change is the same light muffle on every copy line, "
      "because it is behind a wall or a door. The lines are written to work read flat."),
+]
+
+# The rough cut (74.40 s) was approved with these three decisions (SCRIPT.md, "What changed at the rough cut").
+ROUGH_CUT_DECISIONS = [
+    ("B14's silence after the phone dies",
+     "The script asks for 1.0 s of total digital silence; the rough cut had 0.869 s. 'Now it can move.' now starts "
+     "0.10 s later (lead 1.3 -> 1.4 s, the gap before 'So I keep my mouth shut.' 0.4 -> 0.3 s; the pause between "
+     "'move.' and 'So' 0.434 -> 0.334 s) and the phone's electronic fall-off is 0.10 s instead of 0.15 s: the silence "
+     "under -90 dBFS, from the fall-off's last sample to the first sample of 'Now', measures 1.017 s on the mix and in "
+     "the MP4. 'So I keep my mouth shut.', every cut, every event and every other line stay exactly where they were "
+     "(the line was re-placed, not re-rendered); the 'NOW IT' / 'CAN MOVE' captions follow the words."),
+    ("The corner tally on the freeze",
+     "Off on the freeze, with the top label and the captions (VIDEO_RULES C5); the corner clock stays (the script), "
+     "and the CTA captions sit under the end card."),
+    ("The CTA",
+     "Stays over silence: no CTA music bed (the script's 'the CTA over silence')."),
 ]
 
 # ---------------------------------------------------------------- LIKE GOAL + CTA ALTERNATES
@@ -132,7 +149,8 @@ OVERLAYS = [
     "held 1.0 s, then the clock shrinks into the corner.",
     "Top label 'DON'T OPEN THE DOOR - PART 2' (small, white, top safe zone) from B03 to the freeze.",
     "Corner tally 'RULES BROKEN: 1' (carried over from Part 1) from B03; the 'RULE 4: BROKEN' stamp slams on 'voice' "
-    "in B17 and shrinks into it: 'RULES BROKEN: 2'.",
+    "in B17 and shrinks into it: 'RULES BROKEN: 2', on screen to the freeze, where it goes off with the top label "
+    "(C5; the creator's decision at the rough cut).",
     "B05: the rule 2 strip, a red marker circle around 'ANSWERING LETS IT IN' on 'let it in'.",
     "B06: a red marker arrow, door to door: a circle on the front door, an arc through the air (never along the floor) "
     "to the closet door, a circle on it; drawn over 'switched doors'.",
@@ -198,7 +216,9 @@ SHOT_PLAN = [
 # dur = seconds (measured at step 2: lead + clips + GAP between sentences + tail). voice: NARRATOR / BRODY / GUEST-MILO /
 # GUEST-BRODY. part = the section, in the house beat map's order (VIDEO_RULES A2). whisper is False on every beat (the
 # creator's direction). hold = scripted seconds inside the beat with no voice and a picture or sound event (already
-# counted in dur). lead/tail = silence before the first and after the last sentence. clips = each sentence's
+# counted in dur). lead/tail = silence before the first and after the last sentence. gaps (optional) = the silence
+# between each pair of sentences, one per pair, where a beat needs other than GAP (only B14, the creator's rough-cut
+# decision: see ROUGH_CUT_DECISIONS). clips = each sentence's
 # measured clip length (audio/lines/B##_SPEAKER_s#.wav: the speech plus D3's 15 ms / 40 ms trim margins). source =
 # where a copy's voice comes from. laugh = a comic beat. peak_at = seconds into the beat of the loudest hit (the scare
 # peak). freeze = the beat plays over the frozen last frame.
@@ -418,7 +438,9 @@ BEATS = [
          emphasis=["asleep"]),
     dict(part="TURN", dur=4.57, voice="NARRATOR",
          narration="Now it can move. So I keep my mouth shut.",
-         lead=1.3, clips=[0.98, 1.29], tail=0.6, hold=1.3, whisper=False, extra_cuts=1,
+         lead=1.4, gaps=[0.3], clips=[0.98, 1.29], tail=0.6, hold=1.4, whisper=False, extra_cuts=1,
+         #   rough cut: lead 1.3 -> 1.4 and the gap 0.4 -> 0.3, so 'Now it can move.' starts 0.10 s later and 'So I
+         #   keep my mouth shut.' stays exactly where it was (the cut out of the black and the hands' clamp on 'shut')
          emotion="Dread. Body: Milo's hands come up and clamp over his mouth",
          action="Extreme close-up of the propped phone at 1%: at 0.3 s the screen and the flashlight die. Hard cut to "
                 "black: one single cut, no flicker. 1.0 s of black silence, then 'Now it can move.' over the black. "
@@ -428,8 +450,8 @@ BEATS = [
          camera="S10: extreme close-up on the phone, hard cut to black; then S13: medium on Milo on the hall floor, "
                 "locked off",
          shots=["S10", "S13"],
-         sfx="A tiny electronic fall-off as the phone dies, then total digital silence with no room tone (1.0 s). The "
-             "lines over silence.",
+         sfx="A tiny electronic fall-off as the phone dies (0.10 s), then total digital silence with no room tone "
+             "(at least 1.0 s, to the first sample of 'Now'). The lines over silence.",
          music="The drone cuts dead with the phone. No music from here to the freeze stinger.",
          captions="NOW IT / CAN MOVE. / SO I KEEP / MY MOUTH SHUT. (red on 'move')",
          onscreen="The battery icon blinks '1%' and dies with the phone. Clock '5:58 AM'.",
@@ -527,12 +549,14 @@ BEATS = [
                 "wristband hand on the knob, a quarter turned. The end card pops.",
          location="Milo's bedroom door (5:59 AM)",
          camera="S12 frozen (the freeze frame)", shots=["S12"],
-         sfx="A 0.5 s freeze stinger (a dry hit with a short tail), then the CTA over silence. On the loop, 'my door.' "
-             "hands straight over to the hook's knock on that same door and 'Brody. It's me.'",
+         sfx="A 0.5 s freeze stinger (a dry hit with a short tail), then the CTA over silence (no CTA bed: the "
+             "creator's decision at the rough cut). On the loop, 'my door.' hands straight over to the hook's knock "
+             "on that same door and 'Brody. It's me.'",
          music="Stinger only.",
          captions="HIT 1K LIKES / FOR PART 3. / BEFORE BRODY / OPENS MY DOOR. (red on 'door')",
          onscreen="End card '1K LIKES = PART 3' pops on the freeze and stays to the end. Red marker circle around the "
-                  "peephole. Clock '5:59 AM'. Tally 'RULES BROKEN: 2'.",
+                  "peephole. Clock '5:59 AM'. The corner tally, the top label and the captions are off on the freeze "
+                  "(C5); only the CTA captions, under the card.",
          emphasis=["door"]),
 ]
 
@@ -706,7 +730,7 @@ DEVIATIONS = [
     "narrator within 0.1 s and the hook's knocks ducked. Reason: the hook is B18's exact take, and the copied voice "
     "has to be heard clean, right after the hit.",
     "No standalone sound-only beats (A2 asks for about 2 s at the TEST, 1.2 s at the TURN, 1.5-2 s in the "
-    "cliffhanger): the swing sits inside B03 (2.05 s), the black inside B14 (1.3 s), the knocks inside B18 (2.35 s), "
+    "cliffhanger): the swing sits inside B03 (2.05 s), the black inside B14 (1.4 s), the knocks inside B18 (2.35 s), "
     "the stinger inside B20 (0.5 s). The creator asked for fewer, longer beats; each sound event lives in the beat it "
     "sets up.",
     "Voices: the narrator at one fixed speed, 1.09, Part 1's base (Part 1 fitted lines faster, up to 1.35). No "
