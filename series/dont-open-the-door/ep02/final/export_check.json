@@ -1,0 +1,2898 @@
+{
+ "source": {
+  "picture": "render/picture.mp4",
+  "mix": "final/mix.wav",
+  "crf": 20,
+  "maxrate_M": 10.0,
+  "bufsize_M": 20.0,
+  "tried": [
+   {
+    "maxrate_M": 11.0,
+    "mb": 99.35
+   },
+   {
+    "maxrate_M": 10.5,
+    "predicted_mb": 94.84,
+    "skipped": true
+   },
+   {
+    "maxrate_M": 10.0,
+    "mb": 90.78
+   }
+  ]
+ },
+ "master": {
+  "file": "final/dont-open-the-door-ep02.mp4",
+  "size_mb": 90.784,
+  "bytes": 90783574,
+  "video_frames": 2232,
+  "video_s": 74.4,
+  "audio_s": 74.4,
+  "video_start": 0.0,
+  "audio_start": 0.0,
+  "video_mbps": 9.48,
+  "audio_kbps": 272,
+  "atoms": [
+   "ftyp",
+   "moov",
+   "free",
+   "mdat"
+  ]
+ },
+ "audio": {
+  "decoded_samples": 3571712,
+  "voice_track_windows": [
+   {
+    "t": 8.48,
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "corr_at_lag0": 0.9961
+   },
+   {
+    "t": 15.04,
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "corr_at_lag0": 0.9964
+   },
+   {
+    "t": 31.38,
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "corr_at_lag0": 0.9951
+   },
+   {
+    "t": 42.94,
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "corr_at_lag0": 0.9964
+   },
+   {
+    "t": 57.06,
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "corr_at_lag0": 1.0
+   },
+   {
+    "t": 70.24,
+    "lag_samples": 0,
+    "lag_ms": 0.0,
+    "corr_at_lag0": 1.0
+   }
+  ],
+  "mix_whole_file": {
+   "best_lag_samples": 0,
+   "snr_db": 36.3
+  },
+  "first_10ms_peak_dbfs": -1.4,
+  "last_2ms_peak_dbfs": -240.0,
+  "mix_last_2ms_peak_dbfs": -240.0
+ },
+ "loudness_master": {
+  "I_LUFS": -14.1,
+  "LRA_LU": 3.4,
+  "TP_dBTP": -1.4,
+  "loudnorm": {
+   "input_i": -14.11,
+   "input_tp": -1.39,
+   "input_lra": 3.3,
+   "input_thresh": -25.25
+  }
+ },
+ "mix_loudness": {
+  "I_LUFS": -14.0,
+  "LRA_LU": 3.4,
+  "TP_dBTP": -1.5,
+  "loudnorm": {
+   "input_i": -14.09,
+   "input_tp": -1.5,
+   "input_lra": 3.3,
+   "input_thresh": -25.24
+  }
+ },
+ "events": [
+  {
+   "event": "knock-hook",
+   "beat": "B01",
+   "frame": 0,
+   "t": 0.0,
+   "cues": [
+    "knock-hook"
+   ],
+   "mix_rms_dbfs": -11.8,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 58.2,
+   "detector_on_full_mix_ms": -10.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": -0.01,
+   "detected_frame": -1,
+   "frame_err": -1,
+   "err_vs_t_ms": -10.0,
+   "err_vs_frame_start_ms": -10.0,
+   "ok": true
+  },
+  {
+   "event": "blink-hook",
+   "beat": "B01",
+   "frame": 50,
+   "t": 1.66,
+   "cues": [
+    "blink-hook"
+   ],
+   "mix_rms_dbfs": -16.0,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 10.6,
+   "detector_on_full_mix_ms": 0.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 1.658,
+   "detected_frame": 49,
+   "frame_err": -1,
+   "err_vs_t_ms": -2.0,
+   "err_vs_frame_start_ms": -8.7,
+   "ok": true
+  },
+  {
+   "event": "card-3h",
+   "beat": "B03",
+   "frame": 122,
+   "t": 4.0667,
+   "cues": [],
+   "mix_rms_dbfs": -33.8,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "latch",
+   "beat": "B03",
+   "frame": 132,
+   "t": 4.4,
+   "cues": [
+    "latch"
+   ],
+   "mix_rms_dbfs": -32.3,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 12.2,
+   "detector_on_full_mix_ms": -1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 4.395,
+   "detected_frame": 131,
+   "frame_err": -1,
+   "err_vs_t_ms": -5.0,
+   "err_vs_frame_start_ms": -5.0,
+   "ok": true
+  },
+  {
+   "event": "glint-gone",
+   "beat": "B03",
+   "frame": 140,
+   "t": 4.6667,
+   "cues": [],
+   "mix_rms_dbfs": -31.3,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "ta-da",
+   "beat": "B03",
+   "frame": 155,
+   "t": 5.1667,
+   "cues": [],
+   "mix_rms_dbfs": -30.1,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "coats-sway",
+   "beat": "B03",
+   "frame": 158,
+   "t": 5.2667,
+   "cues": [
+    "coats-sway"
+   ],
+   "mix_rms_dbfs": -30.0,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 14.0,
+   "detector_on_full_mix_ms": -1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 5.2657,
+   "detected_frame": 157,
+   "frame_err": -1,
+   "err_vs_t_ms": -1.0,
+   "err_vs_frame_start_ms": -1.0,
+   "ok": true
+  },
+  {
+   "event": "beam-drift",
+   "beat": "B03",
+   "frame": 184,
+   "t": 6.137,
+   "cues": [],
+   "mix_rms_dbfs": -16.7,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Just",
+   "word_start": 6.137,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 6.112,
+   "detector_err_ms": -25.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 6.137,
+   "detected_frame": 184,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 3.7,
+   "ok": true
+  },
+  {
+   "event": "beam-climb",
+   "beat": "B03",
+   "frame": 207,
+   "t": 6.912,
+   "cues": [],
+   "mix_rms_dbfs": -28.6,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "beam-lands",
+   "beat": "B04",
+   "frame": 222,
+   "t": 7.4,
+   "cues": [],
+   "mix_rms_dbfs": -32.4,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "blink-wall",
+   "beat": "B04",
+   "frame": 296,
+   "t": 9.8667,
+   "cues": [
+    "blink-wall"
+   ],
+   "mix_rms_dbfs": -22.7,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 27.0,
+   "detector_on_full_mix_ms": -1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 9.8657,
+   "detected_frame": 295,
+   "frame_err": -1,
+   "err_vs_t_ms": -1.0,
+   "err_vs_frame_start_ms": -1.0,
+   "ok": true
+  },
+  {
+   "event": "strip-2-in",
+   "beat": "B05",
+   "frame": 353,
+   "t": 11.7667,
+   "cues": [
+    "strip-2-in"
+   ],
+   "mix_rms_dbfs": -21.3,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 17.7,
+   "detector_on_full_mix_ms": 1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 11.7677,
+   "detected_frame": 353,
+   "frame_err": 0,
+   "err_vs_t_ms": 1.0,
+   "err_vs_frame_start_ms": 1.0,
+   "ok": true
+  },
+  {
+   "event": "circle-rule2",
+   "beat": "B05",
+   "frame": 412,
+   "t": 13.732,
+   "cues": [
+    "circle-rule2"
+   ],
+   "mix_rms_dbfs": -15.0,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 9.4,
+   "detector_on_full_mix_ms": 12.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 13.735,
+   "detected_frame": 412,
+   "frame_err": 0,
+   "err_vs_t_ms": 3.0,
+   "err_vs_frame_start_ms": 1.7,
+   "ok": true
+  },
+  {
+   "event": "strip-2-out",
+   "beat": "B06",
+   "frame": 445,
+   "t": 14.8333,
+   "cues": [],
+   "mix_rms_dbfs": -17.2,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "pan-start",
+   "beat": "B06",
+   "frame": 452,
+   "t": 15.0667,
+   "cues": [],
+   "mix_rms_dbfs": -14.8,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "circle-front-door",
+   "beat": "B06",
+   "frame": 492,
+   "t": 16.39,
+   "cues": [],
+   "mix_rms_dbfs": -19.5,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "circle-closet",
+   "beat": "B06",
+   "frame": 505,
+   "t": 16.83,
+   "cues": [],
+   "mix_rms_dbfs": -17.9,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "arrow-gone",
+   "beat": "B06",
+   "frame": 564,
+   "t": 18.79,
+   "cues": [],
+   "mix_rms_dbfs": -19.5,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "pan-lands",
+   "beat": "B06",
+   "frame": 575,
+   "t": 19.171,
+   "cues": [],
+   "mix_rms_dbfs": -34.3,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "copy-wall",
+   "beat": "B07",
+   "frame": 603,
+   "t": 20.088,
+   "cues": [],
+   "mix_rms_dbfs": -16.2,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Love",
+   "word_start": 20.088,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 20.077,
+   "detector_err_ms": -11.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 20.088,
+   "detected_frame": 602,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -12.0,
+   "ok": true
+  },
+  {
+   "event": "bro-bob",
+   "beat": "B08",
+   "frame": 687,
+   "t": 22.913,
+   "cues": [],
+   "mix_rms_dbfs": -17.0,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Bro.",
+   "word_start": 22.913,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 22.898,
+   "detector_err_ms": -15.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 22.913,
+   "detected_frame": 687,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 13.0,
+   "ok": true
+  },
+  {
+   "event": "why-nod",
+   "beat": "B08",
+   "frame": 713,
+   "t": 23.78,
+   "cues": [],
+   "mix_rms_dbfs": -15.8,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Why",
+   "word_start": 23.78,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 23.791,
+   "detector_err_ms": 11.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 23.78,
+   "detected_frame": 713,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 13.3,
+   "ok": true
+  },
+  {
+   "event": "milo-turn",
+   "beat": "B08",
+   "frame": 720,
+   "t": 24.0,
+   "cues": [],
+   "mix_rms_dbfs": -14.5,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "wall-tilt",
+   "beat": "B08",
+   "frame": 728,
+   "t": 24.28,
+   "cues": [],
+   "mix_rms_dbfs": -17.6,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "wall?",
+   "word_start": 24.28,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 24.284,
+   "detector_err_ms": 4.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 24.28,
+   "detected_frame": 728,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 13.3,
+   "ok": true
+  },
+  {
+   "event": "boop",
+   "beat": "B08",
+   "frame": 739,
+   "t": 24.642,
+   "cues": [
+    "boop"
+   ],
+   "mix_rms_dbfs": -27.3,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 21.9,
+   "detector_on_full_mix_ms": 0.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 24.642,
+   "detected_frame": 739,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 8.7,
+   "ok": true
+  },
+  {
+   "event": "eyes-door",
+   "beat": "B09",
+   "frame": 831,
+   "t": 27.71,
+   "cues": [],
+   "mix_rms_dbfs": -18.9,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "door.",
+   "word_start": 27.71,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 27.67,
+   "detector_err_ms": -40.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 27.71,
+   "detected_frame": 831,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 10.0,
+   "ok": true
+  },
+  {
+   "event": "eyes-back",
+   "beat": "B09",
+   "frame": 870,
+   "t": 29.0,
+   "cues": [],
+   "mix_rms_dbfs": -17.6,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "too.",
+   "word_start": 29.0,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 28.991,
+   "detector_err_ms": -9.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 29.0,
+   "detected_frame": 870,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 0.0,
+   "ok": true
+  },
+  {
+   "event": "strip-4-in",
+   "beat": "B10",
+   "frame": 896,
+   "t": 29.8667,
+   "cues": [
+    "strip-4-in"
+   ],
+   "mix_rms_dbfs": -18.1,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 11.2,
+   "detector_on_full_mix_ms": -0.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 29.8667,
+   "detected_frame": 896,
+   "frame_err": 0,
+   "err_vs_t_ms": -0.0,
+   "err_vs_frame_start_ms": 0.0,
+   "ok": true
+  },
+  {
+   "event": "circle-rule4",
+   "beat": "B10",
+   "frame": 911,
+   "t": 30.38,
+   "cues": [
+    "circle-rule4"
+   ],
+   "mix_rms_dbfs": -15.9,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 15.1,
+   "detector_on_full_mix_ms": -52.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 30.384,
+   "detected_frame": 911,
+   "frame_err": 0,
+   "err_vs_t_ms": 4.0,
+   "err_vs_frame_start_ms": 17.3,
+   "ok": true
+  },
+  {
+   "event": "clock-303",
+   "beat": "B11",
+   "frame": 1043,
+   "t": 34.7667,
+   "cues": [],
+   "mix_rms_dbfs": -31.5,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "click-1",
+   "beat": "B11",
+   "frame": 1048,
+   "t": 34.9333,
+   "cues": [
+    "click-1"
+   ],
+   "mix_rms_dbfs": -30.3,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 10.2,
+   "detector_on_full_mix_ms": -1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 34.9263,
+   "detected_frame": 1047,
+   "frame_err": -1,
+   "err_vs_t_ms": -7.0,
+   "err_vs_frame_start_ms": -7.0,
+   "ok": true
+  },
+  {
+   "event": "click-2",
+   "beat": "B11",
+   "frame": 1058,
+   "t": 35.2667,
+   "cues": [
+    "click-2"
+   ],
+   "mix_rms_dbfs": -20.3,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 10.4,
+   "detector_on_full_mix_ms": -1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 35.2627,
+   "detected_frame": 1057,
+   "frame_err": -1,
+   "err_vs_t_ms": -4.0,
+   "err_vs_frame_start_ms": -4.0,
+   "ok": true
+  },
+  {
+   "event": "shrug",
+   "beat": "B11",
+   "frame": 1076,
+   "t": 35.85,
+   "cues": [],
+   "mix_rms_dbfs": -15.9,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "power.",
+   "word_start": 35.85,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 35.84,
+   "detector_err_ms": -10.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 35.85,
+   "detected_frame": 1075,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -16.7,
+   "ok": true
+  },
+  {
+   "event": "phone-up",
+   "beat": "B12",
+   "frame": 1175,
+   "t": 39.1667,
+   "cues": [],
+   "mix_rms_dbfs": -18.1,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "sag",
+   "beat": "B12",
+   "frame": 1188,
+   "t": 39.59,
+   "cues": [],
+   "mix_rms_dbfs": -16.7,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "dead.",
+   "word_start": 39.59,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 39.591,
+   "detector_err_ms": 1.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 39.59,
+   "detected_frame": 1187,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -10.0,
+   "ok": true
+  },
+  {
+   "event": "punch-nuggets",
+   "beat": "B12",
+   "frame": 1229,
+   "t": 40.96,
+   "cues": [],
+   "mix_rms_dbfs": -15.4,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "womp",
+   "beat": "B12",
+   "frame": 1245,
+   "t": 41.504,
+   "cues": [
+    "womp"
+   ],
+   "mix_rms_dbfs": -26.1,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 10.2,
+   "detector_on_full_mix_ms": 7.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 41.501,
+   "detected_frame": 1245,
+   "frame_err": 0,
+   "err_vs_t_ms": -3.0,
+   "err_vs_frame_start_ms": 1.0,
+   "ok": true
+  },
+  {
+   "event": "race-start",
+   "beat": "B13",
+   "frame": 1258,
+   "t": 41.9333,
+   "cues": [
+    "race-start"
+   ],
+   "mix_rms_dbfs": -34.6,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 9.4,
+   "detector_on_full_mix_ms": -1.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 41.9323,
+   "detected_frame": 1257,
+   "frame_err": -1,
+   "err_vs_t_ms": -1.0,
+   "err_vs_frame_start_ms": -1.0,
+   "ok": true
+  },
+  {
+   "event": "flop",
+   "beat": "B13",
+   "frame": 1288,
+   "t": 42.9333,
+   "cues": [],
+   "mix_rms_dbfs": -15.8,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "asleep",
+   "beat": "B13",
+   "frame": 1307,
+   "t": 43.56,
+   "cues": [],
+   "mix_rms_dbfs": -16.0,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "asleep",
+   "word_start": 43.56,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 43.573,
+   "detector_err_ms": 13.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 43.56,
+   "detected_frame": 1306,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -6.7,
+   "ok": true
+  },
+  {
+   "event": "race-lands",
+   "beat": "B13",
+   "frame": 1339,
+   "t": 44.631,
+   "cues": [],
+   "mix_rms_dbfs": -33.8,
+   "mix_lag_samples": 0,
+   "kind": "stop",
+   "layer": "fx",
+   "drop_db": 13.9,
+   "how": "scripted stop (>= 10 dB drop) in the effects layer",
+   "detected": 44.624,
+   "detected_frame": 1338,
+   "frame_err": -1,
+   "err_vs_t_ms": -7.0,
+   "err_vs_frame_start_ms": -9.3,
+   "ok": true
+  },
+  {
+   "event": "battery-1",
+   "beat": "B14",
+   "frame": 1364,
+   "t": 45.4667,
+   "cues": [],
+   "mix_rms_dbfs": -37.1,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "phone-dies",
+   "beat": "B14",
+   "frame": 1373,
+   "t": 45.7667,
+   "cues": [
+    "phone-dies"
+   ],
+   "mix_rms_dbfs": -38.0,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 20.0,
+   "detector_on_full_mix_ms": -0.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 45.7667,
+   "detected_frame": 1373,
+   "frame_err": 0,
+   "err_vs_t_ms": -0.0,
+   "err_vs_frame_start_ms": 0.0,
+   "ok": true
+  },
+  {
+   "event": "so-cut",
+   "beat": "B14",
+   "frame": 1445,
+   "t": 48.1667,
+   "cues": [],
+   "mix_rms_dbfs": -16.4,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "So",
+   "word_start": 48.193,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 48.1597,
+   "detector_err_ms": -7.0,
+   "how": "onset detector on the voice layer (a line after silence)",
+   "detected": 48.1597,
+   "detected_frame": 1444,
+   "frame_err": -1,
+   "err_vs_t_ms": -7.0,
+   "err_vs_frame_start_ms": -7.0,
+   "ok": true
+  },
+  {
+   "event": "hands-rise",
+   "beat": "B14",
+   "frame": 1447,
+   "t": 48.2333,
+   "cues": [],
+   "mix_rms_dbfs": -16.1,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "hands-clamp",
+   "beat": "B14",
+   "frame": 1474,
+   "t": 49.12,
+   "cues": [],
+   "mix_rms_dbfs": -19.9,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "shut.",
+   "word_start": 49.12,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 49.15,
+   "detector_err_ms": 30.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 49.12,
+   "detected_frame": 1473,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -13.3,
+   "ok": true
+  },
+  {
+   "event": "copy-closet",
+   "beat": "B15",
+   "frame": 1511,
+   "t": 50.374,
+   "cues": [],
+   "mix_rms_dbfs": -17.0,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Bro?",
+   "word_start": 50.374,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 50.357,
+   "detector_err_ms": -17.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 50.374,
+   "detected_frame": 1511,
+   "frame_err": 0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 7.3,
+   "ok": true
+  },
+  {
+   "event": "stir",
+   "beat": "B15",
+   "frame": 1547,
+   "t": 51.56,
+   "cues": [],
+   "mix_rms_dbfs": -17.3,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "at?",
+   "word_start": 51.56,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 51.52,
+   "detector_err_ms": -40.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 51.56,
+   "detected_frame": 1546,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -6.7,
+   "ok": true
+  },
+  {
+   "event": "lazy-arm",
+   "beat": "B16",
+   "frame": 1580,
+   "t": 52.656,
+   "cues": [],
+   "mix_rms_dbfs": -16.7,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Couch,",
+   "word_start": 52.656,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 52.676,
+   "detector_err_ms": 20.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 52.656,
+   "detected_frame": 1579,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -10.7,
+   "ok": true
+  },
+  {
+   "event": "asleep-tag",
+   "beat": "B16",
+   "frame": 1580,
+   "t": 52.656,
+   "cues": [],
+   "mix_rms_dbfs": -16.7,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "arm-down",
+   "beat": "B17",
+   "frame": 1618,
+   "t": 53.9333,
+   "cues": [],
+   "mix_rms_dbfs": -17.1,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "stamp",
+   "beat": "B17",
+   "frame": 1648,
+   "t": 54.93,
+   "cues": [
+    "stamp"
+   ],
+   "mix_rms_dbfs": -17.6,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 10.7,
+   "detector_on_full_mix_ms": 0.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 54.922,
+   "detected_frame": 1647,
+   "frame_err": -1,
+   "err_vs_t_ms": -8.0,
+   "err_vs_frame_start_ms": -11.3,
+   "ok": true
+  },
+  {
+   "event": "knock-1",
+   "beat": "B18",
+   "frame": 1777,
+   "t": 59.2333,
+   "cues": [
+    "knock-1"
+   ],
+   "mix_rms_dbfs": -15.9,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 82.6,
+   "detector_on_full_mix_ms": -9.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 59.2243,
+   "detected_frame": 1776,
+   "frame_err": -1,
+   "err_vs_t_ms": -9.0,
+   "err_vs_frame_start_ms": -9.0,
+   "ok": true
+  },
+  {
+   "event": "knock-2",
+   "beat": "B18",
+   "frame": 1794,
+   "t": 59.8,
+   "cues": [
+    "knock-2"
+   ],
+   "mix_rms_dbfs": -16.1,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 11.0,
+   "detector_on_full_mix_ms": -6.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 59.794,
+   "detected_frame": 1793,
+   "frame_err": -1,
+   "err_vs_t_ms": -6.0,
+   "err_vs_frame_start_ms": -6.0,
+   "ok": true
+  },
+  {
+   "event": "sat-up",
+   "beat": "B18",
+   "frame": 1812,
+   "t": 60.4,
+   "cues": [],
+   "mix_rms_dbfs": -37.2,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "knock-3",
+   "beat": "B18",
+   "frame": 1827,
+   "t": 60.9,
+   "cues": [
+    "knock-3"
+   ],
+   "mix_rms_dbfs": -11.3,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 17.7,
+   "detector_on_full_mix_ms": -10.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 60.89,
+   "detected_frame": 1826,
+   "frame_err": -1,
+   "err_vs_t_ms": -10.0,
+   "err_vs_frame_start_ms": -10.0,
+   "ok": true
+  },
+  {
+   "event": "blink-door",
+   "beat": "B18",
+   "frame": 1878,
+   "t": 62.6,
+   "cues": [
+    "blink-door"
+   ],
+   "mix_rms_dbfs": -16.0,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 33.9,
+   "detector_on_full_mix_ms": 0.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 62.599,
+   "detected_frame": 1877,
+   "frame_err": -1,
+   "err_vs_t_ms": -1.0,
+   "err_vs_frame_start_ms": -1.0,
+   "ok": true
+  },
+  {
+   "event": "frozen-milo",
+   "beat": "B19",
+   "frame": 1946,
+   "t": 64.8667,
+   "cues": [],
+   "mix_rms_dbfs": -21.7,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "hand-rises",
+   "beat": "B19",
+   "frame": 2036,
+   "t": 67.856,
+   "cues": [],
+   "mix_rms_dbfs": -16.4,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "If",
+   "word_start": 67.856,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 67.848,
+   "detector_err_ms": -8.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 67.856,
+   "detected_frame": 2035,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -10.7,
+   "ok": true
+  },
+  {
+   "event": "knob-grab",
+   "beat": "B19",
+   "frame": 2072,
+   "t": 69.08,
+   "cues": [
+    "knob-grab"
+   ],
+   "mix_rms_dbfs": -19.5,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 9.6,
+   "detector_on_full_mix_ms": 12.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 69.061,
+   "detected_frame": 2071,
+   "frame_err": -1,
+   "err_vs_t_ms": -19.0,
+   "err_vs_frame_start_ms": -5.7,
+   "ok": true
+  },
+  {
+   "event": "knob-turned",
+   "beat": "B19",
+   "frame": 2087,
+   "t": 69.5667,
+   "cues": [],
+   "mix_rms_dbfs": -18.0,
+   "mix_lag_samples": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "(none) by spec: no cue"
+  },
+  {
+   "event": "freeze",
+   "beat": "B20",
+   "frame": 2091,
+   "t": 69.7,
+   "cues": [
+    "freeze"
+   ],
+   "mix_rms_dbfs": -17.8,
+   "mix_lag_samples": 0,
+   "kind": "cue",
+   "layer": "fx",
+   "rise_db": 63.5,
+   "detector_on_full_mix_ms": -8.0,
+   "how": "onset detector (>= 9 dB band rise) on the effects layer",
+   "detected": 69.692,
+   "detected_frame": 2090,
+   "frame_err": -1,
+   "err_vs_t_ms": -8.0,
+   "err_vs_frame_start_ms": -8.0,
+   "ok": true
+  },
+  {
+   "event": "cta",
+   "beat": "B20",
+   "frame": 2107,
+   "t": 70.233,
+   "cues": [],
+   "mix_rms_dbfs": -16.0,
+   "mix_lag_samples": 0,
+   "kind": "voice",
+   "layer": "voice",
+   "word": "Hit",
+   "word_start": 70.233,
+   "voice_lag_samples": 0,
+   "detector_on_voice_layer": 70.252,
+   "detector_err_ms": 19.0,
+   "how": "word start + the MP4 voice lag (house method)",
+   "detected": 70.233,
+   "detected_frame": 2106,
+   "frame_err": -1,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": -0.3,
+   "ok": true
+  }
+ ],
+ "event_layer_leak_db": {
+  "fx": -17.8,
+  "voice": -25.8
+ },
+ "picture": {
+  "segments": [
+   {
+    "segment": "S01a",
+    "frames_tested": 108,
+    "mean_diff_by_shift": {
+     "-2": 0.57,
+     "-1": 0.556,
+     "0": 0.537,
+     "1": 0.553,
+     "2": 0.566
+    },
+    "best_shift": 0,
+    "spread": 0.033,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S02",
+    "frames_tested": 32,
+    "mean_diff_by_shift": {
+     "-2": 5.208,
+     "-1": 3.373,
+     "0": 0.732,
+     "1": 3.357,
+     "2": 5.272
+    },
+    "best_shift": 0,
+    "spread": 4.54,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S03",
+    "frames_tested": 132,
+    "mean_diff_by_shift": {
+     "-2": 2.06,
+     "-1": 1.386,
+     "0": 0.643,
+     "1": 1.378,
+     "2": 2.035
+    },
+    "best_shift": 0,
+    "spread": 1.418,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S04a",
+    "frames_tested": 55,
+    "mean_diff_by_shift": {
+     "-2": 0.755,
+     "-1": 0.702,
+     "0": 0.667,
+     "1": 0.697,
+     "2": 0.743
+    },
+    "best_shift": 0,
+    "spread": 0.088,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S05",
+    "frames_tested": 232,
+    "mean_diff_by_shift": {
+     "-2": 6.174,
+     "-1": 3.697,
+     "0": 0.707,
+     "1": 3.697,
+     "2": 6.177
+    },
+    "best_shift": 0,
+    "spread": 5.47,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S04b",
+    "frames_tested": 91,
+    "mean_diff_by_shift": {
+     "-2": 0.744,
+     "-1": 0.713,
+     "0": 0.685,
+     "1": 0.716,
+     "2": 0.75
+    },
+    "best_shift": 0,
+    "spread": 0.065,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S06",
+    "frames_tested": 66,
+    "mean_diff_by_shift": {
+     "-2": 0.968,
+     "-1": 0.832,
+     "0": 0.691,
+     "1": 0.837,
+     "2": 0.97
+    },
+    "best_shift": 0,
+    "spread": 0.279,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S07",
+    "frames_tested": 138,
+    "mean_diff_by_shift": {
+     "-2": 1.412,
+     "-1": 1.142,
+     "0": 0.691,
+     "1": 1.145,
+     "2": 1.412
+    },
+    "best_shift": 0,
+    "spread": 0.72,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S04c",
+    "frames_tested": 143,
+    "mean_diff_by_shift": {
+     "-2": 0.69,
+     "-1": 0.689,
+     "0": 0.685,
+     "1": 0.689,
+     "2": 0.69
+    },
+    "best_shift": 0,
+    "spread": 0.006,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S08",
+    "frames_tested": 211,
+    "mean_diff_by_shift": {
+     "-2": 0.965,
+     "-1": 0.794,
+     "0": 0.593,
+     "1": 0.792,
+     "2": 0.958
+    },
+    "best_shift": 0,
+    "spread": 0.372,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S09",
+    "frames_tested": 102,
+    "mean_diff_by_shift": {
+     "-2": 0.879,
+     "-1": 0.776,
+     "0": 0.665,
+     "1": 0.774,
+     "2": 0.875
+    },
+    "best_shift": 0,
+    "spread": 0.214,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S10",
+    "frames_tested": 5,
+    "mean_diff_by_shift": {
+     "-2": 0.659,
+     "-1": 0.653,
+     "0": 0.649,
+     "1": 0.661,
+     "2": 0.664
+    },
+    "best_shift": 0,
+    "spread": 0.015,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S13a",
+    "frames_tested": 53,
+    "mean_diff_by_shift": {
+     "-2": 0.803,
+     "-1": 0.713,
+     "0": 0.612,
+     "1": 0.708,
+     "2": 0.798
+    },
+    "best_shift": 0,
+    "spread": 0.191,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S11",
+    "frames_tested": 297,
+    "mean_diff_by_shift": {
+     "-2": 0.804,
+     "-1": 0.735,
+     "0": 0.656,
+     "1": 0.724,
+     "2": 0.773
+    },
+    "best_shift": 0,
+    "spread": 0.148,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S01b",
+    "frames_tested": 105,
+    "mean_diff_by_shift": {
+     "-2": 0.569,
+     "-1": 0.557,
+     "0": 0.54,
+     "1": 0.554,
+     "2": 0.564
+    },
+    "best_shift": 0,
+    "spread": 0.029,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S13b",
+    "frames_tested": 85,
+    "mean_diff_by_shift": {
+     "-2": 0.642,
+     "-1": 0.64,
+     "0": 0.628,
+     "1": 0.638,
+     "2": 0.64
+    },
+    "best_shift": 0,
+    "spread": 0.014,
+    "verdict": "shift 0"
+   },
+   {
+    "segment": "S12",
+    "frames_tested": 52,
+    "mean_diff_by_shift": {
+     "-2": 0.924,
+     "-1": 0.847,
+     "0": 0.778,
+     "1": 0.846,
+     "2": 0.925
+    },
+    "best_shift": 0,
+    "spread": 0.147,
+    "verdict": "shift 0"
+   }
+  ],
+  "cuts": [
+   {
+    "frame": 122,
+    "from": "S01a",
+    "to": "S02",
+    "after_own": 1.26,
+    "after_vs_before": 23.95,
+    "before_own": 1.38,
+    "before_vs_after": 21.93,
+    "ok": true
+   },
+   {
+    "frame": 158,
+    "from": "S02",
+    "to": "S03",
+    "after_own": 1.37,
+    "after_vs_before": 29.54,
+    "before_own": 1.45,
+    "before_vs_after": 30.35,
+    "ok": true
+   },
+   {
+    "frame": 294,
+    "from": "S03",
+    "to": "S04a",
+    "after_own": 1.05,
+    "after_vs_before": 25.78,
+    "before_own": 1.24,
+    "before_vs_after": 26.45,
+    "ok": true
+   },
+   {
+    "frame": 353,
+    "from": "S04a",
+    "to": "S05",
+    "after_own": 1.17,
+    "after_vs_before": 47.31,
+    "before_own": 1.03,
+    "before_vs_after": 46.55,
+    "ok": true
+   },
+   {
+    "frame": 589,
+    "from": "S05",
+    "to": "S04b",
+    "after_own": 0.76,
+    "after_vs_before": 57.47,
+    "before_own": 1.27,
+    "before_vs_after": 57.51,
+    "ok": true
+   },
+   {
+    "frame": 684,
+    "from": "S04b",
+    "to": "S06",
+    "after_own": 1.13,
+    "after_vs_before": 46.05,
+    "before_own": 1.03,
+    "before_vs_after": 46.73,
+    "ok": true
+   },
+   {
+    "frame": 754,
+    "from": "S06",
+    "to": "S07",
+    "after_own": 1.28,
+    "after_vs_before": 43.62,
+    "before_own": 1.18,
+    "before_vs_after": 43.03,
+    "ok": true
+   },
+   {
+    "frame": 896,
+    "from": "S07",
+    "to": "S04c",
+    "after_own": 0.63,
+    "after_vs_before": 40.18,
+    "before_own": 1.37,
+    "before_vs_after": 39.6,
+    "ok": true
+   },
+   {
+    "frame": 1043,
+    "from": "S04c",
+    "to": "S08",
+    "after_own": 1.16,
+    "after_vs_before": 29.47,
+    "before_own": 0.68,
+    "before_vs_after": 30.12,
+    "ok": true
+   },
+   {
+    "frame": 1258,
+    "from": "S08",
+    "to": "S09",
+    "after_own": 0.95,
+    "after_vs_before": 27.69,
+    "before_own": 1.21,
+    "before_vs_after": 28.8,
+    "ok": true
+   },
+   {
+    "frame": 1364,
+    "from": "S09",
+    "to": "S10",
+    "after_own": 1.29,
+    "after_vs_before": 39.84,
+    "before_own": 1.0,
+    "before_vs_after": 39.56,
+    "ok": true
+   },
+   {
+    "frame": 1373,
+    "from": "S10",
+    "to": "BLACK",
+    "after_own": 0.0,
+    "after_vs_before": 41.33,
+    "before_own": 1.54,
+    "before_vs_after": 42.72,
+    "ok": true
+   },
+   {
+    "frame": 1445,
+    "from": "BLACK",
+    "to": "S13a",
+    "after_own": 1.05,
+    "after_vs_before": 13.43,
+    "before_own": 0.0,
+    "before_vs_after": 12.21,
+    "ok": true
+   },
+   {
+    "frame": 1502,
+    "from": "S13a",
+    "to": "S11",
+    "after_own": 1.23,
+    "after_vs_before": 15.22,
+    "before_own": 1.21,
+    "before_vs_after": 14.54,
+    "ok": true
+   },
+   {
+    "frame": 1827,
+    "from": "S11",
+    "to": "S01b",
+    "after_own": 2.25,
+    "after_vs_before": 14.94,
+    "before_own": 1.13,
+    "before_vs_after": 15.49,
+    "ok": true
+   },
+   {
+    "frame": 1946,
+    "from": "S01b",
+    "to": "S13b",
+    "after_own": 1.06,
+    "after_vs_before": 11.66,
+    "before_own": 1.57,
+    "before_vs_after": 12.07,
+    "ok": true
+   },
+   {
+    "frame": 2035,
+    "from": "S13b",
+    "to": "S12",
+    "after_own": 0.95,
+    "after_vs_before": 11.93,
+    "before_own": 1.02,
+    "before_vs_after": 12.37,
+    "ok": true
+   }
+  ],
+  "shakes": [
+   {
+    "shake": "knock-hook",
+    "frame": 0,
+    "d0": 2.3,
+    "best": 1
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 1,
+    "d0": 2.0,
+    "best": 0
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 2,
+    "d0": 2.12,
+    "best": -2
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 3,
+    "d0": 1.68,
+    "best": -2
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 4,
+    "d0": 1.54,
+    "best": 2
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 5,
+    "d0": 1.56,
+    "best": -2
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 6,
+    "d0": 1.45,
+    "best": -1
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 7,
+    "d0": 1.13,
+    "best": -1
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 8,
+    "d0": 1.02,
+    "best": -2
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 9,
+    "d0": 1.1,
+    "best": 0
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 10,
+    "d0": 1.15,
+    "best": -1
+   },
+   {
+    "shake": "knock-hook",
+    "frame": 11,
+    "d0": 1.14,
+    "best": -2
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1827,
+    "d0": 2.25,
+    "best": 0
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1828,
+    "d0": 2.16,
+    "best": -1
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1829,
+    "d0": 1.83,
+    "best": 2
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1830,
+    "d0": 1.81,
+    "best": 1
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1831,
+    "d0": 1.68,
+    "best": 0
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1832,
+    "d0": 1.42,
+    "best": -1
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1833,
+    "d0": 1.37,
+    "best": 2
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1834,
+    "d0": 1.1,
+    "best": 1
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1835,
+    "d0": 1.09,
+    "best": 0
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1836,
+    "d0": 0.94,
+    "best": 2
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1837,
+    "d0": 0.9,
+    "best": 1
+   },
+   {
+    "shake": "knock-3",
+    "frame": 1838,
+    "d0": 0.79,
+    "best": 0
+   },
+   {
+    "shake": "stamp",
+    "frame": 1648,
+    "d0": 1.91,
+    "best": 2
+   },
+   {
+    "shake": "stamp",
+    "frame": 1649,
+    "d0": 1.65,
+    "best": 2
+   },
+   {
+    "shake": "stamp",
+    "frame": 1650,
+    "d0": 1.44,
+    "best": 1
+   },
+   {
+    "shake": "stamp",
+    "frame": 1651,
+    "d0": 0.91,
+    "best": 0
+   },
+   {
+    "shake": "stamp",
+    "frame": 1652,
+    "d0": 0.95,
+    "best": -1
+   },
+   {
+    "shake": "stamp",
+    "frame": 1653,
+    "d0": 0.79,
+    "best": -2
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1777,
+    "d0": 2.76,
+    "best": 0
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1778,
+    "d0": 2.67,
+    "best": -1
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1779,
+    "d0": 2.42,
+    "best": 2
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1780,
+    "d0": 2.07,
+    "best": 1
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1781,
+    "d0": 1.72,
+    "best": 0
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1782,
+    "d0": 1.56,
+    "best": 2
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1783,
+    "d0": 1.13,
+    "best": 0
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1784,
+    "d0": 0.88,
+    "best": 0
+   },
+   {
+    "shake": "knock-1",
+    "frame": 1785,
+    "d0": 0.92,
+    "best": 2
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1794,
+    "d0": 2.93,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1795,
+    "d0": 2.46,
+    "best": 1
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1796,
+    "d0": 2.29,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1797,
+    "d0": 2.0,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1798,
+    "d0": 1.74,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1799,
+    "d0": 0.97,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1800,
+    "d0": 1.05,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1801,
+    "d0": 0.9,
+    "best": 0
+   },
+   {
+    "shake": "knock-2",
+    "frame": 1802,
+    "d0": 0.84,
+    "best": 0
+   }
+  ],
+  "black_max": 0.0,
+  "freeze_corr_min": 0.9886766115007289,
+  "frame_diff": {
+   "n": 1907,
+   "median": 1.203,
+   "p99": 1.595,
+   "max": 1.670534372329712,
+   "max_frame": 785
+  },
+  "off_by_one_frames": []
+ },
+ "near_cut_lines": [
+  {
+   "beat": "B01",
+   "sentence": 1,
+   "speaker": "GUEST-MILO",
+   "text": "Brody.",
+   "t0": 0.45,
+   "last_word_end": 1.023,
+   "clip_end": 1.0233,
+   "next_cut_t": 4.0667,
+   "next_cut": "f122 S01a->S02",
+   "gap_ms": 3043.7,
+   "clip_gap_ms": 3043.4
+  },
+  {
+   "beat": "B01",
+   "sentence": 2,
+   "speaker": "GUEST-MILO",
+   "text": "It's me.",
+   "t0": 1.42,
+   "last_word_end": 2.078,
+   "clip_end": 2.0776,
+   "next_cut_t": 4.0667,
+   "next_cut": "f122 S01a->S02",
+   "gap_ms": 1988.7,
+   "clip_gap_ms": 1989.1
+  },
+  {
+   "beat": "B02",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "I didn't say that.",
+   "t0": 2.58,
+   "last_word_end": 3.558,
+   "clip_end": 3.5582,
+   "next_cut_t": 4.0667,
+   "next_cut": "f122 S01a->S02",
+   "gap_ms": 508.7,
+   "clip_gap_ms": 508.5
+  },
+  {
+   "beat": "B03",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Just coats.",
+   "t0": 6.11,
+   "last_word_end": 6.912,
+   "clip_end": 6.9117,
+   "next_cut_t": 9.8,
+   "next_cut": "f294 S03->S04a",
+   "gap_ms": 2888.0,
+   "clip_gap_ms": 2888.3
+  },
+  {
+   "beat": "B04",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "And a peephole that was never there.",
+   "t0": 8.01,
+   "last_word_end": 9.703,
+   "clip_end": 9.7029,
+   "next_cut_t": 9.8,
+   "next_cut": "f294 S03->S04a",
+   "gap_ms": 97.0,
+   "clip_gap_ms": 97.1
+  },
+  {
+   "beat": "B04",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "It's behind that wall.",
+   "t0": 10.1,
+   "last_word_end": 11.324,
+   "clip_end": 11.3238,
+   "next_cut_t": 11.7667,
+   "next_cut": "f353 S04a->S05",
+   "gap_ms": 442.7,
+   "clip_gap_ms": 442.9
+  },
+  {
+   "beat": "B05",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Brody answered it.",
+   "t0": 12.07,
+   "last_word_end": 13.115,
+   "clip_end": 13.1152,
+   "next_cut_t": 19.6333,
+   "next_cut": "f589 S05->S04b",
+   "gap_ms": 6518.3,
+   "clip_gap_ms": 6518.1
+  },
+  {
+   "beat": "B05",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "That let it in.",
+   "t0": 13.52,
+   "last_word_end": 14.328,
+   "clip_end": 14.3281,
+   "next_cut_t": 19.6333,
+   "next_cut": "f589 S05->S04b",
+   "gap_ms": 5305.3,
+   "clip_gap_ms": 5305.2
+  },
+  {
+   "beat": "B06",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "When the light outside died, it switched doors.",
+   "t0": 15.03,
+   "last_word_end": 17.27,
+   "clip_end": 17.2696,
+   "next_cut_t": 19.6333,
+   "next_cut": "f589 S05->S04b",
+   "gap_ms": 2363.3,
+   "clip_gap_ms": 2363.7
+  },
+  {
+   "beat": "B06",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "It only moves in the dark.",
+   "t0": 17.67,
+   "last_word_end": 19.121,
+   "clip_end": 19.1213,
+   "next_cut_t": 19.6333,
+   "next_cut": "f589 S05->S04b",
+   "gap_ms": 512.3,
+   "clip_gap_ms": 512.0
+  },
+  {
+   "beat": "B07",
+   "sentence": 1,
+   "speaker": "GUEST-MILO",
+   "text": "Love you, Mom.",
+   "t0": 20.07,
+   "last_word_end": 20.934,
+   "clip_end": 20.9343,
+   "next_cut_t": 22.8,
+   "next_cut": "f684 S04b->S06",
+   "gap_ms": 1866.0,
+   "clip_gap_ms": 1865.7
+  },
+  {
+   "beat": "B07",
+   "sentence": 2,
+   "speaker": "GUEST-MILO",
+   "text": "Drive safe.",
+   "t0": 21.33,
+   "last_word_end": 22.189,
+   "clip_end": 22.1893,
+   "next_cut_t": 22.8,
+   "next_cut": "f684 S04b->S06",
+   "gap_ms": 611.0,
+   "clip_gap_ms": 610.7
+  },
+  {
+   "beat": "B08",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "text": "Bro.",
+   "t0": 22.89,
+   "last_word_end": 23.355,
+   "clip_end": 23.3551,
+   "next_cut_t": 25.1333,
+   "next_cut": "f754 S06->S07",
+   "gap_ms": 1778.3,
+   "clip_gap_ms": 1778.2
+  },
+  {
+   "beat": "B08",
+   "sentence": 2,
+   "speaker": "BRODY",
+   "text": "Why are you in the wall?",
+   "t0": 23.76,
+   "last_word_end": 24.642,
+   "clip_end": 24.6421,
+   "next_cut_t": 25.1333,
+   "next_cut": "f754 S06->S07",
+   "gap_ms": 491.3,
+   "clip_gap_ms": 491.2
+  },
+  {
+   "beat": "B09",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Not me.",
+   "t0": 25.29,
+   "last_word_end": 25.991,
+   "clip_end": 25.9905,
+   "next_cut_t": 29.8667,
+   "next_cut": "f896 S07->S04c",
+   "gap_ms": 3875.7,
+   "clip_gap_ms": 3876.2
+  },
+  {
+   "beat": "B09",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "I said that to Mom at our door.",
+   "t0": 26.39,
+   "last_word_end": 28.0,
+   "clip_end": 28.0003,
+   "next_cut_t": 29.8667,
+   "next_cut": "f896 S07->S04c",
+   "gap_ms": 1866.7,
+   "clip_gap_ms": 1866.4
+  },
+  {
+   "beat": "B09",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "text": "It heard her too.",
+   "t0": 28.4,
+   "last_word_end": 29.363,
+   "clip_end": 29.3633,
+   "next_cut_t": 29.8667,
+   "next_cut": "f896 S07->S04c",
+   "gap_ms": 503.7,
+   "clip_gap_ms": 503.4
+  },
+  {
+   "beat": "B10",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Rule four.",
+   "t0": 30.06,
+   "last_word_end": 30.855,
+   "clip_end": 30.8552,
+   "next_cut_t": 34.7667,
+   "next_cut": "f1043 S04c->S08",
+   "gap_ms": 3911.7,
+   "clip_gap_ms": 3911.5
+  },
+  {
+   "beat": "B10",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "If you hear your own voice, don't answer.",
+   "t0": 31.26,
+   "last_word_end": 33.079,
+   "clip_end": 33.0788,
+   "next_cut_t": 34.7667,
+   "next_cut": "f1043 S04c->S08",
+   "gap_ms": 1687.7,
+   "clip_gap_ms": 1687.9
+  },
+  {
+   "beat": "B10",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "text": "So I don't.",
+   "t0": 33.48,
+   "last_word_end": 34.27,
+   "clip_end": 34.2704,
+   "next_cut_t": 34.7667,
+   "next_cut": "f1043 S04c->S08",
+   "gap_ms": 496.7,
+   "clip_gap_ms": 496.3
+  },
+  {
+   "beat": "B11",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "No power.",
+   "t0": 35.57,
+   "last_word_end": 36.335,
+   "clip_end": 36.3349,
+   "next_cut_t": 41.9333,
+   "next_cut": "f1258 S08->S09",
+   "gap_ms": 5598.3,
+   "clip_gap_ms": 5598.4
+  },
+  {
+   "beat": "B11",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "My phone has to hold it till sunrise.",
+   "t0": 36.73,
+   "last_word_end": 38.717,
+   "clip_end": 38.717,
+   "next_cut_t": 41.9333,
+   "next_cut": "f1258 S08->S09",
+   "gap_ms": 3216.3,
+   "clip_gap_ms": 3216.3
+  },
+  {
+   "beat": "B12",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "text": "Mine's dead.",
+   "t0": 39.27,
+   "last_word_end": 39.921,
+   "clip_end": 39.9212,
+   "next_cut_t": 41.9333,
+   "next_cut": "f1258 S08->S09",
+   "gap_ms": 2012.3,
+   "clip_gap_ms": 2012.1
+  },
+  {
+   "beat": "B12",
+   "sentence": 2,
+   "speaker": "BRODY",
+   "text": "I was tracking my nuggets.",
+   "t0": 40.32,
+   "last_word_end": 41.474,
+   "clip_end": 41.4739,
+   "next_cut_t": 41.9333,
+   "next_cut": "f1258 S08->S09",
+   "gap_ms": 459.3,
+   "clip_gap_ms": 459.4
+  },
+  {
+   "beat": "B13",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Brody falls asleep on the couch.",
+   "t0": 42.92,
+   "last_word_end": 44.631,
+   "clip_end": 44.6307,
+   "next_cut_t": 45.4667,
+   "next_cut": "f1364 S09->S10",
+   "gap_ms": 835.7,
+   "clip_gap_ms": 836.0
+  },
+  {
+   "beat": "B14",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Now it can move.",
+   "t0": 46.78,
+   "last_word_end": 47.759,
+   "clip_end": 47.7593,
+   "next_cut_t": 48.1667,
+   "next_cut": "f1445 BLACK->S13a",
+   "gap_ms": 407.7,
+   "clip_gap_ms": 407.4
+  },
+  {
+   "beat": "B14",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "So I keep my mouth shut.",
+   "t0": 48.16,
+   "last_word_end": 49.446,
+   "clip_end": 49.446,
+   "next_cut_t": 50.0667,
+   "next_cut": "f1502 S13a->S11",
+   "gap_ms": 620.7,
+   "clip_gap_ms": 620.7
+  },
+  {
+   "beat": "B15",
+   "sentence": 1,
+   "speaker": "GUEST-BRODY",
+   "text": "Bro?",
+   "t0": 50.35,
+   "last_word_end": 50.796,
+   "clip_end": 50.7956,
+   "next_cut_t": 60.9,
+   "next_cut": "f1827 S11->S01b",
+   "gap_ms": 10104.0,
+   "clip_gap_ms": 10104.4
+  },
+  {
+   "beat": "B15",
+   "sentence": 2,
+   "speaker": "GUEST-BRODY",
+   "text": "Where you at?",
+   "t0": 51.2,
+   "last_word_end": 51.821,
+   "clip_end": 51.8211,
+   "next_cut_t": 60.9,
+   "next_cut": "f1827 S11->S01b",
+   "gap_ms": 9079.0,
+   "clip_gap_ms": 9078.9
+  },
+  {
+   "beat": "B16",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "text": "Couch, bro.",
+   "t0": 52.62,
+   "last_word_end": 53.335,
+   "clip_end": 53.3347,
+   "next_cut_t": 60.9,
+   "next_cut": "f1827 S11->S01b",
+   "gap_ms": 7565.0,
+   "clip_gap_ms": 7565.3
+  },
+  {
+   "beat": "B17",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "He answered his own voice.",
+   "t0": 53.93,
+   "last_word_end": 55.3,
+   "clip_end": 55.3001,
+   "next_cut_t": 60.9,
+   "next_cut": "f1827 S11->S01b",
+   "gap_ms": 5600.0,
+   "clip_gap_ms": 5599.9
+  },
+  {
+   "beat": "B17",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "In his sleep.",
+   "t0": 55.7,
+   "last_word_end": 56.506,
+   "clip_end": 56.5061,
+   "next_cut_t": 60.9,
+   "next_cut": "f1827 S11->S01b",
+   "gap_ms": 4394.0,
+   "clip_gap_ms": 4393.9
+  },
+  {
+   "beat": "B17",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "text": "Now it knows where he is.",
+   "t0": 56.91,
+   "last_word_end": 58.14,
+   "clip_end": 58.1399,
+   "next_cut_t": 60.9,
+   "next_cut": "f1827 S11->S01b",
+   "gap_ms": 2760.0,
+   "clip_gap_ms": 2760.1
+  },
+  {
+   "beat": "B18",
+   "sentence": 1,
+   "speaker": "GUEST-MILO",
+   "text": "Brody.",
+   "t0": 61.39,
+   "last_word_end": 61.963,
+   "clip_end": 61.9633,
+   "next_cut_t": 64.8667,
+   "next_cut": "f1946 S01b->S13b",
+   "gap_ms": 2903.7,
+   "clip_gap_ms": 2903.4
+  },
+  {
+   "beat": "B18",
+   "sentence": 2,
+   "speaker": "GUEST-MILO",
+   "text": "It's me.",
+   "t0": 62.36,
+   "last_word_end": 63.018,
+   "clip_end": 63.0176,
+   "next_cut_t": 64.8667,
+   "next_cut": "f1946 S01b->S13b",
+   "gap_ms": 1848.7,
+   "clip_gap_ms": 1849.1
+  },
+  {
+   "beat": "B18",
+   "sentence": 3,
+   "speaker": "GUEST-MILO",
+   "text": "Open the door.",
+   "t0": 63.42,
+   "last_word_end": 64.372,
+   "clip_end": 64.3724,
+   "next_cut_t": 64.8667,
+   "next_cut": "f1946 S01b->S13b",
+   "gap_ms": 494.7,
+   "clip_gap_ms": 494.3
+  },
+  {
+   "beat": "B19",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "That's my bedroom.",
+   "t0": 65.07,
+   "last_word_end": 66.11,
+   "clip_end": 66.1102,
+   "next_cut_t": 67.8333,
+   "next_cut": "f2035 S13b->S12",
+   "gap_ms": 1723.3,
+   "clip_gap_ms": 1723.1
+  },
+  {
+   "beat": "B19",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "I'm not in it.",
+   "t0": 66.51,
+   "last_word_end": 67.443,
+   "clip_end": 67.4426,
+   "next_cut_t": 67.8333,
+   "next_cut": "f2035 S13b->S12",
+   "gap_ms": 390.3,
+   "clip_gap_ms": 390.7
+  },
+  {
+   "beat": "B19",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "text": "If I yell, it finds me too.",
+   "t0": 67.84,
+   "last_word_end": 69.346,
+   "clip_end": 69.3457,
+   "next_cut_t": 69.7,
+   "next_cut": "f2091 S12->FREEZE",
+   "gap_ms": 354.0,
+   "clip_gap_ms": 354.3
+  },
+  {
+   "beat": "B20",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "Hit one thousand likes for part three.",
+   "t0": 70.2,
+   "last_word_end": 72.128,
+   "clip_end": 72.1278,
+   "next_cut_t": 74.4,
+   "next_cut": "f2232 the loop back to frame 0",
+   "gap_ms": 2272.0,
+   "clip_gap_ms": 2272.2
+  },
+  {
+   "beat": "B20",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "text": "Before Brody opens my door.",
+   "t0": 72.53,
+   "last_word_end": 74.202,
+   "clip_end": 74.2016,
+   "next_cut_t": 74.4,
+   "next_cut": "f2232 the loop back to frame 0",
+   "gap_ms": 198.0,
+   "clip_gap_ms": 198.4
+  }
+ ],
+ "near_cut_listed": [
+  {
+   "beat": "B04",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "text": "And a peephole that was never there.",
+   "t0": 8.01,
+   "last_word_end": 9.703,
+   "clip_end": 9.7029,
+   "next_cut_t": 9.8,
+   "next_cut": "f294 S03->S04a",
+   "gap_ms": 97.0,
+   "clip_gap_ms": 97.1
+  }
+ ],
+ "lines_crossing_cuts": [
+  {
+   "clip_head_before_cut": "B14 s2 'So I keep my mouth shut.': clip from 48.160, cut 48.1667 (f1445 BLACK->S13a), first word 48.193 (26 ms after the cut)"
+  }
+ ],
+ "preview": {
+  "file": "final/preview-540x960.mp4",
+  "size_mb": 4.884,
+  "bytes": 4883689,
+  "video_frames": 2232,
+  "video_s": 74.4,
+  "audio_s": 74.4,
+  "video_start": 0.0,
+  "audio_start": 0.0,
+  "video_mbps": 0.364,
+  "audio_kbps": 152,
+  "atoms": [
+   "ftyp",
+   "moov",
+   "free",
+   "mdat"
+  ],
+  "lags": [
+   0,
+   0,
+   0
+  ]
+ },
+ "house_sound_check_on_mp4": {
+  "checks_pass": "15/15",
+  "failed": [],
+  "mp4": {
+   "offset_ms_at": {
+    "0.00": 0.0,
+    "59.23": 0.0,
+    "60.90": 0.0,
+    "69.70": 0.0
+   },
+   "audio_stream_s": 74.4,
+   "video_stream_s": 74.4,
+   "decoded_audio_s": 74.4107,
+   "ok": true
+  },
+  "loudness": {
+   "mix.wav": {
+    "I_LUFS": -14.0,
+    "LRA_LU": 3.4,
+    "TP_dBTP": -1.5,
+    "loudnorm": {
+     "input_i": -14.09,
+     "input_tp": -1.5,
+     "input_lra": 3.3,
+     "input_thresh": -25.24
+    }
+   },
+   "dont-open-the-door-ep02.mp4": {
+    "I_LUFS": -14.1,
+    "LRA_LU": 3.4,
+    "TP_dBTP": -1.4,
+    "loudnorm": {
+     "input_i": -14.11,
+     "input_tp": -1.39,
+     "input_lra": 3.3,
+     "input_thresh": -25.25
+    }
+   }
+  },
+  "stinger_mp4": {
+   "scare_window_s": [
+    60.9,
+    61.39
+   ],
+   "stinger_window_s": [
+    69.7,
+    70.2
+   ],
+   "scare_tp_dbtp": -1.39,
+   "stinger_tp_dbtp": -4.39,
+   "tp_margin_db": 3.0,
+   "scare_M_max": -7.9,
+   "stinger_M_max": -16.1,
+   "ok": true
+  }
+ },
+ "checks": [
+  {
+   "name": "export settings (Part G)",
+   "pass": true,
+   "info": true,
+   "miss": false,
+   "measured": "libx264 preset medium, CRF 20, maxrate 10M, bufsize 20M (Part G: 11M/22M; lowered only to fit 95 MB, tried [{'maxrate_M': 11.0, 'mb': 99.35}, {'maxrate_M': 10.5, 'predicted_mb': 94.84, 'skipped': True}, {'maxrate_M': 10.0, 'mb': 90.78}]), High, yuv420p, bt709, 30 fps CFR; AAC 320 kb/s 48 kHz stereo from final/mix.wav; -shortest, +faststart"
+  },
+  {
+   "name": "master: 2232 video frames, video 74.40 s from 0",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "2232 frames counted, video stream 74.400000 s starting at 0.000000 s"
+  },
+  {
+   "name": "master: audio stream 74.40 s from 0 (as long as the video)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "audio stream 74.400000 s starting at 0.000000 s (+0.00 ms vs the video)"
+  },
+  {
+   "name": "master: codecs (Part G)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "h264 High yuv420p 1080x1920 30/1 fps (avg 30/1), 9.48 Mb/s; aac LC 48000 Hz 2 ch, asked 320 kb/s: 323 kb/s over 0-45 s (the continuous bed), 197 kb/s after the phone dies (voices over digital silence: min 30 kb/s/s), 272 kb/s file average"
+  },
+  {
+   "name": "master: bt709 colour tags, SDR",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "bt709/bt709/bt709, range tv"
+  },
+  {
+   "name": "master: +faststart (moov before mdat)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "ftyp moov free mdat"
+  },
+  {
+   "name": "master: size < 95 MB",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "90.78 MB (90,783,574 bytes, 9.76 Mb/s overall)"
+  },
+  {
+   "name": "every clip's frame count = its timeline segment (H1 File)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "17 clips, 2019 rendered frames, all equal; edit-made: BLACK f1373-1444 (72), FREEZE f2091-2231 (141)"
+  },
+  {
+   "name": "master: decoded audio = 3,571,200 samples + at most one AAC frame of silent padding",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "3,571,712 samples decoded = 3,571,200 + 512 padding past the edit list's end (peak -240.0 dBFS); first packet at -21.333 ms (the 1024-sample priming the edit list skips); the stream plays 74.400 s"
+  },
+  {
+   "name": "master: A/V sync, decoded AAC vs audio/voice-track.wav at 6 points: lag 0",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "8.48 s: +0 smp (r 0.996); 15.04 s: +0 smp (r 0.996); 31.38 s: +0 smp (r 0.995); 42.94 s: +0 smp (r 0.996); 57.06 s: +0 smp (r 1.000); 70.24 s: +0 smp (r 1.000)"
+  },
+  {
+   "name": "master: whole file vs final/mix.wav: best lag 0 (+-100 samples searched)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "best lag +0 samples; mix / (MP4 - mix) = 36.3 dB (AAC coding residual)"
+  },
+  {
+   "name": "master: the hook knock is in the first 10 ms; the last 2 ms are silent (loop seam)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "first 10 ms peak -1.4 dBFS; last 2 ms peak -240.0 dBFS (mix.wav: -240.0)"
+  },
+  {
+   "name": "master: loudness -14 LUFS +-0.5",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "-14.1 LUFS integrated (loudnorm -14.11), LRA 3.4 LU"
+  },
+  {
+   "name": "master: true peak <= -1.0 dBTP (H1)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "-1.4 dBTP (ebur128 peak=true), loudnorm input_tp -1.39"
+  },
+  {
+   "name": "master: true peak <= -1.5 dBTP (this export brief; E3 puts -1.5 on the WAV so the AAC stays <= -1.0)",
+   "pass": false,
+   "info": false,
+   "miss": true,
+   "measured": "-1.4 dBTP / loudnorm -1.39: the AAC adds ~0.1 dB on the signature knock take (the f0 hook and knock-3), where mix.wav sits on its -1.5 ceiling; meeting -1.5 here = a -0.15 dB trim (-14.25 LUFS) or a -1.65 dBTP master ceiling, the sound step's call"
+  },
+  {
+   "name": "events: every sound event within +-1 frame of its picture frame, on the decoded AAC",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "40 sound events (22 cues, 17 voice words, 1 scripted stop), each in its layer of the MP4 audio (layer vs its stem x gain: fx -17.8 dB, voice -25.8 dB); detected frame - picture frame [-1, 0]; worst knob-grab -19.0 ms vs its time; failures: none"
+  },
+  {
+   "name": "events: the voice in the MP4 sits on the voice track at every voice event (GCC-PHAT, 0.5 s, +-60 ms)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "17 words, lags [0] samples; the onset detector on the voice layer reads [-40.0, -40.0, -25.0, -17.0, -15.0, -11.0, -10.0, -9.0, -8.0, -7.0, 1.0, 4.0, 11.0, 13.0, 19.0, 20.0, 30.0] ms vs the word starts (mid-sentence words run on from the syllable before)"
+  },
+  {
+   "name": "events: '(none)' events have no cue",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "23 events, 0 with a cue"
+  },
+  {
+   "name": "events: the MP4 audio sits on the mix at every event (GCC-PHAT, 0.6 s windows, +-60 ms)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "63 events measured, lags [0] samples; 0 in digital silence (not measurable)"
+  },
+  {
+   "name": "picture: frame counts read back (export / step-4 preview)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "2232 / 2232 frames"
+  },
+  {
+   "name": "picture: every segment matches the step-4 preview at shift 0 (no drift, no dropped/doubled frame)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "17 clip segments: 17 best at shift 0, static (shifts within 0.05 of 255, ends pinned by the cut test): none, drift: none; shift 0 vs next best: S01a 0.54/0.55, S02 0.73/3.36, S03 0.64/1.38, S04a 0.67/0.70, S05 0.71/3.70, S04b 0.69/0.71, S06 0.69/0.83, S07 0.69/1.14, S04c 0.69/0.69, S08 0.59/0.79, S09 0.67/0.77, S10 0.65/0.65, S13a 0.61/0.71, S11 0.66/0.72, S01b 0.54/0.55, S13b 0.63/0.64, S12 0.78/0.85"
+  },
+  {
+   "name": "picture: every frame that moves is closest to its own preview frame",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "1907 frames tested (209 where a neighbouring preview frame differs by > 0.5 more than its own); off by a frame: none"
+  },
+  {
+   "name": "picture: each frame under the overlays = its preview frame (mean |diff| <= 2.5 of 255, 90x160 luma)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "1907 frames: median 1.20, 99th pct 1.59, max 1.67 (f785); grade, AAC-free re-encodes and the 1/255 decode fix account for it"
+  },
+  {
+   "name": "picture: both sides of every cut land on their own frames",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "17 cuts (the freeze cut is a held frame: tested below); worst ratio own/across 0.151"
+  },
+  {
+   "name": "picture: shake frames (moved by the edit, compared unaligned)",
+   "pass": true,
+   "info": true,
+   "miss": false,
+   "measured": "48 frames, mean |diff| 1.55, max 2.93; closest to their own preview frame: 19/48"
+  },
+  {
+   "name": "picture: BLACK f1373-1444 is black in both",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "export max 0.00, preview max 0.00 (0-255 luma, 90x160)"
+  },
+  {
+   "name": "picture: FREEZE f2091-2231 holds the preview frame (above the card, under tint/flash/vignette)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "correlation with the preview frame: min 0.989 (f2095), median 0.990; preview itself still after its 8-frame punch ease: max change 1.72"
+  },
+  {
+   "name": "voice lines ending < 0.1 s before the next cut (D3: listed, not a failure)",
+   "pass": true,
+   "info": true,
+   "miss": false,
+   "measured": "B04 s1 'And a peephole that was never there.' last word ends 9.703 (clip 9.703), cut 9.8000 f294 S03->S04a: 97 ms (clip end 97 ms)"
+  },
+  {
+   "name": "no voice line crosses a cut (D3; speech = first word start to last word end)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "41 lines; crossing: none; a clip whose silent lead-in starts before a cut: [\"B14 s2 'So I keep my mouth shut.': clip from 48.160, cut 48.1667 (f1445 BLACK->S13a), first word 48.193 (26 ms after the cut)\"]"
+  },
+  {
+   "name": "preview: 2232 video frames, video 74.40 s from 0",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "2232 frames counted, video stream 74.400000 s starting at 0.000000 s"
+  },
+  {
+   "name": "preview: audio stream 74.40 s from 0 (as long as the video)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "audio stream 74.400000 s starting at 0.000000 s (+0.00 ms vs the video)"
+  },
+  {
+   "name": "preview: codecs (Part G)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "h264 High yuv420p 540x960 30/1 fps (avg 30/1), 0.36 Mb/s; aac LC 48000 Hz 2 ch, asked 160 kb/s: 172 kb/s over 0-45 s (the continuous bed), 124 kb/s after the phone dies (voices over digital silence: min 22 kb/s/s), 152 kb/s file average"
+  },
+  {
+   "name": "preview: bt709 colour tags, SDR",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "bt709/bt709/bt709, range tv"
+  },
+  {
+   "name": "preview: +faststart (moov before mdat)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "ftyp moov free mdat"
+  },
+  {
+   "name": "preview: size < 95 MB",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "4.88 MB (4,883,689 bytes, 0.53 Mb/s overall)"
+  },
+  {
+   "name": "preview: decoded audio length (+ silent AAC padding) and lag 0 vs the voice track (1.4 / 35.6 / 70.3 s)",
+   "pass": true,
+   "info": false,
+   "miss": false,
+   "measured": "3,571,712 samples (512 padding, peak 0.0), lags [0, 0, 0]"
+  },
+  {
+   "name": "house sound checks on this MP4 (tools/animatic/check_sound.py --mp4, run separately)",
+   "pass": true,
+   "info": true,
+   "miss": false,
+   "measured": "15/15 pass; MP4 offsets vs the mix {'0.00': 0.0, '59.23': 0.0, '60.90': 0.0, '69.70': 0.0} ms"
+  }
+ ],
+ "summary": "32 PASS, 0 FAIL, 1 MISS, 4 INFO"
+}

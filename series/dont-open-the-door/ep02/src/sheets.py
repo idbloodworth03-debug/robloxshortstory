@@ -1,149 +1,207 @@
 #!/usr/bin/env python3
-"""Part 2's picture review sheets, read from the finished picture master (render/picture.mp4):
+"""Part 2 ("Your Own Voice", story v2), step 5: the rough-cut review sheets, read back from the EXPORTED MP4
+(src/export.py writes it; src/export.py runs this at its end). Every frame is the exported frame as a viewer gets it:
+captions, overlays, grade, shakes, punch-ins and the freeze all burnt in. Labels sit above the frames, never on them.
 
-  final/caption-check-sheet.jpg  a frame at every caption pop (each chunk on its first settled frame, pop + 3), with
-                                 the caption band (y 1150-1270, red) and the safe zone (x 80-920, y 160-1420, magenta)
-  final/overlay-check-sheet.jpg  every screen overlay and tracked overlay at its key frames, same guides
-  final/final-keyframes.jpg      one labelled frame per timeline segment (its middle frame), no guides
+  final/rough-cut-check-frames.jpg  a frame at every cut (the first frame of the new shot), every timeline sync event
+                                    (edit/timeline.json events, on their own frame) and every overlay change
+                                    (edit/overlays.json: each element on its 4th frame, when its pop has settled, each
+                                    time it comes on; the tally's count changing). Labelled: frame, time, beat, segment,
+                                    then what happens there (CUT a->b, event ids, overlay changes)
+  final/final-keyframes.jpg         one strong frame per beat B01-B20, labelled with frame, time, segment and its line:
+                                    the beat's biggest sound caption on its 4th frame if it has one (B18's third KNOCK.),
+                                    else its last coloured caption chunk on its 4th frame (the key word, usually the
+                                    beat's punchline), with three picks named in KEY_OVERRIDE (and why)
 
-    .venv/bin/python series/dont-open-the-door/ep02/src/sheets.py
-    .venv/bin/python series/dont-open-the-door/ep02/src/sheets.py --src final/dont-open-the-door-ep02.mp4 --only keyframes
-        (--src: read the frames from another file, relative to the episode folder; --only: build just these sheets)
-    .venv/bin/python series/dont-open-the-door/ep02/src/sheets.py --src final/dont-open-the-door-ep02.mp4 --only times \
-        --times 0,1.47,5.5 --times-out final/rough-cut-check-frames.jpg   (frame round(t*30) at each time, labelled)
+    OMP_NUM_THREADS=2 tools/animatic/.venv/bin/python series/dont-open-the-door/ep02/src/sheets.py
+    ... sheets.py --src render/picture.mp4     # read the frames from another file (relative to the episode folder)
+
+LABEL_FONT is shared with src/beat_sheet.py. The frames are local three.js renders + the local edit, not AI output.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 EP = Path(__file__).resolve().parents[1]
 W, H, FPS = 1080, 1920, 30
+GW, GH = 540, 960                    # frames are decoded at this size (lanczos), then shrunk to the tiles
 LABEL_FONT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
+BG, YEL, WHITE, GREY = (24, 24, 28), (255, 230, 0), (240, 240, 240), (190, 190, 196)
+EXPORT = 'final/dont-open-the-door-ep02.mp4'
+# final-keyframes: picks that beat the default rule, and why
+KEY_OVERRIDE = {
+    'B12': ('punch-nuggets', 3, "the snap punch-in with Brody's name tag (the default, 'MY NUGGETS.', is 2 frames before it)"),
+    'B14': ('hands-clamp', 0, "Milo's hands clamp his mouth: 'SO I KEEP MY MOUTH SHUT' (the default is the black)"),
+    'B17': ('stamp', 8, "the RULE 4: BROKEN stamp at rest over 'HIS OWN VOICE' (the default is the beat's last chunk)"),
+}
 
 
-def grab(path, frames):
+def grab(path, frames, size=(GW, GH)):
+    """{frame: PIL image} for the wanted frames, decoding the file once in order."""
     want = set(frames)
-    p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-threads', '2', '-i', str(path), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
-                         stdout=subprocess.PIPE)
+    w, h = size
+    p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-threads', '2', '-i', str(path), '-vf', f'scale={w}:{h}:flags=lanczos',
+                          '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=1 << 22)
     out, i = {}, 0
     while want - set(out):
-        b = p.stdout.read(W * H * 3)
-        if len(b) < W * H * 3:
+        b = p.stdout.read(w * h * 3)
+        if len(b) < w * h * 3:
             break
         if i in want:
-            out[i] = Image.frombytes('RGB', (W, H), b)
+            out[i] = Image.frombytes('RGB', (w, h), b)
         i += 1
-    p.kill(); p.wait()
+    p.kill()
+    p.wait()
+    missing = sorted(want - set(out))
+    if missing:
+        raise SystemExit(f'!! {path}: frames {missing[:5]}... not found ({i} frames read)')
     return out
 
 
-def guides(im):
-    im = im.copy()
-    d = ImageDraw.Draw(im, 'RGBA')
-    d.rectangle((80, 160, 920, 1420), outline=(255, 0, 255, 220), width=4)
-    d.rectangle((0, 1150, W - 1, 1270), outline=(255, 40, 40, 230), width=4)
-    return im
+def fit(d, text, font, width):
+    """Clip a label line to the tile width (with an ellipsis)."""
+    if d.textlength(text, font=font) <= width:
+        return text
+    while text and d.textlength(text + '...', font=font) > width:
+        text = text[:-1]
+    return text + '...'
 
 
-def sheet(items, out, cols, tw, title, with_guides=True):
-    """items: [(PIL frame, label)]"""
+def wrap(d, text, font, width, max_lines):
+    words, lines, cur = text.split(), [], ''
+    for wd in words:
+        t = (cur + ' ' + wd).strip()
+        if d.textlength(t, font=font) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = wd
+    lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = fit(d, lines[-1] + ' ...', font, width)
+    return lines
+
+
+def sheet(items, out, cols, tw, title, subtitle, n_lines=3, fs=15):
+    """items: [(PIL frame, [label line 1 (yellow), line 2, ...])] -> one JPEG, labels above each frame."""
     th = tw * 16 // 9
-    lh = 34
-    f = ImageFont.truetype(LABEL_FONT, 17)
-    ft = ImageFont.truetype(LABEL_FONT, 26)
+    lh = 6 + n_lines * (fs + 3)
+    f = ImageFont.truetype(LABEL_FONT, fs)
+    ft, fs2 = ImageFont.truetype(LABEL_FONT, 30), ImageFont.truetype(LABEL_FONT, 18)
     rows = (len(items) + cols - 1) // cols
-    sh = Image.new('RGB', (cols * tw, 50 + rows * (th + lh)), (24, 24, 28))
+    top = 86
+    sh = Image.new('RGB', (cols * tw, top + rows * (th + lh + 6)), BG)
     d = ImageDraw.Draw(sh)
-    d.text((12, 12), title, font=ft, fill=(255, 255, 255))
+    d.text((12, 10), title, font=ft, fill=WHITE)
+    d.text((12, 52), subtitle, font=fs2, fill=GREY)
     for k, (im, label) in enumerate(items):
-        x, y = (k % cols) * tw, 50 + (k // cols) * (th + lh)
-        sh.paste((guides(im) if with_guides else im).resize((tw - 4, th), Image.LANCZOS), (x + 2, y + lh))
-        lab = Image.new('RGB', (tw - 4, lh), (24, 24, 28))  # drawn on its own strip so a long label is clipped to its tile
-        dl = ImageDraw.Draw(lab)
-        for j, line in enumerate(label.split('\n')[:2]):
-            dl.text((2, 1 + j * 16), line, font=f, fill=(255, 230, 0) if j == 0 else (220, 220, 220))
-        sh.paste(lab, (x + 2, y))
-    sh.save(out, quality=86)
-    print(f'wrote {out} ({len(items)} frames)')
+        x, y = (k % cols) * tw, top + (k // cols) * (th + lh + 6)
+        lines = [fit(d, label[0], f, tw - 8)] + [ln for part in label[1:] for ln in wrap(d, part, f, tw - 8, n_lines)][:n_lines - 1]
+        for j, line in enumerate(lines):
+            d.text((x + 4, y + 3 + j * (fs + 3)), line, font=f, fill=YEL if j == 0 else WHITE)
+        sh.paste(im.resize((tw - 4, th), Image.LANCZOS), (x + 2, y + lh))
+    sh.save(out, quality=88)
+    print(f'wrote {out.relative_to(EP)} ({len(items)} frames, {sh.size[0]}x{sh.size[1]}, {out.stat().st_size / 1e6:.2f} MB)')
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--src', default='render/picture.mp4', help='video to read the frames from (relative to the episode folder)')
-    ap.add_argument('--only', nargs='+', choices=('caption', 'overlay', 'keyframes', 'times'), default=('caption', 'overlay', 'keyframes'))
-    ap.add_argument('--times', default='', help="comma list of times (s) for the 'times' sheet")
-    ap.add_argument('--times-out', default='final/rough-cut-check-frames.jpg')
-    a = ap.parse_args()
-    pic = EP / a.src
-    src_note = '' if a.src == 'render/picture.mp4' else f' [frames from {a.src}]'
-    caps = json.loads((EP / 'edit' / 'captions.json').read_text())['captions']
-    tl = json.loads((EP / 'edit' / 'timeline.json').read_text())
-    FE = {e['id']: round(e['t'] * FPS) for e in tl['events']}
-    final = EP / 'final'
-    final.mkdir(exist_ok=True)
-    # 1. captions: one frame per pop (B23's doubles share their Mom chunk's frame)
-    cap_items = []
-    for c in caps:
-        if c['kind'] == 'double':
+def where(tl, beats, f):
+    seg = next(s for s in tl['segments'] if s['frame0'] <= f < s['frame1'])
+    t = f / FPS
+    beat = next((b['id'] for b in beats if b['start'] <= t + 1e-6 < b['end']), beats[-1]['id'])
+    return seg['id'], beat
+
+
+def overlay_changes(ov):
+    """(frame, text): each overlay element settled on its 4th frame every time it comes on, and the tally's count."""
+    runs = {}
+    for b in ov['boxes']:
+        if b['kind'] not in ('overlay', 'endcard'):
             continue
-        f = min(c['first_frame'] + 3, c['last_frame'])
-        dbl = [x for x in caps if x['kind'] == 'double' and x['first_frame'] == c['first_frame']]
-        cap_items.append((f, f"{c['beat']} {c['text']}" + (f" + {dbl[0]['text']}" if dbl else ''),
-                          f"f{c['first_frame']}-{c['last_frame']} {c['last_frame'] - c['first_frame'] + 1}f"
-                          + (f" pop {c['pop_offset']:+d}" if c['kind'] != 'sound' else ' on hit')))
-    # 2. overlays at their key frames
-    seg = {s['id']: s for s in tl['segments']}
-    f0 = lambda sid: round(seg[sid]['start'] * FPS)  # noqa: E731
-    ov = [(10, 'clock 3:02 AM red (B01)'), (44, 'label fade-in starts (cut 1.47 s)'), (52, 'label + tally RULES BROKEN: 1'),
-          (100, "clock 3:01 AM (B03)"), (FE['circle-rule4'] + 4, 'rules note: circle drawing'), (200, 'rules note at rest (B04)'),
-          (FE['punch-rule4'], 'B05 snap punch-in 122% on rule 4'), (290, 'B05 punched, label/tally off'),
-          (f0('S05'), 'name tag pops (bounce)'), (f0('S05') + 4, 'name tag bounce'), (f0('S05') + 30, 'name tag follows head'),
-          (f0('S05') + 52, 'name tag (Brody in the coats)'), (FE['ka-ching'] + 3, "corner pop NOPE."),
-          (FE['clock-tick'] - 1, 'clock flip (squash)'), (FE['clock-tick'] + 2, 'clock 3:02 AM red'),
-          (FE['knock-4'] + 3, 'KNOCK. knock-4'), (FE['knock-5'] - 2, 'blank gap before knock-5'), (FE['knock-5'] + 3, 'KNOCK. knock-5'), (FE['knock-6'] + 3, 'KNOCK. knock-6 (bigger)'),
-          (FE['beep'] + 3, 'corner pop BRODY NO.'), (FE['stamp'], 'stamp slam 170%'), (FE['stamp'] + 4, 'stamp + frame shake'),
-          (FE['stamp'] + 12, 'stamp at rest'), (FE['stamp'] + 22, 'stamp flying to tally'), (FE['stamp'] + 27, 'tally ticks to 2'),
-          (FE['punch-nuggets'], 'punch-nuggets 122%'), (FE['punch-blanket'], 'punch-blanket crop'),
-          (FE['slam'] + 2, 'slam shake'), (f0('S13') + 6, 'call UI: favorites (S13), clock 3:04'), (FE['tap-1'], 'tap-1 (MOM pressed)'),
-          (FE['tap-1'] + 4, 'call UI: contact card'), (FE['tap-2'], 'tap-2 (CALL pressed)'), (FE['tap-2'] + 4, 'call UI: calling...'),
-          (FE['ring-1'] + 3, 'RING. ring-1 (S14a mini UI)'), (FE['ring-2'] + 3, 'RING. ring-2'),
-          (FE['pickup'] + 12, 'B23 doubles; mini UI green (call)'), (f0('S16a') + 20, 'S16a call UI; label/tally off'),
-          (FE['dead-air'] + 3, 'dead-silence crush 25%'), (FE['knock-7'] + 3, 'knock counter + KNOCK. knock-7'),
-          (FE['knock-8'] + 3, 'KNOCK. knock-8'), (FE['knock-9'], 'knock-9: biggest KNOCK. + 24 px shake'),
-          (FE['knock-9'] + 5, 'knock-9 held to B25 end'), (f0('S14c') + 10, 'S14c mini call UI'),
-          (f0('S16b') + 20, 'S16b call UI; label/tally off'), (f0('FREEZE') - 1, 'last S16b frame (MOM 0:11)'),
-          (f0('FREEZE'), 'freeze: red flash'), (f0('FREEZE') + 3, 'freeze: tint + punch'),
-          (f0('FREEZE') + 10, 'end card settling'), (round(53.08 * FPS) + 4, 'CTA: darkened + blurred under the card'),
-          (1716, 'last frame')]
-    keys = [(round((s['start'] + (min(s['end'], tl['duration']) - s['start']) / 2) * FPS), s['id']) for s in tl['segments']]
-    want = sorted(({f for f, *_ in cap_items} if 'caption' in a.only else set()) | ({f for f, _ in ov} if 'overlay' in a.only else set())
-                  | ({f for f, _ in keys} if 'keyframes' in a.only else set()))
-    n_frames = round(tl['duration'] * FPS - 0.5)  # 1717: the picture's frame count (57.25 s is not a whole number of frames)
-    times = [(min(round(float(t) * FPS), n_frames - 1), float(t)) for t in a.times.split(',') if t.strip()] if 'times' in a.only else []
-    want = sorted(set(want) | {f for f, _ in times})
-    fr = grab(pic, want)
-    if 'caption' in a.only:
-        sheet([(fr[f], f'{x}\n{y}') for f, x, y in cap_items], final / 'caption-check-sheet.jpg', 10, 216,
-              f'Part 2 caption check: each chunk at pop + 3 (label: frames, length, pop vs word); red = caption band y 1150-1270, magenta = safe zone ({len(cap_items)} pops){src_note}')
-    if 'overlay' in a.only:
-        sheet([(fr[f], f'f{f} {f / FPS:.2f} s\n{lab}') for f, lab in ov], final / 'overlay-check-sheet.jpg', 10, 216,
-              f'Part 2 overlay check: each overlay at its key frames; red = caption band y 1150-1270, magenta = safe zone x 80-920, y 160-1420{src_note}')
-    if 'keyframes' in a.only:
-        sheet([(fr[f], f'{sid}  f{f}  {f / FPS:.2f} s\n' + '+'.join(next(s for s in tl['segments'] if s['id'] == sid)['beats'])) for f, sid in keys],
-              final / 'final-keyframes.jpg', 7, 300, f'Part 2 finished picture: the middle frame of each segment (local 3D renders + edit overlays){src_note}',
-              with_guides=False)
-    if times:
-        def where(f):  # the segment this frame belongs to (clip segments by frame0/frames, else the freeze)
-            sg = next((x for x in tl['segments'] if 'frames' in x and x['frame0'] <= f < x['frame0'] + x['frames']),
-                      next(x for x in tl['segments'] if x.get('frozen')))
-            return f"{sg['id']} {'+'.join(sg['beats'])}"
-        sheet([(fr[f], f'{t:.2f} s  f{f}\n{where(f)}') for f, t in times], EP / a.times_out, 5, 360,
-              f'Part 2 rough cut: frames at the review times{src_note}', with_guides=False)
+        name = re.sub(r' \[\d+\]$', '', b['name'])
+        runs.setdefault(name, set()).update(range(b['frames'][0], b['frames'][-1] + 1))
+    on = {}
+    for name, fr in runs.items():
+        for f in sorted(fr):
+            if f - 1 not in fr:
+                on.setdefault(f, []).append(name)
+    out = [(f + 3, f"on f{f}: {', '.join(names)}") for f, names in sorted(on.items())]
+    for t in ov['texts']:
+        if t['element'] == 'tally' and 'BROKEN: 2' in t['text']:
+            out.append((t['frames'][0] + 3, f"tally -> 2 (f{t['frames'][0]})"))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--src', default=EXPORT, help='video to read the frames from (relative to the episode folder)')
+    a = ap.parse_args(argv)
+    src = EP / a.src
+    note = 'frames read back from the exported MP4' if a.src == EXPORT else f'frames read from {a.src}'
+    tl = json.loads((EP / 'edit' / 'timeline.json').read_text())
+    ov = json.loads((EP / 'edit' / 'overlays.json').read_text())
+    caps = json.loads((EP / 'edit' / 'captions.json').read_text())['captions']
+    beats = json.loads((EP / 'beats.json').read_text())['beats']
+    man = json.loads((EP / 'audio' / 'lines' / 'manifest.json').read_text())
+    N = tl['frames']
+
+    # 1. rough-cut check frames: cuts, sync events, overlay changes (merged per frame)
+    what = {}
+    for c in tl['cuts']:
+        what.setdefault(c['frame'], []).append(f"CUT {c['from']}->{c['to']}")
+    for e in tl['events']:
+        what.setdefault(e['frame'], []).append(e['id'] + (' (edit)' if e['edit_only'] else ''))
+    for f, txt in overlay_changes(ov):
+        what.setdefault(min(f, N - 1), []).append(txt)
+    what.setdefault(N - 1, []).append('last frame (loops to f0)')
+    rc_frames = sorted(what)
+
+    # 2. one key frame per beat
+    keys = []
+    EV = {e['id']: e for e in tl['events']}
+    for b in beats:
+        bc = [c for c in caps if c['beat'] == b['id']]
+        if b['id'] in KEY_OVERRIDE:
+            ev, off, why = KEY_OVERRIDE[b['id']]
+            f, rule = EV[ev]['frame'] + off, f'{ev} +{off}'
+        elif any(c['kind'] == 'sound' for c in bc):
+            c = [c for c in bc if c['kind'] == 'sound'][-1]
+            f, rule = c['first_frame'] + 3, f"sound caption {c['text']} +3"
+        else:
+            col = [c for c in bc if c['kind'] == 'spoken' and any(x != '#FFFFFF' for x in c['colours'])]
+            c = (col or [c for c in bc if c['kind'] == 'spoken'])[-1]
+            f, rule = c['first_frame'] + 3, f"'{c['text']}' +3"
+        line = ' '.join(m['text'] for m in man if m['beat'] == b['id']) or '(no line)'
+        keys.append((b['id'], f, rule, line))
+
+    fr = grab(src, set(rc_frames) | {f for _, f, _, _ in keys})
+    items = []
+    for f in rc_frames:
+        seg, beat = where(tl, beats, f)
+        items.append((fr[f], [f'f{f}  {f / FPS:.2f} s  {beat}  {seg}', '; '.join(what[f])]))
+    n_ev = len(tl['events'])
+    sheet(items, EP / 'final' / 'rough-cut-check-frames.jpg', 10, 216,
+          f"Part 2 rough cut: every cut, sync event and overlay change ({len(items)} frames)",
+          f"{len(tl['cuts'])} cuts (first frame of the new shot), {n_ev} timeline events on their frames, overlays on their "
+          f"4th frame. {note}: local three.js render + local edit, not AI.", n_lines=4)
+    kitems = []
+    for bid, f, rule, line in keys:
+        seg, _ = where(tl, beats, f)
+        kitems.append((fr[f], [f'{bid}  f{f}  {f / FPS:.2f} s  {seg}', line]))
+    sheet(kitems, EP / 'final' / 'final-keyframes.jpg', 5, 360,
+          'Part 2 "Your Own Voice": one key frame per beat (B01-B20)',
+          f'{note}: local three.js render + local edit, not AI. Label: beat, frame, time, shot; then its line.', n_lines=3, fs=18)
+    (EP / 'render' / 'export').mkdir(parents=True, exist_ok=True)
+    (EP / 'render' / 'export' / 'sheets.json').write_text(json.dumps(
+        {'rough_cut_frames': {str(f): what[f] for f in rc_frames},
+         'keyframes': [{'beat': b, 'frame': f, 'rule': r, 'override': KEY_OVERRIDE.get(b, (None, None, None))[2]} for b, f, r, _ in keys]},
+        indent=1))
+    return 0
 
 
 if __name__ == '__main__':
