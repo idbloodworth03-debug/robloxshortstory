@@ -370,8 +370,32 @@ function sneakerDetail(s) {
   const sole = rbox(0.54, 0.1, 1.15, plastic(0xe9e7e1, { roughness: 0.6 }), 0.045); sole.position.set(0, -0.14, 0.0); s.add(sole);
   const collar = rbox(0.32, 0.03, 0.34, plastic(0x050505, { roughness: 0.9 }), 0.012); collar.position.set(0, 0.168, -0.3); s.add(collar);
   const heel = rbox(0.5, 0.08, 0.06, plastic(0x2b2b2b), 0.025); heel.position.set(0, 0.17, -0.5); s.add(heel);
-  for (const z of [0.0, 0.13, 0.26]) { const l = rbox(0.28, 0.025, 0.045, plastic(0xd8d6d0, { roughness: 0.7 }), 0.01); l.position.set(0, 0.176, z); s.add(l); }
+  // (creator pass: the three pale lace bars read as keyboard keys under the phone, the whole prop as a laptop; dropped)
   return s;
+}
+
+// Creator pass (S10 read as an open laptop): the propped phone's lit screen gets a plain phone lock screen as its
+// emissive map, so it reads as a PHONE even foreshortened: rounded screen corners, the black camera pill at the top, a
+// cold blue wallpaper, two soft blank 'widget' blocks (no numerals, no text: the edit's '1%' battery sits on the
+// screen's middle) and a dock of four rounded app squares at the bottom. No logos, no brand shapes.
+let _lockTex = null;
+export function lockScreenTexture() {
+  if (_lockTex) return _lockTex;
+  _lockTex = canvasTexture(440, 860, (g, w, h) => {
+    const rr = (x, y, ww, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + ww, y, x + ww, y + hh, r); g.arcTo(x + ww, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + ww, y, r); g.closePath(); };
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const grd = g.createLinearGradient(0, 0, w * 0.4, h);
+    grd.addColorStop(0, '#8fb0ef'); grd.addColorStop(0.55, '#5d7fcc'); grd.addColorStop(1, '#33508f');
+    rr(0, 0, w, h, 46); g.fillStyle = grd; g.fill();
+    rr(w / 2 - 62, 20, 124, 34, 17); g.fillStyle = '#000'; g.fill();          // the camera pill
+    rr(w / 2 - 120, 120, 240, 70, 20); g.fillStyle = 'rgba(255,255,255,0.78)'; g.fill(); // a blank clock block
+    rr(w / 2 - 80, 205, 160, 18, 9); g.fillStyle = 'rgba(255,255,255,0.45)'; g.fill();
+    rr(28, h - 128, w - 56, 98, 30); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fill(); // the dock
+    const cols = ['#f2f2f2', '#9be3a8', '#ffd38a', '#a9c8ff'];
+    for (let i = 0; i < 4; i++) { rr(50 + i * 92, h - 112, 66, 66, 18); g.fillStyle = cols[i]; g.fill(); }
+    rr(w / 2 - 60, h - 20, 120, 8, 4); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(); // the home bar
+  });
+  return _lockTex;
 }
 
 // Milo's phone stood on its bottom edge with its back (LED, phone -z) toward `target`; the screen faces down toward
@@ -405,7 +429,8 @@ export function proppedPhonePose(base = PHONE_PROP.base, target = PHONE_PROP.tar
 export function proppedPhoneRig(scene, { base = PHONE_PROP.base, target = PHONE_PROP.target, intensity = 30, angle = 0.22, penumbra = 0.55, decay = 1.2,
   screen = 0.9, glow = 1, cone = true, coneOpts = {}, spill = 0.22, mapSize = 2048, bounce = 2.2 } = {}) {
   const pose = proppedPhonePose(base, target);
-  const phone = blankPhone({ glow: 0xbcd6ff, intensity: screen }); phone.name = 'PHONE_PROPPED';
+  const phone = blankPhone({ glow: 0xffffff, intensity: screen }); phone.name = 'PHONE_PROPPED';
+  { const m = phone.userData.screen.material; m.emissiveMap = lockScreenTexture(); m.needsUpdate = true; } // creator pass: a phone, not a laptop
   phone.position.copy(pose.position); phone.quaternion.copy(pose.quaternion); scene.add(phone); phone.updateMatrixWorld(true);
   const flash = flashlightRig(scene, phone, { target, intensity, angle, penumbra, decay, spill, cone, coneOpts: { radius: 0.3, strength: 0.07, length: 1.2, ...coneOpts }, mapSize });
   const sg = phoneGlow(phone, { color: 0x9fc4ff, rect: 1.4 * glow, point: 0.6 * glow, dist: 2.2, offset: 0.2 });

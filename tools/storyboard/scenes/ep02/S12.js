@@ -51,7 +51,7 @@ const SHIFT = 0.17;
 const TURN = 0.42;
 const KNOB_S = 1.8, PEEP_S = 1.4;          // B5 cheat
 const STANCE = { bx: -1.4, bz: 2.0, yaw: -0.15 }; // Brody's start spot (from the knob; reachTo then walks him onto the grip) and yaw
-const GRIP = V(-0.6, 0.1, 0.12), TWIST = 0.35;  // the hand on the knob's hinge side (the brass shows on its latch side); the arm rolled so the band shows its side
+const GRIP = V(-0.6, 0.1, 0.12), TWIST = -0.6;  // the hand on the knob's hinge side (the brass shows on its latch side); the arm rolled so the pale forearm and the band's side face the lens (creator-pass fix: at 0.35 the end-on forearm read as a black box)
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: "close on Milo's bedroom door from Brody's side, latch side: his wristband hand closes on the knob under the new peephole (locked off; the freeze)" };
 
 export default async function ({ W, H, params, renderer }) {
@@ -102,7 +102,7 @@ export default async function ({ W, H, params, renderer }) {
   // in the dark ambient it would otherwise read as dark red-brown, and the band IS the freeze's identity tell
   r.armR.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0xff6a13) {
     o.material = o.material.clone(); o.material.emissive.setHex(0xff6a10); o.material.emissiveIntensity = params.band ?? 0.12; } });
-  const kick = new THREE.SpotLight(0x8aa8e8, params.kick ?? 0, 0, params.kickA ?? 0.14, 1.0, 2);
+  const kick = new THREE.SpotLight(0x8aa8e8, params.kick ?? 25, 0, params.kickA ?? 0.14, 1.0, 2);
   kick.position.copy(params.kickFrom ? V(...params.kickFrom) : handW.clone().add(V(4.0, 3.0, 3.0))); kick.target.position.copy(handW); scene.add(kick, kick.target);
   dl.finish();
   const brassEnv = softBrassEnv(renderer, { panel: 1.0 });

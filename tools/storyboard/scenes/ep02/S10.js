@@ -9,7 +9,8 @@
 // the LED a cold shaft (beamK 0.14) rises across the frame into the lit closet; in the upper third, small, the brass
 // peephole in the beam's pool on the closet's back wall, between the two coats (~(634, 204)). (The phone leans ~44
 // degrees back to aim at the peephole 6 units up, so from the only side the peephole can be seen, along the beam,
-// its screen is foreshortened: it reads as a glowing slab over the sneaker rather than a tall portrait phone.)
+// its screen is foreshortened. Creator pass: the lens is dropped to 0.35 so the screen faces it more, and the screen
+// carries a plain lock screen (lockScreenTexture: rounded corners, camera pill, dock), so it reads as a phone, not a laptop.)
 // START (S10.png, B14 t 0): the phone on: screen, LED, shaft and pool lit.
 // END (S10-end.png, B14 t 0.35, just after it dies at 0.3): the same frame in the 'dark' ambient: the LED, the shaft
 //   and the pool go out together with the screen (one cut: setOn 0); only dim shapes remain. (The edit hard-cuts to
@@ -27,7 +28,7 @@ import * as THREE from 'three';
 import { setupState, proppedPhoneRig, PEEPHOLE_CLOSET } from '../../lib/ep02v2-set.js';
 import { setV2, propLook, propMotes, darkLook, miloOnFloor, matteFace, shotBake, pixels, V } from '../../lib/ep02v2-s0813.js';
 
-const CAM = V(-2.6, 0.85, -7.75), LOOK = V(2.32, 0.55, -8.6), FOV = 86;
+const CAM = V(-2.6, 0.35, -7.75), LOOK = V(2.32, 0.9, -8.6), FOV = 86; // creator pass: lens dropped 0.85 -> 0.35 so the screen faces it more (it read as a laptop)
 const BEAM_K = 0.14;                         // the shaft's density (S08's beamK was 0.05: too faint to read as the link)
 export const CAMERA = { pos: [CAM.x, CAM.y, CAM.z], target: [LOOK.x, LOOK.y, LOOK.z], fov: FOV, label: "low behind Milo's propped phone: its beam rising across the hall into the lit closet, the brass peephole in its pool; it all dies at 0.3 s" };
 
