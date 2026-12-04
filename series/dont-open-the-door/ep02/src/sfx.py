@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Part 2's own sound effects, synthesized locally (numpy + the shared DSP in tools/animatic/sound_design.py; no samples,
-nothing downloaded, nothing copyrighted). src/sound.py places them.
+"""Part 2 (story v2, "Your Own Voice"): the episode's own sound effects, synthesized locally (numpy + the shared DSP in
+tools/animatic/sound_design.py; no samples, nothing downloaded, nothing copyrighted). src/sound.py places them.
 
 Same physics as the shared library: struck things are modal (a contact of some hardness exciting damped modes), creaks
-and scrapes are stick-slip friction, cloth and paper are band-limited crackle and shaped noise. Everything a viewer
-hears THROUGH Mom's phone (the ringback, the pickup, the knocks at her door, her breath, her sheets, her slippers) goes
-through phone(): a tiny-speaker band (about 300-3400 Hz, 24 dB/oct each side, two small cone resonances) with a little
-tanh distortion, and is panned slightly off-centre with pan_bal() (the phone sits between the boys, just right of
-centre in S14). Every function is deterministic: its randomness comes from sound_design.seeded(<name>).
+and squeaks are stick-slip friction, paper is band-limited crackle and swept noise, whooshes are shaped noise. Every
+function is deterministic: its randomness comes from sound_design.seeded(<name>), so every build is identical.
+
+What Part 1 already made is reused from sound_design, not rebuilt here: the signature knock (door_knock with the
+'signature-knock-0/1/2' seeds: the series' sound logo), the brass tick (brass_tick), the womp (womp) and the stamp's
+desk and paper (stamp_thud below re-uses Part 1's stamp seed, without its sub).
 """
 import sys
 from pathlib import Path
@@ -19,51 +20,17 @@ ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / 'tools' / 'animatic'))
 import sound_design as sd  # noqa: E402
 from sound_design import (SR, n_, t_, undb, seeded, minphase, lp, hp, bp, bump, chain, env_ad, smoothstep, smooth_rand,  # noqa: E402
-                          lay, norm, modal, dense_modes, click, crackle, shaped_noise, friction, sub_thump, additive, saturate)
-
-PHONE_PAN = 0.15  # the phone between the boys, a little right of centre (S14: the screen at x ~655 of 1080)
+                          lay, norm, modal, click, crackle, shaped_noise, friction, sub_thump, additive)
 
 
-# ============================================================================ the phone
-def phone_band():
-    return chain(hp(300, 4), lp(3400, 4), bump(1000, 1.4, 3.0), bump(2500, 2.0, 2.0))
+def raised(t, dur):
+    """A raised-cosine ramp 0 -> 1 over `dur` seconds (no corner, so no click)."""
+    return 0.5 - 0.5 * np.cos(np.pi * np.clip(t / dur, 0, 1))
 
 
-def phone(x, drive=1.8, tail=0.0):
-    """Through Mom's phone and out of Milo's tiny speaker: band-limited, a little distorted (tanh on the peak-normalised
-    signal), then back inside the speaker's band (the clipping's harmonics would otherwise reach past it)."""
-    y = minphase(x, phone_band(), tail)
-    if drive:
-        y = np.tanh(drive * norm(y)) / np.tanh(drive)
-        y = minphase(y, chain(hp(260, 2), lp(3800, 2)))
-    return y
-
-
-def phone_overload(x, seed, out_drive=0.0):
-    """The late knock overloads the tiny speaker: the cone bottoms out (hard, asymmetric clipping: even harmonics, the
-    buzz of a rattling speaker) and crackles while the signal is loud (bursts of band-limited crackle that follow the
-    envelope and stop with it), all inside the speaker's band. out_drive > 0: the speaker's own amplifier clips too
-    (a soft tanh after the band, then back inside the band): a denser, flatter buzz while the knock is loud, so more of
-    its energy fits under the same peak (what a phone plays loud), and the same decay shape after it."""
-    rng = seeded(seed)
-    y = norm(minphase(x, phone_band()))
-    env = sd.box_smooth(np.abs(y), n_(0.002))
-    env = env / (env.max() + 1e-12)
-    z = np.where(y > 0, np.tanh(7.0 * y), np.tanh(10.0 * y) * 0.82)
-    z = z - sd.box_smooth(z, n_(0.004))  # (the asymmetric clip's DC wander out)
-    rate = 9000 * np.clip((env - 0.12) / 0.5, 0, 1)
-    cr = crackle(len(y) / SR, rng, rate, (700, 3600), sigma=0.8)[:len(y)]
-    cr = norm(cr) * np.clip(env * 1.6, 0, 1)
-    band = chain(hp(280, 4), lp(3600, 4), bump(1100, 1.5, 3))
-    out = minphase(norm(z) + 0.55 * cr, band)
-    if out_drive:
-        out = minphase(np.tanh(out_drive * norm(out)) / np.tanh(out_drive), band)
-    return norm(out)
-
-
-def pan_bal(x, p=PHONE_PAN):
+def pan_bal(x, p):
     """Stereo placement that never boosts: the far side is turned down (constant-power ratio), the near side stays at
-    unity, so a cue's peak (and the voice stem's) is never raised by its pan."""
+    unity, so a cue's peak is never raised by its pan (sound_design.stereo boosts the near side by up to 3 dB)."""
     th = (p + 1) * np.pi / 4
     g = np.array([np.cos(th), np.sin(th)])
     g = g / g.max()
@@ -71,91 +38,7 @@ def pan_bal(x, p=PHONE_PAN):
     return x[:, None] * g[None, :]
 
 
-def line_hiss(dur, rng, db=-40.0):
-    """A faint phone-line hiss under a phone sound (relative to a unit-peak sound)."""
-    h = minphase(rng.standard_normal(n_(dur)), sd.bp(300, 3400, 2))
-    return h / (np.sqrt(np.mean(h ** 2)) + 1e-12) * sd.undb(db)
-
-
-def ringback(seed):
-    """One ring of an ORIGINAL ringback tone, 'brr-brr': two 0.19 s bursts 0.06 s apart, each a two-tone chord
-    (415 + 466 Hz, no national standard's pair) trilled at 25 Hz (the 'brr'), with 5 ms raised-cosine edges; then through
-    the phone."""
-    rng = seeded(seed)
-    on, off = 0.19, 0.06
-    dur = 2 * on + off
-    n = n_(dur)
-    t = t_(n)
-    gate = np.zeros(n)
-    for a in (0.0, on + off):
-        g = np.clip((t - a) / 0.005, 0, 1) * np.clip((a + on - t) / 0.005, 0, 1)
-        gate = np.maximum(gate, 0.5 - 0.5 * np.cos(np.pi * g))
-    ph = rng.uniform(0, 2 * np.pi)
-    x = (np.sin(2 * np.pi * 415 * t) + 0.85 * np.sin(2 * np.pi * 466 * t + ph)) * (0.72 + 0.28 * np.sin(2 * np.pi * 25 * t))
-    y = phone(x * gate, drive=1.4)
-    return norm(y + line_hiss(dur, rng, -42) * gate)
-
-
-def pickup_click(seed='pickup'):
-    """The call connecting, heard on the speaker: a small switching click and the line opening (a 40 ms hiss swell)."""
-    rng = seeded(seed)
-    clk = modal([(1450, .004, 1.0), (2300, .003, .8), (3100, .002, .5), (900, .006, .4)], 0.05, tau=1.2e-4, rng=rng)
-    m = n_(0.09)
-    tt = t_(m)
-    line = rng.standard_normal(m) * np.clip(tt / 0.04, 0, 1) * np.exp(-np.maximum(tt - 0.04, 0) / 0.02)
-    return norm(phone(lay((0, norm(clk), 1.0), (0.002, norm(minphase(line, bp(400, 3400))), 0.18)), drive=1.5))
-
-
-def phone_knock(knock, seed, drive=2.6):
-    """A signature knock heard through the phone (Mom's door, miles away): band-limited, a little distorted, a faint
-    line hiss under it while it rings."""
-    rng = seeded(seed)
-    y = phone(knock, drive=drive)
-    env = np.exp(-t_(len(y)) / 0.15)
-    return norm(y + line_hiss(len(y) / SR, rng, -36) * env)
-
-
-def sleepy_breath(seed='mom-breath', dur=0.26):
-    """A sleepy breath out ('hhh'), heard through the phone: unvoiced noise through breathy vowel formants, soft attack."""
-    rng = seeded(seed)
-    n = n_(dur)
-    t = t_(n)
-    x = minphase(rng.standard_normal(n), chain(bump(620, 3, 9), bump(1180, 3, 7), bump(2450, 4, 5), hp(250, 2), lp(5000, 2)))
-    a = smoothstep(t / 0.07) * (1 - smoothstep((t - (dur - 0.12)) / 0.12)) * (0.9 + 0.1 * smooth_rand(n, 15, rng))
-    return norm(phone(x * a, drive=1.3))
-
-
-def bedsheet_rustle(seed='mom-sheets', dur=0.3):
-    """Bedsheets as she sits up, through the phone: soft cloth crackle in two movements plus a cotton swish."""
-    rng = seeded(seed)
-    n = n_(dur)
-    t = t_(n)
-    c = np.exp(-((t - 0.07) / 0.05) ** 2) + 0.7 * np.exp(-((t - 0.19) / 0.06) ** 2)
-    x = norm(crackle(dur, rng, 60 + 900 * c, (900, 6000), sigma=0.7)) + 0.6 * norm(minphase(rng.standard_normal(n), bp(500, 3000))) * c
-    x *= np.minimum(1, t / 0.01) * np.clip((dur - t) / 0.03, 0, 1)
-    return norm(phone(x, drive=1.3))
-
-
-def slippers(seed='mom-slippers', steps=4, period=0.165):
-    """Mom's slippers shuffling away from the phone, through it: each step a felt sole scuffing the floor (noise with a
-    15 ms rise and an 80 ms drag) and a soft pat, each quieter and darker than the last (she walks away)."""
-    rng = seeded(seed)
-    parts = []
-    t = 0.0
-    for i in range(steps):
-        m = n_(0.16)
-        tt = t_(m)
-        scuff = minphase(rng.standard_normal(m), chain(bp(450, 3200, 2), bump(1300, 1.5, 3))) * \
-            np.clip(tt / 0.012, 0, 1) * np.exp(-np.maximum(tt - 0.012, 0) / rng.uniform(0.05, 0.08))
-        pat = modal([(160, .03, 1.0), (240, .025, .8), (380, .018, .5), (560, .012, .3)], 0.12, tau=4e-3, rng=rng, jitter=(.05, .1, 1))
-        step = lay((0, norm(scuff), 1.0), (rng.uniform(0.0, 0.01), norm(pat), 0.45))
-        step = minphase(step, lp(3200 - 500 * i, 2))  # further away: darker
-        parts.append((t, norm(step), sd.undb(-4.5 * i + rng.normal(0, 0.8))))
-        t += period * rng.uniform(0.9, 1.1)
-    return norm(phone(lay(*parts), drive=1.2))
-
-
-# ============================================================================ the closet, the coats, the hangers
+# ============================================================================ B03: the closet opens
 def hanger_hit(rng):
     """One thin steel wire hanger tapping the rod (or another hanger): a few inharmonic, quickly-decaying high modes."""
     f0 = rng.uniform(1250, 2300)
@@ -163,14 +46,14 @@ def hanger_hit(rng):
     return norm(modal(modes, 0.25, tau=1.5e-4, rng=rng, jitter=(.02, .1, 1)))
 
 
-def hanger_rattle(seed, amount=1.0, dur=0.5, first=(0.004, 0.02)):
-    """Wire hangers jangling on the closet rod after a jolt: 3-5 hangers, each clinking a few times as it swings and
-    settles (each clink weaker, irregular periods)."""
+def hanger_rattle(seed, amount=1.0, dur=0.5, first=(0.004, 0.03), lead=True):
+    """Wire hangers clinking on the closet rod as the air moves: 3-5 hangers, each clinking a few times as it swings and
+    settles (each clink weaker, irregular periods). lead=True: one clink exactly at 0 (the cue's sync point)."""
     rng = seeded(seed)
-    parts = []
+    parts = [(0.0, hanger_hit(rng), 0.5 * amount)] if lead else []
     for _ in range(int(round(3 + 2 * amount))):
         t = rng.uniform(*first)
-        a = rng.uniform(0.5, 1.0) * amount
+        a = rng.uniform(0.4, 0.9) * amount
         period = rng.uniform(0.035, 0.075)
         while a > 0.05 and t < dur:
             parts.append((t, hanger_hit(rng), 0.5 * a))
@@ -179,45 +62,9 @@ def hanger_rattle(seed, amount=1.0, dur=0.5, first=(0.004, 0.02)):
     return minphase(lay(*parts), chain(hp(700, 2), lp(10000, 2)))
 
 
-def coat_pat(seed):
-    """Brody's hand patting down a padded coat: the puffer's nylon shell (a short bright swish), the padding (a soft
-    'pff' of air and cloth), a small low thump; then the coat's wire hanger clacks on the rod (10-30 ms later)."""
-    rng = seeded(seed)
-    m = n_(0.12)
-    tt = t_(m)
-    pff = minphase(rng.standard_normal(m) * env_ad(m, 0.003, rng.uniform(0.018, 0.028)), chain(bp(180, 2200, 2), bump(420, 1, 4)))
-    thump = np.sin(2 * np.pi * rng.uniform(105, 125) * tt) * np.exp(-tt / 0.03) * (0.5 - 0.5 * np.cos(np.pi * np.clip(tt / 0.007, 0, 1)))
-    shell = minphase(rng.standard_normal(m) * env_ad(m, 0.0015, 0.010), bp(2500, 8000))
-    clack = hanger_hit(rng)
-    return lay((0, norm(pff), 1.0), (0, thump, 0.45), (0.0005, norm(shell), 0.45), (rng.uniform(0.010, 0.030), clack, rng.uniform(0.35, 0.5)))
-
-
-def pocket_rustle(seed='pocket'):
-    """A hand diving into a wool coat's pocket: lining crackle in two surges and a low cloth rub."""
-    rng = seeded(seed)
-    dur = 0.38
-    n = n_(dur)
-    t = t_(n)
-    c = np.exp(-((t - 0.05) / 0.04) ** 2) + 0.65 * np.exp(-((t - 0.2) / 0.07) ** 2)
-    x = norm(crackle(dur, rng, 80 + 1400 * c, (1200, 7000), sigma=0.8)) + 0.4 * norm(minphase(rng.standard_normal(n), bp(250, 1500))) * c
-    x *= np.clip(t / 0.002, 0, 1) * np.clip((dur - t) / 0.04, 0, 1)
-    return x
-
-
-def coat_rustle(seed='coat-rustle', dur=0.5):
-    """Coats rustling as Brody leans into them, above the muffled voice's 1.3-1.5 kHz cut-off: cloth crackle and a nylon
-    swish (1.6-8 kHz), a swell and a settle."""
-    rng = seeded(seed)
-    n = n_(dur)
-    t = t_(n)
-    c = np.exp(-((t - 0.12) / 0.08) ** 2) + 0.6 * np.exp(-((t - 0.32) / 0.09) ** 2)
-    x = norm(crackle(dur, rng, 100 + 1200 * c, (1600, 8000), sigma=0.75)) + 0.5 * norm(minphase(rng.standard_normal(n), bp(1800, 7000))) * c
-    x *= np.clip(t / 0.003, 0, 1) * np.clip((dur - t) / 0.05, 0, 1)
-    return x
-
-
 def latch_click(seed='closet-latch'):
-    """The closet latch giving: the brass tongue snapping out of the strike plate (bright, short) and the leaf's knock."""
+    """The closet latch giving (Part 2's latch file, as v1 made it): the brass tongue snapping out of the strike plate
+    (bright, short) and the slatted leaf's knock."""
     rng = seeded(seed)
     tongue = [(1900, .010, 1.0), (3150, .007, .8), (4600, .005, .5), (6800, .003, .3)]
     return lay((0, norm(modal(tongue, 0.06, tau=1.5e-4, rng=rng, jitter=(.02, .1, 1))), 1.0),
@@ -226,7 +73,7 @@ def latch_click(seed='closet-latch'):
 
 
 def slat_chatter(rng, count=8, span=0.3, level=0.3, first=(0.0, 0.006)):
-    """Loose slats chattering in their frame (as in closet_knock: small wooden bars, modes 1 : 2.76 : 5.40)."""
+    """Loose slats chattering in their frame (small wooden bars, modes 1 : 2.76 : 5.40)."""
     parts = []
     for _ in range(count):
         fs = rng.uniform(650, 2300)
@@ -239,267 +86,223 @@ def slat_chatter(rng, count=8, span=0.3, level=0.3, first=(0.0, 0.006)):
     return lay(*parts)
 
 
-def door_swing(seed='closet-swing', dur=0.5):
-    """The slatted closet door swung wide: the leaf kicks off the frame (slats chatter, bright), then its hinges creak
-    (stick-slip through the hinge's modes, a squeal rising a little as it speeds up), easing out as it opens."""
+def closet_open(swing, seed='closet-swing'):
+    """B03 'latch': the latch gives (latch_click on the event), then a short hinge creak through the swing (`swing` s,
+    from the timeline: the latch to the cut where the coats sway). The leaf follows EASE.inOut, so the hinge's
+    stick-slip rate and level follow its speed (slow off the latch, fastest mid-swing, easing out); the loose slats
+    chatter a little as the leaf kicks off the frame."""
     rng = seeded(seed)
-    n = n_(dur)
+    n = n_(swing)
     t = t_(n)
-    rate = 24 + 40 * np.sin(np.pi * np.clip(t / dur, 0, 1)) + 6 * smooth_rand(n, 4, rng)
-    amp = smoothstep(t / 0.04) * (1 - smoothstep((t - (dur - 0.15)) / 0.15)) * (0.8 + 0.2 * smooth_rand(n, 6, rng))
+    speed = np.sin(np.pi * np.clip(t / swing, 0, 1))
+    rate = 14 + 46 * speed + 6 * smooth_rand(n, 4, rng)
+    amp = smoothstep(t / 0.05) * (0.25 + 0.75 * speed) * (1 - smoothstep((t - (swing - 0.12)) / 0.12)) * (0.8 + 0.2 * smooth_rand(n, 6, rng))
     hinge = [(520, .03, 1.0), (980, .022, .8), (1650, .015, .55), (2600, .01, .35), (3800, .007, .2)]
-    sq = 760 * (1 + 0.08 * t / dur + 0.02 * smooth_rand(n, 5, rng))
-    creak = friction(dur, rng, rate, amp, hinge, squeal=(sq, 0.12 * np.clip(smooth_rand(n, 2.5, rng) + 0.4, 0, 1)))
-    kick = slat_chatter(rng, count=9, span=0.25, level=1.0, first=(0.0, 0.004))
-    return lay((0, norm(kick), 1.0), (0.01, norm(creak), 0.55))
+    sq = 760 * (1 + 0.10 * speed + 0.02 * smooth_rand(n, 5, rng))
+    creak = friction(swing, rng, rate, amp, hinge, squeal=(sq, 0.12 * np.clip(smooth_rand(n, 2.5, rng) + 0.4, 0, 1)))
+    kick = slat_chatter(rng, count=7, span=0.22, level=1.0, first=(0.004, 0.012))
+    return lay((0, norm(latch_click()), 1.0), (0.004, norm(kick), 0.3), (0.02, norm(creak), 0.45))
 
 
-# ============================================================================ hits
-def soft_thock(modes, rng):
-    """Low-mids for a phone speaker from CLEAN damped sines with a 7 ms raised-cosine attack (VIDEO_RULES E2): no noise."""
-    m = n_(0.5)
-    tt = t_(m)
-    att = 0.5 - 0.5 * np.cos(np.pi * np.clip(tt / 0.007, 0, 1))
-    return norm(sum(a * np.exp(-tt / d) * np.sin(2 * np.pi * f * (1 + rng.normal(0, 0.01)) * tt) for f, d, a in modes) * att)
-
-
-def closet_slam(seed='closet-slam'):
-    """THE SLAM (B15): Milo's palms slapping flat on the slats of the shut closet door, the door banging in its frame.
-    Layers per VIDEO_RULES E2: two palm contacts (skin on wood, 0.9-6 kHz), the door's body modes, a low-mid thock of
-    clean damped sines (180-290 Hz, 7 ms raised-cosine attack: real energy above 200 Hz for phone speakers), slats and
-    the latch rattling in the frame, soft tanh saturation (drive 3.5) across all of these, then a separate sub thump."""
+# ============================================================================ B05 / B10: the rule strips
+def strip_slide(seed, dur=0.24):
+    """A torn paper strip sliding in over the shot: a quick paper 'fwip' (noise in a band climbing 1.4 -> 4.8 kHz, a
+    4 ms rise, then easing off), fibre crackle riding on it, and a small settle tick as it stops."""
     rng = seeded(seed)
-    body = modal(sd.CLOSET, 0.9, tau=1.4e-3, rng=rng, jitter=(0.01, 0.05, 0.5))
-    body = lay((0, body, 1.0), (0, modal(dense_modes(rng, 450, 6000, 30, 0.14), 0.2, tau=1.4e-3), 1.0))
-    palms = lay((0, norm(click(rng, 0.0045, (900, 6000))), 1.0), (rng.uniform(0.007, 0.013), norm(click(rng, 0.004, (900, 6000))), 0.8))
-    thock = soft_thock([(186, .11, 1.0), (231, .095, .9), (287, .075, .75)], rng)
-    latch = lay(*[(dt, norm(modal([(2800, .006, 1), (4400, .004, .7), (6100, .003, .4)], 0.04, tau=1.5e-4, rng=rng, jitter=(.05, .1, 1))), 0.25)
-                  for dt in np.sort(rng.uniform(0.004, 0.05, 4))])
-    slats = slat_chatter(rng, count=12, span=0.45, level=0.45)
-    mid = lay((0, norm(body), 1.0), (0, norm(palms), 1.05), (0, thock, 1.5), (0, norm(slats), 0.8), (0, norm(latch), 0.5))
-    return lay((0, saturate(mid, 3.5), 1.0), (0, sub_thump(62, 36, 0.12, 0.3, 1.2, drive=2.0, attack=0.004), 0.75))
+
+    def mag(tt, f):
+        fc = 1400 * (4800 / 1400) ** min(tt / dur, 1.0)
+        return np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc) / 0.8) ** 2)
+    x = shaped_noise(dur, rng, mag, size=1024, hop=128)
+    n = len(x)
+    t = t_(n)
+    env = raised(t, 0.004) * (0.45 + 0.55 * np.exp(-t / 0.06)) * np.clip((dur - t) / 0.04, 0, 1)
+    fib = crackle(dur, rng, 300 + 2200 * env, (1800, 9000), sigma=0.7)[:n] * env
+    tick = norm(click(rng, 0.002, (1200, 6000)))
+    return lay((0, norm(x) * env, 1.0), (0, norm(fib), 0.45), (dur - 0.035, tick, 0.25))
 
 
-def couch_scrape(dur=0.42, seed='couch-scrape'):
-    """The couch shoved the last inch: its wooden legs stick-slipping on the wooden floor (35-70 slips a second through
-    the floor's and the frame's modes, the leg's low squeal), the first slip the biggest (static friction breaking),
-    grit hiss riding on the slips, then an abrupt stop (it pins the door) with a small bump."""
+def marker_squeak(seed, dur=0.40):
+    """A felt-tip marker drawing one loop on paper (the red circle, Part 1's 0.4 s ease-out draw): the felt dragging (a
+    soft hiss, 3-9 kHz) and its squeak: stick-slip at a few hundred slips a second through the tip's small high modes,
+    with a squeal near 3.1 kHz that bends with the stroke's speed (fast at the start of the ease-out, slowing to the
+    end). High-passed at 1.8 kHz, so it sits over the narrator's strongest band."""
     rng = seeded(seed)
     n = n_(dur)
     t = t_(n)
-    rate = 58 + 14 * smooth_rand(n, 4, rng) - 18 * t / dur
-    amp = smoothstep(t / 0.01) * (1 - smoothstep((t - (dur - 0.035)) / 0.035)) * (0.8 + 0.2 * smooth_rand(n, 6, rng))
-    legs = [(88, .06, .8), (132, .05, 1.0), (205, .04, .9), (310, .03, .75), (470, .022, .55), (690, .016, .4), (1020, .011, .25),
-            (1500, .008, .14), (2300, .005, .08)]
-    x = friction(dur, rng, rate, amp, legs, squeal=(395 * (1 + 0.05 * smooth_rand(n, 3, rng)), 0.16), first_slip=1.4)
-    grit = minphase(rng.standard_normal(n), bp(1500, 6500)) * amp * (0.5 + 0.5 * np.abs(smooth_rand(n, 30, rng)))
-    stop = norm(modal(sd.FLOOR[1:6], 0.25, tau=3e-3, rng=rng, jitter=(.03, .1, 1)))
-    return lay((0, norm(x), 1.0), (0, norm(grit), 0.12), (dur - 0.03, stop, 0.4))
+    speed = np.exp(-t / (0.45 * dur)) * (0.85 + 0.15 * np.abs(np.sin(2 * np.pi * t / dur * 2)))  # ease-out, a wobble per turn
+    rate = 160 + 260 * speed
+    amp = raised(t, 0.010) * (1 - smoothstep((t - (dur - 0.07)) / 0.07)) * (0.7 + 0.3 * smooth_rand(n, 8, rng)) * (0.5 + 0.5 * speed)
+    tip = [(2900, .004, 1.0), (4300, .003, .7), (6100, .002, .45), (8200, .0015, .25)]
+    sq = 3100 * (1 + 0.10 * (speed - 0.6) + 0.02 * smooth_rand(n, 7, rng))
+    x = friction(dur, rng, rate, amp, tip, squeal=(sq, 0.5 * np.clip(smooth_rand(n, 3, rng) + 0.6, 0, 1)))
+    hiss = minphase(rng.standard_normal(n), bp(3000, 9000, 2)) * amp
+    return minphase(lay((0, norm(x), 1.0), (0, norm(hiss), 0.3)), hp(1800, 2))
 
 
-def blanket_pat(seed):
-    """A soft pat on the throw blanket over the couch back: padded and low (a 'pff' under 900 Hz) with a little fabric."""
+# ============================================================================ B08 / B11 / B12 / B13
+def comic_boop(dur=0.22, seed='comic-boop'):
+    """The friend-gag 'boop' (B08, just after 'wall?'): a small round tone (C5 with a little 2nd and 3rd harmonic) that
+    plinks on (4 ms raised cosine) and dips a fourth as it dies ('boo-p'), over in `dur`."""
     rng = seeded(seed)
-    m = n_(0.14)
-    tt = t_(m)
-    pff = minphase(rng.standard_normal(m) * env_ad(m, 0.004, rng.uniform(0.03, 0.045)), chain(bp(110, 900, 2), bump(240, 1, 5)))
-    thump = np.sin(2 * np.pi * rng.uniform(95, 115) * tt) * np.exp(-tt / 0.04) * (0.5 - 0.5 * np.cos(np.pi * np.clip(tt / 0.007, 0, 1)))
-    fab = minphase(rng.standard_normal(m) * env_ad(m, 0.002, 0.015), bp(2000, 6000))
-    return lay((0, norm(pff), 1.0), (0, thump, 0.6), (0, norm(fab), 0.18))
-
-
-def heartbeat_phone(rng, gap, body_db=0.0):
-    """One 'lub-dub' (sound_design.heartbeat: the chest thumps and its clean 190-290 Hz thud), plus a body 'thock' a phone
-    speaker plays: clean damped sines at 300-430 Hz (lub) and 330-470 Hz (dub) with a 7 ms raised-cosine attack, no
-    noise and no clipping (VIDEO_RULES E2; production/NEW_STORY_PROMPT.md lists heartbeats among the sounds that need
-    real energy above about 200 Hz). body_db sets the body against the chest layers (0 dB: the body peaks as high as
-    them)."""
-    x = sd.heartbeat(rng, gap)
-
-    def soft(modes, dur):
-        m = n_(dur)
-        tt = t_(m)
-        att = 0.5 - 0.5 * np.cos(np.pi * np.clip(tt / 0.007, 0, 1))
-        return norm(sum(a * np.exp(-tt / d) * np.sin(2 * np.pi * f * tt + 0.7 * i) for i, (f, d, a) in enumerate(modes)) * att)
-    body = lay((0, soft([(305, .040, 1.0), (365, .030, .6), (430, .022, .35)], 0.3), 1.0),
-               (gap, soft([(335, .032, 1.0), (400, .024, .55), (470, .017, .3)], 0.25), 0.75))
-    return lay((0, x / np.abs(x).max(), 1.0), (0, body, undb(body_db)))
-
-
-def fridge_hum_phone(dur, upper_db=-8.0):
-    """Part 1's fridge (sound_design.fridge_hum: the 60 Hz family, 120 Hz strongest, the buzz, the fan), plus what makes
-    an old compressor audible on a phone speaker: its upper hum harmonics, 300-600 Hz (5th-10th, the 6th strongest),
-    rattling a little with the 120 Hz buzz. Same drift as the original; deterministic."""
-    rng = seeded('fridge-upper')
-    x = sd.fridge_hum(dur)
-    n = len(x)
+    n = n_(dur)
     t = t_(n)
-    f = 60 * (1 + 0.0008 * smooth_rand(n, 0.2, rng))
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    up = sum(undb(g) * np.sin(k * ph + rng.uniform(0, 6.28)) for k, g in ((5, -4), (6, 0), (7, -3), (8, -5), (9, -8), (10, -10)))
-    up = up * (0.8 + 0.2 * np.sin(2 * ph + 0.4)) * (1 + 0.05 * np.sin(2 * np.pi * 0.23 * t))
-    return x / np.sqrt(np.mean(x ** 2)) + undb(upper_db) * up / np.sqrt(np.mean(up ** 2))
-
-
-# ============================================================================ moves
-def soft_whoosh(seed='beam-whoosh', dur=0.42, lo=420, hi=1500):
-    """A soft, slow whoosh (the beam swinging onto the note): a band of noise rising and falling, gentle envelope."""
-    rng = seeded(seed)
-
-    def fc(t):
-        p = t / dur
-        return lo * (hi / lo) ** np.sin(np.pi * min(p, 1.0)) if p < 1 else lo
-    x = shaped_noise(dur, rng, lambda t, f: np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc(t)) / 0.8) ** 2))
-    t = t_(len(x))
-    a = np.minimum(1, t / 0.012) * (0.35 + 0.65 * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.5)  # it starts with the move
-    return norm(x) * a * np.clip((dur - t) / 0.08, 0, 1)
-
-
-def cloth_whoosh(seed='blanket-toss', dur=0.45):
-    """The throw whipped off the couch arm and over its back: a cloth whoosh (noise band sweeping up and back down,
-    fluttering at 18-26 Hz as the fabric flaps), then a soft 'fwump' as it lands on the couch back."""
-    rng = seeded(seed)
-    land = dur - 0.11
-
-    def fc(t):
-        return 300 * (1600 / 300) ** np.sin(np.pi * min(t / land, 1.0) * 0.5) if t < land else 450
-    x = shaped_noise(dur, rng, lambda t, f: np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc(t)) / 0.9) ** 2))
-    n = len(x)
-    t = t_(n)
-    flutter = 0.75 + 0.25 * np.sin(2 * np.pi * np.cumsum(18 + 8 * t / dur) / SR)
-    a = np.clip(t / 0.03, 0, 1) * np.where(t < land, 0.4 + 0.6 * t / land, np.exp(-(t - land) / 0.04))
-    m = n_(0.12)
-    fwump = minphase(rng.standard_normal(m) * env_ad(m, 0.004, 0.03), bp(100, 800, 2))
-    return lay((0, norm(x * a * flutter), 1.0), (land, norm(fwump), 0.8))
-
-
-def cloth_whip(seed='phone-up'):
-    """A sleeve whipping up fast (the phone snapped up to his mouth): a short, sharp swish, 1.2-8 kHz, sweeping up."""
-    rng = seeded(seed)
-    dur = 0.16
-
-    def fc(t):
-        return 1500 * (4800 / 1500) ** min(t / 0.07, 1.0) if t < 0.07 else 4800 * (2500 / 4800) ** ((t - 0.07) / (dur - 0.07))
-    x = shaped_noise(dur, rng, lambda t, f: np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc(t)) / 0.7) ** 2), size=1024, hop=128)
-    t = t_(len(x))
-    a = np.clip(t / 0.004, 0, 1) * np.where(t < 0.06, 1.0, np.exp(-(t - 0.06) / 0.035))
+    f = 523.25 * 2 ** (-5 * smoothstep(t / 0.10) / 12)
+    x = additive(f, lambda k, fk: [1.0, 0.25, 0.08, 0.03][k - 1] if k <= 4 else 0.0, 6000, rng)
+    a = raised(t, 0.004) * np.exp(-np.maximum(t - 0.06, 0) / 0.05) * np.clip((dur - t) / 0.02, 0, 1)
     return norm(x * a)
 
 
-# ============================================================================ comedy palette (all original)
-def boing(seed='boing', dur=0.3):
-    """A cartoon spring 'boing' (Brody pops back out of the coats): a twangy tone springing up most of an octave,
-    wobbling (16 Hz, dying away) through a 'b-oi-ng' formant, over in 0.3 s."""
+def wall_switch(seed, up=False):
+    """The living-room wall switch flicked (B11): the toggle's snap (small, fast high modes; the flick back up a little
+    brighter), the plate and the box behind it (low-mid modes), and the spring's smaller second snap 5-9 ms later."""
+    rng = seeded(seed)
+    k = 1.07 if up else 1.0
+    snap = [(2100 * k, .006, 1.0), (3600 * k, .004, .7), (5200 * k, .003, .45), (7400 * k, .002, .25)]
+    plate = [(420, .014, .7), (900, .010, .55), (1500, .007, .35)]
+
+    def one(g):
+        return norm(modal(snap, 0.05, tau=1.6e-4, rng=rng, jitter=(.02, .1, 1)) + g * modal(plate, 0.05, tau=6e-4, rng=rng, jitter=(.03, .1, 1)))
+    return minphase(lay((0, one(1.0), 1.0), (rng.uniform(0.005, 0.009), one(0.6), 0.45)), lp(6500, 2))
+
+
+def timelapse_whoosh(dur, seed='time-lapse'):
+    """B13's soft time-lapse whoosh, from race-start to race-lands (the cue is cut dead there by the mixer): a soft air
+    flick as the clock starts racing (a 1.5-6.5 kHz swish, 3 ms rise: the cue's onset on its frame), then an airy band
+    of noise whose centre climbs slowly 900 Hz -> 2.6 kHz (time speeding up), fluttering at 7-10 Hz, swelling a little
+    to the end. High-passed at 250 Hz, so it stays out of the voice's body."""
+    rng = seeded(seed)
+
+    def mag(tt, f):
+        fc = 900 * (2600 / 900) ** min(tt / dur, 1.0)
+        return np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc) / 0.9) ** 2) * hp(250, 2)(f)
+    body = shaped_noise(dur, rng, mag)
+    n = len(body)
+    t = t_(n)
+    flutter = 0.8 + 0.2 * np.sin(2 * np.pi * np.cumsum(7 + 3 * t / dur) / SR)
+    body = norm(body) * flutter * (0.5 + 0.3 * smoothstep(t / dur)) * smoothstep(t / 0.12)
+    m = n_(0.09)
+    flick = minphase(rng.standard_normal(m) * env_ad(m, 0.003, 0.03), bp(1500, 6500, 2))
+    return lay((0, norm(flick), 1.0), (0, body, 0.55))
+
+
+def phone_falloff(seed='phone-falloff', dur=0.15):
+    """B14 'phone-dies': the phone's tiny electronic fall-off as it dies, on the cut to black: a small speaker's
+    square-ish beep (odd harmonics) falling fast from 1.25 kHz to 95 Hz and dying away, a tiny digital crackle as the
+    rail sags, a 3 ms raised-cosine start; over in `dur` s, then nothing at all."""
     rng = seeded(seed)
     n = n_(dur)
     t = t_(n)
-    f = 185 * 2 ** (0.85 * smoothstep(t / 0.07)) * (1 + 0.09 * np.sin(2 * np.pi * 16 * t) * np.exp(-t / 0.12))
-    a = np.minimum(1, t / 0.004) * np.exp(-t / 0.11) * np.clip((dur - t) / 0.04, 0, 1)
-    tone = additive(f, lambda k, fk: k ** -1.1 / np.sqrt(1 + (fk / 3200) ** 2), 7000, rng)
-    fc = 500 + 1300 * smoothstep(t / 0.08)
-    return norm(minphase(tone * a, chain(hp(140, 2), bump(1100, 1.0, 5)))) * (0.6 + 0.4 * np.clip(fc / 1800, 0, 1))
+    f = 95 + (1250 - 95) * np.exp(-t / 0.045)
+    tone = additive(f, lambda k, fk: (1.0 / k if k % 2 else 0.2 / k) / np.sqrt(1 + (fk / 4000) ** 4), 9000, rng)
+    env = raised(t, 0.003) * np.exp(-t / 0.05) * np.clip((dur - t) / 0.03, 0, 1)
+    blip = minphase(tone * env, chain(hp(300, 2), bump(1800, 1.5, 4)))[:n]
+    cr = crackle(dur, rng, 2500 * np.exp(-t / 0.04), (2000, 9000), sigma=0.6)[:n] * np.exp(-t / 0.035) * raised(t, 0.003)
+    return lay((0, norm(blip), 1.0), (0, norm(cr), 0.22)) * np.clip((dur - t) / 0.03, 0, 1)
 
 
-def answering_beep(dur=0.22):
-    """A tiny answering-machine 'beep': a 1 kHz tone with 4 ms raised-cosine edges out of a small speaker."""
+# ============================================================================ B17: the stamp
+def stamp_thud():
+    """The 'RULE 4: BROKEN' stamp's dry thud on 'voice.' (B17): Part 1's stamp slam (sound_design.stamp_slam, the same
+    seed, so the same desk and paper) without its sub thump: a hit under a spoken word gets no sub (VIDEO_RULES E2)."""
+    rng = seeded('stamp')
+    desk = [(85, .08, .8), (130, .07, 1.0), (190, .05, .8), (270, .04, .6), (390, .03, .4), (560, .02, .25), (800, .014, .15)]
+    return lay((0, norm(modal(desk, 0.5, tau=2.2e-3, rng=rng)), 1.0), (0, norm(click(rng, 0.010, (400, 3200))), 0.4))
+
+
+# ============================================================================ B18: the scare
+def scare_sub():
+    """The scare's sub drop (VIDEO_RULES E2: the biggest scare 'with a sub drop that rings for about 1 s'): 64 -> 31 Hz,
+    a 12 ms attack (it blooms just after the knock's contact, so the two peaks never stack), ringing about 1 s."""
+    return sub_thump(64, 31, 0.3, 0.45, 1.5, drive=2.0, attack=0.012)
+
+
+def door_shudder(seed='scare-shudder', span=0.36):
+    """The bedroom door shuddering in its frame after a hard knock: the slab knocking its stop (short hits of the door's
+    middle modes) with the latch tongue rattling in the strike plate, 22-40 ms apart, each weaker, over about `span` s."""
+    rng = seeded(seed)
+    parts = []
+    t, a = rng.uniform(0.012, 0.02), 1.0
+    while a > 0.06 and t < span:
+        slab = norm(modal([(f, d * 0.5, m) for f, d, m in sd.DOOR[3:11]], 0.12, tau=0.8e-3, rng=rng, jitter=(.03, .1, 1.5)))
+        latch = norm(modal([(2800, .006, 1), (4400, .004, .7), (6100, .003, .4)], 0.04, tau=1.5e-4, rng=rng, jitter=(.05, .1, 1)))
+        parts += [(t, slab, a), (t + rng.uniform(0.001, 0.004), latch, 0.35 * a)]
+        t += rng.uniform(0.022, 0.040)
+        a *= np.exp(-0.03 / 0.11) * rng.lognormal(0, 0.2)
+    return lay(*parts)
+
+
+def door_ring(dur=0.6):
+    """The slab's low-mid ring for phone speakers (VIDEO_RULES E2: clean damped sines 180-290 Hz, a 7 ms raised-cosine
+    attack): 186 / 231 / 287 Hz, decaying in 0.10-0.16 s."""
+    t = t_(n_(dur))
+    y = sum(a * np.exp(-t / d) * np.sin(2 * np.pi * f * t + 0.6 * i)
+            for i, (f, d, a) in enumerate(((186, .16, 1.0), (231, .13, .85), (287, .10, .7))))
+    return y * raised(t, 0.007)
+
+
+SCARE_LAYERS = {'shudder': 2.6, 'ring': 0.6, 'drive': 4.5, 'sub': 0.15}  # (weights against the knock; tuned so the
+#   scare beats every voice line through a 250 Hz high-pass after the master's limiter: below 250 Hz the ring and the
+#   sub only take peak headroom a phone never plays, so they stay light)
+
+
+def scare_knock(knock):
+    """B18's late third knock, the biggest scare (VIDEO_RULES E2: the loudest sound on full range AND on a phone, dry and
+    close, a sub drop ringing about 1 s). `knock` is Part 1's signature knock file 3 with its sub, untouched; on top of
+    it the door shudders in its frame (door_shudder) and its slab rings (door_ring), the three softly saturated
+    together (tanh, drive SCARE_LAYERS['drive']: a lower crest factor, so the knock fills a phone speaker under the same
+    -2 dBFS peak), plus the separate sub drop (scare_sub, a 12 ms attack, faded out at its end). Peak 1."""
+    w = SCARE_LAYERS
+    mids = sd.saturate(lay((0, norm(knock), 1.0), (0, norm(door_shudder()), w['shudder']), (0, norm(door_ring()), w['ring'])), w['drive'])
+    sub = scare_sub()
+    sub = sub * np.clip((len(sub) - np.arange(len(sub))) / n_(0.3), 0, 1)
+    return norm(lay((0, mids, 1.0), (0, norm(sub), w['sub'])))
+
+
+# ============================================================================ B19: the knob
+def knob_rattle(turn, dur, seed='bedroom-knob'):
+    """Brody's wristband hand closing on the brass knob of Milo's bedroom door (on 'too.') and giving it a quarter turn:
+    the palm's contact clacks the loose knob in its rosette (the knob and spindle's brass modes, a few rattles dying
+    away), then the spindle turns against the latch spring for `turn` s (knob-grab to knob-turned in the timeline:
+    short stick-slip through the knob's modes, its squeal rising a little with the spring's tension), easing off as the
+    twist stops; `dur` s in all (its last 10 ms fade out)."""
+    rng = seeded(seed)
+    grab = lay((0, norm(modal(sd.BRASS_KNOB, 0.3, tau=3e-4, rng=rng, jitter=(.02, .1, 1))), 1.0),
+               (0, norm(click(rng, 0.002, (1200, 7000))), 0.45))
+    rat = []
+    tt, a = rng.uniform(0.012, 0.02), 0.55
+    while a > 0.06 and tt < 0.16:
+        f = rng.uniform(2400, 3600)
+        rat.append((tt, norm(modal([(f, .008, 1.0), (f * 1.47, .006, .6), (f * 2.3, .004, .35)], 0.05, tau=1.5e-4, rng=rng)), a))
+        tt += rng.uniform(0.018, 0.035)
+        a *= rng.uniform(0.6, 0.8)
+    m = n_(turn)
+    t = t_(m)
+    sp = np.sin(np.pi * np.clip(t / turn, 0, 1)) ** 0.7  # EASE.inOut twist
+    rate = 20 + 38 * sp + 6 * smooth_rand(m, 4, rng)
+    amp = smoothstep(t / 0.04) * (0.3 + 0.7 * sp) * (0.8 + 0.2 * smooth_rand(m, 6, rng))
+    fq = 1650 * (1 + 0.06 * t / turn + 0.015 * smooth_rand(m, 6, rng))
+    creak = friction(turn, rng, rate, amp, sd.BRASS_KNOB, squeal=(fq, 0.2 * np.clip(smooth_rand(m, 2.5, rng) + 0.4, 0, 1)))
+    x = lay((0, grab, 1.0), *[(a_, y, g) for a_, y, g in rat], (0.03, norm(creak), 0.42))
+    x = np.concatenate([x, np.zeros(max(0, n_(dur) - len(x)))])[:n_(dur)]
+    return x * np.clip((dur - t_(len(x))) / 0.01, 0, 1)
+
+
+# ============================================================================ B20: the freeze stinger
+def freeze_hit(dur=0.5, seed='freeze-hit'):
+    """B20's stinger: 'a 0.5 s dry hit with a short tail', on the freeze frame. Layers, all dry: a sharp contact crack,
+    a deep boom (72 -> 34 Hz, ringing about 0.4 s, gently driven and low-passed at 160 Hz, as Part 1's), a clean
+    low-mid body for phone speakers (damped sines 180-290 Hz with a 7 ms raised-cosine attack, VIDEO_RULES E2), and a
+    short high string stab (a dissonant cluster bowed sfz, a 4 ms bow bite, dying in about 0.2 s). Over in `dur`."""
+    rng = seeded(seed)
     n = n_(dur)
     t = t_(n)
-    e = (0.5 - 0.5 * np.cos(np.pi * np.clip(t / 0.004, 0, 1))) * (0.5 - 0.5 * np.cos(np.pi * np.clip((dur - t) / 0.004, 0, 1)))
-    x = (np.sin(2 * np.pi * 1000 * t) + 0.06 * np.sin(2 * np.pi * 3000 * t)) * e
-    return minphase(x, chain(hp(350, 2), lp(6000, 2)))
-
-
-def bwip(seed):
-    """A quick cartoon 'bwip' for a pointing hand: a short up-chirp (1.1 -> 3 kHz in 50 ms), mostly above the voice's
-    strongest band, over in 75 ms."""
-    rng = seeded(seed)
-    dur = 0.075
-    n = n_(dur)
-    t = t_(n)
-    f = 1100 * (3000 / 1100) ** smoothstep(t / 0.05) * (1 + rng.normal(0, 0.02))
-    x = additive(f, lambda k, fk: [1.0, 0.22, 0.07][k - 1] if k <= 3 else 0.0, 12000, rng)
-    return norm(x * np.minimum(1, t / 0.003) * np.clip((dur - t) / 0.025, 0, 1))
-
-
-def boop(word_len, seed='boop'):
-    """A tiny cartoon 'boop' that decorates a word (VIDEO_RULES E2): a round tone (G5, a little 2nd harmonic) that
-    plinks on with the word ('b', 30 ms, let through), holds under the word (where the fast sidechain duck hides it)
-    and, right after the word, drops a few semitones and dies away ('-oop')."""
-    rng = seeded(seed)
-    dur = word_len + 0.17
-    n = n_(dur)
-    t = t_(n)
-    p = np.clip((t - word_len) / 0.07, 0, 1)
-    f = 784 * 2 ** (-4 * smoothstep(p) / 12)
-    x = additive(f, lambda k, fk: [1.0, 0.18, 0.05][k - 1] if k <= 3 else 0.0, 8000, rng)
-    a = np.minimum(1, t / 0.003) * np.where(t < word_len, 0.85, np.exp(-np.maximum(t - word_len - 0.03, 0) / 0.05))
-    return norm(x * a * np.clip((dur - t) / 0.02, 0, 1))
-
-
-def boop_after(oop_at, seed='boop'):
-    """A tiny cartoon 'boop' that decorates a word (VIDEO_RULES E2: 'its gesture comes just after the word'): a round
-    tone (G5, a little 2nd harmonic). It plinks on WITH the word (the 'b', 30 ms, let through by the fast duck; this is
-    the onset that sits on the picture's event), sinks to a whisper under the word (the duck hides it), and at `oop_at`
-    s (when the fast duck has let go, after the word) plinks again at full level and drops 4 semitones as it dies away:
-    the 'boop' itself, as loud as the 'b' and heard in the clear. Over 0.2 s after `oop_at`."""
-    rng = seeded(seed)
-    dur = oop_at + 0.2
-    n = n_(dur)
-    t = t_(n)
-    p = np.clip((t - oop_at) / 0.07, 0, 1)
-    f = 784 * 2 ** (-4 * smoothstep(p) / 12)
-    x = additive(f, lambda k, fk: [1.0, 0.18, 0.05][k - 1] if k <= 3 else 0.0, 8000, rng)
-    b = 0.8 * np.minimum(1, t / 0.003) * (0.04 + 0.96 * np.exp(-np.maximum(t - 0.03, 0) / 0.03))  # the 'b', then a whisper
-    #   (-28 dB: no swell as the duck lets go before the re-plink)
-    re = 0.5 - 0.5 * np.cos(np.pi * np.clip((t - oop_at) / 0.004, 0, 1))  # the re-plink: a 4 ms raised-cosine rise
-    oop = np.exp(-np.maximum(t - oop_at - 0.03, 0) / 0.06)
-    a = np.where(t < oop_at, b, b[min(n - 1, n_(oop_at))] + (1.0 - b[min(n - 1, n_(oop_at))]) * re) * np.where(t < oop_at, 1.0, oop)
-    return norm(x * a * np.clip((dur - t) / 0.02, 0, 1))
-
-
-def tiny_ding(seed='tiny-ding', dur=0.09):
-    """A tiny 'ding' (an original little bell, D7), short so it is over before the next line."""
-    rng = seeded(seed)
-    x = modal([(2349.3, .05, 1.0), (2349.3 * 2.0, .03, .3), (2349.3 * 2.76, .02, .2), (1174.7, .04, .12)], dur, tau=1e-4, rng=rng)
-    return norm(x * np.clip((dur - t_(len(x))) / 0.02, 0, 1))
-
-
-def short_womp(dur=0.16, seed='womp-short'):
-    """A tiny, low, sad 'womp' (as sound_design.womp, the same muted brass gesture squeezed into `dur` so it ends before
-    Mom's voice)."""
-    rng = seeded(seed)
-    n = n_(dur)
-    t = t_(n)
-    k = dur / 0.34
-    f = 82 + (110 - 82) * np.exp(-t / (0.1 * k))
-    fc = 220 + 600 * np.exp(-((t - 0.07 * k) / (0.08 * k)) ** 2)
-    return sd.brassy(f, fc, rng, 4000) * np.minimum(1, t / 0.008) * np.clip((dur - t) / (0.14 * k), 0, 1)
-
-
-def string_sting(seed='finger-sting', dur=0.9):
-    """A sharp string sting as the beam finds the fingers: a high, dissonant violin cluster struck hard (sfz, a 4 ms bow
-    bite), sliding up a hair, dying fast, with the bow's scrape on the attack."""
-    rng = seeded(seed)
-    x = sd.strings([(2093.0, 1.0), (2217.5, 0.9), (2960.0, 0.7), (3136.0, 0.55)], dur, seed + '-strings', trem_hz=26,
-                   gliss=lambda tt: 2 ** (0.7 * smoothstep(tt / 0.06) / 12),
-                   dyn=lambda tt: np.minimum(1, tt / 0.004) * (0.8 * np.exp(-tt / 0.13) + 0.2 * np.exp(-tt / 0.5)), players=3, kmax_hz=14000)
-    m = n_(0.08)
-    scrape = minphase(rng.standard_normal(m) * env_ad(m, 0.002, 0.03), bp(2500, 9000))
-    return lay((0, norm(x), 1.0), (0, norm(scrape), 0.4))
-
-
-def low_thud(seed='b15-thud'):
-    """The music's low thud on the B15 cut: a short sub drop (70 -> 36 Hz), a low drum's noise thump under 250 Hz."""
-    rng = seeded(seed)
-    m = n_(0.3)
-    return lay((0, sub_thump(70, 36, 0.06, 0.22, 1.0, drive=1.5, attack=0.004), 1.0),
-               (0, norm(minphase(rng.standard_normal(m) * env_ad(m, 0.003, 0.05), lp(250, 2))), 0.35))
-
-
-# ============================================================================ music beds
-def panic_stab(dur, seed='panic-stab'):
-    """B10's fast panic string stab: a low-to-mid string cluster struck sfz and tremolo'd fast, falling back and then
-    rising a little (2 semitones) to the next beat, where it resolves into the low drone."""
-    g = lambda tt: 2 ** (2 * smoothstep((tt - 0.3) / max(dur - 0.3, 0.1)) / 12)
-    d = lambda tt: np.maximum(np.exp(-tt / 0.1), 0.35 + 0.3 * smoothstep((tt - 0.3) / max(dur - 0.3, 0.1)))
-    return sd.strings([(110.0, 0.8), (220.0, 1.0), (233.08, 0.9), (329.63, 0.8), (349.23, 0.75)], dur, seed, trem_hz=15, gliss=g, dyn=d)
+    boom = minphase(sub_thump(72, 34, 0.25, 0.16, dur, drive=1.3, attack=0.004), lp(160, 2))[:n]
+    body = sum(a * np.exp(-t / d) * np.sin(2 * np.pi * f * t + 0.6 * i) for i, (f, d, a) in enumerate(((186, .09, 1.0), (231, .075, .85), (287, .06, .7))))
+    body = body * raised(t, 0.007)
+    crack = norm(click(rng, 0.003, (900, 7000)))
+    stab = sd.strings([(1397.0, 1.0), (1480.0, 0.9), (1568.0, 0.85), (1661.0, 0.8)], dur, seed + '-stab', trem_hz=24,
+                      gliss=lambda tt: 2 ** (1.0 * smoothstep(tt / 0.08) / 12),
+                      dyn=lambda tt: np.minimum(1, tt / 0.004) * np.exp(-tt / 0.09), players=3, kmax_hz=12000)
+    x = lay((0, norm(boom), 1.0), (0, norm(body), 0.55), (0, crack, 0.35), (0, norm(stab), 0.5))[:n]
+    return x * np.clip((dur - t_(len(x))) / 0.04, 0, 1)

@@ -52,7 +52,10 @@ DEFAULTS = {  # Part 1's values; an episode's edit/sound_check_config.json overr
     'none_events': sorted(NONE_EVENTS),
     'voice_events': sorted(VOICE_EVENTS),
     'voice_onset_events': ['coming'],  # voice events detected as an onset in the voice stem (the rest: a word start)
-    'silence': {'start': 'hum-cut', 'end': 'closet-knock'},  # the dead-silence window before the biggest scare
+    'silence': {'start': 'hum-cut', 'end': 'closet-knock'},  # the dead-silence window before the biggest scare; or a list of
+    #   windows {'name', 'start', 'end', 'mix_silent_min_s'} (start/end: an event id or a time in s; mix_silent_min_s, default
+    #   1.0: how long the mix must stay under -90 dBFS between the last voice line and the window's end; 0 = the lines may play
+    #   over the window, only fx and music must be exactly 0 there)
     'mp4_marks': ['knock-1', 'knock-4', 'closet-knock', 'freeze'],  # where the MP4's audio is cross-correlated
     'faint_beds': ['B13', 'B27'],  # beats whose (un-ducked) music the script calls faint: exempt from the 15-20 dB band
     'music_under_voice_db': [15.0, 20.0],
@@ -61,6 +64,7 @@ DEFAULTS = {  # Part 1's values; an episode's edit/sound_check_config.json overr
     'biggest_scare': None,  # event id: checked as the loudest moment, full range and on a phone, against every voice line (E2)
     'stinger': None,  # event id: its true peak checked >= stinger_margin_db under the biggest scare's, its loudness under it (E1)
     'stinger_margin_db': 1.0,
+    'events_png': {'rows': 1, 'cuts': False},  # sound-events.png: split into rows; draw the timeline's picture cuts too
 }
 
 
@@ -291,38 +295,53 @@ def spectrogram(x, sr, w, h, fmin=30, fmax=16000, dyn=90):
     return Image.fromarray(np.stack([D ** 0.6 * 255, D ** 1.4 * 230, D ** 3 * 130], -1).astype(np.uint8).transpose(1, 0, 2)[::-1])
 
 
-def events_png(path, mix, stems, sr, events, total, hit_prefixes=('knock', 'closet')):
-    """The mix spectrogram (log frequency) over the three stems' levels, with every sync event marked."""
+def events_png(path, mix, stems, sr, events, total, hit_prefixes=('knock', 'closet'), cuts=None, rows=1):
+    """The mix spectrogram (log frequency) over the three stems' levels, with every sync event marked (and, given
+    `cuts` [(t, label)], every picture cut as a dashed grey line); rows > 1 splits the episode into that many rows,
+    stacked. rows=1 without cuts is Part 1's picture."""
     W, SH, LH, TOP = 3600, 520, 110, 150
-    img = Image.new('RGB', (W + 70, TOP + SH + 3 * LH + 40), (16, 16, 20))
+    RH = TOP + SH + 3 * LH + 40
+    img = Image.new('RGB', (W + 70, RH * rows), (16, 16, 20))
     d = ImageDraw.Draw(img)
     fnt = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf', 15)
     big = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf', 20)
-    img.paste(spectrogram(mix, sr, W, SH), (60, TOP))
-    for fq in (50, 100, 200, 500, 1000, 2000, 5000, 10000):
-        y = TOP + SH - int(np.log(fq / 30) / np.log(16000 / 30) * SH)
-        d.text((4, y - 8), f'{fq // 1000}k' if fq >= 1000 else str(fq), font=fnt, fill=(170, 170, 170))
-    xs = lambda t: 60 + int(t / total * W)
+    span = total / rows
     k = sr // 100
-    for r, (name, x) in enumerate(stems.items()):
-        y0 = TOP + SH + 10 + r * LH
-        lev = 10 * np.log10(np.mean(x[: len(x) // k * k].reshape(-1, k) ** 2, 1) + 1e-14)
-        lev = np.clip((lev + 80) / 80, 0, 1)
-        pts = [(60 + int(i / len(lev) * W), y0 + LH - 12 - int(v * (LH - 20))) for i, v in enumerate(lev)]
-        d.line(pts, fill={'voice': (120, 200, 255), 'fx': (255, 190, 90), 'music': (190, 140, 255)}[name], width=1)
-        d.text((4, y0 + 30), name, font=big, fill=(220, 220, 220))
-        for db_ in (-60, -40, -20):
-            yy = y0 + LH - 12 - int((db_ + 80) / 80 * (LH - 20))
-            d.line([(60, yy), (60 + W, yy)], fill=(50, 50, 58))
-    for s_ in range(0, int(total) + 1):
-        d.line([(xs(s_), TOP + SH), (xs(s_), TOP + SH + 6)], fill=(200, 200, 200))
-        if s_ % 2 == 0:
-            d.text((xs(s_) - 6, TOP + SH + 3 * LH + 16), str(s_), font=fnt, fill=(200, 200, 200))
-    for i, e in enumerate(events):
-        x = xs(e['t'])
-        col = (255, 90, 90) if e['id'].startswith(tuple(hit_prefixes)) else (120, 255, 160)
-        d.line([(x, TOP - 8 - 28 * (i % 5)), (x, TOP + SH + 3 * LH)], fill=col + (0,), width=1)
-        d.text((x + 2, TOP - 26 - 28 * (i % 5)), e['id'], font=fnt, fill=col)
+    for row in range(rows):
+        oy, ta, tb = row * RH, row * span, min(total, (row + 1) * span)
+        ia, ib = int(round(ta * sr)), int(round(tb * sr))
+        img.paste(spectrogram(mix[ia:ib], sr, W, SH), (60, oy + TOP))
+        for fq in (50, 100, 200, 500, 1000, 2000, 5000, 10000):
+            y = oy + TOP + SH - int(np.log(fq / 30) / np.log(16000 / 30) * SH)
+            d.text((4, y - 8), f'{fq // 1000}k' if fq >= 1000 else str(fq), font=fnt, fill=(170, 170, 170))
+        xs = lambda t: 60 + int((t - ta) / span * W)
+        for r, (name, x) in enumerate(stems.items()):
+            y0 = oy + TOP + SH + 10 + r * LH
+            seg = x[ia:ib]
+            lev = 10 * np.log10(np.mean(seg[: len(seg) // k * k].reshape(-1, k) ** 2, 1) + 1e-14)
+            lev = np.clip((lev + 80) / 80, 0, 1)
+            pts = [(60 + int(i / len(lev) * W * (tb - ta) / span), y0 + LH - 12 - int(v * (LH - 20))) for i, v in enumerate(lev)]
+            d.line(pts, fill={'voice': (120, 200, 255), 'fx': (255, 190, 90), 'music': (190, 140, 255)}[name], width=1)
+            d.text((4, y0 + 30), name, font=big, fill=(220, 220, 220))
+            for db_ in (-60, -40, -20):
+                yy = y0 + LH - 12 - int((db_ + 80) / 80 * (LH - 20))
+                d.line([(60, yy), (60 + W, yy)], fill=(50, 50, 58))
+        for s_ in range(int(np.ceil(ta)), int(tb) + 1):
+            d.line([(xs(s_), oy + TOP + SH), (xs(s_), oy + TOP + SH + 6)], fill=(200, 200, 200))
+            if s_ % 2 == 0 or rows > 1:
+                d.text((xs(s_) - 6, oy + TOP + SH + 3 * LH + 16), str(s_), font=fnt, fill=(200, 200, 200))
+        for t, label in (cuts or []):
+            if ta <= t < tb or (row == rows - 1 and t == tb):
+                x = xs(t)
+                for y in range(oy + TOP - 6, oy + TOP + SH + 3 * LH, 12):
+                    d.line([(x, y), (x, y + 6)], fill=(200, 200, 200), width=2)
+                d.text((x + 3, oy + TOP + SH + 3 * LH + 2), label, font=fnt, fill=(200, 200, 200))
+        evs = [e for e in events if ta <= e['t'] < tb or (row == rows - 1 and e['t'] == tb)]
+        for i, e in enumerate(evs if rows > 1 else events):
+            x = xs(e['t'])
+            col = (255, 90, 90) if e['id'].startswith(tuple(hit_prefixes)) else (120, 255, 160)
+            d.line([(x, oy + TOP - 8 - 28 * (i % 5)), (x, oy + TOP + SH + 3 * LH)], fill=col + (0,), width=1)
+            d.text((x + 2, oy + TOP - 26 - 28 * (i % 5)), e['id'], font=fnt, fill=col)
     img.save(path)
 
 
@@ -412,7 +431,8 @@ def main():
     cues = json.loads((ep / 'edit' / 'sound_cues.json').read_text())
     beats = {b['id']: b for b in json.loads((ep / 'beats.json').read_text())['beats']}
     man = json.loads((ep / 'audio' / 'lines' / 'manifest.json').read_text())
-    WT = {l['beat']: l for l in json.loads((ep / 'audio' / 'word_times.json').read_text())['lines']}
+    WTL = json.loads((ep / 'audio' / 'word_times.json').read_text())['lines']
+    WT = {(l['beat'], l.get('sentence')): l for l in WTL}  # (Part 2 has several lines per beat, one per sentence)
     stems = {}
     for b in ('voice', 'fx', 'music'):
         x, sr = sf.read(ep / 'final' / 'stems' / f'{b}.wav', dtype='float64')
@@ -439,7 +459,7 @@ def main():
         if eid in NONE_EVENTS:
             row.update(kind='none', ok=not cs, detail='no sound by spec' + ('' if not cs else ' (but a cue is placed!)'))
         elif eid in VOICE_EVENTS:
-            wt = next((w['start'] for l in WT.values() for w in l['words'] if abs(w['start'] - t) < 1e-3), None)
+            wt = next((w['start'] for l in WTL for w in l['words'] if abs(w['start'] - t) < 1e-3), None)
             det, strength = onset_near(mono['voice'], sr, t) if eid in cfg['voice_onset_events'] else (wt, None)
             err = None if det is None else det - t
             row.update(kind='voice', detected=det, err_ms=None if err is None else round(err * 1000, 1),
@@ -489,17 +509,36 @@ def main():
         r['ok'] = r['onset_ok'] and r.get('stop_ok', True)
         crow.append(r)
 
-    # ------------------------------------------------ the dead silence before the closet knock
-    s0, s1 = EV[cfg['silence']['start']], EV[cfg['silence']['end']]
-    i0, i1 = int(round(s0 * sr)), int(round(s1 * sr))
-    v_end = max(m['t1'] for m in man if m['t1'] <= s1)
-    j0 = int(np.ceil(v_end * sr))
-    sil = {'window': [s0, s1], 'fx_max': float(np.abs(stems['fx'][i0:i1]).max()), 'music_max': float(np.abs(stems['music'][i0:i1]).max()),
-           'voice_ends': round(v_end, 3), 'mix_silent_from': round(v_end, 3), 'mix_silent_s': round(s1 - v_end, 3),
-           'mix_max_dbfs': float(20 * np.log10(np.abs(mix[j0:i1]).max() + 1e-12))}
-    knock_on, _ = onset_near(mixm, sr, s1)
-    sil['knock_onset_in_mix'] = knock_on
-    sil['ok'] = sil['fx_max'] == 0 and sil['music_max'] == 0 and sil['mix_max_dbfs'] < -90 and sil['mix_silent_s'] >= 1.0
+    # ------------------------------------------------ the dead silence before the closet knock (or the episode's windows)
+    def silence_window(w):
+        at = lambda v: float(v) if isinstance(v, (int, float)) else EV[v]
+        s0, s1 = at(w['start']), at(w['end'])
+        need = w.get('mix_silent_min_s', 1.0)
+        i0, i1 = int(round(s0 * sr)), int(round(s1 * sr))
+        over = [m for m in man if m['t0'] < s1 < m['t1']]  # a line still speaking at the window's end: no silent tail
+        v_end = s1 if over else max(m['t1'] for m in man if m['t1'] <= s1)
+        j0 = int(np.ceil(v_end * sr))
+        r = {'window': [s0, s1], 'fx_max': float(np.abs(stems['fx'][i0:i1]).max()), 'music_max': float(np.abs(stems['music'][i0:i1]).max()),
+             'voice_ends': round(v_end, 3), 'mix_silent_from': round(v_end, 3), 'mix_silent_s': round(s1 - v_end, 3),
+             'mix_max_dbfs': float(20 * np.log10(np.abs(mix[j0:i1]).max() + 1e-12)) if i1 > j0 else None}
+        r['knock_onset_in_mix'], _ = onset_near(mixm, sr, s1)
+        r['ok'] = (r['fx_max'] == 0 and r['music_max'] == 0 and r['mix_silent_s'] >= need
+                   and (r['mix_max_dbfs'] is None or r['mix_max_dbfs'] < -90))
+        if 'name' in w:  # (an episode's list of windows: say what each is and what it needs)
+            gaps, prev = [], s0
+            for m in sorted(man, key=lambda m: m['t0']):
+                if m['t1'] > s0 and m['t0'] < s1:
+                    gaps.append((prev, max(prev, m['t0'])))
+                    prev = max(prev, m['t1'])
+            gaps.append((prev, s1) if prev < s1 else (s1, s1))
+            g = max(gaps, key=lambda ab: ab[1] - ab[0])
+            ga, gb = int(np.ceil(g[0] * sr)), int(g[1] * sr)
+            r = {'name': w['name'], 'mix_silent_min_s': need, **r, 'longest_voice_free_s': round(g[1] - g[0], 3),
+                 'longest_voice_free_span': [round(g[0], 4), round(g[1], 4)],
+                 'its_mix_max_dbfs': float(20 * np.log10(np.abs(mix[ga:gb]).max() + 1e-12)) if gb > ga else None}
+        return r
+    sil_list = isinstance(cfg['silence'], list)
+    sil = [silence_window(w) for w in cfg['silence']] if sil_list else silence_window(cfg['silence'])
     # the very end: hard cut, so the loop drops into the opening knock
     tail = {'rms_last_100ms_dbfs': round(float(10 * np.log10(np.mean(mix[-int(0.1 * sr):] ** 2) + 1e-20)), 1),
             'last_sample_dbfs': round(float(20 * np.log10(np.abs(mix[-1]).max() + 1e-12)), 1), 'length_s': round(total, 4)}
@@ -538,7 +577,7 @@ def main():
             end = min(m['t1'] + 0.05, man[k + 1]['t0'] - 0.01 if k + 1 < len(man) else total)
             hv, mv = asr_best(rec, mono['voice'], sr, m['text'], starts, end)
             hm, mm = asr_best(rec, mixm, sr, m['text'], starts, end)
-            r.update(heard_voice=hv, match_voice=round(mv, 2), heard_mix=hm, match_mix=round(mm, 2), dry_match=WT[m['beat']]['match'],
+            r.update(heard_voice=hv, match_voice=round(mv, 2), heard_mix=hm, match_mix=round(mm, 2), dry_match=WT[(m['beat'], m.get('sentence'))]['match'],
                      masked=mm < mv)
         vrows.append(r)
 
@@ -546,7 +585,10 @@ def main():
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(ep / 'final' / 'mix.wav'), '-lavfi',
                     'showspectrumpic=s=2400x900:mode=combined:color=intensity:scale=log:fscale=log:legend=1:drange=100',  # (start/stop with a log scale folds the picture in ffmpeg 6.1)
                     str(out_dir / 'mix-spectrogram.png')], check=True)
-    events_png(out_dir / 'sound-events.png', mixm, mono, sr, tl['events'], total, cfg['hit_prefixes'])
+    ep_png = cfg['events_png']
+    events_png(out_dir / 'sound-events.png', mixm, mono, sr, tl['events'], total, cfg['hit_prefixes'],
+               cuts=[(c['t'], f"cut {c['from']}>{c['to']}") for c in tl.get('cuts', [])] if ep_png.get('cuts') else None,
+               rows=ep_png.get('rows', 1))
 
     # ------------------------------------------------ every cue stands out of the mix somewhere (sound_design.audibility)
     aud = [{'cue': c['id'], 't': c['t'], 'audible_db': c['audible_db'], 'band_hz': c['audible_band_hz'], 'at_s': c['audible_at_s']}
@@ -597,9 +639,16 @@ def main():
     bad_c = [r['cue'] for r in crow if not r['ok']]
     chk('cues without an event: onsets within +-1 frame, scripted stops dropping >= 6 dB within +-1 frame', not bad_c,
         f"{len(crow)} cues; failed: {bad_c or 'none'}")
-    chk('silence window: fx and music exactly 0, mix < -90 dBFS, >= 1.0 s', sil['ok'],
-        f"fx max {sil['fx_max']}, music max {sil['music_max']} over {sil['window'][0]:.3f}-{sil['window'][1]:.3f} s; mix {sil['mix_max_dbfs']:.1f} dBFS "
-        f"for {sil['mix_silent_s']:.3f} s from {sil['mix_silent_from']:.3f} s")
+    if not sil_list:
+        chk('silence window: fx and music exactly 0, mix < -90 dBFS, >= 1.0 s', sil['ok'],
+            f"fx max {sil['fx_max']}, music max {sil['music_max']} over {sil['window'][0]:.3f}-{sil['window'][1]:.3f} s; mix {sil['mix_max_dbfs']:.1f} dBFS "
+            f"for {sil['mix_silent_s']:.3f} s from {sil['mix_silent_from']:.3f} s")
+    for w in (sil if sil_list else []):
+        mm = 'n/a' if w['mix_max_dbfs'] is None else f"{w['mix_max_dbfs']:.1f} dBFS"
+        chk(f"silence window '{w['name']}': fx and music exactly 0; the mix < -90 dBFS for >= {w['mix_silent_min_s']:g} s before its end",
+            w['ok'], f"fx max {w['fx_max']}, music max {w['music_max']} over {w['window'][0]:.3f}-{w['window'][1]:.3f} s; mix {mm} for "
+            f"{w['mix_silent_s']:.3f} s from {w['mix_silent_from']:.3f} s (longest voice-free span {w['longest_voice_free_s']:.3f} s, "
+            f"{w['longest_voice_free_span']}, mix max {w['its_mix_max_dbfs']} dBFS)")
     last = {b: float(np.abs(x[-1]).max()) for b, x in stems.items()}
     chk('the file ends on digital silence (last sample of the mix and every stem)', tail['last_sample_dbfs'] <= -90 and max(last.values()) == 0.0,
         f"mix last sample {tail['last_sample_dbfs']} dBFS, stems {last}, last 100 ms {tail['rms_last_100ms_dbfs']} dBFS RMS")

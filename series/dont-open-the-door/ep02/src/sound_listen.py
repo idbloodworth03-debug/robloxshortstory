@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Part 2: 'listen by measurement' after the H1 sound checks pass. Three pictures of the finished WAVs (local
-measurements, not AI output):
+"""Part 2 (story v2): 'listen by measurement' after the H1 sound checks pass. Local measurements of the finished WAVs
+(not AI output):
 
-  final/sound-stops.png      every scripted dead stop (each cue the cue sheet marks hard_end, grouped by time) and
-                             the end of the file: a spectrogram of the stopped stem(s) and of the mix, 120 ms before to
-                             60 ms after the stop, with the level above 5 kHz across the stop (a click is a jump there)
-                             and the level drop in the 10 ms after it.
+  final/sound-stops.png      every scripted dead stop (each cue the cue sheet marks hard_end, grouped by time) and the
+                             end of the file: a spectrogram of the stopped stem(s) and of the mix, 120 ms before to 60 ms
+                             after the stop, the level above 5 kHz across it (a click is a jump there) and the fade as
+                             measured (below).
   final/sound-loop-seam.png  the last 0.5 s of the mix butted against its first 0.5 s, as the loop plays it.
-  final/sound-murmur.png     the closet's murmur (alone, from the build) against the voice lines over B02 and B18-B21.
+  final/sound_listen.json    the numbers: the stops, the fades, the click scan at every picture cut, the loop seam.
+
+The fades are measured, not read from the code: src/sound.py's build is run twice, as it is and with every hard cut's
+fade switched off, and each hard-cut cue's gain curve is its placed audio divided by the unfaded one, sample by sample
+(the cue alone, ducked as mixed). The fade length is the span from the first sample under unity gain to the cut. The
+click scan at the picture cuts reads every stem and the mix around each cut of edit/timeline.json: the level above
+5 kHz (check_sound's click detector, 1 ms RMS) in the 0.5 ms before to 2 ms after the cut against the 4-20 ms before it,
+and the largest sample step there against the stem's 99th-percentile step; a cue or a voice line starting on the cut is
+named (its onset is meant to be there) and is not counted as a click.
 
     tools/animatic/.venv/bin/python series/dont-open-the-door/ep02/src/sound_listen.py
 
-Run after src/sound.py and tools/animatic/check_sound.py (it reads final/sound_check.json for the click scan). Numbers
-also go to final/sound_listen.json.
+Run after src/sound.py and tools/animatic/check_sound.py (it reads final/sound_check.json for the click scan at the
+cue ends).
 """
 import json
 import sys
@@ -25,7 +33,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 EP = HERE.parent
 sys.path.insert(0, str(HERE))
-import sound  # noqa: E402  (src/sound.py: its build() gives the murmur alone)
+import sound  # noqa: E402  (src/sound.py: its build(), for the measured fades)
 from sound_design import SR, mono, peak_db  # noqa: E402
 
 FONT = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
@@ -112,7 +120,7 @@ def panel(d, im, x0, y0, x, t0, t1, edge, w, h, title):
     d.text((x0, y0 - 6), title, font=font(13, True), fill=INK, anchor='lb')
 
 
-def stops_png(st, mixm, cues, chk, total, out):
+def stops_png(st, mixm, cues, chk, total, out, fades_=(), silent_tail=None):
     groups = []
     for c in sorted((c for c in cues if c.get('hard_end')), key=lambda c: c['end']):
         if groups and abs(groups[-1]['t'] - c['end']) < 0.002:
@@ -121,10 +129,11 @@ def stops_png(st, mixm, cues, chk, total, out):
             groups.append({'t': c['end'], 'cues': [c]})
     groups.append({'t': total, 'cues': [{'id': 'end of file (every stem)', 'stem': b} for b in ('voice', 'fx', 'music')]})
     clicks = chk.get('clicks', [])
-    W, H, LBL, GAP, ROW = 560, 130, 360, 70, 276
+    W, H, LBL, GAP, ROW = 560, 130, 400, 70, 276
     im = Image.new('RGB', (LBL + 2 * W + GAP + 60, 120 + ROW * len(groups) + 40), SURF)
     d = ImageDraw.Draw(im)
-    d.text((24, 22), 'Part 2: every scripted dead stop, measured (local measurement of final/stems and final/mix.wav)', font=font(22, True), fill=INK)
+    d.text((24, 22), 'Part 2 (story v2): every scripted dead stop, measured (local measurement of final/stems and final/mix.wav; locally '
+           'synthesized sound, not AI)', font=font(22, True), fill=INK)
     d.text((24, 56), 'Top of each panel: spectrogram 40 Hz-20 kHz (log), white = below -120 dBFS, darkest blue = -30 dBFS and up. Strip under it: '
            'level above 5 kHz (1 ms RMS, dBFS), the click detector. Dashed line: the stop.', font=font(14), fill=INK2)
     d.text((24, 78), 'A click would show as a vertical dark stripe and an orange spike on the dashed line; an 8 ms fade shows as a clean '
@@ -142,7 +151,8 @@ def stops_png(st, mixm, cues, chk, total, out):
              'stem_rms_10ms_before_db': round(rms_db(x[i - 480:i]), 1), 'stem_rms_10ms_after_db': round(rms_db(x[i:i + 480]), 1),
              'mix_rms_10ms_before_db': round(rms_db(mixm[i - 480:i]), 1), 'mix_rms_10ms_after_db': round(rms_db(mixm[i:i + 480]), 1),
              'click_scan': [{k_: v for k_, v in c.items() if k_ in ('stem', 'edge', 'hf_db', 'hf_before_db', 'jump_db', 'click')}
-                            for c in clicks if abs(c['t'] - t) < 0.002]}
+                            for c in clicks if abs(c['t'] - t) < 0.002],
+             'fades_measured': [f for f in fades_ if abs(f['cut_s'] - t) < 0.002]}
         rows.append(r)
         names = sorted({c['id'] for c in g['cues']})
         d.text((24, y0 + 4), f'{t:.3f} s', font=font(18, True), fill=INK)
@@ -155,6 +165,14 @@ def stops_png(st, mixm, cues, chk, total, out):
         lines = [f"stem {'+'.join(stems)}: {r['stem_rms_10ms_before_db']:.0f} -> {max(-240, r['stem_rms_10ms_after_db']):.0f} dBFS",
                  f"mix: {r['mix_rms_10ms_before_db']:.0f} -> {max(-240, r['mix_rms_10ms_after_db']):.0f} dBFS (10 ms each side)",
                  f"HF jump at the stop: {max(jumps):+.1f} dB (click > +12)" if jumps else 'HF jump: not scanned (a new cue starts here)']
+        lines += [f"{f['cue']}: fade {f['fade_ms_measured']:.2f} ms measured, {f['gain_halfway']:.2f} halfway"
+                  if f['gain_halfway'] is not None else f"{f['cue']}: nothing left to fade"
+                  for f in r['fades_measured']]
+        r['starts_here'] = [c['id'] for c in cues if c['stem'] in stems and abs(c['t'] - t) < 0.002]
+        if r['starts_here']:
+            lines.append(f"starts on this frame: {', '.join(r['starts_here'])}")
+        if t == total and silent_tail:
+            lines.append('silent before the end: ' + ', '.join(f'{b} {v:.2f} s' for b, v in silent_tail.items() if v is not None))
         for ln in lines:
             d.text((24, yy), ln, font=font(13), fill=INK2)
             yy += 18
@@ -171,7 +189,8 @@ def seam_png(mixm, total, out):
     W, H = 1400, 260
     im = Image.new('RGB', (W + 140, H + 420), SURF)
     d = ImageDraw.Draw(im)
-    d.text((24, 22), 'Part 2: the loop seam, measured (last 0.5 s of final/mix.wav, then its first 0.5 s)', font=font(22, True), fill=INK)
+    d.text((24, 22), 'Part 2 (story v2): the loop seam, measured (last 0.5 s of final/mix.wav, then its first 0.5 s; locally synthesized '
+           'sound, not AI)', font=font(22, True), fill=INK)
     panel(d, im, 90, 100, x, 0.0, 1.0, 0.5, W, H, 'spectrogram; strip: level above 5 kHz (dBFS), the click detector; line: the seam')
     # waveform envelope
     y0, h = 100 + H + HS + 60, 130
@@ -191,71 +210,88 @@ def seam_png(mixm, total, out):
          'hf_db_first_20ms': round(float(hf[500:521].max()), 1)}
     txt = [f"end: last 100 ms {r['end_rms_last_100ms_db']:.1f} dBFS RMS, last 8 ms (the fade) {r['end_rms_last_8ms_db']:.1f}, last sample "
            f"{r['last_sample']:.1e}   |   start: first sample {r['first_sample']:+.1e}, first 100 ms {r['start_rms_first_100ms_db']:.1f} dBFS RMS "
-           f"(knock-1 on frame 1, under the narrator)",
+           f"(the late third knock on frame 0: the hook)",
            f"above 5 kHz: {r['hf_db_4_20ms_before_seam']:.0f} dBFS in the 4-20 ms before the seam, {r['hf_db_2ms_around_seam']:.0f} at it, "
-           f"{r['hf_db_first_20ms']:.0f} at most in the knock's first 20 ms: the rise at the seam is knock-1's own contact click, not an extra spike"]
+           f"{r['hf_db_first_20ms']:.0f} at most in the knock's first 20 ms: the rise at the seam is the knock's own contact click, not an extra spike"]
     for k, ln in enumerate(txt):
         d.text((90, y0 + h + 20 + 22 * k), ln, font=font(14), fill=INK2)
     im.save(out)
     return r
 
 
-def murmur_png(R, st, total, out):
-    """50 ms RMS of the voice stem and of the murmur alone over B02 and B18-B21."""
-    mx = R['mx']
-    mur = np.zeros(mx.n)
-    for name, bus, j0, y in mx.keep:
-        if name.startswith('closet murmur'):
-            mur[j0:j0 + len(y)] += mono(y)
-    v = st['voice']
-    lines = sorted(((b, s, L['t'], L['t'] + len(L['y']) / SR) for (b, s), L in R['lines'].items()), key=lambda z: z[2])
-    murmur_cues = [(name, j0 / SR, (j0 + len(y)) / SR) for name, bus, j0, y in mx.keep if name.startswith('closet murmur')]
-    wins = [(murmur_cues[0][1] - 0.3, murmur_cues[0][2] + 0.6), (murmur_cues[1][1] - 0.3, murmur_cues[1][2] + 0.8)]
-    W, H = 1300, 240
-    im = Image.new('RGB', (W + 200, 160 + len(wins) * (H + 130) + 60), SURF)
-    d = ImageDraw.Draw(im)
-    d.text((24, 22), "Part 2: the closet's murmur against the voice (local measurement; the murmur alone comes from src/sound.py's build)",
-           font=font(22, True), fill=INK)
-    pk = [round(peak_db(mono(y))) for name, bus, j0, y in mx.keep if name.startswith('closet murmur')]
-    d.text((24, 56), f"Level: 50 ms RMS, mono, dBFS, before the master ({R['stats']['gain_db']:+.1f} dB). The murmur is low-passed at 700 Hz, "
-           f"peak {pk[0]} (B02) / {pk[1]} (B18) dBFS, not ducked, uncaptioned.", font=font(14), fill=INK2)
-    # legend
-    for k, (lab, col) in enumerate((('voice stem', SERIES[0]), ('closet murmur (alone)', SERIES[1]))):
-        x0 = 24 + k * 230
-        d.line([x0, 96, x0 + 30, 96], fill=col, width=3)
-        d.text((x0 + 38, 96), lab, font=font(14), fill=INK, anchor='lm')
-    k_ = int(0.05 * SR)
-    for w_, (t0, t1) in enumerate(wins):
-        y0 = 160 + w_ * (H + 130)
-        x0 = 90
-        d.rectangle([x0, y0, x0 + W, y0 + H], outline=GRID)
-        LO, HI = -80.0, -10.0
-        for lv in range(-80, -9, 10):
-            y = y0 + H - (lv - LO) / (HI - LO) * H
-            d.line([x0, y, x0 + W, y], fill=GRID)
-            d.text((x0 - 6, y), str(lv), font=font(12), fill=INK2, anchor='rm')
-        ts = np.arange(t0, t1, 0.01)
-        for s, col in ((v, SERIES[0]), (mur, SERIES[1])):
-            lv = np.array([rms_db(s[int(t * SR) - k_ // 2:int(t * SR) + k_ // 2]) for t in ts])
-            pts = [(x0 + (t - t0) / (t1 - t0) * W, y0 + H - (np.clip(l, LO, HI) - LO) / (HI - LO) * H) for t, l in zip(ts, lv)]
-            d.line(pts, fill=col, width=2)
-        for s_ in range(int(np.ceil(t0)), int(np.floor(t1)) + 1):
-            xt = x0 + (s_ - t0) / (t1 - t0) * W
-            d.line([xt, y0 + H, xt, y0 + H + 5], fill=INK2)
-            d.text((xt, y0 + H + 8), f'{s_} s', font=font(12), fill=INK2, anchor='ma')
-        shown = [(b, spk, a, z) for b, spk, a, z in lines if a < t1 and z > t0]
-        for k, (b, spk, a, z) in enumerate(shown):  # alternate two rows so neighbouring labels never collide
-            xa, xz = x0 + (max(a, t0) - t0) / (t1 - t0) * W, x0 + (min(z, t1) - t0) / (t1 - t0) * W
-            yl = y0 - 10 - 18 * (k % 2)
-            d.line([xa, yl, xz, yl], fill=INK2, width=2)
-            d.text((xa, yl - 3), f'{b} {spk}', font=font(12), fill=INK2, anchor='lb')
-        d.text((x0, y0 + H + 30), murmur_cues[w_][0], font=font(14, True), fill=INK)
-    rows = sound.murmur_report(R)
-    y = 160 + len(wins) * (H + 130) - 50
-    d.text((90, y), 'Murmur under the voice, per line (RMS over the line): ' + '   '.join(
-        f"{r['beat']} {r['murmur_under_voice_db']:.1f} dB (300-4000 Hz {r['murmur_under_voice_300_4000_db']:.1f})" for r in rows),
-        font=font(14), fill=INK)
-    im.save(out)
+def measure_fades():
+    """Every hard-cut cue's fade, measured: the build as it is against the same build with the cut fades off."""
+    R = sound.build()
+    base = sound.Mixer
+
+    class NoFade(base):
+        def place(self, bus, t, x, name, **kw):
+            if kw.get('end') is not None:
+                kw['fade_out'] = 0.0
+            return super().place(bus, t, x, name, **kw)
+    keep_fade = sound.HARD_CUT_FADE
+    try:
+        sound.Mixer, sound.HARD_CUT_FADE = NoFade, 1 / SR  # (the end-of-file fade: 1 sample, the last one, zeroed)
+        R0 = sound.build()
+    finally:
+        sound.Mixer, sound.HARD_CUT_FADE = base, keep_fade
+    k0 = {(name, bus, j0): y for name, bus, j0, y in R0['mx'].keep}
+    rows = []
+    for c, (name, bus, j0, y) in zip(R['mx'].cues, R['mx'].keep):
+        if not c['hard_end']:
+            continue
+        y0 = k0[(name, bus, j0)]
+        n = len(y)
+        a, b = mono(y), mono(y0[:n])
+        win = slice(max(0, n - int(0.03 * SR)), n)
+        ok = np.abs(b[win]) > 1e-4 * np.abs(b[win]).max()
+        g = np.full(n, np.nan)
+        g[win][ok] = (a[win] / np.where(ok, b[win], 1))[ok]
+        idx = np.arange(n)[win][ok]
+        under = idx[g[idx] < 1 - 1e-4]
+        first = int(under[0]) if len(under) else n
+        mid = first + (n - first) // 2
+        near = idx[np.argmin(np.abs(idx - mid))] if len(idx) else None
+        rows.append({'cue': name, 'stem': bus, 'cut_s': round((j0 + n) / SR, 4),
+                     'fade_samples': n - first + 1 if first < n else 0,  # (the ramp's unity first sample, then those under unity)
+                     'fade_ms_measured': round((n - first + 1) / SR * 1000, 2) if first < n else 0.0,
+                     'gain_halfway': None if near is None else round(float(g[near]), 3),
+                     'last_sample_of_cue': float(np.abs(y[-1]).max()) if n else 0.0,
+                     'unfaded_level_10ms_before_db': round(rms_db(b[n - int(0.01 * SR):n]), 1)})
+    tail = {b_: round(float((len(R['mx'].bus[b_]) - 1 - np.flatnonzero(np.abs(R['mx'].bus[b_]).max(1) > 0)[-1]) / SR), 4)
+            if np.abs(R['mx'].bus[b_]).max() > 0 else None for b_ in ('voice', 'fx', 'music')}
+    return rows, tail
+
+
+def cut_scan(st, mixm, tl, cues, man):
+    """The click scan at every picture cut (each stem and the mix)."""
+    import check_sound as C
+    rows = []
+    for cut in tl['cuts']:
+        t = cut['t']
+        i = int(round(t * SR))
+        r = {'t': t, 'cut': f"{cut['from']} > {cut['to']}", 'stems': {}}
+        for name, x in list(st.items()) + [('mix', mixm)]:
+            a, b = max(0, i - int(0.05 * SR)), min(len(x), i + int(0.05 * SR))
+            seg = x[a:b]
+            if not np.abs(seg).max() > 0:
+                r['stems'][name] = {'silent': True}
+                continue
+            env = C.hf_env(seg, SR)
+            at = lambda u: env[int(np.clip(i + u * SR - a, 0, len(env) - 1))]
+            ref = float(np.max([at(-u / 1000) for u in range(4, 21)]))
+            hit = float(np.max([at(u / 10000) for u in range(-5, 21)]))
+            steps = np.abs(np.diff(seg))
+            step_cut = float(steps[i - a - 24:i - a + 24].max())
+            step_typ = float(np.percentile(steps, 99)) + 1e-12
+            on = [c['id'] for c in cues if (c['stem'] == name or name == 'mix') and c['stem'] != 'voice' and -0.02 <= c['t'] - t <= 0.002]
+            on += [f"line {m['beat']} s{m['sentence']} (t0 {m['t0']:.3f})" for m in man
+                   if name in ('voice', 'mix') and -0.05 <= m['t0'] - t <= 0.025]  # (a line starting on the cut: its first word)
+            r['stems'][name] = {'hf_before_db': round(ref, 1), 'hf_at_cut_db': round(hit, 1), 'hf_jump_db': round(hit - ref, 1),
+                                'step_at_cut_vs_p99': round(step_cut / step_typ, 2), 'cue_starts_here': on,
+                                'click': bool(hit - ref > 12 and hit > -90 and not on)}
+        r['click'] = any(v.get('click') for v in r['stems'].values())
+        rows.append(r)
     return rows
 
 
@@ -265,18 +301,34 @@ def main():
     mixm = sf.read(fin / 'mix.wav')[0].mean(1)
     cues = json.loads((EP / 'edit' / 'sound_cues.json').read_text())
     chk = json.loads((fin / 'sound_check.json').read_text())
+    tl = json.loads((EP / 'edit' / 'timeline.json').read_text())
     total = len(mixm) / SR
     sys.path.insert(0, str(sound.TOOLS))
-    out = {'stops': stops_png(st, mixm, cues['cues'], chk, total, fin / 'sound-stops.png'),
-           'loop_seam': seam_png(mixm, total, fin / 'sound-loop-seam.png')}
-    R = sound.build()
-    out['murmur'] = murmur_png(R, st, total, fin / 'sound-murmur.png')
+    fades_, silent_tail = measure_fades()
+    out = {'fades': fades_, 'stems_silent_before_end_s': silent_tail}
+    out['stops'] = stops_png(st, mixm, cues['cues'], chk, total, fin / 'sound-stops.png', fades_, silent_tail)
+    out['loop_seam'] = seam_png(mixm, total, fin / 'sound-loop-seam.png')
+    man = json.loads((EP / 'audio' / 'lines' / 'manifest.json').read_text())
+    out['picture_cuts'] = cut_scan(st, mixm, tl, cues['cues'], man)
+    out['picture_cut_clicks'] = [r['t'] for r in out['picture_cuts'] if r['click']]
     (fin / 'sound_listen.json').write_text(json.dumps(out, indent=1))
+    for r in fades_:
+        print(f"fade  {r['cut_s']:8.3f}  {r['stem']:5s} {r['cue']:12s} measured {r['fade_ms_measured']:5.2f} ms, gain halfway {r['gain_halfway']}, "
+              f"last sample {r['last_sample_of_cue']:.1e}")
+    print('stems silent before the end of the file (s):', silent_tail)
     for r in out['stops']:
         print(f"{r['t']:8.3f}  {'+'.join(r['stems']):11s} stem {r['stem_rms_10ms_before_db']:7.1f} -> {r['stem_rms_10ms_after_db']:7.1f}  "
               f"mix {r['mix_rms_10ms_before_db']:6.1f} -> {r['mix_rms_10ms_after_db']:6.1f}  HF jumps {[c['jump_db'] for c in r['click_scan']]}  {r['stopped']}")
+    def cell(v):
+        if v.get('silent'):
+            return 'silent'
+        on = f" (cue {','.join(v['cue_starts_here'])})" if v['cue_starts_here'] else ''
+        return f"HF {v['hf_jump_db']:+.1f} dB, step x{v['step_at_cut_vs_p99']:.2f}{on}"
+    for r in out['picture_cuts']:
+        print(f"cut {r['t']:8.4f} {r['cut']:14s} " + '  '.join(f'{k}: {cell(v)}' for k, v in r['stems'].items())
+              + ('  CLICK' if r['click'] else ''))
     print('loop seam:', out['loop_seam'])
-    print('murmur:', out['murmur'])
+    print('clicks at picture cuts:', out['picture_cut_clicks'] or 'none')
 
 
 if __name__ == '__main__':
