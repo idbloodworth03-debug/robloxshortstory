@@ -33,7 +33,8 @@ audio/word_times.json.
   * Hard cuts: every effect and music buffer ends through an 8 ms fade (Mixer below), and every scripted dead stop is
     an 8 ms fade (sound_design.HARD_CUT_FADE; the creator: 5-10 ms). They are listed in edit/sound_cues.json
     ('hard_cuts', 'music_hard_cuts'); src/sound_listen.py measures each fade against an unfaded build.
-  * Mix and master as Part 1 (sound_design.master): -14.0 LUFS integrated, true peak <= -1.5 dBTP, 48 kHz 24-bit.
+  * Mix and master as Part 1 (sound_design.master): -14.0 LUFS integrated, 48 kHz 24-bit, with a -1.8 dBTP ceiling
+    on the WAV (WAV_CEILING) so the exported AAC lands at or below the brief's -1.5 dBTP (TP_MAX_MP4).
 
 Writes final/stems/{voice,fx,music}.wav (48 kHz stereo 24-bit), final/mix.wav (the master, 24-bit, 74.400 s),
 edit/sound_cues.json (every cue's stem, time, anchor, peak, duck and purpose; the master; the hard cuts; per line the
@@ -67,6 +68,10 @@ SIG_PEAK, SIG_ROOM = -5.6, -11.0  # the signature knock: dry peak + room send, a
 SCARE_PEAK, SCARE_ROOM, SCARE_ROOM_HP = -2.2, -18.0, 150.0  # the late third knock (E2: the biggest scare, dry and close, -2 dBFS before the
 #   master, a sub drop ringing about 1 s; its layers: sfx.scare_knock / sfx.SCARE_LAYERS)
 SCARE_DUCK_AFTER = 0.45  # s: the scare's tail ducks 6 dB under the next line from 0.45 s (timeline: knock-hook)
+WAV_CEILING = -1.8  # dBTP, this episode's WAV master ceiling (the shared TP_CEILING is -1.5): ffmpeg's AAC at 320k
+#   pushes the signature knock take (f0 hook, knock-3) about 0.2 dB over the WAV, so -1.5 gave -1.39 dBTP in the MP4,
+#   over the brief's -1.5; -1.8 measured -1.60 (the overshoot is not monotonic: -1.6 gave -1.36, -1.7 gave -1.25)
+TP_MAX_MP4 = -1.5  # dBTP the exported MP4 must meet (the brief); check_sound.py tests it (tp_max_mp4)
 FREEZE_PEAK = -7.0  # the stinger: under the scare by true peak and loudness (E1), checked by check_sound
 DRONE = {'hook': -31.5, 'bed': -32.0, 'low': -42.0, 'dip': -8.0, 'thin': -3.0}  # drone RMS (dBFS) / moves (dB)
 
@@ -298,7 +303,7 @@ def build():
 
     mix = sum(mx.bus[b] for b in sd.STEMS)
     sd.audibility(mx, mono(mix))
-    master_mix, stats = sd.master(mix)
+    master_mix, stats = sd.master(mix, ceiling=WAV_CEILING)
     return dict(mx=mx, master=master_mix, stats=stats, lines=lines, EV=EV, B=B, tl=tl, man=man, wt=wt, total=total,
                 duck_report=duck_report, drone_bed=drone_bed, voice_residual=voice_residual, door_pan=door_pan)
 
@@ -417,7 +422,7 @@ def check_config(R, sil):
             'offset_events': {k: list(v) for k, v in OFFSET_EVENTS.items()},
             'silence': [{'name': s['name'], 'start': s['start_s'], 'end': ev_id, 'mix_silent_min_s': s['mix_silent_min_s']}
                         for s, ev_id in zip(sil, ('stamp', 'knock-1'))],
-            'mp4_marks': ['knock-hook', 'knock-1', 'knock-3', 'freeze'],
+            'mp4_marks': ['knock-hook', 'knock-1', 'knock-3', 'freeze'], 'tp_max_mp4': TP_MAX_MP4,
             'faint_beds': [],
             'music_under_voice_db': [15.0, 20.0],
             'hit_prefixes': ['knock'],

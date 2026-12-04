@@ -248,10 +248,12 @@ SCARE_LAYERS = {'shudder': 2.6, 'ring': 0.6, 'drive': 4.5, 'sub': 0.15}  # (weig
 
 def scare_knock(knock):
     """B18's late third knock, the biggest scare (VIDEO_RULES E2: the loudest sound on full range AND on a phone, dry and
-    close, a sub drop ringing about 1 s). `knock` is Part 1's signature knock file 3 with its sub, untouched; on top of
-    it the door shudders in its frame (door_shudder) and its slab rings (door_ring), the three softly saturated
-    together (tanh, drive SCARE_LAYERS['drive']: a lower crest factor, so the knock fills a phone speaker under the same
-    -2 dBFS peak), plus the separate sub drop (scare_sub, a 12 ms attack, faded out at its end). Peak 1."""
+    close, a sub drop ringing about 1 s). `knock` is Part 1's signature knock file 3 with its sub; on top of it the
+    door shudders in its frame (door_shudder) and its slab rings (door_ring), and the three are saturated TOGETHER
+    (tanh, drive SCARE_LAYERS['drive']: a lower crest factor, so the knock fills a phone speaker under the same -2 dBFS
+    peak), plus the separate sub drop (scare_sub, a 12 ms attack, faded out at its end). Peak 1. So the knock itself is
+    Part 1's file 3 saturated again, not untouched: measured against file 3, correlation 0.78 over the first 30 ms and
+    0.59 over 30-150 ms, about +5.5 dB at 2 kHz and +12 dB at 4 kHz relative to 1 kHz (step-5 sound review)."""
     w = SCARE_LAYERS
     mids = sd.saturate(lay((0, norm(knock), 1.0), (0, norm(door_shudder()), w['shudder']), (0, norm(door_ring()), w['ring'])), w['drive'])
     sub = scare_sub()

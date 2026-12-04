@@ -7,12 +7,12 @@
  },
  "mix": "final/mix.wav",
  "master": {
-  "gain_db": 2.6,
-  "limiter_max_gr_db": 1.92,
-  "ceiling_dbtp": -1.5,
+  "gain_db": 2.7,
+  "limiter_max_gr_db": 2.32,
+  "ceiling_dbtp": -1.8,
   "I": -14.0,
   "LRA": 3.4,
-  "TP": -1.5,
+  "TP": -1.8,
   "how": "mix = true-peak limiter(10^(gain_db/20) * (voice + fx + music)), ceiling in dBTP"
  },
  "cues": [

@@ -860,12 +860,12 @@
   "mix.wav": {
    "I_LUFS": -14.0,
    "LRA_LU": 3.4,
-   "TP_dBTP": -1.5,
+   "TP_dBTP": -1.8,
    "loudnorm": {
-    "input_i": -14.09,
-    "input_tp": -1.5,
-    "input_lra": 3.3,
-    "input_thresh": -25.24
+    "input_i": -14.03,
+    "input_tp": -1.8,
+    "input_lra": 3.2,
+    "input_thresh": -25.15
    }
   }
  },
@@ -1154,7 +1154,7 @@
    "sii_ok": true,
    "heard_voice": "BUT IT HURT HER TOO SHE SAID",
    "match_voice": 0.75,
-   "heard_mix": "YES IT HURT HER TOO AND",
+   "heard_mix": "IT HURT HER TOO SAID",
    "match_mix": 0.75,
    "dry_match": 0.75,
    "masked": false
@@ -1205,7 +1205,7 @@
    "sii_ok": true,
    "heard_voice": "NO SO I DON'T SAID",
    "match_voice": 1.0,
-   "heard_mix": "NO SO I DON'T SAID",
+   "heard_mix": "NO SO I DON'T SAID I",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1222,7 +1222,7 @@
    "sii_ok": true,
    "heard_voice": "NO POWER NORTH",
    "match_voice": 1.0,
-   "heard_mix": "NO POWER NORMAN",
+   "heard_mix": "NO POWER NORTH",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1290,7 +1290,7 @@
    "sii_ok": true,
    "heard_voice": "THEN BRODIE FALLS ASLEEP ON THE COUCHES",
    "match_voice": 0.83,
-   "heard_mix": "BROTHER BRODIE FALLS ASLEEP ON THE COUCH",
+   "heard_mix": "BUT BRODIE FALLS ASLEEP ON THE COUCH",
    "match_mix": 1.0,
    "dry_match": 0.83,
    "masked": false
@@ -1358,7 +1358,7 @@
    "sii_ok": true,
    "heard_voice": "WHERE YOU AT HELEN",
    "match_voice": 1.0,
-   "heard_mix": "WHERE YOU AT HELP",
+   "heard_mix": "WHERE ARE YOU AT HELEN",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1392,7 +1392,7 @@
    "sii_ok": true,
    "heard_voice": "THEN HE ANSWERED HIS OWN VOICE",
    "match_voice": 1.0,
-   "heard_mix": "YES HE ANSWERED HIS OWN VOICE",
+   "heard_mix": "HE ANSWERED HIS OWN VOICE",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2245,59 +2245,59 @@
   "scare": "knock-3",
   "t": 60.9,
   "full": {
-   "scare_M_max": -7.8,
+   "scare_M_max": -8.0,
    "loudest_voice_line": "B13 NARRATOR",
-   "its_M_max": -11.3,
-   "margin_db": 3.5,
+   "its_M_max": -11.2,
+   "margin_db": 3.2,
    "per_line": {
-    "B01 GUEST-MILO": -12.1,
-    "B02 NARRATOR": -11.9,
-    "B03 NARRATOR": -11.8,
+    "B01 GUEST-MILO": -12.0,
+    "B02 NARRATOR": -11.8,
+    "B03 NARRATOR": -11.7,
     "B04 NARRATOR": -12.4,
-    "B05 NARRATOR": -11.7,
-    "B06 NARRATOR": -11.8,
-    "B07 GUEST-MILO": -12.2,
-    "B08 BRODY": -11.5,
-    "B09 NARRATOR": -12.3,
-    "B10 NARRATOR": -11.5,
-    "B11 NARRATOR": -12.0,
-    "B12 BRODY": -11.9,
-    "B13 NARRATOR": -11.3,
-    "B14 NARRATOR": -12.0,
-    "B15 GUEST-BRODY": -11.8,
-    "B16 BRODY": -11.9,
-    "B17 NARRATOR": -11.9,
-    "B18 GUEST-MILO": -11.8,
-    "B19 NARRATOR": -11.7,
-    "B20 NARRATOR": -11.6
+    "B05 NARRATOR": -11.6,
+    "B06 NARRATOR": -11.7,
+    "B07 GUEST-MILO": -12.1,
+    "B08 BRODY": -11.4,
+    "B09 NARRATOR": -12.2,
+    "B10 NARRATOR": -11.4,
+    "B11 NARRATOR": -11.9,
+    "B12 BRODY": -11.8,
+    "B13 NARRATOR": -11.2,
+    "B14 NARRATOR": -11.9,
+    "B15 GUEST-BRODY": -11.7,
+    "B16 BRODY": -11.8,
+    "B17 NARRATOR": -11.8,
+    "B18 GUEST-MILO": -11.7,
+    "B19 NARRATOR": -11.6,
+    "B20 NARRATOR": -11.5
    }
   },
   "hp250": {
-   "scare_M_max": -10.9,
+   "scare_M_max": -11.1,
    "loudest_voice_line": "B13 NARRATOR",
-   "its_M_max": -12.1,
-   "margin_db": 1.2,
+   "its_M_max": -12.0,
+   "margin_db": 0.9,
    "per_line": {
-    "B01 GUEST-MILO": -13.6,
-    "B02 NARRATOR": -12.7,
-    "B03 NARRATOR": -12.7,
-    "B04 NARRATOR": -13.4,
-    "B05 NARRATOR": -12.9,
-    "B06 NARRATOR": -13.5,
-    "B07 GUEST-MILO": -13.0,
-    "B08 BRODY": -13.3,
-    "B09 NARRATOR": -12.9,
-    "B10 NARRATOR": -12.3,
-    "B11 NARRATOR": -13.2,
+    "B01 GUEST-MILO": -13.5,
+    "B02 NARRATOR": -12.6,
+    "B03 NARRATOR": -12.6,
+    "B04 NARRATOR": -13.3,
+    "B05 NARRATOR": -12.8,
+    "B06 NARRATOR": -13.4,
+    "B07 GUEST-MILO": -12.9,
+    "B08 BRODY": -13.2,
+    "B09 NARRATOR": -12.8,
+    "B10 NARRATOR": -12.2,
+    "B11 NARRATOR": -13.1,
     "B12 BRODY": -13.5,
-    "B13 NARRATOR": -12.1,
-    "B14 NARRATOR": -12.9,
-    "B15 GUEST-BRODY": -13.2,
-    "B16 BRODY": -12.8,
-    "B17 NARRATOR": -12.7,
-    "B18 GUEST-MILO": -13.3,
-    "B19 NARRATOR": -12.4,
-    "B20 NARRATOR": -12.3
+    "B13 NARRATOR": -12.0,
+    "B14 NARRATOR": -12.8,
+    "B15 GUEST-BRODY": -13.1,
+    "B16 BRODY": -12.7,
+    "B17 NARRATOR": -12.6,
+    "B18 GUEST-MILO": -13.2,
+    "B19 NARRATOR": -12.3,
+    "B20 NARRATOR": -12.2
    }
   },
   "loudest_ok": true,
@@ -2313,11 +2313,11 @@
      69.7,
      70.2
     ],
-    "scare_tp_dbtp": -1.5,
-    "stinger_tp_dbtp": -4.4,
-    "tp_margin_db": 2.9,
-    "scare_M_max": -7.8,
-    "stinger_M_max": -16.1,
+    "scare_tp_dbtp": -1.8,
+    "stinger_tp_dbtp": -4.3,
+    "tp_margin_db": 2.5,
+    "scare_M_max": -8.0,
+    "stinger_M_max": -16.0,
     "ok": true
    },
    "ok": true
@@ -2352,12 +2352,12 @@
   {
    "name": "loudness -14.0 LUFS +-0.05 (mix.wav)",
    "pass": true,
-   "measured": "-14.0 LUFS (loudnorm -14.09), LRA 3.4 LU"
+   "measured": "-14.0 LUFS (loudnorm -14.03), LRA 3.4 LU"
   },
   {
    "name": "true peak <= -1.5 dBTP (mix.wav)",
    "pass": true,
-   "measured": "-1.5 dBTP (loudnorm -1.5)"
+   "measured": "-1.8 dBTP (loudnorm -1.8)"
   },
   {
    "name": "intelligibility: extended SII >= 0.8 on every line (target 0.90)",
@@ -2387,12 +2387,12 @@
   {
    "name": "the biggest scare (knock-3) is the loudest moment on full range AND on a phone (250 Hz high-pass), every voice line included (max momentary loudness, mix.wav)",
    "pass": true,
-   "measured": "full: -7.8 LUFS M against -11.3 (B13 NARRATOR), margin +3.50 dB; hp250: -10.9 LUFS M against -12.1 (B13 NARRATOR), margin +1.20 dB"
+   "measured": "full: -8.0 LUFS M against -11.2 (B13 NARRATOR), margin +3.20 dB; hp250: -11.1 LUFS M against -12.0 (B13 NARRATOR), margin +0.90 dB"
   },
   {
    "name": "the stinger (freeze) stays under the biggest scare: true peak >= 1 dB under it, loudness under it",
    "pass": true,
-   "measured": "mix.wav: true peak -4.4 against -1.5 dBTP (margin +2.90 dB), M -16.1 against -7.8 LUFS"
+   "measured": "mix.wav: true peak -4.3 against -1.8 dBTP (margin +2.50 dB), M -16.0 against -8.0 LUFS"
   }
  ],
  "all_checks_pass": true

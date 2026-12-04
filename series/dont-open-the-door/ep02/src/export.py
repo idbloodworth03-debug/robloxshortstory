@@ -8,7 +8,7 @@
 
 1. Export (Part G). The picture master render/picture.mp4 (src/edit.py: 2232 frames, captions, overlays, grade, shakes,
    punch-ins, BLACK and FREEZE all burnt in, no audio) and the mastered mix final/mix.wav (src/sound.py: 48 kHz stereo,
-   3,571,200 samples = 74.400 s, -14 LUFS, -1.5 dBTP) become final/dont-open-the-door-ep02.mp4:
+   3,571,200 samples = 74.400 s, -14 LUFS, a -1.8 dBTP ceiling) become final/dont-open-the-door-ep02.mp4:
      video  libx264 -preset medium -crf 20 -maxrate RATE -bufsize 2xRATE -profile:v high -pix_fmt yuv420p, bt709
             tags, a constant 30 fps. RATE starts at Part G's 11M and steps down only while the file is over MAX_MB
             (95 MB, so it can be committed; Part G allows 100 MB). Why the cap and not the CRF: this picture is so
@@ -32,8 +32,9 @@
                 the loudest 0.6 s voice window of each sixth of the episode (+-60 ms searched): every lag 0 samples;
                 plus the whole file against final/mix.wav (best lag over +-100 samples, and the coding residual)
      loudness   ffmpeg ebur128=peak=true and loudnorm on the MP4: -14 LUFS +-0.5; true peak <= -1.0 dBTP (H1, the
-                gate) and the brief's tighter <= -1.5 dBTP (a MISS, not a failure: E3 puts -1.5 on the WAV so that the
-                AAC stays <= -1.0; the master is not re-levelled at export)
+                gate) and the brief's tighter <= -1.5 dBTP, both ebur128 and loudnorm (a FAIL: src/sound.py masters
+                the WAV to -1.8 dBTP so the AAC's overshoot on the signature knock stays under -1.5; the export never
+                re-levels the master)
      events     every timeline sync event, on the decoded AAC. Each event is measured in its own layer OF THE EXPORTED
                 AUDIO: the MP4 minus the master gain x the other two stems (final/stems/*.wav), so a voice syllable
                 cannot stand in for a squeak and vice versa:
@@ -55,7 +56,8 @@
                 so the edit's 1/255 decode fix and its grade cannot pass for motion) and the best shift must be 0,
                 or the segment is static (all shifts within 0.05 of 255: nothing moves to tell them apart; its ends
                 are pinned by the cut test); every moving frame must be closest to its own preview frame; every
-                frame's own difference must be small (shake, freeze and black frames are tested their own way);
+                frame's own difference must be small (shake, crush, freeze and black frames are tested their own way:
+                a crushed frame (C4, B17's hold) must be its preview frame times the edit's crush factor);
                 each side of every cut must match its own side
      near-cut   every voice line that ends less than 0.1 s before the next cut (D3), from audio/word_times.json
                 (last word's end) and audio/lines/manifest.json (the clip's end), against timeline.json's cuts
@@ -99,7 +101,7 @@ CHECK_JSON = EP / 'final' / 'export_check.json'
 MAX_MB = 95.0                         # 1e6 bytes; the repo's commit limit (Part G: < 100 MB)
 CRF = 20                              # Part G
 MAXRATES = (11.0, 10.5, 10.0, 9.5, 9.0, 8.5, 8.0)   # Mb/s: Part G's 11M first; bufsize = 2x
-TP_MAX = -1.5                         # dBTP on the decoded AAC (this export's target; H1's limit is -1.0)
+TP_MAX = -1.5                         # dBTP on the decoded AAC (the brief; H1's limit is -1.0; the WAV is at -1.8)
 LUFS, LUFS_TOL = -14.0, 0.5
 TOL_F = 1                             # sync tolerance in frames
 PART_G_V = ['-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
@@ -350,11 +352,11 @@ def loudness_checks(path, label):
            f"{lm['I_LUFS']:.1f} LUFS integrated (loudnorm {lm['loudnorm']['input_i']:.2f}), LRA {lm['LRA_LU']:.1f} LU")
     report(f'{label}: true peak <= -1.0 dBTP (H1)', lm['TP_dBTP'] <= -1.0,
            f"{lm['TP_dBTP']:.1f} dBTP (ebur128 peak=true), loudnorm input_tp {lm['loudnorm']['input_tp']:.2f}")
-    report(f'{label}: true peak <= {TP_MAX} dBTP (this export brief; E3 puts -1.5 on the WAV so the AAC stays <= -1.0)',
+    report(f'{label}: true peak <= {TP_MAX} dBTP (the brief; ebur128 and loudnorm)',
            lm['loudnorm']['input_tp'] <= TP_MAX and lm['TP_dBTP'] <= TP_MAX,
-           f"{lm['TP_dBTP']:.1f} dBTP / loudnorm {lm['loudnorm']['input_tp']:.2f}: the AAC adds ~0.1 dB on the signature knock take "
-           f"(the f0 hook and knock-3), where mix.wav sits on its -1.5 ceiling; meeting -1.5 here = a -0.15 dB trim "
-           f"(-14.25 LUFS) or a -1.65 dBTP master ceiling, the sound step's call", miss=True)
+           f"{lm['TP_dBTP']:.1f} dBTP / loudnorm {lm['loudnorm']['input_tp']:.2f}; the AAC pushes the signature knock take "
+           f"(the f0 hook and knock-3) over mix.wav's -1.8 dBTP ceiling (src/sound.py WAV_CEILING; at -1.5 the 320k "
+           f"MP4 measured -1.39)")
     return lm
 
 
@@ -489,6 +491,7 @@ def picture_checks():
         shake.update(range(s['frame'], s['frame'] + s['frames']))
     fz0, fz1 = pic['freeze']
     bk0, bk1 = pic['black']
+    crush = {int(f): k for f, k in pic.get('crush', {}).get('factor', {}).items()}  # C4: frame -> the edit's crush factor
 
     def d(fi, fj):  # mean |difference| outside the boxes (0-255 luma)
         k = keep[fi]
@@ -508,7 +511,7 @@ def picture_checks():
         a0, a1 = s['frame0'], s['frame1']
         tot = {sh: [] for sh in shifts}
         for fi in range(a0 + 2, a1 - 2):
-            if fi in shake:
+            if fi in shake or fi in crush:
                 continue
             ds = {sh: dc(fi, fi + sh) for sh in shifts}
             for sh in shifts:
@@ -558,6 +561,31 @@ def picture_checks():
         for fi in range(s['frame'], s['frame'] + s['frames']):
             ds = {sh: d(fi, fi + sh) for sh in shifts if 0 <= fi + sh < N}
             sh_rows.append({'shake': name, 'frame': fi, 'd0': round(ds[0], 2), 'best': min(ds, key=ds.get)})
+    # crush (C4, B17's hold): each crushed frame = its preview frame x the edit's factor. The export/preview mean-luma
+    # ratio (outside the boxes) is measured per frame and divided by the same shot's ratio on the 10 uncrushed frames
+    # just before the crush (the grade and the encodes lift a dark shot's luma ~3% against the preview), and the frame
+    # after the crush (knock-1, shaken: a mean ratio does not care) must be back at that baseline
+    def ratio(fi):
+        k = keep[fi]
+        return float(gx[fi][k].mean() / max(gp[fi][k].mean(), 1e-9))
+    cr_rows = []
+    if crush:
+        c0, c1 = min(crush), max(crush)
+        base = float(np.median([ratio(f) for f in range(c0 - 10, c0)]))
+        for fi, kf in sorted(crush.items()):
+            k = keep[fi]
+            x, y = gx[fi][k], gp[fi][k]
+            cr_rows.append({'frame': fi, 'factor': kf, 'ratio': round(ratio(fi), 4), 'factor_measured': round(ratio(fi) / base, 4),
+                            'd_scaled': round(float(np.abs(x - kf * y).mean()), 3), 'd_unscaled': round(float(np.abs(x - y).mean()), 3)})
+        after = ratio(c1 + 1) / base
+        bad_cr = [r for r in cr_rows if abs(r['factor_measured'] - r['factor']) > 0.02 or r['d_scaled'] > 2.5]
+        report(f"picture: crush frames f{c0}-f{c1} (C4, B17's hold) = the preview x the crush factor; released on knock-1 (f{c1 + 1})",
+               not bad_cr and abs(after - 1) <= 0.02,
+               f"{len(cr_rows)} frames; measured factor {min(r['factor_measured'] for r in cr_rows):.3f}-"
+               f"{max(r['factor_measured'] for r in cr_rows):.3f} against {min(crush.values()):.2f}-{max(crush.values()):.2f} (export/preview "
+               f"luma ratio over the shot's own ratio {base:.3f} on f{c0 - 10}-f{c0 - 1}); |export - factor x preview| max "
+               f"{max(r['d_scaled'] for r in cr_rows):.2f} (unscaled {max(r['d_unscaled'] for r in cr_rows):.2f}); f{c1 + 1} (knock-1) "
+               f"{after:.3f} of the baseline" + (f'; BAD {bad_cr}' if bad_cr else ''))
     report('picture: shake frames (moved by the edit, compared unaligned)', True,
            f"{len(sh_rows)} frames, mean |diff| {np.mean([r['d0'] for r in sh_rows]):.2f}, max {max(r['d0'] for r in sh_rows):.2f}; "
            f"closest to their own preview frame: {sum(r['best'] == 0 for r in sh_rows)}/{len(sh_rows)}", info=True)
@@ -577,7 +605,7 @@ def picture_checks():
     report(f'picture: FREEZE f{fz0}-{fz1} holds the preview frame (above the card, under tint/flash/vignette)', min(rs) >= 0.9,
            f'correlation with the preview frame: min {min(rs):.3f} (f{fz0 + int(np.argmin(rs))}), median {np.median(rs):.3f}; '
            f'preview itself still after its 8-frame punch ease: max change {still:.2f}')
-    return {'segments': seg_rows, 'cuts': cut_rows, 'shakes': sh_rows, 'black_max': blk, 'freeze_corr_min': min(rs),
+    return {'segments': seg_rows, 'cuts': cut_rows, 'shakes': sh_rows, 'crush': cr_rows, 'black_max': blk, 'freeze_corr_min': min(rs),
             'frame_diff': {'n': len(d0s), 'median': float(np.median(d0s)), 'p99': float(np.percentile(d0s, 99)), 'max': worst[0],
                            'max_frame': worst[1]}, 'off_by_one_frames': off}
 

@@ -7,7 +7,7 @@ Writes the two check sheets (phone size, 270x480 per frame, boxes drawn):
 
     final/caption-check-sheet.jpg   every caption chunk (spoken and sound) on its 4th frame: its box (green), the safe
                                     zone (cyan), the keep-clear areas (faces magenta: a tracked head box below its top 28%, which is hair or
-                                    beanie; light pool and hands orange), the
+                                    beanie; S12's back of Brody's head magenta too; light pool and hands orange), the
                                     other overlays (yellow)
     final/overlay-check-sheet.jpg   every edit_only event (and the knocks' edit parts) on its own frame, same colours
 
@@ -119,15 +119,24 @@ class Checker:
 
     # ------------------------------------------------------------------ keep-clear areas (screen pixels per frame)
     def keep_clear(self, fi):
-        """[(label, kind, box)]: visible faces (tracked head boxes), S08's light pool (B11/B12), Milo's hands (S13a/b);
-        all mapped through the frame's view (punch-ins, shakes)."""
+        """[(label, kind, box)]: visible faces (tracked head boxes), S08's light pool (B11/B12), Milo's hands (S13a/b),
+        the back of Brody's head in S12 and on the freeze (kind 'head': captions AND overlays keep off it); all mapped
+        through the frame's view (punch-ins, shakes, the freeze punch-in)."""
         ed = self.ed
         seg = ed.seg_of(fi)
         sid, lf = seg['id'], fi - seg['f0']
-        if seg['kind'] != 'clip':
-            return []
         win = ed.view(fi, seg)
         mp = lambda b: (*ed.to_screen(win, b[:2]), *ed.to_screen(win, b[2:]))  # noqa: E731
+        if seg['kind'] == 'freeze':  # the held S12 last frame: S12's keep-clear areas marked for the freeze
+            s12 = ed.SEG['S12']
+            out = []
+            for kc in self.tracks['keep_clear']:
+                if kc['segment'] == 'S12' and kc.get('freeze') and 'per_frame' in kc:
+                    rows = self.per_frame(kc)
+                    out.append((kc['name'], kc.get('kind', 'area'), mp(rows[s12['f1'] - s12['f0'] - 1])))
+            return out
+        if seg['kind'] != 'clip':
+            return []
         out = []
         for who, rows in self.tracks['faces'].get(sid, {}).items():
             if lf < len(rows) and rows[lf]:  # the face: the head box below its top 28% (the hair / beanie)
@@ -138,11 +147,19 @@ class Checker:
             if kc['segment'] != sid:
                 continue
             if 'box' in kc:
-                out.append((kc['name'], 'area', mp(kc['box'])))
+                out.append((kc['name'], kc.get('kind', 'area'), mp(kc['box'])))
             else:
-                b = self.tracks['segments'][sid]['handsBox'][lf]
-                out.append((kc['name'], 'area', mp(b)))
+                rows = self.per_frame(kc)
+                if lf < len(rows) and rows[lf]:
+                    out.append((kc['name'], kc.get('kind', 'area'), mp(rows[lf])))
         return out
+
+    def per_frame(self, kc):
+        """A keep-clear entry's per-frame boxes: its 'per_frame' path ('segments.<SEG>.<key>') in tracks.json."""
+        node = self.tracks
+        for k in kc['per_frame'].split('.'):
+            node = node[k]
+        return node
 
     # ------------------------------------------------------------------ 1. the file
     def check_file(self):
@@ -216,13 +233,15 @@ class Checker:
                             hair[(el if kind != 'caption' else 'caption ' + el, lab)].add(f)
                         elif kind in ('caption', 'sound'):
                             cap_bad[(el if kind == 'sound' else 'caption ' + el, lab)].add(f)
-                        elif kk == 'face':
+                        elif kk in ('face', 'head'):
                             ovl_bad[(el, lab)].add(f)
-        report('captions keep clear of faces, the B11/B12 light pool and Milo\'s clamped hands (S13a/S13b)', not cap_bad,
+        report('captions keep clear of faces, the B11/B12 light pool, Milo\'s clamped hands (S13a/S13b) and the back of '
+               'Brody\'s head (S12 + freeze)', not cap_bad,
                f'{n_frames} frames with keep-clear areas; ' + ('no caption touches one' if not cap_bad else
                                                               '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in cap_bad.items())))
-        report('overlays keep clear of the visible faces', not ovl_bad,
-               'none touches a face' if not ovl_bad else '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in ovl_bad.items()))
+        report('overlays keep clear of the visible faces and the back of Brody\'s head (S12 + freeze: the beanie and head '
+               'that show the hand on the knob is his)', not ovl_bad,
+               'none touches a face or S12\'s head' if not ovl_bad else '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in ovl_bad.items()))
         if hair:
             report('boxes over the top of a head box (hair / beanie, above the face)', None,
                    '; '.join(f'{a} x {b} {fmt_runs(v, 3)}' for (a, b), v in sorted(hair.items())))
@@ -690,7 +709,7 @@ class Checker:
         d.rectangle(q(SAFE), outline=(0, 220, 255), width=1)
         for lab, kk, kb in self.keep_clear(fi):
             if kk != 'hair':
-                d.rectangle(q(kb), outline=(255, 60, 220) if kk == 'face' else (255, 150, 0), width=1)
+                d.rectangle(q(kb), outline=(255, 60, 220) if kk in ('face', 'head') else (255, 150, 0), width=1)
         for name, el, kind, grp, b, chk in self.boxes.get(fi, []):
             col = (60, 255, 90) if (kind in ('caption', 'sound') or el in hi) else (255, 230, 0)
             d.rectangle(q(b), outline=col, width=2 if el in hi or kind in ('caption', 'sound') else 1)
@@ -715,7 +734,7 @@ class Checker:
 
     def sheets(self, thumbs, ev_thumbs, cap_frames):
         legend = ('Local three.js render + local edit (not AI). Boxes: green = caption / the event\'s element, yellow = other '
-                  'overlays, cyan = safe zone, magenta = faces, orange = light pool / hands.')
+                  'overlays, cyan = safe zone, magenta = faces + the back of Brody\'s head (S12, freeze), orange = light pool / hands.')
         tiles = []
         for fi in sorted(cap_frames):
             for c in cap_frames[fi]:

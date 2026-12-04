@@ -75,6 +75,7 @@
   "knock-3",
   "freeze"
  ],
+ "tp_max_mp4": -1.5,
  "faint_beds": [],
  "music_under_voice_db": [
   15.0,

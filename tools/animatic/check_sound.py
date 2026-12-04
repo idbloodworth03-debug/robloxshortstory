@@ -550,7 +550,7 @@ def main():
         loud[Path(a.mp4).name] = ebur128_file(a.mp4)
         mp4 = mp4_sync(a.mp4, mix, sr, [EV[k] for k in cfg['mp4_marks']])
         offs = [v for v in mp4['offset_ms_at'].values() if v is not None]
-        mp4['ok'] = bool(offs) and max(abs(v) for v in offs) <= 1000 * TOL and loud[Path(a.mp4).name]['TP_dBTP'] <= -1.0
+        mp4['ok'] = bool(offs) and max(abs(v) for v in offs) <= 1000 * TOL and loud[Path(a.mp4).name]['TP_dBTP'] <= cfg['tp_max_mp4'] + 1e-9
         print('mp4:', mp4)
 
     # ------------------------------------------------ voices on top

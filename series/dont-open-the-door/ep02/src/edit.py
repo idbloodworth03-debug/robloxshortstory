@@ -3,7 +3,7 @@
 
 The 17 frame-exact clips of edit/timeline.json, the edit-made BLACK (f1373-1444, true black) and the FREEZE (S12's last
 frame held, f2091-2231), with every edit-level effect (the B12 snap punch-in, the frame shakes, a light cold-shadow
-grade, the freeze, its punch-in and the end card), every edit_only event's picture (the 3 HOURS EARLIER card, the rule
+grade, C4's 25% crush on B17's dead-silence hold, the freeze, its punch-in and the end card), every edit_only event's picture (the 3 HOURS EARLIER card, the rule
 strips, the marker circles and arrows, the battery icon, the name tag, the stamp, the knock counter, the clock states),
 the captions (F2-F4) and the sound captions (F5). Writes the picture master (no sound; the sound step muxes the mix):
 
@@ -79,7 +79,15 @@ KEY_WORD_LAST = {'B10'}  # 'yellow on don't': the beat says DON'T twice; the key
 # peephole's cracks reach y ~790-1000), so (judgement): S11's two sit on the couch front, S01b's above the cracks.
 SOUND_CAPS = [('knock-1', 'KNOCK.', 156, (500, 1340)), ('knock-2', 'KNOCK.', 156, (500, 1340)),
               ('knock-3', 'KNOCK.', 172, (500, 620))]
-BIGGEST = 'knock-3'
+BIGGEST = 'knock-3'  # F5 exception (deliberate, step-5 picture review): F5 holds the biggest scare's caption to the
+#   end of its beat, but B18 is not sound-only: the copy speaks 15 frames after knock-3 ('BRODY.' at f1842). So it
+#   ends at the next caption (F5's 'ending early at the next hit or caption'), not at f1945; the knock counter's
+#   third (red) dot holds the count to the end of B18, and a 172 px red KNOCK. over the copy's three lines would
+#   bury them
+CRUSH, CRUSH_RAMP = 0.25, 6  # C4: a scripted dead-silence beat crushes the picture 25% toward black. B17 'Then silence
+#   (the hold)': from the first frame of the mix's measured silence (edit/sound_cues.json 'silences', written by
+#   src/sound.py) to knock-1, which releases it on its hit frame; the crush comes in over 6 frames (the silence starts as
+#   the narrator's last word dies away, with no hit to motivate a hard step) and is gone on knock-1 (the hit)
 SOUND_GAP = 3  # frames of blank screen before the next counted hit's caption (each knock reads as its own pop)
 SOUND_HOLD = 0.5
 # frame shakes (C4): event -> (frames, px, scale bump). knock-1/knock-2 are normal hits (C4: 'on each hit'; the
@@ -91,9 +99,14 @@ SHAKES = {'knock-hook': (12, 24, 0.06), 'knock-3': (12, 24, 0.06), 'stamp': (6, 
 LABEL_TEXT = "DON'T OPEN THE DOOR - PART 2"
 LABEL_Y = 200
 CLOCK_XY = (84, 300)
-CLOCK_XY_SEG = {'S11': (84, 470)}  # S11: the bedroom door's new peephole appears at (179, 309) -> (184, 295), under
-#   the corner clock's spot (84-334, 272-328), on knock-1; on the door's plain upper panel the clock stays clear of it,
-#   of the knob (331, 610) and of the arrow (judgement)
+CLOCK_XY_SEG = {'S11': (84, 470),  # S11: the bedroom door's new peephole appears at (179, 309) -> (184, 295), under
+    #   the corner clock's spot (84-334, 272-328), on knock-1; on the door's plain upper panel the clock stays clear of
+    #   it, of the knob (331, 610) and of the arrow (judgement)
+    'S12': (670, 370), 'FREEZE': (670, 370)}  # S12 + the freeze: the corner spot (84-334, 272-328) sits on the back of
+#   Brody's head and his orange beanie (tracked head box 15-309 x 194-509; with the wristband, what shows the hand on the
+#   knob is his), so the clock moves to the door's blank right panel under the tally: ink 670-920 x 342-398, its right
+#   edge on the tally's (x 920), clear of the tally (265-303), the peephole and its freeze circle (377-475 x 161-259)
+#   and the arm and hand (x <= 547). check_picture.py keeps every overlay off that head box (step-5 picture review).
 TALLY_XY = (920, 284)
 COUNTER_Y = 352
 STAMP_REST = (620, 392)  # centre at rest: S11's clear zone (timeline: x ~300-910, y ~240-470) below the tally
@@ -488,12 +501,17 @@ class Edit:
         assert self.SEG['FREEZE']['f0'] == self.f_freeze and self.SEG['BLACK']['f0'] == FE['phone-dies']
         self.f_label0 = FE['card-3h']
         self.f_card_end = self.f_label0 + fr(1.0)  # the card holds 1.0 s
-        self.f_corner = self.f_card_end + 8         # then the card shrinks in place and fades out while the corner
-        #                                             clock fades in (0.27 s; never flies over Brody's head)
+        self.f_corner = min(self.f_card_end + 8, self.SEG['S03']['f0'])  # then the card shrinks in place and fades
+        #   out while the corner clock fades in (never flies over Brody's head); gone by S02's last frame, so no ghost
+        #   of the card reaches S03's first frame (8 frames asked; 6 here: f152-157, the S02->S03 cut at f158)
         self.f_stamp = FE['stamp']
         self.f_fly0 = self.f_stamp + fr(STAMP_HOLD)
         self.f_land = self.f_fly0 + fr(STAMP_FLY)
         self.f_counter0, self.f_counter1 = fr(self.B['B18']['start']), fr(self.B['B18']['end'])
+        hold = next(x for x in json.loads((EP / 'edit' / 'sound_cues.json').read_text())['silences'] if x['name'].startswith("B17"))
+        t0, t1 = hold['mix_silent_span_s']
+        assert abs(t1 - FE['knock-1'] / FPS) < 1e-3, 'the B17 hold must end on knock-1'
+        self.crush = (int(math.ceil(t0 * FPS - 1e-6)), FE['knock-1'])  # [f0, f1): every frame wholly in the mix's silence
         self.build_captions()
         self.build_sound_captions()
         self.strip2 = RuleStrip(D.RULES_OVERLAY[0], ['2. IF IT KNOCKS 3 TIMES,', 'NEVER ANSWER.', 'ANSWERING LETS IT IN.'],
@@ -711,7 +729,15 @@ class Edit:
                 k = min(1.0, (fi - self.f_cta + 1) / 4)
                 soft = np.asarray(img.filter(ImageFilter.GaussianBlur(3 * k)), np.float32) * (1 - 0.4 * k)
                 img = Image.fromarray((np.asarray(img, np.float32) * (1 - self.UNDER_CARD) + soft * self.UNDER_CARD).astype(np.uint8))
+        k = self.crush_at(fi)
+        if k > 0:  # C4: the B17 hold's dead silence, crushed toward black (overlays and captions are drawn after it)
+            img = Image.fromarray((np.asarray(img, np.float32) * (1 - k) + 0.5).astype(np.uint8))
         return img, win
+
+    def crush_at(self, fi):
+        """How far frame fi is crushed toward black (0 or up to CRUSH): the B17 hold, ramped in over CRUSH_RAMP frames."""
+        f0, f1 = self.crush
+        return CRUSH * min(1.0, (fi - f0 + 1) / CRUSH_RAMP) if f0 <= fi < f1 else 0.0
 
     def s10_battery(self, im, lf):
         """battery-1: the low-battery '1%' on the propped phone's lit screen, warped onto the measured screen quad (S10's
@@ -1219,7 +1245,11 @@ class Edit:
             'picture': {'punch_ins': self.tl['punch_ins'],
                         'shakes': {e: {'frame': self.FE[e], 'frames': n, 'px': px, 'bump': b} for e, (n, px, b) in SHAKES.items()},
                         'grade': Grade.NOTE, 'black': [self.SEG['BLACK']['f0'], self.SEG['BLACK']['f1'] - 1],
-                        'freeze': [self.f_freeze, self.N - 1], 'cta_darken_from': self.f_cta},
+                        'freeze': [self.f_freeze, self.N - 1], 'cta_darken_from': self.f_cta,
+                        'crush': {'frames': [self.crush[0], self.crush[1] - 1], 'amount': CRUSH, 'ramp_frames': CRUSH_RAMP,
+                                  'factor': {str(f): round(1 - self.crush_at(f), 4) for f in range(*self.crush)},
+                                  'why': "C4: B17's scripted hold ('Then silence (the hold)'), the mix's measured silence "
+                                         "(edit/sound_cues.json) to knock-1, which releases it"}},
         }, indent=1))
         print(f'wrote edit/captions.json ({len(caps)} chunks) and edit/overlays.json ({len(boxes)} box runs, {len(texts)} text runs)')
 
@@ -1275,7 +1305,13 @@ def build_tracks():
     after = [round(fx + (tl['circle_xy'][0] - fx) * z, 1), round(fy + (tl['circle_xy'][1] - fy) * z, 1)]
     out['segments']['S12'] = {'peephole_camera': rnd(R['S12'][-1]['bedroomPeephole']), 'knob_camera': rnd(R['S12'][-1]['bedroomKnob']),
                               'brass_image_centroid': brass, 'brass_pixels': int(len(xs)), 'circle_xy_timeline': tl['circle_xy'],
-                              'circle_after_punch': after, 'circle_after_punch_timeline': pf['circle_after_punch_px']}
+                              'circle_after_punch': after, 'circle_after_punch_timeline': pf['circle_after_punch_px'],
+                              'brodyHeadBox': col('S12', 'brodyHeadBox')}
+    # S12 shows the back of Brody's head (no face decal, so not in faces): his head and beanie are, with the wristband,
+    # what shows the hand on the knob is his; captions and overlays keep off it in S12 and on the freeze (its last
+    # frame, through the freeze punch-in)
+    out['keep_clear'].append({'name': 'S12 Brody head (back)', 'segment': 'S12', 'per_frame': 'segments.S12.brodyHeadBox',
+                              'kind': 'head', 'freeze': True})
     # visible faces (the grade leaves them alone; captions and overlays keep off them)
     FACES = {'S02': ['brody', 'milo'], 'S06': ['brody', 'milo'], 'S07': ['milo'], 'S08': ['brody', 'milo'],
              'S09': ['brody', 'milo'], 'S11': ['brody'], 'S13a': ['milo'], 'S13b': ['milo']}
@@ -1303,8 +1339,9 @@ def build_tracks():
         "than 70 under the phone on S08 f10) and the brass of S12's last frame (warm-pixel centroid near circle_xy). S08's "
         "punch-in: the edit maps every S08 point through the 1.2x window about (468, 444) (x' = 468 + (x - 468) * 1.2). The "
         "freeze circle: circle_xy from the timeline, mapped through the 1.045x punch about (500, 165). faces = head boxes of "
-        "visible face decals (S11: Brody until his sit-up; S12 and S03 show backs of heads). batteryAnchor = the battery "
-        "icon's left middle beside each phone. Local three.js render data, not AI output.")
+        "visible face decals (S11: Brody until his sit-up; S12 and S03 show backs of heads). keep_clear adds S12's back of "
+        "Brody's head (segments.S12.brodyHeadBox, kind 'head': no caption or overlay on it, in S12 and on the freeze through "
+        "its punch-in). batteryAnchor = the battery icon's left middle beside each phone. Local three.js render data, not AI output.")
     (EP / 'edit' / 'tracks.json').write_text(json.dumps(out, separators=(',', ':')))
     print(f"wrote edit/tracks.json: pool {pool}, S12 brass {brass} ({len(xs)} px) vs circle_xy {tl['circle_xy']} -> "
           f"{after} after the punch, S05 marker fades from lf {fade - 4}")
