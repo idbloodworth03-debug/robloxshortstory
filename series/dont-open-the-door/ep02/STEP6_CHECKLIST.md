@@ -19,13 +19,13 @@ Key: ✅ pass · ✅F failed the first check, fixed and re-checked in this build
 | 9 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ 'heard' heard as HURT |
 | 10 | ✅ | ✅ V.O. | ✅ | — | ✅ | ✅ | — | rule strip 4 held the whole beat |
 | 11 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ captions at y 1362 (the phone's light pool) |
-| 12 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | 120% snap punch-in on 'nuggets' (f1229); ⚠️ the top label and tally are off from f1176 (Brody's phone rises into them); ⚠️ captions at y 880 |
+| 12 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | 120% snap punch-in on 'nuggets' (f1229); ⚠️ the top label and tally are off from f1176 (Brody's phone rises into them); ⚠️ the corner clock is off during the punch-in, f1229-1257 (the name tag's corner); ⚠️ captions at y 880 |
 | 13 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the clock (3:03 to 5:58) and battery (61% to 1%) land as the line ends; ⚠️ the clean voice clip is heard as COUCHES (the mix scores 1.00) |
 | 14 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ (scripted silence) | ✅ | ✅ | the phone dies on f1373 (one cut to black); 1.013 s of digital silence before 'Now' (1.017 s on the MP4); ⚠️ 'CAN MOVE' pops 1 frame late; ⚠️ line 2's audio clip starts 7 ms before the f1445 cut; ⚠️ captions at y 560 |
 | 15 | ✅ | ✅ off-screen | ✅ | ✅ | ✅ | ✅ | ✅ | the copy from the closet wall, far down the hall; ⚠️ 'Bro?' heard as BROAD |
 | 16 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | eyes-closed face decal, the '(ASLEEP)' tag; ⚠️ 'bro' heard as BROTHER |
 | 17 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ (scripted silence) | ✅ | ✅ | stamp on 'voice'; 1.093 s of digital silence before knock 1 (1.094 s on the MP4); ⚠️ the darkening ramp on f1747-f1748 comes out up to 0.023 brighter than planned after encoding |
-| 18 | ✅ | ✅ off-screen | ✅ | ✅ | ✅ | ✅ | ✅ | knocks on f1777, f1794 and f1827 with their KNOCK. captions; the clock flips to 5:59 on knock 1; Brody sits up on knock 2; ⚠️ knock 3 is the loudest moment by only +0.90 dB on a phone; 'Open' respelled 'Opun' for the voice generator only |
+| 18 | ✅ | ✅ off-screen | ✅ | ✅ | ✅ | ✅ | ✅ | knocks on f1777, f1794 and f1827 with their KNOCK. captions (⚠️ placed off F5's y 760-940, and knock 3's ends at the copy's first caption; item 9); the clock flips to 5:59 on knock 1; Brody sits up on knock 2; ⚠️ knock 3 is the loudest moment by only +0.90 dB on a phone; 'Open' respelled 'Opun' for the voice generator only |
 | 19 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ captions at y 560 in S13b; ⚠️ the top label is off in S12 (the peephole sits under it); the knob rattles as the hand closes on it |
 | 20 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ the freeze punch-in is 104.5% (C5 asks for 120%); ⚠️ the call to action plays over silence (the creator's decision); 'my door.' ends 0.198 s before the loop, which lands on the hook knock at f0 |
 
@@ -112,6 +112,9 @@ How each column was checked:
    - The script keeps the top label up until the freeze. It is off in S08 from f1176 (B12: Brody's dead phone rises into it; the tally goes off with it) and in S12 (B19-B20: the peephole sits under it).
    - Captions moved off the default y 1210 to keep faces, hands and clues clear: B08 and B11 to y 1362, B12 to y 880, and B14 and B19's S13b part to y 560.
    - The corner clock moves per shot: S11 to (84, 470), and S12 plus the freeze to (670, 370).
+   - The corner clock is off during B12's snap punch-in, f1229-1257 (0.97 s), because the name tag sits in its corner; it is back at '3:03 AM' on the S09 cut (f1258). The script keeps it up from B11 to the time-lapse.
+   - The KNOCK. sound captions sit off F5's y 760-940, which is not blank in these shots (Brody on the couch, then his sit-up, in S11; the peephole's cracks at y ~790-1000 in S01b): knocks 1 and 2 at y 1340 on the couch front, knock 3 at y 620 above the cracks.
+   - The biggest scare's KNOCK. (knock 3, f1827-1841) ends at the next caption instead of holding to the end of B18 (F5), because the copy speaks 15 frames later ('BRODY.' at f1842). The knock counter's red third dot holds the count to the end of B18.
    - Everything stays inside the safe zone. `check_picture.py` found no caption touching a face or a keep-clear area in 1210 frames.
    - It also reports, as information only: the stamp crosses the clock, label and tally while it flies (f1648-1649, f1667-1670); boxes over hair, never faces (the clock over Milo's hair f758-895, the tally f881-895, the bedroom-door arrow over Brody's hair on f1799).
 10. **B14: 'CAN MOVE' pops 1 frame (33 ms) late.** The chunk before it, 'NOW IT', needs its 8-frame minimum (F4 step 3). The script's caption chunks can't change.
