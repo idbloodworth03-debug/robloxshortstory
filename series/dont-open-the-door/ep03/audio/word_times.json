@@ -1,0 +1,1632 @@
+{
+ "lines": [
+  {
+   "beat": "B01",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B01_BRODY_s1.wav",
+   "t0": 0.95,
+   "t1": 1.4413,
+   "text": "Milo?",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Milo?",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 8.52,
+   "heard": "MY LORD",
+   "heard_ok": false,
+   "lufs": -16.208,
+   "lufs_padded": -17.428,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4913,
+   "match": 0.0,
+   "words": [
+    {
+     "w": "Milo?",
+     "start": 0.967,
+     "end": 1.441,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B02",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B02_NARRATOR_s1.wav",
+   "t0": 2.04,
+   "t1": 2.96,
+   "text": "That's not me.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "That's not me.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.86,
+   "heard": "NO THAT'S NOT ME",
+   "heard_ok": true,
+   "lufs": -16.195,
+   "lufs_padded": -16.573,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.92,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "That's",
+     "start": 2.062,
+     "end": 2.32,
+     "heard": "THAT'S"
+    },
+    {
+     "w": "not",
+     "start": 2.32,
+     "end": 2.6,
+     "heard": "NOT"
+    },
+    {
+     "w": "me.",
+     "start": 2.6,
+     "end": 2.96,
+     "heard": "ME"
+    }
+   ]
+  },
+  {
+   "beat": "B02",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B02_NARRATOR_s2.wav",
+   "t0": 3.36,
+   "t1": 4.8165,
+   "text": "It's been using my voice.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It's been using my voice.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.58,
+   "heard": "NO IT'S BEEN USING MY VOICE",
+   "heard_ok": true,
+   "lufs": -16.197,
+   "lufs_padded": -16.289,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.4565,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It's",
+     "start": 3.379,
+     "end": 3.55,
+     "heard": "IT'S"
+    },
+    {
+     "w": "been",
+     "start": 3.55,
+     "end": 3.72,
+     "heard": "BEEN"
+    },
+    {
+     "w": "using",
+     "start": 3.72,
+     "end": 4.12,
+     "heard": "USING"
+    },
+    {
+     "w": "my",
+     "start": 4.12,
+     "end": 4.44,
+     "heard": "MY"
+    },
+    {
+     "w": "voice.",
+     "start": 4.44,
+     "end": 4.816,
+     "heard": "VOICE"
+    }
+   ]
+  },
+  {
+   "beat": "B03",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B03_BRODY_s1.wav",
+   "t0": 5.47,
+   "t1": 5.9351,
+   "text": "Bro.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Bro.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 15.2,
+   "heard": "AND BROWN",
+   "heard_ok": false,
+   "lufs": -16.19,
+   "lufs_padded": -18.314,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4651,
+   "match": 0.0,
+   "words": [
+    {
+     "w": "Bro.",
+     "start": 5.49,
+     "end": 5.935,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B03",
+   "sentence": 2,
+   "speaker": "BRODY",
+   "file": "B03_BRODY_s2.wav",
+   "t0": 6.34,
+   "t1": 7.0397,
+   "text": "You got tall.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "You got tall.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 14.63,
+   "heard": "WELL YOU GOT TALL",
+   "heard_ok": true,
+   "lufs": -16.208,
+   "lufs_padded": -16.982,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6997,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "You",
+     "start": 6.355,
+     "end": 6.488,
+     "heard": "YOU"
+    },
+    {
+     "w": "got",
+     "start": 6.488,
+     "end": 6.62,
+     "heard": "GOT"
+    },
+    {
+     "w": "tall.",
+     "start": 6.62,
+     "end": 7.04,
+     "heard": "TALL"
+    }
+   ]
+  },
+  {
+   "beat": "B04",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B04_NARRATOR_s1.wav",
+   "t0": 7.74,
+   "t1": 9.4838,
+   "text": "It takes whoever opens its door.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It takes whoever opens its door.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.39,
+   "heard": "YES IT TAKES WHOEVER OPENS ITS DOOR",
+   "heard_ok": true,
+   "lufs": -16.193,
+   "lufs_padded": -16.234,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.7438,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 7.757,
+     "end": 7.872,
+     "heard": "IT"
+    },
+    {
+     "w": "takes",
+     "start": 7.872,
+     "end": 8.1,
+     "heard": "TAKES"
+    },
+    {
+     "w": "whoever",
+     "start": 8.1,
+     "end": 8.5,
+     "heard": "WHOEVER"
+    },
+    {
+     "w": "opens",
+     "start": 8.5,
+     "end": 8.86,
+     "heard": "OPENS"
+    },
+    {
+     "w": "its",
+     "start": 8.86,
+     "end": 9.14,
+     "heard": "ITS"
+    },
+    {
+     "w": "door.",
+     "start": 9.14,
+     "end": 9.484,
+     "heard": "DOOR"
+    }
+   ]
+  },
+  {
+   "beat": "B05",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B05_NARRATOR_s1.wav",
+   "t0": 10.48,
+   "t1": 11.7931,
+   "text": "Sunrise is at six.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Sunrise is at six.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.77,
+   "heard": "BUT SUNRISE IS AT SIX",
+   "heard_ok": true,
+   "lufs": -16.195,
+   "lufs_padded": -16.127,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.3131,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Sunrise",
+     "start": 10.527,
+     "end": 11.0,
+     "heard": "SUNRISE"
+    },
+    {
+     "w": "is",
+     "start": 11.0,
+     "end": 11.2,
+     "heard": "IS"
+    },
+    {
+     "w": "at",
+     "start": 11.2,
+     "end": 11.4,
+     "heard": "AT"
+    },
+    {
+     "w": "six.",
+     "start": 11.4,
+     "end": 11.793,
+     "heard": "SIX"
+    }
+   ]
+  },
+  {
+   "beat": "B05",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B05_NARRATOR_s2.wav",
+   "t0": 12.19,
+   "t1": 13.2279,
+   "text": "The blinds are shut.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "The blinds are shut.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.11,
+   "heard": "YES THE BLINDS ARE SHUT AND",
+   "heard_ok": true,
+   "lufs": -16.202,
+   "lufs_padded": -16.126,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0379,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 12.219,
+     "end": 12.383,
+     "heard": "THE"
+    },
+    {
+     "w": "blinds",
+     "start": 12.383,
+     "end": 12.67,
+     "heard": "BLINDS"
+    },
+    {
+     "w": "are",
+     "start": 12.67,
+     "end": 12.87,
+     "heard": "ARE"
+    },
+    {
+     "w": "shut.",
+     "start": 12.87,
+     "end": 13.228,
+     "heard": "SHUT"
+    }
+   ]
+  },
+  {
+   "beat": "B07",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B07_NARRATOR_s1.wav",
+   "t0": 21.33,
+   "t1": 22.5658,
+   "text": "It can't move in the light.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It can't move in the light.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.49,
+   "heard": "YES IT CAN'T MOVE IN THE LIGHT",
+   "heard_ok": true,
+   "lufs": -16.198,
+   "lufs_padded": -15.884,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.2358,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 21.346,
+     "end": 21.46,
+     "heard": "IT"
+    },
+    {
+     "w": "can't",
+     "start": 21.46,
+     "end": 21.69,
+     "heard": "CAN'T"
+    },
+    {
+     "w": "move",
+     "start": 21.69,
+     "end": 21.97,
+     "heard": "MOVE"
+    },
+    {
+     "w": "in",
+     "start": 21.97,
+     "end": 22.09,
+     "heard": "IN"
+    },
+    {
+     "w": "the",
+     "start": 22.09,
+     "end": 22.25,
+     "heard": "THE"
+    },
+    {
+     "w": "light.",
+     "start": 22.25,
+     "end": 22.566,
+     "heard": "LIGHT"
+    }
+   ]
+  },
+  {
+   "beat": "B08",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B08_BRODY_s1.wav",
+   "t0": 23.67,
+   "t1": 24.1351,
+   "text": "Bro.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Bro.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 15.2,
+   "heard": "AND BROWN",
+   "heard_ok": false,
+   "lufs": -16.19,
+   "lufs_padded": -18.314,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4651,
+   "match": 0.0,
+   "words": [
+    {
+     "w": "Bro.",
+     "start": 23.69,
+     "end": 24.135,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B08",
+   "sentence": 2,
+   "speaker": "BRODY",
+   "file": "B08_BRODY_s2.wav",
+   "t0": 24.54,
+   "t1": 25.6089,
+   "text": "Your jacket's too small.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Your jacket's too small.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 9.64,
+   "heard": "WELL YOUR JACKET'S TOO SMALL",
+   "heard_ok": true,
+   "lufs": -16.2,
+   "lufs_padded": -16.58,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0689,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Your",
+     "start": 24.559,
+     "end": 24.738,
+     "heard": "YOUR"
+    },
+    {
+     "w": "jacket's",
+     "start": 24.738,
+     "end": 25.06,
+     "heard": "JACKET'S"
+    },
+    {
+     "w": "too",
+     "start": 25.06,
+     "end": 25.3,
+     "heard": "TOO"
+    },
+    {
+     "w": "small.",
+     "start": 25.3,
+     "end": 25.609,
+     "heard": "SMALL"
+    }
+   ]
+  },
+  {
+   "beat": "B09",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B09_NARRATOR_s1.wav",
+   "t0": 26.51,
+   "t1": 28.417,
+   "text": "Rule three: never look through the peephole.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Rule three: never look through the peephole.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.54,
+   "heard": "THREE RULE THREE NEVER LOOK THROUGH THE PEEP HOLE",
+   "heard_ok": true,
+   "lufs": -16.206,
+   "lufs_padded": -16.471,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.907,
+   "match": 0.86,
+   "words": [
+    {
+     "w": "Rule",
+     "start": 26.532,
+     "end": 26.75,
+     "heard": "RULE"
+    },
+    {
+     "w": "three:",
+     "start": 26.75,
+     "end": 27.11,
+     "heard": "THREE"
+    },
+    {
+     "w": "never",
+     "start": 27.11,
+     "end": 27.43,
+     "heard": "NEVER"
+    },
+    {
+     "w": "look",
+     "start": 27.43,
+     "end": 27.63,
+     "heard": "LOOK"
+    },
+    {
+     "w": "through",
+     "start": 27.63,
+     "end": 27.898,
+     "heard": "THROUGH"
+    },
+    {
+     "w": "the",
+     "start": 27.898,
+     "end": 28.032,
+     "heard": "THE"
+    },
+    {
+     "w": "peephole.",
+     "start": 28.032,
+     "end": 28.417,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B10",
+   "sentence": 1,
+   "speaker": "BRODY",
+   "file": "B10_BRODY_s1.wav",
+   "t0": 29.02,
+   "t1": 30.0077,
+   "text": "That's not a peephole.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": null,
+   "tts_lead": null,
+   "tts_phonemes": "\u00f0\u00e6ts n\u02cc\u0251\u02d0t \u0259 p\u02c8i\u02d0ph\u02cco\u028al.",
+   "limiter_db": 11.02,
+   "heard": "WELL THAT'S NOT A PEEP HOLE SAID",
+   "heard_ok": true,
+   "lufs": -16.207,
+   "lufs_padded": -16.717,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9877,
+   "match": 0.75,
+   "words": [
+    {
+     "w": "That's",
+     "start": 29.036,
+     "end": 29.317,
+     "heard": "THAT'S"
+    },
+    {
+     "w": "not",
+     "start": 29.317,
+     "end": 29.477,
+     "heard": "NOT"
+    },
+    {
+     "w": "a",
+     "start": 29.477,
+     "end": 29.557,
+     "heard": "A"
+    },
+    {
+     "w": "peephole.",
+     "start": 29.557,
+     "end": 30.008,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B10",
+   "sentence": 2,
+   "speaker": "BRODY",
+   "file": "B10_BRODY_s2.wav",
+   "t0": 30.41,
+   "t1": 31.1088,
+   "text": "That's a face.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "That's a face.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 14.64,
+   "heard": "YES THAT'S A FACE",
+   "heard_ok": true,
+   "lufs": -16.204,
+   "lufs_padded": -17.168,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6987,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "That's",
+     "start": 30.427,
+     "end": 30.632,
+     "heard": "THAT'S"
+    },
+    {
+     "w": "a",
+     "start": 30.632,
+     "end": 30.712,
+     "heard": "A"
+    },
+    {
+     "w": "face.",
+     "start": 30.69,
+     "end": 31.109,
+     "heard": "FACE"
+    }
+   ]
+  },
+  {
+   "beat": "B11",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B11_NARRATOR_s1.wav",
+   "t0": 32.51,
+   "t1": 33.717,
+   "text": "Pitch black inside.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Pitch black inside.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.36,
+   "heard": "AND PITCH BLACK INSIDE",
+   "heard_ok": true,
+   "lufs": -16.204,
+   "lufs_padded": -16.01,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.207,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Pitch",
+     "start": 32.53,
+     "end": 32.75,
+     "heard": "PITCH"
+    },
+    {
+     "w": "black",
+     "start": 32.75,
+     "end": 33.15,
+     "heard": "BLACK"
+    },
+    {
+     "w": "inside.",
+     "start": 33.15,
+     "end": 33.717,
+     "heard": "INSIDE"
+    }
+   ]
+  },
+  {
+   "beat": "B11",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B11_NARRATOR_s2.wav",
+   "t0": 34.12,
+   "t1": 35.1635,
+   "text": "Then the black blinks.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Then the black blinks.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 0.85,
+   "heard": "THEN THE BLACK BLINKS",
+   "heard_ok": true,
+   "lufs": -16.207,
+   "lufs_padded": -17.0,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0435,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Then",
+     "start": 34.146,
+     "end": 34.297,
+     "heard": "THEN"
+    },
+    {
+     "w": "the",
+     "start": 34.297,
+     "end": 34.418,
+     "heard": "THE"
+    },
+    {
+     "w": "black",
+     "start": 34.418,
+     "end": 34.6,
+     "heard": "BLACK"
+    },
+    {
+     "w": "blinks.",
+     "start": 34.6,
+     "end": 35.163,
+     "heard": "BLINKS"
+    }
+   ]
+  },
+  {
+   "beat": "B12",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B12_NARRATOR_s1.wav",
+   "t0": 35.86,
+   "t1": 36.667,
+   "text": "It looked back.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It looked back.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.72,
+   "heard": "IT LOOKED BACK",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -16.708,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.807,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 35.88,
+     "end": 36.006,
+     "heard": "IT"
+    },
+    {
+     "w": "looked",
+     "start": 36.006,
+     "end": 36.3,
+     "heard": "LOOKED"
+    },
+    {
+     "w": "back.",
+     "start": 36.3,
+     "end": 36.667,
+     "heard": "BACK"
+    }
+   ]
+  },
+  {
+   "beat": "B12",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B12_NARRATOR_s2.wav",
+   "t0": 37.07,
+   "t1": 38.2657,
+   "text": "Now it knows his face.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Now it knows his face.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.87,
+   "heard": "NOW IT KNOWS HIS FACE",
+   "heard_ok": true,
+   "lufs": -16.196,
+   "lufs_padded": -16.705,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.1958,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Now",
+     "start": 37.087,
+     "end": 37.237,
+     "heard": "NOW"
+    },
+    {
+     "w": "it",
+     "start": 37.237,
+     "end": 37.35,
+     "heard": "IT"
+    },
+    {
+     "w": "knows",
+     "start": 37.35,
+     "end": 37.71,
+     "heard": "KNOWS"
+    },
+    {
+     "w": "his",
+     "start": 37.71,
+     "end": 37.91,
+     "heard": "HIS"
+    },
+    {
+     "w": "face.",
+     "start": 37.91,
+     "end": 38.266,
+     "heard": "FACE"
+    }
+   ]
+  },
+  {
+   "beat": "B13",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B13_NARRATOR_s1.wav",
+   "t0": 38.87,
+   "t1": 40.1374,
+   "text": "Silence won't hide him.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Silence won't hide him.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.63,
+   "heard": "YES SILENCE WON'T HIDE HIM HE SAID",
+   "heard_ok": true,
+   "lufs": -16.199,
+   "lufs_padded": -16.324,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.2674,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Silence",
+     "start": 38.896,
+     "end": 39.31,
+     "heard": "SILENCE"
+    },
+    {
+     "w": "won't",
+     "start": 39.31,
+     "end": 39.63,
+     "heard": "WON'T"
+    },
+    {
+     "w": "hide",
+     "start": 39.63,
+     "end": 39.95,
+     "heard": "HIDE"
+    },
+    {
+     "w": "him.",
+     "start": 39.95,
+     "end": 40.137,
+     "heard": "HIM"
+    }
+   ]
+  },
+  {
+   "beat": "B13",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B13_NARRATOR_s2.wav",
+   "t0": 40.54,
+   "t1": 41.8734,
+   "text": "It can find him anywhere.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It can find him anywhere.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.92,
+   "heard": "YES IT CAN FIND HIM ANYWHERE",
+   "heard_ok": true,
+   "lufs": -16.208,
+   "lufs_padded": -16.326,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.3334,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 40.558,
+     "end": 40.67,
+     "heard": "IT"
+    },
+    {
+     "w": "can",
+     "start": 40.67,
+     "end": 40.82,
+     "heard": "CAN"
+    },
+    {
+     "w": "find",
+     "start": 40.82,
+     "end": 41.14,
+     "heard": "FIND"
+    },
+    {
+     "w": "him",
+     "start": 41.14,
+     "end": 41.34,
+     "heard": "HIM"
+    },
+    {
+     "w": "anywhere.",
+     "start": 41.34,
+     "end": 41.873,
+     "heard": "ANYWHERE"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR_s1.wav",
+   "t0": 42.92,
+   "t1": 43.7643,
+   "text": "Up all night.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": null,
+   "tts_lead": null,
+   "tts_phonemes": "\u02cc\u028cp \u02cc\u0254\u02d0l n\u02c8a\u026at.",
+   "limiter_db": 2.96,
+   "heard": "BUT UP ALL NIGHT",
+   "heard_ok": true,
+   "lufs": -16.199,
+   "lufs_padded": -16.896,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8443,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Up",
+     "start": 42.937,
+     "end": 43.08,
+     "heard": "UP"
+    },
+    {
+     "w": "all",
+     "start": 43.08,
+     "end": 43.32,
+     "heard": "ALL"
+    },
+    {
+     "w": "night.",
+     "start": 43.32,
+     "end": 43.764,
+     "heard": "NIGHT"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR_s2.wav",
+   "t0": 44.16,
+   "t1": 45.5846,
+   "text": "We sleep straight to sunset.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "We sleep straight to sunset.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.48,
+   "heard": "THEN WE SLEEP STRAIGHT TO SUNSET AND",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -16.555,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.4246,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "We",
+     "start": 44.178,
+     "end": 44.292,
+     "heard": "WE"
+    },
+    {
+     "w": "sleep",
+     "start": 44.292,
+     "end": 44.52,
+     "heard": "SLEEP"
+    },
+    {
+     "w": "straight",
+     "start": 44.52,
+     "end": 44.84,
+     "heard": "STRAIGHT"
+    },
+    {
+     "w": "to",
+     "start": 44.84,
+     "end": 45.0,
+     "heard": "TO"
+    },
+    {
+     "w": "sunset.",
+     "start": 45.0,
+     "end": 45.585,
+     "heard": "SUNSET"
+    }
+   ]
+  },
+  {
+   "beat": "B16",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B16_NARRATOR_s1.wav",
+   "t0": 57.38,
+   "t1": 59.4471,
+   "text": "In one second of dark, it switched doors.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "In one second of dark, it switched doors.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.94,
+   "heard": "IN ONE SECOND OF DARK IT SWITCHED DOORS AND",
+   "heard_ok": true,
+   "lufs": -16.203,
+   "lufs_padded": -16.197,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 2.0671,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "In",
+     "start": 57.399,
+     "end": 57.479,
+     "heard": "IN"
+    },
+    {
+     "w": "one",
+     "start": 57.476,
+     "end": 57.58,
+     "heard": "ONE"
+    },
+    {
+     "w": "second",
+     "start": 57.58,
+     "end": 57.98,
+     "heard": "SECOND"
+    },
+    {
+     "w": "of",
+     "start": 57.98,
+     "end": 58.14,
+     "heard": "OF"
+    },
+    {
+     "w": "dark,",
+     "start": 58.14,
+     "end": 58.47,
+     "heard": "DARK"
+    },
+    {
+     "w": "it",
+     "start": 58.47,
+     "end": 58.58,
+     "heard": "IT",
+     "stamp": 58.42
+    },
+    {
+     "w": "switched",
+     "start": 58.58,
+     "end": 59.02,
+     "heard": "SWITCHED"
+    },
+    {
+     "w": "doors.",
+     "start": 59.02,
+     "end": 59.447,
+     "heard": "DOORS"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s1.wav",
+   "t0": 61.55,
+   "t1": 62.7203,
+   "text": "He didn't say a word.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "He didn't say a word.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.48,
+   "heard": "YES HE DIDN'T SAY A WORD BUT",
+   "heard_ok": true,
+   "lufs": -16.208,
+   "lufs_padded": -16.263,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.1703,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "He",
+     "start": 61.592,
+     "end": 61.687,
+     "heard": "HE"
+    },
+    {
+     "w": "didn't",
+     "start": 61.687,
+     "end": 61.91,
+     "heard": "DIDN'T"
+    },
+    {
+     "w": "say",
+     "start": 61.91,
+     "end": 62.15,
+     "heard": "SAY"
+    },
+    {
+     "w": "a",
+     "start": 62.15,
+     "end": 62.35,
+     "heard": "A"
+    },
+    {
+     "w": "word.",
+     "start": 62.35,
+     "end": 62.72,
+     "heard": "WORD"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s2.wav",
+   "t0": 63.12,
+   "t1": 64.244,
+   "text": "It found him anyway.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "It found him anyway.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.42,
+   "heard": "YES IT FOUND HIM ANYWAY",
+   "heard_ok": true,
+   "lufs": -16.19,
+   "lufs_padded": -16.31,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.124,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "It",
+     "start": 63.137,
+     "end": 63.251,
+     "heard": "IT"
+    },
+    {
+     "w": "found",
+     "start": 63.251,
+     "end": 63.48,
+     "heard": "FOUND"
+    },
+    {
+     "w": "him",
+     "start": 63.48,
+     "end": 63.72,
+     "heard": "HIM"
+    },
+    {
+     "w": "anyway.",
+     "start": 63.72,
+     "end": 64.244,
+     "heard": "ANYWAY"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 3,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s3.wav",
+   "t0": 64.64,
+   "t1": 66.6031,
+   "text": "If he turns, his shadow hits its hand.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "If he turns, his shadow hits its hand.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.99,
+   "heard": "YES IF HE TURNS HIS SHADOW HITS ITS HANDS",
+   "heard_ok": false,
+   "lufs": -16.204,
+   "lufs_padded": -16.031,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.9631,
+   "match": 0.88,
+   "words": [
+    {
+     "w": "If",
+     "start": 64.658,
+     "end": 64.749,
+     "heard": "IF"
+    },
+    {
+     "w": "he",
+     "start": 64.749,
+     "end": 64.84,
+     "heard": "HE"
+    },
+    {
+     "w": "turns,",
+     "start": 64.84,
+     "end": 65.315,
+     "heard": "TURNS"
+    },
+    {
+     "w": "his",
+     "start": 65.315,
+     "end": 65.4,
+     "heard": "HIS",
+     "stamp": 65.2
+    },
+    {
+     "w": "shadow",
+     "start": 65.4,
+     "end": 65.8,
+     "heard": "SHADOW"
+    },
+    {
+     "w": "hits",
+     "start": 65.8,
+     "end": 66.08,
+     "heard": "HITS"
+    },
+    {
+     "w": "its",
+     "start": 66.08,
+     "end": 66.269,
+     "heard": "ITS"
+    },
+    {
+     "w": "hand.",
+     "start": 66.269,
+     "end": 66.603,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B18",
+   "sentence": 1,
+   "speaker": "MILO",
+   "file": "B18_MILO_s1.wav",
+   "t0": 67.2,
+   "t1": 67.7733,
+   "text": "Brody.",
+   "gain_db": 0.0,
+   "pan": -0.3,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Brody.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 5.05,
+   "heard": "AND BRODIE",
+   "heard_ok": true,
+   "lufs": -16.204,
+   "lufs_padded": -16.646,
+   "true_peak_dbtp": -6.65,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.5733,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Brody.",
+     "start": 67.22,
+     "end": 67.773,
+     "heard": "BRODIE"
+    }
+   ]
+  },
+  {
+   "beat": "B18",
+   "sentence": 2,
+   "speaker": "MILO",
+   "file": "B18_MILO_s2.wav",
+   "t0": 68.17,
+   "t1": 69.1833,
+   "text": "Don't turn around.",
+   "gain_db": 0.0,
+   "pan": -0.3,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Don't turn around.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 7.16,
+   "heard": "NO DON'T TURN AROUND SAID",
+   "heard_ok": true,
+   "lufs": -16.203,
+   "lufs_padded": -16.516,
+   "true_peak_dbtp": -6.65,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0133,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Don't",
+     "start": 68.186,
+     "end": 68.37,
+     "heard": "DON'T"
+    },
+    {
+     "w": "turn",
+     "start": 68.37,
+     "end": 68.61,
+     "heard": "TURN"
+    },
+    {
+     "w": "around.",
+     "start": 68.61,
+     "end": 69.183,
+     "heard": "AROUND"
+    }
+   ]
+  },
+  {
+   "beat": "B19",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B19_NARRATOR_s1.wav",
+   "t0": 70.08,
+   "t1": 72.0095,
+   "text": "Hit one thousand likes for part four.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": null,
+   "tts_lead": null,
+   "tts_phonemes": "h\u02c8\u026at w\u02c8\u028cn \u03b8\u02c8a\u028az\u0259nd l\u02c8a\u026aks f\u02cc\u0254\u02d0\u0279 p\u02c8\u0251\u02d0\u0279t f\u02c8\u0254\u02d0\u0279.",
+   "limiter_db": 2.11,
+   "heard": "I HIT ONE THOUSAND LIKES FOR PART FOUR SAID",
+   "heard_ok": true,
+   "lufs": -16.206,
+   "lufs_padded": -16.318,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.9295,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Hit",
+     "start": 70.112,
+     "end": 70.256,
+     "heard": "HIT"
+    },
+    {
+     "w": "one",
+     "start": 70.256,
+     "end": 70.4,
+     "heard": "ONE"
+    },
+    {
+     "w": "thousand",
+     "start": 70.4,
+     "end": 70.88,
+     "heard": "THOUSAND"
+    },
+    {
+     "w": "likes",
+     "start": 70.88,
+     "end": 71.2,
+     "heard": "LIKES"
+    },
+    {
+     "w": "for",
+     "start": 71.2,
+     "end": 71.4,
+     "heard": "FOR"
+    },
+    {
+     "w": "part",
+     "start": 71.4,
+     "end": 71.68,
+     "heard": "PART"
+    },
+    {
+     "w": "four.",
+     "start": 71.68,
+     "end": 72.01,
+     "heard": "FOUR"
+    }
+   ]
+  },
+  {
+   "beat": "B19",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B19_NARRATOR_s2.wav",
+   "t0": 72.41,
+   "t1": 74.0821,
+   "text": "Before Brody turns to his door.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Before Brody turns to his door.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 4.29,
+   "heard": "THEN BEFORE BRODIE TURNS TO HIS DOOR HE IS",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -16.173,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.6721,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Before",
+     "start": 72.432,
+     "end": 72.786,
+     "heard": "BEFORE"
+    },
+    {
+     "w": "Brody",
+     "start": 72.786,
+     "end": 73.09,
+     "heard": "BRODIE"
+    },
+    {
+     "w": "turns",
+     "start": 73.09,
+     "end": 73.41,
+     "heard": "TURNS"
+    },
+    {
+     "w": "to",
+     "start": 73.41,
+     "end": 73.57,
+     "heard": "TO"
+    },
+    {
+     "w": "his",
+     "start": 73.57,
+     "end": 73.73,
+     "heard": "HIS"
+    },
+    {
+     "w": "door.",
+     "start": 73.73,
+     "end": 74.082,
+     "heard": "DOOR"
+    }
+   ]
+  }
+ ]
+}

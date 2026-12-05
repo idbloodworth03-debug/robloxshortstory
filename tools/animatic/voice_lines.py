@@ -554,8 +554,9 @@ def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None):
     F28, F22, F18, F16 = f(28), f(22), f(18), f(16)
     X = lambda t: pad + (W - 2 * pad) * t / total
     col = {'NARRATOR': (235, 235, 235), 'BRODY': (61, 255, 110), 'GUEST-MILO': (181, 140, 255),
-           'GUEST-BRODY': (181, 140, 255)}
-    short = {'NARRATOR': 'N', 'BRODY': 'BR', 'GUEST-MILO': 'G-M', 'GUEST-BRODY': 'G-B'}
+           'GUEST-BRODY': (181, 140, 255), 'MILO': (255, 214, 120)}
+    short = {'NARRATOR': 'N', 'BRODY': 'BR', 'GUEST-MILO': 'G-M', 'GUEST-BRODY': 'G-B', 'MILO': 'MO'}
+    # MILO = Milo out loud in the scene (Part 3 on): the narrator's exact render, placed where he stands
     d.text((pad, 16), f'Voice track: {total:.2f} s, {len(manifest)} sentence clips in {len(beats)} beats', font=F28, fill=ink)
     d.text((pad, 54), 'Row 1: approved beats (story v2, pre-measured). Row 2: beats as measured from the clips '
                       '(yellow: start moved). Row 3: each sentence clip. Below: each clip\'s loudness (20 ms RMS).',
@@ -609,12 +610,17 @@ def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None):
             x = X(m['t0'] + (q + 0.5) * 0.02)
             d.line([x, mid - v, x, mid + v], fill=c)
     yl = Hh - 44
-    for i, (s_, lab) in enumerate([('NARRATOR', 'NARRATOR (Milo, am_adam x1.09)'), ('BRODY', 'BRODY (am_puck x1.15, bright EQ)'),
-                                   ('GUEST-MILO', 'GUEST-MILO / GUEST-BRODY: exact copies + wall muffle (hatched)')]):
+    spk = {m['speaker'] for m in manifest}
+    legend = [('NARRATOR', 'NARRATOR (Milo, am_adam x1.09)'), ('BRODY', 'BRODY (am_puck x1.15, bright EQ)')]
+    if any(s.startswith('GUEST') for s in spk) or 'MILO' not in spk:  # (Part 2: exactly its three items, as before)
+        legend.append(('GUEST-MILO', 'GUEST-MILO / GUEST-BRODY: exact copies + wall muffle (hatched)'))
+    if 'MILO' in spk:
+        legend.append(('MILO', "MILO (OUT LOUD): the narrator's exact render, placed where he stands"))
+    for i, (s_, lab) in enumerate(legend):
         x = pad + i * 760
         d.rectangle([x, yl, x + 26, yl + 26], fill=col[s_])
         d.text((x + 36, yl), lab, font=F18, fill=ink)
-    x = pad + 3 * 760 - 40
+    x = pad + len(legend) * 760 - 40
     d.line([x, yl, x, yl + 26], fill=(255, 70, 70), width=3)
     d.text((x + 12, yl), 'a picture cut inside a beat', font=F18, fill=ink)
     im.save(path)
@@ -860,7 +866,7 @@ def main_fixed(ep, cfg, a):
     # 8. report
     for b in beats:
         x = tb[b['id']]
-        report.append(f"{b['id']} {b['voice']:11s} approved {x['approved_dur']:.2f} measured {x['dur']:.2f} "
+        report.append(f"{b['id']} {str(b['voice'] or '(wordless)'):11s} approved {x['approved_dur']:.2f} measured {x['dur']:.2f} "
                       f"start {x['start']:6.2f} (moved {x['moved_start']:+.2f}, length {x['moved_dur']:+.2f})  clips "
                       + ' + '.join(f'{c:.3f}' for c in b['clip_lens']))
     print('\n'.join(report))

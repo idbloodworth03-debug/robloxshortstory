@@ -1,0 +1,1010 @@
+{
+ "story_version": 2,
+ "mode": "fixed_sentences",
+ "runtime": 74.48,
+ "approved_runtime": 71.98,
+ "gap": 0.4,
+ "voices": {
+  "NARRATOR": {
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null
+  },
+  "BRODY": {
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null
+  },
+  "MILO": {
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null
+  }
+ },
+ "loudness": {
+  "clip_lufs_min": -16.208,
+  "clip_lufs_max": -16.19,
+  "clip_true_peak_max": -5.02,
+  "clip_true_peak_max_as_panned": -5.02,
+  "clip_lufs_padded_min": -18.314,
+  "clip_lufs_padded_max": -15.884,
+  "measure": "lufs = speech_lufs (BS.1770 integrated on the stereo bus, the clip repeated to fill its 400 ms blocks); lufs_padded = SD.line_lufs style (0.5 s silence pad)",
+  "voice_track": {
+   "I": -16.7,
+   "LRA": 3.7,
+   "TP": -5.0
+  }
+ },
+ "beats": {
+  "B01": {
+   "dur": 1.94,
+   "start": 0.0,
+   "end": 1.94,
+   "speaker": "BRODY",
+   "lead": 0.95,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 0.491,
+   "clip_lens": [
+    0.4913
+   ],
+   "first_word_t": 0.95,
+   "tail_measured": 0.499,
+   "clips": [
+    {
+     "file": "B01_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Milo?",
+     "speaker": "BRODY",
+     "start": 0.95,
+     "end": 1.4413,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 1.97,
+   "approved_start": 0.0,
+   "moved_start": 0.0,
+   "moved_dur": -0.03,
+   "heard_beat": "I MY LORD",
+   "heard_beat_ok": false
+  },
+  "B02": {
+   "dur": 3.33,
+   "start": 1.94,
+   "end": 5.27,
+   "speaker": "NARRATOR",
+   "lead": 0.1,
+   "tail": 0.45,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.377,
+   "clip_lens": [
+    0.92,
+    1.4565
+   ],
+   "first_word_t": 2.04,
+   "tail_measured": 0.454,
+   "clips": [
+    {
+     "file": "B02_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "That's not me.",
+     "speaker": "NARRATOR",
+     "start": 2.04,
+     "end": 2.96,
+     "pan": 0.0
+    },
+    {
+     "file": "B02_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It's been using my voice.",
+     "speaker": "NARRATOR",
+     "start": 3.36,
+     "end": 4.8165,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.33,
+   "approved_start": 1.97,
+   "moved_start": -0.03,
+   "moved_dur": -0.0,
+   "heard_beat": "NO THAT'S NOT ME IT'S BEEN USING MY VOICE I",
+   "heard_beat_ok": true
+  },
+  "B03": {
+   "dur": 2.37,
+   "start": 5.27,
+   "end": 7.64,
+   "speaker": "BRODY",
+   "lead": 0.2,
+   "tail": 0.6,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 1.165,
+   "clip_lens": [
+    0.4651,
+    0.6997
+   ],
+   "first_word_t": 5.47,
+   "tail_measured": 0.6,
+   "clips": [
+    {
+     "file": "B03_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Bro.",
+     "speaker": "BRODY",
+     "start": 5.47,
+     "end": 5.9351,
+     "pan": -0.2
+    },
+    {
+     "file": "B03_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "You got tall.",
+     "speaker": "BRODY",
+     "start": 6.34,
+     "end": 7.0397,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 2.38,
+   "approved_start": 5.3,
+   "moved_start": -0.03,
+   "moved_dur": -0.01,
+   "heard_beat": "YOU BROW YOU GOT TALLOW",
+   "heard_beat_ok": false
+  },
+  "B04": {
+   "dur": 2.74,
+   "start": 7.64,
+   "end": 10.38,
+   "speaker": "NARRATOR",
+   "lead": 0.1,
+   "tail": 0.9,
+   "hold": 0.9,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 1.744,
+   "clip_lens": [
+    1.7438
+   ],
+   "first_word_t": 7.74,
+   "tail_measured": 0.896,
+   "clips": [
+    {
+     "file": "B04_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "It takes whoever opens its door.",
+     "speaker": "NARRATOR",
+     "start": 7.74,
+     "end": 9.4838,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 2.74,
+   "approved_start": 7.68,
+   "moved_start": -0.04,
+   "moved_dur": 0.0,
+   "heard_beat": "YES IT TAKES WHOEVER OPENS ITS DOOR",
+   "heard_beat_ok": true
+  },
+  "B05": {
+   "dur": 3.15,
+   "start": 10.38,
+   "end": 13.53,
+   "speaker": "NARRATOR",
+   "lead": 0.1,
+   "tail": 0.3,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.351,
+   "clip_lens": [
+    1.3131,
+    1.0379
+   ],
+   "first_word_t": 10.48,
+   "tail_measured": 0.302,
+   "clips": [
+    {
+     "file": "B05_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Sunrise is at six.",
+     "speaker": "NARRATOR",
+     "start": 10.48,
+     "end": 11.7931,
+     "pan": 0.0
+    },
+    {
+     "file": "B05_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "The blinds are shut.",
+     "speaker": "NARRATOR",
+     "start": 12.19,
+     "end": 13.2279,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.15,
+   "approved_start": 10.42,
+   "moved_start": -0.04,
+   "moved_dur": -0.0,
+   "heard_beat": "AT LAST SUNRISES AT SIX THE BLINDS ARE SHUT AND",
+   "heard_beat_ok": false
+  },
+  "B06": {
+   "dur": 6.5,
+   "start": 13.53,
+   "end": 20.03,
+   "speaker": null,
+   "lead": 0.0,
+   "tail": 0.0,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 0,
+   "clip_lens": [],
+   "first_word_t": 13.53,
+   "tail_measured": null,
+   "clips": [],
+   "approved_dur": 6.5,
+   "approved_start": 13.57,
+   "moved_start": -0.04,
+   "moved_dur": 0.0
+  },
+  "B07": {
+   "dur": 3.14,
+   "start": 20.03,
+   "end": 23.17,
+   "speaker": "NARRATOR",
+   "lead": 1.3,
+   "tail": 0.6,
+   "hold": 0.9,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 1.236,
+   "clip_lens": [
+    1.2358
+   ],
+   "first_word_t": 21.33,
+   "tail_measured": 0.604,
+   "clips": [
+    {
+     "file": "B07_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "It can't move in the light.",
+     "speaker": "NARRATOR",
+     "start": 21.33,
+     "end": 22.5658,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.14,
+   "approved_start": 20.07,
+   "moved_start": -0.04,
+   "moved_dur": 0.0,
+   "heard_beat": "IT CAN'T MOVE IN THE LIGHT IT'S ALONG",
+   "heard_beat_ok": true
+  },
+  "B08": {
+   "dur": 3.04,
+   "start": 23.17,
+   "end": 26.21,
+   "speaker": "BRODY",
+   "lead": 0.5,
+   "tail": 0.6,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 1.534,
+   "clip_lens": [
+    0.4651,
+    1.0689
+   ],
+   "first_word_t": 23.67,
+   "tail_measured": 0.601,
+   "clips": [
+    {
+     "file": "B08_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Bro.",
+     "speaker": "BRODY",
+     "start": 23.67,
+     "end": 24.1351,
+     "pan": -0.2
+    },
+    {
+     "file": "B08_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "Your jacket's too small.",
+     "speaker": "BRODY",
+     "start": 24.54,
+     "end": 25.6089,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 3.06,
+   "approved_start": 23.21,
+   "moved_start": -0.04,
+   "moved_dur": -0.02,
+   "heard_beat": "YOU BROW YOUR JACKET'S TOO SMALL",
+   "heard_beat_ok": true
+  },
+  "B09": {
+   "dur": 2.71,
+   "start": 26.21,
+   "end": 28.92,
+   "speaker": "NARRATOR",
+   "lead": 0.3,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 1.907,
+   "clip_lens": [
+    1.907
+   ],
+   "first_word_t": 26.51,
+   "tail_measured": 0.503,
+   "clips": [
+    {
+     "file": "B09_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Rule three: never look through the peephole.",
+     "speaker": "NARRATOR",
+     "start": 26.51,
+     "end": 28.417,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 2.71,
+   "approved_start": 26.27,
+   "moved_start": -0.06,
+   "moved_dur": 0.0,
+   "heard_beat": "THREE RULE THREE NEVER LOOK THROUGH THE PEEP HOLE",
+   "heard_beat_ok": true
+  },
+  "B10": {
+   "dur": 3.09,
+   "start": 28.92,
+   "end": 32.01,
+   "speaker": "BRODY",
+   "lead": 0.1,
+   "tail": 0.9,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 1.686,
+   "clip_lens": [
+    0.9877,
+    0.6987
+   ],
+   "first_word_t": 29.02,
+   "tail_measured": 0.901,
+   "clips": [
+    {
+     "file": "B10_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "That's not a peephole.",
+     "speaker": "BRODY",
+     "start": 29.02,
+     "end": 30.0077,
+     "pan": -0.2
+    },
+    {
+     "file": "B10_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "That's a face.",
+     "speaker": "BRODY",
+     "start": 30.41,
+     "end": 31.1088,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 3.09,
+   "approved_start": 28.98,
+   "moved_start": -0.06,
+   "moved_dur": -0.0,
+   "heard_beat": "YES THAT'S NOT A PEEP HOLE THAT'S A FACE",
+   "heard_beat_ok": true
+  },
+  "B11": {
+   "dur": 3.75,
+   "start": 32.01,
+   "end": 35.76,
+   "speaker": "NARRATOR",
+   "lead": 0.5,
+   "tail": 0.6,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.25,
+   "clip_lens": [
+    1.207,
+    1.0435
+   ],
+   "first_word_t": 32.51,
+   "tail_measured": 0.596,
+   "clips": [
+    {
+     "file": "B11_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Pitch black inside.",
+     "speaker": "NARRATOR",
+     "start": 32.51,
+     "end": 33.717,
+     "pan": 0.0
+    },
+    {
+     "file": "B11_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Then the black blinks.",
+     "speaker": "NARRATOR",
+     "start": 34.12,
+     "end": 35.1635,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.75,
+   "approved_start": 32.07,
+   "moved_start": -0.06,
+   "moved_dur": 0.0,
+   "heard_beat": "THEN THE PITCH BLACK INSIDE THEN THE BLACK BLINKS AND",
+   "heard_beat_ok": true
+  },
+  "B12": {
+   "dur": 3.01,
+   "start": 35.76,
+   "end": 38.77,
+   "speaker": "NARRATOR",
+   "lead": 0.1,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.003,
+   "clip_lens": [
+    0.807,
+    1.1958
+   ],
+   "first_word_t": 35.86,
+   "tail_measured": 0.504,
+   "clips": [
+    {
+     "file": "B12_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "It looked back.",
+     "speaker": "NARRATOR",
+     "start": 35.86,
+     "end": 36.667,
+     "pan": 0.0
+    },
+    {
+     "file": "B12_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Now it knows his face.",
+     "speaker": "NARRATOR",
+     "start": 37.07,
+     "end": 38.2657,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.0,
+   "approved_start": 35.82,
+   "moved_start": -0.06,
+   "moved_dur": 0.01,
+   "heard_beat": "YES IT LOOKED BACK NOW IT KNOWS HIS FACE IT",
+   "heard_beat_ok": true
+  },
+  "B13": {
+   "dur": 3.55,
+   "start": 38.77,
+   "end": 42.32,
+   "speaker": "NARRATOR",
+   "lead": 0.1,
+   "tail": 0.45,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.601,
+   "clip_lens": [
+    1.2674,
+    1.3334
+   ],
+   "first_word_t": 38.87,
+   "tail_measured": 0.447,
+   "clips": [
+    {
+     "file": "B13_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Silence won't hide him.",
+     "speaker": "NARRATOR",
+     "start": 38.87,
+     "end": 40.1374,
+     "pan": 0.0
+    },
+    {
+     "file": "B13_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It can find him anywhere.",
+     "speaker": "NARRATOR",
+     "start": 40.54,
+     "end": 41.8734,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.55,
+   "approved_start": 38.82,
+   "moved_start": -0.05,
+   "moved_dur": -0.0,
+   "heard_beat": "YES SILENCE WON'T HIDE HIM IT CAN FIND HIM ANYWHERE",
+   "heard_beat_ok": true
+  },
+  "B14": {
+   "dur": 4.26,
+   "start": 42.32,
+   "end": 46.58,
+   "speaker": "NARRATOR",
+   "lead": 0.6,
+   "tail": 1.0,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.269,
+   "clip_lens": [
+    0.8443,
+    1.4246
+   ],
+   "first_word_t": 42.92,
+   "tail_measured": 0.995,
+   "clips": [
+    {
+     "file": "B14_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Up all night.",
+     "speaker": "NARRATOR",
+     "start": 42.92,
+     "end": 43.7643,
+     "pan": 0.0
+    },
+    {
+     "file": "B14_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "We sleep straight to sunset.",
+     "speaker": "NARRATOR",
+     "start": 44.16,
+     "end": 45.5846,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.08,
+   "approved_start": 42.37,
+   "moved_start": -0.05,
+   "moved_dur": 0.18,
+   "heard_beat": "BUT UP ALL NIGHT WE SLEEP STRAIGHT TO SUNSET WEEK",
+   "heard_beat_ok": true
+  },
+  "B15": {
+   "dur": 10.2,
+   "start": 46.58,
+   "end": 56.78,
+   "speaker": null,
+   "lead": 0.0,
+   "tail": 0.0,
+   "hold": 1.0,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 0,
+   "clip_lens": [],
+   "first_word_t": 46.58,
+   "tail_measured": null,
+   "clips": [],
+   "approved_dur": 10.2,
+   "approved_start": 46.45,
+   "moved_start": 0.13,
+   "moved_dur": 0.0
+  },
+  "B16": {
+   "dur": 3.82,
+   "start": 56.78,
+   "end": 60.6,
+   "speaker": "NARRATOR",
+   "lead": 0.6,
+   "tail": 1.15,
+   "hold": 1.15,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 2.067,
+   "clip_lens": [
+    2.0671
+   ],
+   "first_word_t": 57.38,
+   "tail_measured": 1.153,
+   "clips": [
+    {
+     "file": "B16_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "In one second of dark, it switched doors.",
+     "speaker": "NARRATOR",
+     "start": 57.38,
+     "end": 59.4471,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 3.77,
+   "approved_start": 56.65,
+   "moved_start": 0.13,
+   "moved_dur": 0.05,
+   "heard_beat": "IN ONE SECOND OF DARK IT SWITCHED DOORS",
+   "heard_beat_ok": true
+  },
+  "B17": {
+   "dur": 6.4,
+   "start": 60.6,
+   "end": 67.0,
+   "speaker": "NARRATOR",
+   "lead": 0.95,
+   "tail": 0.4,
+   "hold": 0.95,
+   "gap": 0.4,
+   "gaps": [
+    0.4,
+    0.4
+   ],
+   "clip": 4.257,
+   "clip_lens": [
+    1.1703,
+    1.124,
+    1.9631
+   ],
+   "first_word_t": 61.55,
+   "tail_measured": 0.397,
+   "clips": [
+    {
+     "file": "B17_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "He didn't say a word.",
+     "speaker": "NARRATOR",
+     "start": 61.55,
+     "end": 62.7203,
+     "pan": 0.0
+    },
+    {
+     "file": "B17_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It found him anyway.",
+     "speaker": "NARRATOR",
+     "start": 63.12,
+     "end": 64.244,
+     "pan": 0.0
+    },
+    {
+     "file": "B17_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "If he turns, his shadow hits its hand.",
+     "speaker": "NARRATOR",
+     "start": 64.64,
+     "end": 66.6031,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.09,
+   "approved_start": 60.42,
+   "moved_start": 0.18,
+   "moved_dur": 2.31,
+   "heard_beat": "NO HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY IF HE TURNS HIS SHADOW HITS ITS HAND",
+   "heard_beat_ok": true
+  },
+  "B18": {
+   "dur": 2.58,
+   "start": 67.0,
+   "end": 69.58,
+   "speaker": "MILO",
+   "lead": 0.2,
+   "tail": 0.4,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 1.587,
+   "clip_lens": [
+    0.5733,
+    1.0133
+   ],
+   "first_word_t": 67.2,
+   "tail_measured": 0.397,
+   "clips": [
+    {
+     "file": "B18_MILO_s1.wav",
+     "sentence": 1,
+     "text": "Brody.",
+     "speaker": "MILO",
+     "start": 67.2,
+     "end": 67.7733,
+     "pan": -0.3
+    },
+    {
+     "file": "B18_MILO_s2.wav",
+     "sentence": 2,
+     "text": "Don't turn around.",
+     "speaker": "MILO",
+     "start": 68.17,
+     "end": 69.1833,
+     "pan": -0.3
+    }
+   ],
+   "approved_dur": 2.59,
+   "approved_start": 64.51,
+   "moved_start": 2.49,
+   "moved_dur": -0.01,
+   "heard_beat": "NOW BRODIE DON'T TURN AROUND",
+   "heard_beat_ok": true
+  },
+  "B19": {
+   "dur": 4.9,
+   "start": 69.58,
+   "end": 74.48,
+   "speaker": "NARRATOR",
+   "lead": 0.5,
+   "tail": 0.4,
+   "hold": 0.5,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 3.602,
+   "clip_lens": [
+    1.9295,
+    1.6721
+   ],
+   "first_word_t": 70.08,
+   "tail_measured": 0.398,
+   "clips": [
+    {
+     "file": "B19_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Hit one thousand likes for part four.",
+     "speaker": "NARRATOR",
+     "start": 70.08,
+     "end": 72.0095,
+     "pan": 0.0
+    },
+    {
+     "file": "B19_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Before Brody turns to his door.",
+     "speaker": "NARRATOR",
+     "start": 72.41,
+     "end": 74.0821,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.88,
+   "approved_start": 67.1,
+   "moved_start": 2.48,
+   "moved_dur": 0.02,
+   "heard_beat": "HE HIT ONE THOUSAND LIKES FOR PART FOUR BEFORE BRODIE TURNS TO HIS DOOR",
+   "heard_beat_ok": true
+  }
+ },
+ "cuts": [
+  {
+   "t": 0.5,
+   "what": "B01: S01 -> S02 as the door swings in (-> S02) (0.50 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 1.94,
+   "what": "B01 -> B02 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 3.379,
+   "what": "B02: cut on 'It's' to S04 (-> S04) (word start)",
+   "picture_cut": true,
+   "word": "It's"
+  },
+  {
+   "t": 5.27,
+   "what": "B02 -> B03 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 7.64,
+   "what": "B03 -> B04 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 10.38,
+   "what": "B04 -> B05 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 12.219,
+   "what": "B05: cut on 'The' to S06 (-> S06) (word start)",
+   "picture_cut": true,
+   "word": "The"
+  },
+  {
+   "t": 13.53,
+   "what": "B05 -> B06 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 15.13,
+   "what": "B06: S07 -> S05: the fingers an inch closer (-> S05) (1.60 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 16.63,
+   "what": "B06: S05 -> S06: the cord jams (-> S06) (3.10 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 18.33,
+   "what": "B06: S06: he rips the blind off (second S06 segment) (-> S06) (4.80 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 20.03,
+   "what": "B06 -> B07 beat boundary (no picture cut: S06 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 20.43,
+   "what": "B07: the dawn burst -> S08, THE REVEAL (-> S08) (0.40 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 23.17,
+   "what": "B07 -> B08 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 25.3,
+   "what": "B08: snap punch-in on the blazer on 'small' (-> S09) (word start)",
+   "picture_cut": true,
+   "word": "small"
+  },
+  {
+   "t": 26.21,
+   "what": "B08 -> B09 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 28.92,
+   "what": "B09 -> B10 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 32.01,
+   "what": "B10 -> B11 beat boundary (no picture cut: S11 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 32.53,
+   "what": "B11: cut on 'Pitch' to S12, the POV (-> S12) (word start)",
+   "picture_cut": true,
+   "word": "Pitch"
+  },
+  {
+   "t": 35.76,
+   "what": "B11 -> B12 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 38.77,
+   "what": "B12 -> B13 beat boundary (no picture cut: S13 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 40.558,
+   "what": "B13: cut on 'It' to S10 (-> S10) (word start)",
+   "picture_cut": true,
+   "word": "It"
+  },
+  {
+   "t": 42.32,
+   "what": "B13 -> B14 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 46.58,
+   "what": "B14 -> B15 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 48.08,
+   "what": "B15: S15 -> S16: the dead flashlight (-> S16) (1.50 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 49.68,
+   "what": "B15: S16 -> S17: the TV remote (-> S17) (3.10 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 51.38,
+   "what": "B15: S17 -> S18: Brody's dive and toss (-> S18) (4.80 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 53.58,
+   "what": "B15: S18 -> S16: the catch (-> S16) (7.00 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 54.78,
+   "what": "B15: S16 -> S05: the last strip of sun leaves its fingertips (-> S05) (8.20 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 55.78,
+   "what": "B15: one cut to black, 1.0 s (-> BLACK) (9.20 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 56.78,
+   "what": "B15 -> B16 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 60.6,
+   "what": "B16 -> B17 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 67.0,
+   "what": "B17 -> B18 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 68.186,
+   "what": "B18: cut on 'Don't' to S19 (-> S19) (word start)",
+   "picture_cut": true,
+   "word": "Don't"
+  },
+  {
+   "t": 69.58,
+   "what": "B18 -> B19 beat boundary",
+   "picture_cut": true
+  }
+ ],
+ "lines_under_0_1s_before_cut": [
+  {
+   "clip": "B08_BRODY_s2.wav",
+   "text": "Your jacket's too small.",
+   "ends": 25.6089,
+   "cut": 25.3,
+   "cut_what": "B08: snap punch-in on the blazer on 'small' (-> S09) (word start)",
+   "before_cut": -0.309,
+   "runs_through": true
+  }
+ ]
+}
