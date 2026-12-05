@@ -2,6 +2,7 @@
 // Units: a standard figure is ~5.25 units tall (legs 2, torso 2, head 1.15). Feet at y = 0.
 import * as THREE from 'three';
 import { C, plastic, matte, brass, rbox, roundedCylinderGeometry, canvasTexture, shadowed } from './materials.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const HEAD_R = 0.62, HEAD_H = 1.15;
 
@@ -392,7 +393,11 @@ export const GUEST_HERO = {
 // well, and a shallow glass lens dome down in the well (r 0.075, its crown 0.024 below the lip: sunk in) with a
 // catchlight. The dimple and stress marks in the plastic around it are painted into the head's own texture
 // (guestHeadTexture), so they light and shadow exactly like the head.
-export function makeHeadPeephole() {
+// OPTIONS (Part 3 production, additive; the defaults build exactly the look-test peephole):
+//   glow (default true): the lens's faint cold emissive gleam (0.3). glow: false = plain dark glass, no emissive at all
+//     (CHECK-v2 section 5: a glowing lens drifts toward a one-eyed game entity / a camera lens).
+//   catchlight (default 1): the painted catchlight's brightness (0 hides it); catchR (default 0.012) its radius.
+export function makeHeadPeephole({ glow = true, catchlight = 1, catchR = 0.012 } = {}) {
   const g = new THREE.Group(); g.name = 'PEEPHOLE_HEAD';
   const prof = [[0.2, -0.03], [0.199, 0.0], [0.194, 0.012], [0.184, 0.02], [0.165, 0.026], [0.145, 0.03], [0.128, 0.034], [0.118, 0.036], [0.11, 0.031], [0.104, 0.014], [0.1, -0.02]];
   const flMat = brass(); flMat.side = THREE.DoubleSide;
@@ -400,12 +405,14 @@ export function makeHeadPeephole() {
   flange.rotation.x = Math.PI / 2; g.add(flange); // lathe axis (y) -> +z, out of the face
   const well = new THREE.Mesh(new THREE.CircleGeometry(0.102, 40), new THREE.MeshBasicMaterial({ color: 0x030303 }));
   well.position.z = -0.012; g.add(well);
-  const lensMat = new THREE.MeshPhysicalMaterial({ color: 0x0b0f16, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, emissive: 0x8aa0c4, emissiveIntensity: 0.3 });
+  const lensMat = glow
+    ? new THREE.MeshPhysicalMaterial({ color: 0x0b0f16, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, emissive: 0x8aa0c4, emissiveIntensity: 0.3 })
+    : new THREE.MeshPhysicalMaterial({ color: 0x07090c, roughness: 0.04, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03, emissive: 0x000000, emissiveIntensity: 0 });
   const LR = 0.11, LT = Math.asin(0.075 / LR);
   const lens = new THREE.Mesh(new THREE.SphereGeometry(LR, 40, 12, 0, Math.PI * 2, 0, LT), lensMat);
   lens.rotation.x = Math.PI / 2; lens.position.z = 0.012 - LR; g.add(lens); // crown at z 0.012 (the flange lip is 0.036)
-  const cat = new THREE.Mesh(new THREE.CircleGeometry(0.012, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(1.4) }));
-  cat.position.set(-0.022, 0.026, 0.01); g.add(cat);
+  const cat = new THREE.Mesh(new THREE.CircleGeometry(catchR, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(1.4 * catchlight) }));
+  cat.position.set(-0.022, 0.026, 0.01); cat.visible = catchlight > 0; g.add(cat);
   const base = { color: lensMat.color.clone(), em: lensMat.emissiveIntensity };
   g.userData = {
     flange, lens, catchlight: cat, well,
@@ -413,7 +420,7 @@ export function makeHeadPeephole() {
       k = Math.max(0, Math.min(1, k));
       lensMat.color.copy(base.color).multiplyScalar(k); lensMat.emissiveIntensity = base.em * k;
       lensMat.roughness = 0.05 + 0.9 * (1 - k); lensMat.clearcoat = k; lensMat.specularIntensity = k;
-      cat.visible = k > 0.5;
+      cat.visible = k > 0.5 && catchlight > 0;
     },
   };
   return g;
@@ -423,10 +430,17 @@ export function makeHeadPeephole() {
 // both ways): flat putty-gray, plus a soft dimple where the plastic is pressed in around the peephole and a few faint,
 // short, DARK strain hairlines running around the dimple (never radial or light: a light radial ring reads as lashes).
 // Use with guestHeadGeometry (which carries the matching UVs).
-export function guestHeadTexture({ r = GUEST_HERO.head.r, h = GUEST_HERO.head.h, peepY = GUEST_HERO.peepY } = {}) {
+// Part 3 options (additive; the defaults paint exactly the look-test texture): fill (the putty-gray base, a CSS colour);
+// seam (default false): a toy's faint mold part line down both sides (u 0.25 / 0.75) that also runs across the round top
+// cap (the cap samples the texture's top row by angle), so a close-up reads as a moulded toy cylinder, never a box.
+export function guestHeadTexture({ r = GUEST_HERO.head.r, h = GUEST_HERO.head.h, peepY = GUEST_HERO.peepY, fill = '#8d8a85', seam = false } = {}) {
   const W = 2048, H = Math.round(W * h / (2 * Math.PI * r)), S = W / (2 * Math.PI * r);
   return canvasTexture(W, H, (c, w, hh) => {
-    c.fillStyle = '#8d8a85'; c.fillRect(0, 0, w, hh);
+    c.fillStyle = fill; c.fillRect(0, 0, w, hh);
+    if (seam) for (const u of [0.25, 0.75]) { // the part line: a hair-thin darker groove with a lighter lip beside it
+      c.fillStyle = 'rgba(70,67,62,0.55)'; c.fillRect(w * u - 1.5, 0, 3, hh);
+      c.fillStyle = 'rgba(178,174,166,0.35)'; c.fillRect(w * u + 1.5, 0, 2, hh);
+    }
     const cx = w / 2, cy = (1 - (h / 2 + peepY) / h) * hh;
     const rg = c.createRadialGradient(cx, cy, S * 0.19, cx, cy, S * 0.36);
     rg.addColorStop(0, 'rgba(52,49,45,0.6)'); rg.addColorStop(0.4, 'rgba(70,67,62,0.28)'); rg.addColorStop(1, 'rgba(70,67,62,0)');
@@ -473,21 +487,84 @@ function guestFinger(skin, crease, fw, segs) {
   return joints; // joints[0] is the root (add it to the hand)
 }
 
-export function makeGuestHero({ stoop = 0.2, neck = 0.32, headFwd = 0.18, legs = 'putty', curl = 0.22, fingerW = 0.16 } = {}) {
+// Part 3 finger (makeGuestHero({ jointCaps: true })): the same four-segment, three-crease finger, but closed for close-ups:
+// each segment runs the full length from its joint (no 0.04 gap), every joint carries a round skin cap along the curl
+// axis (x) of the finger's own thickness, so a curl of any size shows a rounded knuckle, never a gap between blocks,
+// and the segments taper toward the tip (taper[i] x the finger width).
+function guestFingerP3(skin, crease, fw, segs, taper = [1, 0.95, 0.9, 0.82]) {
+  const joints = [];
+  let parent = null;
+  segs.forEach((len, i) => {
+    const j = new THREE.Group(); j.name = `J${i}`;
+    if (parent) { j.position.y = -segs[i - 1]; parent.add(j); }
+    const w = fw * taper[i], tip = i === segs.length - 1;
+    const s = rbox(w, len + (tip ? 0 : 0.02), w, skin, tip ? Math.min(0.07, w * 0.45) : 0.045);
+    s.position.y = -len / 2 - (tip ? 0 : -0.01); j.add(s);
+    const capR = (i ? fw * taper[i - 1] : w) * 0.5;
+    const cap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(capR, capR, w * 0.97, 20), skin)); cap.rotation.z = Math.PI / 2; cap.name = 'KNUCKLE_CAP'; j.add(cap);
+    const band = rbox(w * 1.1, 0.04, w * 1.1, crease, 0.018); band.position.y = -0.012; j.add(band); // the joint crease
+    joints.push(j); parent = j;
+  });
+  return joints;
+}
+
+// A hand block narrowed toward the wrist (the top, +y) and a hair thinner there, so the hand tapers into the forearm
+// instead of reading as a cube: x (across the fingers) 1 -> wristX at the wrist, z (thickness) 1 -> wristZ.
+function taperedHandGeometry(w, h, d, r, wristX = 0.8, wristZ = 0.86) {
+  const geo = new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3));
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const k = THREE.MathUtils.clamp(p.getY(i) / h + 0.5, 0, 1); // 0 at the knuckle end, 1 at the wrist
+    p.setX(i, p.getX(i) * THREE.MathUtils.lerp(1, wristX, k)); p.setZ(i, p.getZ(i) * THREE.MathUtils.lerp(1, wristZ, k));
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// PART 3 OPTIONS (additive: every default below builds exactly the look-test model, so LOOK-*.js render unchanged).
+// GUEST_P3 (below) is the production set, used by lib/ep03-set.js makeGuestP3().
+//   skin (hex, default C.guestSkin): the putty-gray; headFill (CSS colour) the head texture's base; seam: the head's mold line.
+//   lens: 'glow' (default, the look test's faint cold emissive) | 'glass' (dark glass, no emissive, a small catchlight;
+//     catchlight / catchR scale and size it).
+//   blazer / lapel (hex): the blazer shell and lapel colours (default C.blazer / 0x24305a); sheen (0..1, default 0): a
+//     soft fabric sheen (MeshPhysical sheen, cold navy) that rims the blazer at grazing angles so it reads navy, not black,
+//     at night; sheenColor.
+//   knees (default false): each leg splits at mid-height into thigh + shin on a knee pivot (leg.userData.knee; rotate its
+//     x: + swings the shin back), with a round knee cap so a bend shows no gap.
+//   elbows (default false): each arm splits just inside the too-short cuff (2.6 below the shoulder) on an elbow pivot
+//     (arm.userData.elbow; + x bends the forearm toward the palm side), with a gray cap inside the sleeve mouth;
+//     arm.userData.upper = 2.6, arm.userData.lower = the elbow -> wrist distance.
+//   hands: 'block' (default) | 'tapered' (the hand narrows into the wrist, three knuckle bumps across its back).
+//   jointCaps (default false): closed, tapering fingers (guestFingerP3): no gap between segments at any curl.
+//   neckLift (default 0): raises the head's pivot above the collar so a head tipped back on a deep stoop clears it.
+export function makeGuestHero({ stoop = 0.2, neck = 0.32, headFwd = 0.18, legs = 'putty', curl = 0.22, fingerW = 0.16,
+  skin: skinCol = null, headFill = '#8d8a85', seam = false, lens = 'glow', catchlight = 1, catchR = 0.012,
+  blazer: blazerCol = null, lapel: lapelCol = null, sheen = 0, sheenColor = 0x6a7fbf, knees = false, elbows = false,
+  hands = 'block', jointCaps = false, neckLift = 0 } = {}) {
   const G = GUEST_HERO;
   const root = new THREE.Group(); root.name = 'GUEST_HERO';
-  const skin = matte(C.guestSkin, 0.9);
+  const skin = matte(skinCol ?? C.guestSkin, 0.9);
   const crease = matte(0x6a6762, 0.9);
   const panelEdge = matte(0x76736e, 0.92);
-  const blazerMat = plastic(C.blazer, { roughness: 0.6, clearcoat: 0.15 });
-  const lapelMat = plastic(0x24305a, { roughness: 0.5, clearcoat: 0.2 });
+  const sheenX = sheen > 0 ? { extra: { sheen, sheenColor: new THREE.Color(sheenColor), sheenRoughness: 0.55 } } : {};
+  const blazerMat = plastic(blazerCol ?? C.blazer, { roughness: 0.6, clearcoat: 0.15, ...sheenX });
+  const lapelMat = plastic(lapelCol ?? 0x24305a, { roughness: 0.5, clearcoat: 0.2, ...sheenX });
   const seamMat = matte(0x0c1022, 0.8);
   const legMat = legs === 'trousers' ? matte(0x23263a, 0.7) : skin;
-  // ---- legs (rigid blocks on hip pivots; no knees)
+  // ---- legs (rigid blocks on hip pivots; knees: optional)
   const legArr = [];
   for (const s of [-1, 1]) {
     const l = new THREE.Group(); l.position.set(s * 0.75, G.hipY, 0); root.add(l);
-    const m = rbox(1.0, G.hipY, 0.82, legMat, 0.1); m.position.y = -G.hipY / 2; l.add(m);
+    if (!knees) { const m = rbox(1.0, G.hipY, 0.82, legMat, 0.1); m.position.y = -G.hipY / 2; l.add(m); }
+    else {
+      const KY = G.hipY / 2;
+      const th = rbox(1.0, KY + 0.06, 0.82, legMat, 0.1); th.position.y = -KY / 2 + 0.03; l.add(th);
+      const kn = new THREE.Group(); kn.name = 'KNEE'; kn.position.y = -KY; l.add(kn);
+      const cap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.98, 28), legMat)); cap.rotation.z = Math.PI / 2; kn.add(cap);
+      const sh = rbox(1.0, KY, 0.82, legMat, 0.1); sh.position.y = -KY / 2; kn.add(sh);
+      const kc = rbox(1.04, 0.04, 0.86, crease, 0.02); kc.position.y = -0.02; kn.add(kc);
+      l.userData.knee = kn; l.userData.thigh = KY; l.userData.shin = KY;
+    }
     l.userData.length = G.hipY; legArr.push(l);
   }
   // ---- body: the stoop pivot at the hips
@@ -528,31 +605,48 @@ export function makeGuestHero({ stoop = 0.2, neck = 0.32, headFwd = 0.18, legs =
   const hemLine = rbox(B.w - 0.1, 0.035, 0.02, seamMat, 0.01); hemLine.position.set(0, B.hem + 0.09, fz + 0.004); blazer.add(hemLine);
   // ---- arms: too-short sleeves, bare gray forearms, block hands, three long fingers with a joint too many
   const arms = [], wrists = [], fingers = [];
+  const EY = 2.6; // the elbow pivot (elbows: true), 0.1 inside the sleeve's mouth (the sleeve ends at 2.7)
   for (const s of [-1, 1]) {
     const a = new THREE.Group(); a.position.set(s * G.shoulder.x, G.shoulder.y, 0); body.add(a);
     const sleeve = rbox(0.8, G.sleeve, 0.8, blazerMat, 0.09); sleeve.position.y = 0.05 - G.sleeve / 2; a.add(sleeve);
     const cuff = rbox(0.84, 0.05, 0.84, seamMat, 0.02); cuff.position.y = 0.05 - G.sleeve + 0.22; a.add(cuff);
-    const fa = rbox(0.58, G.forearm[1] - G.forearm[0], 0.58, skin, 0.08); fa.position.y = -(G.forearm[0] + G.forearm[1]) / 2; a.add(fa);
-    const w = new THREE.Group(); w.name = 'WRIST'; w.position.y = -G.wristY; a.add(w);
+    let low = a, off = 0; // the forearm's parent and the parent's offset below the shoulder
+    if (elbows) {
+      const el = new THREE.Group(); el.name = 'ELBOW'; el.position.y = -EY; a.add(el); low = el; off = EY;
+      const ec = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.56, 24), skin)); ec.rotation.z = Math.PI / 2; el.add(ec);
+      a.userData.elbow = el; a.userData.upper = EY; a.userData.lower = G.wristY - EY;
+    }
+    const fa = rbox(0.58, G.forearm[1] - G.forearm[0], 0.58, skin, 0.08); fa.position.y = -(G.forearm[0] + G.forearm[1]) / 2 + off; low.add(fa);
+    const w = new THREE.Group(); w.name = 'WRIST'; w.position.y = -G.wristY + off; low.add(w);
     const wc = rbox(0.64, 0.05, 0.64, crease, 0.02); wc.position.y = 0.0; w.add(wc); // the wrist crease (forearm | hand)
-    const H = G.hand, hand = rbox(H.w, H.h, H.d, skin, 0.09); hand.position.y = -H.h / 2 - 0.01; w.add(hand);
-    const fs = G.fingerX.map((x) => { const j = guestFinger(skin, crease, fingerW, G.fingerSegs); j[0].position.set(x, -H.h + 0.01, 0); w.add(j[0]); return j; });
+    const H = G.hand;
+    let hand;
+    if (hands === 'tapered') {
+      hand = shadowed(new THREE.Mesh(taperedHandGeometry(H.w, H.h, H.d, 0.09), skin)); hand.position.y = -H.h / 2 - 0.01; w.add(hand);
+      for (const x of G.fingerX) { // knuckle bumps across the back of the hand (+z: the curl closes toward -z, the palm)
+        const kb = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 10), skin)); kb.scale.set(1.05, 0.8, 0.55); kb.position.set(x, -H.h + 0.1, H.d / 2 - 0.02); w.add(kb);
+      }
+    } else { hand = rbox(H.w, H.h, H.d, skin, 0.09); hand.position.y = -H.h / 2 - 0.01; w.add(hand); }
+    const fs = G.fingerX.map((x) => { const j = jointCaps ? guestFingerP3(skin, crease, fingerW, G.fingerSegs) : guestFinger(skin, crease, fingerW, G.fingerSegs); j[0].position.set(x, -H.h + 0.01, 0); w.add(j[0]); return j; });
     a.userData.length = G.wristY + H.h / 2;
     arms.push(a); wrists.push(w); fingers.push(fs);
   }
   // ---- neck + head: a blank putty-gray toy cylinder with the brass peephole sunk in where the face should be
   const HD = G.head;
-  const neckG = new THREE.Group(); neckG.name = 'NECK'; neckG.position.set(0, T.h + HD.gap, 0); body.add(neckG);
+  const neckG = new THREE.Group(); neckG.name = 'NECK'; neckG.position.set(0, T.h + HD.gap + neckLift, 0); body.add(neckG);
   const hd = new THREE.Group(); hd.name = 'HEAD'; neckG.add(hd);
-  const skull = shadowed(new THREE.Mesh(guestHeadGeometry(HD), matte(0xffffff, 0.9, { map: guestHeadTexture(HD) }))); skull.position.y = HD.h / 2; hd.add(skull);
-  const ph = makeHeadPeephole(); ph.position.set(0, HD.h / 2 + G.peepY, HD.r); hd.add(ph);
+  const headTex = (headFill === '#8d8a85' && !seam) ? guestHeadTexture(HD) : guestHeadTexture({ ...HD, fill: headFill, seam });
+  const skull = shadowed(new THREE.Mesh(guestHeadGeometry(HD), matte(0xffffff, 0.9, { map: headTex }))); skull.position.y = HD.h / 2; hd.add(skull);
+  const ph = lens === 'glass' ? makeHeadPeephole({ glow: false, catchlight, catchR }) : makeHeadPeephole();
+  ph.position.set(0, HD.h / 2 + G.peepY, HD.r); hd.add(ph);
   // ---- default stance: the stoop
   body.rotation.x = stoop;
   neckG.position.z = headFwd; hd.rotation.x = neck;
   // arms hang straight down (the stoop cancelled), twisted so the fingers' curl turns in toward the body
   arms[0].rotation.set(-stoop, -Math.PI / 2, 0.05); arms[1].rotation.set(-stoop, Math.PI / 2, -0.05);
   const rig = { root, body, neck: neckG, head: hd, torso: tor, blazer, buttons, peephole: ph,
-    armR: arms[0], armL: arms[1], wristR: wrists[0], wristL: wrists[1], fingersR: fingers[0], fingersL: fingers[1], legR: legArr[0], legL: legArr[1] };
+    armR: arms[0], armL: arms[1], wristR: wrists[0], wristL: wrists[1], fingersR: fingers[0], fingersL: fingers[1], legR: legArr[0], legL: legArr[1],
+    skull, materials: { skin, blazer: blazerMat, lapel: lapelMat, head: skull.material } };
   root.userData.rig = rig;
   curlGuestFingers(root, 'both', curl);
   return root;
@@ -578,4 +672,52 @@ export function guestFingertip(guest, side = 'R', f = 1) {
   const last = fs[fs.length - 1];
   last.updateWorldMatrix(true, false);
   return new THREE.Vector3(0, -GUEST_HERO.fingerSegs[GUEST_HERO.fingerSegs.length - 1], 0).applyMatrix4(last.matrixWorld);
+}
+
+// ================================================================================================================
+// Part 3 production polish (additive). GUEST_P3: the makeGuestHero options for every Part 3 shot (lib/ep03-set.js
+// makeGuestP3 uses it), each one a fix from ep03/CHECK-v2.md section 5:
+//   - lens 'glass': dark glass with a small painted catchlight, no emissive glow (a lit dot read as a one-eyed entity);
+//   - seam: the toy's mold line down both sides and across the round top, so a close-up reads as a moulded cylinder;
+//   - blazer one shade lighter than C.blazer and a cold fabric sheen, so it stays navy (not black) at night;
+//   - tapered hands with knuckle bumps, closed tapering fingers (no gaps between segments at any curl);
+//   - knees and elbows (the elbow hides in the too-short cuff) so it can stoop through a 7.2 door and reach short;
+//   - neckLift so the head can tip back on a deep stoop without sinking into the collar.
+// The head stays putty-gray (C.guestSkin); keeping it off white is the lighting's job (lib/ep03-set.js light states).
+export const GUEST_P3 = {
+  stoop: 0.2, neck: 0.32, headFwd: 0.22, curl: 0.22, fingerW: 0.16,
+  lens: 'glass', catchlight: 0.55, catchR: 0.009, seam: true,
+  blazer: 0x22305a, lapel: 0x2c3c6e, sheen: 0.7, sheenColor: 0x6f86c8,
+  hands: 'tapered', jointCaps: true, knees: true, elbows: true, neckLift: 0.08,
+};
+
+// The sequential curl (CHECK-v2 section 5.8: curl the joints one after another, never all at once). k 0..1 is the
+// curl's progress; returns a [[j0..j3] x 3] array for curlGuestFingers. Each joint starts `stagger` after the one before
+// (knuckle first, the tip last), each finger `fingerLag` after the previous one (index order `order`), each eased.
+// from / to: a number or [j0..j3] per joint. Use it for the B01 curl round the frame and the B04 creep.
+export function guestCurlSeq(k, { from = 0.05, to = [0.25, 0.5, 0.62, 0.7], stagger = 0.16, fingerLag = 0.07, order = [1, 0, 2] } = {}) {
+  const A = (v, j) => (Array.isArray(v) ? v[j] : v);
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  const span = 1 - 3 * stagger - 2 * fingerLag;
+  return [0, 1, 2].map((f) => [0, 1, 2, 3].map((j) => {
+    const t0 = j * stagger + order.indexOf(f) * fingerLag;
+    const p = ease((k - t0) / Math.max(0.05, span));
+    return A(from, j) + (A(to, j) - A(from, j)) * p;
+  }));
+}
+
+// World sample points over a hero Guest's hand (the hand block and every finger segment), each with the local
+// half-thickness r, for clearance and air-gap checks: [{ p: Vector3, r }]. side 'R' | 'L'. n: samples per segment.
+export function guestHandPoints(guest, side = 'L', { n = 4 } = {}) {
+  const rig = guest.userData.rig, G = GUEST_HERO;
+  const fs = side === 'R' ? rig.fingersR : rig.fingersL, w = side === 'R' ? rig.wristR : rig.wristL;
+  guest.updateMatrixWorld(true);
+  const out = [];
+  fs.forEach((joints) => joints.forEach((j, i) => {
+    const len = G.fingerSegs[i];
+    for (let s = 0; s <= n; s++) out.push({ p: new THREE.Vector3(0, -len * s / n, 0).applyMatrix4(j.matrixWorld), r: 0.075 });
+  }));
+  const H = G.hand;
+  for (const x of [-0.3, 0, 0.3]) for (const y of [-0.1, -0.35, -0.6]) out.push({ p: new THREE.Vector3(x, y, 0).applyMatrix4(w.matrixWorld), r: H.d / 2 });
+  return out;
 }
