@@ -20,6 +20,8 @@ import { kneel } from '../../lib/helpers-g4.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
 import { frozenMiloGuest, mkCam, P, v3, layoutFlags, fallenChair, faceDir, sitOnCouch, isRib, seen, under } from './S11-S20-lib.js';
+import { makeGuest, poseGuest } from '../../lib/ep03-guest-pose.js';
+import { segOf, FPS, F, beatTime, epTime, eased, spline, qtrack, breathZ, impactRing, duskLevel, logLerp, animBake, subsF, qE, EASE, remap, clamp01, lerp } from '../../lib/ep03-anim-g5.js';
 
 export const CAMERA = { pos: [2.0, 6.2, 2.3], target: [1.6, 2.0, -1.2], fov: 58, label: 'S17' };
 export const END_TARGET = [1.7, 0.9, -0.2]; // the end: the camera tilts down after the rolling battery (same position)
@@ -35,6 +37,7 @@ function aimArm(fig, arm, at, len = 1.75) {
 }
 
 export default async function ({ W, H, params, renderer }) {
+  if (segOf(params, 'S17').anim) return animated({ W, H, params, renderer });
   const tag = params.tag || '';
   const T = TAGS[tag]; if (!T) throw new Error('S17: unknown tag ' + tag);
   const rep = { tag, beat: 'B15', t: T.t };
@@ -115,4 +118,228 @@ export default async function ({ W, H, params, renderer }) {
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
   return shotBake(renderer, scene, camera, W, H, { focus: pts.remote, aperture: P(params, 'ap', 0.0008), exposure: P(params, 'exposure', DUSK_EXPOSURE[tag === 'end' ? 'S17-end' : 'S17']),
     bloom: { strength: 0.3, radius: 0.5, threshold: 0.97 }, post: { grain: 0.05, vignette: 0.5 } });
+}
+
+// ============================================================================================ step 4: the animation
+// edit/timeline.json S17: episode f1490-f1540 (51 frames), B15 3.0867-4.7867. Local three.js toy-figure animation (not AI
+// output). Still mode above is untouched; the stills' staging, lens, lights and props are rebuilt here.
+// THE MONSTER: off frame (frozen in Milo's doorway): poseGuest(guest, 1490 / 30 + t) every sub-frame.
+// ANIMATION PLAN (local frames, 30 fps):
+//   f0-f8    Milo, on his knees at the table, cocks his right fist up and back (rear-back lean, anticipation);
+//            his left hand braced by the remote's back end; eyes on the remote
+//   f8-f12   the slam: the fist comes down hard (EASE.in) on the remote's back (the battery cover; the set's mug sits on
+//            its front end); f12 [remote-crack] contact (8 sub-frames f8-f13): the cover snaps off (setOpen 0 -> 0.55 by
+//            f15 -> 1 by f19), the remote's back springs up 0.09 rad as the fist leaves and drops back by f15
+//   f12-f15  both batteries pop out of the well (one gravity for the shot, G 60): S17.png on f15 (the
+//            cover mid-flip, both in the air, his fist rebounding up off the slam, his eyes up on them)
+//   f16      [batteries-pop] both clear of the remote, at their apexes; b1 (the lower) drops onto the left-hand dead
+//            phone (~f21, a small hop: the ping) and rolls; b0 (the higher) tumbles end over end, lands on the right-hand
+//            phone's corner (~f25), hops twice and lies still (S17-end's spot)
+//   f18-f33  [battery-roll] b1 rolls along the phone (spinning about its own axis, rolling, not sliding; the roll line is
+//            perpendicular to S17-end's battery axis), off the phone's end, clear past the table's edge and drops to the
+//            floor, landing at S17-end's spot ON f33 (the timing is solved: T1 on the line); the camera tilts down after it
+//            (CAMERA.target -> END_TARGET, f19-f31, EASE.inOut); his right hand reaches after it; S17-end.png = f33
+//   f33-f50  b1 rolls on (decelerating) under the couch's front edge (out of sight from ~f44); Milo leans after it;
+//            Brody (on the couch, off frame) leans forward to go after it (S18)
+// LIGHT: the stills' (the strip on its fingers off frame, the dusk spill on the table, the bounce from the lens side),
+//   every level on duskLevel(); exposure 0.88 (S17) -> 0.54 (S17-end) on a log line over f15-f33 (EASE.inOut).
+async function animated({ W, H, params, renderer }) {
+  const sg = segOf(params, 'S17'), ID = 'S17';
+  const scene = new THREE.Scene();
+  const s = setupStateP3('S17', { beat: 'B15', t: 3.6 });
+  const apt = makeApartmentP3(s); scene.add(apt);
+  apt.userData.apply(s); fallenChair(apt);
+  const guest = makeGuest(scene, epTime(ID, 0));
+  const props = apt.userData.props, remote = props.remote, [b0, b1] = props.batteries;
+  // ONE gravity for every flight in this shot: G 60 units/s^2 (the stills fix b1 0.6 above the well on f15 and on the floor
+  // at S17-end's spot on f33; with a hop onto the dead phone, a roll off its end and a 1.55 drop, 60 is what fits, about
+  // 1.6x the toy scale's 9.8 m/s^2: a snappy, light prop)
+  const T = COFFEE_TABLE.top, G = 60, R = 0.075, FLOOR_Y = R;
+  // ---- the remote at rest (the lib's spot) and its points (the stills' formulas)
+  remote.userData.setOpen(0); remote.updateMatrixWorld(true);
+  const remP0 = remote.position.clone(), remQ0 = remote.quaternion.clone();
+  const rFront = remote.localToWorld(V(0, 0.3, 0.35)), rBack = remote.localToWorld(V(0.05, 0.3, -0.45));
+  const well = remote.localToWorld(V(0, 0.1, -0.25));
+  const pivotL = V(0, 0, 0.575), pivotW = remote.localToWorld(pivotL.clone());   // its front edge
+  // the slam lands on the remote's back half (the battery cover; the set's mug sits on its front end): the fist rebounds
+  // up faster (33 units/s) than the batteries pop (13), so they clear it
+  const rTop = remote.localToWorld(V(0, 0.1, -0.12));
+  // ---- the dead phones' tops (the batteries land on them, not through them): centre, long axis, half sizes, top y
+  const slab = (ph) => { let m = null; ph.traverse((o) => { if (!m && o.isMesh && o.geometry.type === 'BoxGeometry') m = o; });
+    m.updateMatrixWorld(true); m.geometry.computeBoundingBox(); const gb = m.geometry.boundingBox, g = { width: gb.max.x - gb.min.x, height: gb.max.y - gb.min.y },
+      o = m.localToWorld(V()), ly = m.localToWorld(V(0, 1, 0)).sub(o), lx = m.localToWorld(V(1, 0, 0)).sub(o);   // (a RoundedBoxGeometry: its own parameters read 1)
+    const top = new THREE.Box3().setFromObject(m).max.y;
+    return { c: o.setY(0), hl: g.height / 2 * ly.length(), hw: g.width / 2 * lx.length(), l: ly.setY(0).normalize(), w: lx.setY(0).normalize(), y: top + R }; };
+  const PH0 = slab(props.phones[0]), PH1 = slab(props.phones[1]);
+  // ---- the batteries' still poses
+  const B0_15 = well.clone().add(V(0.25, 0.95, 0.15)), Q0_15 = qE(0.5, 0.3, Math.PI / 2 - 0.6);
+  const B1_15 = well.clone().add(V(-0.3, 0.6, 0.3)), Q1_15 = qE(-0.3, 1.2, Math.PI / 2 + 0.4);
+  // b0's rest: S17-end's spot, lying on the right-hand phone's corner (its centre over the phone: y the phone's top + R)
+  const B0_REST = V(T.x + 1.55, PH1.y, T.z - 0.05), Q0_REST = qE(0, 0.2, Math.PI / 2);
+  const E1 = V(lerp(T.x + 1.45, 1.6, 0.55), FLOOR_Y, lerp(T.z - 0.2, 2.15, 0.55)), TH_E = 0.3 + 6 * 0.55;   // S17-end: rollK 0.55
+  const qWell = remQ0.clone().multiply(qE(Math.PI / 2, 0, 0));    // lying in the well along the remote
+  const tC = F(12), t15 = F(15), t33 = F(33);
+  // a launch from inside the well through the still's point at f15, down onto a surface at yL (after the apex)
+  const launch = (y0, y15, yL) => { const d = t15 - tC, vy = (y15 - y0 + 0.5 * G * d * d) / d; const a = 0.5 * G, b = -vy, c = yL - y0;
+    return { vy, tl: tC + (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a), y: (t) => y0 + vy * (t - tC) - 0.5 * G * (t - tC) ** 2 }; };
+  const S0 = well.clone().add(V(0.06, -0.06, -0.04)), S1 = well.clone().add(V(-0.06, -0.06, 0.04));
+  const L0 = launch(S0.y, B0_15.y, PH1.y), L1 = launch(S1.y, B1_15.y, PH0.y);
+  // b1: lands on the left-hand phone at T1, rolls along it (perpendicular to its own axis: S17-end's axis, so the roll
+  // line is fixed), off the phone's end (s_p), falls (G) clear past the table's edge, and lands ON S17-end's spot on f33;
+  // then on along the floor, decelerating (DEC), under the couch's front edge. T1 = E1 - u1 * d, d solved for the timing.
+  const axE = V(-Math.cos(TH_E), 0, Math.sin(TH_E)), u1 = V(-axE.z, 0, axE.x);
+  const Tf = Math.sqrt(2 * (PH0.y - FLOOR_Y) / G), DEC = 1.8;
+  const sOff = (P0) => { const o = P0.clone().setY(0).sub(PH0.c), ul = u1.dot(PH0.l); return (Math.sign(ul) * PH0.hl - o.dot(PH0.l)) / ul; };   // to the phone's far end
+  let d1 = 0.9;
+  for (let it = 0, lo = 0.5, hi = 1.4; it < 50; it++) {   // tL1 + s_p / v + Tf = t33 with v = (d - s_p) / Tf
+    d1 = (lo + hi) / 2; const sp = sOff(E1.clone().addScaledVector(u1, -d1)), v = (d1 - sp) / Tf;
+    if (L1.tl + sp / v + Tf > t33) hi = d1; else lo = d1;   // (v is fixed by the phone's end -> E1 distance; a later T1 lands later)
+  }
+  const T1 = E1.clone().addScaledVector(u1, -d1).setY(PH0.y), sP = sOff(T1), v1 = (d1 - sP) / Tf, tOff = L1.tl + sP / v1;
+  const t1Stop = v1 / DEC;
+  const s1 = (t) => (t <= t33 ? v1 * (t - L1.tl) : d1 + v1 * Math.min(t - t33, t1Stop) - 0.5 * DEC * Math.min(t - t33, t1Stop) ** 2);
+  const rollQ = (th, phi, out) => out.setFromEuler(new THREE.Euler(0, th, Math.PI / 2)).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), phi));
+  // b0: lands (L0.tl) a little short of its rest spot, two small hops, a skid onto the rest spot by f29
+  const b0Land = B0_REST.clone().add(V(-0.05, 0, -0.08));
+  const hop = (t, tl, vLand, e = 0.2) => {  // the two hops after a landing at tl (restitution e, then 0.4 of that): height above the surface
+    let v = Math.abs(vLand) * e, t0 = tl;
+    for (let i = 0; i < 2; i++) { const T2 = 2 * v / G; if (t < t0 + T2) return Math.max(0, v * (t - t0) - 0.5 * G * (t - t0) ** 2); t0 += T2; v *= 0.4; }
+    return 0;
+  };
+  // ---- Milo on his knees (the stills' spot), Brody on the couch (off frame left)
+  const milo = makeMilo(); scene.add(milo); const mr = milo.userData.rig;
+  setFace(milo, FACE_VARIANTS.miloScared);
+  const brody = makeBrodyP3({ sandals: true }); scene.add(brody); const br = brody.userData.rig;
+  const camPos = v3(CAMERA.pos), look0 = v3(CAMERA.target), look1 = v3(END_TARGET);
+  const camera = mkCam(W, H, camPos, look0, CAMERA.fov);
+  const placeMilo = (lean, dy = 0) => { kneel(milo, { lean }); milo.position.x = MILO_S17[0]; milo.position.z = MILO_S17[2]; milo.position.y += dy; milo.rotation.set(0, 0, 0); milo.updateMatrixWorld(true); };
+  // the slam's lean: the fist's far face (2.14 down the arm) just meets the remote's front end on f12
+  let leanImp = -0.15;
+  for (let it = 0, lo = -0.9, hi = 0.2; it < 40; it++) {
+    leanImp = (lo + hi) / 2; placeMilo(leanImp);
+    const d = mr.armR.getWorldPosition(V()).distanceTo(rTop);
+    if (d > 2.14) hi = leanImp; else lo = leanImp;   // more forward (more negative) brings the shoulder closer
+  }
+  const A15 = rFront.clone().add(V(-0.7, 1.3, -0.4)), AE = E1.clone().lerp(rFront, 0.55).add(V(0, 0.9, 0));
+  const armRK = [[0, rFront.clone().add(V(-0.5, 1.5, -0.5)).toArray()], [8, rFront.clone().add(V(-0.45, 2.7, -0.95)).toArray()], [12, rTop.toArray(), 'in'],
+    [15, A15.toArray(), 'out'], [20, A15.clone().lerp(AE, 0.25).add(V(0, 0.15, 0)).toArray()], [30, AE.toArray()], [33, AE.toArray()],
+    [45, AE.clone().add(V(0.15, -0.25, 0.6)).toArray()], [50, AE.clone().add(V(0.15, -0.25, 0.6)).toArray()]];
+  const L15 = rBack.clone().add(V(0.75, 0.35, -0.35)), LE = rBack.clone().add(V(0.3, 0.7, -0.3));
+  const armLK = [[0, L15.clone().add(V(0.05, 0.12, 0)).toArray()], [9, L15.clone().add(V(0.08, 0.22, -0.05)).toArray()], [12, L15.clone().add(V(0, -0.08, 0)).toArray(), 'in'],
+    [15, L15.toArray(), 'out'], [33, LE.toArray()], [47, LE.clone().add(V(0.1, -0.1, 0.3)).toArray()]];
+  const leanK = [[0, -0.1], [8, 0.03, 'inOut'], [12, leanImp, 'in'], [15, -0.15, 'out'], [33, -0.15], [46, -0.3, 'inOut']];
+  const brodyLeanK = [[0, 0.24], [15, 0.3], [33, 0.45], [50, 0.62]];
+  const anchors = [t15, t33];
+  const pa = V(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+  const look = V(), camDir = V();
+  let d15 = null;   // the still's eye line at f15 (b0 lerped 0.85 to the lens), computed from the f15 pose
+  function poseBatteries(tt) {
+    const f = tt * FPS, out = tt >= tC;
+    b0.visible = b1.visible = out;
+    if (!out) return;
+    // b0: the pop, end over end, onto the right-hand phone's corner
+    if (tt <= L0.tl) {
+      b0.position.set(spline([[12, S0.x], [15, B0_15.x], [L0.tl * FPS, b0Land.x]], tt), L0.y(tt), spline([[12, S0.z], [15, B0_15.z], [L0.tl * FPS, b0Land.z]], tt));
+      if (f <= 15) b0.quaternion.slerpQuaternions(qWell, Q0_15, EASE.out(remap(f, 12, 15)));
+      else { const k = remap(f, 15, L0.tl * FPS); b0.quaternion.slerpQuaternions(Q0_15, qE(0, 0.5, Math.PI / 2), k).multiply(qb.setFromAxisAngle(V(1, 0, 0), -2 * Math.PI * k)); }
+    } else {
+      const k = EASE.out(clamp01(remap(f, L0.tl * FPS, 29)));
+      b0.position.copy(b0Land).lerp(B0_REST, k); b0.position.y = PH1.y + hop(tt, L0.tl, L0.vy - G * (L0.tl - tC));
+      b0.quaternion.slerpQuaternions(qE(0, 0.5, Math.PI / 2), Q0_REST, k);
+    }
+    // b1: the pop onto the left-hand phone, the roll, the drop, the floor
+    if (tt <= L1.tl) {
+      b1.position.set(spline([[12, S1.x], [15, B1_15.x], [L1.tl * FPS, T1.x]], tt), L1.y(tt), spline([[12, S1.z], [15, B1_15.z], [L1.tl * FPS, T1.z]], tt));
+      if (f <= 15) b1.quaternion.slerpQuaternions(qWell, Q1_15, EASE.out(remap(f, 12, 15)));
+      else b1.quaternion.slerpQuaternions(Q1_15, rollQ(TH_E, -d1 / R, qa), EASE.inOut(remap(f, 15, L1.tl * FPS)));
+    } else {
+      const sN = s1(tt);
+      b1.position.copy(T1).addScaledVector(u1, sN);
+      b1.position.y = tt <= tOff ? PH0.y + hop(tt, L1.tl, L1.vy - G * (L1.tl - tC), 0.15)
+        : tt < t33 ? PH0.y - 0.5 * G * (tt - tOff) ** 2 : FLOOR_Y + hop(tt, t33, G * Tf, 0.1);
+      rollQ(TH_E, (sN - d1) / R, b1.quaternion);
+    }
+  }
+  function setState(tt) {
+    const f = tt * FPS;
+    poseGuest(guest, epTime(ID, tt));
+    // the remote: pressed flat by the slam, its back end springs up as the fist leaves (a pivot on its front edge) and
+    // drops back by f15
+    const tilt = f < 12.3 ? 0 : f < 15 ? 0.09 * Math.sin(Math.PI * remap(f, 12.3, 15)) ** 1.5 : f < 16.5 ? 0.012 * Math.sin(Math.PI * remap(f, 15, 16.5)) : 0;
+    remote.quaternion.copy(remQ0).multiply(qa.setFromAxisAngle(V(1, 0, 0), tilt));
+    remote.position.copy(pivotW).sub(pivotL.clone().applyQuaternion(remote.quaternion));
+    remote.userData.setOpen(f < 12 ? 0 : f < 15 ? 0.55 * EASE.out(remap(f, 12, 15)) : 0.55 + 0.45 * EASE.inOut(clamp01(remap(f, 15, 19))));
+    remote.updateMatrixWorld(true);
+    poseBatteries(tt);
+    // Milo
+    placeMilo(eased(leanK, tt), breathZ(tt, anchors, { amp: 0.02, period: 1.2 }));
+    aimArm(milo, mr.armR, V(...eased(armRK, tt)));
+    aimArm(milo, mr.armL, V(...eased(armLK, tt)).add(V(0, impactRing(tt, tC, { amp: -0.06, freq: 7, decay: 0.06 }), 0)));
+    milo.updateMatrixWorld(true);
+    const eye = mr.head.getWorldPosition(V()).add(V(0, 0.55, 0));
+    const toCam = camPos.clone().sub(eye).normalize();
+    let dir;
+    const atRemote = rTop.clone().sub(eye).normalize().lerp(toCam, lerp(0.7, 0.45, EASE.inOut(clamp01(remap(f, 7, 11)))));   // the face reads, then down to the slam
+    if (f <= 12) dir = atRemote;
+    else {
+      const still = B0_15.clone().sub(eye).normalize().lerp(toCam, 0.85);
+      if (f <= 15) dir = atRemote.lerp(still, EASE.out(remap(f, 12, 15)));
+      else {
+        const b1p = f <= 42 ? b1.position.clone() : (poseBatteries(F(42)), b1.position.clone());
+        if (f > 42) poseBatteries(tt);
+        dir = still.lerp(b1p.sub(eye).normalize(), EASE.inOut(clamp01(remap(f, 15, 22))));
+      }
+    }
+    faceDir(milo, dir);
+    // Brody (off frame left): leaning in, eyes on the remote, then after the rolling battery
+    sitOnCouch(brody, { x: BRODY_S17[0], z: BRODY_S17[1], yaw: Math.PI, lean: spline(brodyLeanK, tt) });
+    br.armR.rotation.set(-0.9, 0, 0.25); br.armL.rotation.set(-0.8, 0, -0.3);
+    brody.updateMatrixWorld(true);
+    const beye = br.head.getWorldPosition(V()).add(V(0, 0.55, 0));
+    faceDir(brody, remote.getWorldPosition(V()).sub(beye).normalize().lerp(b1.position.clone().sub(beye).normalize(), EASE.inOut(clamp01(remap(f, 15, 26)))));
+    brody.updateMatrixWorld(true);
+    // the lens: locked, then the tilt down after b1
+    look.copy(look0).lerp(look1, EASE.inOut(clamp01(remap(f, 19, 31))));
+    camera.lookAt(look); camera.updateMatrixWorld(true);
+    bounce.target.position.copy(look); bounce.target.updateMatrixWorld();
+  }
+  // ---- light (the stills'), the levels on the dusk line
+  const tip = guestFingertip(guest, 'L', 1);
+  const lv0 = duskLevel(beatTime(ID, 0));
+  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: s.stripW, slide: s.stripSlide, from: STRIP_FROM, intensity: 200, level: lv0 });
+  const spill = new THREE.SpotLight(0xffa070, 40 * lv0 / 0.55, 0, 0.5, 0.85, 1.2);
+  spill.position.set(-4.5, 7.2, -1.5); spill.target.position.copy(T.clone().add(V(0.9, 0, 0.4))); scene.add(spill, spill.target);
+  const bounce = new THREE.SpotLight(0xc8a08a, 10 * lv0 / 0.55, 0, 0.5, 0.9, 1.2);
+  bounce.position.copy(camPos.clone().add(V(0.5, 2.5, -0.5))); bounce.target.position.copy(look0); scene.add(bounce, bounce.target);
+  light.finish();
+  setState(0);
+  function perFrame(t, rnd) {
+    const lv = duskLevel(beatTime(ID, t)), lk = lv / 0.55;
+    light.fill.intensity = 0.3 * lv; spill.intensity = 40 * lk; bounce.intensity = 10 * lk;
+    rnd.toneMappingExposure = logLerp(DUSK_EXPOSURE.S17, DUSK_EXPOSURE['S17-end'], EASE.inOut(clamp01(remap(t * FPS, 15, 33))));
+  }
+  const subs = subsF([[0, 7, 2], [8, 10, 8], [11, 12, 14], [13, 13, 8], [14, 18, 4], [19, 21, 8], [22, 27, 16], [28, 34, 8], [35, 50, 3]], 2);   // 14 on the last of the slam, 16 on the fastest tilt frames: no stepped ghosts
+  if (params.report) {
+    const rows = [];
+    const px = (p) => { const q = pixels(camera, W, H, { p }).p; return [Math.round(q[0] * 1080 / W), Math.round(q[1] * 1080 / W)]; };
+    for (let f = 0; f < sg.frames; f++) {
+      setState(F(f));
+      const fist = mr.armR.localToWorld(V(0, -2.14, 0));
+      const g = minGap(meshObbs(milo, (o) => o.name !== 'FACE'), meshObbs(brody, (o) => !isRib(o) && o.name !== 'FACE'));
+      rows.push({ f, b0: b0.visible ? [...px(b0.position), +b0.position.y.toFixed(3)] : null, b1: b1.visible ? [...px(b1.position), +b1.position.y.toFixed(3)] : null,
+        fistY: +fist.y.toFixed(3), fistToTop: +fist.distanceTo(rTop).toFixed(3), lean: +eased(leanK, F(f)).toFixed(3), boys: +g.gap.toFixed(2),
+        exp: +logLerp(DUSK_EXPOSURE.S17, DUSK_EXPOSURE['S17-end'], EASE.inOut(clamp01(remap(f, 15, 33)))).toFixed(3) });
+    }
+    const bx = (o) => { const b = new THREE.Box3().setFromObject(o); return [b.min.toArray().map((x) => +x.toFixed(2)), b.max.toArray().map((x) => +x.toFixed(2))]; };
+    if (params.boxes) console.error('BOXES ' + JSON.stringify({ phone0: bx(props.phones[0]), phone1: bx(props.phones[1]), remote: bx(remote), strip: bx(props.strip), cables: bx(props.cables),
+      meshes: (() => { const out = []; props.phones[0].traverse((o) => { if (o.isMesh) out.push([o.geometry.type, bx(o)]); }); return out; })(),
+      onTable: (() => { const out = []; const tb = new THREE.Box3(V(-1.3, 1.49, -1.3), V(2.3, 2.6, 0.6)); scene.traverse((o) => { if (!o.isMesh || !o.visible) return; let vis = true; for (let q = o; q; q = q.parent) if (q.visible === false) vis = false; if (!vis) return;
+        const b = new THREE.Box3().setFromObject(o); if (b.intersectsBox(tb) && b.max.y < 3 && (b.max.x - b.min.x) < 2) { let n = o.name; for (let q = o.parent; q && !n; q = q.parent) n = q.name; out.push([n || o.geometry.type, bx(o)]); } }); return out; })() }));
+    console.error('REPORT ' + JSON.stringify({ seg: ID, leanImp: +leanImp.toFixed(3), L0: { vy: +L0.vy.toFixed(2), land: +(L0.tl * FPS).toFixed(2) }, L1: { vy: +L1.vy.toFixed(2), land: +(L1.tl * FPS).toFixed(2) },
+      roll: { short: [T1, T1.clone().addScaledVector(u1, sP)].map((p) => +p.clone().setY(0).sub(PH0.c).dot(PH0.w).toFixed(3)), v: +v1.toFixed(3), d: +d1.toFixed(3), sP: +sP.toFixed(3), offF: +(tOff * FPS).toFixed(2), T1: T1.toArray().map((x) => +x.toFixed(3)), stopF: +((t33 + t1Stop) * FPS).toFixed(1) },
+      phones: { PH0: { c: PH0.c.toArray().map((x) => +x.toFixed(3)), l: PH0.l.toArray().map((x) => +x.toFixed(3)), hl: PH0.hl, hw: PH0.hw, y: +PH0.y.toFixed(3) }, PH1y: +PH1.y.toFixed(3) }, rows }));
+    setState(0);
+  }
+  return animBake(renderer, scene, camera, W, H, { focus: () => remote.position, aperture: 0.0008, exposure: DUSK_EXPOSURE.S17,
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.97 }, post: { grain: 0.05, vignette: 0.5 }, setState, subs, perFrame });
 }
