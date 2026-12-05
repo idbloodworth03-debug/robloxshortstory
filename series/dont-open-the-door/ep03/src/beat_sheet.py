@@ -51,12 +51,13 @@ TITLE_H = 118
 SLOT_H, HEAD_H, SPK_H, LINE_H, MAX_LINES = 26, 40, 26, 26, 5
 TILE_H = SH + SLOT_H + HEAD_H + SPK_H + MAX_LINES * LINE_H + 16
 
-# ---- phone check: the stills with the monster in frame (S08-b16/-end: the doorway it left, empty in the beam)
+# ---- phone check: the stills with the monster in frame (S08-b16/-end: the doorway it left, empty in the beam; story v3
+#      adds S13-leave and S05-b14, both rendered from the animation; S14-sundown and S16-slot have it out of frame / dark)
 MONSTER = ['S02.png', 'S02-end.png', 'S02-b03.png', 'S04.png', 'S05.png', 'S05-end.png', 'S07.png', 'S07-end.png',
            'S05-b06.png', 'S08.png', 'S09.png', 'S09-end.png', 'S09-punch.png', 'S10.png', 'S10-end.png', 'S11.png',
-           'S11-end.png', 'S12.png', 'S12-blink.png', 'S13.png', 'S13-back.png', 'S13-end.png', 'S10-blink.png',
-           'S15.png', 'S15-end.png', 'S05-b15.png', 'S08-b16.png', 'S08-b16-end.png', 'S19.png', 'S19-close.png',
-           'S19-b18.png', 'S19-end.png']
+           'S11-end.png', 'S12.png', 'S12-blink.png', 'S13.png', 'S13-back.png', 'S13-end.png', 'S13-leave.png',
+           'S10-blink.png', 'S05-b14.png', 'S15.png', 'S15-end.png', 'S05-b15.png', 'S08-b16.png', 'S08-b16-end.png',
+           'S19.png', 'S19-close.png', 'S19-b18.png', 'S19-end.png']
 PW, PH = 360, 640
 CAPTION_BAND = (1150, 1270)  # of 1920
 

@@ -74,7 +74,7 @@ CUT_RULES = {
     ('B11', 'S12.png', None): ('before', 'Pitch'),
     ('B13', 'S10-blink.png', None): ('before', 'It'),        # 0.42 s after Brody's 'leave.'
     ('B14', 'S14-mid.png', None): ('before', 'Up'),          # S10b holds through 'All day, the light holds it.'
-    ('B14', 'S05-b15.png', None): ('before', 'When'),        # S05d (S05 at sunset), 0.42 s after Brody's 'down.'
+    ('B14', 'S05-b14.png', None): ('before', 'When'),        # S05d (its own still since V3A), 0.42 s after 'down.'
     ('B17', 'S19.png', 'close'): ('gap', 'anyway.', 'Light'),   # fix 6, v3: in the 0.42 s gap before 'Light'
     ('B18', 'S19-b18.png', None): ('before', "Don't"),
 }

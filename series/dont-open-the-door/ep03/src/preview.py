@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""Part 3 ("It Looks Back", story v2), step 4: the full picture + voice PREVIEW of the animated cut, built exactly per
+"""Part 3 ("It Looks Back", story v3), step 4: the full picture + voice PREVIEW of the animated cut, built exactly per
 edit/timeline.json, plus the review sheets and the sync checks. Re-run it after any clip is re-rendered.
-Adapted from Part 2's src/preview.py.
+Adapted from Part 2's src/preview.py. Story v3 (creator-approved) re-timed the second half (S13 on) to the new voice
+track; B01-B12 (f0-f1072, S01 ... S12) are finished and come out of the same clips, frame for frame, as in v2.
 
     OMP_NUM_THREADS=2 tools/animatic/.venv/bin/python series/dont-open-the-door/ep03/src/preview.py
     ... preview.py --sheets-only     # keep the preview mp4s as they are; redo the checks and the sheets
     ... preview.py --small-only      # keep the full preview; re-make the 540x960 copy, the checks and the sheets
     ... preview.py --crf 18 --small-crf 19 --small-mb 22
+    ... preview.py --sheets-only --ref-preview OLD.mp4 --ref-frames 1073
+                                     # also compare the first 1073 frames (B01-B12) with an earlier full preview
 
-1. Picture, in timeline order, frame-exact (2235 frames = ceil(74.48 s x 30)):
+1. Picture, in timeline order, frame-exact (2601 frames = ceil(86.67 s x 30)):
    - kind 'clip': render/clips/<ID>.mp4, which must hold exactly the segment's `frames` (asserted while decoding);
-   - kind 'black' (B15 9.20-10.20 s): true black, RGB 0, for the whole span;
-   - kind 'freeze' (B19): the frame named by the segment's `source` (the S19c clip's last frame) held for its full
-     length (148 frames, to f2234).
+   - kind 'black' (B15 10.0667-11.0667 s, f1904-f1933): true black, RGB 0, for the whole span;
+   - kind 'freeze' (B19): the frame named by the segment's `source` (the S19c clip's last frame, f2452) held for its
+     full length (148 frames, f2453-f2600).
    timeline.json 'punch_ins' are applied if it lists any (Part 3 lists none). Nothing else of the edit is here: no
    captions, overlays, freeze flash / circle, frame shakes, end card, sound effects or music (step 5).
-2. Sound: audio/voice-track.wav (the locked voices, 74.48 s) from t = 0, padded with silence to the picture's
-   74.500 s (render/voice-track-padded.wav, git-ignored), as AAC 48 kHz.
+2. Sound: audio/voice-track.wav (the locked v3 voices, 86.67 s = 4160160 samples at 48 kHz) from t = 0, padded with
+   silence to the picture's 86.700 s (+30 ms = 1440 samples; render/voice-track-padded.wav, git-ignored), as AAC 48 kHz.
 3. Writes the full preview (1080x1920, 30 fps, yuv420p, H.264 crf --crf + AAC 192k) to
    storyboard/anim/preview-picture-voice.mp4 if it is at most --commit-mb (95 MB), else to render/preview-picture-voice.mp4
    (git-ignored); and storyboard/anim/preview-540x960.mp4 (the chat copy: crf --small-crf, capped under --small-mb).
 4. Checks, asserted (exit 1 on a failure):
-   - ffprobe -count_frames: exactly timeline 'frames' (2235) video frames, 30 fps, 1080x1920 / 540x960, yuv420p,
-     video duration = frames / 30 (74.500 s), audio and video both start at 0, audio runs 74.500 s;
-   - the decoded AAC lines up with the padded WAV at lag 0 (+-1 sample) in a window at the start, the middle and the
-     end, so the voices neither start late nor drift;
+   - ffprobe -count_frames: exactly timeline 'frames' (2601) video frames, 30 fps, 1080x1920 / 540x960, yuv420p,
+     video duration = frames / 30 (86.700 s), audio and video both start at 0, audio runs 86.700 s;
+   - the decoded AAC lines up with the padded WAV at lag 0 (+-1 sample) in a window at the start, in the second and
+     the last third (v3: the re-timed second half) and at the end, so the voices neither start late nor drift;
    - every frame of the preview is its timeline source frame: per segment the preview is compared with the source
      clip shifted by -2..+2 frames and the best shift must be 0; each frame's own difference must be small;
    - BLACK is black; FREEZE is the held source frame;
@@ -75,21 +78,23 @@ TITLE = 'Part 3 "It Looks Back" preview'
 # world points through each shot's camera (a step-4 scratch probe built every scene in node and found the guest's world
 # mesh identical to the frozen reference pose on every frame and sub-frame of these shots; see the step-4 report).
 #  'still': (segment, local from, to, box): the camera is locked off there, so the crop of every frame must equal the
-#           span's first frame (S10b's blink is its own span: shut L24-L29, open L30-L53);
+#           span's first frame (S10b's blink is its own span: shut L24-L29, then open and held L30-L112 through 'All
+#           day, the light holds it.' to the cut on 'Up');
 #  'same':  ((segment, local), (segment, local), box): two shots on the same lens: the crops must match.
 # S13's box stops short of the frame's left edge (a strip there changes as Brody falls in, L0-L16) and of Brody's
-# beanie (it rolls into x 500+ at L97-L106).
-# Not here (the light or the camera moves, so pixels change while the pose does not): S10a (the push), S19a (the push),
-# S05c (the sunset strip slides across the fingers), S15 L12-L44 (S15.js LIGHT: the strip narrows on its fingers and the
-# exposure rises 1.04 -> 1.56, so the crop brightens by design), S11 L40-L63 (the crane), S14 / S16-S18 / S08b (it is
-# out of frame).
+# beanie (it rolls into x 500+ at L97-L106; v3: his hands come down to his chest L131-L147, outside the box).
+# Not here (the light or the camera moves, so pixels change while the pose does not): S10a (the push), S10b L0-L23 (the
+# push), S19a (the push), S19b (v3: a slow push-in along the close lens's axis over the whole shot), S05d and S05c (the
+# sunset strip slides across the fingers and the key falls), S15 after the span below (S15.js LIGHT: the strip narrows
+# on its fingers and the dusk falls), S11 L40-L63 (the crane), S14 / S16-S18 / S08b (it is out of frame or out of the
+# light).
 MONSTER_CHECK = {
     'still': [('S08a', 0, 81, (300, 420, 1070, 1460)), ('S09a', 0, 63, (560, 500, 1080, 1400)),
               ('S09b', 0, 26, (0, 100, 1080, 1900)), ('S11', 0, 39, (60, 40, 520, 470)), ('S11', 64, 106, (0, 380, 380, 760)),
-              ('S13', 0, 142, (110, 40, 480, 1120)), ('S10b', 24, 29, (150, 200, 930, 1500)), ('S10b', 30, 53, (150, 200, 930, 1500)),
-              ('S15', 0, 11, (620, 0, 1080, 470)), ('S19b', 0, 75, (0, 0, 1080, 900)), ('S19c', 0, 41, (0, 100, 560, 820))],
+              ('S13', 0, 188, (110, 40, 480, 1120)), ('S10b', 24, 29, (150, 200, 930, 1500)), ('S10b', 30, 112, (150, 200, 930, 1500)),
+              ('S15', 0, 11, (620, 0, 1080, 470)), ('S19c', 0, 99, (0, 100, 560, 820))],
     'same': [(('S10a', 30), ('S10b', 0), (150, 200, 930, 1500)), (('S10a', 30), ('S10b', 0), (380, 760, 700, 1200)),
-             (('S19a', 30), ('S19c', 0), (0, 100, 560, 820)), (('S19c', 41), ('FREEZE', 147), (0, 100, 1080, 1100))],
+             (('S19a', 30), ('S19c', 0), (0, 100, 560, 820)), (('S19c', 99), ('FREEZE', 147), (0, 100, 1080, 1100))],
 }
 CROP_MAX = 2.0  # max mean |diff| (0-255, blurred, full size) of a monster crop that must not change
 
@@ -230,11 +235,12 @@ def source_frames(tl, P, size=None):
 
 
 def padded_wav(N):
-    """The voice track padded with silence to the picture's N / FPS seconds (74.48 s -> 74.500 s)."""
+    """The voice track padded with silence to the picture's N / FPS seconds (86.67 s -> 86.700 s), frame-exact."""
     import soundfile as sf
     a, sr = sf.read(str(WAV), dtype='int32', always_2d=True)
     want = round(N / FPS * sr)
     assert len(a) <= want, f'the voice track ({len(a) / sr:.3f} s) is longer than the picture ({N / FPS:.3f} s)'
+    assert want - len(a) < sr / FPS, f'the picture ({N / FPS:.3f} s) runs a frame or more past the voice track ({len(a) / sr:.3f} s)'
     pad = np.zeros((want - len(a), a.shape[1]), np.int32)
     RENDER.mkdir(parents=True, exist_ok=True)
     sf.write(str(WAV_PAD), np.concatenate([a, pad]), sr, subtype=sf.info(str(WAV)).subtype)
@@ -332,7 +338,8 @@ def check_probe(pr, tl, size):
 
 
 def audio_check(path):
-    """Decode the mp4's AAC and find its lag against the padded WAV in a 2 s speech window at the start, middle and end."""
+    """Decode the mp4's AAC and find its lag against the padded WAV in a 2 s speech window at the start, in the second
+    and the last third, and at the end."""
     import soundfile as sf
     ref, sr = sf.read(str(WAV_PAD), dtype='float32', always_2d=True)
     ch = ref.shape[1]
@@ -343,11 +350,11 @@ def audio_check(path):
     L, M = 2 * sr, sr // 20  # 2 s windows, +-50 ms of lag searched
     third = len(a) // 3
     hop = sr // 10
-    spans = [(M, 6 * sr - L), (third, 2 * third - L), (len(a) - 8 * sr, len(a) - L - M)]
+    spans = [(M, 6 * sr - L), (third, 2 * third - L), (2 * third, len(a) - 8 * sr - L), (len(a) - 8 * sr, len(a) - L - M)]
     out = {'wav_s': round(len(a) / sr, 4), 'decoded_s': round(len(b) / sr, 4), 'windows': []}
     errs = []
     # the raw AAC decode may run up to one AAC frame (1024 samples, 21.3 ms) past the WAV: the encoder pads its last
-    # frame with silence (3576000 samples is not a multiple of 1024); the container's audio duration is still 74.500 s
+    # frame with silence (4161600 samples is not a multiple of 1024); the container's audio duration is still 86.700 s
     out['decoded_tail_samples'] = len(b) - len(a)
     if not 0 <= len(b) - len(a) <= 1024:
         errs.append(f'audio length: padded wav {len(a) / sr:.4f} s, decoded {len(b) / sr:.4f} s')
@@ -633,6 +640,47 @@ def monster_check(tl, full):
     return rep, errs, sheet
 
 
+# ----------------------------------------------------------------------------- an earlier preview, frame for frame
+def ref_check(full, ref, n):
+    """The first n frames of the preview against the same frames of an earlier full preview (--ref-preview), decoded
+    at full size: how many are byte-identical, and the largest difference; plus the decoded voice over those n frames."""
+    a, b = Decoder(full), Decoder(ref)
+    same, worst, diffs = 0, (0, None), []
+    try:
+        for fi in range(n):
+            x, y = a.read(), b.read()
+            if x is None or y is None:
+                raise SystemExit(f'!! --ref-preview: a preview ends before frame {fi}')
+            if np.array_equal(x, y):
+                same += 1
+                continue
+            dd = np.abs(x.astype(np.int16) - y.astype(np.int16))
+            m = float(dd.mean())
+            diffs.append({'frame': fi, 'mean_abs': round(m, 4), 'max_abs': int(dd.max())})
+            worst = max(worst, (m, fi))
+    finally:
+        a.close()
+        b.close()
+    rate = 48000
+    au = []
+    for p in (full, ref):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(p), '-map', '0:a:0', '-f', 's16le', '-ac', '2', '-ar', str(rate),
+                              '-t', f'{n / FPS:.6f}', '-'], capture_output=True, check=True).stdout
+        au.append(np.frombuffer(raw, np.int16).reshape(-1, 2))
+    k = min(len(au[0]), len(au[1]))
+    ad = np.abs(au[0][:k].astype(np.int32) - au[1][:k].astype(np.int32)).max(1)
+    first_au = int(np.argmax(ad > 0)) if ad.any() else None
+    # 'ref': the file name only (the earlier preview is kept outside the repo)
+    out = {'ref': ref.name, 'frames': n, 'byte_identical_frames': same, 'differing_frames': len(diffs),
+           'worst_mean_abs': round(worst[0], 4), 'worst_frame': worst[1], 'diffs': diffs[:60],
+           'audio_samples_compared': k, 'audio_identical': not ad.any(),
+           'audio_first_diff_s': None if first_au is None else round(first_au / rate, 4)}
+    errs = []
+    if worst[0] > 1.0:  # the same source frames through the same encoder: only x264's lookahead may differ
+        errs.append(f'--ref-preview: frame {worst[1]} differs from the earlier preview by {worst[0]:.2f} mean abs (> 1.0)')
+    return out, errs
+
+
 # ----------------------------------------------------------------------------- drawing
 def F(sz, bold=True):
     return ImageFont.truetype(FONT_B if bold else FONT_M, sz)
@@ -808,6 +856,8 @@ def main():
     ap.add_argument('--small-mb', type=float, default=22.0, help='size cap of the 540x960 copy (MB)')
     ap.add_argument('--small-crf', type=int, default=19, help='H.264 crf of the 540x960 copy (capped by --small-mb)')
     ap.add_argument('--small-only', action='store_true', help='keep the full preview; re-make the 540x960 copy, the checks and sheets')
+    ap.add_argument('--ref-preview', type=Path, help='an earlier full preview: compare its first --ref-frames frames with this one')
+    ap.add_argument('--ref-frames', type=int, default=1073, help='frames compared with --ref-preview (B01-B12: f0-f1072)')
     a = ap.parse_args()
     tl, beats, stills, words = load()
     N = check_timeline(tl)
@@ -831,6 +881,11 @@ def main():
     errs += e3
     mon, e4, mon_items = monster_check(tl, full)
     errs += e4
+    ref = None
+    if a.ref_preview:
+        print(f'comparing f0-f{a.ref_frames - 1} with {a.ref_preview} ...', flush=True)
+        ref, e5 = ref_check(full, a.ref_preview, a.ref_frames)
+        errs += e5
     keyframes_sheet(tl, P, kept, keys, still_at, ANIM / 'clips-keyframes-sheet.jpg')
     cuts_sheet(tl, kept, seg_at, ANIM / 'cuts-sheet.jpg')
     events_sheet(tl, beats, kept, seg_at, ANIM / 'events-sheet.jpg')
@@ -838,7 +893,7 @@ def main():
     report = {'how': 'written by src/preview.py; do not hand-edit', 'timeline_frames': N, 'picture_s': N / FPS,
               'voice_track_s': tl['duration'], 'punch_ins_applied': [{k: p[k] for k in ('id', 'f0', 'f1', 'zoom', 'ease', 'fix')} for p in P],
               'full': pr_full, 'small': pr_small, 'audio_full': au_full, 'audio_small': au_small, **rep, 'monster': mon,
-              'errors': errs}
+              **({'ref_preview': ref} if ref else {}), 'errors': errs}
     CHECK.write_text(json.dumps(report, indent=1) + '\n')
     print(f'wrote {CHECK.relative_to(EP)}')
     v = pr_full['video']
@@ -859,6 +914,12 @@ def main():
             print(f"  {m['segment']:6s} L{m['local'][0]}-{m['local'][1]}  max {m['max_diff']}  mean {m['mean_diff']}")
         for m in mon['same']:
             print(f"  {m['a']} vs {m['b']}: {m['diff']}")
+    if ref:
+        print(f"against {ref['ref']}: f0-f{ref['frames'] - 1}: {ref['byte_identical_frames']} byte-identical, "
+              f"{ref['differing_frames']} differ" + (f" (worst f{ref['worst_frame']}: {ref['worst_mean_abs']} mean abs)"
+                                                     if ref['differing_frames'] else '')
+              + f"; decoded voice over those frames identical: {ref['audio_identical']}"
+              + (f" (first difference at {ref['audio_first_diff_s']} s)" if not ref['audio_identical'] else ''))
     if errs:
         print('\nPROBLEMS:\n  ' + '\n  '.join(errs))
         return 1

@@ -2019,6 +2019,15 @@
      "frame": 1199,
      "local": 4.2033,
      "local_frame": 126
+    },
+    {
+     "file": "S13-leave.png",
+     "beat": "B13",
+     "beat_t": 2.2,
+     "t": 40.97,
+     "frame": 1229,
+     "local": 5.2033,
+     "local_frame": 156
     }
    ],
    "events": [
@@ -2094,20 +2103,7 @@
      }
     ],
     "call": "poseGuest(guest, 1073 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
-   },
-   "new_stills": [
-    {
-     "file": "S13-leave.png",
-     "beat": "B13",
-     "beat_t": 2.2,
-     "t": 40.97,
-     "frame": 1229,
-     "local": 5.2033,
-     "local_frame": 156,
-     "what": "hands lowered from his mouth to his chest where he lies, staring up at it: 'Then I'll just leave.' (S13 local 156)",
-     "status": "to render from the animated segment (v3 moment)"
-    }
-   ]
+   }
   },
   {
    "id": "S10b",
@@ -2232,7 +2228,7 @@
      "frame": 1397,
      "local": 0.7334,
      "local_frame": 22,
-     "rerender": "moved (v3: S14 now opens on 'Up'): the same moment, 'Up' + 21 frames; re-render only if S14's drop changes"
+     "rerender": "moved (v3: S14 now opens on 'Up'): the same moment, 'Up' + 21 frames; re-render only if S14's drop changes; V3A re-rendered it (story v3): byte-identical, S14's drop unchanged (v3 local f22 = v2 f39)"
     },
     {
      "file": "S14-mid.png",
@@ -2242,7 +2238,7 @@
      "frame": 1418,
      "local": 1.4334,
      "local_frame": 43,
-     "rerender": "moved: the same moment, 'Up' + 42 frames"
+     "rerender": "moved: the same moment, 'Up' + 42 frames; V3A re-rendered it (story v3): byte-identical, S14's drop unchanged (v3 local f43 = v2 f60)"
     },
     {
      "file": "S14-end.png",
@@ -2252,7 +2248,16 @@
      "frame": 1445,
      "local": 2.3334,
      "local_frame": 70,
-     "rerender": "moved: the same moment, 'sunset' + 7 frames (the jolt)"
+     "rerender": "moved: the same moment, 'sunset' + 7 frames (the jolt); V3A re-rendered it (story v3): byte-identical, S14's drop unchanged (v3 local f70 = v2 f87)"
+    },
+    {
+     "file": "S14-sundown.png",
+     "beat": "B14",
+     "beat_t": 6.6,
+     "t": 50.43,
+     "frame": 1513,
+     "local": 4.5967,
+     "local_frame": 138
     }
    ],
    "events": [
@@ -2338,20 +2343,7 @@
      }
     ],
     "call": "poseGuest(guest, 1375 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
-   },
-   "new_stills": [
-    {
-     "file": "S14-sundown.png",
-     "beat": "B14",
-     "beat_t": 6.6,
-     "t": 50.43,
-     "frame": 1513,
-     "local": 4.5967,
-     "local_frame": 138,
-     "what": "both boys upright on the couch in the dim orange, staring at the window: 'The sun's going down.' (S14 local 138)",
-     "status": "to render from the animated segment (v3 moment)"
-    }
-   ]
+   }
   },
   {
    "id": "S05d",
@@ -2377,7 +2369,17 @@
    "fixes": [
     3
    ],
-   "stills": [],
+   "stills": [
+    {
+     "file": "S05-b14.png",
+     "beat": "B14",
+     "beat_t": 8.6,
+     "t": 52.43,
+     "frame": 1573,
+     "local": 0.93,
+     "local_frame": 28
+    }
+   ],
    "events": [
     {
      "id": "cut-when",
@@ -2411,20 +2413,7 @@
      }
     ],
     "call": "poseGuest(guest, 1545 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
-   },
-   "new_stills": [
-    {
-     "file": "S05-b14.png",
-     "beat": "B14",
-     "beat_t": 8.6,
-     "t": 52.43,
-     "frame": 1573,
-     "local": 0.93,
-     "local_frame": 28,
-     "what": "S05 at the B14 sunset (S05d): its frozen fingers by the casing in a WIDE orange strip of sun, on 'moves' (S05d local 28)",
-     "status": "to render from the animated segment (v3 moment)"
-    }
-   ]
+   }
   },
   {
    "id": "S15",
@@ -2552,6 +2541,15 @@
      "frame": 1680,
      "local": 0.7,
      "local_frame": 21
+    },
+    {
+     "file": "S16-slot.png",
+     "beat": "B15",
+     "beat_t": 3.3,
+     "t": 56.7,
+     "frame": 1701,
+     "local": 1.4,
+     "local_frame": 42
     }
    ],
    "events": [
@@ -2630,7 +2628,7 @@
      "frame": 1729,
      "local": 0.1666,
      "local_frame": 5,
-     "rerender": "moved with v3's B15 plan (crack 4.15, pop 4.27): the frame before the pop"
+     "rerender": "moved with v3's B15 plan (crack 4.15, pop 4.27): the frame before the pop; V3B re-rendered it (story v3: the S17 animation, local f5)"
     },
     {
      "file": "S17-end.png",
@@ -2640,7 +2638,7 @@
      "frame": 1748,
      "local": 0.8,
      "local_frame": 24,
-     "rerender": "moved: the roll (4.35-5.25) + 15 frames, as v2"
+     "rerender": "moved: the roll (4.35-5.25) + 15 frames, as v2; V3B re-rendered it (story v3: the S17 animation, local f24, the rolling battery just down on the floor)"
     }
    ],
    "events": [
@@ -2717,7 +2715,7 @@
      "frame": 1787,
      "local": 0.5,
      "local_frame": 15,
-     "rerender": "moved: v3's dive is quicker (5.70-6.55, v2 1.3 s): the same point of it; re-render from S18"
+     "rerender": "moved: v3's dive is quicker (5.70-6.55, v2 1.3 s): the same point of it; re-render from S18; V3B re-rendered it (story v3: the S18 animation, local f15: v3's dive is on the floor by f5.4, so this is the slide in under the couch, his head and arms under it, his legs and sandals sticking out; v2's still had him flat out in the air)"
     },
     {
      "file": "S18-end.png",
@@ -2727,7 +2725,7 @@
      "frame": 1823,
      "local": 1.7,
      "local_frame": 51,
-     "rerender": "moved: the toss 7.05-7.60 on 'Catch!' (v2 6.55-7.15): the same point of it; re-render from S18"
+     "rerender": "moved: the toss 7.05-7.60 on 'Catch!' (v2 6.55-7.15): the same point of it; re-render from S18; V3B re-rendered it (story v3: the S18 animation, local f51, 8 frames after the release on 'Catch!': his left arm still flung out after the battery, which has left the lens)"
     }
    ],
    "events": [
@@ -2815,7 +2813,7 @@
      "frame": 1855,
      "local": 0.7333,
      "local_frame": 22,
-     "rerender": "moved: 2 frames before the battery clicks home (8.50; v2 7.95)"
+     "rerender": "moved: 2 frames before the battery clicks home (8.50; v2 7.95); V3B re-rendered it (story v3: the S16b animation, local f22)"
     }
    ],
    "events": [
@@ -2896,7 +2894,7 @@
      "frame": 1879,
      "local": 0.3333,
      "local_frame": 10,
-     "rerender": "moved: the strip slide is 8.95-9.95 (v2 8.25-9.15): 8 frames into it, as v2"
+     "rerender": "moved: the strip slide is 8.95-9.95 (v2 8.25-9.15): 8 frames into it, as v2; V3B re-rendered it (story v3: the S05c animation, local f10)"
     }
    ],
    "events": [
@@ -3022,7 +3020,8 @@
      "t": 64.5,
      "frame": 1935,
      "local": 0.0333,
-     "local_frame": 1
+     "local_frame": 1,
+     "rerender": "V3C re-rendered it (story v3): S08b local f1 (B16 0.05; v2 f2), the same picture but the hand's tremble"
     },
     {
      "file": "S08-b16-end.png",
@@ -3032,7 +3031,8 @@
      "frame": 2048,
      "local": 3.8033,
      "local_frame": 113,
-     "note": "the frame at the cut (this segment's end edge: render it as the last frame's look)"
+     "note": "the frame at the cut (this segment's end edge: render it as the last frame's look)",
+     "rerender": "V3C re-rendered it (story v3): S08b's last frame, local f113 (v2 f114); the drift runs from the end of 'doors.' (local 2.6503) to here"
     }
    ],
    "events": [
@@ -3170,7 +3170,7 @@
      "frame": 2170,
      "local": 0.2,
      "local_frame": 6,
-     "rerender": "REQUIRED (v3): the close now opens in the gap before 'Light' (v2: before 'If', still at v2's S19b frame 34): render it again as S19b's frame on 'Light' (static shot: only the breath can differ)"
+     "rerender": "REQUIRED (v3): the close now opens in the gap before 'Light' (v2: before 'If', still at v2's S19b frame 34): render it again as S19b's frame on 'Light' (static shot: only the breath can differ); V3C re-rendered it (story v3): S19b local f6, the frame on 'Light' (the clip's slow push-in is anchored to this frame)"
     }
    ],
    "events": [
@@ -3317,7 +3317,7 @@
      "frame": 2437,
      "local": 2.8,
      "local_frame": 84,
-     "rerender": "REQUIRED (v3): the turn now starts on 'behind' (v2: on 'Don't'; the still was S19c frame 22): render it again as S19c's local frame 84"
+     "rerender": "REQUIRED (v3): the turn now starts on 'behind' (v2: on 'Don't'; the still was S19c frame 22): render it again as S19c's local frame 84; V3C re-rendered it (story v3): S19c local f84, byte-identical to the v2 file (the same TURN.b18 numbers, breath 0); head-shadow gap 35 px at 1080 wide (fine 1 px measure)"
     },
     {
      "file": "S19-end.png",
@@ -3327,7 +3327,7 @@
      "frame": 2543,
      "local": 3.3,
      "local_frame": 99,
-     "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose)",
+     "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose); V3C: the end pose is v2's fix-5 pose, unchanged (S19c local f99 = v2's last frame f41: the same pose numbers and breath 0; only the film grain differs (mean abs diff 3.84 at full size, as between two dead-still frames of one clip, 3.76)); measured gap 20 px (fine 1 px measure; the 'gap 29 px' above is the step-4 number before the fix phase's +0.06 rad twist)",
      "note": "held by the FREEZE (B19 t 3.0): this clip's LAST frame"
     }
    ],
@@ -3431,7 +3431,7 @@
      "frame": 2543,
      "local": 3.0033,
      "local_frame": 90,
-     "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose)"
+     "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose); V3C: the end pose is v2's fix-5 pose, unchanged (S19c local f99 = v2's last frame f41: the same pose numbers and breath 0; only the film grain differs (mean abs diff 3.84 at full size, as between two dead-still frames of one clip, 3.76)); measured gap 20 px (fine 1 px measure; the 'gap 29 px' above is the step-4 number before the fix phase's +0.06 rad twist)"
     }
    ],
    "events": [
