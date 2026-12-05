@@ -1,5 +1,5 @@
-// S13 (Part 3, B12 0:35.76 -> B13 'It' 0:40.56; 4.8 s in two pieces): low from the floor in DAYLIGHT. A local three.js
-// storyboard mockup (not AI output, not a final frame).
+// S13 (Part 3, B12 0:35.76 -> B13 'It' 0:42.07 (story v3; v2 0:40.56); 6.3 s in two pieces): low from the floor in
+// DAYLIGHT. A local three.js storyboard mockup (not AI output, not a final frame).
 // Brody jerks back from its lens and topples off the kitchen chair onto his back, on the floor between the kitchen and
 // the couch; high above him, the monster's peephole head, frozen in the same reach as S08-S12 (frozenMiloGuest =
 // REF-P3 'milo-dawn'), faces down the room at him, its reaching hand over him. It never moves: the bare window lights it.
@@ -17,6 +17,8 @@
 //   'end'   S13-end.png    B13 t 0.6-1.79: REVIEW: rolled onto his side toward the lens (roll -1.2 about his long axis),
 //                          knees drawn up, both block hands clamped over his mouth (Milo's move from Part 2, the hands
 //                          set a little low so his eyes stay clear), face about y 690-990 of 1920. Cut on 'It'.
+//   (story v3: S13-leave.png, B13 t 2.2, the hands down on his chest for 'Then I'll just leave.', is rendered from the
+//    animation below (animate.js --stills, local f156), not by this still mode)
 // CAMERA: locked off, low (1.1) near the back wall by the window, looking up the room at its head (see CAMERA). The
 // couch-side plant stands at the lens and is hidden (an off-camera cheat).
 // LIGHT: 'day' (k 0.35), the bare window key on both of them.
@@ -120,7 +122,8 @@ export default async function ({ W, H, params, renderer }) {
 }
 
 // ============================================================================================ step 4: the animation
-// The S13 segment of edit/timeline.json (episode f1073-f1215, 143 frames: B12 from 'It' and B13 to 'It', cut to S10b).
+// The S13 segment of edit/timeline.json (story v3: episode f1073-f1261, 189 frames: B12 from 'It' and B13 to 'It', cut
+// to S10b; v2 was 143 frames to f1215: f0-f142 below are v2's, B13's new lines add f131-f188).
 // Local three.js toy-figure animation (not AI output). Still mode above is untouched (render.js passes no segment).
 // THE MONSTER: lib/ep03-guest-pose.js poseGuest(guest, 1073 / 30 + t) every sub-frame, the frozen S08 reveal pose (its
 // head, peephole and feet are the stills'; its reaching left hand is where S08 put it, about 49 px from the stills'
@@ -136,9 +139,14 @@ export default async function ({ W, H, params, renderer }) {
 //   f16-f88  winded: a small fast pant (exactly 0 at f16, gone by f88), otherwise still
 //   f90-f108 [hands-mouth f108] B13 0.0-0.6: he rolls onto his side toward the lens, knees drawn up, and clamps both
 //            hands over his mouth (miloHandsOverMouth, EASE.inOut over local 3.0-3.6 s, the timeline's numbers)
-//   f108-f142 DEAD STILL (S13-end.png at f126 exactly) to the cut
+//   f108-f130 DEAD STILL (S13-end.png at f126 exactly), hands clamped over his mouth on 'Silence won't hide him.'
+//   f131-f147 [hands-lower f131] story v3: in the gap before Brody's line the hands come down off his mouth to his chest
+//            and the boards (EASE.inOut, 3 sub-frames), his head tipping a little up toward it and his body settling onto
+//            the lower hand; down on f147, 0.1 s before 'Then'
+//   f150-f188 [leave f150] 'Then I'll just leave.': he lies DEAD STILL to the cut on 'It' (S13-leave.png = f156)
 // THE CHAIR: it tumbles onto its front at its fallen spot off the left of frame (fallenChair) by f9, then lies still.
-const A13 = { still: 9, land: 13, back: 16, pantEnd: 88, roll0: 90, hands: 108, end: 126 };   // fix phase: contact f15 -> f13
+const A13 = { still: 9, land: 13, back: 16, pantEnd: 88, roll0: 90, hands: 108, end: 126,   // fix phase: contact f15 -> f13
+  lower0: 131, lower1: 147, leave: 150, leaveStill: 156 };                                    // story v3 (B13's new lines)
 export function stageS13Anim(scene, W, H, params = {}) {
   const seg = SEGS.S13;
   const s0 = setupStateP3('S13', { beat: 'B12', t: 0.3 });
@@ -217,7 +225,17 @@ export function stageS13Anim(scene, W, H, params = {}) {
     if (kr > 0) { const pRest = pose(t, true); pos = pos.lerp(pRest, kr); pose(t, false); brody.position.copy(pos); brody.updateMatrixWorld(true); }
     br.head.rotation.set(...spline(K.head, t), 'YXZ');
     // B13 0.0-0.6 (local 3.0-3.6 s): both hands over his mouth (miloHandsOverMouth eases it), from wherever the arms are
-    miloHandsOverMouth(brody, { k: clamp01(remap(t, 3.0, 3.6)), face: FACES.brody, handY: 3.8, headFwd: 0.12 });
+    const kl = f > A13.lower0 ? EASE.inOut(clamp01(remap(f, A13.lower0, A13.lower1))) : 0;
+    if (kl === 0) miloHandsOverMouth(brody, { k: clamp01(remap(t, 3.0, 3.6)), face: FACES.brody, handY: 3.8, headFwd: 0.12 });
+    else {
+      // v3 [hands-lower f131] in the gap after 'him.' the hands come down off his mouth to his chest (the same reach,
+      // its hand point slid down the front of the torso and out to the shoulders' width), the head back on his neck and
+      // tipped up toward it; [leave f150] then DEAD STILL to the cut
+      miloHandsOverMouth(brody, { k: 1, face: FACES.brody, handY: lerp(3.8, LOWER.handY, kl), handX: lerp(0.33, LOWER.handX, kl), headFwd: lerp(0.12, 0, kl),
+        headDown: lerp(0.07, 0, kl), pivotBack: lerp(0.16, LOWER.pivotBack, kl) });
+      if (H_UP) { const h = br.head.rotation; h.set(lerp(h.x, H_UP[0], kl), lerp(h.y, H_UP[1], kl), lerp(h.z, H_UP[2], kl), 'YXZ'); }
+      if (SETTLE) brody.position.y -= kl * SETTLE;
+    }
     brody.updateMatrixWorld(true);
     // during the roll his height eases straight from the back pose's (f90) to S13-end.png's (f108; its layBack grounds
     // him with the arms at rest, so once the hands are up his side sits ~0.4 off the boards); never into the boards
@@ -226,6 +244,17 @@ export function stageS13Anim(scene, W, H, params = {}) {
   }
   let rollY = null;
   { setState(A13.roll0 / FPS); const y0 = brody.position.y; setState(A13.hands / FPS); rollY = [y0, brody.position.y]; }
+  // v3: the lowered hands (the reach's hand point on the front of his chest) and the head's turn up toward it ('headUp' of
+  // the way from S13-end's head-on-the-body to its head), measured on the lowered pose itself
+  const LOWER = { handY: P(params, 'lowY', 3.0), handX: P(params, 'lowX', 0.75), pivotBack: P(params, 'lowBack', 0.05) };   // the hands clear his torso (>= 0.15)
+  let H_UP = null, SETTLE = 0;
+  { setState(A13.lower1 / FPS); brody.updateMatrixWorld(true);
+    const hc = br.head.getWorldPosition(V(0, 0, 0)), fwd = V(0, 0, 1).transformDirection(br.head.matrixWorld);
+    const dir = fwd.lerp(gp.head.clone().sub(hc).normalize(), P(params, 'headUp', 0.12)).normalize();
+    const keep = br.head.rotation.clone(); faceDir(brody, dir); H_UP = [br.head.rotation.x, br.head.rotation.y, br.head.rotation.z]; br.head.rotation.copy(keep);
+    if (params.headUp === 0) H_UP = null;
+    // and as the arms relax he sags onto the lower one: the body settles until that hand rests on the boards
+    SETTLE = P(params, 'settle', 1) * Math.max(0, new THREE.Box3().setFromObject(brody, true).min.y - 0.01); }
   const focus = () => br.head.getWorldPosition(V(0, 0, 0));
   return { apt, guest, gp, brody, chair, camera, setState, focus, K, A: A13, H9, H16 };
 }
@@ -239,7 +268,23 @@ async function animated({ W, H, params, renderer }) {
   const light = lightState(renderer, scene, st.apt, 'day', { k: 0.35, at: v3(P(params, 'keyAt', [-6.6, 3.5, 4.0])), intensity: P(params, 'key', 80), hemi: P(params, 'hemi', 0.55),
     from: v3(P(params, 'from', [-11.3, 6.4, 6.8])), angle: P(params, 'angle', 0.75), penumbra: 0.8 });
   light.finish();
-  const subs = subsFor([[0, 16, 6], [17, 30, 2], [88, 110, 3]], 1);
+  const subs = subsFor([[0, 16, 6], [17, 30, 2], [88, 110, 3], [130, 149, 3]], 1);   // v3: 3 on the hands coming down
+  if (params.report) {   // v3 checks per frame: his lowest point (the boards are y 0), each arm vs his torso / head, him vs it
+    const rows = [], br = st.brody.userData.rig, noRib = (o) => !isRib(o) && o.name !== 'FACE';
+    for (const f of (params.reportFrames || [108, 126, 131, 135, 139, 143, 147, 150, 156, 170, 188])) {
+      st.setState(f / FPS);
+      const lo = new THREE.Box3().setFromObject(st.brody, true).min.y;
+      const body = [...meshObbs(br.torso), ...meshObbs(br.head, noRib)];
+      const hand = (arm) => { const m = arm.children.filter((o) => o.isMesh); return meshObbs(m[m.length - 1]); };   // limb(): the hand block is the last
+      const lowOf = (objs) => { const b = new THREE.Box3(); for (const o of objs) b.union(new THREE.Box3().setFromObject(o, true)); return +b.min.y.toFixed(3); };
+      rows.push({ f, lowY: +lo.toFixed(3), lowBody: lowOf([br.torso, br.head, br.legL, br.legR]), lowArmR: lowOf([br.armR]), lowArmL: lowOf([br.armL]),
+        handR: +minGap(hand(br.armR), body).gap.toFixed(3), handL: +minGap(hand(br.armL), body).gap.toFixed(3),
+        hands: +minGap(hand(br.armR), hand(br.armL)).gap.toFixed(3), it: +minGap(meshObbs(st.brody, noRib), meshObbs(st.guest)).gap.toFixed(3),
+        head: br.head.rotation.toArray().slice(0, 3).map((x) => +x.toFixed(3)) });
+    }
+    console.error('REPORT ' + JSON.stringify({ seg: 'S13', rows }));
+    st.setState(0);
+  }
   return animBake(renderer, scene, st.camera, W, H, { focus: st.focus, aperture: P(params, 'ap', 0.0003), exposure: P(params, 'exposure', 0.95),
     bloom: { strength: 0.25, radius: 0.5, threshold: 0.92 }, post: { grain: 0.05, vignette: 0.45 }, setState: st.setState, subs });
 }

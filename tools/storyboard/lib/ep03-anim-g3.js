@@ -28,7 +28,7 @@ export const SEGS = {
   S09a: { frame0: 695, frames: 64, beat: 'B08', beatT0: -0.0033 },
   S09b: { frame0: 759, frames: 27, beat: 'B08', beatT0: 2.13 },
   S10a: { frame0: 786, frames: 82, beat: 'B09', beatT0: -0.01 },
-  S10b: { frame0: 1216, frames: 54, beat: 'B13', beatT0: 1.7633 },
+  S10b: { frame0: 1262, frames: 113, beat: 'B13', beatT0: 3.2967 },   // story v3: B13 'It' -> B14 'Up' (v2 1216, 54 frames, B13 1.7633)
   S08b: { frame0: 1703, frames: 115, beat: 'B16', beatT0: -0.0133 },
 };
 // render_timeline.py passes { segment: 'S09b', seg: 'b' }; still mode (render.js) passes neither (the module keeps its

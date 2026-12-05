@@ -96,10 +96,18 @@ export default async function ({ W, H, params, renderer }) {
 }
 
 // ============================================================================================ step 4: the animation
-// edit/timeline.json S14: episode f1270-f1396 (127 frames), B14 0.0133-4.2467. Local three.js toy-figure animation (not AI
-// output). Still mode above is untouched; its lens, set, poses and light are rebuilt here as tracks through the three
-// approved stills: S14.png ON f39, S14-mid.png ON f60, S14-end.png ON f87.
-// THE MONSTER: off frame (frozen in Milo's doorway): poseGuest(guest, 1270 / 30 + t) every sub-frame.
+// STORY V3: edit/timeline.json S14 is episode f1375-f1544 (170 frames), B14 2.0033-7.67: it opens ON 'Up' and runs on
+// to the cut on 'When'. The v2 plan below is kept and played 17 frames earlier (SHIFT; v3 local L = v2 f - 17): [drop] L1,
+// S14.png ON L22, [asleep] L41, S14-mid.png ON L43, [jolt] on 'sunset' L63 (EASE.out), S14-end.png ON L70. After the jolt
+// the v2 creep toward Milo's doorway is gone: L74-L94 both heads turn to the window (off frame right; Milo L74-L90 all
+// the way, Brody L78-L94 a 3/4 turn so his grin still reads while he speaks), chins up a touch, the flung arms part way
+// down; then held (a small breath only) through Brody's [stare L102] 'Bro.' and [sun-down L128] 'The sun's going down.'
+// to the cut (S14-sundown.png = L138). The light holds the dusk, the orange sinking a hair L70-L169 (key -6%, sky -4%):
+// mean luma (270x480) 42.0 at L70 -> 40.1 at L169, monotone, no step over 0.2.
+// v2: edit/timeline.json S14: episode f1270-f1396 (127 frames), B14 0.0133-4.2467. Local three.js toy-figure animation
+// (not AI output). Still mode above is untouched; its lens, set, poses and light are rebuilt here as tracks through the
+// three approved stills: S14.png ON f39, S14-mid.png ON f60, S14-end.png ON f87.
+// THE MONSTER: off frame (frozen in Milo's doorway): poseGuest(guest, 1375 / 30 + t) every sub-frame (v3; v2 1270).
 // ANIMATION PLAN (local frames, 30 fps; the lens locked off):
 //   f0-f17   after the whole night: Milo sits bolt upright on his end of the couch, on watch, staring toward his doorway
 //            (off frame right), fighting sleep (his tired decal; his head sinks and jerks back up); Brody stands in front of
@@ -120,6 +128,15 @@ export default async function ({ W, H, params, renderer }) {
 //   f60 -> 57 at f84, measured at 135x240). The phones stay black. The off-frame monster casts no shadow into this lens.
 async function animated({ W, H, params, renderer }) {
   const sg = segOf(params, 'S14'), ID = 'S14';
+  // story v3: S14 opens ON 'Up' (v2 opened 17 frames before it, Brody's walk-in): every v2 key below is kept and played 17
+  // frames earlier (v2 f17 = v3 L0, the drop f18 = L1, S14.png f39 = L22, S14-mid f60 = L43, the jolt f80 = L63 'sunset',
+  // S14-end f87 = L70); after the jolt the v2 creep toward Milo's door is replaced by the window stare (WIN: each head's
+  // final yaw, head-local, + to their left = toward the window off frame right, a small lift of the chin, and how far the
+  // flung arms come down)
+  const SHIFT = 17;
+  // (Brody turns less than Milo: the window lies on the far side from this lens, so a full turn would hide his grin while
+  // he speaks; his 3/4 grin still reads, looking off frame right with Milo)
+  const WIN = { milo: P(params, 'winMilo', 1.0), brody: P(params, 'winBrody', 0.45), pitch: P(params, 'winPitch', -0.06), arms: P(params, 'winArms', 0.6) };
   const scene = new THREE.Scene();
   const s0 = setupStateP3('S14', { beat: 'B14', t: 1.3 });
   const apt = makeApartmentP3(s0); scene.add(apt);
@@ -171,7 +188,8 @@ async function animated({ W, H, params, renderer }) {
   const SL = [[0, 0], [27, 0], [39, 0.7], [60, 1], [80, 1]];   // the slump (asleep)
   // the cushion bounce when Brody lands (f24): both ride it, Milo a frame later
   const bounceAt = (f) => (f < 24 ? 0 : spline([[24, 0], [26.5, 0.12], [29, 0], [30.5, 0.03], [32, 0]], F(f)));
-  function boyState(who, fig, tt) {
+  function boyState(who, fig, tl) {
+    const tt = tl + SHIFT / FPS;                          // story v3: the v2 clock (v2 local f = v3 local f + 17)
     const f = tt * FPS - (who === 'milo' ? 1 : 0), seat = SEATS[who];
     const yC = ySeat(fig), bounce = bounceAt(f);
     const sl = clamp01(spline(SL, F(f)));
@@ -214,9 +232,15 @@ async function animated({ W, H, params, renderer }) {
     if (f >= 80) {
       const jk = spline([[80, 0], [82, 0.75], [84, 1.12], [87, 1], [126, 1]], F(f));
       Pz = mixP(ASLEEP[who](1), AWAKE[who], jk); kSit = 1; hip = V(seat[0], yC, seat[1]);
-      if (f > 87) {   // a held breath; the heads creep round toward Milo's doorway (off frame right), never Brody's door
-        const g = EASE.inOut(clamp01(remap(f, who === 'milo' ? 98 : 100, who === 'milo' ? 108 : 110)));
-        Pz.head = [Pz.head[0] + 0.04 * g, Pz.head[1] + (who === 'milo' ? 0.42 : 0.3) * g, Pz.head[2]];
+      if (f > 87) {   // a held breath; story v3: [stare L102] both heads turn to the window (off frame right; never
+        // Brody's door), Milo first (v3 L74-L90), Brody a beat behind (L78-L94), and hold it there through Brody's 'Bro.'
+        // (L102) and 'The sun's going down.' (L128-L157) to the cut: nothing else moves (a held breath only)
+        const L = f + (who === 'milo' ? 1 : 0) - SHIFT;
+        const g = EASE.inOut(clamp01(remap(L, who === 'milo' ? 74 : 78, who === 'milo' ? 90 : 94)));
+        Pz.head = [Pz.head[0] + WIN.pitch * g, lerp(Pz.head[1], WIN[who], g), Pz.head[2] * (1 - g)];
+        // the jolt's flung arms come part of the way down to their laps as they turn (then held)
+        const ga = WIN.arms * g, lap = ASLEEP[who](1);
+        Pz.armR = lerpA(Pz.armR, lap.armR, ga); Pz.armL = lerpA(Pz.armL, lap.armL, ga);
         Pz.lean += breathZ(F(f), [F(87)], { amp: 0.006, period: 2.2 });
       }
     }
@@ -224,7 +248,7 @@ async function animated({ W, H, params, renderer }) {
   }
   let faces = {};
   function setState(tt) {
-    const f = tt * FPS;
+    const f = tt * FPS + SHIFT;                           // the v2 clock (the faces below)
     poseGuest(guest, epTime(ID, tt));
     poseFig(milo, boyState('milo', milo, tt));
     poseFig(brody, boyState('brody', brody, tt));
@@ -244,13 +268,16 @@ async function animated({ W, H, params, renderer }) {
   const light = lightState(renderer, scene, apt, 'timelapse', { k: 0.08, at: V(...AT[1][1]), intensity: 420, hemi: 0.8, angle: 1.0, penumbra: 1 });
   light.finish();
   const key = light.key, pane = apt.userData.pane;
-  function perFrame(t, rnd) {
+  function perFrame(tl, rnd) {
+    const t = tl + SHIFT / FPS;                           // the v2 clock: every light key below is a v2 frame
     const k = clamp01(spline(KK, t)), tc = timelapseColor(k);
-    key.color.copy(tc.key); key.intensity = spline(KI, t);
+    // story v3: after the jolt (v3 L70) real time: the orange holds, sinking a hair (-6% key, -4% sky) to the cut (L169)
+    const sink = remap(tl * FPS, 70, 169);
+    key.color.copy(tc.key); key.intensity = spline(KI, t) * (1 - 0.06 * sink);
     key.target.position.set(...spline(AT, t)); key.target.updateMatrixWorld();
     key.position.set(WINDOW.inside.x + 0.25, spline(FY, t), 7.5);
     key.angle = spline(AN, t); key.penumbra = clamp01(spline(PE, t));
-    light.fill.intensity = spline(HE, t);
+    light.fill.intensity = spline(HE, t) * (1 - 0.04 * sink);
     if (pane) { pane.material.emissive.copy(tc.pane); pane.material.emissiveIntensity = tc.paneI; }
     // the exposure rises (log) as the sun goes, f60 -> f80, so the frame only ever darkens into the dusk (no pump at the jolt)
     rnd.toneMappingExposure = logLerp(1.0, DUSK_EXPOSURE['S14-end'], spline([[0, 0], [60, 0], [80, 1], [126, 1]], t));
@@ -258,7 +285,8 @@ async function animated({ W, H, params, renderer }) {
   setState(0); perFrame(0, renderer);
   const focus = V();
   const focusF = () => focus.copy(mr.head.getWorldPosition(V())).lerp(br.head.getWorldPosition(V()), 0.5);
-  const subs = subsF([[0, 13, 2], [14, 18, 6], [19, 23, 12], [24, 33, 6], [34, 79, 2], [80, 90, 6], [91, 97, 2], [98, 110, 3]], 2);   // 12 on the flop: no stepped ghosts
+  // (v3 local frames: v2's ranges - 17, so the stills' frames keep their sub-frame counts; 3 on the heads' turn, 1 on the hold)
+  const subs = subsF([[0, 1, 6], [2, 6, 12], [7, 16, 6], [17, 62, 2], [63, 73, 6], [74, 98, 3]], 1);   // 12 on the flop: no stepped ghosts
   if (params.report) {
     const px = (p) => { const q = pixels(camera, W, H, { p }).p; return [Math.round(q[0] * 1080 / W), Math.round(q[1] * 1080 / W)]; };
     const meshes = (fig) => { const o = []; fig.traverse((m) => { if (m.isMesh && !isRib(m) && m.name !== 'FACE') o.push(m); }); return o; };

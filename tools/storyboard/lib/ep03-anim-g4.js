@@ -30,7 +30,7 @@ export const F = (f) => f / FPS;
 export const SEGS = {
   S11: { frame0: 868, frames: 107, beat: 'B10' },
   S12: { frame0: 975, frames: 98, beat: 'B11' },
-  S13: { frame0: 1073, frames: 143, beat: 'B12' },
+  S13: { frame0: 1073, frames: 189, beat: 'B12' },   // story v3: B12 + B13 to 'It' (f1073-f1261; v2 143 frames to f1215)
 };
 // render_timeline.py passes { segment: 'S13' } (these three setups play once each: no seg letter). Still mode (render.js)
 // passes neither: the module then keeps its storyboard behaviour (tag params) and renders the approved still.

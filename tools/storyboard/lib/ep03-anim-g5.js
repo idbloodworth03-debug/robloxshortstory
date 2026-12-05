@@ -35,7 +35,7 @@ export const F = (f) => f / FPS;
 // From series/dont-open-the-door/ep03/edit/timeline.json (the source of truth; the modules assert params.dur against it).
 // beatT0: the beat-local time of the segment's local 0 (beat_t = local + beatT0).
 export const SEGS = {
-  S14: { frame0: 1270, frames: 127, beat: 'B14', beatT0: 0.0133 },
+  S14: { frame0: 1375, frames: 170, beat: 'B14', beatT0: 2.0033 },   // story v3: opens on 'Up' (v2 1270, 127 frames, B14 0.0133)
   S15: { frame0: 1397, frames: 45, beat: 'B15', beatT0: -0.0133 },
   S16a: { frame0: 1442, frames: 48, beat: 'B15', beatT0: 1.4867 },
   S17: { frame0: 1490, frames: 51, beat: 'B15', beatT0: 3.0867 },

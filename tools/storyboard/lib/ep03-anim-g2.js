@@ -23,6 +23,8 @@ export const SEGS = {
   S05a: { frame0: 229, frames: 82, beat: 'B04' }, S05b: { frame0: 454, frames: 45, beat: 'B06' }, S05c: { frame0: 1643, frames: 30, beat: 'B15' },
   S06a: { frame0: 366, frames: 40, beat: 'B05' }, S06b: { frame0: 499, frames: 51, beat: 'B06' }, S06c: { frame0: 550, frames: 63, beat: 'B06' },
   S07: { frame0: 406, frames: 48, beat: 'B06' },
+  // story v3: S05 at B14's sunset ('When the light goes, it moves.'): the S05c lens, a wide strip, one dusk step earlier
+  S05d: { frame0: 1545, frames: 57, beat: 'B14', beatT0: 7.67 },
 };
 // render_timeline.py passes { segment: 'S05b', seg: 'b' }; animate.js tests may pass either. Still mode (render.js) passes
 // neither: then the module keeps its storyboard behaviour (tag / t params).
@@ -111,13 +113,15 @@ export function stripCookie({ width = 0.09, angle = 0.9, soft = 0.02, size = 256
   const g = c.getContext('2d');
   const texture = new THREE.CanvasTexture(c); texture.colorSpace = THREE.SRGBColorSpace;
   let last = null;
-  function set(slide = 0) {
-    if (last === slide) return; last = slide;
+  // (story v3, S05d: an optional band width per call, for a strip that narrows; omitted = the cookie's own width, as S05c)
+  let lastW = width;
+  function set(slide = 0, w = width) {
+    if (last === slide && lastW === w) return; last = slide; lastW = w;
     const S = size;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over';
     g.fillStyle = '#000'; g.fillRect(0, 0, S, S);
     g.translate(S / 2, S / 2); g.rotate(angle); g.translate(slide * S, 0);
-    const half = width * S / 2, sf = soft * S;
+    const half = w * S / 2, sf = soft * S;
     const gr = g.createLinearGradient(-half - sf, 0, half + sf, 0);
     const a = sf / (2 * half + 2 * sf);
     gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(a, 'rgba(255,255,255,1)'); gr.addColorStop(1 - a, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');

@@ -1,4 +1,4 @@
-// S10 (Part 3; B09, B13): extreme close-up of its head in daylight, from a little above (the cylinder's round top shows),
+// S10 (Part 3; B09, B13-B14): extreme close-up of its head in daylight, from a little above (the cylinder's round top shows),
 // the small brass door peephole sunk where a face should be, its glass lens DARK (never glowing). A local three.js
 // storyboard mockup / animation (not AI output, not a final frame).
 // START (S10.png, B09 t 1.0): REF-P3 'head-day' (the same direction and light), the lens pulled back a little and aimed
@@ -6,7 +6,7 @@
 //   head's round top (y 160-510) is left clear for the 'RULE 3' strip, inside the overlay safe zone (x 80-920, y 160-1420).
 // END (S10-end.png, B09 t 2.5): a slow push-in (the lens 1.2 units closer, 0.4 lower), the ring at y ~1000, the top at
 //   y ~385: the room above kept.
-// BLINK (S10-blink.png, B13 t 2.67): pushed in on the peephole (the lens BLINK_BACK from it, a touch above), so the brass
+// BLINK (S10-blink.png, B13 t 4.1967; v2 2.67): pushed in on the peephole (the lens BLINK_BACK from it, a touch above), so the brass
 //   ring is ~400 px across at 1080 wide, and the lid FULLY shut (the putty-gray lid flush in the ring): the blink, its only
 //   motion in the light (allowed: it is held otherwise).
 // The head reads putty-gray (~#85837e), not white: key 29, a cool-neutral day key, exposure 0.92.
@@ -18,16 +18,18 @@
 //   S10a (82 f, B09 -0.01-2.7233; episode f786-867): a very slow, eased push-in on its head (one smoothstep over the whole
 //     shot, the focus held on the peephole): push p = 0 exactly on f30 (S10.png) and 1 exactly on f75 (S10-end.png); p runs
 //     -0.46 (f0) to 1.02 (f81). f0 the rule-3 strip lands (edit only). 1 sub-frame (the move is 0.02 units a frame).
-//   S10b (54 f, B13 1.7633-3.5633; episode f1216-1269): f0 the cut on 'It' to S10's framing (= S10.png exactly). f0-f24
-//     the push-in from START to the BLINK framing (EASE.inOut, position and aim, focus on the peephole; 3 sub-frames),
-//     settled and dead still on f24 = the onset of 'anywhere' (41.34 s): the blink f24-f29 (blinkAt, the 3D lid per frame
-//     [0.45, 0.1, 0, 0, 0.1, 0.45]: shut on all six), S10-blink.png = f27. Held to the end (f53), 1 sub-frame.
+//   S10b (story v3: 113 f, B13 3.2967 -> B14 2.0033; episode f1262-1374; v2 was 54 f from f1216): f0 the cut on 'It'
+//     (42.067 s) to S10's framing (= S10.png exactly). f0-f24 the push-in from START to the BLINK framing (EASE.inOut,
+//     position and aim, focus on the peephole; 3 sub-frames), settled and dead still on f24 = the onset of 'anywhere'
+//     (42.85 s, f1286): the blink f24-f29 (blinkAt, the 3D lid per frame [0.45, 0.1, 0, 0, 0.1, 0.45]), S10-blink.png =
+//     f27. Then DEAD STILL to the end (f112): [held-day f59] its head frozen in the daylight, the lens open, no second
+//     blink, over 'All day, the light holds it.' (B14 from f53); the cut on 'Up' ends it. 1 sub-frame.
 // params: { tag: '' | 'end' | 'blink', beat, t, segment, seg, back, up, aim, fov, key, hemi, exposure, report }
 import * as THREE from 'three';
 import { setupStateP3, lightState, makeApartmentP3 } from '../../lib/ep03-set.js';
 import { stageMiloDoor, mkCam, bake, P, v3, V, pixels, guestPointsP3 } from './s0110-stage.js';
 import { poseGuest } from '../../lib/ep03-guest-pose.js';
-import { segOf, g3Bake, subsF, smooth, EASE, remap, F } from '../../lib/ep03-anim-g3.js';
+import { segOf, SEGS, g3Bake, subsF, smooth, EASE, remap, F } from '../../lib/ep03-anim-g3.js';
 
 const DIST = 5.6, LIFT = 2.0, AIM = -0.5, FOV = 40, BLINK_BACK = 2.4, BLINK_UP = 0.25;  // REF head-day's direction; pulled back and aimed below the head so it sits low, the ring above y 1150
 export const CAMERA = { pos: `head + lensDir_h * ${DIST} + (0, ${LIFT}, 0)`, target: `head + (0, ${AIM}, 0)`, fov: FOV,
@@ -46,10 +48,10 @@ export default async function ({ W, H, params, renderer }) {
   const sg = segOf(params, 'S10');
   const tag = params.tag || '';
   const [segId, fStill] = sg.anim ? [sg.id, 0] : (STILL[tag] || STILL['']);
-  const F0 = segId === 'S10b' ? 1216 : 786;
+  const F0 = SEGS[segId].frame0;   // edit/timeline.json (v3: S10b 1262; S10a 786 unchanged)
   const tStill = params.t ?? F(fStill);
   const beat = segId === 'S10b' ? 'B13' : 'B09';
-  const s = setupStateP3('S10', { beat, t: (segId === 'S10b' ? 1.7633 : -0.01) + tStill });
+  const s = setupStateP3('S10', { beat, t: SEGS[segId].beatT0 + tStill });   // (S10a -0.01; S10b v3 3.2967: the same B13 set as v2's 1.7633)
   const scene = new THREE.Scene();
   const apt = makeApartmentP3(s); scene.add(apt);
   { const n = apt.userData.fridge && apt.userData.fridge.userData.note; if (n) n.visible = false; }

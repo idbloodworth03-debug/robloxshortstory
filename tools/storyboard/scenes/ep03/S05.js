@@ -37,8 +37,13 @@
 //   S05c (B15 8.19-9.19, f1643-f1672, 30 f, FIX 3): the monster FROZEN (the module returns the same pose every frame);
 //     the lens locked off; f2 strip-slide: the warm band slides across and off the fingertips (B15 8.25 -> 9.15,
 //     linear, the timeline's slide), f29 strip-off: the fingertips in the dusk shadow. Only the light moves. 1 sub-frame.
+//   S05d (story v3, NEW: B14 7.67-9.57, f1545-f1601, 57 f, 'When the light goes, it moves.'): S05c's lens and frozen
+//     fingers one dusk step earlier: a WIDE deep-orange strip (0.22 of the cookie, S05c 0.09) on the fingers' middle
+//     joints, drifting very slowly toward the tips (centre 0.30 -> 0.40 of the way bases -> tips, linear over the shot)
+//     and narrowing a hair (x0.92); the key sinks 10%. f0 cut-when; f28 moves (S05-b14.png). The fingers never move; the
+//     frame's mean luma (270x480) 36.1 -> 35.4, below S14's last frame (40.1). 1 sub-frame.
 // params (still mode): { tag: '' | 'end' | 'b06' | 'b15', beat, t, k (creep), cam, look, fov, fill, hemi, exposure, slide, w, wrap, report }
-//   (animation mode, from render_timeline.py: { segment: 'S05a' | 'S05b' | 'S05c', seg }; cam/look/fov/... still override)
+//   (animation mode, from render_timeline.py: { segment: 'S05a' | 'S05b' | 'S05c' | 'S05d', seg }; cam/look/fov/... still override)
 import * as THREE from 'three';
 import { setupStateP3, lightState, makeApartmentP3, DUSK_LADDER, STRIP_FROM, DUSK_EXPOSURE, brodyHeadPoints } from '../../lib/ep03-set.js';
 import { stageMiloDoor, mkCam, bake, P, v3, V, pixels, guestPointsP3, guestFingertip, screenGapPx, clearance3D } from './s0110-stage.js';
@@ -92,7 +97,8 @@ async function animated({ W, H, params, renderer }, id, stillT) {
   // the beat-local time of a segment-local t (beats.json starts: B04 7.64, B06 13.53, B15 46.58)
   const B0 = { B04: 7.64, B06: 13.53, B15: 46.58 }[beat];
   const tMid = stillT ?? (SEG.frames / 2) / FPS;
-  const s = setupStateP3('S05', { beat, t: f0 / FPS + tMid - B0 });
+  // (story v3 'd', B14: S05 is not a B14 setup in ep03-set.js; its set is B15's at t 0: the same dusk room, Brody off frame)
+  const s = part === 'd' ? setupStateP3('S05', { beat: 'B15', t: 0 }) : setupStateP3('S05', { beat, t: f0 / FPS + tMid - B0 });
   const scene = new THREE.Scene();
   const apt = makeApartmentP3(s); scene.add(apt);
   { const n = apt.userData.fridge && apt.userData.fridge.userData.note; if (n) n.visible = false; }
@@ -128,18 +134,26 @@ async function animated({ W, H, params, renderer }, id, stillT) {
     };
     exposure = P(params, 'exposure', 2.0); focus = tipNow;
   } else { // ------------------------------------------------------------------------------ B15: the last strip (FIX 3)
-    st.brody.visible = false;                          // Brody is at his own door
+    // story v3 'd' (S05d, B14 7.67-9.57, 'When the light goes, it moves.'): the same lens, the same frozen fingers, one dusk
+    // step EARLIER than S05c: a WIDE warm strip (D5 below) higher on the fingers (nearer their bases), sliding very slowly
+    // toward the tips and narrowing a hair; the key sinks a hair; the fingers never move (lit). 1 sub-frame.
+    const D = part === 'd';
+    // (the frame's mean luma 36.1 -> 35.4 at 270x480: below S14's last frame (40.1) and above S15's first (~31), so the light only
+    // ever leaves across B14 -> B15; a deep orange key and a brighter warm dusk ambient than S05c's)
+    const D5 = { level: P(params, 'level', 0.9), key: P(params, 'key', 170), color: P(params, 'color', 0xff8444), hemi: P(params, 'hemi', 1.0), w: P(params, 'w', 0.22),
+      on: P(params, 'onD', [0.3, 0.4]), narrow: P(params, 'narrow', 0.92), fade: P(params, 'fade', 0.1), exposure: P(params, 'exposure', 0.85) };
+    st.brody.visible = false;                          // Brody is at his own door (S05d: on the couch, off frame)
     const fp = frozenPoints().milo;
     const tip = V(...fp.tipL[1]);
     camera = mkCam(W, H, v3(P(params, 'cam', CAMERA.b15.pos)), v3(P(params, 'look', CAMERA.b15.target)), P(params, 'fov', CAMERA.b15.fov));
-    const level = P(params, 'level', DUSK_LADDER['S05-b15']);
+    const level = D ? D5.level : P(params, 'level', DUSK_LADDER['S05-b15']);
     L = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(v3(P(params, 'stripAt', [0, 0.2, 0]))), w: 1, slide: 0, from: STRIP_FROM,
-      intensity: P(params, 'key', 115), color: P(params, 'color', 0xffb27a), level, ...(params.hemi !== undefined ? { hemi: params.hemi } : {}) });
+      intensity: D ? D5.key : P(params, 'key', 115), color: D ? D5.color : P(params, 'color', 0xffb27a), level, ...(params.hemi !== undefined ? { hemi: params.hemi } : D ? { hemi: D5.hemi } : {}) });
     // the strip's slit, turned ACROSS the fingers and slid per frame toward and off the fingertips (the lib's cookie is a
     // vertical slit). The angle and the slide's ends come from the frozen hand seen from the strip's source: the band's
     // normal runs along the fingers (mean base -> tip in the cookie), slide0 puts the band's centre on the last joints
     // (`on` of the way from the bases to the tips), slide1 puts its trailing edge past the furthest tip.
-    const W0 = P(params, 'w', 0.09), SOFT = P(params, 'soft', 0.02);
+    const W0 = D ? D5.w : P(params, 'w', 0.09), SOFT = P(params, 'soft', 0.02);
     const lc = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(2 * L.key.angle), 1, 0.5, 40);
     lc.position.copy(L.key.position); lc.lookAt(L.key.target.position); lc.updateMatrixWorld(true);
     const cv = (p) => { const q = p.clone().project(lc); return new THREE.Vector2(q.x * 0.5 + 0.5, 0.5 - q.y * 0.5); }; // canvas units (0..1, y down)
@@ -150,7 +164,8 @@ async function animated({ W, H, params, renderer }, id, stillT) {
     const nrm = new THREE.Vector2(Math.cos(ang), Math.sin(ang)), C = new THREE.Vector2(0.5, 0.5);
     const along = (q) => q.clone().sub(C).dot(nrm);
     const on = P(params, 'on', 0.62);
-    const sOn = [0, 1, 2].reduce((a, i) => a + along(bases[i].clone().lerp(tips[i], on)), 0) / 3;
+    const sAt = (k) => [0, 1, 2].reduce((a, i) => a + along(bases[i].clone().lerp(tips[i], k)), 0) / 3;   // the band's centre `k` of the way bases -> tips
+    const sOn = sAt(on);
     const sOff = Math.max(...tips.map(along)) + W0 / 2 + SOFT + 0.01;
     const cookie = stripCookie({ width: W0, angle: ang, soft: SOFT });
     L.key.map = cookie.texture;
@@ -166,6 +181,12 @@ async function animated({ W, H, params, renderer }, id, stillT) {
     if (params.report) console.error('STRIP ' + JSON.stringify({ ang: +ang.toFixed(3), sOn: +sOn.toFixed(3), sOff: +sOff.toFixed(3), tips: tips.map((q) => q.toArray().map((x) => +x.toFixed(3))), bases: bases.map((q) => q.toArray().map((x) => +x.toFixed(3))) }));
     setState = (t) => {
       pose(t);
+      if (D) {   // S05d: one slow linear drift over the whole shot (centre D5.on[0] -> [1] of the way to the tips), a hair narrower
+        const u = clamp01(t / ((SEG.frames - 1) / FPS));
+        cookie.set(params.slide ?? sAt(lerp(D5.on[0], D5.on[1], u)), W0 * lerp(1, D5.narrow, u));
+        L.key.intensity = key0 * (1 - D5.fade * u);
+        return;
+      }
       const bt = f0 / FPS + t - B0;
       const u = clamp01(remap(bt, SLIDE[0], SLIDE[1]));
       cookie.set(params.slide ?? lerp(S0, S1, u));
@@ -173,20 +194,20 @@ async function animated({ W, H, params, renderer }, id, stillT) {
     };
     // exposure: the dusk ladder's mean for this frame (44 x 0.25 = 11 at 270x480; it must fall below S16-end's 14.3 at
     // the cut): the bounce on the hand and the narrower band need less than DUSK_EXPOSURE's 0.448 (measured 10.8-11.8)
-    exposure = P(params, 'exposure', 0.26); focus = () => tip;
+    exposure = D ? D5.exposure : P(params, 'exposure', 0.26); focus = () => tip;
   }
   L.finish();
   if (params.report) {
     const rows = [];
     for (const lf of (params.reportFrames || [0, Math.floor(SEG.frames / 2), SEG.frames - 1])) {
       setState(lf / FPS);
-      const ga = part === 'c' ? null : +screenGapPx(camera, W, H, g, 'L', st.brody).toFixed(1);
+      const ga = part === 'c' || part === 'd' ? null : +screenGapPx(camera, W, H, g, 'L', st.brody).toFixed(1);
       const gp = guestPointsP3(g);
       rows.push({ lf, ep: f0 + lf, phase: guestAt(f0 / FPS + lf / FPS).phase, creep: +(guestAt(f0 / FPS + lf / FPS).creep ?? 1).toFixed(3), gapPx: ga,
-        gap3D: part === 'c' ? null : +clearance3D(g, 'L', st.brody).min.toFixed(3),
+        gap3D: part === 'c' || part === 'd' ? null : +clearance3D(g, 'L', st.brody).min.toFixed(3),
         px: pixels(camera, W, H, { tip: guestFingertip(g, 'L', 1), tip0: guestFingertip(g, 'L', 0), tip2: guestFingertip(g, 'L', 2), peep: gp.peephole,
           base0: new THREE.Vector3().setFromMatrixPosition(g.userData.rig.fingersL[0][0].matrixWorld), base2: new THREE.Vector3().setFromMatrixPosition(g.userData.rig.fingersL[2][0].matrixWorld),
-          ...(part === 'c' ? {} : { brodyFace: brodyHeadPoints(st.brody).face, brodyTop: brodyHeadPoints(st.brody).top }) }) });
+          ...(part === 'c' || part === 'd' ? {} : { brodyFace: brodyHeadPoints(st.brody).face, brodyTop: brodyHeadPoints(st.brody).top }) }) });
     }
     console.error('REPORT ' + JSON.stringify({ id, cam: camera.position.toArray().map((x) => +x.toFixed(2)), rows }));
   }
