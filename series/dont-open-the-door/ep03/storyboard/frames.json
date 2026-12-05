@@ -46,10 +46,11 @@
   { "file": "S05-b15.png", "setup": "S05", "beat": "B15", "t": 8.52, "what": "the last orange strip of sun on its frozen fingertips; one cut to black at 9.20 for 1.0 s" },
   { "file": "S08-b16.png", "setup": "S08", "beat": "B16", "t": 0.05, "what": "the warm beam on Milo's doorway: dark and EMPTY" },
   { "file": "S08-b16-end.png", "setup": "S08", "beat": "B16", "t": 3.82, "what": "the beam has drifted off the doorway; hard cut to S19 ('doors' to the scare 1.15 s)" },
-  { "file": "S19.png", "setup": "S19", "beat": "B17", "t": 1.0, "what": "THE PEAK: Brody front-on in Milo's beam (Milo off frame left), back to the pale wall, hands over his mouth; it stoops out of HIS doorway, its fingers just over his head, his shadow's top edge a gap under them on the wall" },
+  { "file": "S19.png", "setup": "S19", "beat": "B17", "t": 1.0, "what": "THE PEAK: Brody front-on in Milo's beam (Milo off frame left), back to the pale wall, hands over his mouth; it stoops out of HIS doorway, its fingers just over his head, his shadow's top edge a gap under them on the wall (step 4, fixes 5/6: re-rendered with the Brody-only cold fill, so his head's shadow reads as a darker dome inside its arm's shadow)" },
+  { "file": "S19-close.png", "setup": "S19", "beat": "B17", "t": 5.0, "what": "FIX 6 (step 4): S19's second appearance, the close (variant 'close', segment S19b): the same camera position, a 19-degree lens (rendered in 3D, not a crop) on its three fingers and the top edge of Brody's head shadow on the wall under them, on 'shadow'; the same frozen pose and light as S19 wide" },
   { "file": "S20.png", "setup": "S20", "beat": "B18", "t": 0.3, "what": "Milo behind the old flashlight: 'Brody.' (OUT LOUD)" },
-  { "file": "S19-b18.png", "setup": "S19", "beat": "B18", "t": 1.9, "what": "'Don't turn around.' (cut on 'Don't'): he begins to turn toward his door; his head's shadow climbs toward its fingertips" },
-  { "file": "S19-end.png", "setup": "S19", "beat": "B19", "t": 3.0, "what": "the freeze: turned further, the shadow's gap to its fingertips nearly closed; the end-card area clear" }
+  { "file": "S19-b18.png", "setup": "S19", "beat": "B18", "t": 1.9, "what": "'Don't turn around.' (cut on 'Don't'): he begins to turn toward his door; his head's shadow climbs toward its fingertips (step 4, fix 5: re-rendered as S19c's frame 22: the waist twist (feet planted), the constant beam, the Brody-only fill; gap 45 px)" },
+  { "file": "S19-end.png", "setup": "S19", "beat": "B19", "t": 3.0, "what": "the freeze: turned further, the shadow's gap to its fingertips nearly closed; the end-card area clear (step 4, fix 5: re-rendered as S19c's last frame, which the FREEZE holds; gap 29 px)" }
  ],
  "beat_sheet": [
   {
@@ -183,7 +184,7 @@
    "beat": "B17",
    "frames": [
     { "file": "S19.png", "from": 0.0, "to": 3.8667 },
-    { "file": "S19.png", "from": 3.8667, "variant": "close", "note": "fix 6: a second appearance of S19, a tighter lens (rendered in 3D, not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'If'; no still of its own yet (the sheet reuses S19.png, marked)" }
+    { "file": "S19.png", "from": 3.8667, "variant": "close", "note": "fix 6: a second appearance of S19, a tighter lens (rendered in 3D, not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'If'; its own still is S19-close.png (step 4; this entry keeps 'file' S19.png because src/timeline.py's CUT_RULES key the cut on it)" }
    ],
    "how": "hard cut on the scare peak to S19, locked off; in the gap before 'If' the close on its fingers and his shadow's edge (fix 6)"
   },

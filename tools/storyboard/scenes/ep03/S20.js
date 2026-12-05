@@ -11,6 +11,12 @@
 // his right arm tucked in front of him so it stays clear of the lamp.
 // The monster and Brody are behind the lens (it stays lit by this beam: frozen).
 // FRAMES: ''  S20.png  B18 t 0.30 (on 'Brody.'; the cut to S19 is on 'Don't'). One frame: the shot does not move.
+// ANIMATION (step 4, segment S20 of edit/timeline.json: f2010-f2044, 35 frames; lib/ep03-anim-g6.js miloAt):
+//   camera locked off; the flashlight and its beam never move (rock steady: the left arm is re-aimed at the same grip
+//   every frame); no lip-sync (the mouth decal never changes). Speech is carried by ONE head gesture on 'Brody.' (onset
+//   local 0.22 s = f6.6, the apex on f7): f0-f4 the head lifted a hair and back (the inhale), f4-f7 a small nod down and
+//   forward onto the word, held f7-f10 (S20.png at f9 IS that apex pose, exactly), then it relaxes ~35% by f34. Fear
+//   breathing under it (shoulders and head rise 0.02 on a 1.3 s cycle, zero at f9). Sub-frames: 1 (slow moves only).
 // CAMERA: locked off, about 5 out along the beam from the bulb, 12 degrees off its axis (see CAMERA).
 // LIGHT: 'flashlight' (the warm old bulb, ~2400 K) from the bulb toward Brody, night window, a faint warm bounce on Milo's
 // face and a little floor spill up his raised arm (both cut off just past him, so no pool on the wall behind); the flare
@@ -20,6 +26,8 @@ import { makeApartmentP3, setupStateP3, lightState, V, makeFlashlightP3, MILO_BE
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { mkCam, P, v3, layoutFlags, fallenChair, faceDir, seen, under } from './S11-S20-lib.js';
+import { animBake } from '../../lib/ep03-anim-g4.js';
+import { segOf, miloAt } from '../../lib/ep03-anim-g6.js';
 
 export const BULB_S19 = [-5.4, 4.6, 5.45];           // S19's BULB (the same beam)
 export const BEAM_AT = [5.7, 5.9, 8.4];              // toward Brody's head (BRODY_SPOT in S19), the beam's centre line
@@ -72,6 +80,18 @@ export default async function ({ W, H, params, renderer }) {
   faceDir(milo, at.clone().sub(eye).normalize().lerp(camPos0.clone().sub(eye).normalize(), P(params, 'toCam', 0.3)));
   setFace(milo, FACE_VARIANTS.miloScared);
   milo.updateMatrixWorld(true);
+  // the still pose = the gesture's apex (S20.png); the clip keys relative to it (lib/ep03-anim-g6.js miloAt)
+  const seg = segOf(params, 'S20');
+  const base = { head: mr.head.position.clone(), headRot: mr.head.rotation.clone(), armR: mr.armR.position.clone(), armL: mr.armL.position.clone() };
+  const setMilo = (t) => {
+    const m = miloAt(t);
+    mr.head.position.copy(base.head).add(V(0, m.rise, m.fwd));
+    mr.head.rotation.set(base.headRot.x + m.pitch, base.headRot.y, base.headRot.z, base.headRot.order);
+    mr.armR.position.copy(base.armR); mr.armR.position.y += m.rise * 0.8;
+    mr.armL.position.copy(base.armL); mr.armL.position.y += m.rise * 0.8;
+    milo.updateMatrixWorld(true);
+    aimArm(milo, mr.armL, gL);                       // the hand stays on the barrel; the flashlight is never moved
+  };
   // clear of the kitchen counter, the upper cabinets, the floor lamp (per mesh, world AABBs)
   { const hits = new Set(); const ob = apt.userData.obstacles || {};
     milo.traverse((o) => { if (!o.isMesh || o.name === 'FACE') return; const bb = new THREE.Box3().setFromObject(o);
@@ -101,8 +121,9 @@ export default async function ({ W, H, params, renderer }) {
   rep.layout = layoutFlags(rep.px, ['bulb', 'miloHead']);
   rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  const job = shotBake(renderer, scene, camera, W, H, { focus: eye, aperture: P(params, 'ap', 0.0006), exposure: P(params, 'exposure', 1.25),
-    bloom: { strength: 0.5, radius: 0.6, threshold: 0.8 }, post: { grain: 0.05, vignette: 0.5 } });
+  const bakeOpts = { focus: eye, aperture: P(params, 'ap', 0.0006), maxblur: 0.008, exposure: P(params, 'exposure', 1.25),
+    bloom: { strength: 0.5, radius: 0.6, threshold: 0.8 }, post: { grain: 0.05, vignette: 0.5 } };
+  const job = seg.anim ? animBake(renderer, scene, camera, W, H, { ...bakeOpts, setState: setMilo, subs: () => 1 }) : shotBake(renderer, scene, camera, W, H, bakeOpts);
   // the soft warm flare: the beam comes toward the lens, so the bulb blooms; a halo and a faint streak, low key
   const q = bulb.clone().project(camera), fx = (q.x + 1) / 2 * W, fy = (1 - q.y) / 2 * H, k = W / 1080, F = P(params, 'flare', 1);
   job.overlay = (g) => {

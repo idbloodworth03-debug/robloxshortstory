@@ -26,6 +26,30 @@
 //   'end'    S19-end.png    B19: the freeze. The end card sits on x 85-915, y 715-1275: his face, its fingers, its head
 //                           and the gap are all above y 700.
 // LIGHT: 'flashlight' (the warm old bulb, ~2400 K) + the faint render fill + the cold rim on the blazer (no source).
+//        STEP 4 (fixes 5/6): + the Brody-only cold fill (lib/ep03-anim-g6.js brodyOnlyFill, FILL): a dim cold light from the
+//        bulb that the monster does not shadow, so Brody's head shadow reads as a darker dome INSIDE its arm's shadow on
+//        the wall (in the step-3 look both were the same blue-black: his shadow's edge could not be seen). The beam is
+//        aimed once, from his B17 pose (Milo holds it rock steady: it never re-aims as Brody turns).
+// SCREEN DIRECTION (this location): the monster and its doorway frame LEFT, Brody frame right, the beam from off frame left.
+// ANIMATION PLAN (step 4; edit/timeline.json; local frames; Brody's states from lib/ep03-anim-g6.js brodyAt; the monster
+// posed every sub-frame by lib/ep03-guest-pose.js poseGuest (frozen in his doorway, the same numbers every frame)):
+//   S19a  f1818-f1933 (116 f, B17 0.0-3.87 s, the wide). f0 the hard cut on the scare peak (the CLACK; the edit shakes
+//         the frame, C4 12 f / 24 px / 6%: never the 3D camera). f0-f17 breath HELD (dead still after the scare, C3); the
+//         fear breathing eases in f18-f42 (1.4 s cycle, shoulders/head 0.022, nod 0.012: tiny), exactly 0 at f30
+//         (S19.png). The camera: a barely visible push, 0.34 units along the lens axis (2.6%), eased over the segment,
+//         exactly CAMERA at f30. Nothing else moves. Sub-frames 1.
+//   S19b  f1934-f2009 (76 f, B17 3.87-6.40 s, FIX 6: the close, variant 'close'): cut in the gap before 'If' (223 ms
+//         after 'anyway.', 191 ms before 'If'); CAMERA's position, a 19-degree lens turned onto its fingers and the top of
+//         Brody's head shadow (CLOSE; rendered in 3D, not a crop); locked off; only his breathing (continuous with S19a:
+//         the shadow's edge breathes a hair under its fingertips). f34 = S19-close.png (on 'shadow'). Sub-frames 1.
+//   S19c  f2045-f2086 (42 f, B18 1.17-2.57 s; FIX 5; the last frame is the FREEZE): the cut on 'Don't' (onset 19 ms
+//         into f0). The wide, locked off (C1: the final shot). f0 breathing (continuous); f1 turn-start: the breath stops
+//         (gone by f12), the shoulders come up first (the flinch on his name, hunch 0.03 by f9), then his head and
+//         shoulders turn toward his door as a waist twist (feet planted, no slide): body 0 -> 0.12 -> 0.25 rad, head
+//         0 -> 0.25 -> 0.5 (+0.052 overshoot at f31, settled by f37), hunch -> 0.06 -> 0.13; f22 = S19-b18.png exactly;
+//         f37 turned: DEAD STILL f37-f41 (sharp freeze frame = S19-end.png). His shadow's top edge climbs toward its
+//         fingers: gap 62 px (f0) -> 45 (f22) -> 29 (f37-f41) at 1080 wide (fine 1 px measure), never 0, never on them.
+//         Sub-frames 3 on f1-f36 (a slow move), 1 on f0 and f37-f41.
 import * as THREE from 'three';
 import {
   makeApartmentP3, setupStateP3, lightState, makeGuestP3, doorwayPose, doorwayCheck, shadowGap, reachArm, clearance3D, screenGapPx,
@@ -34,6 +58,9 @@ import {
 } from '../../lib/ep03-set.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { mkCam, P, v3, layoutFlags, fallenChair, seen } from './S11-S20-lib.js';
+import { poseGuest } from '../../lib/ep03-guest-pose.js';
+import { animBake, subsFor } from '../../lib/ep03-anim-g4.js';
+import { segOf, brodyAt, setBrody, brodyOnlyFill, fineShadowGap, STILL_FRAMES, TURN_END_FRAME, EASE, remap, FPS } from '../../lib/ep03-anim-g6.js';
 
 export const CAMERA = { pos: [-7.5, 6.8, 9.8], target: [5.0, 3.35, 6.95], fov: 44, label: 'S19' };
 export const BRODY_SPOT = [5.6, 0, 8.4];              // beside his door (latch side), his back a step from the wall
@@ -48,8 +75,19 @@ export const DOOR_OPEN = 1.62;                         // Brody's leaf (BRODY_OP
 // the fingertip target from the top of his beanie (world): behind (+x), up, a little toward the wall side
 export const TIP_FROM_TOP = [0.55, 0.7, 0.12];
 export const GUEST_LOOK = [-3, 4.5, 9];               // its peephole turned toward the beam / the lens
-const TAGS = { '': { beat: 'B17', t: 1.0, body: 0, head: 0, hunch: 0 }, b18: { beat: 'B18', t: 1.9, body: 0.12, head: 0.25, hunch: 0.06 },
-  end: { beat: 'B19', t: 3.0, body: 0.25, head: 0.5, hunch: 0.13 } };
+// frame: the still's episode frame (edit/timeline.json): Brody's state there comes from lib/ep03-anim-g6.js brodyAt, so a
+// still is the same picture as that frame of the animated clip (S19-end = S19c's last frame, which the FREEZE holds).
+const TAGS = { '': { beat: 'B17', t: 1.0, frame: STILL_FRAMES.s19 }, b18: { beat: 'B18', t: 1.9, frame: STILL_FRAMES.b18 },
+  end: { beat: 'B19', t: 3.0, frame: STILL_FRAMES.end }, close: { beat: 'B17', t: 5.0, frame: 1968, close: true } };
+// FIX 6 (B17's second appearance, S19b): the SAME camera position (no new setup), a tighter lens (rendered in 3D, not a
+// crop) turned onto its fingers and the top edge of Brody's head shadow on the wall under them. CLOSE.look is set from
+// the scene (between the lowest fingertip and the top of his beanie) plus CLOSE.shift (world units).
+export const CLOSE = { fov: 19, shift: [0, -0.1, 0.25], label: 'S19 close (fix 6)' };
+// S19a: a barely visible push (C1; 'no camera move, or a barely visible push'): a dolly of PUSH units along the lens
+// axis over the segment, eased, anchored so the camera is exactly CAMERA at S19.png's frame (local 1.0 s).
+export const PUSH = 0.34;
+// FIX 5/6: the Brody-only cold fill (lib/ep03-anim-g6.js brodyOnlyFill): intensity, colour, cone
+export const FILL = { intensity: 10, color: 0x6c80b8, angle: 0.3, penumbra: 0.7 };
 
 // Brody's turn: the whole figure turns `body` toward his door (behind him on his right: - yaw from facing the room),
 // the head turns `head` more, and the shoulders hunch up `hunch` (the arms' pivots and the head rise together).
@@ -88,45 +126,43 @@ export function stageS19(scene, apt, { spot = BRODY_SPOT, yaw = BRODY_YAW, pose 
 }
 
 export default async function ({ W, H, params, renderer }) {
-  const tag = params.tag || '';
+  const seg = segOf(params, 'S19');
+  const tag = seg.anim ? (seg.seg === 'b' ? 'close' : seg.seg === 'c' ? 'b18' : '') : (params.tag || '');
   const T = TAGS[tag] || (tag.startsWith('x') ? TAGS[params.as || ''] : null); if (!T) throw new Error('S19: unknown tag ' + tag); // x*: trial renders
-  const rep = { tag, beat: T.beat, t: T.t };
+  const rep = { tag, beat: T.beat, t: T.t, segment: seg.anim ? seg.id : null };
   const scene = new THREE.Scene();
   const s = setupStateP3('S19', { beat: T.beat, t: T.t });
   const apt = makeApartmentP3(s); scene.add(apt);
   apt.userData.apply(s); fallenChair(apt);
   // the right-wall picture (z 9.0) is taken down for this setup: the wall behind its fingers is clean
   { const living = apt.getObjectByName('LIVING'); if (living) for (const o of living.children) if (o.isGroup && Math.abs(o.position.x - 6.92) < 0.06 && Math.abs(o.position.z - 9.0) < 0.06) o.visible = false; }
-  const turn = { body: P(params, 'body', T.body), head: P(params, 'head', T.head), hunch: P(params, 'hunch', T.hunch) };
   const st = stageS19(scene, apt, { spot: P(params, 'spot', BRODY_SPOT), yaw: P(params, 'yaw', BRODY_YAW), pose: { ...GUEST_POSE, ...(params.pose || {}) },
     tipFromTop: P(params, 'tipFromTop', TIP_FROM_TOP), doorOpen: P(params, 'doorOpen', DOOR_OPEN), lookAt: P(params, 'gLook', GUEST_LOOK), armR: P(params, 'armR', ARM_R), pole: P(params, 'pole', ARM_POLE), palm: P(params, 'palm', ARM_PALM) });
   const { guest, brody, D } = st;
+  if (params.noCast) for (const f of [params.noCast === 'guest' ? guest : brody]) f.traverse((o) => { if (o.isMesh) o.castShadow = false; }); // debug: whose shadow is whose
+  // THE MONSTER: posed only by lib/ep03-guest-pose.js (Brody's doorway, the one frozen pose from f1703; identical to
+  // stageS19's solve, which it copies). Every sub-frame in the clips, the still's frame here.
+  const epOf = (t) => (seg.anim ? seg.frame0 / FPS + t : T.frame / FPS);
+  poseGuest(guest, epOf(0));
   rep.reach = { err: +st.reach.err.toFixed(3), elbow: +st.reach.elbow.toFixed(2) };
+  // Brody's state: from the G6 schedule at the still's frame (trial overrides: body / head / hunch / nod)
+  const stateAt = (epT) => { const b = brodyAt(epT); for (const k of ['body', 'head', 'hunch', 'nod']) if (params[k] !== undefined) b[k] = params[k]; return b; };
+  const mode = P(params, 'turnMode', 'twist');
+  setBrody(brody, { body: 0, head: 0, hunch: 0, nod: 0 }, { mode });
+  // the wide lens, and (FIX 6) the close: the same position, a tighter lens turned onto the gap
   const camPos = v3(P(params, 'cam', CAMERA.pos)), camLook = v3(P(params, 'look', CAMERA.target));
-  const camera = mkCam(W, H, camPos, camLook, P(params, 'fov', CAMERA.fov));
-  // the no-contact gap (3D and on screen), measured in the B17 pose and again after the turn
+  const bh0 = brodyHeadPoints(brody), tip0 = guestFingertip(guest, 'L', 1);
+  const tipLow = [0, 1, 2].map((f) => guestFingertip(guest, 'L', f)).sort((a, b) => a.y - b.y)[0];
+  let lookAt = camLook, fov = P(params, 'fov', CAMERA.fov);
+  if (T.close) { lookAt = v3(P(params, 'closeLook', tipLow.clone().lerp(bh0.top, 0.5).add(v3(P(params, 'closeShift', CLOSE.shift))).toArray())); fov = P(params, 'closeFov', CLOSE.fov); }
+  const camera = mkCam(W, H, camPos, lookAt, fov);
   rep.gapB17 = { gap3D: +clearance3D(guest, 'L', brody).min.toFixed(3), gapPx: +screenGapPx(camera, W, H, guest, 'L', brody).toFixed(1) };
-  brodyTurn(brody, turn);
-  rep.gap = { gap3D: +clearance3D(guest, 'L', brody).min.toFixed(3), gapPx: +screenGapPx(camera, W, H, guest, 'L', brody).toFixed(1) };
-  // the arm (upper arm and sleeve, not the hand): its clearance from his head and body (corners of each block)
-  { const pts = []; const wr = guest.userData.rig.wristL;
-    guest.userData.rig.armL.traverse((m) => { if (!m.isMesh) return; for (let q = m; q; q = q.parent) if (q === wr) return;
-      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox;
-      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push({ p: m.localToWorld(V(x, y, z)), r: 0 }); });
-    rep.armClear3D = +clearance3D(guest, 'L', brody, { pts }).min.toFixed(3); }
+  // the beam: aimed between Brody's head and its fingertips (his B17 pose: Milo holds it rock steady, it never re-aims);
+  // wider than the lib default so its soft edge spills on the doorway's casing and threshold (the opening reads)
   const from = v3(P(params, 'from', BULB));
-  const bh = brodyHeadPoints(brody);
-  const sg = shadowGap(from, brody, guest, { side: 'L' });
-  rep.shadow3D = { handGap: +sg.handGap.toFixed(3), handShadowed: sg.handShadowed, bodyShadowed: sg.bodyShadowed };
-  if (params.report || params.measure) {
-    const ss = screenShadowGap(from, brody, guest, apt, camera, W, H, { side: 'L', setOnly: true, maxPx: 300 });
-    rep.screenShadowPx = Number.isFinite(ss.px) ? +ss.px.toFixed(1) : null; rep.shadowAt = ss.at && ss.at.map((x) => Math.round(x * 1080 / W)); rep.shadowOn = ss.object && (ss.object.name || ss.object.parent && ss.object.parent.name);
-  }
+  const aim = v3(P(params, 'aim', bh0.centre.clone().lerp(tip0, 0.35).add(V(0, -0.2, 0)).toArray()));
+  const focusPt = T.close ? tipLow.clone().lerp(bh0.top, 0.35) : bh0.centre.clone().lerp(tip0, 0.5);
   const gp = guestPointsP3(guest);
-  // the beam: aimed between Brody's head and its fingertips; wider than the lib default so its soft edge spills on the
-  // doorway's casing and threshold (the opening reads)
-  const tip = guestFingertip(guest, 'L', 1);
-  const aim = v3(P(params, 'aim', bh.centre.clone().lerp(tip, 0.35).add(V(0, -0.2, 0)).toArray()));
   const light = lightState(renderer, scene, apt, 'flashlight', { camera, from, at: aim, intensity: P(params, 'key', 150), angle: P(params, 'angle', 0.55), penumbra: 0.45,
     fill: P(params, 'fill', 0.1), hemi: 0.035 });
   // the faint cold rim on its blazer (a sourceless render fill from behind it, so the navy torso reads; no in-world light)
@@ -135,22 +171,73 @@ export default async function ({ W, H, params, renderer }) {
     const rim = new THREE.RectAreaLight(0x6f86c8, rimI * 10, 5, 7);
     rim.position.copy(gp.hips.clone().add(V(-0.5, 4.5, -4.5))); rim.lookAt(gp.hips.clone().lerp(gp.neck, 0.6)); scene.add(rim);
   }
+  // FIX 5/6: the Brody-only cold fill (the monster is not in its shadow map): Brody's head shadow reads inside its arm's
+  // shadow on the wall. Aimed at the wall just behind his head; 0 turns it off (the step-3 look).
+  const fillI = P(params, 'g6fill', FILL.intensity);
+  if (fillI > 0) brodyOnlyFill(scene, { from, at: v3(P(params, 'g6fillAt', bh0.top.clone().lerp(tipLow, 0.4).add(V(0.6, 0, 0)).toArray())), exclude: [guest],
+    intensity: fillI, color: P(params, 'g6fillColor', FILL.color), angle: P(params, 'g6fillAngle', FILL.angle), penumbra: FILL.penumbra });
   light.finish();
+  // ---------------------------------------------------------------------------------------- per-frame state
+  const camDir = camLook.clone().sub(camPos).normalize();
+  const pushAt = (t) => (seg.anim && seg.seg === 'a' ? PUSH * (EASE.inOut(remap(t, 0, seg.frames / FPS)) - EASE.inOut(remap(1.0, 0, seg.frames / FPS))) : 0);
+  const setState = (t) => {
+    const epT = epOf(t);
+    poseGuest(guest, epT);                                  // frozen in his doorway: the same numbers every frame
+    setBrody(brody, stateAt(epT), { mode });
+    camera.position.copy(camPos).addScaledVector(camDir, pushAt(t)); camera.updateMatrixWorld(true);
+  };
+  setState(0);
+  // ---------------------------------------------------------------------------------------- reports (still mode)
+  rep.state = Object.fromEntries(Object.entries(stateAt(epOf(0))).map(([k, v]) => [k, +v.toFixed(4)]));
+  rep.gap = { gap3D: +clearance3D(guest, 'L', brody).min.toFixed(3), gapPx: +screenGapPx(camera, W, H, guest, 'L', brody).toFixed(1) };
+  { const pts = []; const wr = guest.userData.rig.wristL;
+    guest.userData.rig.armL.traverse((m) => { if (!m.isMesh) return; for (let q = m; q; q = q.parent) if (q === wr) return;
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox;
+      for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push({ p: m.localToWorld(V(x, y, z)), r: 0 }); });
+    rep.armClear3D = +clearance3D(guest, 'L', brody, { pts }).min.toFixed(3); }
+  const bh = brodyHeadPoints(brody);
+  const sg = shadowGap(from, brody, guest, { side: 'L' });
+  rep.shadow3D = { handGap: +sg.handGap.toFixed(3), handShadowed: sg.handShadowed, bodyShadowed: sg.bodyShadowed };
+  if (params.report || params.measure) {
+    const ss = params.fine ? fineShadowGap(from, brody, guest, apt, camera, W, H, { maxPx: T.close ? 320 : 140 }) : screenShadowGap(from, brody, guest, apt, camera, W, H, { side: 'L', setOnly: true, maxPx: 300 });
+    rep.screenShadowPx = Number.isFinite(ss.px) ? +ss.px.toFixed(1) : null; rep.shadowAt = ss.at && ss.at.map((x) => Math.round(x * 1080 / W)); rep.shadowOn = ss.object && (ss.object.name || ss.object.parent && ss.object.parent.name);
+    if (ss.hit) rep.shadowHit = ss.hit.toArray().map((x) => +x.toFixed(3));
+  }
+  const tip = guestFingertip(guest, 'L', 1);
   rep.doorway = doorwayCheck(guest, apt, D);
   { const ph = []; apt.traverse((o) => { if (o.name === 'PEEPHOLE_DOOR' || o.name === 'PEEPHOLE') { let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) vis = false; if (vis) ph.push(o.getWorldPosition(V(0, 0, 0))); } });
     const isPh = (o) => { for (let q = o; q; q = q.parent) if (q.name === 'PEEPHOLE_DOOR' || q.name === 'PEEPHOLE') return true; return false; };
     const bp = ph.filter((p) => p.x > 6.5);
     rep.brodyPeephole = bp.map((p) => p.toArray().map((x) => +x.toFixed(2)));
     rep.doorPeepholeSeen = bp.map((p) => seen(camera, [apt, guest, brody], p, isPh)); rep.brodyPeepholeW = bp[0]; }
-  const pts = { head: gp.head, peep: gp.peephole, tip, brodyHead: bh.centre, brodyTop: bh.top, brodyFace: bh.face, from, neck: gp.neck, hips: gp.hips, brodyPeephole: rep.brodyPeepholeW };
+  const tips = [0, 1, 2].map((f) => guestFingertip(guest, 'L', f));
+  const pts = { head: gp.head, peep: gp.peephole, tip, tip0: tips[0], tip2: tips[2], brodyHead: bh.centre, brodyTop: bh.top, brodyFace: bh.face, from, neck: gp.neck, hips: gp.hips, brodyPeephole: rep.brodyPeepholeW };
   delete rep.brodyPeepholeW;
   rep.px = pixels(camera, W, H, pts);
   for (const k of Object.keys(rep.px)) rep.px[k] = rep.px[k] && [Math.round(rep.px[k][0] * 1080 / W), Math.round(rep.px[k][1] * 1080 / W), rep.px[k][2]];
   rep.layout = layoutFlags(rep.px, ['head', 'tip', 'brodyHead', 'brodyFace', 'brodyPeephole'], { card: tag === 'end' });
   rep.headsApartPx = rep.px.head && rep.px.brodyHead ? Math.round(Math.hypot(rep.px.head[0] - rep.px.brodyHead[0], rep.px.head[1] - rep.px.brodyHead[1])) : null;
   rep.miloBeamSpotDist = +V(from.x, 0, from.z).distanceTo(MILO_BEAM_SPOT).toFixed(2);
-  rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };
+  rep.camera = { pos: camera.position.toArray().map((x) => +x.toFixed(3)), target: lookAt.toArray().map((x) => +x.toFixed(3)), fov: camera.fov };
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  return shotBake(renderer, scene, camera, W, H, { focus: bh.centre.clone().lerp(tip, 0.5), aperture: P(params, 'ap', 0.0003), exposure: P(params, 'exposure', 1.3),
-    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } });
+  // ---------------------------------------------------------------------------------------- the bake
+  const bakeOpts = { focus: focusPt, aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } };
+  if (!seg.anim) return shotBake(renderer, scene, camera, W, H, bakeOpts);
+  // the clips: the turn (S19c f1-f36) gets 3 sub-frames (a slow move: C2 2-4); holds, the breathing and the push 1
+  const subs = seg.seg === 'c' ? subsFor([[1, TURN_END_FRAME - 1, 3]], 1) : () => 1;
+  const job = animBake(renderer, scene, camera, W, H, { ...bakeOpts, setState, subs });
+  // measuring run (params.measure): the fine shadow gap and the key pixels of every rendered frame, on stderr
+  if (params.measure) {
+    const up = job.update;
+    job.update = (t, info) => {
+      up(t, info); setState(t);
+      const g = fineShadowGap(from, brody, guest, apt, camera, W, H), b = brodyHeadPoints(brody);
+      const pp = pixels(camera, W, H, { tip0: tips[0], tip: tips[1], tip2: tips[2], brodyTop: b.top, brodyFace: b.face });
+      for (const k of Object.keys(pp)) pp[k] = [Math.round(pp[k][0] * 1080 / W), Math.round(pp[k][1] * 1080 / W)];
+      console.error('MEASURE ' + JSON.stringify({ seg: seg.id, f: Math.round(t * FPS), gapPx: Number.isFinite(g.px) ? +g.px.toFixed(1) : null,
+        shadowAt: g.at && g.at.map((x) => Math.round(x * 1080 / W)), gapHandPx: +screenGapPx(camera, W, H, guest, 'L', brody).toFixed(1), px: pp }));
+    };
+  }
+  return job;
 }

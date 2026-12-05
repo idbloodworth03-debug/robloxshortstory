@@ -2430,7 +2430,17 @@
    "fixes": [
     6
    ],
-   "stills": [],
+   "stills": [
+    {
+     "file": "S19-close.png",
+     "beat": "B17",
+     "beat_t": 5.0,
+     "t": 65.6,
+     "frame": 1968,
+     "local": 1.1333,
+     "local_frame": 34
+    }
+   ],
    "events": [
     {
      "id": "close-cut",
