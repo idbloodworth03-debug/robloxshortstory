@@ -1,0 +1,14484 @@
+{
+ "how": "Every screen-overlay and caption box the edit draws (src/edit.py, Part 3 story v2), per run of frames with the same box (frames inclusive). kind: caption | sound | overlay | endcard; checked = settled (from its 4th frame; the end card after its 0.32 s bounce; the stamp only while it rests). 'texts' = every overlay text drawn, per run of frames. 'events' = each edit_only event (and the '(edit)' parts of the scare peak and the clock's dawn/sunset frames) with the element(s) that show it on its frame. 'timings' = each overlay's frames. 'picture' = the picture-level effects (shakes, grade, black, crush, freeze).",
+ "fps": 30,
+ "safe_zone": [
+  80,
+  160,
+  920,
+  1420
+ ],
+ "boxes": [
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    0,
+    14
+   ],
+   "box": [
+    670,
+    342,
+    920,
+    398
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    15,
+    341
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B01 MILO?",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    29,
+    29
+   ],
+   "box": [
+    388,
+    1166,
+    692,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B01 MILO?",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    30,
+    30
+   ],
+   "box": [
+    366,
+    1160,
+    714,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B01 MILO?",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    31,
+    31
+   ],
+   "box": [
+    344,
+    1155,
+    736,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B01 MILO?",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    32,
+    47
+   ],
+   "box": [
+    352,
+    1156,
+    728,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    58,
+    64
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    58,
+    64
+   ],
+   "box": [
+    573,
+    265,
+    920,
+    303
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 THAT'S NOT ME",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    61,
+    61
+   ],
+   "box": [
+    238,
+    1173,
+    842,
+    1247
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 THAT'S NOT ME",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    62,
+    62
+   ],
+   "box": [
+    190,
+    1168,
+    890,
+    1252
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 THAT'S NOT ME",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    63,
+    63
+   ],
+   "box": [
+    144,
+    1164,
+    936,
+    1256
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 THAT'S NOT ME",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    64,
+    100
+   ],
+   "box": [
+    161,
+    1166,
+    919,
+    1254
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    65,
+    1817
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    65,
+    100
+   ],
+   "box": [
+    573,
+    265,
+    920,
+    303
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    101,
+    157
+   ],
+   "box": [
+    321,
+    265,
+    668,
+    303
+   ],
+   "checked": true
+  },
+  {
+   "name": "B02 IT'S BEEN USING",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    101,
+    101
+   ],
+   "box": [
+    238,
+    1174,
+    842,
+    1246
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 IT'S BEEN USING",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    102,
+    102
+   ],
+   "box": [
+    192,
+    1170,
+    888,
+    1250
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 IT'S BEEN USING",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    103,
+    103
+   ],
+   "box": [
+    146,
+    1166,
+    934,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 IT'S BEEN USING",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    104,
+    122
+   ],
+   "box": [
+    162,
+    1167,
+    918,
+    1253
+   ],
+   "checked": true
+  },
+  {
+   "name": "B02 MY VOICE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    123,
+    123
+   ],
+   "box": [
+    296,
+    1166,
+    784,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 MY VOICE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    124,
+    124
+   ],
+   "box": [
+    258,
+    1160,
+    822,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 MY VOICE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    125,
+    125
+   ],
+   "box": [
+    222,
+    1155,
+    858,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B02 MY VOICE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    126,
+    148
+   ],
+   "box": [
+    234,
+    1156,
+    846,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    158,
+    1111
+   ],
+   "box": [
+    573,
+    265,
+    920,
+    303
+   ],
+   "checked": true
+  },
+  {
+   "name": "B03 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    164,
+    164
+   ],
+   "box": [
+    424,
+    1166,
+    656,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B03 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    165,
+    165
+   ],
+   "box": [
+    406,
+    1160,
+    674,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B03 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    166,
+    166
+   ],
+   "box": [
+    390,
+    1155,
+    690,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B03 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    167,
+    189
+   ],
+   "box": [
+    396,
+    1156,
+    684,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "B03 YOU GOT TALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    190,
+    190
+   ],
+   "box": [
+    236,
+    1172,
+    844,
+    1248
+   ],
+   "checked": false
+  },
+  {
+   "name": "B03 YOU GOT TALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    191,
+    191
+   ],
+   "box": [
+    190,
+    1167,
+    890,
+    1253
+   ],
+   "checked": false
+  },
+  {
+   "name": "B03 YOU GOT TALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    192,
+    192
+   ],
+   "box": [
+    147,
+    1163,
+    933,
+    1257
+   ],
+   "checked": false
+  },
+  {
+   "name": "B03 YOU GOT TALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    193,
+    215
+   ],
+   "box": [
+    162,
+    1164,
+    918,
+    1256
+   ],
+   "checked": true
+  },
+  {
+   "name": "B04 IT TAKES WHOEVER",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    232,
+    232
+   ],
+   "box": [
+    239,
+    1178,
+    841,
+    1242
+   ],
+   "checked": false
+  },
+  {
+   "name": "B04 IT TAKES WHOEVER",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    233,
+    233
+   ],
+   "box": [
+    194,
+    1175,
+    886,
+    1245
+   ],
+   "checked": false
+  },
+  {
+   "name": "B04 IT TAKES WHOEVER",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    234,
+    234
+   ],
+   "box": [
+    148,
+    1172,
+    932,
+    1248
+   ],
+   "checked": false
+  },
+  {
+   "name": "B04 IT TAKES WHOEVER",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    235,
+    254
+   ],
+   "box": [
+    163,
+    1173,
+    917,
+    1247
+   ],
+   "checked": true
+  },
+  {
+   "name": "B04 OPENS ITS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    255,
+    255
+   ],
+   "box": [
+    238,
+    1174,
+    842,
+    1246
+   ],
+   "checked": false
+  },
+  {
+   "name": "B04 OPENS ITS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    256,
+    256
+   ],
+   "box": [
+    192,
+    1170,
+    888,
+    1250
+   ],
+   "checked": false
+  },
+  {
+   "name": "B04 OPENS ITS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    257,
+    257
+   ],
+   "box": [
+    145,
+    1166,
+    935,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B04 OPENS ITS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    258,
+    288
+   ],
+   "box": [
+    162,
+    1168,
+    918,
+    1252
+   ],
+   "checked": true
+  },
+  {
+   "name": "B05 SUNRISE IS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    315,
+    315
+   ],
+   "box": [
+    274,
+    1166,
+    806,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 SUNRISE IS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    316,
+    316
+   ],
+   "box": [
+    232,
+    1160,
+    848,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 SUNRISE IS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    317,
+    317
+   ],
+   "box": [
+    192,
+    1155,
+    888,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 SUNRISE IS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    318,
+    335
+   ],
+   "box": [
+    207,
+    1156,
+    873,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "B05 AT SIX",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    336,
+    336
+   ],
+   "box": [
+    375,
+    1166,
+    705,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 AT SIX",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    337,
+    337
+   ],
+   "box": [
+    350,
+    1160,
+    730,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 AT SIX",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    338,
+    338
+   ],
+   "box": [
+    326,
+    1155,
+    754,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 AT SIX",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    339,
+    365
+   ],
+   "box": [
+    335,
+    1156,
+    745,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    342,
+    342
+   ],
+   "box": [
+    84,
+    271,
+    350,
+    329
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    343,
+    343
+   ],
+   "box": [
+    84,
+    270,
+    364,
+    330
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    344,
+    344
+   ],
+   "box": [
+    84,
+    269,
+    376,
+    331
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    345,
+    346
+   ],
+   "box": [
+    84,
+    268,
+    384,
+    332
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    347,
+    347
+   ],
+   "box": [
+    84,
+    269,
+    376,
+    331
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    348,
+    348
+   ],
+   "box": [
+    84,
+    270,
+    364,
+    330
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    349,
+    349
+   ],
+   "box": [
+    84,
+    271,
+    350,
+    329
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    350,
+    598
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B05 THE BLINDS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    366,
+    366
+   ],
+   "box": [
+    256,
+    1166,
+    824,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 THE BLINDS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    367,
+    367
+   ],
+   "box": [
+    211,
+    1160,
+    869,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 THE BLINDS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    368,
+    368
+   ],
+   "box": [
+    170,
+    1155,
+    910,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 THE BLINDS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    369,
+    379
+   ],
+   "box": [
+    185,
+    1156,
+    895,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "B05 ARE SHUT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    380,
+    380
+   ],
+   "box": [
+    294,
+    1166,
+    786,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 ARE SHUT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    381,
+    381
+   ],
+   "box": [
+    256,
+    1160,
+    824,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 ARE SHUT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    382,
+    382
+   ],
+   "box": [
+    220,
+    1155,
+    860,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B05 ARE SHUT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    383,
+    400
+   ],
+   "box": [
+    232,
+    1156,
+    848,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    554,
+    554
+   ],
+   "box": [
+    317,
+    689,
+    891,
+    842
+   ],
+   "checked": false
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    555,
+    555
+   ],
+   "box": [
+    322,
+    693,
+    878,
+    841
+   ],
+   "checked": false
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    556,
+    556
+   ],
+   "box": [
+    328,
+    684,
+    865,
+    828
+   ],
+   "checked": false
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    557,
+    557
+   ],
+   "box": [
+    346,
+    698,
+    863,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    558,
+    558
+   ],
+   "box": [
+    337,
+    693,
+    854,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    559,
+    559
+   ],
+   "box": [
+    345,
+    691,
+    862,
+    830
+   ],
+   "checked": true
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    560,
+    560
+   ],
+   "box": [
+    340,
+    696,
+    857,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    561,
+    561
+   ],
+   "box": [
+    342,
+    693,
+    859,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "rrrip-caption RRRIP.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    562,
+    568
+   ],
+   "box": [
+    342,
+    694,
+    858,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    599,
+    599
+   ],
+   "box": [
+    84,
+    285,
+    334,
+    315
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    600,
+    600
+   ],
+   "box": [
+    84,
+    296,
+    334,
+    304
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    601,
+    601
+   ],
+   "box": [
+    84,
+    296,
+    340,
+    304
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    602,
+    602
+   ],
+   "box": [
+    84,
+    285,
+    340,
+    315
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    603,
+    1269
+   ],
+   "box": [
+    84,
+    272,
+    340,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B07 IT CAN'T MOVE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    640,
+    640
+   ],
+   "box": [
+    235,
+    358,
+    845,
+    434
+   ],
+   "checked": false
+  },
+  {
+   "name": "B07 IT CAN'T MOVE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    641,
+    641
+   ],
+   "box": [
+    188,
+    354,
+    892,
+    438
+   ],
+   "checked": false
+  },
+  {
+   "name": "B07 IT CAN'T MOVE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    642,
+    642
+   ],
+   "box": [
+    144,
+    350,
+    936,
+    442
+   ],
+   "checked": false
+  },
+  {
+   "name": "B07 IT CAN'T MOVE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    643,
+    658
+   ],
+   "box": [
+    160,
+    351,
+    920,
+    441
+   ],
+   "checked": true
+  },
+  {
+   "name": "B07 IN THE LIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    659,
+    659
+   ],
+   "box": [
+    238,
+    353,
+    842,
+    439
+   ],
+   "checked": false
+  },
+  {
+   "name": "B07 IN THE LIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    660,
+    660
+   ],
+   "box": [
+    188,
+    348,
+    892,
+    444
+   ],
+   "checked": false
+  },
+  {
+   "name": "B07 IN THE LIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    661,
+    661
+   ],
+   "box": [
+    146,
+    342,
+    934,
+    449
+   ],
+   "checked": false
+  },
+  {
+   "name": "B07 IN THE LIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    662,
+    680
+   ],
+   "box": [
+    162,
+    344,
+    918,
+    448
+   ],
+   "checked": true
+  },
+  {
+   "name": "B08 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    710,
+    710
+   ],
+   "box": [
+    424,
+    1166,
+    656,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    711,
+    711
+   ],
+   "box": [
+    406,
+    1160,
+    674,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    712,
+    712
+   ],
+   "box": [
+    390,
+    1155,
+    690,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 BRO.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    713,
+    735
+   ],
+   "box": [
+    396,
+    1156,
+    684,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "B08 YOUR JACKET'S",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    736,
+    736
+   ],
+   "box": [
+    236,
+    1173,
+    844,
+    1247
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 YOUR JACKET'S",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    737,
+    737
+   ],
+   "box": [
+    190,
+    1169,
+    890,
+    1251
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 YOUR JACKET'S",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    738,
+    738
+   ],
+   "box": [
+    145,
+    1165,
+    935,
+    1255
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 YOUR JACKET'S",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    739,
+    750
+   ],
+   "box": [
+    162,
+    1166,
+    918,
+    1254
+   ],
+   "checked": true
+  },
+  {
+   "name": "B08 TOO SMALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    751,
+    751
+   ],
+   "box": [
+    240,
+    1166,
+    840,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 TOO SMALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    752,
+    752
+   ],
+   "box": [
+    194,
+    1160,
+    886,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 TOO SMALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    753,
+    753
+   ],
+   "box": [
+    150,
+    1155,
+    930,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B08 TOO SMALL.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    754,
+    772
+   ],
+   "box": [
+    166,
+    1156,
+    914,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    786,
+    786
+   ],
+   "box": [
+    780,
+    344,
+    1599,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    787,
+    787
+   ],
+   "box": [
+    497,
+    344,
+    1316,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    788,
+    788
+   ],
+   "box": [
+    305,
+    344,
+    1124,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    789,
+    789
+   ],
+   "box": [
+    185,
+    344,
+    1004,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    790,
+    790
+   ],
+   "box": [
+    121,
+    344,
+    940,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    791,
+    791
+   ],
+   "box": [
+    96,
+    344,
+    914,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    792,
+    792
+   ],
+   "box": [
+    91,
+    344,
+    910,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    793,
+    793
+   ],
+   "box": [
+    90,
+    344,
+    910,
+    620
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    794,
+    867
+   ],
+   "box": [
+    90,
+    344,
+    910,
+    620
+   ],
+   "checked": true
+  },
+  {
+   "name": "B09 RULE 3:",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    795,
+    795
+   ],
+   "box": [
+    357,
+    1166,
+    723,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 RULE 3:",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    796,
+    796
+   ],
+   "box": [
+    330,
+    1160,
+    750,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 RULE 3:",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    797,
+    797
+   ],
+   "box": [
+    303,
+    1155,
+    777,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 RULE 3:",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    798,
+    812
+   ],
+   "box": [
+    312,
+    1156,
+    768,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "B09 NEVER LOOK THROUGH",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    813,
+    813
+   ],
+   "box": [
+    239,
+    1181,
+    841,
+    1239
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 NEVER LOOK THROUGH",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    814,
+    814
+   ],
+   "box": [
+    192,
+    1178,
+    888,
+    1242
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 NEVER LOOK THROUGH",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    815,
+    815
+   ],
+   "box": [
+    144,
+    1176,
+    936,
+    1244
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 NEVER LOOK THROUGH",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    816,
+    835
+   ],
+   "box": [
+    162,
+    1176,
+    918,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "B09 THE PEEPHOLE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    836,
+    836
+   ],
+   "box": [
+    238,
+    1170,
+    842,
+    1250
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 THE PEEPHOLE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    837,
+    837
+   ],
+   "box": [
+    189,
+    1166,
+    891,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 THE PEEPHOLE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    838,
+    838
+   ],
+   "box": [
+    147,
+    1162,
+    933,
+    1258
+   ],
+   "checked": false
+  },
+  {
+   "name": "B09 THE PEEPHOLE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    839,
+    856
+   ],
+   "box": [
+    162,
+    1164,
+    918,
+    1256
+   ],
+   "checked": true
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    868,
+    959
+   ],
+   "box": [
+    284,
+    1152,
+    716,
+    1298
+   ],
+   "checked": true
+  },
+  {
+   "name": "B10 THAT'S NOT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    871,
+    871
+   ],
+   "box": [
+    241,
+    1318,
+    839,
+    1406
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 THAT'S NOT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    872,
+    872
+   ],
+   "box": [
+    194,
+    1312,
+    886,
+    1412
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 THAT'S NOT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    873,
+    873
+   ],
+   "box": [
+    150,
+    1307,
+    930,
+    1417
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 THAT'S NOT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    874,
+    883
+   ],
+   "box": [
+    166,
+    1308,
+    914,
+    1415
+   ],
+   "checked": true
+  },
+  {
+   "name": "B10 A PEEPHOLE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    884,
+    884
+   ],
+   "box": [
+    238,
+    1318,
+    842,
+    1406
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 A PEEPHOLE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    885,
+    885
+   ],
+   "box": [
+    188,
+    1313,
+    892,
+    1411
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 A PEEPHOLE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    886,
+    886
+   ],
+   "box": [
+    145,
+    1308,
+    935,
+    1416
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    887,
+    887
+   ],
+   "box": [
+    359,
+    826,
+    488,
+    903
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 A PEEPHOLE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    887,
+    911
+   ],
+   "box": [
+    162,
+    1310,
+    918,
+    1414
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    888,
+    888
+   ],
+   "box": [
+    297,
+    808,
+    488,
+    921
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    889,
+    889
+   ],
+   "box": [
+    241,
+    790,
+    488,
+    937
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    890,
+    890
+   ],
+   "box": [
+    222,
+    784,
+    488,
+    941
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    891,
+    891
+   ],
+   "box": [
+    233,
+    785,
+    488,
+    936
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    892,
+    892
+   ],
+   "box": [
+    250,
+    789,
+    488,
+    930
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    893,
+    893
+   ],
+   "box": [
+    259,
+    790,
+    488,
+    925
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    894,
+    894
+   ],
+   "box": [
+    259,
+    789,
+    488,
+    924
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    895,
+    895
+   ],
+   "box": [
+    255,
+    786,
+    488,
+    924
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    896,
+    896
+   ],
+   "box": [
+    252,
+    785,
+    488,
+    925
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    897,
+    897
+   ],
+   "box": [
+    253,
+    786,
+    489,
+    926
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    898,
+    898
+   ],
+   "box": [
+    253,
+    787,
+    489,
+    927
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    899,
+    899
+   ],
+   "box": [
+    253,
+    788,
+    489,
+    928
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    900,
+    900
+   ],
+   "box": [
+    253,
+    789,
+    489,
+    929
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    901,
+    901
+   ],
+   "box": [
+    253,
+    791,
+    489,
+    931
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    902,
+    902
+   ],
+   "box": [
+    253,
+    793,
+    489,
+    933
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    903,
+    903
+   ],
+   "box": [
+    253,
+    794,
+    489,
+    934
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    904,
+    905
+   ],
+   "box": [
+    252,
+    795,
+    488,
+    935
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    906,
+    906
+   ],
+   "box": [
+    252,
+    794,
+    488,
+    934
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    907,
+    907
+   ],
+   "box": [
+    250,
+    791,
+    486,
+    931
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    908,
+    908
+   ],
+   "box": [
+    256,
+    785,
+    492,
+    925
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    909,
+    909
+   ],
+   "box": [
+    274,
+    793,
+    510,
+    933
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    910,
+    910
+   ],
+   "box": [
+    293,
+    784,
+    529,
+    924
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    911,
+    911
+   ],
+   "box": [
+    273,
+    787,
+    509,
+    927
+   ],
+   "checked": true
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    912,
+    912
+   ],
+   "box": [
+    229,
+    800,
+    465,
+    940
+   ],
+   "checked": true
+  },
+  {
+   "name": "B10 THAT'S A FACE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    912,
+    912
+   ],
+   "box": [
+    240,
+    1325,
+    840,
+    1399
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    913,
+    913
+   ],
+   "box": [
+    195,
+    807,
+    431,
+    947
+   ],
+   "checked": true
+  },
+  {
+   "name": "B10 THAT'S A FACE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    913,
+    913
+   ],
+   "box": [
+    191,
+    1320,
+    889,
+    1404
+   ],
+   "checked": false
+  },
+  {
+   "name": "name tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    914,
+    914
+   ],
+   "box": [
+    183,
+    807,
+    419,
+    947
+   ],
+   "checked": true
+  },
+  {
+   "name": "B10 THAT'S A FACE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    914,
+    914
+   ],
+   "box": [
+    146,
+    1316,
+    934,
+    1408
+   ],
+   "checked": false
+  },
+  {
+   "name": "B10 THAT'S A FACE.",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    915,
+    937
+   ],
+   "box": [
+    163,
+    1318,
+    917,
+    1406
+   ],
+   "checked": true
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    960,
+    960
+   ],
+   "box": [
+    340,
+    1152,
+    773,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    961,
+    961
+   ],
+   "box": [
+    487,
+    1152,
+    920,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    962,
+    962
+   ],
+   "box": [
+    690,
+    1152,
+    1123,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    963,
+    963
+   ],
+   "box": [
+    913,
+    1152,
+    1346,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    964,
+    964
+   ],
+   "box": [
+    1123,
+    1152,
+    1556,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    965,
+    965
+   ],
+   "box": [
+    1284,
+    1152,
+    1716,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "rule strip 3",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    966,
+    966
+   ],
+   "box": [
+    1361,
+    1152,
+    1794,
+    1298
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 PITCH BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    975,
+    975
+   ],
+   "box": [
+    234,
+    1320,
+    846,
+    1404
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 PITCH BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    976,
+    976
+   ],
+   "box": [
+    187,
+    1314,
+    893,
+    1410
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 PITCH BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    977,
+    977
+   ],
+   "box": [
+    143,
+    1310,
+    937,
+    1414
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 PITCH BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    978,
+    993
+   ],
+   "box": [
+    160,
+    1312,
+    920,
+    1412
+   ],
+   "checked": true
+  },
+  {
+   "name": "B11 INSIDE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    994,
+    994
+   ],
+   "box": [
+    380,
+    1318,
+    700,
+    1406
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 INSIDE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    995,
+    995
+   ],
+   "box": [
+    355,
+    1312,
+    725,
+    1412
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 INSIDE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    996,
+    996
+   ],
+   "box": [
+    332,
+    1307,
+    748,
+    1417
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 INSIDE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    997,
+    1023
+   ],
+   "box": [
+    340,
+    1308,
+    740,
+    1415
+   ],
+   "checked": true
+  },
+  {
+   "name": "B11 THEN THE BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1024,
+    1024
+   ],
+   "box": [
+    238,
+    1327,
+    842,
+    1397
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 THEN THE BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1025,
+    1025
+   ],
+   "box": [
+    190,
+    1323,
+    890,
+    1401
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 THEN THE BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1026,
+    1026
+   ],
+   "box": [
+    144,
+    1320,
+    936,
+    1404
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 THEN THE BLACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1027,
+    1037
+   ],
+   "box": [
+    162,
+    1321,
+    918,
+    1403
+   ],
+   "checked": true
+  },
+  {
+   "name": "B11 BLINKS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1038,
+    1038
+   ],
+   "box": [
+    362,
+    1318,
+    718,
+    1406
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 BLINKS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1039,
+    1039
+   ],
+   "box": [
+    335,
+    1312,
+    745,
+    1412
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 BLINKS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1040,
+    1040
+   ],
+   "box": [
+    310,
+    1307,
+    770,
+    1417
+   ],
+   "checked": false
+  },
+  {
+   "name": "B11 BLINKS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1041,
+    1058
+   ],
+   "box": [
+    319,
+    1308,
+    761,
+    1415
+   ],
+   "checked": true
+  },
+  {
+   "name": "B12 IT LOOKED BACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1076,
+    1076
+   ],
+   "box": [
+    238,
+    1254,
+    842,
+    1326
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 IT LOOKED BACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1077,
+    1077
+   ],
+   "box": [
+    192,
+    1250,
+    888,
+    1330
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 IT LOOKED BACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1078,
+    1078
+   ],
+   "box": [
+    145,
+    1246,
+    935,
+    1334
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 IT LOOKED BACK",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1079,
+    1111
+   ],
+   "box": [
+    162,
+    1248,
+    918,
+    1332
+   ],
+   "checked": true
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1089,
+    1089
+   ],
+   "box": [
+    105,
+    866,
+    896,
+    1107
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1090,
+    1090
+   ],
+   "box": [
+    200,
+    927,
+    800,
+    1110
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1091,
+    1091
+   ],
+   "box": [
+    249,
+    958,
+    752,
+    1111
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1092,
+    1092
+   ],
+   "box": [
+    266,
+    968,
+    734,
+    1111
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1093,
+    1104
+   ],
+   "box": [
+    268,
+    969,
+    732,
+    1111
+   ],
+   "checked": true
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1105,
+    1105
+   ],
+   "box": [
+    281,
+    941,
+    741,
+    1079
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1106,
+    1106
+   ],
+   "box": [
+    315,
+    865,
+    763,
+    993
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1107,
+    1107
+   ],
+   "box": [
+    364,
+    754,
+    792,
+    868
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1108,
+    1108
+   ],
+   "box": [
+    420,
+    625,
+    827,
+    723
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1109,
+    1109
+   ],
+   "box": [
+    476,
+    491,
+    861,
+    575
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1110,
+    1110
+   ],
+   "box": [
+    525,
+    373,
+    891,
+    445
+   ],
+   "checked": false
+  },
+  {
+   "name": "stamp",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1111,
+    1111
+   ],
+   "box": [
+    561,
+    287,
+    912,
+    351
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1112,
+    1112
+   ],
+   "box": [
+    475,
+    260,
+    920,
+    308
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 NOW IT KNOWS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1112,
+    1112
+   ],
+   "box": [
+    237,
+    1252,
+    843,
+    1328
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1113,
+    1113
+   ],
+   "box": [
+    494,
+    262,
+    920,
+    306
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 NOW IT KNOWS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1113,
+    1113
+   ],
+   "box": [
+    188,
+    1248,
+    892,
+    1332
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1114,
+    1114
+   ],
+   "box": [
+    511,
+    262,
+    920,
+    306
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 NOW IT KNOWS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1114,
+    1114
+   ],
+   "box": [
+    144,
+    1244,
+    936,
+    1336
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1115,
+    1115
+   ],
+   "box": [
+    529,
+    264,
+    920,
+    304
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 NOW IT KNOWS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1115,
+    1130
+   ],
+   "box": [
+    161,
+    1246,
+    919,
+    1334
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1116,
+    1116
+   ],
+   "box": [
+    546,
+    264,
+    920,
+    304
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1117,
+    1117
+   ],
+   "box": [
+    564,
+    265,
+    920,
+    303
+   ],
+   "checked": false
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1118,
+    1817
+   ],
+   "box": [
+    572,
+    265,
+    920,
+    303
+   ],
+   "checked": true
+  },
+  {
+   "name": "B12 HIS FACE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1131,
+    1131
+   ],
+   "box": [
+    323,
+    1246,
+    757,
+    1334
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 HIS FACE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1132,
+    1132
+   ],
+   "box": [
+    290,
+    1240,
+    790,
+    1340
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 HIS FACE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1133,
+    1133
+   ],
+   "box": [
+    258,
+    1235,
+    822,
+    1345
+   ],
+   "checked": false
+  },
+  {
+   "name": "B12 HIS FACE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1134,
+    1151
+   ],
+   "box": [
+    269,
+    1236,
+    811,
+    1343
+   ],
+   "checked": true
+  },
+  {
+   "name": "B13 SILENCE WON'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1166,
+    1166
+   ],
+   "box": [
+    238,
+    1253,
+    842,
+    1327
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 SILENCE WON'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1167,
+    1167
+   ],
+   "box": [
+    188,
+    1248,
+    892,
+    1332
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 SILENCE WON'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1168,
+    1168
+   ],
+   "box": [
+    144,
+    1244,
+    936,
+    1336
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 SILENCE WON'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1169,
+    1187
+   ],
+   "box": [
+    160,
+    1246,
+    920,
+    1334
+   ],
+   "checked": true
+  },
+  {
+   "name": "B13 HIDE HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1188,
+    1188
+   ],
+   "box": [
+    320,
+    1246,
+    760,
+    1334
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 HIDE HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1189,
+    1189
+   ],
+   "box": [
+    286,
+    1241,
+    794,
+    1339
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 HIDE HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1190,
+    1190
+   ],
+   "box": [
+    254,
+    1236,
+    826,
+    1344
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 HIDE HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1191,
+    1215
+   ],
+   "box": [
+    266,
+    1238,
+    814,
+    1342
+   ],
+   "checked": true
+  },
+  {
+   "name": "B13 IT CAN FIND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1216,
+    1216
+   ],
+   "box": [
+    238,
+    1254,
+    842,
+    1326
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 IT CAN FIND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1217,
+    1217
+   ],
+   "box": [
+    192,
+    1250,
+    888,
+    1330
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 IT CAN FIND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1218,
+    1218
+   ],
+   "box": [
+    146,
+    1246,
+    934,
+    1334
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 IT CAN FIND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1219,
+    1239
+   ],
+   "box": [
+    164,
+    1247,
+    916,
+    1333
+   ],
+   "checked": true
+  },
+  {
+   "name": "B13 ANYWHERE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1240,
+    1240
+   ],
+   "box": [
+    254,
+    1246,
+    826,
+    1334
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 ANYWHERE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1241,
+    1241
+   ],
+   "box": [
+    208,
+    1241,
+    872,
+    1339
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 ANYWHERE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1242,
+    1242
+   ],
+   "box": [
+    166,
+    1236,
+    914,
+    1344
+   ],
+   "checked": false
+  },
+  {
+   "name": "B13 ANYWHERE",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1243,
+    1260
+   ],
+   "box": [
+    181,
+    1238,
+    899,
+    1342
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1270,
+    1271
+   ],
+   "box": [
+    84,
+    272,
+    336,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1272,
+    1272
+   ],
+   "box": [
+    84,
+    272,
+    338,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1273,
+    1273
+   ],
+   "box": [
+    84,
+    272,
+    340,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1274,
+    1274
+   ],
+   "box": [
+    84,
+    272,
+    332,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1275,
+    1275
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1276,
+    1276
+   ],
+   "box": [
+    84,
+    272,
+    323,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1277,
+    1277
+   ],
+   "box": [
+    84,
+    272,
+    319,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1278,
+    1278
+   ],
+   "box": [
+    84,
+    272,
+    333,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1279,
+    1279
+   ],
+   "box": [
+    84,
+    272,
+    330,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1280,
+    1280
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1281,
+    1281
+   ],
+   "box": [
+    84,
+    272,
+    336,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1282,
+    1282
+   ],
+   "box": [
+    84,
+    272,
+    337,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1283,
+    1284
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1285,
+    1285
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1286,
+    1286
+   ],
+   "box": [
+    84,
+    272,
+    317,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1287,
+    1287
+   ],
+   "box": [
+    84,
+    272,
+    327,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1288,
+    1289
+   ],
+   "box": [
+    84,
+    272,
+    331,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 UP ALL NIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1288,
+    1288
+   ],
+   "box": [
+    234,
+    1168,
+    846,
+    1252
+   ],
+   "checked": false
+  },
+  {
+   "name": "B14 UP ALL NIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1289,
+    1289
+   ],
+   "box": [
+    190,
+    1164,
+    890,
+    1256
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1290,
+    1290
+   ],
+   "box": [
+    84,
+    272,
+    329,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 UP ALL NIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1290,
+    1290
+   ],
+   "box": [
+    144,
+    1159,
+    936,
+    1261
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1291,
+    1291
+   ],
+   "box": [
+    84,
+    272,
+    338,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 UP ALL NIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1291,
+    1324
+   ],
+   "box": [
+    160,
+    1161,
+    920,
+    1259
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1292,
+    1292
+   ],
+   "box": [
+    84,
+    272,
+    325,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1293,
+    1293
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1294,
+    1294
+   ],
+   "box": [
+    84,
+    272,
+    336,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1295,
+    1295
+   ],
+   "box": [
+    84,
+    272,
+    333,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1296,
+    1296
+   ],
+   "box": [
+    84,
+    272,
+    336,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1297,
+    1297
+   ],
+   "box": [
+    84,
+    272,
+    311,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1298,
+    1298
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1299,
+    1299
+   ],
+   "box": [
+    84,
+    272,
+    335,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1300,
+    1300
+   ],
+   "box": [
+    84,
+    272,
+    338,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1301,
+    1301
+   ],
+   "box": [
+    84,
+    272,
+    366,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1302,
+    1302
+   ],
+   "box": [
+    84,
+    272,
+    350,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1303,
+    1303
+   ],
+   "box": [
+    84,
+    272,
+    361,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1304,
+    1304
+   ],
+   "box": [
+    84,
+    272,
+    362,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1305,
+    1305
+   ],
+   "box": [
+    84,
+    272,
+    360,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1306,
+    1306
+   ],
+   "box": [
+    84,
+    272,
+    350,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1307,
+    1307
+   ],
+   "box": [
+    84,
+    272,
+    335,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1308,
+    1308
+   ],
+   "box": [
+    84,
+    272,
+    346,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1309,
+    1309
+   ],
+   "box": [
+    84,
+    272,
+    349,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1310,
+    1310
+   ],
+   "box": [
+    84,
+    272,
+    347,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1311,
+    1311
+   ],
+   "box": [
+    84,
+    272,
+    337,
+    326
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1312,
+    1312
+   ],
+   "box": [
+    84,
+    272,
+    349,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1313,
+    1313
+   ],
+   "box": [
+    84,
+    272,
+    351,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1314,
+    1314
+   ],
+   "box": [
+    84,
+    272,
+    349,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1315,
+    1315
+   ],
+   "box": [
+    84,
+    272,
+    317,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1316,
+    1316
+   ],
+   "box": [
+    84,
+    272,
+    302,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1317,
+    1317
+   ],
+   "box": [
+    84,
+    272,
+    313,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1318,
+    1318
+   ],
+   "box": [
+    84,
+    274,
+    316,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1319,
+    1319
+   ],
+   "box": [
+    84,
+    272,
+    314,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1320,
+    1320
+   ],
+   "box": [
+    84,
+    272,
+    316,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1321,
+    1321
+   ],
+   "box": [
+    84,
+    272,
+    325,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1322,
+    1322
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1323,
+    1323
+   ],
+   "box": [
+    84,
+    272,
+    324,
+    326
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1324,
+    1324
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1325,
+    1325
+   ],
+   "box": [
+    84,
+    272,
+    302,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 WE SLEEP STRAIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1325,
+    1325
+   ],
+   "box": [
+    238,
+    1179,
+    842,
+    1241
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1326,
+    1326
+   ],
+   "box": [
+    84,
+    272,
+    324,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 WE SLEEP STRAIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1326,
+    1326
+   ],
+   "box": [
+    190,
+    1176,
+    890,
+    1244
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1327,
+    1327
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 WE SLEEP STRAIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1327,
+    1327
+   ],
+   "box": [
+    148,
+    1173,
+    932,
+    1247
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1328,
+    1328
+   ],
+   "box": [
+    84,
+    272,
+    330,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 WE SLEEP STRAIGHT",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1328,
+    1344
+   ],
+   "box": [
+    164,
+    1174,
+    916,
+    1246
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1329,
+    1329
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1330,
+    1330
+   ],
+   "box": [
+    84,
+    272,
+    330,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1331,
+    1331
+   ],
+   "box": [
+    84,
+    274,
+    316,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1332,
+    1332
+   ],
+   "box": [
+    84,
+    272,
+    328,
+    326
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1333,
+    1333
+   ],
+   "box": [
+    84,
+    272,
+    328,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1334,
+    1334
+   ],
+   "box": [
+    84,
+    272,
+    329,
+    326
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1335,
+    1335
+   ],
+   "box": [
+    84,
+    274,
+    316,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1336,
+    1336
+   ],
+   "box": [
+    84,
+    272,
+    328,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1337,
+    1337
+   ],
+   "box": [
+    84,
+    272,
+    329,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1338,
+    1338
+   ],
+   "box": [
+    84,
+    272,
+    314,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1339,
+    1339
+   ],
+   "box": [
+    84,
+    272,
+    327,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1340,
+    1340
+   ],
+   "box": [
+    84,
+    272,
+    325,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1341,
+    1341
+   ],
+   "box": [
+    84,
+    272,
+    314,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1342,
+    1342
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1343,
+    1343
+   ],
+   "box": [
+    84,
+    274,
+    313,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1344,
+    1344
+   ],
+   "box": [
+    84,
+    274,
+    328,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1345,
+    1345
+   ],
+   "box": [
+    84,
+    272,
+    328,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 TO SUNSET",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1345,
+    1345
+   ],
+   "box": [
+    264,
+    1166,
+    816,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1346,
+    1346
+   ],
+   "box": [
+    84,
+    274,
+    314,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 TO SUNSET",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1346,
+    1346
+   ],
+   "box": [
+    221,
+    1160,
+    859,
+    1260
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1347,
+    1347
+   ],
+   "box": [
+    84,
+    274,
+    328,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 TO SUNSET",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1347,
+    1347
+   ],
+   "box": [
+    181,
+    1155,
+    899,
+    1265
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1348,
+    1348
+   ],
+   "box": [
+    84,
+    274,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B14 TO SUNSET",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1348,
+    1371
+   ],
+   "box": [
+    196,
+    1156,
+    884,
+    1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1349,
+    1349
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1350,
+    1396
+   ],
+   "box": [
+    84,
+    274,
+    322,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1397,
+    1700
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1673,
+    1673
+   ],
+   "box": [
+    10,
+    766,
+    916,
+    920
+   ],
+   "checked": false
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1674,
+    1674
+   ],
+   "box": [
+    50,
+    776,
+    926,
+    926
+   ],
+   "checked": false
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1675,
+    1675
+   ],
+   "box": [
+    68,
+    782,
+    913,
+    927
+   ],
+   "checked": false
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1676,
+    1676
+   ],
+   "box": [
+    111,
+    774,
+    925,
+    915
+   ],
+   "checked": true
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1677,
+    1677
+   ],
+   "box": [
+    103,
+    783,
+    917,
+    924
+   ],
+   "checked": true
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1678,
+    1678
+   ],
+   "box": [
+    107,
+    780,
+    921,
+    921
+   ],
+   "checked": true
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1679,
+    1679
+   ],
+   "box": [
+    106,
+    778,
+    920,
+    919
+   ],
+   "checked": true
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1680,
+    1680
+   ],
+   "box": [
+    106,
+    781,
+    920,
+    922
+   ],
+   "checked": true
+  },
+  {
+   "name": "black CREEEAK.",
+   "kind": "sound",
+   "group": null,
+   "frames": [
+    1681,
+    1687
+   ],
+   "box": [
+    106,
+    780,
+    920,
+    920
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1701,
+    1701
+   ],
+   "box": [
+    84,
+    285,
+    326,
+    315
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1702,
+    1703
+   ],
+   "box": [
+    84,
+    296,
+    326,
+    304
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1704,
+    1704
+   ],
+   "box": [
+    84,
+    285,
+    326,
+    315
+   ],
+   "checked": false
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1705,
+    2234
+   ],
+   "box": [
+    84,
+    272,
+    326,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "B16 IN ONE SECOND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1721,
+    1721
+   ],
+   "box": [
+    238,
+    1172,
+    842,
+    1248
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 IN ONE SECOND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1722,
+    1722
+   ],
+   "box": [
+    190,
+    1168,
+    890,
+    1252
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 IN ONE SECOND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1723,
+    1723
+   ],
+   "box": [
+    147,
+    1164,
+    933,
+    1256
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 IN ONE SECOND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1724,
+    1738
+   ],
+   "box": [
+    163,
+    1166,
+    917,
+    1254
+   ],
+   "checked": true
+  },
+  {
+   "name": "B16 OF DARK,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1739,
+    1739
+   ],
+   "box": [
+    310,
+    1166,
+    770,
+    1272
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 OF DARK,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1740,
+    1740
+   ],
+   "box": [
+    274,
+    1160,
+    806,
+    1281
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 OF DARK,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1741,
+    1741
+   ],
+   "box": [
+    241,
+    1155,
+    839,
+    1289
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 OF DARK,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1742,
+    1753
+   ],
+   "box": [
+    252,
+    1156,
+    828,
+    1286
+   ],
+   "checked": true
+  },
+  {
+   "name": "B16 IT SWITCHED DOORS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1754,
+    1754
+   ],
+   "box": [
+    238,
+    1179,
+    842,
+    1241
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 IT SWITCHED DOORS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1755,
+    1755
+   ],
+   "box": [
+    192,
+    1176,
+    888,
+    1244
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 IT SWITCHED DOORS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1756,
+    1756
+   ],
+   "box": [
+    149,
+    1173,
+    931,
+    1247
+   ],
+   "checked": false
+  },
+  {
+   "name": "B16 IT SWITCHED DOORS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1757,
+    1787
+   ],
+   "box": [
+    165,
+    1174,
+    915,
+    1246
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 HE DIDN'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1847,
+    1847
+   ],
+   "box": [
+    294,
+    1166,
+    786,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HE DIDN'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1848,
+    1848
+   ],
+   "box": [
+    256,
+    1161,
+    824,
+    1259
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HE DIDN'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1849,
+    1849
+   ],
+   "box": [
+    220,
+    1156,
+    860,
+    1264
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HE DIDN'T",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1850,
+    1856
+   ],
+   "box": [
+    232,
+    1158,
+    848,
+    1262
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 SAY A WORD",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1857,
+    1857
+   ],
+   "box": [
+    236,
+    1166,
+    844,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 SAY A WORD",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1858,
+    1858
+   ],
+   "box": [
+    186,
+    1161,
+    894,
+    1259
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 SAY A WORD",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1859,
+    1859
+   ],
+   "box": [
+    144,
+    1156,
+    936,
+    1264
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 SAY A WORD",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1860,
+    1893
+   ],
+   "box": [
+    160,
+    1158,
+    920,
+    1262
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 IT FOUND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1894,
+    1894
+   ],
+   "box": [
+    236,
+    1168,
+    844,
+    1252
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 IT FOUND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1895,
+    1895
+   ],
+   "box": [
+    190,
+    1164,
+    890,
+    1256
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 IT FOUND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1896,
+    1896
+   ],
+   "box": [
+    146,
+    1159,
+    934,
+    1261
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 IT FOUND HIM",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1897,
+    1910
+   ],
+   "box": [
+    162,
+    1161,
+    918,
+    1259
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 ANYWAY",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1911,
+    1911
+   ],
+   "box": [
+    310,
+    1166,
+    770,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 ANYWAY",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1912,
+    1912
+   ],
+   "box": [
+    274,
+    1161,
+    806,
+    1259
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 ANYWAY",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1913,
+    1913
+   ],
+   "box": [
+    240,
+    1156,
+    840,
+    1264
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 ANYWAY",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1914,
+    1938
+   ],
+   "box": [
+    252,
+    1158,
+    828,
+    1262
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 IF HE TURNS,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1939,
+    1939
+   ],
+   "box": [
+    236,
+    1166,
+    844,
+    1272
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 IF HE TURNS,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1940,
+    1940
+   ],
+   "box": [
+    187,
+    1161,
+    893,
+    1280
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 IF HE TURNS,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1941,
+    1941
+   ],
+   "box": [
+    144,
+    1156,
+    936,
+    1288
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 IF HE TURNS,",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1942,
+    1958
+   ],
+   "box": [
+    161,
+    1158,
+    919,
+    1285
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 HIS SHADOW",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1959,
+    1959
+   ],
+   "box": [
+    237,
+    1167,
+    843,
+    1253
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HIS SHADOW",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1960,
+    1960
+   ],
+   "box": [
+    186,
+    1162,
+    894,
+    1258
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HIS SHADOW",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1961,
+    1961
+   ],
+   "box": [
+    144,
+    1156,
+    936,
+    1263
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HIS SHADOW",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1962,
+    1973
+   ],
+   "box": [
+    160,
+    1158,
+    920,
+    1262
+   ],
+   "checked": true
+  },
+  {
+   "name": "B17 HITS ITS HAND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1974,
+    1974
+   ],
+   "box": [
+    236,
+    1170,
+    844,
+    1250
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HITS ITS HAND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1975,
+    1975
+   ],
+   "box": [
+    187,
+    1166,
+    893,
+    1254
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HITS ITS HAND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1976,
+    1976
+   ],
+   "box": [
+    145,
+    1162,
+    935,
+    1258
+   ],
+   "checked": false
+  },
+  {
+   "name": "B17 HITS ITS HAND",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    1977,
+    2002
+   ],
+   "box": [
+    160,
+    1164,
+    920,
+    1256
+   ],
+   "checked": true
+  },
+  {
+   "name": "B18 \u201cBRODY.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2016,
+    2016
+   ],
+   "box": [
+    308,
+    1318,
+    772,
+    1406
+   ],
+   "checked": false
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2016,
+    2016
+   ],
+   "box": [
+    418,
+    1241,
+    662,
+    1290
+   ],
+   "checked": false
+  },
+  {
+   "name": "B18 \u201cBRODY.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2017,
+    2017
+   ],
+   "box": [
+    272,
+    1312,
+    808,
+    1412
+   ],
+   "checked": false
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2017,
+    2017
+   ],
+   "box": [
+    400,
+    1236,
+    680,
+    1290
+   ],
+   "checked": false
+  },
+  {
+   "name": "B18 \u201cBRODY.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2018,
+    2018
+   ],
+   "box": [
+    238,
+    1307,
+    842,
+    1417
+   ],
+   "checked": false
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2018,
+    2018
+   ],
+   "box": [
+    382,
+    1230,
+    698,
+    1290
+   ],
+   "checked": false
+  },
+  {
+   "name": "B18 \u201cBRODY.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2019,
+    2044
+   ],
+   "box": [
+    250,
+    1308,
+    830,
+    1415
+   ],
+   "checked": true
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2019,
+    2044
+   ],
+   "box": [
+    388,
+    1232,
+    692,
+    1290
+   ],
+   "checked": true
+  },
+  {
+   "name": "B18 \u201cDON'T TURN AROUND.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2045,
+    2045
+   ],
+   "box": [
+    236,
+    1335,
+    844,
+    1389
+   ],
+   "checked": false
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2045,
+    2045
+   ],
+   "box": [
+    418,
+    1262,
+    662,
+    1312
+   ],
+   "checked": false
+  },
+  {
+   "name": "B18 \u201cDON'T TURN AROUND.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2046,
+    2046
+   ],
+   "box": [
+    193,
+    1332,
+    887,
+    1392
+   ],
+   "checked": false
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2046,
+    2046
+   ],
+   "box": [
+    400,
+    1258,
+    680,
+    1312
+   ],
+   "checked": false
+  },
+  {
+   "name": "B18 \u201cDON'T TURN AROUND.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2047,
+    2047
+   ],
+   "box": [
+    150,
+    1329,
+    930,
+    1395
+   ],
+   "checked": false
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2047,
+    2047
+   ],
+   "box": [
+    382,
+    1252,
+    698,
+    1312
+   ],
+   "checked": false
+  },
+  {
+   "name": "B18 \u201cDON'T TURN AROUND.\u201d",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2048,
+    2079
+   ],
+   "box": [
+    162,
+    1330,
+    918,
+    1394
+   ],
+   "checked": true
+  },
+  {
+   "name": "out-loud tag",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2048,
+    2079
+   ],
+   "box": [
+    388,
+    1254,
+    692,
+    1312
+   ],
+   "checked": true
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2087,
+    2087
+   ],
+   "box": [
+    816,
+    384,
+    920,
+    488
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2087,
+    2087
+   ],
+   "box": [
+    272,
+    841,
+    728,
+    1149
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2087,
+    2087
+   ],
+   "box": [
+    474,
+    854,
+    526,
+    906
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2087,
+    2087
+   ],
+   "box": [
+    284,
+    935,
+    716,
+    1030
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2087,
+    2087
+   ],
+   "box": [
+    278,
+    1043,
+    722,
+    1136
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2088,
+    2088
+   ],
+   "box": [
+    815,
+    362,
+    919,
+    466
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2088,
+    2088
+   ],
+   "box": [
+    171,
+    773,
+    829,
+    1217
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2088,
+    2088
+   ],
+   "box": [
+    462,
+    790,
+    538,
+    866
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2088,
+    2088
+   ],
+   "box": [
+    191,
+    914,
+    809,
+    1041
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2088,
+    2088
+   ],
+   "box": [
+    184,
+    1070,
+    816,
+    1194
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2089,
+    2089
+   ],
+   "box": [
+    815,
+    347,
+    919,
+    451
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2089,
+    2089
+   ],
+   "box": [
+    73,
+    707,
+    927,
+    1283
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2089,
+    2089
+   ],
+   "box": [
+    451,
+    730,
+    549,
+    828
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2089,
+    2089
+   ],
+   "box": [
+    104,
+    894,
+    896,
+    1051
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2089,
+    2089
+   ],
+   "box": [
+    96,
+    1095,
+    904,
+    1249
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2090,
+    2090
+   ],
+   "box": [
+    814,
+    336,
+    918,
+    440
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2090,
+    2090
+   ],
+   "box": [
+    33,
+    680,
+    967,
+    1310
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2090,
+    2090
+   ],
+   "box": [
+    446,
+    705,
+    554,
+    813
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2090,
+    2090
+   ],
+   "box": [
+    68,
+    885,
+    932,
+    1055
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2090,
+    2090
+   ],
+   "box": [
+    60,
+    1106,
+    940,
+    1272
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2091,
+    2091
+   ],
+   "box": [
+    814,
+    330,
+    918,
+    434
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2091,
+    2091
+   ],
+   "box": [
+    43,
+    687,
+    957,
+    1303
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2091,
+    2091
+   ],
+   "box": [
+    448,
+    711,
+    552,
+    816
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2091,
+    2091
+   ],
+   "box": [
+    77,
+    887,
+    923,
+    1054
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2091,
+    2091
+   ],
+   "box": [
+    68,
+    1103,
+    932,
+    1266
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2092,
+    2092
+   ],
+   "box": [
+    814,
+    327,
+    918,
+    431
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2092,
+    2092
+   ],
+   "box": [
+    72,
+    706,
+    928,
+    1284
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2092,
+    2092
+   ],
+   "box": [
+    450,
+    729,
+    550,
+    828
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2092,
+    2092
+   ],
+   "box": [
+    102,
+    893,
+    898,
+    1051
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2092,
+    2092
+   ],
+   "box": [
+    95,
+    1096,
+    905,
+    1250
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2093,
+    2093
+   ],
+   "box": [
+    814,
+    326,
+    918,
+    430
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2093,
+    2093
+   ],
+   "box": [
+    93,
+    720,
+    907,
+    1270
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2093,
+    2093
+   ],
+   "box": [
+    453,
+    742,
+    547,
+    836
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2093,
+    2093
+   ],
+   "box": [
+    122,
+    898,
+    878,
+    1048
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2093,
+    2093
+   ],
+   "box": [
+    114,
+    1090,
+    886,
+    1238
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2094,
+    2094
+   ],
+   "box": [
+    814,
+    325,
+    918,
+    429
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2094,
+    2094
+   ],
+   "box": [
+    99,
+    724,
+    901,
+    1266
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2094,
+    2094
+   ],
+   "box": [
+    454,
+    746,
+    546,
+    838
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2094,
+    2094
+   ],
+   "box": [
+    126,
+    899,
+    874,
+    1048
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2094,
+    2094
+   ],
+   "box": [
+    118,
+    1088,
+    882,
+    1234
+   ],
+   "checked": false
+  },
+  {
+   "name": "freeze circle",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    2095,
+    2234
+   ],
+   "box": [
+    814,
+    325,
+    918,
+    429
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2095,
+    2095
+   ],
+   "box": [
+    94,
+    721,
+    906,
+    1269
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2095,
+    2095
+   ],
+   "box": [
+    454,
+    743,
+    546,
+    836
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2095,
+    2095
+   ],
+   "box": [
+    122,
+    898,
+    878,
+    1048
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2095,
+    2095
+   ],
+   "box": [
+    114,
+    1089,
+    886,
+    1237
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2096,
+    2096
+   ],
+   "box": [
+    86,
+    716,
+    914,
+    1274
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2096,
+    2096
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2096,
+    2096
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2096,
+    2096
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2097,
+    2097
+   ],
+   "box": [
+    84,
+    715,
+    916,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2097,
+    2097
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2097,
+    2098
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2097,
+    2098
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2098,
+    2098
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2098,
+    2098
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2099,
+    2099
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2099,
+    2099
+   ],
+   "box": [
+    451,
+    735,
+    549,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2099,
+    2101
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2099,
+    2101
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2100,
+    2100
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2100,
+    2100
+   ],
+   "box": [
+    450,
+    733,
+    550,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2101,
+    2104
+   ],
+   "box": [
+    80,
+    712,
+    920,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2101,
+    2101
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2102,
+    2102
+   ],
+   "box": [
+    446,
+    729,
+    554,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2102,
+    2103
+   ],
+   "box": [
+    108,
+    895,
+    892,
+    1051
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2102,
+    2103
+   ],
+   "box": [
+    101,
+    1093,
+    899,
+    1245
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2103,
+    2103
+   ],
+   "box": [
+    446,
+    728,
+    554,
+    836
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 HIT 1K LIKES",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2103,
+    2103
+   ],
+   "box": [
+    200,
+    1300,
+    800,
+    1388
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2104,
+    2104
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2104,
+    2106
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2104,
+    2106
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 HIT 1K LIKES",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2104,
+    2104
+   ],
+   "box": [
+    153,
+    1294,
+    847,
+    1394
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2105,
+    2105
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2105,
+    2105
+   ],
+   "box": [
+    450,
+    732,
+    550,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 HIT 1K LIKES",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2105,
+    2105
+   ],
+   "box": [
+    108,
+    1289,
+    892,
+    1399
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2106,
+    2106
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2106,
+    2106
+   ],
+   "box": [
+    451,
+    734,
+    549,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 HIT 1K LIKES",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2106,
+    2135
+   ],
+   "box": [
+    124,
+    1290,
+    876,
+    1397
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2107,
+    2107
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2107,
+    2107
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2107,
+    2108
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2107,
+    2108
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2108,
+    2108
+   ],
+   "box": [
+    84,
+    714,
+    916,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2108,
+    2108
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2109,
+    2109
+   ],
+   "box": [
+    86,
+    715,
+    914,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2109,
+    2110
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2109,
+    2110
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2109,
+    2109
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2110,
+    2110
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2110,
+    2110
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2111,
+    2111
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2111,
+    2112
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2111,
+    2113
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2111,
+    2113
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2112,
+    2112
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2113,
+    2116
+   ],
+   "box": [
+    90,
+    718,
+    910,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2113,
+    2114
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2114,
+    2115
+   ],
+   "box": [
+    120,
+    897,
+    880,
+    1049
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2114,
+    2115
+   ],
+   "box": [
+    112,
+    1091,
+    888,
+    1239
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2115,
+    2115
+   ],
+   "box": [
+    453,
+    741,
+    547,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2116,
+    2116
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2116,
+    2118
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2116,
+    2118
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2117,
+    2117
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2117,
+    2117
+   ],
+   "box": [
+    452,
+    740,
+    548,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2118,
+    2118
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2118,
+    2119
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2119,
+    2119
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2119,
+    2120
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2119,
+    2119
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2120,
+    2120
+   ],
+   "box": [
+    86,
+    716,
+    914,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2120,
+    2120
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2120,
+    2120
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2121,
+    2121
+   ],
+   "box": [
+    84,
+    715,
+    916,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2121,
+    2121
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2121,
+    2122
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2121,
+    2122
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2122,
+    2122
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2122,
+    2122
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2123,
+    2123
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2123,
+    2123
+   ],
+   "box": [
+    451,
+    735,
+    549,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2123,
+    2125
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2123,
+    2125
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2124,
+    2124
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2124,
+    2124
+   ],
+   "box": [
+    450,
+    733,
+    550,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2125,
+    2128
+   ],
+   "box": [
+    80,
+    712,
+    920,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2125,
+    2125
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2126,
+    2126
+   ],
+   "box": [
+    446,
+    729,
+    554,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2126,
+    2127
+   ],
+   "box": [
+    108,
+    895,
+    892,
+    1051
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2126,
+    2127
+   ],
+   "box": [
+    101,
+    1093,
+    899,
+    1245
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2127,
+    2127
+   ],
+   "box": [
+    446,
+    728,
+    554,
+    836
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2128,
+    2128
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2128,
+    2130
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2128,
+    2130
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2129,
+    2129
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2129,
+    2129
+   ],
+   "box": [
+    450,
+    732,
+    550,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2130,
+    2130
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2130,
+    2130
+   ],
+   "box": [
+    451,
+    734,
+    549,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2131,
+    2131
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2131,
+    2131
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2131,
+    2132
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2131,
+    2132
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2132,
+    2132
+   ],
+   "box": [
+    84,
+    714,
+    916,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2132,
+    2132
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2133,
+    2133
+   ],
+   "box": [
+    86,
+    715,
+    914,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2133,
+    2134
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2133,
+    2134
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2133,
+    2133
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2134,
+    2134
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2134,
+    2134
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2135,
+    2135
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2135,
+    2136
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2135,
+    2137
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2135,
+    2137
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2136,
+    2136
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 FOR PART 4",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2136,
+    2136
+   ],
+   "box": [
+    218,
+    1300,
+    782,
+    1388
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2137,
+    2140
+   ],
+   "box": [
+    90,
+    718,
+    910,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2137,
+    2138
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 FOR PART 4",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2137,
+    2137
+   ],
+   "box": [
+    174,
+    1294,
+    826,
+    1394
+   ],
+   "checked": false
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2138,
+    2139
+   ],
+   "box": [
+    120,
+    897,
+    880,
+    1049
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2138,
+    2139
+   ],
+   "box": [
+    112,
+    1091,
+    888,
+    1239
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 FOR PART 4",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2138,
+    2138
+   ],
+   "box": [
+    132,
+    1289,
+    868,
+    1399
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2139,
+    2139
+   ],
+   "box": [
+    453,
+    741,
+    547,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 FOR PART 4",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2139,
+    2171
+   ],
+   "box": [
+    147,
+    1290,
+    853,
+    1397
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2140,
+    2140
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2140,
+    2142
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2140,
+    2142
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2141,
+    2141
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2141,
+    2141
+   ],
+   "box": [
+    452,
+    740,
+    548,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2142,
+    2142
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2142,
+    2143
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2143,
+    2143
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2143,
+    2144
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2143,
+    2143
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2144,
+    2144
+   ],
+   "box": [
+    86,
+    716,
+    914,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2144,
+    2144
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2144,
+    2144
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2145,
+    2145
+   ],
+   "box": [
+    84,
+    715,
+    916,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2145,
+    2145
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2145,
+    2146
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2145,
+    2146
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2146,
+    2146
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2146,
+    2146
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2147,
+    2147
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2147,
+    2147
+   ],
+   "box": [
+    451,
+    735,
+    549,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2147,
+    2149
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2147,
+    2149
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2148,
+    2148
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2148,
+    2148
+   ],
+   "box": [
+    450,
+    733,
+    550,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2149,
+    2152
+   ],
+   "box": [
+    80,
+    712,
+    920,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2149,
+    2149
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2150,
+    2150
+   ],
+   "box": [
+    446,
+    729,
+    554,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2150,
+    2151
+   ],
+   "box": [
+    108,
+    895,
+    892,
+    1051
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2150,
+    2151
+   ],
+   "box": [
+    101,
+    1093,
+    899,
+    1245
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2151,
+    2151
+   ],
+   "box": [
+    446,
+    728,
+    554,
+    836
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2152,
+    2152
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2152,
+    2154
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2152,
+    2154
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2153,
+    2153
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2153,
+    2153
+   ],
+   "box": [
+    450,
+    732,
+    550,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2154,
+    2154
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2154,
+    2154
+   ],
+   "box": [
+    451,
+    734,
+    549,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2155,
+    2155
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2155,
+    2155
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2155,
+    2156
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2155,
+    2156
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2156,
+    2156
+   ],
+   "box": [
+    84,
+    714,
+    916,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2156,
+    2156
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2157,
+    2157
+   ],
+   "box": [
+    86,
+    715,
+    914,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2157,
+    2158
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2157,
+    2158
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2157,
+    2157
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2158,
+    2158
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2158,
+    2158
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2159,
+    2159
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2159,
+    2160
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2159,
+    2161
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2159,
+    2161
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2160,
+    2160
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2161,
+    2164
+   ],
+   "box": [
+    90,
+    718,
+    910,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2161,
+    2162
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2162,
+    2163
+   ],
+   "box": [
+    120,
+    897,
+    880,
+    1049
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2162,
+    2163
+   ],
+   "box": [
+    112,
+    1091,
+    888,
+    1239
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2163,
+    2163
+   ],
+   "box": [
+    453,
+    741,
+    547,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2164,
+    2164
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2164,
+    2166
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2164,
+    2166
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2165,
+    2165
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2165,
+    2165
+   ],
+   "box": [
+    452,
+    740,
+    548,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2166,
+    2166
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2166,
+    2167
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2167,
+    2167
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2167,
+    2168
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2167,
+    2167
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2168,
+    2168
+   ],
+   "box": [
+    86,
+    716,
+    914,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2168,
+    2168
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2168,
+    2168
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2169,
+    2169
+   ],
+   "box": [
+    84,
+    715,
+    916,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2169,
+    2169
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2169,
+    2170
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2169,
+    2170
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2170,
+    2170
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2170,
+    2170
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2171,
+    2171
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2171,
+    2171
+   ],
+   "box": [
+    451,
+    735,
+    549,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2171,
+    2173
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2171,
+    2173
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2172,
+    2172
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2172,
+    2172
+   ],
+   "box": [
+    450,
+    733,
+    550,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 BEFORE BRODY TURNS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2172,
+    2172
+   ],
+   "box": [
+    198,
+    1314,
+    802,
+    1374
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2173,
+    2176
+   ],
+   "box": [
+    80,
+    712,
+    920,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2173,
+    2173
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 BEFORE BRODY TURNS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2173,
+    2173
+   ],
+   "box": [
+    152,
+    1312,
+    848,
+    1376
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2174,
+    2174
+   ],
+   "box": [
+    446,
+    729,
+    554,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2174,
+    2175
+   ],
+   "box": [
+    108,
+    895,
+    892,
+    1051
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2174,
+    2175
+   ],
+   "box": [
+    101,
+    1093,
+    899,
+    1245
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 BEFORE BRODY TURNS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2174,
+    2174
+   ],
+   "box": [
+    106,
+    1308,
+    894,
+    1380
+   ],
+   "checked": false
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2175,
+    2175
+   ],
+   "box": [
+    446,
+    728,
+    554,
+    836
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 BEFORE BRODY TURNS",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2175,
+    2201
+   ],
+   "box": [
+    124,
+    1310,
+    876,
+    1378
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2176,
+    2176
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2176,
+    2178
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2176,
+    2178
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2177,
+    2177
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2177,
+    2177
+   ],
+   "box": [
+    450,
+    732,
+    550,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2178,
+    2178
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2178,
+    2178
+   ],
+   "box": [
+    451,
+    734,
+    549,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2179,
+    2179
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2179,
+    2179
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2179,
+    2180
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2179,
+    2180
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2180,
+    2180
+   ],
+   "box": [
+    84,
+    714,
+    916,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2180,
+    2180
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2181,
+    2181
+   ],
+   "box": [
+    86,
+    715,
+    914,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2181,
+    2182
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2181,
+    2182
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2181,
+    2181
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2182,
+    2182
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2182,
+    2182
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2183,
+    2183
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2183,
+    2184
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2183,
+    2185
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2183,
+    2185
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2184,
+    2184
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2185,
+    2188
+   ],
+   "box": [
+    90,
+    718,
+    910,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2185,
+    2186
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2186,
+    2187
+   ],
+   "box": [
+    120,
+    897,
+    880,
+    1049
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2186,
+    2187
+   ],
+   "box": [
+    112,
+    1091,
+    888,
+    1239
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2187,
+    2187
+   ],
+   "box": [
+    453,
+    741,
+    547,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2188,
+    2188
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2188,
+    2190
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2188,
+    2190
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2189,
+    2189
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2189,
+    2189
+   ],
+   "box": [
+    452,
+    740,
+    548,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2190,
+    2190
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2190,
+    2191
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2191,
+    2191
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2191,
+    2192
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2191,
+    2191
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2192,
+    2192
+   ],
+   "box": [
+    86,
+    716,
+    914,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2192,
+    2192
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2192,
+    2192
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2193,
+    2193
+   ],
+   "box": [
+    84,
+    715,
+    916,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2193,
+    2193
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2193,
+    2194
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2193,
+    2194
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2194,
+    2194
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2194,
+    2194
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2195,
+    2195
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2195,
+    2195
+   ],
+   "box": [
+    451,
+    735,
+    549,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2195,
+    2197
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2195,
+    2197
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2196,
+    2196
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2196,
+    2196
+   ],
+   "box": [
+    450,
+    733,
+    550,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2197,
+    2200
+   ],
+   "box": [
+    80,
+    712,
+    920,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2197,
+    2197
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2198,
+    2198
+   ],
+   "box": [
+    446,
+    729,
+    554,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2198,
+    2199
+   ],
+   "box": [
+    108,
+    895,
+    892,
+    1051
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2198,
+    2199
+   ],
+   "box": [
+    101,
+    1093,
+    899,
+    1245
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2199,
+    2199
+   ],
+   "box": [
+    446,
+    728,
+    554,
+    836
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2200,
+    2200
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2200,
+    2202
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2200,
+    2202
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2201,
+    2201
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2201,
+    2201
+   ],
+   "box": [
+    450,
+    732,
+    550,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2202,
+    2202
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2202,
+    2202
+   ],
+   "box": [
+    451,
+    734,
+    549,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 TO HIS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2202,
+    2202
+   ],
+   "box": [
+    197,
+    1300,
+    803,
+    1388
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2203,
+    2203
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2203,
+    2203
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2203,
+    2204
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2203,
+    2204
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 TO HIS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2203,
+    2203
+   ],
+   "box": [
+    148,
+    1295,
+    852,
+    1393
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2204,
+    2204
+   ],
+   "box": [
+    84,
+    714,
+    916,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2204,
+    2204
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 TO HIS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2204,
+    2204
+   ],
+   "box": [
+    105,
+    1290,
+    895,
+    1398
+   ],
+   "checked": false
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2205,
+    2205
+   ],
+   "box": [
+    86,
+    715,
+    914,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2205,
+    2206
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2205,
+    2206
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2205,
+    2205
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "B19 TO HIS DOOR",
+   "kind": "caption",
+   "group": null,
+   "frames": [
+    2205,
+    2226
+   ],
+   "box": [
+    122,
+    1292,
+    878,
+    1396
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2206,
+    2206
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2206,
+    2206
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2207,
+    2207
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2207,
+    2208
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2207,
+    2209
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2207,
+    2209
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2208,
+    2208
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2209,
+    2212
+   ],
+   "box": [
+    90,
+    718,
+    910,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2209,
+    2210
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2210,
+    2211
+   ],
+   "box": [
+    120,
+    897,
+    880,
+    1049
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2210,
+    2211
+   ],
+   "box": [
+    112,
+    1091,
+    888,
+    1239
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2211,
+    2211
+   ],
+   "box": [
+    453,
+    741,
+    547,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2212,
+    2212
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2212,
+    2214
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2212,
+    2214
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2213,
+    2213
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2213,
+    2213
+   ],
+   "box": [
+    452,
+    740,
+    548,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2214,
+    2214
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2214,
+    2215
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2215,
+    2215
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2215,
+    2216
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2215,
+    2215
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2216,
+    2216
+   ],
+   "box": [
+    86,
+    716,
+    914,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2216,
+    2216
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2216,
+    2216
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2217,
+    2217
+   ],
+   "box": [
+    84,
+    715,
+    916,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2217,
+    2217
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2217,
+    2218
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2217,
+    2218
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2218,
+    2218
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2218,
+    2218
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2219,
+    2219
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2219,
+    2219
+   ],
+   "box": [
+    451,
+    735,
+    549,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2219,
+    2221
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2219,
+    2221
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2220,
+    2220
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2220,
+    2220
+   ],
+   "box": [
+    450,
+    733,
+    550,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2221,
+    2224
+   ],
+   "box": [
+    80,
+    712,
+    920,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2221,
+    2221
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2222,
+    2222
+   ],
+   "box": [
+    446,
+    729,
+    554,
+    837
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2222,
+    2223
+   ],
+   "box": [
+    108,
+    895,
+    892,
+    1051
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2222,
+    2223
+   ],
+   "box": [
+    101,
+    1093,
+    899,
+    1245
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2223,
+    2223
+   ],
+   "box": [
+    446,
+    728,
+    554,
+    836
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2224,
+    2224
+   ],
+   "box": [
+    448,
+    730,
+    552,
+    835
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2224,
+    2226
+   ],
+   "box": [
+    111,
+    895,
+    889,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2224,
+    2226
+   ],
+   "box": [
+    104,
+    1093,
+    896,
+    1244
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2225,
+    2225
+   ],
+   "box": [
+    81,
+    712,
+    919,
+    1278
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2225,
+    2225
+   ],
+   "box": [
+    450,
+    732,
+    550,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2226,
+    2226
+   ],
+   "box": [
+    82,
+    713,
+    918,
+    1277
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2226,
+    2226
+   ],
+   "box": [
+    451,
+    734,
+    549,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2227,
+    2227
+   ],
+   "box": [
+    83,
+    714,
+    917,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2227,
+    2227
+   ],
+   "box": [
+    452,
+    736,
+    548,
+    832
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2227,
+    2228
+   ],
+   "box": [
+    114,
+    896,
+    886,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2227,
+    2228
+   ],
+   "box": [
+    106,
+    1092,
+    894,
+    1243
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2228,
+    2228
+   ],
+   "box": [
+    84,
+    714,
+    916,
+    1276
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2228,
+    2228
+   ],
+   "box": [
+    452,
+    737,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2229,
+    2229
+   ],
+   "box": [
+    86,
+    715,
+    914,
+    1275
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2229,
+    2230
+   ],
+   "box": [
+    452,
+    738,
+    548,
+    833
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2229,
+    2230
+   ],
+   "box": [
+    115,
+    896,
+    885,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2229,
+    2229
+   ],
+   "box": [
+    108,
+    1092,
+    892,
+    1242
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2230,
+    2230
+   ],
+   "box": [
+    87,
+    716,
+    913,
+    1274
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2230,
+    2230
+   ],
+   "box": [
+    108,
+    1091,
+    892,
+    1241
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2231,
+    2231
+   ],
+   "box": [
+    88,
+    717,
+    912,
+    1273
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2231,
+    2232
+   ],
+   "box": [
+    452,
+    739,
+    548,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2231,
+    2233
+   ],
+   "box": [
+    118,
+    897,
+    882,
+    1050
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2231,
+    2233
+   ],
+   "box": [
+    110,
+    1091,
+    890,
+    1240
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2232,
+    2232
+   ],
+   "box": [
+    89,
+    718,
+    911,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "end card",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2233,
+    2234
+   ],
+   "box": [
+    90,
+    718,
+    910,
+    1272
+   ],
+   "checked": true
+  },
+  {
+   "name": "heart",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2233,
+    2234
+   ],
+   "box": [
+    453,
+    740,
+    547,
+    834
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 1",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2234,
+    2234
+   ],
+   "box": [
+    120,
+    897,
+    880,
+    1049
+   ],
+   "checked": true
+  },
+  {
+   "name": "CTA 2",
+   "kind": "endcard",
+   "group": "endcard",
+   "frames": [
+    2234,
+    2234
+   ],
+   "box": [
+    112,
+    1091,
+    888,
+    1239
+   ],
+   "checked": true
+  }
+ ],
+ "texts": [
+  {
+   "element": "clock",
+   "text": "5:59 AM",
+   "frames": [
+    0,
+    600
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "MILO?",
+   "frames": [
+    29,
+    47
+   ]
+  },
+  {
+   "element": "label",
+   "text": "DON'T OPEN THE DOOR - PART 3",
+   "frames": [
+    58,
+    1817
+   ]
+  },
+  {
+   "element": "tally",
+   "text": "RULES BROKEN: 2",
+   "frames": [
+    58,
+    1111
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "THAT'S NOT ME",
+   "frames": [
+    61,
+    100
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT'S BEEN USING",
+   "frames": [
+    101,
+    122
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "MY VOICE",
+   "frames": [
+    123,
+    148
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "BRO.",
+   "frames": [
+    164,
+    189
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "YOU GOT TALL.",
+   "frames": [
+    190,
+    215
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT TAKES WHOEVER",
+   "frames": [
+    232,
+    254
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "OPENS ITS DOOR",
+   "frames": [
+    255,
+    288
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "SUNRISE IS",
+   "frames": [
+    315,
+    335
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "AT SIX",
+   "frames": [
+    336,
+    365
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "THE BLINDS",
+   "frames": [
+    366,
+    379
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "ARE SHUT",
+   "frames": [
+    380,
+    400
+   ]
+  },
+  {
+   "element": "sound",
+   "text": "RRRIP.",
+   "frames": [
+    554,
+    568
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:00 AM",
+   "frames": [
+    601,
+    1269
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT CAN'T MOVE",
+   "frames": [
+    640,
+    658
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IN THE LIGHT",
+   "frames": [
+    659,
+    680
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "BRO.",
+   "frames": [
+    710,
+    735
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "YOUR JACKET'S",
+   "frames": [
+    736,
+    750
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "TOO SMALL.",
+   "frames": [
+    751,
+    772
+   ]
+  },
+  {
+   "element": "rule strip 3",
+   "text": "3. NEVER LOOK THROUGH THE PEEPHOLE. IT LOOKS BACK.",
+   "frames": [
+    786,
+    966
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "RULE 3:",
+   "frames": [
+    795,
+    812
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "NEVER LOOK THROUGH",
+   "frames": [
+    813,
+    835
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "THE PEEPHOLE",
+   "frames": [
+    836,
+    856
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "THAT'S NOT",
+   "frames": [
+    871,
+    883
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "A PEEPHOLE.",
+   "frames": [
+    884,
+    911
+   ]
+  },
+  {
+   "element": "name tag",
+   "text": "BRODY - SURVIVAL SKILLS: STILL 0",
+   "frames": [
+    887,
+    914
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "THAT'S A FACE.",
+   "frames": [
+    912,
+    937
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "PITCH BLACK",
+   "frames": [
+    975,
+    993
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "INSIDE",
+   "frames": [
+    994,
+    1023
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "THEN THE BLACK",
+   "frames": [
+    1024,
+    1037
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "BLINKS",
+   "frames": [
+    1038,
+    1058
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT LOOKED BACK",
+   "frames": [
+    1076,
+    1111
+   ]
+  },
+  {
+   "element": "stamp",
+   "text": "RULE 3: BROKEN",
+   "frames": [
+    1089,
+    1111
+   ]
+  },
+  {
+   "element": "tally",
+   "text": "RULES BROKEN: 3",
+   "frames": [
+    1112,
+    1817
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "NOW IT KNOWS",
+   "frames": [
+    1112,
+    1130
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "HIS FACE",
+   "frames": [
+    1131,
+    1151
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "SILENCE WON'T",
+   "frames": [
+    1166,
+    1187
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "HIDE HIM",
+   "frames": [
+    1188,
+    1215
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT CAN FIND HIM",
+   "frames": [
+    1216,
+    1239
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "ANYWHERE",
+   "frames": [
+    1240,
+    1260
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:02 AM",
+   "frames": [
+    1270,
+    1271
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:03 AM",
+   "frames": [
+    1272,
+    1272
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:04 AM",
+   "frames": [
+    1273,
+    1273
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:07 AM",
+   "frames": [
+    1274,
+    1274
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:10 AM",
+   "frames": [
+    1275,
+    1275
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:13 AM",
+   "frames": [
+    1276,
+    1276
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:17 AM",
+   "frames": [
+    1277,
+    1277
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:22 AM",
+   "frames": [
+    1278,
+    1278
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:27 AM",
+   "frames": [
+    1279,
+    1279
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:32 AM",
+   "frames": [
+    1280,
+    1280
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:38 AM",
+   "frames": [
+    1281,
+    1281
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:45 AM",
+   "frames": [
+    1282,
+    1282
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "6:52 AM",
+   "frames": [
+    1283,
+    1283
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:00 AM",
+   "frames": [
+    1284,
+    1284
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:07 AM",
+   "frames": [
+    1285,
+    1285
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:16 AM",
+   "frames": [
+    1286,
+    1286
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:25 AM",
+   "frames": [
+    1287,
+    1287
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:34 AM",
+   "frames": [
+    1288,
+    1288
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "UP ALL NIGHT",
+   "frames": [
+    1288,
+    1324
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:43 AM",
+   "frames": [
+    1289,
+    1289
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "7:53 AM",
+   "frames": [
+    1290,
+    1290
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "8:03 AM",
+   "frames": [
+    1291,
+    1291
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "8:14 AM",
+   "frames": [
+    1292,
+    1292
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "8:25 AM",
+   "frames": [
+    1293,
+    1293
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "8:36 AM",
+   "frames": [
+    1294,
+    1294
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "8:47 AM",
+   "frames": [
+    1295,
+    1295
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "8:59 AM",
+   "frames": [
+    1296,
+    1296
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "9:11 AM",
+   "frames": [
+    1297,
+    1297
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "9:23 AM",
+   "frames": [
+    1298,
+    1298
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "9:35 AM",
+   "frames": [
+    1299,
+    1299
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "9:48 AM",
+   "frames": [
+    1300,
+    1300
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "10:00 AM",
+   "frames": [
+    1301,
+    1301
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "10:13 AM",
+   "frames": [
+    1302,
+    1302
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "10:26 AM",
+   "frames": [
+    1303,
+    1303
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "10:39 AM",
+   "frames": [
+    1304,
+    1304
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "10:52 AM",
+   "frames": [
+    1305,
+    1305
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "11:06 AM",
+   "frames": [
+    1306,
+    1306
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "11:19 AM",
+   "frames": [
+    1307,
+    1307
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "11:32 AM",
+   "frames": [
+    1308,
+    1308
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "11:46 AM",
+   "frames": [
+    1309,
+    1309
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "11:59 AM",
+   "frames": [
+    1310,
+    1310
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "12:12 PM",
+   "frames": [
+    1311,
+    1311
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "12:26 PM",
+   "frames": [
+    1312,
+    1312
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "12:39 PM",
+   "frames": [
+    1313,
+    1313
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "12:52 PM",
+   "frames": [
+    1314,
+    1314
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "1:06 PM",
+   "frames": [
+    1315,
+    1315
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "1:19 PM",
+   "frames": [
+    1316,
+    1316
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "1:32 PM",
+   "frames": [
+    1317,
+    1317
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "1:45 PM",
+   "frames": [
+    1318,
+    1318
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "1:58 PM",
+   "frames": [
+    1319,
+    1319
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "2:10 PM",
+   "frames": [
+    1320,
+    1320
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "2:23 PM",
+   "frames": [
+    1321,
+    1321
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "2:35 PM",
+   "frames": [
+    1322,
+    1322
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "2:47 PM",
+   "frames": [
+    1323,
+    1323
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "2:59 PM",
+   "frames": [
+    1324,
+    1324
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "3:11 PM",
+   "frames": [
+    1325,
+    1325
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "WE SLEEP STRAIGHT",
+   "frames": [
+    1325,
+    1344
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "3:22 PM",
+   "frames": [
+    1326,
+    1326
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "3:33 PM",
+   "frames": [
+    1327,
+    1327
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "3:44 PM",
+   "frames": [
+    1328,
+    1328
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "3:55 PM",
+   "frames": [
+    1329,
+    1329
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:05 PM",
+   "frames": [
+    1330,
+    1330
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:15 PM",
+   "frames": [
+    1331,
+    1331
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:24 PM",
+   "frames": [
+    1332,
+    1332
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:33 PM",
+   "frames": [
+    1333,
+    1333
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:42 PM",
+   "frames": [
+    1334,
+    1334
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:51 PM",
+   "frames": [
+    1335,
+    1335
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "4:58 PM",
+   "frames": [
+    1336,
+    1336
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:06 PM",
+   "frames": [
+    1337,
+    1337
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:13 PM",
+   "frames": [
+    1338,
+    1338
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:20 PM",
+   "frames": [
+    1339,
+    1339
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:26 PM",
+   "frames": [
+    1340,
+    1340
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:31 PM",
+   "frames": [
+    1341,
+    1341
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:36 PM",
+   "frames": [
+    1342,
+    1342
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:41 PM",
+   "frames": [
+    1343,
+    1343
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:45 PM",
+   "frames": [
+    1344,
+    1344
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:48 PM",
+   "frames": [
+    1345,
+    1345
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "TO SUNSET",
+   "frames": [
+    1345,
+    1371
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:51 PM",
+   "frames": [
+    1346,
+    1346
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:54 PM",
+   "frames": [
+    1347,
+    1347
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:55 PM",
+   "frames": [
+    1348,
+    1348
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:56 PM",
+   "frames": [
+    1349,
+    1349
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:57 PM",
+   "frames": [
+    1350,
+    1396
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:58 PM",
+   "frames": [
+    1397,
+    1702
+   ]
+  },
+  {
+   "element": "sound",
+   "text": "CREEEAK.",
+   "frames": [
+    1673,
+    1687
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:59 PM",
+   "frames": [
+    1703,
+    2234
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IN ONE SECOND",
+   "frames": [
+    1721,
+    1738
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "OF DARK,",
+   "frames": [
+    1739,
+    1753
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT SWITCHED DOORS",
+   "frames": [
+    1754,
+    1787
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "HE DIDN'T",
+   "frames": [
+    1847,
+    1856
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "SAY A WORD",
+   "frames": [
+    1857,
+    1893
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IT FOUND HIM",
+   "frames": [
+    1894,
+    1910
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "ANYWAY",
+   "frames": [
+    1911,
+    1938
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "IF HE TURNS,",
+   "frames": [
+    1939,
+    1958
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "HIS SHADOW",
+   "frames": [
+    1959,
+    1973
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "HITS ITS HAND",
+   "frames": [
+    1974,
+    2002
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "\u201cBRODY.\u201d",
+   "frames": [
+    2016,
+    2044
+   ]
+  },
+  {
+   "element": "out-loud tag",
+   "text": "(OUT LOUD)",
+   "frames": [
+    2016,
+    2079
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "\u201cDON'T TURN AROUND.\u201d",
+   "frames": [
+    2045,
+    2079
+   ]
+  },
+  {
+   "element": "end card",
+   "text": "1K LIKES = PART 4",
+   "frames": [
+    2087,
+    2234
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "HIT 1K LIKES",
+   "frames": [
+    2103,
+    2135
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "FOR PART 4",
+   "frames": [
+    2136,
+    2171
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "BEFORE BRODY TURNS",
+   "frames": [
+    2172,
+    2201
+   ]
+  },
+  {
+   "element": "caption",
+   "text": "TO HIS DOOR",
+   "frames": [
+    2202,
+    2226
+   ]
+  }
+ ],
+ "events": [
+  {
+   "event": "labels-in",
+   "frame": 58,
+   "segment": "S03a",
+   "edit_only": true,
+   "visual": [
+    "label",
+    "tally",
+    "clock"
+   ]
+  },
+  {
+   "event": "six-pulse",
+   "frame": 342,
+   "segment": "S03b",
+   "edit_only": true,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "rrrip-caption",
+   "frame": 554,
+   "segment": "S06c",
+   "edit_only": true,
+   "visual": [
+    "rrrip-caption RRRIP."
+   ]
+  },
+  {
+   "event": "dawn",
+   "frame": 601,
+   "segment": "S06c",
+   "edit_only": false,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "clock-600",
+   "frame": 601,
+   "segment": "S06c",
+   "edit_only": true,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "rule3-strip",
+   "frame": 786,
+   "segment": "S10a",
+   "edit_only": true,
+   "visual": [
+    "rule strip 3"
+   ]
+  },
+  {
+   "event": "name-tag",
+   "frame": 887,
+   "segment": "S11",
+   "edit_only": true,
+   "visual": [
+    "name tag",
+    "rule strip 3"
+   ]
+  },
+  {
+   "event": "rule3-off",
+   "frame": 960,
+   "segment": "S11",
+   "edit_only": true,
+   "visual": [
+    "rule strip 3",
+    "picture:rule strip 3 slides out"
+   ]
+  },
+  {
+   "event": "stamp",
+   "frame": 1089,
+   "segment": "S13",
+   "edit_only": true,
+   "visual": [
+    "stamp",
+    "picture:shake"
+   ]
+  },
+  {
+   "event": "clock-spin",
+   "frame": 1270,
+   "segment": "S14",
+   "edit_only": true,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "jolt",
+   "frame": 1350,
+   "segment": "S14",
+   "edit_only": false,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "clock-558",
+   "frame": 1397,
+   "segment": "S15",
+   "edit_only": true,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "black",
+   "frame": 1673,
+   "segment": "BLACK",
+   "edit_only": true,
+   "visual": [
+    "black CREEEAK.",
+    "picture:black"
+   ]
+  },
+  {
+   "event": "clock-559",
+   "frame": 1703,
+   "segment": "S08b",
+   "edit_only": true,
+   "visual": [
+    "clock"
+   ]
+  },
+  {
+   "event": "scare-peak",
+   "frame": 1818,
+   "segment": "S19a",
+   "edit_only": false,
+   "visual": [
+    "picture:shake"
+   ]
+  },
+  {
+   "event": "out-loud",
+   "frame": 2017,
+   "segment": "S20",
+   "edit_only": true,
+   "visual": [
+    "out-loud tag"
+   ]
+  },
+  {
+   "event": "freeze",
+   "frame": 2087,
+   "segment": "FREEZE",
+   "edit_only": true,
+   "visual": [
+    "freeze circle",
+    "end card",
+    "heart",
+    "CTA 1",
+    "CTA 2",
+    "clock",
+    "picture:freeze"
+   ]
+  },
+  {
+   "event": "cta",
+   "frame": 2103,
+   "segment": "FREEZE",
+   "edit_only": true,
+   "visual": [
+    "end card",
+    "picture:cta darken"
+   ]
+  },
+  {
+   "event": "loop",
+   "frame": 2222,
+   "segment": "FREEZE",
+   "edit_only": true,
+   "visual": [
+    "end card",
+    "picture:freeze"
+   ]
+  }
+ ],
+ "timings": {
+  "clock": {
+   "5:59 AM": [
+    0,
+    600
+   ],
+   "pulse_on_six": [
+    342,
+    349
+   ],
+   "6:00 AM": [
+    601,
+    1269
+   ],
+   "spin 6:02 AM -> 5:57 PM": [
+    1270,
+    1350
+   ],
+   "5:57 PM": [
+    1350,
+    1396
+   ],
+   "5:58 PM": [
+    1397,
+    1702
+   ],
+   "5:59 PM": [
+    1703,
+    2234
+   ],
+   "positions": {
+    "S01": [
+     670,
+     370
+    ],
+    "else": [
+     84,
+     300
+    ]
+   }
+  },
+  "label": [
+   58,
+   1817
+  ],
+  "tally": {
+   "RULES BROKEN: 2": [
+    58,
+    1111
+   ],
+   "RULES BROKEN: 3": [
+    1112,
+    1817
+   ],
+   "S04 right edge": 668
+  },
+  "stamp": {
+   "slam": 1089,
+   "rest_until": 1103,
+   "fly": [
+    1104,
+    1111
+   ],
+   "rest_centre": [
+    500,
+    1040
+   ]
+  },
+  "rule_strip": {
+   "slide_in": [
+    786,
+    793
+   ],
+   "held": [
+    786,
+    959
+   ],
+   "slide_out": [
+    960,
+    966
+   ],
+   "S10a": {
+    "scale": 1.0,
+    "ink_top": 344
+   },
+   "S11": {
+    "scale": 0.529,
+    "x": 500,
+    "ink_top": 1152
+   }
+  },
+  "name_tag": [
+   887,
+   914
+  ],
+  "sound_captions": {
+   "RRRIP.": [
+    554,
+    568
+   ],
+   "CREEEAK.": [
+    1673,
+    1687
+   ]
+  },
+  "out_loud_tag": [
+   2016,
+   2079
+  ],
+  "freeze": {
+   "flash": [
+    2087,
+    2089
+   ],
+   "circle_draw": [
+    2087,
+    2091
+   ],
+   "end_card": [
+    2087,
+    2234
+   ],
+   "cta_darken_from": 2103
+  }
+ },
+ "layout": {
+  "caption_positions": {
+   "B07": [
+    540,
+    396
+   ],
+   "B10": [
+    540,
+    1362
+   ],
+   "B11": [
+    540,
+    1362
+   ],
+   "B12": [
+    540,
+    1290
+   ],
+   "B13": [
+    540,
+    1290
+   ],
+   "B18": [
+    540,
+    1362
+   ],
+   "B19": [
+    500,
+    1344
+   ]
+  },
+  "clock": [
+   84,
+   300
+  ],
+  "clock_per_segment": {
+   "S01": [
+    670,
+    370
+   ]
+  },
+  "tally": [
+   920,
+   284
+  ],
+  "tally_per_segment": {
+   "S04": [
+    668,
+    284
+   ]
+  },
+  "label_tally_off_segments": [
+   "S19a",
+   "S19b",
+   "S19c",
+   "S20"
+  ],
+  "sound_captions": [
+   [
+    "rrrip-caption",
+    "RRRIP.",
+    156,
+    [
+     600,
+     762
+    ],
+    "center"
+   ],
+   [
+    "black",
+    "CREEEAK.",
+    156,
+    [
+     920,
+     850
+    ],
+    "right"
+   ]
+  ],
+  "freeze_punch": {
+   "zoom": 1.06,
+   "fix": [
+    920,
+    1920
+   ],
+   "frames": 8
+  },
+  "freeze_circle_source_px": [
+   869.1,
+   464.8
+  ],
+  "freeze_circle_r": 46
+ },
+ "picture": {
+  "shakes": [
+   {
+    "id": "stamp-shake",
+    "frame": 1089,
+    "frames": 6,
+    "px": 8,
+    "bump": 0.02
+   },
+   {
+    "id": "peak-shake",
+    "frame": 1818,
+    "frames": 12,
+    "px": 24,
+    "bump": 0.06
+   }
+  ],
+  "punch_ins": [],
+  "freeze_punch": {
+   "zoom": 1.06,
+   "fix": [
+    920,
+    1920
+   ],
+   "frames": 8
+  },
+  "grade": "cold shadows: m = clip(1 - Y/0.32)^1.5 * (1 - warm) * (1 - face); R *= 1 - 0.10m, B *= 1 + 0.10m, G re-balanced so luma (Rec.709) is unchanged; warm = clip((R - B - 4)/10) in 8-bit; face = the tracked head boxes of visible faces (edit/tracks.json faces), feathered; overlays and captions are drawn after it; BLACK is not graded. Before it, on f0-f600 only (B01-B06, the dark opening): a shadow lift, RGB *= 1 + 0.95 * (1 - Y/120)^2 for Y < 120 (8-bit luma), 1 above",
+  "black": [
+   1673,
+   1702
+  ],
+  "freeze": [
+   2087,
+   2234
+  ],
+  "freeze_source": {
+   "segment": "S19c",
+   "clip": "render/clips/S19c.mp4",
+   "local_frame": 41,
+   "frame": 2086
+  },
+  "cta_darken_from": 2103,
+  "crush": {
+   "frames": [
+    1784,
+    1817
+   ],
+   "amount": 0.25,
+   "ramp_frames": 6,
+   "source": "edit/sound_cues.json silences (B16: the mix's measured silence)",
+   "factor": {
+    "1784": 0.9583,
+    "1785": 0.9167,
+    "1786": 0.875,
+    "1787": 0.8333,
+    "1788": 0.7917,
+    "1789": 0.75,
+    "1790": 0.75,
+    "1791": 0.75,
+    "1792": 0.75,
+    "1793": 0.75,
+    "1794": 0.75,
+    "1795": 0.75,
+    "1796": 0.75,
+    "1797": 0.75,
+    "1798": 0.75,
+    "1799": 0.75,
+    "1800": 0.75,
+    "1801": 0.75,
+    "1802": 0.75,
+    "1803": 0.75,
+    "1804": 0.75,
+    "1805": 0.75,
+    "1806": 0.75,
+    "1807": 0.75,
+    "1808": 0.75,
+    "1809": 0.75,
+    "1810": 0.75,
+    "1811": 0.75,
+    "1812": 0.75,
+    "1813": 0.75,
+    "1814": 0.75,
+    "1815": 0.75,
+    "1816": 0.75,
+    "1817": 0.75
+   },
+   "why": "C4: B16's scripted dead silence after 'doors' (beats.json B16 sfx), to the scare peak, which releases it on its cut"
+  }
+ }
+}

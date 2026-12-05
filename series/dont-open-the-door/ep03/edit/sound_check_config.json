@@ -1,0 +1,136 @@
+{
+ "episode": "dont-open-the-door/ep03",
+ "story_version": 2,
+ "written_by": "src/sound.py (derived from edit/timeline.json and the build)",
+ "none_events": [
+  "door-swing",
+  "cut-doorway",
+  "curl-done",
+  "cut-milo",
+  "labels-in",
+  "door-hold",
+  "hands-down",
+  "six-pulse",
+  "grab",
+  "rrrip-caption",
+  "clock-600",
+  "limbo",
+  "name-tag",
+  "eye-at-lens",
+  "rule3-off",
+  "land",
+  "hands-mouth",
+  "clock-spin",
+  "clock-558",
+  "pop-up",
+  "toss",
+  "battery-jam",
+  "strip-slide",
+  "strip-off",
+  "clock-559",
+  "close-cut",
+  "turned",
+  "loop"
+ ],
+ "none_events_why": {
+  "door-swing": "'(...)': a note on a sound already playing, no cue of its own",
+  "cut-doorway": "'(...)': a note on a sound already playing, no cue of its own",
+  "cut-milo": "'(...)': a note on a sound already playing, no cue of its own",
+  "land": "the body thud is placed on the contact frame measured from render/clips/S13.mp4 (land_contact), not on the timeline's f1088 (the landing before the step-4 fix phase re-timed S13)",
+  "loop": "the loop's hand-over: 'his door.' ends and the file ends on digital silence; on the loop the sound is frame 0's latch click (placed on 'latch')"
+ },
+ "moved_events": {
+  "land": {
+   "timeline_t": 36.2667,
+   "placed_t": 36.1667,
+   "placed_frame": 1085,
+   "cue": "body thud (land)",
+   "measured": "render/clips/S13.mp4: beanie centroid y (px) f8 627, f9 799, f10 923, f11 1007, f12 1000, f13 943; fastest fall f8->f9 (172 px/frame); stopped at f12 (-8 px/frame)"
+  }
+ },
+ "voice_events": [
+  "milo-call",
+  "cut-its",
+  "look-up",
+  "hug",
+  "cut-the",
+  "squint",
+  "punch-small",
+  "finger-up",
+  "pitch-cut",
+  "cut-it",
+  "drop",
+  "asleep",
+  "out-loud",
+  "turn-start",
+  "cta"
+ ],
+ "voice_onset_events": [
+  "cut-its",
+  "cut-the",
+  "pitch-cut",
+  "cut-it"
+ ],
+ "offset_events": {
+  "jolt": [
+   1000,
+   8000
+  ],
+  "drift": [
+   100,
+   12000
+  ]
+ },
+ "silence": [
+  {
+   "name": "B16: every sound cuts dead at the end of 'doors' (8 ms): total digital silence to the scare peak (the script: >= 1.0 s)",
+   "start": "drift",
+   "end": "scare-peak",
+   "mix_silent_min_s": 1.0,
+   "from": "start"
+  },
+  {
+   "name": "B17-B18: after the CLACK, silence under the lines (fx and music exact zero to the freeze)",
+   "start": 62.1,
+   "end": "freeze",
+   "mix_silent_min_s": 0.0,
+   "from": "start"
+  },
+  {
+   "name": "B19: the CTA over silence after the freeze stinger (fx and music exact zero to the end)",
+   "start": 70.0667,
+   "end": 74.5,
+   "mix_silent_min_s": 0.0,
+   "from": "start"
+  }
+ ],
+ "mp4_marks": [
+  "latch",
+  "rip",
+  "scare-peak",
+  "freeze"
+ ],
+ "tp_max_mp4": -1.5,
+ "faint_beds": [
+  "B11"
+ ],
+ "music_under_voice_db": [
+  15.0,
+  20.0
+ ],
+ "hit_prefixes": [
+  "scare",
+  "reveal",
+  "rip",
+  "blind",
+  "latch",
+  "freeze"
+ ],
+ "biggest_scare": "scare-peak",
+ "stinger": "freeze",
+ "stinger_margin_db": 1.0,
+ "events_png": {
+  "rows": 4,
+  "cuts": true
+ }
+}

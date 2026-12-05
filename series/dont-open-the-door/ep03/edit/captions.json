@@ -1,0 +1,2078 @@
+{
+ "how": "Every caption chunk the edit puts on screen (src/edit.py, Part 3 story v2): spoken chunks (F2-F4: from beats.json 'captions' and audio/word_times.json; each pops on the frame that contains its first word's onset, floor(onset*30), never earlier) and the two sound captions (F5). Frames are inclusive; box = the settled ink box (fill + stroke) at 1080x1920 on its 4th frame; centre = (x, capitals y). Milo out loud (B18): white in quote marks under the '(OUT LOUD)' tag.",
+ "fps": 30,
+ "captions": [
+  {
+   "beat": "B01",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "MILO?",
+   "words": [
+    "Milo?"
+   ],
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 29,
+   "last_frame": 47,
+   "t0": 0.967,
+   "t1": 1.6,
+   "word_t": 0.967,
+   "word_frame": 29,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    352,
+    1156,
+    728,
+    1263
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THAT'S NOT ME",
+   "words": [
+    "That's",
+    "not",
+    "me."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 91,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 61,
+   "last_frame": 100,
+   "t0": 2.033,
+   "t1": 3.367,
+   "word_t": 2.062,
+   "word_frame": 61,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    161,
+    1166,
+    919,
+    1254
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT'S BEEN USING",
+   "words": [
+    "It's",
+    "been",
+    "using"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 88,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 101,
+   "last_frame": 122,
+   "t0": 3.367,
+   "t1": 4.1,
+   "word_t": 3.379,
+   "word_frame": 101,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1167,
+    918,
+    1253
+   ]
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "MY VOICE",
+   "words": [
+    "my",
+    "voice."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 123,
+   "last_frame": 148,
+   "t0": 4.1,
+   "t1": 4.967,
+   "word_t": 4.12,
+   "word_frame": 123,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    234,
+    1156,
+    846,
+    1263
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "BRO.",
+   "words": [
+    "Bro."
+   ],
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 164,
+   "last_frame": 189,
+   "t0": 5.467,
+   "t1": 6.333,
+   "word_t": 5.49,
+   "word_frame": 164,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    396,
+    1156,
+    684,
+    1263
+   ]
+  },
+  {
+   "beat": "B03",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "YOU GOT TALL.",
+   "words": [
+    "You",
+    "got",
+    "tall."
+   ],
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 95,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 190,
+   "last_frame": 215,
+   "t0": 6.333,
+   "t1": 7.2,
+   "word_t": 6.355,
+   "word_frame": 190,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1164,
+    918,
+    1256
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT TAKES WHOEVER",
+   "words": [
+    "It",
+    "takes",
+    "whoever"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 72,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 232,
+   "last_frame": 254,
+   "t0": 7.733,
+   "t1": 8.5,
+   "word_t": 7.757,
+   "word_frame": 232,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    163,
+    1173,
+    917,
+    1247
+   ]
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "OPENS ITS DOOR",
+   "words": [
+    "opens",
+    "its",
+    "door."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 86,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 255,
+   "last_frame": 288,
+   "t0": 8.5,
+   "t1": 9.633,
+   "word_t": 8.5,
+   "word_frame": 255,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1168,
+    918,
+    1252
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "SUNRISE IS",
+   "words": [
+    "Sunrise",
+    "is"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 315,
+   "last_frame": 335,
+   "t0": 10.5,
+   "t1": 11.2,
+   "word_t": 10.527,
+   "word_frame": 315,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    207,
+    1156,
+    873,
+    1263
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "AT SIX",
+   "words": [
+    "at",
+    "six."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 336,
+   "last_frame": 365,
+   "t0": 11.2,
+   "t1": 12.2,
+   "word_t": 11.2,
+   "word_frame": 336,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    335,
+    1156,
+    745,
+    1263
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THE BLINDS",
+   "words": [
+    "The",
+    "blinds"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 366,
+   "last_frame": 379,
+   "t0": 12.2,
+   "t1": 12.667,
+   "word_t": 12.219,
+   "word_frame": 366,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    185,
+    1156,
+    895,
+    1263
+   ]
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "ARE SHUT",
+   "words": [
+    "are",
+    "shut."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 380,
+   "last_frame": 400,
+   "t0": 12.667,
+   "t1": 13.367,
+   "word_t": 12.67,
+   "word_frame": 380,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    232,
+    1156,
+    848,
+    1263
+   ]
+  },
+  {
+   "beat": "B06",
+   "speaker": null,
+   "kind": "sound",
+   "event": "rrrip-caption",
+   "text": "RRRIP.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "anchor": [
+     600,
+     762
+    ],
+    "align": "center",
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 554,
+   "last_frame": 568,
+   "t0": 18.467,
+   "t1": 18.967,
+   "event_frame": 554,
+   "box": [
+    346,
+    698,
+    863,
+    837
+   ]
+  },
+  {
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT CAN'T MOVE",
+   "words": [
+    "It",
+    "can't",
+    "move"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 94,
+    "centre": [
+     540,
+     396
+    ]
+   },
+   "first_frame": 640,
+   "last_frame": 658,
+   "t0": 21.333,
+   "t1": 21.967,
+   "word_t": 21.346,
+   "word_frame": 640,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    351,
+    920,
+    441
+   ]
+  },
+  {
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IN THE LIGHT",
+   "words": [
+    "in",
+    "the",
+    "light."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 111,
+    "centre": [
+     540,
+     396
+    ]
+   },
+   "first_frame": 659,
+   "last_frame": 680,
+   "t0": 21.967,
+   "t1": 22.7,
+   "word_t": 21.97,
+   "word_frame": 659,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    344,
+    918,
+    448
+   ]
+  },
+  {
+   "beat": "B08",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "BRO.",
+   "words": [
+    "Bro."
+   ],
+   "colours": [
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 710,
+   "last_frame": 735,
+   "t0": 23.667,
+   "t1": 24.533,
+   "word_t": 23.69,
+   "word_frame": 710,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    396,
+    1156,
+    684,
+    1263
+   ]
+  },
+  {
+   "beat": "B08",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "YOUR JACKET'S",
+   "words": [
+    "Your",
+    "jacket's"
+   ],
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 89,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 736,
+   "last_frame": 750,
+   "t0": 24.533,
+   "t1": 25.033,
+   "word_t": 24.559,
+   "word_frame": 736,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1166,
+    918,
+    1254
+   ]
+  },
+  {
+   "beat": "B08",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "TOO SMALL.",
+   "words": [
+    "too",
+    "small."
+   ],
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 751,
+   "last_frame": 772,
+   "t0": 25.033,
+   "t1": 25.767,
+   "word_t": 25.06,
+   "word_frame": 751,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    166,
+    1156,
+    914,
+    1263
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "RULE 3:",
+   "words": [
+    "Rule",
+    "three:"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 795,
+   "last_frame": 812,
+   "t0": 26.5,
+   "t1": 27.1,
+   "word_t": 26.532,
+   "word_frame": 795,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    312,
+    1156,
+    768,
+    1263
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "NEVER LOOK THROUGH",
+   "words": [
+    "never",
+    "look",
+    "through"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 62,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 813,
+   "last_frame": 835,
+   "t0": 27.1,
+   "t1": 27.867,
+   "word_t": 27.11,
+   "word_frame": 813,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1176,
+    918,
+    1244
+   ]
+  },
+  {
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THE PEEPHOLE",
+   "words": [
+    "the",
+    "peephole."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 98,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 836,
+   "last_frame": 856,
+   "t0": 27.867,
+   "t1": 28.567,
+   "word_t": 27.898,
+   "word_frame": 836,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1164,
+    918,
+    1256
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "THAT'S NOT",
+   "words": [
+    "That's",
+    "not"
+   ],
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 871,
+   "last_frame": 883,
+   "t0": 29.033,
+   "t1": 29.467,
+   "word_t": 29.036,
+   "word_frame": 871,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    166,
+    1308,
+    914,
+    1415
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "A PEEPHOLE.",
+   "words": [
+    "a",
+    "peephole."
+   ],
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 112,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 884,
+   "last_frame": 911,
+   "t0": 29.467,
+   "t1": 30.4,
+   "word_t": 29.477,
+   "word_frame": 884,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1310,
+    918,
+    1414
+   ]
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "kind": "spoken",
+   "text": "THAT'S A FACE.",
+   "words": [
+    "That's",
+    "a",
+    "face."
+   ],
+   "colours": [
+    "#3DFF6E",
+    "#3DFF6E",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 91,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 912,
+   "last_frame": 937,
+   "t0": 30.4,
+   "t1": 31.267,
+   "word_t": 30.427,
+   "word_frame": 912,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    163,
+    1318,
+    917,
+    1406
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "PITCH BLACK",
+   "words": [
+    "Pitch",
+    "black"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 109,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 975,
+   "last_frame": 993,
+   "t0": 32.5,
+   "t1": 33.133,
+   "word_t": 32.53,
+   "word_frame": 975,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    1312,
+    920,
+    1412
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "INSIDE",
+   "words": [
+    "inside."
+   ],
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 994,
+   "last_frame": 1023,
+   "t0": 33.133,
+   "t1": 34.133,
+   "word_t": 33.15,
+   "word_frame": 994,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    340,
+    1308,
+    740,
+    1415
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "THEN THE BLACK",
+   "words": [
+    "Then",
+    "the",
+    "black"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 83,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 1024,
+   "last_frame": 1037,
+   "t0": 34.133,
+   "t1": 34.6,
+   "word_t": 34.146,
+   "word_frame": 1024,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1321,
+    918,
+    1403
+   ]
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "BLINKS",
+   "words": [
+    "blinks."
+   ],
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 1038,
+   "last_frame": 1058,
+   "t0": 34.6,
+   "t1": 35.3,
+   "word_t": 34.6,
+   "word_frame": 1038,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    319,
+    1308,
+    761,
+    1415
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT LOOKED BACK",
+   "words": [
+    "It",
+    "looked",
+    "back."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 86,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1076,
+   "last_frame": 1111,
+   "t0": 35.867,
+   "t1": 37.067,
+   "word_t": 35.88,
+   "word_frame": 1076,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1248,
+    918,
+    1332
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "NOW IT KNOWS",
+   "words": [
+    "Now",
+    "it",
+    "knows"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 92,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1112,
+   "last_frame": 1130,
+   "t0": 37.067,
+   "t1": 37.7,
+   "word_t": 37.087,
+   "word_frame": 1112,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    161,
+    1246,
+    919,
+    1334
+   ]
+  },
+  {
+   "beat": "B12",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HIS FACE",
+   "words": [
+    "his",
+    "face."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1131,
+   "last_frame": 1151,
+   "t0": 37.7,
+   "t1": 38.4,
+   "word_t": 37.71,
+   "word_frame": 1131,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    269,
+    1236,
+    811,
+    1343
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "SILENCE WON'T",
+   "words": [
+    "Silence",
+    "won't"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 91,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1166,
+   "last_frame": 1187,
+   "t0": 38.867,
+   "t1": 39.6,
+   "word_t": 38.896,
+   "word_frame": 1166,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    1246,
+    920,
+    1334
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HIDE HIM",
+   "words": [
+    "hide",
+    "him."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1188,
+   "last_frame": 1215,
+   "t0": 39.6,
+   "t1": 40.533,
+   "word_t": 39.63,
+   "word_frame": 1188,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    266,
+    1238,
+    814,
+    1342
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT CAN FIND HIM",
+   "words": [
+    "It",
+    "can",
+    "find",
+    "him"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 88,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1216,
+   "last_frame": 1239,
+   "t0": 40.533,
+   "t1": 41.333,
+   "word_t": 40.558,
+   "word_frame": 1216,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    164,
+    1247,
+    916,
+    1333
+   ]
+  },
+  {
+   "beat": "B13",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "ANYWHERE",
+   "words": [
+    "anywhere."
+   ],
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1290
+    ]
+   },
+   "first_frame": 1240,
+   "last_frame": 1260,
+   "t0": 41.333,
+   "t1": 42.033,
+   "word_t": 41.34,
+   "word_frame": 1240,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    181,
+    1238,
+    899,
+    1342
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "UP ALL NIGHT",
+   "words": [
+    "Up",
+    "all",
+    "night."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFE600"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 105,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1288,
+   "last_frame": 1324,
+   "t0": 42.933,
+   "t1": 44.167,
+   "word_t": 42.937,
+   "word_frame": 1288,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    1161,
+    920,
+    1259
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "WE SLEEP STRAIGHT",
+   "words": [
+    "We",
+    "sleep",
+    "straight"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 69,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1325,
+   "last_frame": 1344,
+   "t0": 44.167,
+   "t1": 44.833,
+   "word_t": 44.178,
+   "word_frame": 1325,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    164,
+    1174,
+    916,
+    1246
+   ]
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "TO SUNSET",
+   "words": [
+    "to",
+    "sunset."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1345,
+   "last_frame": 1371,
+   "t0": 44.833,
+   "t1": 45.733,
+   "word_t": 44.84,
+   "word_frame": 1345,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    196,
+    1156,
+    884,
+    1263
+   ]
+  },
+  {
+   "beat": "B15",
+   "speaker": null,
+   "kind": "sound",
+   "event": "black",
+   "text": "CREEEAK.",
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "size_px": 156,
+    "anchor": [
+     920,
+     850
+    ],
+    "align": "right",
+    "stroke": 12,
+    "shadow": 6,
+    "shake_px_frames": [
+     9,
+     8
+    ]
+   },
+   "first_frame": 1673,
+   "last_frame": 1687,
+   "t0": 55.767,
+   "t1": 56.267,
+   "event_frame": 1673,
+   "box": [
+    111,
+    774,
+    925,
+    915
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IN ONE SECOND",
+   "words": [
+    "In",
+    "one",
+    "second"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 92,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1721,
+   "last_frame": 1738,
+   "t0": 57.367,
+   "t1": 57.967,
+   "word_t": 57.399,
+   "word_frame": 1721,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    163,
+    1166,
+    917,
+    1254
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "OF DARK,",
+   "words": [
+    "of",
+    "dark,"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1739,
+   "last_frame": 1753,
+   "t0": 57.967,
+   "t1": 58.467,
+   "word_t": 57.98,
+   "word_frame": 1739,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    252,
+    1156,
+    828,
+    1286
+   ]
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT SWITCHED DOORS",
+   "words": [
+    "it",
+    "switched",
+    "doors."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 69,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1754,
+   "last_frame": 1787,
+   "t0": 58.467,
+   "t1": 59.6,
+   "word_t": 58.47,
+   "word_frame": 1754,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    165,
+    1174,
+    915,
+    1246
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HE DIDN'T",
+   "words": [
+    "He",
+    "didn't"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1847,
+   "last_frame": 1856,
+   "t0": 61.567,
+   "t1": 61.9,
+   "word_t": 61.592,
+   "word_frame": 1847,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    232,
+    1158,
+    848,
+    1262
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "SAY A WORD",
+   "words": [
+    "say",
+    "a",
+    "word."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 112,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1857,
+   "last_frame": 1893,
+   "t0": 61.9,
+   "t1": 63.133,
+   "word_t": 61.91,
+   "word_frame": 1857,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    1158,
+    920,
+    1262
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IT FOUND HIM",
+   "words": [
+    "It",
+    "found",
+    "him"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 105,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1894,
+   "last_frame": 1910,
+   "t0": 63.133,
+   "t1": 63.7,
+   "word_t": 63.137,
+   "word_frame": 1894,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1161,
+    918,
+    1259
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "ANYWAY",
+   "words": [
+    "anyway."
+   ],
+   "colours": [
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1911,
+   "last_frame": 1938,
+   "t0": 63.7,
+   "t1": 64.633,
+   "word_t": 63.72,
+   "word_frame": 1911,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    252,
+    1158,
+    828,
+    1262
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "IF HE TURNS,",
+   "words": [
+    "If",
+    "he",
+    "turns,"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 113,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1939,
+   "last_frame": 1958,
+   "t0": 64.633,
+   "t1": 65.3,
+   "word_t": 64.658,
+   "word_frame": 1939,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    161,
+    1158,
+    919,
+    1285
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HIS SHADOW",
+   "words": [
+    "his",
+    "shadow"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 111,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1959,
+   "last_frame": 1973,
+   "t0": 65.3,
+   "t1": 65.8,
+   "word_t": 65.315,
+   "word_frame": 1959,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    1158,
+    920,
+    1262
+   ]
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HITS ITS HAND",
+   "words": [
+    "hits",
+    "its",
+    "hand."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 98,
+    "centre": [
+     540,
+     1210
+    ]
+   },
+   "first_frame": 1974,
+   "last_frame": 2002,
+   "t0": 65.8,
+   "t1": 66.767,
+   "word_t": 65.8,
+   "word_frame": 1974,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    160,
+    1164,
+    920,
+    1256
+   ]
+  },
+  {
+   "beat": "B18",
+   "speaker": "MILO",
+   "kind": "spoken",
+   "text": "\u201cBRODY.\u201d",
+   "words": [
+    "Brody."
+   ],
+   "colours": [
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 2016,
+   "last_frame": 2044,
+   "t0": 67.2,
+   "t1": 68.167,
+   "word_t": 67.22,
+   "word_frame": 2016,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    250,
+    1308,
+    830,
+    1415
+   ],
+   "tag": "(OUT LOUD)"
+  },
+  {
+   "beat": "B18",
+   "speaker": "MILO",
+   "kind": "spoken",
+   "text": "\u201cDON'T TURN AROUND.\u201d",
+   "words": [
+    "Don't",
+    "turn",
+    "around."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 59,
+    "centre": [
+     540,
+     1362
+    ]
+   },
+   "first_frame": 2045,
+   "last_frame": 2079,
+   "t0": 68.167,
+   "t1": 69.333,
+   "word_t": 68.186,
+   "word_frame": 2045,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    162,
+    1330,
+    918,
+    1394
+   ],
+   "tag": "(OUT LOUD)"
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "HIT 1K LIKES",
+   "words": [
+    "Hit",
+    "one",
+    "thousand",
+    "likes"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 2103,
+   "last_frame": 2135,
+   "t0": 70.1,
+   "t1": 71.2,
+   "word_t": 70.112,
+   "word_frame": 2103,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    124,
+    1290,
+    876,
+    1397
+   ]
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "FOR PART 4",
+   "words": [
+    "for",
+    "part",
+    "four."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 116,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 2136,
+   "last_frame": 2171,
+   "t0": 71.2,
+   "t1": 72.4,
+   "word_t": 71.2,
+   "word_frame": 2136,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    147,
+    1290,
+    853,
+    1397
+   ]
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "BEFORE BRODY TURNS",
+   "words": [
+    "Before",
+    "Brody",
+    "turns"
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FFFFFF"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 64,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 2172,
+   "last_frame": 2201,
+   "t0": 72.4,
+   "t1": 73.4,
+   "word_t": 72.432,
+   "word_frame": 2172,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    124,
+    1310,
+    876,
+    1378
+   ]
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "kind": "spoken",
+   "text": "TO HIS DOOR",
+   "words": [
+    "to",
+    "his",
+    "door."
+   ],
+   "colours": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#FF2E2E"
+   ],
+   "style": {
+    "italic": false,
+    "jitter": false,
+    "size_px": 112,
+    "centre": [
+     500,
+     1344
+    ]
+   },
+   "first_frame": 2202,
+   "last_frame": 2226,
+   "t0": 73.4,
+   "t1": 74.233,
+   "word_t": 73.41,
+   "word_frame": 2202,
+   "pop_offset": 0,
+   "short_frames": 0,
+   "box": [
+    122,
+    1292,
+    878,
+    1396
+   ]
+  }
+ ]
+}
