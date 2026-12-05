@@ -12,10 +12,29 @@
 // black lower edge; nothing to read under the UI zones. No text.
 // CAMERA (for the floor plan only): Brody's eye 0.42 out along the lens axis, looking into the lens.
 import * as THREE from 'three';
+import { segOf, SEGS, FPS, lidCover, bump } from '../../lib/ep03-anim-g4.js';
 
 export const CAMERA = { pos: [-6.6, 6.54, 1.5], target: [-6.6, 6.7, 1.11], fov: 90, label: 'S12' };
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); }
+
+// ============================================================================================ step 4: the animation
+// The S12 segment of edit/timeline.json (episode f975-f1072, 98 frames; B11 from the cut on 'Pitch').
+// Local three.js / 2D-overlay animation (not AI output). Still mode (params.tag) is unchanged.
+//   f0-f58   'Pitch black inside.': his eye drifts a hair with his breath (4 px down and back, zero at f1 = S12.png)
+//   f63-f68  [blink-pov f63, episode f1038-f1043] 'Then the black blinks.': the lid closes across the glass by the
+//            monster's own blink table (lib/ep03-guest-pose.js LID via lidCover: covered 0.55, 0.9, 1, 1, 0.9, 0.55;
+//            f63 = S12-blink.png), the faint brass rim catching the light while it is shut
+//   f69-f97  open again and DEAD STILL to the cut (the hold after the scare); only the film grain lives (per frame)
+const A12 = { still: 1, blink: 63, breath: [1, 58] };
+const GRAIN = (f) => (f === A12.still ? 11 : f === A12.blink ? 77 : 1009 + 7 * f);   // the stills' seeds on their frames
+// the frame state: still mode from the tag, animation mode from the local time
+function frameState(params, t) {
+  const seg = segOf(params, 'S12');
+  if (!seg.anim) { const blink = params.tag === 'blink'; return { lid: blink ? 0.45 : 1, seed: blink ? 77 : 11, dx: 0, dy: 0 }; }
+  const f = Math.round(t * FPS), lid = 1 - lidCover(SEGS.S12.frame0 / FPS + f / FPS), b = bump(f, ...A12.breath);
+  return { lid, seed: GRAIN(f), dx: 2 * b, dy: 4 * b };
+}
 
 export default async function ({ W, H, params }) {
   const tag = params.tag || '';
@@ -26,14 +45,15 @@ export default async function ({ W, H, params }) {
   const k = W / 1080;
   const cx = 540 * k, cy = 840 * k;
   const R = { outer: 360 * k, flangeIn: 250 * k, glass: 236 * k };
-  const blink = tag === 'blink';
-  const overlay = (g) => {
+  const overlay = (g, _W, _H, t = 0) => {
+    const fs = frameState(params, t), blink = fs.lid < 1;
+    g.save(); g.translate(fs.dx * k, fs.dy * k);
     // 1. its head, out of focus, right against the eye: putty gray in daylight, darker toward the frame edge
     //    (Brody's own head shades the lower right)
-    g.fillStyle = '#080807'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#080807'; g.fillRect(-20 * k, -20 * k, W + 40 * k, H + 40 * k);
     let r = g.createRadialGradient(cx - 120 * k, cy - 260 * k, 60 * k, cx, cy, 1150 * k);
     r.addColorStop(0, '#8a857c'); r.addColorStop(0.35, '#6e6a62'); r.addColorStop(0.7, '#2f2d29'); r.addColorStop(1, '#0b0a09');
-    g.fillStyle = r; g.fillRect(0, 0, W, H);
+    g.fillStyle = r; g.fillRect(-20 * k, -20 * k, W + 40 * k, H + 40 * k);
     // a soft contact shadow round the flange
     r = g.createRadialGradient(cx, cy, R.outer * 0.95, cx, cy, R.outer * 1.35);
     r.addColorStop(0, 'rgba(0,0,0,0.55)'); r.addColorStop(1, 'rgba(0,0,0,0)');
@@ -60,7 +80,8 @@ export default async function ({ W, H, params }) {
     if (blink) {
       // the black blinks: a lid closes across the glass from the top, half way. It is a shade off black, with a wet
       // edge that catches a little light, so the movement reads inside the black
-      const edgeY = cy + 10 * k;
+      // (the edge's offset from the ring centre: 10 at LID 0.45 = the still; past the glass bottom when shut, LID 0)
+      const edgeY = cy + (10 + (0.45 - fs.lid) * 490.909) * k;
       g.fillStyle = '#16120d';
       g.beginPath(); g.moveTo(cx - R.glass - 4, cy - R.glass - 4); g.lineTo(cx + R.glass + 4, cy - R.glass - 4);
       g.lineTo(cx + R.glass + 4, edgeY - 40 * k); g.quadraticCurveTo(cx, edgeY + 70 * k, cx - R.glass - 4, edgeY - 40 * k); g.closePath(); g.fill();
@@ -83,8 +104,9 @@ export default async function ({ W, H, params }) {
     // 4. the frame: vignette (his own head and lashes close the edges) and film grain
     r = g.createRadialGradient(cx, cy, R.outer * 1.1, W / 2, H / 2, Math.hypot(W, H) * 0.55);
     r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,0.85)');
-    g.fillStyle = r; g.fillRect(0, 0, W, H);
-    const img = g.getImageData(0, 0, W, H), d = img.data, rnd = rng(blink ? 77 : 11);
+    g.fillStyle = r; g.fillRect(-20 * k, -20 * k, W + 40 * k, H + 40 * k);
+    g.restore();
+    const img = g.getImageData(0, 0, W, H), d = img.data, rnd = rng(fs.seed);
     for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 14; d[i] = Math.max(0, Math.min(255, d[i] + n)); d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n)); d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n)); }
     g.putImageData(img, 0, 0);
   };

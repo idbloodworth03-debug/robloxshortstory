@@ -21,7 +21,9 @@
 // couch-side plant stands at the lens and is hidden (an off-camera cheat).
 // LIGHT: 'day' (k 0.35), the bare window key on both of them.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, makeBrodyP3, V, CHAIR, doorwayCheck, DOORS, FACES } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, makeBrodyP3, V, CHAIR, doorwayCheck, DOORS, FACES, guestPointsP3 } from '../../lib/ep03-set.js';
+import { makeGuest, poseGuest } from '../../lib/ep03-guest-pose.js';
+import { segOf, SEGS, FPS, spline, zeroWave, animBake, subsFor, EASE, remap, clamp01, lerp } from '../../lib/ep03-anim-g4.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { miloHandsOverMouth } from '../../lib/ep02v2-set.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
@@ -45,6 +47,7 @@ function layBack(fig, { tilt, headDir, hips, y0, roll = 0 }) {
 }
 
 export default async function ({ W, H, params, renderer }) {
+  if (segOf(params, 'S13').anim) return animated({ W, H, params, renderer });
   const tag = params.tag || '';
   const T = TAGS[tag]; if (!T) throw new Error('S13: unknown tag ' + tag);
   const rep = { tag, beat: T.beat, t: T.t };
@@ -114,4 +117,126 @@ export default async function ({ W, H, params, renderer }) {
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
   return shotBake(renderer, scene, camera, W, H, { focus: bh, aperture: P(params, 'ap', 0.0003), exposure: P(params, 'exposure', 0.95),
     bloom: { strength: 0.25, radius: 0.5, threshold: 0.92 }, post: { grain: 0.05, vignette: 0.45 } });
+}
+
+// ============================================================================================ step 4: the animation
+// The S13 segment of edit/timeline.json (episode f1073-f1215, 143 frames: B12 from 'It' and B13 to 'It', cut to S10b).
+// Local three.js toy-figure animation (not AI output). Still mode above is untouched (render.js passes no segment).
+// THE MONSTER: lib/ep03-guest-pose.js poseGuest(guest, 1073 / 30 + t) every sub-frame, the frozen S08 reveal pose (its
+// head, peephole and feet are the stills'; its reaching left hand is where S08 put it, about 49 px from the stills'
+// frozenMiloGuest hand: the timeline's reconciliation says the S08 pose wins). It never moves.
+// BRODY (local frames; timeline events in brackets), every pose through the stills' own layBack():
+//   f0-f9    [fall f0, the chair's clatter on the cut] he falls into frame backwards, tipping from about 30 to 75
+//            degrees, arms flung up, the right leg kicking: f9 = S13.png exactly
+//   f9-f15   [land f15, the thud] the arms come down, he hits the boards (the lowest point reaches the floor still
+//            falling: no ease into the floor); the shoulders bounce up off it
+//   f16      [stamp f16 'back', edit only] = S13-back.png exactly: head and shoulders up, staring at it; all the
+//            impact accents are exactly 0 here
+//   f16-f88  winded: a small fast pant (exactly 0 at f16, gone by f88), otherwise still
+//   f90-f108 [hands-mouth f108] B13 0.0-0.6: he rolls onto his side toward the lens, knees drawn up, and clamps both
+//            hands over his mouth (miloHandsOverMouth, EASE.inOut over local 3.0-3.6 s, the timeline's numbers)
+//   f108-f142 DEAD STILL (S13-end.png at f126 exactly) to the cut
+// THE CHAIR: it tumbles onto its front at its fallen spot off the left of frame (fallenChair) by f9, then lies still.
+const A13 = { still: 9, land: 15, back: 16, pantEnd: 88, roll0: 90, hands: 108, end: 126 };
+export function stageS13Anim(scene, W, H, params = {}) {
+  const seg = SEGS.S13;
+  const s0 = setupStateP3('S13', { beat: 'B12', t: 0.3 });
+  const apt = makeApartmentP3(s0); scene.add(apt);
+  apt.userData.apply({ ...s0, chair: 'tipped', chairPos: S11_CHAIR.clone() });
+  const chair = apt.userData.chair;
+  fallenChair(apt, { pos: FALLEN_CHAIR.pos, psi: FALLEN_CHAIR.psi, push: FALLEN_CHAIR.push });
+  const chairEnd = { pos: chair.position.clone(), rot: chair.rotation.clone() };
+  const chairEndC = new THREE.Box3().setFromObject(chair).getCenter(V(0, 0, 0));
+  const guest = makeGuest(scene, seg.frame0 / FPS);
+  const gp = guestPointsP3(guest);
+  const camPos = v3(CAMERA.pos), camLook = v3(CAMERA.target);
+  const camera = mkCam(W, H, camPos, camLook, CAMERA.fov);
+  const brody = makeBrodyP3({ sandals: true }); scene.add(brody); const br = brody.userData.rig;
+  const headDir = v3([-1, 0, -0.5]), dN = headDir.clone().normalize();
+  const hips = v3([-1.6, 0, 7.44]);
+  const TB = -Math.PI / 2 + 0.32;
+  // the stills' head turns (faceDir toward its head, lerped to the lens), measured on the stills' own poses
+  const headOf = (toCamK) => { brody.updateMatrixWorld(true); const hc = br.head.getWorldPosition(V(0, 0, 0));
+    const up = gp.head.clone().sub(hc).normalize(), toCam = camPos.clone().sub(hc).normalize();
+    faceDir(brody, up.lerp(toCam, toCamK).normalize()); const r = br.head.rotation; const out = [r.x, r.y, r.z]; r.set(0, 0, 0); return out; };
+  const resetJoints = () => { for (const k of ['armL', 'armR', 'legL', 'legR', 'head']) br[k].rotation.set(0, 0, 0); };
+  resetJoints(); br.armR.rotation.set(-2.5, 0, -0.45); br.armL.rotation.set(-2.2, 0, 0.5); br.legR.rotation.set(-0.9, 0, 0); br.legL.rotation.set(-0.25, 0, 0);
+  layBack(brody, { tilt: -1.3, headDir, hips: hips.clone().add(dN.clone().multiplyScalar(-0.6)), y0: 0.7 });
+  const H9 = headOf(0.6);
+  resetJoints(); br.legR.rotation.set(-0.1, 0, -0.32); br.legL.rotation.set(0.05, 0, 0.32); br.armR.rotation.set(0.37, 0, -0.42); br.armL.rotation.set(0.37, 0, 0.42);
+  layBack(brody, { tilt: TB, headDir, hips, y0: 0 });
+  const H16 = headOf(0.85);
+  resetJoints();
+  // ---- keys (local frames). FALL keys run to the landing (the spline ends there, still moving); POST from the landing
+  const K = {
+    tilt: [[0, -0.5], [4, -0.86], [A13.still, -1.3], [12, -1.47], [A13.land, -1.37]],
+    tiltPost: [[A13.land, -1.37], [A13.back, TB], [A13.roll0, TB], [A13.hands, -Math.PI / 2], [150, -Math.PI / 2]],
+    back: [[0, 1.2], [A13.still, 0.6], [A13.land, 0]],                // the hips' distance back along his length
+    y0: [[0, 1.7], [5, 1.35], [A13.still, 0.7], [12, 0.27], [A13.land, 0]],
+    roll: [[A13.roll0, 0], [A13.hands, -1.2], [150, -1.2]],
+    armR: [[0, [-1.0, 0, -0.25]], [5, [-2.1, 0, -0.4]], [A13.still, [-2.5, 0, -0.45]], [12, [-1.2, 0, -0.5]], [14.5, [0.2, 0, -0.44]], [A13.back, [0.37, 0, -0.42]],
+      [A13.roll0, [0.37, 0, -0.42]], [A13.hands, [0, 0, 0]], [150, [0, 0, 0]]],
+    armL: [[0, [-0.8, 0, 0.25]], [5, [-1.9, 0, 0.45]], [A13.still, [-2.2, 0, 0.5]], [12, [-1.0, 0, 0.5]], [14.5, [0.2, 0, 0.44]], [A13.back, [0.37, 0, 0.42]],
+      [A13.roll0, [0.37, 0, 0.42]], [A13.hands, [0, 0, 0]], [150, [0, 0, 0]]],
+    legR: [[0, [-0.35, 0, 0]], [A13.still, [-0.9, 0, 0]], [12, [-0.7, 0, -0.15]], [A13.land, [-0.28, 0, -0.3]], [A13.back, [-0.1, 0, -0.32]],
+      [A13.roll0, [-0.1, 0, -0.32]], [A13.hands, [-0.9, 0, -0.1]], [150, [-0.9, 0, -0.1]]],
+    legL: [[0, [-0.1, 0, 0]], [A13.still, [-0.25, 0, 0]], [12, [-0.32, 0, 0.18]], [A13.land, [-0.1, 0, 0.3]], [A13.back, [0.05, 0, 0.32]],
+      [A13.roll0, [0.05, 0, 0.32]], [A13.hands, [-0.75, 0, 0.1]], [150, [-0.75, 0, 0.1]]],
+    head: [[0, [H9[0] + 0.3, H9[1] - 0.1, H9[2]]], [A13.still, H9], [A13.land, [H16[0] + 0.12, H16[1], H16[2]]], [A13.back, H16], [A13.roll0, H16], [A13.hands, [0, 0, 0]], [150, [0, 0, 0]]],
+  };
+  const pose = (t, armsAtRest) => {
+    const f = t * FPS, fall = f <= A13.land;
+    resetJoints();
+    // (miloHandsOverMouth moved the head and arm pivots last frame: back to their rest places before layBack's bounds)
+    if (br.base) { br.head.position.copy(br.base.head); br.armR.position.copy(br.base.armR); br.armL.position.copy(br.base.armL); }
+    br.legR.rotation.set(...spline(K.legR, t)); br.legL.rotation.set(...spline(K.legL, t));
+    if (!armsAtRest) { br.armR.rotation.set(...spline(K.armR, t)); br.armL.rotation.set(...spline(K.armL, t)); }
+    let tilt = fall ? spline(K.tilt, t) : spline(K.tiltPost, t);
+    // winded: a small fast pant, exactly 0 (and still) at f16, gone by f88
+    if (f > A13.back && f < A13.pantEnd) tilt += P(params, 'pant', 0.012) * (1 - EASE.inOut(remap(f, 70, A13.pantEnd))) * zeroWave(t, A13.back / FPS, { period: 0.55, ratio: 1.13 });
+    const off = fall ? spline(K.back, t) : 0;
+    layBack(brody, { tilt, headDir, hips: hips.clone().add(dN.clone().multiplyScalar(-off)), y0: fall ? Math.max(0, spline(K.y0, t)) : 0, roll: f > A13.roll0 ? spline(K.roll, t) : 0 });
+    return brody.position.clone();
+  };
+  function setState(t) {
+    const f = t * FPS;
+    poseGuest(guest, seg.frame0 / FPS + t);
+    // the chair: tipping onto its front and skidding the last of the way to its fallen spot (off the left of frame)
+    if (f < A13.still) { const k = remap(f, 0, A13.still), kr = EASE.in(k);
+      chair.rotation.set(lerp(0.35, Math.PI / 2, kr), FALLEN_CHAIR.psi, 0, 'YXZ'); chair.position.set(0, 0, 0); chair.updateMatrixWorld(true);
+      const b = new THREE.Box3().setFromObject(chair), c = b.getCenter(V(0, 0, 0)), want = chairEndC.clone().add(V(0.3, 0, -0.45).multiplyScalar(1 - EASE.out(k)));
+      chair.position.set(want.x - c.x, -b.min.y, want.z - c.z); }
+    else { chair.position.copy(chairEnd.pos); chair.rotation.copy(chairEnd.rot); }
+    chair.updateMatrixWorld(true);
+    // Brody: the stills' order (legs and arms, layBack, then the head turn / the hands)
+    const kr = EASE.inOut(remap(f, A13.roll0, A13.hands));
+    let pos = pose(t, false);
+    if (kr > 0) { const pRest = pose(t, true); pos = pos.lerp(pRest, kr); pose(t, false); brody.position.copy(pos); brody.updateMatrixWorld(true); }
+    br.head.rotation.set(...spline(K.head, t), 'YXZ');
+    // B13 0.0-0.6 (local 3.0-3.6 s): both hands over his mouth (miloHandsOverMouth eases it), from wherever the arms are
+    miloHandsOverMouth(brody, { k: clamp01(remap(t, 3.0, 3.6)), face: FACES.brody, handY: 3.8, headFwd: 0.12 });
+    brody.updateMatrixWorld(true);
+    // during the roll his height eases straight from the back pose's (f90) to S13-end.png's (f108; its layBack grounds
+    // him with the arms at rest, so once the hands are up his side sits ~0.4 off the boards); never into the boards
+    if (kr > 0 && kr < 1 && rollY) { brody.position.y = lerp(rollY[0], rollY[1], kr); brody.updateMatrixWorld(true);
+      const lo = new THREE.Box3().setFromObject(brody, true).min.y; if (lo < 0) { brody.position.y -= lo; brody.updateMatrixWorld(true); } }
+  }
+  let rollY = null;
+  { setState(A13.roll0 / FPS); const y0 = brody.position.y; setState(A13.hands / FPS); rollY = [y0, brody.position.y]; }
+  const focus = () => br.head.getWorldPosition(V(0, 0, 0));
+  return { apt, guest, gp, brody, chair, camera, setState, focus, K, A: A13, H9, H16 };
+}
+
+async function animated({ W, H, params, renderer }) {
+  const scene = new THREE.Scene();
+  const st = stageS13Anim(scene, W, H, params);
+  st.setState(0);
+  hideInside(st.apt, ...UPPER_CABINETS);
+  hideInside(st.apt, V(-8.4, -0.1, 8.4), V(-6.8, 3.2, 10.1));   // the couch-side plant at the lens (the stills' cheat)
+  const light = lightState(renderer, scene, st.apt, 'day', { k: 0.35, at: v3(P(params, 'keyAt', [-6.6, 3.5, 4.0])), intensity: P(params, 'key', 80), hemi: P(params, 'hemi', 0.55),
+    from: v3(P(params, 'from', [-11.3, 6.4, 6.8])), angle: P(params, 'angle', 0.75), penumbra: 0.8 });
+  light.finish();
+  const subs = subsFor([[0, 16, 6], [17, 30, 2], [88, 110, 3]], 1);
+  return animBake(renderer, scene, st.camera, W, H, { focus: st.focus, aperture: P(params, 'ap', 0.0003), exposure: P(params, 'exposure', 0.95),
+    bloom: { strength: 0.25, radius: 0.5, threshold: 0.92 }, post: { grain: 0.05, vignette: 0.45 }, setState: st.setState, subs });
 }
