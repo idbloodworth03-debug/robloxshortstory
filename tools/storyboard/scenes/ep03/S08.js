@@ -22,17 +22,18 @@
 //     and 'It can't'), then a shallow breath (0.35 of the calm amplitude, 3.2 s cycle) eases in from f34 (fix phase: and
 //     from f76 the limbo's knee dip and lean back begin, so S09a's cut lands on the move); before f76 it never moves
 //     his head more than 0.006 rad. S08.png = f18 (dead still: exact). 1 sub-frame, 2 on f76-f81 (the limbo's start).
-//   S08b (115 f, B16 -0.0133-3.82; episode f1703-1817): locked off. f0 CLICK: the beam snaps on at full on frame 0 (no
-//     ramp) on the empty doorway. A scared hand: the aim trembles (smooth noise 7 + 11 Hz, 0.05 units at the doorway) and
-//     wanders slowly (0.6 Hz, 0.06). f80 (2.6803 s, the end of 'doors'): the drift starts, EASE.inOut to the doorway's
-//     right, on the wall toward the hall, settled on f114 (the last frame = S08-b16-end). S08-b16 = f2. 2 sub-frames on
-//     the drift (f80-f114), 1 elsewhere. The monster: poseGuest(1703/30 + t) at Brody's door, off this lens.
+//   S08b (114 f, B16 0.0167-3.8167; episode f1934-2047; story v3, re-timed: v2 115 f from f1703): locked off. f0 CLICK:
+//     the beam snaps on at full on frame 0 (no ramp) on the empty doorway. A scared hand: the aim trembles (smooth noise
+//     7 + 11 Hz, 0.05 units at the doorway) and wanders slowly (0.6 Hz, 0.06). f80 (2.6503 s, the end of 'doors.',
+//     67.117 s; v2 2.6803, the same beat time B16 2.667): the drift starts, EASE.inOut to the doorway's right, on the wall
+//     toward the hall, settled on f113 (the last frame = S08-b16-end). S08-b16 = f1. 2 sub-frames on the drift
+//     (f80-f113), 1 elsewhere. The monster: poseGuest(1934/30 + t) at Brody's door, off this lens.
 // params: { tag: '' | 'b16' | 'b16-end', beat, t, segment, seg, cam, look, fov, key, keyAt, hemi, exposure, report }
 import * as THREE from 'three';
 import { setupStateP3, lightState, makeApartmentP3, DOORS, doorPt } from '../../lib/ep03-set.js';
 import { stageMiloDoor, mkCam, bake, P, v3, V, pixels, guestPointsP3, screenGapPx, clearance3D, S08_CAM } from './s0110-stage.js';
 import { poseGuest, makeGuest, guestPoints } from '../../lib/ep03-guest-pose.js';
-import { segOf, g3Bake, subsF, headBackdrop, EASE, remap, noise1, F } from '../../lib/ep03-anim-g3.js';
+import { segOf, g3Bake, subsF, headBackdrop, EASE, remap, noise1, F, SEGS } from '../../lib/ep03-anim-g3.js';
 
 // Milo's flashlight bulb, held out at his chest (S19.js BULB, the same beam in S19 / S20; copied, not imported)
 const BULB = [-5.4, 4.6, 5.45];
@@ -42,19 +43,21 @@ export const S08_VIEW_STEP3 = { pos: [-4.6, 9.3, 9.8], target: [-6.9, 3.3, -1.0]
 export const CAMERA = { pos: S08_VIEW.pos, target: S08_VIEW.target, fov: S08_VIEW.fov,
   label: "THE REVEAL: high, just behind Brody, into Milo's doorway; the monster whole in the dawn, frozen mid-reach, its head against the dark doorway (B07); dark and empty in the beam (B16)" };
 // the still frames of each appearance (local frames; edit/timeline.json 'stills')
-const STILL_F = { '': 18, b16: 2, 'b16-end': 114 };
-const B16 = { drift: [2.6803, 3.8], tremble: 0.05, wander: 0.06 };
+// story v3: S08-b16 at B16 0.05 = local f1, S08-b16-end = the last frame f113 (v2: f2, f114)
+const STILL_F = { '': 18, b16: 1, 'b16-end': SEGS.S08b.frames - 1 };
+// the drift: from the end of 'doors.' (B16 2.667 = local 2.6503) to the last frame (v2 [2.6803, 3.8])
+const B16 = { drift: [2.6503, (SEGS.S08b.frames - 1) / 30], tremble: 0.05, wander: 0.06 };
 
 export default async function ({ W, H, params, renderer }) {
   const sg = segOf(params, 'S08');
   const tag = params.tag || '';
   const b16 = sg.anim ? sg.id === 'S08b' : tag.startsWith('b16');
   const seg = b16 ? 'S08b' : 'S08a';
-  const F0 = b16 ? 1703 : 613;
+  const F0 = b16 ? SEGS.S08b.frame0 : 613;          // story v3: S08b from f1934 (v2 1703)
   // still mode = the animation's frame at the still's time
   const tStill = F(STILL_F[b16 ? (tag === 'b16-end' ? 'b16-end' : 'b16') : '']);
   const beat = b16 ? 'B16' : 'B07';
-  const s = setupStateP3('S08', { beat, t: b16 ? -0.0133 + tStill : 0.4033 + tStill });
+  const s = setupStateP3('S08', { beat, t: b16 ? SEGS.S08b.beatT0 + tStill : 0.4033 + tStill });
   const scene = new THREE.Scene();
   const apt = makeApartmentP3(s); scene.add(apt);
   const camera = mkCam(W, H, P(params, 'cam', S08_VIEW.pos), P(params, 'look', S08_VIEW.target), P(params, 'fov', S08_VIEW.fov));
@@ -120,7 +123,7 @@ export default async function ({ W, H, params, renderer }) {
       poseGuest(guest, F0 / 30 + tt);
       L.key.target.position.copy(aim(tt)); L.key.target.updateMatrixWorld(true);
     };
-    subs = subsF([[80, 114, 2]]);
+    subs = subsF([[80, SEGS.S08b.frames - 1, 2]]);
     exposure = P(params, 'exposure', 1.45);
     if (params.report) {
       const gpt = guestPoints(F0 / 30 + tStill);

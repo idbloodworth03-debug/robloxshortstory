@@ -11,7 +11,7 @@
 // his right arm tucked in front of him so it stays clear of the lamp.
 // The monster and Brody are behind the lens (it stays lit by this beam: frozen).
 // FRAMES: ''  S20.png  B18 t 0.30 (on 'Brody.'; the cut to S19 is on 'Don't'). One frame: the shot does not move.
-// ANIMATION (step 4, segment S20 of edit/timeline.json: f2010-f2044, 35 frames; lib/ep03-anim-g6.js miloAt):
+// ANIMATION (step 4, segment S20 of edit/timeline.json: story v3 f2318-f2352 (v2 f2010-f2044, the same clip), 35 frames; lib/ep03-anim-g6.js miloAt):
 //   camera locked off; the flashlight and its beam never move (rock steady: the left arm is re-aimed at the same grip
 //   every frame); no lip-sync (the mouth decal never changes). Speech is carried by ONE head gesture on 'Brody.' (onset
 //   local 0.22 s = f6.6, the apex on f7): f0-f4 the head lifted a hair and back (the inhale), f4-f7 a small nod down and

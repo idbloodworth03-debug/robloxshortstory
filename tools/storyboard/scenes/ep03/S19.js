@@ -31,25 +31,31 @@
 //        the wall (in the step-3 look both were the same blue-black: his shadow's edge could not be seen). The beam is
 //        aimed once, from his B17 pose (Milo holds it rock steady: it never re-aims as Brody turns).
 // SCREEN DIRECTION (this location): the monster and its doorway frame LEFT, Brody frame right, the beam from off frame left.
-// ANIMATION PLAN (step 4; edit/timeline.json; local frames; Brody's states from lib/ep03-anim-g6.js brodyAt; the monster
-// posed every sub-frame by lib/ep03-guest-pose.js poseGuest (frozen in his doorway, the same numbers every frame)):
-//   S19a  f1818-f1933 (116 f, B17 0.0-3.87 s, the wide). f0 the hard cut on the scare peak (the CLACK; the edit shakes
+// ANIMATION PLAN (step 4, re-timed for STORY v3; edit/timeline.json; local frames; Brody's states from
+// lib/ep03-anim-g6.js brodyAt; the monster posed every sub-frame by lib/ep03-guest-pose.js poseGuest (frozen in his
+// doorway, the same numbers every frame)):
+//   S19a  f2048-f2163 (116 f, B17 0.0-3.87 s, the wide; v2 f1818, moved +230, the same picture). f0 the hard cut on the scare peak (the CLACK; the edit shakes
 //         the frame, C4 12 f / 24 px / 6%: never the 3D camera). f0-f17 breath HELD (dead still after the scare, C3); the
 //         fear breathing eases in f18-f42 (1.4 s cycle, shoulders/head 0.022, nod 0.012: tiny), exactly 0 at f30
 //         (S19.png). The camera: a barely visible push, 0.34 units along the lens axis (2.6%), eased over the segment,
 //         exactly CAMERA at f30. Nothing else moves. Sub-frames 1.
-//   S19b  f1934-f2009 (76 f, B17 3.87-6.40 s, FIX 6: the close, variant 'close'): cut in the gap before 'If' (223 ms
-//         after 'anyway.', 191 ms before 'If'); CAMERA's position, a 19-degree lens turned onto its fingers and the top of
-//         Brody's head shadow (CLOSE; rendered in 3D, not a crop); locked off; only his breathing (continuous with S19a:
-//         the shadow's edge breathes a hair under its fingertips). f34 = S19-close.png (on 'shadow'). Sub-frames 1.
-//   S19c  f2045-f2086 (42 f, B18 1.17-2.57 s; FIX 5; the last frame is the FREEZE): the cut on 'Don't' (onset 19 ms
-//         into f0). The wide, locked off (C1: the final shot). f0 breathing (continuous); f1 turn-start: the breath stops
-//         (gone by f12), the shoulders come up first (the flinch on his name, hunch 0.03 by f9), then his head and
-//         shoulders turn toward his door as a waist twist (feet planted, no slide): body 0 -> 0.12 -> 0.25 rad, head
-//         0 -> 0.25 -> 0.5 (+0.052 overshoot at f31, settled by f37), hunch -> 0.06 -> 0.13; f22 = S19-b18.png exactly;
-//         f37 turned: DEAD STILL f37-f41 (sharp freeze frame = S19-end.png). His shadow's top edge climbs toward its
-//         fingers: gap 62 px (f0) -> 45 (f22) -> 29 (f37-f41) at 1080 wide (fine 1 px measure), never 0, never on them.
-//         Sub-frames 3 on f1-f36 (a slow move), 1 on f0 and f37-f41.
+//   S19b  f2164-f2317 (154 f, B17 3.86-9.00 s, FIX 6: the close, variant 'close'; v3): cut in the gap before 'Light'
+//         (219 ms after 'anyway.', 196 ms before 'Light'); CAMERA's position, a 19-degree lens turned onto its fingers
+//         and the top of Brody's head shadow (CLOSE; rendered in 3D, not a crop), held through 'Light holds it.' (f6),
+//         'Shadows don't.' (f45) and 'If he turns, his shadow hits its hand.' (f84-f141). A very slow push-in along the
+//         close lens's axis (PUSH_CLOSE units, eased over the segment, ~3.5%), exactly CLOSE at f6 = S19-close.png (on
+//         'Light'). Only his breathing moves (continuous with S19a: the shadow's edge breathes a hair under its
+//         fingertips); it is lit: it never moves. Sub-frames 1.
+//   S19c  f2353-f2452 (100 f, B18 1.17-4.51 s; FIX 5; story v3; the last frame is the FREEZE): the cut on 'Don't'
+//         (onset 13 ms into f0). The wide, locked off (C1: the final shot). f0-f75 STILL through Milo's 'Don't turn
+//         around.' and his own 'Why?' (f43, no lip-sync: he doesn't move), breath only (continuous); the breath is held
+//         on "What's" (gone f66-f78). f76 turn-start, on 'behind': the shoulders come up first (hunch 0.03 by f80), then
+//         his head and shoulders turn toward his door as a waist twist (feet planted, no slide): body 0 -> 0.15 -> 0.31
+//         rad, head 0 -> 0.25 -> 0.5 (+0.052 overshoot at f91, settled by f96), hunch -> 0.06 -> 0.13; f84 =
+//         S19-b18.png exactly (the last frame of 'behind'); f96 turned: DEAD STILL f96-f99 (sharp freeze frame =
+//         S19-end.png; 'me?' ends at f91). His shadow's top edge climbs toward its fingers and the gap closes (measured
+//         per frame, reported in the V3C notes), never under 20 px, never on them. Sub-frames 3 on f77-f95 (the turn),
+//         1 elsewhere.
 import * as THREE from 'three';
 import {
   makeApartmentP3, setupStateP3, lightState, makeGuestP3, doorwayPose, doorwayCheck, shadowGap, reachArm, clearance3D, screenGapPx,
@@ -60,7 +66,7 @@ import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { mkCam, P, v3, layoutFlags, fallenChair, seen } from './S11-S20-lib.js';
 import { poseGuest } from '../../lib/ep03-guest-pose.js';
 import { animBake, subsFor } from '../../lib/ep03-anim-g4.js';
-import { segOf, brodyAt, setBrody, brodyOnlyFill, fineShadowGap, STILL_FRAMES, TURN_END_FRAME, EASE, remap, FPS } from '../../lib/ep03-anim-g6.js';
+import { segOf, brodyAt, setBrody, brodyOnlyFill, fineShadowGap, STILL_FRAMES, TURN_START_FRAME, TURN_END_FRAME, EASE, remap, FPS } from '../../lib/ep03-anim-g6.js';
 
 // fix phase (sync must_fix 1): the lens 0.7 lower (y 6.8 -> 6.1, a touch more upward: it towers more), opened 44 -> 50
 // degrees and panned a hair left (target [5.0, 3.35, 6.95] -> [5.0, 3.2, 6.7]; the side wall at z 10 stays just out of
@@ -84,7 +90,7 @@ export const GUEST_LOOK = [-3, 4.5, 9];               // its peephole turned tow
 // frame: the still's episode frame (edit/timeline.json): Brody's state there comes from lib/ep03-anim-g6.js brodyAt, so a
 // still is the same picture as that frame of the animated clip (S19-end = S19c's last frame, which the FREEZE holds).
 const TAGS = { '': { beat: 'B17', t: 1.0, frame: STILL_FRAMES.s19 }, b18: { beat: 'B18', t: 1.9, frame: STILL_FRAMES.b18 },
-  end: { beat: 'B19', t: 3.0, frame: STILL_FRAMES.end }, close: { beat: 'B17', t: 5.0, frame: 1968, close: true } };
+  end: { beat: 'B19', t: 3.0, frame: STILL_FRAMES.end }, close: { beat: 'B17', t: 4.0633, frame: STILL_FRAMES.close, close: true } };
 // FIX 6 (B17's second appearance, S19b): the SAME camera position (no new setup), a tighter lens (rendered in 3D, not a
 // crop) turned onto its fingers and the top edge of Brody's head shadow on the wall under them. CLOSE.look is set from
 // the scene (between the lowest fingertip and the top of his beanie) plus CLOSE.shift (world units).
@@ -92,6 +98,10 @@ export const CLOSE = { fov: 19, shift: [0, -0.1, 0.05], label: 'S19 close (fix 6
 // S19a: a barely visible push (C1; 'no camera move, or a barely visible push'): a dolly of PUSH units along the lens
 // axis over the segment, eased, anchored so the camera is exactly CAMERA at S19.png's frame (local 1.0 s).
 export const PUSH = 0.34;
+// S19b (story v3: 5.13 s on the close, three lines): a very slow push-in of PUSH_CLOSE units along the close lens's
+// axis, eased over the segment, anchored so the camera is exactly the still's at S19-close.png's frame (local f6).
+export const PUSH_CLOSE = 0.46;
+const CLOSE_STILL_LF = 6;
 // FIX 5/6: the Brody-only cold fill (lib/ep03-anim-g6.js brodyOnlyFill): intensity, colour, cone
 export const FILL = { intensity: 10, color: 0x6c80b8, angle: 0.3, penumbra: 0.7 };
 
@@ -150,7 +160,7 @@ export default async function ({ W, H, params, renderer }) {
   brody.userData.rig.head.traverse((o) => { if (o.isMesh && o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width < 0.05 && o.material) {
     o.material = o.material.clone(); o.material.roughness = 0.95; if ('clearcoat' in o.material) o.material.clearcoat = 0; } });
   if (params.noCast) for (const f of [params.noCast === 'guest' ? guest : brody]) f.traverse((o) => { if (o.isMesh) o.castShadow = false; }); // debug: whose shadow is whose
-  // THE MONSTER: posed only by lib/ep03-guest-pose.js (Brody's doorway, the one frozen pose from f1703; identical to
+  // THE MONSTER: posed only by lib/ep03-guest-pose.js (Brody's doorway, the one frozen pose from f1934 (v3); identical to
   // stageS19's solve, which it copies). Every sub-frame in the clips, the still's frame here.
   const epOf = (t) => (seg.anim ? seg.frame0 / FPS + t : T.frame / FPS);
   poseGuest(guest, epOf(0));
@@ -188,8 +198,14 @@ export default async function ({ W, H, params, renderer }) {
     intensity: fillI, color: P(params, 'g6fillColor', FILL.color), angle: P(params, 'g6fillAngle', FILL.angle), penumbra: FILL.penumbra });
   light.finish();
   // ---------------------------------------------------------------------------------------- per-frame state
-  const camDir = camLook.clone().sub(camPos).normalize();
-  const pushAt = (t) => (seg.anim && seg.seg === 'a' ? PUSH * (EASE.inOut(remap(t, 0, seg.frames / FPS)) - EASE.inOut(remap(1.0, 0, seg.frames / FPS))) : 0);
+  const camDir = lookAt.clone().sub(camPos).normalize();     // the lens axis (the wide: camLook; the close: its own)
+  const pushAt = (t) => {
+    if (!seg.anim) return 0;
+    const ease = (x) => EASE.inOut(remap(x, 0, (seg.frames - 1) / FPS));
+    if (seg.seg === 'a') return PUSH * (EASE.inOut(remap(t, 0, seg.frames / FPS)) - EASE.inOut(remap(1.0, 0, seg.frames / FPS)));
+    if (seg.seg === 'b') return PUSH_CLOSE * (ease(t) - ease(CLOSE_STILL_LF / FPS));
+    return 0;
+  };
   const setState = (t) => {
     const epT = epOf(t);
     poseGuest(guest, epT);                                  // frozen in his doorway: the same numbers every frame
@@ -234,8 +250,8 @@ export default async function ({ W, H, params, renderer }) {
   const bakeOpts = { focus: focusPt, aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
     bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } };
   if (!seg.anim) return shotBake(renderer, scene, camera, W, H, bakeOpts);
-  // the clips: the turn (S19c f1-f36) gets 3 sub-frames (a slow move: C2 2-4); holds, the breathing and the push 1
-  const subs = seg.seg === 'c' ? subsFor([[1, TURN_END_FRAME - 1, 3]], 1) : () => 1;
+  // the clips: the turn (S19c f77-f95) gets 3 sub-frames (C2 2-4); holds, the breathing and the pushes 1
+  const subs = seg.seg === 'c' ? subsFor([[TURN_START_FRAME + 1, TURN_END_FRAME - 1, 3]], 1) : () => 1;
   const job = animBake(renderer, scene, camera, W, H, { ...bakeOpts, setState, subs });
   // measuring run (params.measure): the fine shadow gap and the key pixels of every rendered frame, on stderr
   if (params.measure) {

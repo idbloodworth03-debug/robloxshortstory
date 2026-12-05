@@ -29,7 +29,7 @@ export const SEGS = {
   S09b: { frame0: 759, frames: 27, beat: 'B08', beatT0: 2.13 },
   S10a: { frame0: 786, frames: 82, beat: 'B09', beatT0: -0.01 },
   S10b: { frame0: 1262, frames: 113, beat: 'B13', beatT0: 3.2967 },   // story v3: B13 'It' -> B14 'Up' (v2 1216, 54 frames, B13 1.7633)
-  S08b: { frame0: 1703, frames: 115, beat: 'B16', beatT0: -0.0133 },
+  S08b: { frame0: 1934, frames: 114, beat: 'B16', beatT0: 0.0167 },   // story v3: after B15's black (v2 1703, 115 frames, B16 -0.0133)
 };
 // render_timeline.py passes { segment: 'S09b', seg: 'b' }; still mode (render.js) passes neither (the module keeps its
 // storyboard behaviour: tag / t params). An animate.js test may pass seg alone.
