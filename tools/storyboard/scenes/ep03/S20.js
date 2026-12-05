@@ -2,12 +2,13 @@
 // storyboard mockup (not AI output, not a final frame).
 // "Brody. Don't turn around." Milo holds the beam rock steady on Brody (and on it, behind Brody in his doorway). We look
 // back down the beam at him: the beam comes toward the lens with a soft warm flare off the old bulb; Milo's face is just
-// behind it, left of centre, the flashlight held up in his left hand beside his head (screen right). He says it out loud
+// behind it, left of centre, the flashlight held out in his left hand at his chest (screen right). He says it out loud
 // (no lip-sync: his mouth decal never moves).
-// The bulb is where S19's solve put it, (-8.79, 5.8, 5.62) (S19 rep.beamSolve), so the beam is the same beam. That is
-// above his eyes, so he holds it up one-handed; he is slid along the floor until the straight arm reaches, which puts his
-// feet at about (-10.78, 0, 6.7) (rep.world.mp), just past the kitchen counter's end and 3.3 from the library's
-// MILO_BEAM_SPOT (flagged). Clear of the counter, the upper cabinets and the floor lamp (rep.overlaps []).
+// The bulb is S19's BULB, (-5.4, 4.6, 5.45) (REVIEW RESTAGE: lowered to his chest so Brody's head shadow sits just under
+// its fingertips on the wall in S19), so the beam is the same beam. He holds it out one-handed at chest height, straight
+// arm; he is slid along the floor until the arm reaches, which puts his feet at (-8.47, 0, 6.21) (rep.world.mp), the
+// library's MILO_BEAM_SPOT: clear of the kitchen counter's end, the upper cabinets and the floor lamp (rep.overlaps []),
+// his right arm tucked in front of him so it stays clear of the lamp.
 // The monster and Brody are behind the lens (it stays lit by this beam: frozen).
 // FRAMES: ''  S20.png  B18 t 0.30 (on 'Brody.'; the cut to S19 is on 'Don't'). One frame: the shot does not move.
 // CAMERA: locked off, about 5 out along the beam from the bulb, 12 degrees off its axis (see CAMERA).
@@ -20,9 +21,9 @@ import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { mkCam, P, v3, layoutFlags, fallenChair, faceDir, seen, under } from './S11-S20-lib.js';
 
-export const BULB_S19 = [-8.79, 5.8, 5.62];          // S19's solved beam origin
-export const BEAM_AT = [-1.5, 5.6, 7.3];             // toward Brody's head (BRODY_SPOT in S19), the beam's centre line
-export const CAMERA = { pos: [-3.9, 5.4, 5.7], target: [-9.6, 4.75, 6.2], fov: 42, label: 'S20' };
+export const BULB_S19 = [-5.4, 4.6, 5.45];           // S19's BULB (the same beam)
+export const BEAM_AT = [5.7, 5.9, 8.4];              // toward Brody's head (BRODY_SPOT in S19), the beam's centre line
+export const CAMERA = { pos: [-0.7, 5.1, 5.6], target: [-8.5, 4.6, 6.3], fov: 42, label: 'S20' };
 
 function aimArm(fig, arm, at, len = 1.75) {
   const sh = arm.getWorldPosition(V(0, 0, 0));
@@ -61,7 +62,7 @@ export default async function ({ W, H, params, renderer }) {
   if (params.milo) milo.position.copy(v3(params.milo)); else milo.position.set(shWant.x - shL0.x, 0, shWant.z - shL0.z);
   milo.updateMatrixWorld(true);
   const aL = aimArm(milo, mr.armL, gL);
-  mr.armR.rotation.set(...P(params, 'armR', [-0.1, 0, 0]));
+  mr.armR.rotation.set(...P(params, 'armR', [-0.3, 0, 0.7]));
   rep.hands = { leftMiss: aL.miss, gripY: +gL.y.toFixed(2) };
   milo.updateMatrixWorld(true);
   const mp = milo.position.clone();
@@ -74,7 +75,7 @@ export default async function ({ W, H, params, renderer }) {
   // clear of the kitchen counter, the upper cabinets, the floor lamp (per mesh, world AABBs)
   { const hits = new Set(); const ob = apt.userData.obstacles || {};
     milo.traverse((o) => { if (!o.isMesh || o.name === 'FACE') return; const bb = new THREE.Box3().setFromObject(o);
-      for (const [k, box] of Object.entries(ob)) if (box.intersectsBox(bb)) hits.add(k); });
+      for (const [k, box] of Object.entries(ob)) if (box.intersectsBox(bb)) hits.add(params.dbg ? k + ':' + (o.name || o.parent.name) + ':' + bb.min.toArray().map((x) => x.toFixed(1)) + '/' + bb.max.toArray().map((x) => x.toFixed(1)) : k); });
     const fb = new THREE.Box3().setFromObject(fl); for (const [k, box] of Object.entries(ob)) if (box.intersectsBox(fb)) hits.add('flashlight:' + k);
     rep.overlaps = [...hits]; }
   rep.world = Object.fromEntries(Object.entries({ mp, mh, eye, shL: mr.armL.getWorldPosition(V(0, 0, 0)), gL, bulb, tail: fl.localToWorld(V(0, 0, -0.66)) }).map(([k, v]) => [k, v.toArray().map((x) => +x.toFixed(2))]));

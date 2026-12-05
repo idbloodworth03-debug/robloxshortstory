@@ -16,7 +16,7 @@
 // LIGHT: 'sunset-strip' (the room's last light; the strip itself is on its fingers, off frame) + a soft dusk spill from
 // the window side and a faint bounce so both boys read.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, V, makeBrodyP3, guestFingertip, BRODY_OPEN } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, V, makeBrodyP3, guestFingertip, BRODY_OPEN, DUSK_LADDER, STRIP_FROM, DUSK_EXPOSURE } from '../../lib/ep03-set.js';
 // (no face import: Brody keeps his locked grin decal, VIDEO_RULES A5)
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
@@ -84,12 +84,14 @@ export default async function ({ W, H, params, renderer }) {
     rep.brodyBox = [bb.min.toArray().map((x) => +x.toFixed(2)), bb.max.toArray().map((x) => +x.toFixed(2))]; }
   // light
   const tip = guestFingertip(guest, 'L', 1);
-  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: s.stripW, slide: s.stripSlide, from: v3([-11.2, 5.2, 5.4]),
-    intensity: 300, angle: 0.2, hemi: P(params, 'hemi', tag === '' ? 0.3 : 0.18) });
+  // REVIEW (B15): the dusk ladder level (S18 0.45, S18-end 0.42; S18-end was brighter than S17): ambient, spill, bounce
+  const level = P(params, 'level', DUSK_LADDER[tag === 'end' ? 'S18-end' : 'S18']), lk = level / 0.55; rep.level = level;
+  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: s.stripW, slide: s.stripSlide, from: STRIP_FROM,
+    intensity: P(params, 'key', 200), level, ...(params.hemi !== undefined ? { hemi: params.hemi } : {}) });
   const focusP = tag === 'end' ? br.head.getWorldPosition(V(0, 0, 0)) : br.body.getWorldPosition(V(0, 0, 0)).lerp(br.head.getWorldPosition(V(0, 0, 0)), P(params, 'spillToHead', 0.7));
-  const spill = new THREE.SpotLight(0xffa070, P(params, 'spill', tag === '' ? 45 : 60), 0, 0.5, 0.85, 1.2);
+  const spill = new THREE.SpotLight(0xffa070, P(params, 'spill', (tag === '' ? 45 : 40) * lk), 0, 0.5, 0.85, 1.2);
   spill.position.copy(v3(P(params, 'spillFrom', tag === '' ? [-1.0, 8.5, -1.0] : [-5.5, 8.0, 2.0]))); spill.target.position.copy(focusP); scene.add(spill, spill.target);
-  const bounce = new THREE.SpotLight(0xc8a08a, P(params, 'bounce', 14), 0, 0.45, 0.9, 1.2);
+  const bounce = new THREE.SpotLight(0xc8a08a, P(params, 'bounce', 14 * lk), 0, 0.45, 0.9, 1.2);
   bounce.position.copy(camPos.clone().add(V(0.6, 2.2, 0.4))); bounce.target.position.copy(focusP); scene.add(bounce, bounce.target);
   light.finish();
   const bh = br.head.getWorldPosition(V(0, 0, 0));
@@ -105,6 +107,6 @@ export default async function ({ W, H, params, renderer }) {
   rep.layout = layoutFlags(rep.px, ['brodyHead', 'battery']);
   rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  return shotBake(renderer, scene, camera, W, H, { focus: focusP, aperture: P(params, 'ap', 0.0005), exposure: P(params, 'exposure', 1.2),
-    bloom: { strength: 0.3, radius: 0.5, threshold: 0.88 }, post: { grain: 0.05, vignette: 0.5 } });
+  return shotBake(renderer, scene, camera, W, H, { focus: focusP, aperture: P(params, 'ap', 0.0005), exposure: P(params, 'exposure', DUSK_EXPOSURE[tag === 'end' ? 'S18-end' : 'S18']),
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.97 }, post: { grain: 0.05, vignette: 0.5 } });
 }

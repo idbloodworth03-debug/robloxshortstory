@@ -9,21 +9,23 @@
 //   ''      S14.png       B14 ~1.0 s: early morning (timelapse k 0.08: low gray-gold sun from the bare window), out cold.
 //   'mid'   S14-mid.png   B14 ~2.0 s: midday (k 0.5: white sun high, the patch swept across the floor), still asleep,
 //                         slumped further (Milo's head on Brody's shoulder).
-//   'end'   S14-end.png   B14 2.68-2.95 ('sunset'): the room gone orange (sunset), both jolt upright (Milo's eyes wide;
+//   'end'   S14-end.png   B14 2.68-2.95 ('sunset'): REVIEW: a dim warm dusk (the top of the B15 dusk ladder, DUSK_EXPOSURE), both jolt upright (Milo's eyes wide;
 //                         Brody keeps his locked grin).
 // The phones never light. The corner clock overlay (6:02 AM -> 5:57 PM) is the editor's (top left; kept clear).
 // CAMERA: locked off, high in the corner beside the TV (on the room's right wall), looking down across the coffee table
-// at the couch (see CAMERA): the phones and cables bottom right, the boys centre, the sun patch on the back wall. Brody's
+// at the couch (see CAMERA; REVIEW: phones at about x 780, y 1056 of 1080x1920, Milo's head x 776), the boys centre. Brody's
 // open door lands frame LEFT, at the edge: it is on the TV's own wall, so from beside the TV it can only be frame left.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, makeBrodyP3, V, COFFEE_TABLE } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, makeBrodyP3, V, COFFEE_TABLE, DUSK_EXPOSURE } from '../../lib/ep03-set.js';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
-import { BRODY_ASLEEP } from '../../lib/ep02v2-set.js';
+import { BRODY_ASLEEP, matteHair } from '../../lib/ep02v2-set.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
 import { mkCam, P, v3, sitOnCouch, CLOSED_EYES_MILO, layoutFlags, isRib, fallenChair } from './S11-S20-lib.js';
 
-export const CAMERA = { pos: [5.6, 9.2, -3.6], target: [3.5, 1.8, 3.6], fov: 86, label: 'S14' };
+// REVIEW: panned right (content ~150 px left at 1080) and tilted down so both heads sit clear of the right-side UI and the
+// dead phones (moved to the table's +x end in ep03-set.js) land above the caption band
+export const CAMERA = { pos: [5.6, 9.2, -3.6], target: [2.0, -0.9, 3.6], fov: 86, label: 'S14' };
 const TAGS = { '': { t: 1.3, k: 0.08 }, mid: { t: 2.0, k: 0.5 }, end: { t: 2.9, k: 1 } };
 export const SEATS = { milo: [0.15, 3.35], brody: [2.95, 3.35] };
 
@@ -63,6 +65,7 @@ export default async function ({ W, H, params, renderer }) {
     br.armR.rotation.set(-1.0, 0, 0.45); br.armL.rotation.set(-0.85, 0, -0.5);
     setFace(milo, FACE_VARIANTS.miloScared); // Brody keeps his locked grin (VIDEO_RULES A5)
   }
+  matteHair(milo);                                  // REVIEW: no hot glare on his hair
   milo.updateMatrixWorld(true); brody.updateMatrixWorld(true);
   // checks: the two boys do not intersect each other (heads together, not through each other)
   const gap = minGap(meshObbs(milo, (o) => o.name !== 'FACE'), meshObbs(brody, (o) => !isRib(o) && o.name !== 'FACE'));
@@ -70,15 +73,17 @@ export default async function ({ W, H, params, renderer }) {
   // light: the time-lapse sun from the bare window (k: morning .. noon .. sunset)
   // the sun's patch sweeps across the room with the time-lapse (morning: low, on the back wall behind them; noon: high,
   // on the floor and their laps; sunset: low and orange, across their faces)
-  const AT = { '': [0.5, 4.2, 6.5], mid: [1.6, 2.2, 2.4], end: [1.6, 4.0, 3.2] }, KEY = { '': 900, mid: 950, end: 1000 };
+  // REVIEW: 6 AM is a flat gray-gold glow (a wide soft key, more hemi), not a spotlight oval; the sun patch only from midday
+  const AT = { '': [0.5, 4.2, 6.5], mid: [1.6, 2.2, 2.4], end: [1.6, 4.0, 3.2] }, KEY = { '': 420, mid: 950, end: 450 }; // REVIEW: end at the B15 dusk ladder's top (1.0), not a bright orange room
+  const ANG = { '': 1.0, mid: 0.45, end: 0.45 }, HEMI = { '': 0.8, mid: 0.55, end: 0.3 };
   const light = lightState(renderer, scene, apt, tag === 'end' ? 'sunset' : 'timelapse', { k: T.k, at: v3(P(params, 'keyAt', AT[tag])),
-    intensity: P(params, 'key', KEY[tag]), hemi: P(params, 'hemi', tag === 'end' ? 0.35 : 0.55), angle: 0.45 });
+    intensity: P(params, 'key', KEY[tag]), hemi: P(params, 'hemi', HEMI[tag]), angle: P(params, 'angle', ANG[tag]), penumbra: tag === '' ? 1 : undefined });
   light.finish();
   const mh = mr.head.getWorldPosition(V(0, 0, 0)), bh = br.head.getWorldPosition(V(0, 0, 0));
   rep.px = pixels(camera, W, H, { miloHead: mh, brodyHead: bh, table: COFFEE_TABLE.top, brodyDoor: V(6.95, 3.6, 6.2), phone0: apt.userData.props.phones[0].getWorldPosition(V(0, 0, 0)) });
   rep.layout = layoutFlags(rep.px, ['miloHead', 'brodyHead', 'phone0']);
   rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  return shotBake(renderer, scene, camera, W, H, { focus: mh.clone().lerp(bh, 0.5), aperture: P(params, 'ap', 0.0002), exposure: P(params, 'exposure', 1.0),
+  return shotBake(renderer, scene, camera, W, H, { focus: mh.clone().lerp(bh, 0.5), aperture: P(params, 'ap', 0.0002), exposure: P(params, 'exposure', tag === 'end' ? DUSK_EXPOSURE['S14-end'] : 1.0),
     bloom: { strength: 0.25, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.45 } });
 }

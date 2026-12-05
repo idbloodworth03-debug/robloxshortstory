@@ -33,5 +33,5 @@ export default async function ({ W, H, params, renderer }) {
   L.finish();
   const gp = guestPointsP3(st.guest);
   if (params.report) console.error('REPORT ' + JSON.stringify({ beat, t, hugK: s.hugK, px: pixels(camera, W, H, { head: gp.head, top: gp.top, peep: gp.peephole, brodyHead: st.bh.centre, brodyFeet: st.spot }) }));
-  return bake(renderer, scene, camera, W, H, { focus: gp.head.clone().lerp(st.bh.centre, 0.5), exposure: P(params, 'exposure', 2.1) });
+  return bake(renderer, scene, camera, W, H, { focus: gp.head.clone().lerp(st.bh.centre, 0.5), exposure: P(params, 'exposure', 2.0) });
 }

@@ -51,7 +51,7 @@ export function placeAlong(fig, S, dir, dist, yaw) {
 export const MILO_DOOR_POSE = { hips: 1.0, knees: 0.32, head: 0.25, yaw: 0, u: 0, slide: 0, armFwd: 0.12, armIn: 0.16 };
 const ARM_R = { x: -0.3, z: 0.15, elbow: 0.3 };
 const BDIR = V(-0.3, 0, 1), BDIST = 5.9 + 0.78, BYAW = Math.PI + 0.12;
-const GRIP = { v: 5.0, edge: 0.18 };
+const GRIP = { v: 5.0, edge: 0.18, to: [0.35, 0.5, 0.6, 0.6] };
 const REACH = { curl: [[0.12, 0.2, 0.26, 0.32], [0.1, 0.18, 0.24, 0.3], [0.14, 0.22, 0.28, 0.34]], spread: 0.12, wrist: [-0.15, 0, 0], pole: V(1, 0.4, 0).normalize(), palm: V(0, -1, 0) };
 export const REACH_LIFT = 0.1;
 export const checkCam = (W, H, bc) => mkCam(W, H, bc.clone().add(V(4.6, 0.35, -1.0)), bc.clone().add(V(0, 0.05, -0.75)), 40);
@@ -78,7 +78,7 @@ export function stageMiloDoor(scene, { W: _W, H: _H, withBrody = true, reachS08 
   brodyHug(brody, 1, { look: 0.42 });           // the B07 pose: the frozen reach and the head turn are solved against it
   const bh = brodyHeadPoints(brody);
   guestLookAt(guest, bh.centre.clone().add(V(0, 0.3, 0)), { maxYaw: 0.5 });
-  const grip0 = gripFrame(guest, 'L', D, { v: GRIP.v, k: 1, edge: GRIP.edge }); // .knuckle: REF 'hand-dark' frames on it
+  const grip0 = gripFrame(guest, 'L', D, { v: GRIP.v, k: 1, edge: GRIP.edge, to: GRIP.to }); // .knuckle: REF 'hand-dark' frames on it
   const A = captureArmPose(guest, 'L');
   const tipA = guestFingertip(guest, 'L', 1);     // the middle fingertip curled round the casing (the creep's start)
   const dir = shL.clone().sub(bh.centre).normalize();
@@ -92,18 +92,19 @@ export function stageMiloDoor(scene, { W: _W, H: _H, withBrody = true, reachS08 
   }
   const B = captureArmPose(guest, 'L');
   const tipB = rg.target.clone();
-  const creepPoint = (k) => tipA.clone().lerp(tipB, k).add(V(0, 0.6 * Math.sin(Math.PI * k), 0.5 * Math.min(1, k / 0.1) * (1 - k)));
+  // REVIEW: no upward lift (the hand crept up and over before): it peels off the casing and travels level toward him
+  const creepPoint = (k) => tipA.clone().lerp(tipB, k).add(V(0, 0, 0.5 * Math.min(1, k / 0.1) * (1 - k)));
   rg.profilePx = screenGapPx(checkCam(W, H, bh.centre), W, H, guest, 'L', brody); rg.s08Px = screenGapPx(s08, W, H, guest, 'L', brody); rg.refDelta = rgRef.delta;
   const st = {
     guest, brody, D, A, B, rg, shL, spot, bh, r, tipA, tipB, creepPoint, grip0,
     // the left arm: 'grip' with curl k (0 = fingers back across the casing, 1 = curled round its edge), 'creep' k, 'reach'
-    arm(mode, k = 1) {
-      if (mode === 'grip') gripFrame(guest, 'L', D, { v: GRIP.v, k, edge: GRIP.edge });
+    arm(mode, k = 1, gripOpts = {}) {
+      if (mode === 'grip') gripFrame(guest, 'L', D, { v: GRIP.v, k, edge: GRIP.edge, to: GRIP.to, ...gripOpts });
       else if (mode === 'creep') {
         // THE CREEP (B04-B06, dark only): a slow positional path, not lib's joint-angle blend (that swings the hand down
         // past the knee on its way, never toward his face). The middle fingertip lifts off the casing and travels in a
         // shallow arc toward his face, ending exactly on the frozen reach (k 1 = B).
-        if (k <= 0) gripFrame(guest, 'L', D, { v: GRIP.v, k: 1, edge: GRIP.edge });
+        if (k <= 0) gripFrame(guest, 'L', D, { v: GRIP.v, k: 1, edge: GRIP.edge, to: GRIP.to, ...gripOpts });
         else if (k >= 1) blendArmPose(guest, 'L', A, B, 1);
         else reachArm(guest, 'L', creepPoint(k), { ...REACH, maxElbow: 2.6 });
       }

@@ -10,15 +10,20 @@
 // FRAMES (params.tag):
 //   ''      S13.png        B12 t 0.30: he falls into frame, tipped back about 75 degrees in the air, arms flung up, one
 //                          leg kicked up. Grin decal (the locked face) as he falls.
-//   'back'  S13-back.png   B12 t 0.54 (the stamp lands on 'back'): flat on his back, arms at his sides, eyes on it. The
-//                          'RULE 3: BROKEN' stamp slams centre: the centre of the frame is empty wall (no heads).
-//   'end'   S13-end.png    B13 t 0.6-1.79: both hands clamped over his mouth (Milo's move from Part 2). Cut on 'It'.
+//   'back'  S13-back.png   B12 t 0.54 (the stamp lands on 'back'): on his back, head and shoulders lifted off the boards
+//                          (REVIEW: prop 0.32) to stare up at it, arms back on the floor, eyes on it; his face at about
+//                          y 640-830 of 1920, clear of the caption band. The 'RULE 3: BROKEN' stamp slams centre: the
+//                          centre of the frame is empty wall (no heads).
+//   'end'   S13-end.png    B13 t 0.6-1.79: REVIEW: rolled onto his side toward the lens (roll -1.2 about his long axis),
+//                          knees drawn up, both block hands clamped over his mouth (Milo's move from Part 2, the hands
+//                          set a little low so his eyes stay clear), face about y 690-990 of 1920. Cut on 'It'.
 // CAMERA: locked off, low (1.1) near the back wall by the window, looking up the room at its head (see CAMERA). The
 // couch-side plant stands at the lens and is hidden (an off-camera cheat).
 // LIGHT: 'day' (k 0.35), the bare window key on both of them.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, makeBrodyP3, V, CHAIR, brodyHandsOverMouth, doorwayCheck, DOORS } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, makeBrodyP3, V, CHAIR, doorwayCheck, DOORS, FACES } from '../../lib/ep03-set.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
+import { miloHandsOverMouth } from '../../lib/ep02v2-set.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
 import { frozenMiloGuest, mkCam, P, v3, faceDir, isRib, layoutFlags, hideInside, UPPER_CABINETS, fallenChair, FALLEN_CHAIR, S11_CHAIR } from './S11-S20-lib.js';
 
@@ -27,10 +32,12 @@ const TAGS = { '': { beat: 'B12', t: 0.3 }, back: { beat: 'B12', t: 0.54 }, end:
 
 // lay a figure on its back (tilt -PI/2) or part way (falling), head toward `headDir` (xz), the hips at `hips` (xz),
 // the lowest point at y0
-function layBack(fig, { tilt, headDir, hips, y0 }) {
+function layBack(fig, { tilt, headDir, hips, y0, roll = 0 }) {
   const d = headDir.clone().setY(0).normalize();
   const yaw = Math.atan2(-d.x, -d.z); // Ry(yaw) * (0, 0, -1) = d
-  fig.rotation.order = 'YXZ'; fig.rotation.set(tilt, yaw, 0); fig.position.set(0, 0, 0); fig.updateMatrixWorld(true);
+  fig.rotation.order = 'YXZ'; fig.rotation.set(tilt, yaw, 0); fig.position.set(0, 0, 0);
+  if (roll) fig.rotateOnWorldAxis(d, roll);                       // onto his side about his long axis
+  fig.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(fig);
   const hp = fig.userData.rig.body.getWorldPosition(V(0, 0, 0));
   fig.position.set(hips.x - hp.x, y0 - b.min.y, hips.z - hp.z); fig.updateMatrixWorld(true);
@@ -58,22 +65,28 @@ export default async function ({ W, H, params, renderer }) {
     br.armR.rotation.set(-2.5, 0, -0.45); br.armL.rotation.set(-2.2, 0, 0.5);
     br.legR.rotation.set(-0.9, 0, 0); br.legL.rotation.set(-0.25, 0, 0);
     layBack(brody, { tilt: P(params, 'tilt', -1.3), headDir, hips: hips.clone().add(headDir.clone().normalize().multiplyScalar(-0.6)), y0: P(params, 'air', 0.7) });
-  } else {
+  } else if (tag === 'back') {
     br.legR.rotation.set(-0.1, 0, -P(params, 'splay', 0.32)); br.legL.rotation.set(0.05, 0, P(params, 'splay', 0.32));
     // flat on his back, winded, arms flat at his sides (nothing between his face and the lens)
-    if (tag === 'back') { br.armR.rotation.set(0.05, 0, -0.42); br.armL.rotation.set(0.05, 0, 0.42); }
-    layBack(brody, { tilt: -Math.PI / 2, headDir, hips, y0: 0.0 });
+    // REVIEW: his head and shoulders lifted off the boards to stare up at it ('prop' rad), arms back on the floor, so his
+    // face clears the caption band
+    br.armR.rotation.set(0.05 + P(params, 'prop', 0.32), 0, -0.42); br.armL.rotation.set(0.05 + P(params, 'prop', 0.32), 0, 0.42);
+    layBack(brody, { tilt: -Math.PI / 2 + P(params, 'prop', 0.32), headDir, hips, y0: 0.0 });
+  }
+  if (tag === 'end') {
+    // REVIEW (B13): rolled onto his side toward the lens ('roll' about his long axis), knees drawn up, head straight on his
+    // body, both block hands clamped over his mouth (as S19, the hands set a little low so the eyes stay clear from this
+    // low lens). (On his back with the head turned to the lens, the hands landed on top of his face.)
+    br.legR.rotation.set(-0.9, 0, -0.1); br.legL.rotation.set(-0.75, 0, 0.1);
+    layBack(brody, { tilt: -Math.PI / 2, headDir, hips, y0: 0.0, roll: P(params, 'roll', -1.2) });
+    miloHandsOverMouth(brody, { k: 1, face: FACES.brody, handY: P(params, 'handY', 3.8), headFwd: 0.12 });
+    brody.updateMatrixWorld(true);
   }
   // his eyes up at its head (lerped toward the camera so the face reads); hands over the mouth in B13
   brody.updateMatrixWorld(true);
   const hc = br.head.getWorldPosition(V(0, 0, 0));
   const up = gp.head.clone().sub(hc).normalize(), toCam = camPos.clone().sub(hc).normalize();
-  faceDir(brody, up.lerp(toCam, P(params, 'toCam', tag === '' ? 0.6 : 0.85)).normalize());
-  if (tag === 'end') {
-    brodyHandsOverMouth(brody, 1);
-    // keep the eyes on it after the hands' head nudge
-    brody.updateMatrixWorld(true);
-  }
+  if (tag !== 'end') faceDir(brody, up.lerp(toCam, P(params, 'toCam', tag === '' ? 0.6 : 0.85)).normalize());
   // checks: no contact with it or the tipped chair
   const gAll = meshObbs(guest);
   const g1 = minGap(meshObbs(brody, (o) => !isRib(o) && o.name !== 'FACE'), gAll);
@@ -91,6 +104,10 @@ export default async function ({ W, H, params, renderer }) {
   const bh = br.head.getWorldPosition(V(0, 0, 0));
   rep.px = pixels(camera, W, H, { brodyHead: bh, peep: gp.peephole, head: gp.head, top: gp.top, tipL: gp.tipL, chair: apt.userData.chair.getWorldPosition(V(0, 0, 0)), hips: br.body.getWorldPosition(V(0, 0, 0)) });
   { const fn = V(0, 0, 1).transformDirection(br.head.matrixWorld); rep.faceToCamDeg = +THREE.MathUtils.radToDeg(fn.angleTo(camPos.clone().sub(bh).normalize())).toFixed(0); }
+  { // screen boxes (y px at render size) of his head and of the two hands (the arms' lowest blocks)
+    const sb = (o) => { const b = new THREE.Box3().setFromObject(o); const ys = [], xs = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { const q = V(x, y, z).project(camera); xs.push((q.x + 1) / 2 * W); ys.push((1 - q.y) / 2 * H); } return [Math.round(Math.min(...xs)), Math.round(Math.min(...ys)), Math.round(Math.max(...xs)), Math.round(Math.max(...ys))]; };
+    rep.box = { head: sb(br.head), armL: sb(br.armL), armR: sb(br.armR) };
+  }
   rep.layout = layoutFlags(rep.px, ['brodyHead', 'peep', 'head']);
   rep.doorway = doorwayCheck(guest, apt, DOORS.milo, { ignore: ['chair'] }).ok;
   rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };

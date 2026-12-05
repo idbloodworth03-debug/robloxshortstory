@@ -15,9 +15,13 @@
 //   (not in frame).
 // LIGHT: 'dark' (B04, B06: the render fill near the hand, REF hand-dark's numbers); 'sunset-strip' (B15: REF's numbers).
 // Only the creep moves, and only in the dark. Nothing touches: the B06 gap is reported in px.
-// params: { tag: '' | 'end' | 'b06' | 'b15', beat, t, k (creep), cam, look, fov, fill, hemi, exposure, slide, w, report }
+// REVIEW (step 3): the creep has no upward lift (s0110-stage creepPoint): the hand peels off and travels level; the grip
+//   wraps joint by joint (0.35, 0.5, 0.6, 0.6: the tips go round behind the casing's edge, s0110-stage GRIP.to). B06: the
+//   fill centred nearer his face (his grin reads) and exposure 2.0; the profile two-shot lens the review gave can't hold
+//   both here (his face is 5.2 units from the fingers along the wall: at fov 70 one of them is always off the frame).
+// params: { tag: '' | 'end' | 'b06' | 'b15', beat, t, k (creep), cam, look, fov, fill, hemi, exposure, slide, w, wrap, report }
 import * as THREE from 'three';
-import { setupStateP3, lightState, makeApartmentP3 } from '../../lib/ep03-set.js';
+import { setupStateP3, lightState, makeApartmentP3, DUSK_LADDER, STRIP_FROM, DUSK_EXPOSURE } from '../../lib/ep03-set.js';
 import { stageMiloDoor, mkCam, bake, P, v3, V, pixels, guestPointsP3, guestFingertip, screenGapPx, clearance3D } from './s0110-stage.js';
 
 export const CAMERA = { pos: [-1.6, 4.4, 1.6], target: [-4.0, 4.7, -2.85], fov: 52,
@@ -37,17 +41,19 @@ export default async function ({ W, H, params, renderer }) {
   const st = stageMiloDoor(scene, { W, H });
   const k = P(params, 'k', s.creep);
   if (b15) { st.arm('reach'); st.brody.visible = false; } // B15: frozen reach; Brody is at his own door
-  else { st.arm('creep', k); st.brodyPose({ hug: 1, look: 0.42 }); }
+  else { st.arm('creep', k, params.wrap ? { to: params.wrap } : {}); st.brodyPose({ hug: 1, look: 0.42 }); }
   const kn = st.grip0.knuckle, tip = guestFingertip(st.guest, 'L', 1);
   let pos, look, fov;
   if (tag === 'b06' || beat === 'B06') { pos = v3(CAMERA.b06.pos); look = v3(CAMERA.b06.target); fov = CAMERA.b06.fov; }
-  else if (b15) { pos = tip.clone().add(V(-2.7, 0.8, 1.9)); look = tip.clone().add(V(0.35, -0.35, -0.45)); fov = 40; } // aimed below the tips: they sit at y ~975, above the caption band
+  else if (b15) { pos = tip.clone().add(v3(P(params, 'b15Off', [-2.7, 0.8, 1.9]))); look = tip.clone().add(v3(P(params, 'b15Look', [0.35, -0.35, -0.45]))); fov = 40; } // aimed below the tips: they sit at y ~975, above the caption band
   else { pos = v3(CAMERA.pos); look = v3(CAMERA.target); fov = CAMERA.fov; } // B04: one locked lens, start and end
   const camera = mkCam(W, H, P(params, 'cam', pos), P(params, 'look', look), P(params, 'fov', fov));
   let L;
+  // REVIEW (B15): the last step of the dusk ladder (0.25) and the strip from STRIP_FROM, so the band's edge shows on the
+  // casing and the wall just past the fingertips as it slides off
   if (b15) L = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: P(params, 'w', s.stripW ?? 0.55), slide: P(params, 'slide', s.stripSlide ?? 0),
-    from: V(-11.2, 5.2, 5.4), intensity: P(params, 'key', 300), angle: 0.2 });
-  else L = lightState(renderer, scene, apt, 'dark', { camera, at: (beat === 'B06' ? tip.clone().lerp(st.bh.centre, 0.3) : kn.clone()), fill: P(params, 'fill', 0.6), hemi: P(params, 'hemi', 0.09) });
+    from: STRIP_FROM, intensity: P(params, 'key', 200), level: P(params, 'level', DUSK_LADDER['S05-b15']), ...(params.hemi !== undefined ? { hemi: params.hemi } : {}) });
+  else L = lightState(renderer, scene, apt, 'dark', { camera, at: (beat === 'B06' ? tip.clone().lerp(st.bh.centre, 0.65) : kn.clone()), fill: P(params, 'fill', 0.6), hemi: P(params, 'hemi', 0.09) });
   L.finish();
   const gp = guestPointsP3(st.guest);
   if (params.report) console.error('REPORT ' + JSON.stringify({ beat, t, creep: +k.toFixed(3), light: s.light, slide: s.stripSlide,
@@ -55,5 +61,5 @@ export default async function ({ W, H, params, renderer }) {
     cam: camera.position.toArray().map((x) => +x.toFixed(2)), look: v3(P(params, 'look', look)).toArray().map((x) => +x.toFixed(2)),
     tipW: tip.toArray().map((x) => +x.toFixed(2)), bhW: st.bh.centre.toArray().map((x) => +x.toFixed(2)),
     px: pixels(camera, W, H, { tip, knuckle: kn, brodyHead: st.bh.centre, head: gp.head }) }));
-  return bake(renderer, scene, camera, W, H, { focus: tip, exposure: P(params, 'exposure', b15 ? 1.15 : 1.7) });
+  return bake(renderer, scene, camera, W, H, { focus: tip, exposure: P(params, 'exposure', b15 ? DUSK_EXPOSURE['S05-b15'] : beat === 'B06' ? 2.0 : 1.7) });
 }

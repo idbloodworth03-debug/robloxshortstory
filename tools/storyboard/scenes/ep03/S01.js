@@ -8,7 +8,7 @@
 //   doorway's black; in the next shot it is stooped out over him, see the report's continuity note).
 // LIGHT 'dark' only (no in-world source): the render fill far back behind the lens (Part 2's numbers), the faint cold
 //   kick on his forearm and band, the band's own faint glow (Part 2's cheat), the brass catching a little light.
-// CHEATS (as Part 2 S12, VIDEO_RULES B5): knob 1.8x, peephole 1.4x; the fridge note hidden.
+// CHEATS (as Part 2 S12, VIDEO_RULES B5): knob 1.8x, peephole 1.4x; the fridge note and the light switch hidden.
 // CHARACTER: Brody (makeBrodyP3, sandals: Part 3's look), the orange wristband on his RIGHT wrist; seen from behind at
 //   3/4, his face not in frame.
 // params: { tag: '' | 'end', t, cam, look, fov, shift, fill, hemi, kick, exposure, report }
@@ -22,7 +22,7 @@ import { P, v3, mkCam } from './s0110-stage.js';
 
 const CAM = [0.2, 3.6, 0.56], LOOK = [-5.6, 3.6, -3.8], FOV = 74, SHIFT = 0.17; // ep02/S12
 const KNOB_S = 1.8, PEEP_S = 1.4, TURN = 0.42;
-const STANCE = { bx: -1.4, bz: 2.0, yaw: -0.15 }, GRIP = V(-0.6, 0.1, 0.12), TWIST = -0.6;
+const STANCE = { bx: -1.4, bz: 2.0, yaw: -0.15 }, GRIP = V(-0.6, 0.1, 0.12), TWIST = -0.6, STEP_BACK = 0.5;
 export const CAMERA = { pos: CAM, target: LOOK, fov: FOV, label: "close on Milo's door from Brody's side (Part 2 S12's lens): his wristband hand on the knob; the door swings in onto black" };
 
 export default async function ({ W, H, params, renderer }) {
@@ -38,6 +38,7 @@ export default async function ({ W, H, params, renderer }) {
   apt.updateMatrixWorld(true);
   const knob = door.knob.getWorldPosition(V(0, 0, 0));
   { const n = apt.userData.fridge && apt.userData.fridge.userData.note; if (n) n.visible = false; }
+  if (apt.userData.switchP3) apt.userData.switchP3.group.visible = false; // REVIEW: the dead switch is out of this frame's business (S15)
   const camera = mkCam(W, H, P(params, 'cam', CAM), P(params, 'look', LOOK), P(params, 'fov', FOV), { shift: P(params, 'shift', SHIFT) });
 
   const brody = makeBrodyP3({ sandals: true }); scene.add(brody);
@@ -46,7 +47,9 @@ export default async function ({ W, H, params, renderer }) {
   brodyHandOnKnob(brody, { knob, turn: TURN, yaw: STANCE.yaw, grip, twist: TWIST });
   const r = brody.userData.rig;
   r.head.rotation.set(0.1, -0.35, 0);
-  if (end) r.wrist.rotation.set(0, -TURN * 0.4, 0); // the door pulled away from his hand: the wrist eases back, the hand stays up
+  // END (REVIEW): the door pulled away from his hand: the wrist eases back, the hand opens off the knob and starts down,
+  // and he takes his first step back (STEP_BACK away from the door), so S02's backing-away Brody follows on
+  if (end) { r.wrist.rotation.set(0, -TURN * 0.4, 0); r.armR.rotation.x += 0.22; brody.position.z += P(params, 'stepBack', STEP_BACK); }
   brody.updateMatrixWorld(true);
   // now the door swings in to this frame's angle (t 0: shut, the latch clicking; t 0.5: open on the black)
   apt.userData.apply(s); apt.updateMatrixWorld(true);

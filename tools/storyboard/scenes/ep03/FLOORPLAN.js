@@ -7,7 +7,7 @@
 // the blind on the floor under the bare window, the phones and the opened remote on the coffee table, the kitchen chair
 // tipped where Brody's fall kicked it (S11-S20-lib FALLEN_CHAIR). Figures for scale:
 //   - the monster stooped in BRODY'S doorway (B16-B19: S19's staging, feet on the threshold, its left hand over the back
-//     of Brody's head), Brody front-on in the beam on S19's spot, Milo at S20's spot behind the flashlight;
+//     of Brody's head: stageS19), Brody front-on in the beam on S19's spot, Milo at S20's spot behind the flashlight;
 //   - a faded GHOST of the monster where it stood B01-B15: stooped in MILO'S doorway in the one frozen reach
 //     (s0110-stage stageMiloDoor, as S05, S08, S09 and S10 stage it: REF-P3 'milo-dawn'), its arm out over the room
 //     toward where Brody stood in B07.
@@ -15,7 +15,7 @@
 //   - the marks: both bedroom doors, the three high brass door peepholes (Milo's door, the closet's back wall, Brody's
 //     door: the new one, there from B15's black), the window (faces west), the couch, the coffee table, the kitchen
 //     chair (home, where Brody stands on it B10-B11, where it fell), the dead switch, the closet, Milo's spot on the hall
-//     floor (B01-B05), the flashlight's place on the counter, Brody's spots, the warm beam (S19's solved bulb to Brody);
+//     floor (B01-B05), the flashlight's place on the counter, Brody's spots, the warm beam (S19's bulb to Brody);
 //   - the RED path of the monster: (1) Milo's doorway (B01-B15; frozen in light from B07) -> (2) Brody's doorway (B16-B19),
 //     moved in the one second of black (B15 9.2-10.2 s), unseen;
 //   - every Part 3 setup camera S01..S20 read from the shot modules' exported CAMERA {pos, target, fov (vertical, 9:16)}
@@ -35,10 +35,11 @@ import { PEEPHOLE_CLOSET, FLOOR_SPOTS } from '../../lib/ep02v2-set.js';
 import {
   makeApartmentP3, SETUPS_P3, DOORS, COORDS, SWITCH_P3, WINDOW, COFFEE_TABLE, CHAIR, FLASHLIGHT_HOME, MILO_BEAM_SPOT,
   makeGuestP3, doorwayPose, reachWithGap, guestLookAt, guestPointsP3, makeBrodyP3, brodyHandsOverMouth, brodyHeadPoints,
-  standAt, curlGuestFingers, guestFingertip, V,
+  standAt, curlGuestFingers, guestFingertip, V, clearance3D, screenGapPx,
 } from '../../lib/ep03-set.js';
 import { fallenChair, mkCam, FALLEN_CHAIR, S11_CHAIR } from './S11-S20-lib.js';
 import { stageMiloDoor } from './s0110-stage.js';
+import { stageS19, BULB as S19_BULB, BRODY_SPOT as BRODY_SPOT_S19, CAMERA as S19_CAM } from './S19.js';
 
 const IDS = Object.keys(SETUPS_P3).sort();  // S01..S20
 const SHOT_ASPECT = 9 / 16;              // every shot is 1080x1920: CAMERA.fov is the vertical fov
@@ -79,7 +80,7 @@ const FORMULA = {
   S10: (m, X) => { const ld = X.gp.lensDir.clone().setY(0).normalize(); return { pos: X.gp.head.clone().addScaledVector(ld, 5.6).add(V(0, 2.0, 0)).toArray(), target: X.gp.head.clone().add(V(0, -0.5, 0)).toArray() }; },
 };
 // S19 / S20 staging numbers (scenes/ep03/S19.js, S20.js)
-const S19 = { brody: V(-1.5, 0, 7.3), u: 0.2, bulb: V(-8.79, 5.8, 5.62), miloFeet: V(-10.78, 0, 6.7) };
+const S19 = { brody: V(...BRODY_SPOT_S19), bulb: V(...S19_BULB), miloFeet: MILO_BEAM_SPOT };
 
 // where a lens stands (x, z on the plan): null = in a room a person could stand in; otherwise a short note
 function whereIs([x, y, z]) {
@@ -96,25 +97,12 @@ function whereIs([x, y, z]) {
 
 function hideCeiling(apt) { for (const c of apt.userData.ceilingLights || []) c.visible = false; }
 
-// the monster in Brody's doorway with Brody front-on in front of it: S19.js's staging (B17, his head front)
-function stageBrodyDoor(scene) {
-  const W = 1080, H = 1920;
-  const guest = makeGuestP3(); scene.add(guest);
-  const D = DOORS.brody;
-  doorwayPose(guest, D, { hips: 0.95, knees: 0.32, head: 0.3, yaw: 0.0, u: S19.u, armFwd: 0.05, armIn: 0.1 });
-  const r = guest.userData.rig;
-  r.armR.rotation.set(-0.95 + 0.9, -Math.PI / 2, 0.35);
-  curlGuestFingers(guest, 'R', 0.3, { spread: 0.08 });
-  guest.updateMatrixWorld(true);
-  const brody = makeBrodyP3({ sandals: true }); scene.add(brody);
-  standAt(brody, S19.brody, -Math.PI / 2);
-  brodyHandsOverMouth(brody, 1);
-  const bh = brodyHeadPoints(brody);
-  guestLookAt(guest, bh.centre.clone().add(V(0, 0.2, 0)), { maxYaw: 0.6 });
-  const camera = mkCam(W, H, V(-9.6, 5.6, 9.6), V(2.0, 2.4, 6.6), 64);
-  const reach = { curl: [[0.16, 0.3, 0.38, 0.44], [0.14, 0.28, 0.36, 0.42], [0.18, 0.32, 0.4, 0.46]], spread: 0.12, wrist: [-0.2, 0, 0], maxElbow: 1.6 };
-  const rg = reachWithGap(guest, 'L', brody, { camera, W, H, dir: V(0.2, 0.6, 0.77).normalize(), lift: 0.25, min3D: 0.1, minPx: 55, reach });
-  return { guest, brody, bh, rg, gp: guestPointsP3(guest), tip: guestFingertip(guest, 'L', 1) };
+// the monster in Brody's doorway with Brody front-on beside it: S19.js's own staging (stageS19, B17, his head front)
+function stageBrodyDoor(scene, apt) {
+  const st = stageS19(scene, apt, {});
+  const camera = mkCam(1080, 1920, V(...S19_CAM.pos), V(...S19_CAM.target), S19_CAM.fov);
+  const rg = { ok: st.reach.err < 0.05, gap3D: clearance3D(st.guest, 'L', st.brody).min, gapPx: screenGapPx(camera, 1080, 1920, st.guest, 'L', st.brody) };
+  return { guest: st.guest, brody: st.brody, bh: brodyHeadPoints(st.brody), rg, gp: guestPointsP3(st.guest), tip: guestFingertip(st.guest, 'L', 1) };
 }
 
 // fade a figure to a ghost (its own material copies)
@@ -161,7 +149,7 @@ export default async function ({ W, H, params, renderer }) {
   st.arm('reach');
   const F = { guest: st.guest, gp: guestPointsP3(st.guest), ghostHead: st.bh.centre.clone() };
   if (params.ghost === 0) F.guest.visible = false; else ghostOf(F.guest);
-  const B = stageBrodyDoor(scene);
+  const B = stageBrodyDoor(scene, apt);
   const milo = makeMilo(); scene.add(milo);
   standAt(milo, S19.miloFeet, Math.atan2(S19.brody.x - S19.miloFeet.x, S19.brody.z - S19.miloFeet.z));
   const X = { gp: F.gp, tip: guestFingertip(F.guest, 'L', 1) };
@@ -387,8 +375,8 @@ function drawOverlay(g, w, h, D) {
     row('  1 the closet\'s back wall (Part 1), 2 Milo\'s', BRASS);
     row('  door (Part 2), 3 Brody\'s door (new, B15).', BRASS);
     row('Its head top, stooped: 7.5 in Milo\'s door,');
-    row('  7.8 in Brody\'s (10.3 standing straight).');
-    row('The flashlight bulb (S19, S20): h 5.8.');
+    row('  7.0 in Brody\'s (10.3 standing straight).');
+    row('The flashlight bulb (S19, S20): h 4.6.');
     y += 10; head('THE MONSTER (red)', RED);
     for (const t of ['Feet on the threshold, never past it: a', 'deep hip bend brings its head and arm', 'out under the door head into the room.',
       'Frozen whenever light is on it; in the dark', 'only its fingers creep or curl. It changes', 'doors only in B15\'s one second of black',

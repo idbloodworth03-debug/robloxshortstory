@@ -160,7 +160,7 @@ export const COFFEE_TABLE = { top: V(0.5, 1.475, -0.4), size: [3.6, 1.8] };
 export const CHAIR = { home: { pos: V(-8.3, 0, 4.55), rotY: -Math.PI / 2 }, seatY: 2.05 };
 export const PLANT_L_P3 = V(-7.6, 0, 9.25);               // the couch-side plant, moved out of the reach's path for Part 3
 export const FLASHLIGHT_HOME = { pos: V(-10.35, 3.47, 3.05), rotY: 0.35 };   // lying on the kitchen counter
-export const MILO_BEAM_SPOT = V(-8.8, 0, 4.1);           // B16-B19: Milo with the flashlight held up (bulb about (-8.35, 6.0, 4.33)), off frame left of S19 (from the REF solve)
+export const MILO_BEAM_SPOT = V(-8.47, 0, 6.21);         // B16-B19: Milo with the flashlight held out at his chest (bulb (-5.4, 4.6, 5.45), S19's BULB), off frame left of S19
 export const COORDS = {
   miloDoor: { centre: V(-6.6, 0, -3.88), opening: { x: [-8.1, -5.1], y: [0, 7.25], wallZ: [-4.35, -4.0] }, hinge: V(-8.1, 0, -4.0),
     knob: BEDROOM_KNOB.clone(), peepholeShut: PEEPHOLE_BEDROOM.clone(), casingLatch: { x: [-5.1, -4.82], faceZ: -3.71 } },
@@ -367,11 +367,11 @@ export function makeFlashlightP3() {
   };
   return g;
 }
-// One AA battery: a dark green-gray body, a pale band, silver ends. No text.
+// One AA battery: one plain matte mid-blue body (no band: a dark body with a copper-coloured top copies a battery
+// brand's trade dress), silver ends. No text, no marks.
 export function makeBattery() {
   const g = new THREE.Group(); g.name = 'BATTERY';
-  const body = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.46, 18), plastic(0x2e3b33, { roughness: 0.4, clearcoat: 0.6 }))); g.add(body);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0765, 0.0765, 0.12, 18), plastic(0xc9a24a, { roughness: 0.4, clearcoat: 0.6 })); band.position.y = 0.15; g.add(band);
+  const body = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.46, 18), plastic(0x3b5a8a, { roughness: 0.55, clearcoat: 0.2 }))); g.add(body);
   const metal = new THREE.MeshPhysicalMaterial({ color: 0xc8c8c8, metalness: 0.9, roughness: 0.25 });
   const nub = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 12), metal); nub.position.y = 0.245; g.add(nub);
   const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.012, 16), metal); cap.position.y = -0.234; g.add(cap);
@@ -402,6 +402,7 @@ function makeChair() {
 }
 // The full shut blind for the left-wall window (Part 1-2 had a half blind): a headrail, 21 closed slats, a bottom rail,
 // the cord on the right (+z) end. Pivot groups: the slat stack hangs from the headrail.
+const JAM_TILT = 0.45;   // the jammed blind's tilt (rad)
 function makeBlindP3() {
   const g = new THREE.Group(); g.name = 'BLIND_P3';
   const white = plastic(0xf1f1ee, { roughness: 0.5, clearcoat: 0.2 });
@@ -409,26 +410,35 @@ function makeBlindP3() {
   const rail = rbox(0.24, 0.2, len + 0.1, white, 0.04); rail.position.set(0, 0, 0); g.add(rail);
   const stack = new THREE.Group(); stack.name = 'BLIND_STACK'; g.add(stack);
   const n = 21, top = -0.12, bottom = -(W.y[1] - W.y[0]) - 0.05;
-  for (let i = 0; i < n; i++) { const s = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.19, len), white)); s.position.set(0.02, top - 0.08 - i * (top - bottom) / n, 0); s.rotation.z = 0.12; stack.add(s); }
+  for (let i = 0; i < n; i++) { const s = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.17, len), white)); s.position.set(0.02, top - 0.08 - i * (top - bottom) / n, 0); s.rotation.z = 0.32; stack.add(s); } // REVIEW: tilted 0.32 so each slat's edge reads as a pale line
   const br = rbox(0.12, 0.08, len, white, 0.03); br.position.set(0.02, bottom - 0.02, 0); stack.add(br);
   const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.6, 6), matte(0xe9e6de)); cord.position.set(0.1, -1.3, len / 2 - 0.15); g.add(cord);
   const pull = rbox(0.06, 0.16, 0.06, white, 0.02); pull.position.set(0.1, -2.66, len / 2 - 0.15); g.add(pull);
   g.position.set(L.room.x0 + 0.16, W.y[1] + 0.12, zc);
   const home = g.position.clone();
-  g.userData = { stack, cord, pull, rail, home, len,
+  g.userData = { stack, cord, pull, rail, bottomRail: br, home, len,
     setState(st = 'shut', k = 0) {
-      g.position.copy(home); g.rotation.set(0, 0, 0); stack.rotation.set(0, 0, 0); stack.position.set(0, 0, 0);
+      g.position.copy(home); g.rotation.set(0, 0, 0); stack.rotation.set(0, 0, 0); stack.position.set(0, 0, 0); stack.scale.y = 1;
+      cord.scale.y = 1; cord.position.y = -1.3; pull.position.y = -2.66;
       cord.visible = pull.visible = true;
       if (st === 'jammed' || st === 'ripping') { // one side's cord jammed: the stack hangs crooked from the headrail
-        stack.position.z = 0; stack.rotation.x = -0.13; stack.position.y = -0.05;
+        // REVIEW: clearly crooked (26 degrees), pivoting on the jammed cord's end (+z, it stays up; the far end drops)
+        const th = -JAM_TILT, zp = len / 2 - 0.15;
+        stack.rotation.x = th; stack.position.set(0, zp * Math.sin(th) - 0.05, zp - zp * Math.cos(th));
+        cord.scale.y = 1.12; cord.position.y = -1.3 * 1.12; pull.position.y = -2.66 - 0.32; // the cord pulled taut, longer
       }
-      if (st === 'ripping') { // torn off the wall, falling forward and down (k 0..1)
-        const e = EASE.in(clamp01(k));
-        g.position.set(home.x + 1.4 * e, home.y - (home.y - 0.6) * e, home.z + 0.3 * e); g.rotation.set(0.2 * e, 0, -1.2 * e);
+      if (st === 'ripping') { // torn off the wall, headrail and all, in mid-air (k 0..1)
+        // REVIEW: the bottom swings out into the room (toward Milo's hands) and the headrail comes off its brackets and
+        // drops forward: at ripK 0.61 (S06-rip) a diagonal slab from the window top to his chest. (Before, the stack swung
+        // the other way, into the wall, and the frame showed no blind at all.)
+        const e = clamp01(k);
+        g.position.set(home.x + 0.25 * e, home.y - 0.72 * e, home.z + 0.2 * e); g.rotation.set(0.12 * e, 0, 0.95 * e);
       }
       if (st === 'floor') { // a crumpled heap on the floor under the bare window
-        g.position.set(home.x + 1.25, 0.18, home.z + 0.2); g.rotation.set(0.05, 0.12, -Math.PI / 2 + 0.06);
-        stack.rotation.set(-0.08, 0, 0.0); stack.position.set(0.0, 0.25, 0); cord.visible = false; pull.visible = false;
+        // REVIEW: it lay rotated the wrong way (half inside the wall); now flat on the floor reaching into the room, the
+        // slats bunched up (stack scaled), clear of the kitchen base and the floor lamp
+        g.position.set(home.x + 0.35, 0.16, home.z + 1.0); g.rotation.set(0, 0.1, Math.PI / 2 - 0.08);
+        stack.rotation.set(0.06, 0, 0); stack.scale.y = 0.45; cord.visible = false; pull.visible = false;
       }
       g.updateMatrixWorld(true);
     } };
@@ -572,13 +582,14 @@ export function makeApartmentP3(beatOrState = 'B01', extra = {}) {
   const props = {};
   const T = COFFEE_TABLE.top;
   props.phones = [deadPhone(), deadPhone()];
-  props.phones[0].position.set(T.x - 0.5, T.y + 0.04, T.z + 0.35); props.phones[0].rotation.set(-Math.PI / 2, 0, 0.25);
-  props.phones[1].position.set(T.x + 0.35, T.y + 0.04, T.z + 0.45); props.phones[1].rotation.set(-Math.PI / 2, 0, -0.35);
+  // REVIEW: the two dead phones moved to the table's +x end (by the strip), where S14's lens holds them above the caption band
+  props.phones[0].position.set(T.x + 0.95, T.y + 0.04, T.z + 0.35); props.phones[0].rotation.set(-Math.PI / 2, 0, 0.25);
+  props.phones[1].position.set(T.x + 1.6, T.y + 0.04, T.z + 0.45); props.phones[1].rotation.set(-Math.PI / 2, 0, -0.35);
   const stripPos = V(3.3, 0.06, -1.25);
   const strip = rbox(1.1, 0.12, 0.34, plastic(0xf2f2ee, { roughness: 0.5 }), 0.04); strip.position.copy(stripPos); strip.rotation.y = 0.3; props.strip = strip;
   props.cables = new THREE.Group(); props.cables.name = 'CABLES';
-  props.cables.add(cable([V(T.x - 0.5, T.y + 0.04, T.z + 0.78), V(T.x + 0.4, T.y + 0.02, T.z + 0.9), V(T.x + 1.9, T.y - 0.1, T.z + 0.6), V(T.x + 2.2, 0.6, T.z + 0.1), V(3.0, 0.03, -1.0), V(3.0, 0.06, -1.2)]));
-  props.cables.add(cable([V(T.x + 0.38, T.y + 0.04, T.z + 0.88), V(T.x + 1.4, T.y + 0.02, T.z + 0.75), V(T.x + 1.85, T.y - 0.2, T.z + 0.3), V(3.2, 0.03, -0.8), V(3.3, 0.06, -1.15)]));
+  props.cables.add(cable([V(T.x + 0.95, T.y + 0.04, T.z + 0.78), V(T.x + 1.35, T.y + 0.02, T.z + 0.88), V(T.x + 1.9, T.y - 0.1, T.z + 0.75), V(T.x + 2.15, 0.6, T.z + 0.2), V(3.0, 0.03, -1.0), V(3.0, 0.06, -1.2)]));
+  props.cables.add(cable([V(T.x + 1.63, T.y + 0.04, T.z + 0.88), V(T.x + 1.85, T.y - 0.05, T.z + 0.85), V(T.x + 2.0, T.y - 0.4, T.z + 0.5), V(3.2, 0.03, -0.8), V(3.3, 0.06, -1.15)]));
   props.cables.add(cable([V(3.85, 0.06, -1.1), V(4.6, 0.03, -0.2), V(5.2, 0.03, 1.2), V(6.9, 0.4, 1.6), V(6.98, 1.0, 1.6)], 0x2a2a2a));
   const outlet = rbox(0.05, 0.5, 0.32, plastic(0xf2efe7, { roughness: 0.4 }), 0.015); outlet.position.set(6.975, 1.0, 1.6); props.outlet = outlet;
   props.remote = makeRemoteP3(); props.remote.position.set(T.x + 1.05, T.y, T.z - 0.35); props.remote.rotation.y = -0.45;
@@ -677,6 +688,16 @@ function stripTexture(w = 1, slide = 0, { soft = 0.12 } = {}) {
     c.fillStyle = v; c.fillRect(0, 0, W, H);
   });
 }
+// REVIEW (B15 light continuity): the dusk ladder, one level per frame in story order (S14-end ends B14 at 1.0); the
+// sunset-strip ambient and each B15 scene's soft bounces scale with it, so the light only ever leaves.
+// REVIEW (B15): the strip's source for every B15 lens: high in the back corner on the window side (the window itself is off
+// frame in all of them), so the band runs through its frozen fingers and on across the casing and the wall by Milo's door
+// and the switch (the cheat noted above: the strip is aimed at its fingers, now so it also lands on the wall behind).
+export const STRIP_FROM = V(-8.6, 6.8, 9.9);
+export const DUSK_LADDER = { 'S14-end': 1.0, S15: 0.8, 'S15-end': 0.72, S16: 0.65, S17: 0.55, 'S17-end': 0.5, S18: 0.45, 'S18-end': 0.42, 'S16-end': 0.35, 'S05-b15': 0.25 };
+// The render exposure per B15 frame, calibrated (scratch renders at 270x480) so each frame's mean luminance is 44 x its
+// ladder level: 44.2, 35.2, 31.7, 28.7, 24.1, 21.6, 19.7, 16.4, 15.6, 10.8 in story order, falling at every cut.
+export const DUSK_EXPOSURE = { 'S14-end': 1.98, S15: 1.04, 'S15-end': 1.56, S16: 2.19, S17: 0.88, 'S17-end': 0.54, S18: 0.164, 'S18-end': 0.236, 'S16-end': 1.58, 'S05-b15': 0.448 };
 function beamCookie() { // the old flashlight's beam: a warm hot spot, a darker ring, a soft outer halo (uneven, old reflector)
   return canvasTexture(256, 256, (c, W, H) => {
     c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
@@ -721,15 +742,19 @@ export function lightState(renderer, scene, apt, name = 'dark', o = {}) {
     const envTex = dayEnvTexture(renderer); scene.environment = envTex; scene.environmentIntensity = o.env ?? 0.28;
     const k = name === 'dawn' ? 0 : name === 'day' ? (o.k ?? 0.3) : name === 'sunset' || name === 'sunset-strip' ? 1 : (o.k ?? 0);
     const tc = timelapseColor(k);
-    const hemiI = o.hemi ?? (name === 'sunset-strip' ? 0.07 : name === 'dawn' ? 0.3 : 0.45);
-    const hemiSky = name === 'sunset-strip' ? 0x2a2f45 : 0xbfc7d6;
+    // REVIEW (B15): 'sunset-strip' gets a dim WARM dusk ambient (0.3 x the B15 ladder level, see DUSK_LADDER) so the
+    // blazer reads navy and the head gray outside the strip; it falls a step at every cut, never jumps back up
+    const hemiI = o.hemi ?? (name === 'sunset-strip' ? 0.3 * (o.level ?? 1) : name === 'dawn' ? 0.3 : 0.45);
+    const hemiSky = name === 'sunset-strip' ? 0xb08068 : 0xbfc7d6;
     amb = { hemi: new THREE.HemisphereLight(hemiSky, 0x3a2c22, hemiI), env: envTex, finish: (root) => metalEnv(root, envTex, 2.5) };
     scene.add(amb.hemi); fill = amb.hemi;
     if (name === 'sunset-strip') {
       paneLook(pane, 'sunset');
       pane.material.emissiveIntensity = 0.6;
-      key = keySpot(scene, { color: o.color ?? 0xff6a22, intensity: o.intensity ?? 420, from: o.from || V(-11.2, 4.6, 6.0), at, angle: o.angle ?? 0.16, penumbra: 0.15, decay: 1.0,
-        map: stripTexture(o.w ?? 1, o.slide ?? 0), radius: 1 });
+      // REVIEW (B15): one sunset key, a hard-edged orange band (a wider cookie, a sharp-edged slit) that crosses the
+      // casing and the wall as well as the fingers, at a lower intensity, so the fingers look lit, not emissive
+      key = keySpot(scene, { color: o.color ?? 0xff6a22, intensity: o.intensity ?? 200, from: o.from || V(-11.2, 4.6, 6.0), at, angle: o.angle ?? 0.3, penumbra: 0.04, decay: 1.0,
+        map: stripTexture(o.w ?? 1, o.slide ?? 0, { soft: 0.025 }), radius: 0.5 });
     } else {
       paneLook(pane, name === 'timelapse' ? 'timelapse' : name === 'dawn' ? 'dawn' : name === 'day' ? 'day' : 'sunset', k);
       const lowSun = name === 'dawn' || name === 'sunset' || (name === 'timelapse' && (k < 0.15 || k > 0.85));
@@ -737,7 +762,8 @@ export function lightState(renderer, scene, apt, name = 'dark', o = {}) {
         angle: o.angle ?? (name === 'dawn' ? 0.5 : 0.7), penumbra: o.penumbra ?? 0.9, decay: 1.15, radius: 6 });
     }
   }
-  const finish = () => { if (amb && amb.finish) amb.finish(scene); scene.traverse((p) => { if (p.name === 'PEEPHOLE_DOOR' || p.name === 'PEEPHOLE') peepholeGleam(p, name === 'dark' ? 0.35 : 0.2); }); };
+  const finish = () => { if (amb && amb.finish) amb.finish(scene); scene.traverse((p) => { if (p.name === 'PEEPHOLE_DOOR' || p.name === 'PEEPHOLE') peepholeGleam(p, name === 'dark' ? 0.35 : 0.2); });
+    headPeepholeLook(scene, name); };
   return { name, key, fill, amb, finish };
 }
 
@@ -762,7 +788,42 @@ export function beamHaze(scene, camera, { along, size = 9, n = 24, opacity = 0.0
 }
 
 // ============================================================================================ the monster
-export function makeGuestP3(opts = {}) { const g = makeGuestHero({ ...GUEST_P3, ...opts }); g.name = 'GUEST_P3'; return g; }
+export function makeGuestP3(opts = {}) { const g = makeGuestHero({ ...GUEST_P3, ...opts }); g.name = 'GUEST_P3'; restyleHeadPeephole(g.userData.rig.peephole); return g; }
+// Review fix (look): the head's peephole read as a cartoon eyeball (a pale fresnel ring on the domed lens, a centred
+// pupil, a catchlight). Production look: ONE flat near-black glass disc (no dome, no clearcoat, no lighter inner ring),
+// a wider brass flange (a flat brass ring inside the lip, so the dark glass is 43% of the ring's diameter), one small
+// catchlight off centre (upper left), and a putty-gray LID that covers the glass for the blink (setOpen(k < 0.5)).
+// Light states turn the catchlight off and dull the brass in the dark and at sunset (headPeepholeLook).
+export function restyleHeadPeephole(ph) {
+  const u = ph.userData; if (!u || u.restyled) return ph;
+  const lensMat = u.lens.material;
+  const flat = () => { lensMat.color.setHex(0x0b0b0d); lensMat.roughness = 0.1; lensMat.metalness = 0; lensMat.clearcoat = 0; lensMat.specularIntensity = 0.35;
+    lensMat.emissive.setHex(0x000000); lensMat.emissiveIntensity = 0; };
+  u.lens.geometry.dispose(); u.lens.geometry = new THREE.CircleGeometry(0.092, 40); u.lens.rotation.set(0, 0, 0); u.lens.position.set(0, 0, 0.012);
+  flat();
+  if (u.well) u.well.visible = false;
+  const ring = shadowed(new THREE.Mesh(new THREE.RingGeometry(0.086, 0.12, 56), u.flange.material)); ring.position.z = 0.03; ring.name = 'PEEPHOLE_RING'; ph.add(ring);
+  u.catchlight.position.set(-0.04, 0.042, 0.016); u.catchlight.scale.setScalar(0.85);
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(0.094, 40), matte(0x77746f, 0.9)); lid.position.z = 0.02; lid.visible = false; lid.name = 'PEEPHOLE_LID'; ph.add(lid);
+  const raw = u.setOpen;
+  u.catchOn = true;
+  u.setOpen = (k) => { raw(k); flat(); lid.visible = k < 0.5; u.catchlight.visible = k >= 0.5 && u.catchOn; };
+  Object.assign(u, { ring, lid, restyled: true });
+  return ph;
+}
+// Per light state: in the dark, at sunset and in the black the brass is dulled to the head's brightness (no env boost,
+// no catchlight, no bloom); in daylight, at dawn and in the beam it keeps a soft brass and the one small catchlight.
+export function headPeepholeLook(root, lightName) {
+  const dim = lightName === 'dark' || lightName === 'sunset-strip' || lightName === 'black';
+  root.traverse((o) => {
+    if (o.name !== 'PEEPHOLE_HEAD' || !o.userData.restyled) return;
+    const u = o.userData, m = u.flange.material;
+    if (!u.brassBase) u.brassBase = { color: m.color.clone(), rough: m.roughness };
+    m.color.copy(u.brassBase.color).multiplyScalar(dim ? 0.55 : 1); m.roughness = dim ? 0.5 : u.brassBase.rough;
+    m.envMapIntensity = dim ? 0.5 : Math.min(m.envMapIntensity || 1, 1.6); m.clearcoat = dim ? 0 : 0.3; m.needsUpdate = true;
+    u.catchOn = !dim; u.catchlight.visible = !dim && !u.lid.visible;
+  });
+}
 
 export function guestPointsP3(guest) {
   const r = guest.userData.rig; guest.updateMatrixWorld(true);
@@ -932,7 +993,7 @@ export function reachArm(guest, side, target, { elbow = 'auto', maxElbow = 1.6, 
 // across the casing toward its outer edge; k (0..1) curls them round the edge, knuckle first, one finger after another
 // (guestCurlSeq), each segment kept a half-thickness off the wood and the wall (solved in the door's (u, w) plane).
 // v: the knuckles' height; edge: how far the knuckles sit inside the casing's inner edge (u = 1.5 - edge).
-export function gripFrame(guest, side, D = DOORS.milo, { v = 5.3, k = 1, edge = 0.18, palmGap = 0.03, elbow = 'auto' } = {}) {
+export function gripFrame(guest, side, D = DOORS.milo, { v = 5.3, k = 1, edge = 0.18, palmGap = 0.03, elbow = 'auto', from = [0.02, 0.04, 0.04, 0.04], spread = 0.0, to = null } = {}) {
   const r = guest.userData.rig, G = GUEST_HERO, H = G.hand;
   const wr = side === 'R' ? r.wristR : r.wristL, arm = side === 'R' ? r.armR : r.armL;
   const cs = D.casing, half = 0.08;
@@ -964,9 +1025,9 @@ export function gripFrame(guest, side, D = DOORS.milo, { v = 5.3, k = 1, edge = 
     });
     return out;
   };
-  const wrap = solveCurl();
-  const per = guestCurlSeq(k, { from: [0.02, 0.04, 0.04, 0.04], to: wrap });
-  curlGuestFingers(guest, side, per, { spread: 0.0 });
+  const wrap = to || solveCurl();   // to: a given per-joint wrap (S02/S05 review: 0.35, 0.5, 0.6, 0.6) instead of the solved one
+  const per = guestCurlSeq(k, { from, to: wrap });   // from: the uncurled start (S02: lifted off the casing, splayed)
+  curlGuestFingers(guest, side, per, { spread });
   // the wrist's world orientation: fingers (wrist -y) along +t, palm (wrist -z) toward the wall (-n)
   const yW = D.t.clone().negate(), zW = D.n.clone(), xW = V(0, 0, 0).crossVectors(yW, zW);
   const qWorld = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xW, yW, zW));
@@ -1124,7 +1185,9 @@ export function shadowGap(Lp, brody, guest, { side = 'R', handN = 3, dirs = 16, 
 // Returns { px (at 1080 wide), at: [x, y] in render pixels, hit (world point) } or px = Infinity if none within maxPx.
 const _sray = new THREE.Raycaster();
 const visibleDeep = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
-export function screenShadowGap(Lp, brody, guest, apt, camera, W, H, { side = 'R', points = 10, dirs = 24, stepPx = 4, maxPx = 240 } = {}) {
+// setOnly (review fix): count only shadow that lands on the SET (walls, casing, door leaf, floor); a ray that meets its
+// body first is blocked (a shadow on its dark navy blazer can't be seen, so it never counts as the visible edge).
+export function screenShadowGap(Lp, brody, guest, apt, camera, W, H, { side = 'R', points = 10, dirs = 24, stepPx = 4, maxPx = 240, setOnly = false } = {}) {
   brody.updateMatrixWorld(true); guest.updateMatrixWorld(true); camera.updateMatrixWorld(true);
   const rig = guest.userData.rig, wrist = side === 'R' ? rig.wristR : rig.wristL;
   const isHand = (o) => { for (let q = o; q; q = q.parent) if (q === wrist) return true; return false; };
@@ -1138,6 +1201,7 @@ export function screenShadowGap(Lp, brody, guest, apt, camera, W, H, { side = 'R
     if (!hit) return { kind: 'none' };
     if (isHand(hit.object)) return { kind: 'hand' };
     if (isBrody(hit.object)) return { kind: 'brody' };
+    if (setOnly) { let g = false; for (let q = hit.object; q; q = q.parent) if (q === guest) { g = true; break; } if (g) return { kind: 'brody' }; }
     return { kind: shadowed2(hit.point, Lp, brody) ? 'shadow' : 'lit', point: hit.point, object: hit.object };
   };
   let best = { px: Infinity, at: null, hit: null };

@@ -53,6 +53,9 @@ export default async function ({ W, H, params, renderer }) {
   const apt = makeApartmentP3(s0); scene.add(apt);
   const F = frozenMiloGuest(scene, W, H);
   const guest = F.guest, gr = guest.userData.rig, gp = F.gp;
+  // REVIEW: from this lens the left (reaching) sleeve's dark cuff band is seen edge-on and drew a thin black rod from its
+  // sleeve down to Brody's beanie (read as a string joining them). Hidden for S11 only; the sleeve mouth stays navy.
+  if (tag !== 'end') gr.armL.children.forEach((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0x0c1022) o.visible = false; });
   const C0 = tag === 'end' ? CAMERA : START_CAM;
   const camPos = v3(P(params, 'cam', C0.pos)), camLook = v3(P(params, 'look', C0.target));
   const camera = mkCam(W, H, camPos, camLook, P(params, 'fov', C0.fov));

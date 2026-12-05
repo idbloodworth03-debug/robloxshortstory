@@ -14,7 +14,7 @@
 // LIGHT: 'sunset-strip' (the strip on its fingers) + the dusk window behind Milo as a soft rim, and a faint bounce so the
 // flashlight and his hands read. No shadows from the fills.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, V, makeFlashlightP3, guestFingertip, doorwayCheck, DOORS } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, V, makeFlashlightP3, guestFingertip, doorwayCheck, DOORS, DUSK_LADDER, STRIP_FROM, DUSK_EXPOSURE } from '../../lib/ep03-set.js';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
@@ -99,14 +99,16 @@ export default async function ({ W, H, params, renderer }) {
   // checks: Milo and the flashlight clear of it; Milo out of the strip's path (he never shades its fingers)
   const g = minGap([...meshObbs(milo, (o) => o.name !== 'FACE'), ...meshObbs(fl)], meshObbs(guest));
   rep.miloGap = { gap: +g.gap.toFixed(3), pair: g.pair };
-  const stripFrom = v3(P(params, 'from', [-11.2, 5.2, 5.4]));
+  const stripFrom = v3(P(params, 'from', STRIP_FROM.toArray()));
+  // REVIEW (B15): the dusk ladder level (S16 0.65, S16-end 0.35): the ambient, the rim and the bounce fall with it
+  const level = P(params, 'level', DUSK_LADDER[tag === 'end' ? 'S16-end' : 'S16']), lk = level / 0.55; rep.level = level;
   rep.stripClear = seen({ position: stripFrom, updateMatrixWorld() {} }, [milo, fl], tip, () => false).ok;
   const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: s.stripW, slide: s.stripSlide, from: stripFrom,
-    intensity: P(params, 'key', 300), angle: 0.2, hemi: P(params, 'hemi', 0.16) });
+    intensity: P(params, 'key', 200), level, ...(params.hemi !== undefined ? { hemi: params.hemi } : {}) });
   // the dusk window behind him (a soft warm rim) + a faint bounce from the room on the flashlight and his hands
-  const rim = new THREE.SpotLight(0xff9a62, P(params, 'rim', 22), 0, 0.45, 0.9, 1.2);
+  const rim = new THREE.SpotLight(0xff9a62, P(params, 'rim', 22 * lk), 0, 0.45, 0.9, 1.2);
   rim.position.set(-11.6, 6.4, 3.4); rim.target.position.copy(tail); scene.add(rim, rim.target);
-  const bounce = new THREE.SpotLight(0xc8a08a, P(params, 'bounce', 10), 0, 0.35, 0.9, 1.2);
+  const bounce = new THREE.SpotLight(0xc8a08a, P(params, 'bounce', 10 * lk), 0, 0.35, 0.9, 1.2);
   bounce.position.copy(tail.clone().add(V(3.0, 2.2, 1.0))); bounce.target.position.copy(tail.clone().lerp(mh, 0.4)); scene.add(bounce, bounce.target);
   light.finish();
   const slotP = fl.localToWorld(V(0, 0, -0.64));
@@ -119,6 +121,6 @@ export default async function ({ W, H, params, renderer }) {
   rep.doorway = doorwayCheck(guest, apt, DOORS.milo).ok;
   rep.camera = { pos: camPos.toArray().map((x) => +x.toFixed(2)), target: camLook.toArray().map((x) => +x.toFixed(2)), fov: camera.fov };
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  return shotBake(renderer, scene, camera, W, H, { focus: tail, aperture: P(params, 'ap', 0.001), exposure: P(params, 'exposure', 1.2),
-    bloom: { strength: 0.35, radius: 0.5, threshold: 0.85 }, post: { grain: 0.05, vignette: 0.5 } });
+  return shotBake(renderer, scene, camera, W, H, { focus: tail, aperture: P(params, 'ap', 0.001), exposure: P(params, 'exposure', DUSK_EXPOSURE[tag === 'end' ? 'S16-end' : 'S16']),
+    bloom: { strength: 0.35, radius: 0.5, threshold: 0.97 }, post: { grain: 0.05, vignette: 0.5 } });
 }

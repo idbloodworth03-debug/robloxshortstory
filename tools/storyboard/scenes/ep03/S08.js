@@ -5,7 +5,7 @@
 //   threshold, frozen mid-reach over Brody: the fingers stop a visible gap short of his face (55 px at 1080 from this
 //   lens). Brody (B07 pose: arms still open, head tipped back) is the one in danger.
 // B16 (tag 'b16', 'b16-end'): the same framing, dark, the door open on the black room, EMPTY. The warm flashlight beam
-//   (from Milo, off frame left) lands on the doorway on frame 1 (b16), then drifts right off it in the silence (b16-end).
+//   (from Milo at MILO_BEAM_SPOT, off frame, S19's BULB) lands on the doorway on frame 1 (b16), then drifts right off it in the silence (b16-end).
 //   Brody is not here (he's at his own door): the frame holds only the doorway.
 // CHEAT (noted for the report): the frozen reach is solved so the gap also reads from THIS lens (s0110-stage.js
 //   S08_CAM); a camera behind Brody otherwise sees the hand over his head. That pulls the fingertips ~0.36 units further
@@ -14,8 +14,12 @@
 import * as THREE from 'three';
 import { setupStateP3, lightState, makeApartmentP3, DOORS, doorPt } from '../../lib/ep03-set.js';
 import { stageMiloDoor, mkCam, bake, P, v3, V, pixels, guestPointsP3, screenGapPx, clearance3D, S08_CAM } from './s0110-stage.js';
+import { BULB } from './S19.js';   // B16-B19: Milo's flashlight, the same bulb as S19 / S20
 
-export const CAMERA = { pos: S08_CAM.pos, target: S08_CAM.target, fov: S08_CAM.fov,
+// REVIEW (look): the lens is lower-left of the old one and wider (S08_CAM stays the reach's solve camera): the whole
+// figure from its head to its knees in the doorway, Brody smaller (beanie and shoulders, bottom left), the gap 65 px.
+export const S08_VIEW = { pos: [-4.6, 9.3, 9.8], target: [-6.9, 3.3, -1.0], fov: 74 };
+export const CAMERA = { pos: S08_VIEW.pos, target: S08_VIEW.target, fov: S08_VIEW.fov,
   label: "THE REVEAL: high behind Brody's right shoulder, into Milo's doorway; the monster whole in the dawn, frozen mid-reach (B07); dark and empty in the beam (B16)" };
 
 export default async function ({ W, H, params, renderer }) {
@@ -26,7 +30,7 @@ export default async function ({ W, H, params, renderer }) {
   const s = setupStateP3('S08', { beat, t });
   const scene = new THREE.Scene();
   const apt = makeApartmentP3(s); scene.add(apt);
-  const camera = mkCam(W, H, P(params, 'cam', S08_CAM.pos), P(params, 'look', S08_CAM.target), P(params, 'fov', S08_CAM.fov));
+  const camera = mkCam(W, H, P(params, 'cam', S08_VIEW.pos), P(params, 'look', S08_VIEW.target), P(params, 'fov', S08_VIEW.fov));
   const rep = { beat, t, light: s.light };
   let focus, L;
   if (!b16) {
@@ -41,11 +45,13 @@ export default async function ({ W, H, params, renderer }) {
   } else {
     // B16: the beam from Milo (off frame left, at MILO_BEAM_SPOT) on the empty doorway, then drifting right off it
     const D = DOORS.milo;
-    const at0 = doorPt(D, -0.2, 4.4, -0.6), at1 = doorPt(D, 4.6, 5.0, 0.4); // the doorway -> the wall right of it (toward the hall)
+    // REVIEW: the hot spot centred on the doorway at head height (5.4), a narrower beam, and a shorter drift (it ends
+    // on the wall just right of the casing, left of x 900)
+    const at0 = doorPt(D, 0, 5.4, -0.6), at1 = doorPt(D, 3.3, 5.4, 0.4); // the doorway -> the wall right of it (toward the hall)
     const at = at0.clone().lerp(at1, s.beamDrift);
     focus = doorPt(D, 0, 4.0, 0);
-    L = lightState(renderer, scene, apt, 'flashlight', { camera, from: v3(P(params, 'from', [-8.35, 6.0, 4.33])), at, intensity: P(params, 'key', 150), angle: 0.4, penumbra: 0.35, fill: P(params, 'fill', 0.2), hemi: P(params, 'hemi', 0.05) });
-    Object.assign(rep, { beamDrift: s.beamDrift, px: pixels(camera, W, H, { bulb: V(-8.35, 6.0, 4.33), at, sillL: doorPt(D, -1.5, 0, 0), sillR: doorPt(D, 1.5, 0, 0), lintel: doorPt(D, 0, 7.25, 0) }) });
+    L = lightState(renderer, scene, apt, 'flashlight', { camera, from: v3(P(params, 'from', BULB)), at, intensity: P(params, 'key', 150), angle: P(params, 'angle', 0.26), penumbra: 0.35, fill: P(params, 'fill', 0.2), hemi: P(params, 'hemi', 0.05) });
+    Object.assign(rep, { beamDrift: s.beamDrift, px: pixels(camera, W, H, { bulb: v3(BULB), at, sillL: doorPt(D, -1.5, 0, 0), sillR: doorPt(D, 1.5, 0, 0), lintel: doorPt(D, 0, 7.25, 0) }) });
   }
   L.finish();
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));

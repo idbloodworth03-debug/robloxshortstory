@@ -11,22 +11,25 @@
 //                       the strip wide (stripW 1.0, from the B15 state).
 //   'end'  S15-end.png  B15 t 1.45: nothing. The toggle is up (switchAt 0.6), no light; his hand has dropped off the
 //                       plate so the flipped toggle shows; the strip narrower (stripW 0.6). Cut to S16 at 1.50.
-// CAMERA: locked off, from the back corner by the window (see CAMERA): its peephole head upper left, its arm across the
-// top of frame to the frozen fingers glowing in the orange strip (upper right, soft, nearer the lens), Milo at the switch
-// below them, centre. Its body never hides the switch (checked: rep.seen.toggleNoMilo). Milo's arm has no elbow, so he is
-// slid along the floor until the straight arm lands on the plate (rep.handToSwitch 0).
-// LIGHT: 'sunset-strip' (the orange slit of sun on its fingers) + a faint dusk bounce on Milo (a soft spot, no shadows)
-// so he reads.
+// CAMERA (REVIEW: lower and closer): locked off, from the back corner by the window (see CAMERA): its peephole head upper
+// left, its arm across the top of frame to the frozen fingers in the orange strip (upper right, nearer the lens), Milo
+// at the switch below them, centre. The hand's top edge is on the toggle, so the pale plate's upper half shows (S15);
+// at the end the toggle is up and his hand hangs just under the plate (S15-end). Milo's arm has no elbow, so he is slid
+// along the floor until the straight arm lands on the plate (rep.handToSwitch 0).
+// LIGHT (REVIEW): 'sunset-strip' from STRIP_FROM: a hard-edged orange band through its fingers and on across the casing,
+// the wall, Milo and his hand at the switch (lit, not glowing: bloom threshold 0.97), a warm dusk ambient at the B15
+// ladder level (DUSK_LADDER: S15 0.8, S15-end 0.72) and a faint dusk bounce on Milo scaled with it.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, V, SWITCH_P3, guestFingertip, doorwayCheck, DOORS } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, V, SWITCH_P3, guestFingertip, doorwayCheck, DOORS, DUSK_LADDER, STRIP_FROM, DUSK_EXPOSURE } from '../../lib/ep03-set.js';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { meshObbs, minGap } from '../../lib/ep02v2-anim-g4.js';
 import { frozenMiloGuest, mkCam, P, v3, layoutFlags, fallenChair, faceDir, hideInside, seen, under } from './S11-S20-lib.js';
 
-export const CAMERA = { pos: [-10.5, 5.0, 9.5], target: [-3.0, 4.0, -1.8], fov: 52, label: 'S15' };
+// REVIEW: lower and closer (was pos [-10.5, 5.0, 9.5], target [-3.0, 4.0, -1.8], fov 52)
+export const CAMERA = { pos: [-9.8, 4.2, 8.2], target: [-3.2, 4.3, -2.2], fov: 50, label: 'S15' };
 export const MILO_AT_SWITCH = [-2.6, 0, -2.75]; // the start; slid so the straight arm lands on the plate
-const TAGS = { '': { t: 0.05, up: false }, end: { t: 1.45, up: true, drop: [0.3, -1.2, 0.9] } }; // strip width from the B15 state (1.0 -> 0.6)
+const TAGS = { '': { t: 0.05, up: false }, end: { t: 1.45, up: true, drop: [0.15, -0.75, 0.35] } }; // strip width from the B15 state (1.0 -> 0.6)
 
 export default async function ({ W, H, params, renderer }) {
   const tag = params.tag || '';
@@ -45,7 +48,7 @@ export default async function ({ W, H, params, renderer }) {
   milo.position.copy(v3(P(params, 'milo', MILO_AT_SWITCH))); milo.rotation.set(0, P(params, 'myaw', 0.35), 0); milo.updateMatrixWorld(true);
   // aim his right arm (pivot at the shoulder) at the switch plate
   // the heel of his hand on the plate's lower half, so the toggle (down at the start, flipped up at the end) still shows
-  const sw = SWITCH_P3.clone().add(v3(P(params, 'swOff', [0.04, -0.22, 0.12])));
+  const sw = SWITCH_P3.clone().add(v3(P(params, 'swOff', [0.04, -0.45, 0.12]))); // REVIEW: the hand's top on the toggle, the plate's upper half clear
   // the arm is straight (no elbow), so slide him along the floor until the arm's length lands the hand flat on the plate
   const len = 2.0 * milo.scale.y;
   for (let it = 0; it < 4; it++) {
@@ -83,10 +86,13 @@ export default async function ({ W, H, params, renderer }) {
   rep.hiddenPlant = hideInside(apt, V(-8.4, -0.1, 8.4), V(-6.8, 3.2, 10.1));
   // light: the strip on its fingers; a faint dusk fill
   const tip = guestFingertip(guest, 'L', 1);
-  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: P(params, 'w', s.stripW), slide: 0, from: v3(P(params, 'from', [-11.2, 5.2, 5.4])),
-    intensity: P(params, 'key', 300), angle: 0.2, hemi: P(params, 'hemi', 0.16) });
+  // REVIEW (B15): the dusk ladder level (S15 0.8, S15-end 0.72): the ambient and the bounce fall with it
+  const level = P(params, 'level', DUSK_LADDER[tag === 'end' ? 'S15-end' : 'S15']);
+  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: P(params, 'w', s.stripW), slide: 0, from: v3(P(params, 'from', STRIP_FROM.toArray())),
+    intensity: P(params, 'key', 200), level, ...(params.hemi !== undefined ? { hemi: params.hemi } : {}) });
+  rep.level = level;
   // a faint dusk bounce on Milo (the room's last light off the orange strip and the walls), so he reads; no shadows
-  const mfI = P(params, 'mfill', 18);
+  const mfI = P(params, 'mfill', 18 * level / 0.55);
   if (mfI > 0) {
     const mf = new THREE.SpotLight(0xd09a78, mfI, 0, P(params, 'mfAngle', 0.3), 0.9, 1.2);
     mf.position.copy(v3(P(params, 'mfFrom', [-1.2, 7.4, 4.2]))); mf.target.position.copy(mh.clone().add(V(-0.4, -0.9, -0.3)));
@@ -111,6 +117,6 @@ export default async function ({ W, H, params, renderer }) {
   rep.doorway = doorwayCheck(guest, apt, DOORS.milo).ok;
   rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  return shotBake(renderer, scene, camera, W, H, { focus: sw.clone().lerp(mh, 0.5), aperture: P(params, 'ap', 0.0012), exposure: P(params, 'exposure', 1.25),
-    bloom: { strength: 0.35, radius: 0.5, threshold: 0.85 }, post: { grain: 0.05, vignette: 0.5 } });
+  return shotBake(renderer, scene, camera, W, H, { focus: sw.clone().lerp(mh, 0.5), aperture: P(params, 'ap', 0.0012), exposure: P(params, 'exposure', DUSK_EXPOSURE[tag === 'end' ? 'S15-end' : 'S15']),
+    bloom: { strength: 0.35, radius: 0.5, threshold: 0.97 }, post: { grain: 0.05, vignette: 0.5 } });
 }

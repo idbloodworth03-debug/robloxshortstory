@@ -5,11 +5,11 @@
 //   lens: he heard 'Brody?' go out into the dark and can't make a sound.
 // B05 (S03-b05.png, B05 t 0.7, before 'six'): his hands coming down off his mouth (state
 //   miloHandsK, about halfway), his eyes going to the living-room window (off frame left, past the hall mouth): the idea.
-// LIGHT 'dark' only (Part 2 S13's numbers: the render fill from behind the lens, fill 0.6, hemi 0.16; no lamp, no phone
-//   light, no beam). The monster and Brody are not in this hall (they're at Milo's doorway in the living room).
+// LIGHT 'dark' only (the render fill from behind the lens, REVIEW: fill 0.84 (Part 2 S13's 0.6 + 40%), hemi 0.16, and a
+//   faint cold rim on his hands from frame left, sourceless; no lamp, no phone light, no beam). The monster and Brody are not in this hall (they're at Milo's doorway in the living room).
 // CHARACTER LOCKS (figures.js makeMilo, as Part 2): tan skin, messy black hair, charcoal hoodie, black joggers, white
 //   socks (dimmed, matte), no shoes.
-// params: { tag: '' | 'b05', beat, t, k, cam, look, fov, fill, hemi, exposure, report }
+// params: { tag: '' | 'b05', beat, t, k, cam, look, fov, fill, hemi, rim, exposure, report }
 import * as THREE from 'three';
 import { setupStateP3, makeApartmentP3, lightState, WINDOW } from '../../lib/ep03-set.js';
 import { matteHair, sockAlbedo, miloHandsOverMouth } from '../../lib/ep02v2-set.js';
@@ -52,7 +52,11 @@ export default async function ({ W, H, params, renderer }) {
   milo.updateMatrixWorld(true);
 
   const head = r.head.getWorldPosition(V(0, 0, 0));
-  const L = lightState(renderer, scene, apt, 'dark', { camera, at: head.clone().add(V(0, -0.5, 0)), fill: P(params, 'fill', 0.6), hemi: P(params, 'hemi', 0.16), fog: 0.012 });
+  const L = lightState(renderer, scene, apt, 'dark', { camera, at: head.clone().add(V(0, -0.5, 0)), fill: P(params, 'fill', 0.84), hemi: P(params, 'hemi', 0.16), fog: 0.012 });
+  { // REVIEW: a faint cold rim on his hands and face from the hall-mouth side (frame left), sourceless like the fill
+    const rim = new THREE.SpotLight(0x7f97d8, P(params, 'rim', 14), 0, 0.45, 0.8, 1.6);
+    rim.position.copy(head.clone().add(V(0.6, 2.2, 2.6))); rim.target.position.copy(head.clone().add(V(0.2, -0.8, 0))); scene.add(rim, rim.target);
+  }
   L.finish();
   if (params.report) console.error('REPORT ' + JSON.stringify({ beat, t, k, look, gap: hands && hands.gap !== undefined ? +hands.gap.toFixed(3) : null,
     px: pixels(camera, W, H, { head, feet: V(-0.7, 0.3, -10.0), leafEdge: V(0.68, 3.0, -10.45) }) }));

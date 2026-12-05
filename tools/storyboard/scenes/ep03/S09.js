@@ -23,7 +23,7 @@ import { stageMiloDoor, mkCam, bake, P, v3, V, pixels, guestPointsP3, screenGapP
 const CAM = [-11.5, 7.8, 7.2], LOOK = [-5.0, 4.0, 4.6], FOV = 72;
 const LOOK_END = [-5.8, 4.2, 2.8];
 const END = V(-6.5, 0, 2.2);                       // beside it, under its stooped head (B09 beside): 0.65 clear of it, 0.87 of the chair
-export const CAMERA = { pos: CAM, target: LOOK, fov: FOV, end: { pos: CAM, target: LOOK_END, fov: FOV }, punch: 'blazer buttons + (3.6, 0.9, 4.2) -> buttons + (0, 0.2, 0), fov 30',
+export const CAMERA = { pos: CAM, target: LOOK, fov: FOV, end: { pos: CAM, target: LOOK_END, fov: FOV }, punch: 'blazer buttons + (3.6, 1.8, 4.2) -> buttons, fov 34 (the key on the buttons)',
   label: 'daylight side-on wide: Brody limbos out under its frozen arm; the punch-in on the too-small blazer' };
 
 // Brody's limbo: from his spot (facing it) along the floor to END; bent back from the knees (one-piece legs: the body
@@ -63,9 +63,13 @@ export default async function ({ W, H, params, renderer }) {
   const btn = (() => { const bb = new THREE.Box3(); for (const o of [].concat(rg.buttons || [])) if (o && o.isObject3D) bb.expandByObject(o);
     return bb.isEmpty() ? gp.hips.clone().add(V(0, 1.6, 0.6)) : bb.getCenter(V(0, 0, 0)); })();
   let pos = v3(CAM), look = v3(tag === 'end' ? LOOK_END : LOOK), fov = FOV;
-  if (tag === 'punch') { pos = btn.clone().add(V(3.6, 0.9, 4.2)); look = btn.clone().add(V(0, 0.2, 0)); fov = 30; }
+  // PUNCH (REVIEW): 3/4 front, a little higher, fov 34, the day key aimed ON the closure (it was in shadow): the lit navy
+  // fronts straining on the three brass buttons, the strain creases. (The hanging right cuff can't share this frame: from
+  // any lens that shows the cuff, the hanging arm covers the closure; S09-end and S10 show the cuff.)
+  const punchAt = btn.clone().lerp(gp.tipR, P(params, 'punchK', 0));
+  if (tag === 'punch') { pos = punchAt.clone().add(v3(P(params, 'punchOff', [3.6, 1.8, 4.2]))); look = punchAt; fov = P(params, 'fov', 34); }
   const camera = mkCam(W, H, P(params, 'cam', pos), P(params, 'look', look), P(params, 'fov', fov));
-  const L = lightState(renderer, scene, apt, 'day', { at: gp.head.clone().lerp(gp.hips, 0.4), intensity: P(params, 'key', 42), hemi: P(params, 'hemi', 0.38), k: 0.3 });
+  const L = lightState(renderer, scene, apt, 'day', { at: tag === 'punch' ? punchAt : gp.head.clone().lerp(gp.hips, 0.4), intensity: P(params, 'key', 42), hemi: P(params, 'hemi', 0.38), k: 0.3 });
   L.finish();
   // the near-miss: its whole left arm (shoulder -> elbow -> wrist -> fingers) against Brody's head + body
   const armPts = []; st.guest.userData.rig.armL.traverse((o) => { if (o.isMesh) { const bb = new THREE.Box3().setFromObject(o); armPts.push(bb); } });

@@ -14,7 +14,7 @@
 // LIGHT: 'sunset-strip' (the room's last light; the strip itself is on its fingers, off frame) + a soft dusk spill from
 // the window side so the table reads.
 import * as THREE from 'three';
-import { makeApartmentP3, setupStateP3, lightState, V, makeBrodyP3, COFFEE_TABLE, guestFingertip, doorwayCheck, DOORS } from '../../lib/ep03-set.js';
+import { makeApartmentP3, setupStateP3, lightState, V, makeBrodyP3, COFFEE_TABLE, guestFingertip, doorwayCheck, DOORS, DUSK_LADDER, STRIP_FROM, DUSK_EXPOSURE } from '../../lib/ep03-set.js';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
 import { kneel } from '../../lib/helpers-g4.js';
 import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
@@ -92,11 +92,13 @@ export default async function ({ W, H, params, renderer }) {
   rep.boysGap = +g1.gap.toFixed(3);
   // light: the room's last light (the strip itself sits on its fingers, off frame) + a dusk spill on the table
   const tip = guestFingertip(guest, 'L', 1);
-  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: s.stripW, slide: s.stripSlide, from: v3([-11.2, 5.2, 5.4]),
-    intensity: 300, angle: 0.2, hemi: P(params, 'hemi', 0.18) });
-  const spill = new THREE.SpotLight(0xffa070, P(params, 'spill', 40), 0, 0.5, 0.85, 1.2);
+  // REVIEW (B15): the dusk ladder level (S17 0.55, S17-end 0.5): the ambient, the spill and the bounce fall with it
+  const level = P(params, 'level', DUSK_LADDER[tag === 'end' ? 'S17-end' : 'S17']), lk = level / 0.55; rep.level = level;
+  const light = lightState(renderer, scene, apt, 'sunset-strip', { at: tip.clone().add(V(0, 0.45, 0)), w: s.stripW, slide: s.stripSlide, from: STRIP_FROM,
+    intensity: P(params, 'key', 200), level, ...(params.hemi !== undefined ? { hemi: params.hemi } : {}) });
+  const spill = new THREE.SpotLight(0xffa070, P(params, 'spill', 40 * lk), 0, 0.5, 0.85, 1.2);
   spill.position.copy(v3(P(params, 'spillFrom', [-4.5, 7.2, -1.5]))); spill.target.position.copy(COFFEE_TABLE.top.clone().add(V(0.9, 0, 0.4))); scene.add(spill, spill.target);
-  const bounce = new THREE.SpotLight(0xc8a08a, P(params, 'bounce', 10), 0, 0.5, 0.9, 1.2);
+  const bounce = new THREE.SpotLight(0xc8a08a, P(params, 'bounce', 10 * lk), 0, 0.5, 0.9, 1.2);
   bounce.position.copy(camPos.clone().add(V(0.5, 2.5, -0.5))); bounce.target.position.copy(camLook); scene.add(bounce, bounce.target);
   light.finish();
   const pts = { remote: remote.getWorldPosition(V(0, 0, 0)), b0: b0.getWorldPosition(V(0, 0, 0)), b1: b1.getWorldPosition(V(0, 0, 0)), gap: V(1.6, 0.35, 1.65), miloHead: mh, brodyHead: bh };
@@ -111,6 +113,6 @@ export default async function ({ W, H, params, renderer }) {
   rep.camera = { pos: camPos.toArray(), target: camLook.toArray(), fov: camera.fov };
   rep.world = Object.fromEntries(Object.entries(pts).map(([k, v]) => [k, v.toArray().map((x) => +x.toFixed(2))]));
   if (params.report) console.error('REPORT ' + JSON.stringify(rep));
-  return shotBake(renderer, scene, camera, W, H, { focus: pts.remote, aperture: P(params, 'ap', 0.0008), exposure: P(params, 'exposure', 1.2),
-    bloom: { strength: 0.3, radius: 0.5, threshold: 0.88 }, post: { grain: 0.05, vignette: 0.5 } });
+  return shotBake(renderer, scene, camera, W, H, { focus: pts.remote, aperture: P(params, 'ap', 0.0008), exposure: P(params, 'exposure', DUSK_EXPOSURE[tag === 'end' ? 'S17-end' : 'S17']),
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.97 }, post: { grain: 0.05, vignette: 0.5 } });
 }
