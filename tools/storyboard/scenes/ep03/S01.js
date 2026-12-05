@@ -1,0 +1,68 @@
+// S01 (Part 3; B01 0-0.5 s, the hook): Part 2's last shot continued (ep02/S12's composition, the same lens): close on
+// Milo's bedroom door from Brody's side in the pitch dark, the new brass peephole high on the leaf, Brody's wristband
+// hand on the knob. The latch clicks on frame 1 and the door swings in (0.05-0.5 s), away from his hand, onto black.
+// A local three.js storyboard mockup (not AI output, not a final frame).
+// START (S01.png, B01 t 0): the freeze pose from Part 2 (hand closed on the knob, wrist a quarter turned), door shut.
+// END (S01-end.png, B01 t 0.5): the door swung in (MILO_OPEN), black beyond; his hand still up where the knob was,
+//   open (the door left it). Nothing in the black reads: its shape is there in S02, not here (it stands deep in the
+//   doorway's black; in the next shot it is stooped out over him, see the report's continuity note).
+// LIGHT 'dark' only (no in-world source): the render fill far back behind the lens (Part 2's numbers), the faint cold
+//   kick on his forearm and band, the band's own faint glow (Part 2's cheat), the brass catching a little light.
+// CHEATS (as Part 2 S12, VIDEO_RULES B5): knob 1.8x, peephole 1.4x; the fridge note hidden.
+// CHARACTER: Brody (makeBrodyP3, sandals: Part 3's look), the orange wristband on his RIGHT wrist; seen from behind at
+//   3/4, his face not in frame.
+// params: { tag: '' | 'end', t, cam, look, fov, shift, fill, hemi, kick, exposure, report }
+import * as THREE from 'three';
+import { setupStateP3, makeApartmentP3, lightState, makeBrodyP3, V } from '../../lib/ep03-set.js';
+import { brodyHandOnKnob, peepholeGleam } from '../../lib/ep02v2-set.js';
+import { handPos } from '../../lib/helpers-g4.js';
+import { softBrassEnv, litMetal } from '../../lib/ep02v2-s0107.js';
+import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
+import { P, v3, mkCam } from './s0110-stage.js';
+
+const CAM = [0.2, 3.6, 0.56], LOOK = [-5.6, 3.6, -3.8], FOV = 74, SHIFT = 0.17; // ep02/S12
+const KNOB_S = 1.8, PEEP_S = 1.4, TURN = 0.42;
+const STANCE = { bx: -1.4, bz: 2.0, yaw: -0.15 }, GRIP = V(-0.6, 0.1, 0.12), TWIST = -0.6;
+export const CAMERA = { pos: CAM, target: LOOK, fov: FOV, label: "close on Milo's door from Brody's side (Part 2 S12's lens): his wristband hand on the knob; the door swings in onto black" };
+
+export default async function ({ W, H, params, renderer }) {
+  const end = params.tag === 'end';
+  const t = params.t ?? (end ? 0.5 : 0);
+  const s = setupStateP3('S01', { beat: 'B01', t });
+  const scene = new THREE.Scene();
+  const apt = makeApartmentP3(s); scene.add(apt);
+  const door = apt.userData.doors.milo;
+  // the knob's spot with the door SHUT (his hand closed on it at t 0; it stays there when the door swings away)
+  apt.userData.apply({ ...s, miloDoorOpen: 0 }); apt.updateMatrixWorld(true);
+  door.knob.scale.setScalar(KNOB_S); door.peephole.scale.setScalar(PEEP_S);
+  apt.updateMatrixWorld(true);
+  const knob = door.knob.getWorldPosition(V(0, 0, 0));
+  { const n = apt.userData.fridge && apt.userData.fridge.userData.note; if (n) n.visible = false; }
+  const camera = mkCam(W, H, P(params, 'cam', CAM), P(params, 'look', LOOK), P(params, 'fov', FOV), { shift: P(params, 'shift', SHIFT) });
+
+  const brody = makeBrodyP3({ sandals: true }); scene.add(brody);
+  brody.position.set(knob.x + STANCE.bx, 0, knob.z + STANCE.bz);
+  const grip = knob.clone().add(GRIP);
+  brodyHandOnKnob(brody, { knob, turn: TURN, yaw: STANCE.yaw, grip, twist: TWIST });
+  const r = brody.userData.rig;
+  r.head.rotation.set(0.1, -0.35, 0);
+  if (end) r.wrist.rotation.set(0, -TURN * 0.4, 0); // the door pulled away from his hand: the wrist eases back, the hand stays up
+  brody.updateMatrixWorld(true);
+  // now the door swings in to this frame's angle (t 0: shut, the latch clicking; t 0.5: open on the black)
+  apt.userData.apply(s); apt.updateMatrixWorld(true);
+  // 'black beyond' (CHEAT, noted): his dark bedroom has no light at 5:59 and the render fill would show its far wall
+  // and furniture; for this shot the room behind the opening reads as pure black (the shape inside is unseen).
+  if (apt.userData.rooms && apt.userData.rooms.milo) apt.userData.rooms.milo.visible = false;
+
+  const L = lightState(renderer, scene, apt, 'dark', { camera: { position: V(-4.0, 3.6, 8.5) }, at: V(-6.2, 4.4, -3.8), fill: P(params, 'fill', 1.0), hemi: P(params, 'hemi', 0.2) });
+  r.armR.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0xff6a13) {
+    o.material = o.material.clone(); o.material.emissive.setHex(0xff6a10); o.material.emissiveIntensity = 0.12; } });
+  const handW = handPos(r.armR);
+  const kick = new THREE.SpotLight(0x8aa8e8, P(params, 'kick', end ? 14 : 25), 0, 0.14, 1.0, 2);
+  kick.position.copy(handW.clone().add(V(4.0, 3.0, 3.0))); kick.target.position.copy(handW); scene.add(kick, kick.target);
+  L.finish();
+  const brassEnv = softBrassEnv(renderer, { panel: 1.0 });
+  litMetal(door.peephole, brassEnv, 2.6); litMetal(door.knob, brassEnv, 2.6); peepholeGleam(door.peephole, 0.6);
+  if (params.report) console.error('REPORT ' + JSON.stringify({ t, doorOpen: +s.miloDoorOpen.toFixed(3), ...pixels(camera, W, H, { knob, hand: handW, peephole: door.peephole.getWorldPosition(V(0, 0, 0)), head: r.head.getWorldPosition(V(0, 0, 0)) }) }));
+  return shotBake(renderer, scene, camera, W, H, { focus: knob, aperture: 0.0005, exposure: P(params, 'exposure', 1.2) });
+}
