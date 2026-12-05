@@ -1,5 +1,5 @@
 {
- "note": "Every Part 3 (story v2, 'It Looks Back') storyboard still in this folder (local three.js mockups, not AI output, not final frames): the beat it shows and its local time in that beat in seconds (t), plus 'also' where the same framing is on screen again later. Times follow the locked script (beats.json: the measured voice track) and the measured word stamps (audio/word_times.json): a cut on a word sits on the last frame boundary at or before that word's first stamp (src/timeline.py builds edit/timeline.json from these spans and asserts no cut lands inside a word). Each t is the state time the shot module renders the frame at (its TAGS / defaults). Read by tools/storyboard/contact_sheet.py (story order + labels) and ep03/src/beat_sheet.py (the per-beat sheet). REF-P3-*, FLOORPLAN and the review sheets are not listed: they are not shot frames. beat_sheet: per beat, one still per timeline segment (beats.json segments), in story order, each with its span in the beat (from/to, local s; no 'to' = to the beat's end; 'black_to' = the picture cuts to black at 'to' and stays black until then; 'variant' = a second framing of the setup with no still of its own yet, shown with the setup's still, marked).",
+ "note": "Every Part 3 (story v3, 'It Looks Back') storyboard still in this folder (local three.js mockups, not AI output, not final frames): the beat it shows and its local time in that beat in seconds (t), plus 'also' where the same framing is on screen again later. Times follow the locked script (beats.json: the measured voice track) and the measured word stamps (audio/word_times.json): a cut on a word sits on the last frame boundary at or before that word's first stamp (src/timeline.py builds edit/timeline.json from these spans and asserts no cut lands inside a word). Each t is the state time the shot module renders the frame at (its TAGS / defaults). Read by tools/storyboard/contact_sheet.py (story order + labels) and ep03/src/beat_sheet.py (the per-beat sheet). REF-P3-*, FLOORPLAN and the review sheets are not listed: they are not shot frames. beat_sheet: per beat, one still per timeline segment (beats.json segments), in story order, each with its span in the beat (from/to, local s; no 'to' = to the beat's end; 'black_to' = the picture cuts to black at 'to' and stays black until then; 'variant' = a second framing of the setup (fix 6's close: its own still S19-close.png); story v3: 'new_stills' = a new moment inside that span with no still yet (file name, beat-local t, what), to be rendered from the animated segment; 'stand_in': true = the span has no still of its own yet and shows that setup's nearest still, marked (S05d at the B14 sunset shows S05-b15.png). In 'frames', 'rerender' says why a still's moment moved in v3 and whether it must be rendered again. B01-B12 are finished (unchanged from v2).",
  "frames": [
   { "file": "S01.png", "setup": "S01", "beat": "B01", "t": 0.0, "what": "close on Milo's door from Brody's side, pitch dark: his wristband hand on the knob, the brass peephole high" },
   { "file": "S01-end.png", "setup": "S01", "beat": "B01", "t": 0.5, "what": "the latch clicks and the door has swung in onto black: the cut to S02" },
@@ -22,7 +22,7 @@
   { "file": "S09.png", "setup": "S09", "beat": "B08", "t": 0.25, "what": "Brody limbos out under its frozen lit hand, grinning ('Bro.')" },
   { "file": "S09-end.png", "setup": "S09", "beat": "B08", "t": 0.5, "what": "out the other side, standing under its stooped head and arm" },
   { "file": "S09-punch.png", "setup": "S09", "beat": "B08", "t": 2.13, "what": "snap punch-in on the too-small navy blazer on 'small'" },
-  { "file": "S10.png", "setup": "S10", "beat": "B09", "t": 1.0, "also": [ { "beat": "B13", "t": 1.7633 } ], "what": "'Rule three': XCU its head in daylight, the round top, brass peephole, dark lens; room above for the rule strip" },
+  { "file": "S10.png", "setup": "S10", "beat": "B09", "t": 1.0, "also": [ { "beat": "B13", "t": 3.2967 } ], "what": "'Rule three': XCU its head in daylight, the round top, brass peephole, dark lens; room above for the rule strip" },
   { "file": "S10-end.png", "setup": "S10", "beat": "B09", "t": 2.5, "what": "the push-in on the peephole" },
   { "file": "S11.png", "setup": "S11", "beat": "B10", "t": 0.64, "what": "Brody on the floor by the chair, grinning up at its head: 'That's not a peephole.'" },
   { "file": "S11-end.png", "setup": "S11", "beat": "B11", "t": 0.4, "what": "Brody up on the chair, his eye a finger's width from its lens (not touching)" },
@@ -31,26 +31,26 @@
   { "file": "S13.png", "setup": "S13", "beat": "B12", "t": 0.3, "what": "low from the floor: Brody falls back off the chair ('It looked back.')" },
   { "file": "S13-back.png", "setup": "S13", "beat": "B12", "t": 0.54, "what": "flat on his back, head lifted to stare up at it" },
   { "file": "S13-end.png", "setup": "S13", "beat": "B13", "t": 1.2, "what": "rolled onto his side, hands clamped over his mouth: 'Silence won't hide him.'" },
-  { "file": "S10-blink.png", "setup": "S10", "beat": "B13", "t": 2.67, "what": "S10 again from 'It': the lens blinks once on 'anywhere'" },
-  { "file": "S14.png", "setup": "S14", "beat": "B14", "t": 1.3, "what": "time-lapse: both boys asleep sitting up on the couch, flat gray 6 AM light ('Up all night.')" },
-  { "file": "S14-mid.png", "setup": "S14", "beat": "B14", "t": 2.0, "what": "midday: the sun patch swept across the room, still asleep, the phones dead" },
-  { "file": "S14-end.png", "setup": "S14", "beat": "B14", "t": 2.9, "what": "'...to sunset.': the room gone dim orange, both jolt upright" },
+  { "file": "S10-blink.png", "setup": "S10", "beat": "B13", "t": 4.1967, "what": "S10 again from 'It': the lens blinks once on 'anywhere' (the 4th, shut, frame of the blink)" },
+  { "file": "S14.png", "setup": "S14", "beat": "B14", "t": 2.7367, "what": "time-lapse: both boys asleep sitting up on the couch, flat gray 6 AM light ('Up all night.')", "rerender": "moved (v3: S14 now opens on 'Up'): the same moment, 'Up' + 21 frames; re-render only if S14's drop changes" },
+  { "file": "S14-mid.png", "setup": "S14", "beat": "B14", "t": 3.4367, "what": "midday: the sun patch swept across the room, still asleep, the phones dead", "rerender": "moved: the same moment, 'Up' + 42 frames" },
+  { "file": "S14-end.png", "setup": "S14", "beat": "B14", "t": 4.3367, "what": "'...to sunset.': the room gone dim orange, both jolt upright", "rerender": "moved: the same moment, 'sunset' + 7 frames (the jolt)" },
   { "file": "S15.png", "setup": "S15", "beat": "B15", "t": 0.05, "what": "ACTION: Milo slaps the dead switch; the orange strip lies across its frozen fingers, the casing and the wall" },
   { "file": "S15-end.png", "setup": "S15", "beat": "B15", "t": 1.45, "what": "his hand still on the toggle, up, nothing; the strip narrower" },
   { "file": "S16.png", "setup": "S16", "beat": "B15", "t": 2.6, "what": "the old flashlight dead, its battery slot empty" },
-  { "file": "S17.png", "setup": "S17", "beat": "B15", "t": 3.6, "what": "the TV remote cracked open, both batteries popping out" },
-  { "file": "S17-end.png", "setup": "S17", "beat": "B15", "t": 4.2, "what": "one battery on the table, one rolling for the couch" },
-  { "file": "S18.png", "setup": "S18", "beat": "B15", "t": 5.6, "what": "Brody's dive under the couch after the battery" },
-  { "file": "S18-end.png", "setup": "S18", "beat": "B15", "t": 6.9, "what": "Brody pops up beside his open bedroom door and tosses the battery to Milo" },
-  { "file": "S16-end.png", "setup": "S16", "beat": "B15", "t": 7.9, "what": "the battery jammed home in the flashlight" },
-  { "file": "S05-b15.png", "setup": "S05", "beat": "B15", "t": 8.52, "what": "the last orange strip of sun on its frozen fingertips; one cut to black at 9.20 for 1.0 s" },
+  { "file": "S17.png", "setup": "S17", "beat": "B15", "t": 4.2333, "what": "the TV remote cracked open, both batteries popping out", "rerender": "moved with v3's B15 plan (crack 4.15, pop 4.27): the frame before the pop" },
+  { "file": "S17-end.png", "setup": "S17", "beat": "B15", "t": 4.8667, "what": "one battery on the table, one rolling for the couch", "rerender": "moved: the roll (4.35-5.25) + 15 frames, as v2" },
+  { "file": "S18.png", "setup": "S18", "beat": "B15", "t": 6.1667, "what": "Brody's dive under the couch after the battery", "rerender": "moved: v3's dive is quicker (5.70-6.55, v2 1.3 s): the same point of it; re-render from S18" },
+  { "file": "S18-end.png", "setup": "S18", "beat": "B15", "t": 7.3667, "what": "Brody pops up beside his open bedroom door and tosses the battery to Milo", "rerender": "moved: the toss 7.05-7.60 on 'Catch!' (v2 6.55-7.15): the same point of it; re-render from S18" },
+  { "file": "S16-end.png", "setup": "S16", "beat": "B15", "t": 8.4333, "what": "the battery jammed home in the flashlight", "rerender": "moved: 2 frames before the battery clicks home (8.50; v2 7.95)" },
+  { "file": "S05-b15.png", "setup": "S05", "beat": "B15", "t": 9.2333, "what": "the last orange strip of sun on its frozen fingertips; one cut to black at 10.05 for 1.0 s (v2: 9.20)", "rerender": "moved: the strip slide is 8.95-9.95 (v2 8.25-9.15): 8 frames into it, as v2" },
   { "file": "S08-b16.png", "setup": "S08", "beat": "B16", "t": 0.05, "what": "the warm beam on Milo's doorway: dark and EMPTY" },
   { "file": "S08-b16-end.png", "setup": "S08", "beat": "B16", "t": 3.82, "what": "the beam has drifted off the doorway; hard cut to S19 ('doors' to the scare 1.15 s)" },
   { "file": "S19.png", "setup": "S19", "beat": "B17", "t": 1.0, "what": "THE PEAK: Brody front-on in Milo's beam (Milo off frame left), back to the pale wall, hands over his mouth; it stoops out of HIS doorway, its fingers just over his head, his shadow's top edge a gap under them on the wall (step 4, fixes 5/6: re-rendered with the Brody-only cold fill, so his head's shadow reads as a darker dome inside its arm's shadow)" },
-  { "file": "S19-close.png", "setup": "S19", "beat": "B17", "t": 5.0, "what": "FIX 6 (step 4): S19's second appearance, the close (variant 'close', segment S19b): the same camera position, a 19-degree lens (rendered in 3D, not a crop) on its three fingers and the top edge of Brody's head shadow on the wall under them, on 'shadow'; the same frozen pose and light as S19 wide" },
+  { "file": "S19-close.png", "setup": "S19", "beat": "B17", "t": 4.0633, "what": "FIX 6 (step 4): S19's second appearance, the close (variant 'close', segment S19b): the same camera position, a 19-degree lens (rendered in 3D, not a crop) on its three fingers and the top edge of Brody's head shadow on the wall under them; v3: from the gap before 'Light', this frame on 'Light holds it.'; the same frozen pose and light as S19 wide", "rerender": "REQUIRED (v3): the close now opens in the gap before 'Light' (v2: before 'If', still at v2's S19b frame 34): render it again as S19b's frame on 'Light' (static shot: only the breath can differ)" },
   { "file": "S20.png", "setup": "S20", "beat": "B18", "t": 0.3, "what": "Milo behind the old flashlight: 'Brody.' (OUT LOUD)" },
-  { "file": "S19-b18.png", "setup": "S19", "beat": "B18", "t": 1.9, "what": "'Don't turn around.' (cut on 'Don't'): he begins to turn toward his door; his head's shadow climbs toward its fingertips (step 4, fix 5: re-rendered as S19c's frame 22: the waist twist (feet planted), the constant beam, the Brody-only fill; gap 45 px)" },
-  { "file": "S19-end.png", "setup": "S19", "beat": "B19", "t": 3.0, "what": "the freeze: turned further, the shadow's gap to its fingertips nearly closed; the end-card area clear (step 4, fix 5: re-rendered as S19c's last frame, which the FREEZE holds; gap 29 px)" }
+  { "file": "S19-b18.png", "setup": "S19", "beat": "B18", "t": 3.9733, "what": "'What's behind me?' (S19c from the cut on 'Don't'): on 'behind' his head and shoulders turn toward his door, his head's shadow climbing toward its fingertips (v3: S19c local 84, the last frame of 'behind', 40% into the 20-frame turn; never under 20 px)", "rerender": "REQUIRED (v3): the turn now starts on 'behind' (v2: on 'Don't'; the still was S19c frame 22): render it again as S19c's local frame 84" },
+  { "file": "S19-end.png", "setup": "S19", "beat": "B19", "t": 3.0, "what": "the freeze: turned further, the shadow's gap to its fingertips nearly closed; the end-card area clear (step 4, fix 5: re-rendered as S19c's last frame, which the FREEZE holds; gap 29 px)", "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose)" }
  ],
  "beat_sheet": [
   {
@@ -149,29 +149,31 @@
   {
    "beat": "B13",
    "frames": [
-    { "file": "S13-end.png", "from": 0.0, "to": 1.7633 },
-    { "file": "S10-blink.png", "from": 1.7633 }
+    { "file": "S13-end.png", "from": 0.0, "to": 3.2967, "new_stills": [ { "file": "S13-leave.png", "t": 2.2, "what": "hands lowered from his mouth to his chest where he lies, staring up at it: 'Then I'll just leave.' (S13 local 156)" } ] },
+    { "file": "S10-blink.png", "from": 3.2967 }
    ],
-   "how": "S13 carries on (hands over his mouth); cut on 'It' to S10, the blink on 'anywhere'"
+   "how": "S13 carries on (hands over his mouth on 'Silence won't hide him.', then down for Brody's 'Then I'll just leave.'); cut on 'It' to S10, the blink on 'anywhere'"
   },
   {
    "beat": "B14",
    "frames": [
-    { "file": "S14-mid.png", "from": 0.0 }
+    { "file": "S10.png", "from": 0.0, "to": 2.0033, "note": "S10b carries on from B13: its head frozen in the daylight over 'All day, the light holds it.' (no blink)" },
+    { "file": "S14-mid.png", "from": 2.0033, "to": 7.67, "new_stills": [ { "file": "S14-sundown.png", "t": 6.6, "what": "both boys upright on the couch in the dim orange, staring at the window: 'The sun's going down.' (S14 local 138)" } ] },
+    { "file": "S05-b15.png", "from": 7.67, "stand_in": true, "note": "S05d (NEW in v3): S05 at sunset, its frozen fingers in a wide orange strip of sun; shown with S05-b15 until its own still exists", "new_stills": [ { "file": "S05-b14.png", "t": 8.6, "what": "S05 at the B14 sunset (S05d): its frozen fingers by the casing in a WIDE orange strip of sun, on 'moves' (S05d local 28)" } ] }
    ],
-   "how": "S14 locked-off time-lapse: morning (S14) -> midday (this still) -> sunset jolt (S14-end)"
+   "how": "S10 holds (the light holds it); cut on 'Up' to S14's time-lapse (S14 asleep, S14-mid, the jolt S14-end on 'sunset'), Brody's 'Bro. The sun's going down.' staring at the window; cut on 'When' to S05 at sunset (S05d, new)"
   },
   {
    "beat": "B15",
    "frames": [
-    { "file": "S15.png", "from": 0.0, "to": 1.5 },
-    { "file": "S16.png", "from": 1.5, "to": 3.1 },
-    { "file": "S17.png", "from": 3.1, "to": 4.8 },
-    { "file": "S18.png", "from": 4.8, "to": 7.0 },
-    { "file": "S16-end.png", "from": 7.0, "to": 8.2 },
-    { "file": "S05-b15.png", "from": 8.2, "to": 9.2, "black_to": 10.2 }
+    { "file": "S15.png", "from": 0.0, "to": 1.9 },
+    { "file": "S16.png", "from": 1.9, "to": 4.05 },
+    { "file": "S17.png", "from": 4.05, "to": 5.65 },
+    { "file": "S18.png", "from": 5.65, "to": 7.7 },
+    { "file": "S16-end.png", "from": 7.7, "to": 8.9 },
+    { "file": "S05-b15.png", "from": 8.9, "to": 10.05, "black_to": 11.05 }
    ],
-   "how": "wordless action, seven segments; S16 returns for the jam; S05's last strip; one cut to black 9.20-10.20 (it switches doors, unseen)"
+   "how": "seven parts with lines on the action: the dead switch ('Still no power.'), the empty flashlight ('The flashlight has no batteries.'), the remote, Brody's dive ('I got it!') and toss ('Catch!'), the catch and jam, S05's last strip ('Too late.'); one cut to black 10.05-11.05 (it switches doors, unseen)"
   },
   {
    "beat": "B16",
@@ -183,18 +185,18 @@
   {
    "beat": "B17",
    "frames": [
-    { "file": "S19.png", "from": 0.0, "to": 3.8667 },
-    { "file": "S19.png", "from": 3.8667, "variant": "close", "note": "fix 6: a second appearance of S19, a tighter lens (rendered in 3D, not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'If'; its own still is S19-close.png (step 4; this entry keeps 'file' S19.png because src/timeline.py's CUT_RULES key the cut on it)" }
+    { "file": "S19.png", "from": 0.0, "to": 3.8633 },
+    { "file": "S19.png", "from": 3.8633, "variant": "close", "note": "fix 6: a second appearance of S19, a tighter lens (rendered in 3D, not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'Light' (v3; v2: before 'If'); its own still is S19-close.png (this entry keeps 'file' S19.png because src/timeline.py's CUT_RULES key the cut on it)" }
    ],
-   "how": "hard cut on the scare peak to S19, locked off; in the gap before 'If' the close on its fingers and his shadow's edge (fix 6)"
+   "how": "hard cut on the scare peak to S19, locked off ('He didn't say a word. It found him anyway.'); in the gap before 'Light' the close on its fingers and his shadow's edge: 'Light holds it. Shadows don't. If he turns, his shadow hits its hand.'"
   },
   {
    "beat": "B18",
    "frames": [
-    { "file": "S20.png", "from": 0.0, "to": 1.1667 },
-    { "file": "S19-b18.png", "from": 1.1667 }
+    { "file": "S20.png", "from": 0.0, "to": 1.1733 },
+    { "file": "S19-b18.png", "from": 1.1733 }
    ],
-   "how": "S20 on Milo out loud; cut on 'Don't' to S19, his head begins to turn"
+   "how": "S20 on Milo out loud; cut on 'Don't' to S19: Brody still through 'Why?', the turn starts on 'behind'; the freeze right after 'me?'"
   },
   {
    "beat": "B19",

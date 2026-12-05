@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Part 3 ("It Looks Back", story v2), step 3: the two review sheets made from the storyboard stills.
+"""Part 3 ("It Looks Back", story v3), step 3: the two review sheets made from the storyboard stills.
 
   storyboard/beat-sheet.jpg    one tile per beat B01-B19: the still(s) on screen during the beat (one per timeline
                                segment in beats.json, in story order; a white arrow between two stills = a hard cut
                                inside the beat; a black slot = the one cut to black), each still's span in the beat
                                under it (a 'variant' framing shows its own still once step 4 has rendered it,
                                outlined: B17's fix-6 close S19-close.png), then the beat id, its measured time in
-                               the episode and its spoken line, the speaker coloured like the captions (Milo
-                               narrating white, Brody green; Milo out loud pale blue here, to tell him apart: his
-                               caption is white in quote marks with the OUT LOUD tag); ACTION for the two wordless
-                               beats, with what happens in them
+                               the episode and its spoken lines, EACH SENTENCE coloured by its speaker like the
+                               captions (Milo narrating white, Brody green; Milo out loud pale blue here, to tell him
+                               apart: his caption is white in quote marks with the OUT LOUD tag; story v3 mixes
+                               speakers inside a beat); ACTION for a wordless beat, with what happens in it. Story
+                               v3 marks: a 'new_stills' moment (no still yet, to render from the animated segment)
+                               is a banner on its span's still; a 'stand_in' span (S05d) is outlined and labelled
   storyboard/phone-check.jpg   every still with the monster in frame (MONSTER below, plus S08's empty doorway), shrunk
                                to 360x640 and shown at 1:1, the size it has on a phone, in story order; labels sit
                                outside the frames. Gutter ticks beside each frame mark the caption band (y 1150-1270
@@ -72,6 +74,20 @@ def wrap(d, text, f, width):
         else:
             lines.append(cur)
             cur = w
+    return lines + ([cur] if cur else [])
+
+
+def wrap_runs(d, runs, f, width):
+    """Wrap [(text, colour), ...] into lines of [(word, colour), ...] (each sentence keeps its speaker's colour)."""
+    words = [(w, col) for text, col in runs for w in text.split()]
+    lines, cur = [], []
+    for w, col in words:
+        t = ' '.join(x for x, _ in cur + [(w, col)])
+        if d.textlength(t, font=f) <= width or not cur:
+            cur.append((w, col))
+        else:
+            lines.append(cur)
+            cur = [(w, col)]
     return lines + ([cur] if cur else [])
 
 
@@ -170,6 +186,17 @@ def beat_sheet(beats, man):
                                                             (f'no still yet: this is {sid} wide,', f_slot, GREY),
                                                             ('a tighter 3D lens in step 4', f_slot, GREY))):
                             d.text((sx + SW / 2, sy + SH / 2 - 30 + i * 28 + (6 if i else 0)), txt, font=f_, fill=col, anchor='mm')
+                    if fr.get('stand_in'):  # story v3: a new appearance with no still of its own yet (S05d)
+                        d.rectangle((sx, sy, sx + SW, sy + SH), outline=ORANGE, width=3)
+                        d.rectangle((sx + 3, sy + 6, sx + SW - 3, sy + 62), fill=(0, 0, 0))
+                        d.text((sx + SW / 2, sy + 22), 'NEW SEGMENT (v3)', font=f_spk, fill=ORANGE, anchor='mm')
+                        d.text((sx + SW / 2, sy + 46), f"stand-in: {Path(fr['file']).stem}", font=f_slot, fill=GREY, anchor='mm')
+                        tag = 'new, at sunset'
+                    for i_, ns in enumerate(fr.get('new_stills', [])):  # story v3: a new moment, its still to render
+                        by = sy + SH - 58 - i_ * 60
+                        d.rectangle((sx + 3, by, sx + SW - 3, by + 54), fill=(0, 0, 0))
+                        d.text((sx + 10, by + 6), f"+ NEW STILL {Path(ns['file']).stem} @ {fmt(ns['t'])} s", font=f_slot, fill=ORANGE)
+                        d.text((sx + 10, by + 29), fit(d, ns['what'], f_slot, SW - 20), font=f_slot, fill=GREY)
                     to = fr.get('to', dur)
                     span = f"{fmt(fr['from'])}-{fmt(to)} s" if (fr['from'] or 'to' in fr) else 'the whole beat'
                     name = sid + (f' ({tag})' if tag else '')
@@ -192,19 +219,41 @@ def beat_sheet(beats, man):
                font=f_time, fill=GREY)
         ly = hy + HEAD_H
         if b.get('narration'):
-            label, col = SPEAKER.get(b.get('voice'), (b.get('voice') or '?', WHITE))
-            d.text((x0 + 1, ly), fit(d, label, f_spk, tw - 2), font=f_spk, fill=col)
-            lines = wrap(d, f"“{b['narration']}”", f_line, tw - 4)
+            # each sentence in its speaker's colour (story v3 mixes speakers in a beat: the audio clips say who says what)
+            clips = (b.get('audio') or {}).get('clips') or [{'text': b['narration'], 'speaker': b.get('voice')}]
+            runs = [(c['text'], SPEAKER.get(c['speaker'], (c['speaker'], WHITE))[1]) for c in clips]
+            runs[0] = ('“' + runs[0][0], runs[0][1])
+            runs[-1] = (runs[-1][0] + '”', runs[-1][1])
+            spk = [c['speaker'] for c in clips]
+            spk = [x for i, x in enumerate(spk) if x not in spk[:i]]
+            lx = x0 + 1
+            for i, k_ in enumerate(spk):
+                label, col = SPEAKER.get(k_, (k_ or '?', WHITE))
+                if len(spk) > 1:
+                    label = {'NARRATOR': 'MILO (narr.)', 'MILO': 'MILO, OUT LOUD'}.get(k_, label)
+                part = label + (' + ' if i < len(spk) - 1 else '')
+                d.text((lx, ly), fit(d, part, f_spk, max(10, x0 + tw - lx)), font=f_spk, fill=col)
+                lx += d.textlength(part, font=f_spk)
+            lines = wrap_runs(d, runs, f_line, tw - 4)
             fl = f_line
         else:
             d.text((x0 + 1, ly), ACTION[0], font=f_spk, fill=ACTION[1])
-            col, fl = (215, 215, 225), f_how
-            lines = wrap(d, row.get('how', ''), f_how, tw - 4)
+            fl = f_how
+            lines = [[(w, (215, 215, 225)) for w in ln.split()] for ln in wrap(d, row.get('how', ''), f_how, tw - 4)]
         if len(lines) > MAX_LINES:
             warnings.append(f"{row['beat']}: the text needs {len(lines)} lines")
-            lines = lines[:MAX_LINES - 1] + [fit(d, ' '.join(lines[MAX_LINES - 1:]), fl, tw - 4)]
-        for i, t in enumerate(lines):
-            d.text((x0 + 1, ly + SPK_H + i * LINE_H), t, font=fl, fill=col)
+            last = [w for ln in lines[MAX_LINES - 1:] for w in ln]
+            keep = []
+            for w in last:
+                if d.textlength(' '.join(x for x, _ in keep + [w]) + '...', font=fl) > tw - 4:
+                    break
+                keep.append(w)
+            lines = lines[:MAX_LINES - 1] + [keep + [('...', keep[-1][1] if keep else WHITE)]]
+        for i, ln in enumerate(lines):
+            xx = x0 + 1
+            for w, col in ln:
+                d.text((xx, ly + SPK_H + i * LINE_H), w, font=fl, fill=col)
+                xx += d.textlength(w + ' ', font=fl)
 
     # the key in the empty end of the last row
     row, n, r, c = tiles[-1]
@@ -219,7 +268,8 @@ def beat_sheet(beats, man):
             yy += 32
         d.text((kx, yy), ACTION[0] + ': a wordless beat, what happens in it', font=f_line, fill=ACTION[1])
         yy += 46
-        for t in ['Each still is the frame on screen in that part of the beat (its timeline segment in beats.json);',
+        for t in ['Each sentence is coloured by its speaker. Orange banner: a v3 moment whose still is still to render.',
+                  'Each still is the frame on screen in that part of the beat (its timeline segment in beats.json);',
                   '   under it, the setup, its tag and its span inside the beat in seconds.',
                   'A white arrow between two stills: a hard cut inside the beat (cuts on a word sit on its stamp).',
                   'Movement inside a shot (the creep, the pans, the time-lapse, the head turn) is in the contact sheet,',

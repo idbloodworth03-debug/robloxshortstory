@@ -4,10 +4,10 @@
   1080,
   1920
  ],
- "story_version": 2,
- "duration": 74.48,
- "frames": 2235,
- "rendered_frames": 2057,
+ "story_version": 3,
+ "duration": 86.67,
+ "frames": 2601,
+ "rendered_frames": 2423,
  "monster": {
   "module": "tools/storyboard/lib/ep03-guest-pose.js",
   "frames": {
@@ -21,13 +21,13 @@
    ],
    "frozen": 601,
    "black": [
-    1673,
-    1703
+    1904,
+    1934
    ],
-   "brody": 1703,
+   "brody": 1934,
    "blinks": [
     1038,
-    1240
+    1286
    ]
   },
   "blink_lid": [
@@ -38,15 +38,15 @@
    0.1,
    0.45
   ],
-  "note": "guestAtMiloDoor(epT) f0-f1672 (grip, curl f18-f27, creep f229-f600.5 ending on the S08 reveal pose, frozen from the dawn frame f601), nothing in the black, guestAtBrodyDoor(epT) from f1703 (the S19 pose, constant); blinkAt(epT) for the two 6-frame blinks. Every shot poses the monster through it (poseGuest), nobody poses it by hand."
+  "note": "guestAtMiloDoor(epT) f0-f1903 (grip, curl f18-f27, creep f229-f600.5 ending on the S08 reveal pose, frozen from the dawn frame f601), nothing in the black f1904-f1933, guestAtBrodyDoor(epT) from f1934 (the S19 pose, constant); blinkAt(epT) for the two 6-frame blinks (f1038 S12, f1286 S10b). Every shot poses the monster through it (poseGuest), nobody poses it by hand."
  },
  "fixes": {
   "1": "S08 -> S09 crossed the 180-degree line: S09 is re-blocked so the monster stays frame RIGHT (as in S08) and Brody limbos out to frame LEFT, his grin readable at 3/4 (not his back). S10 (on the lens axis) is the neutral shot that may carry the switch to the kitchen side where S11, S13 and S15 sit.",
   "2": "S04 (cut on 'It's'): a dark side-on two-shot where the stooped shape clearly towers over a small Brody (its head, peephole and casing grip readable). S05b (B06 1.6-3.1 s): its fingers and Brody's grin in ONE frame, so 'an inch closer' can be judged; his grin readable at phone size.",
   "3": "S05c (B15 8.2-9.2 s): sunlit gray fingers (separate fingers and joints), the strip a band of warm light across them and the casing, not an emissive orange bar.",
   "4": "S08a: the monster's head clear of the fridge outline, against a contrasting background. S09b (the punch on 'small'): a bare putty-gray forearm past a too-short navy cuff in the same frame as the strained buttons.",
-  "5": "S19c (B18 from 'Don't'): Brody's head AND shoulders turn and his shadow's edge visibly creeps toward its fingers, the gap about 60 px -> 48 px -> 28 px at 1080 wide, never 0.",
-  "6": "B17: a second appearance of S19 (S19b), a tighter 3D lens (not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'If' and held to B17's end; the frozen pose and light the same as S19 wide."
+  "5": "S19c (B18 from 'Don't'; v3: the turn starts on 'behind'): Brody's head AND shoulders turn and his shadow's edge visibly creeps toward its fingers, the gap about 60 px -> 48 px -> 28 px at 1080 wide, never 0 (step-4 fix phase restage: ~51 -> ~35 -> ~20 px, never under 20 px).",
+  "6": "B17: a second appearance of S19 (S19b), a tighter 3D lens (not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'If' and held to B17's end; the frozen pose and light the same as S19 wide (v3: the cut moves to the gap before 'Light', so the close carries 'Light holds it. Shadows don't.' too)."
  },
  "punch_ins": [],
  "shakes": [
@@ -59,13 +59,535 @@
   },
   {
    "id": "peak-shake",
-   "frame": 1818,
+   "frame": 2048,
    "frames": 12,
    "px": 24,
    "bump": 0.06
   }
  ],
- "how": "Build edit/timeline.json for Part 3 (story v2, \"It Looks Back\"): the picture cut list every later step renders from\n(one rendered clip per segment, plus the edit-made black and freeze), every cut with its episode time and frame, and\nevery SYNC EVENT, i.e. each moment where picture and sound must land together (the latch, the curl, the creep, the\nsprint, the jam and the rip, the dawn, the blinks, the fall, the B15 set piece, the beam, the scare peak, the turn...).\n\n    python3 series/dont-open-the-door/ep03/src/timeline.py\n\nInputs (never hand-edit the output; re-run this after any of them changes):\n  ../audio/timing.json        the measured beat starts/ends (story_version 2) and the runtime (74.48 s)\n  ../beats.json               each beat's shots, its planned segments (word or time) and the freeze flag (src/build.py)\n  ../audio/word_times.json    measured word starts/ends per line (episode seconds)\n  ../storyboard/frames.json   'beat_sheet': per beat, the approved stills on screen and each one's span in the beat\n                              ('black_to' = the picture holds full black until then; 'variant' = a second framing of\n                              the setup with no still of its own yet: fix 6's S19 close); 'frames': each still's beat + t\n\nSegments: every appearance of a setup is one segment (a setup used more than once gets ids S05a, S05b, ...; its scene\nmodule receives params.seg 'a'/'b'/'c' and params.segment = the id). Continuous takes across beats are ONE segment\n(S06c B06-B07, S11 B10-B11, S13 B12-B13). kind: 'clip' (rendered by tools/storyboard/animate.js via\ntools/storyboard/render_timeline.py into render/clips/<ID>.mp4), 'black' (B15's 1.0 s of true black, made in the edit)\nor 'freeze' (B19: the S19c clip's LAST frame held to the end, made in the edit). Edit-made segments carry frozen: true,\nso render_timeline.py skips them; their frames still count. The episode is ceil(74.48 * 30) = 2235 frames (74.500 s):\nthe freeze absorbs the extra 0.02 s and the mix is padded with 20 ms of silence. Frame math (frame-exact, no gaps, no\noverlaps, asserted): frame0 = round(start*30), frame1 = round(end*30), frames = frame1 - frame0; local time of frame i =\ni/30, measured from the segment's FIRST FRAME (frame0/30, which can sit up to half a frame off the beat time). An\nanimator's episode time is epT = frame0/30 + local t (lib/ep03-guest-pose.js poses the monster from it).\nEach segment lists 'beats': the beat-local time of its local 0 ('beat_t0': beat_t = local + beat_t0) for every beat it\ncovers, so a module that times itself in beat seconds (setupStateP3 / p3State(beat, t)) can convert; 'stills': the\napproved frames it must pass through (local time and frame); 'fixes': the approved look fixes it carries; 'monster':\nwhere the monster is and what it does in it (the phase names of ep03-guest-pose.js guestPhase).\n\nCuts: an in-beat cut comes from the beat_sheet span (the wordless B06 and B15 times are beats.json's), except where\nCUT_RULES puts it on a spoken word or in a word gap (asserted: no cut frame lands inside a measured word; a cut 'on' a\nword sits on the last frame boundary at or before its onset, so the picture leads the word by < 1 frame). The\nbeat_sheet must agree with the result within half a frame (asserted), so the storyboard docs match this file.\n\nEvents: (id, anchor, picture, sound). Anchors: (beat, seconds) = beat start + seconds, snapped to its frame (t is that\nframe's time, so the sound lands on the picture's frame); (beat, 'word') = that word's measured onset; (beat, 'word',\n+s) = onset + s; (beat, 'word', 'end', +s) = the word's measured end + s; ('@', SEG, n) = frame n of segment SEG.\nWord-anchored events follow the voice track automatically. A picture text starting with '(edit only)' is an overlay,\nstamp, clock, strip, caption, black or freeze made in the edit: nobody animates it (edit_only: true). The sound step\nplaces its effects at the SAME event times, so picture and sound stay in sync by construction. 'plan' notes where the\nstep-3 state (lib/ep03-set.js), a still or a doc timed the moment differently: this file (the locked script + the\nmeasured audio) wins. 'disagreements' lists every such conflict found while building it.\n\nNo edit-made punch-ins in Part 3: 'small' (S09b) and the B17 close (S19b) are rendered lenses (separate segments). The frame shakes (VIDEO_RULES C4) are listed under 'shakes'.",
+ "how": "Build edit/timeline.json for Part 3 (story v3, \"It Looks Back\"): the picture cut list every later step renders from\n(one rendered clip per segment, plus the edit-made black and freeze), every cut with its episode time and frame, and\nevery SYNC EVENT, i.e. each moment where picture and sound must land together (the latch, the curl, the creep, the\nsprint, the jam and the rip, the dawn, the blinks, the fall, the B15 set piece, the beam, the scare peak, the turn...).\n\n    python3 series/dont-open-the-door/ep03/src/timeline.py\n\nStory v3 (creator-approved): new dialogue and explanation in the SECOND HALF only (B13-B18), the runtime 74.48 ->\n86.67 s. B01-B12 (f0-f1072: S01 ... S12) are FINISHED: their segments, cuts and events are asserted to be exactly v2's\n(FINISHED below; their clips are never re-rendered). From S13 on everything is re-timed to the v3 voice track, and one\nappearance is new: S05d (S05 at sunset in B14, 'When the light goes, it moves.'), lettered 'd' so S05a/b/c keep their ids.\n\nInputs (never hand-edit the output; re-run this after any of them changes):\n  ../audio/timing.json        the measured beat starts/ends (story_version 3) and the runtime (86.67 s)\n  ../beats.json               each beat's shots, its planned segments (word or time) and the freeze flag (src/build.py)\n  ../audio/word_times.json    measured word starts/ends per line (episode seconds)\n  ../storyboard/frames.json   'beat_sheet': per beat, the approved stills on screen and each one's span in the beat\n                              ('black_to' = the picture holds full black until then; 'variant' = a second framing of\n                              the setup: fix 6's S19 close; 'new_stills' = v3 moments with no still yet, to render\n                              from the animated segment; 'stand_in' = the span shows another still of the setup until\n                              its own is rendered); 'frames': each still's beat + t ('rerender' = its moment moved)\n\nSegments: every appearance of a setup is one segment (a setup used more than once gets ids S05a, S05b, ...; its scene\nmodule receives params.seg 'a'/'b'/'c'/'d' and params.segment = the id; SEG_LETTERS pins a letter where a new\nappearance must not rename the existing ones). Continuous takes across beats are ONE segment (S06c B06-B07, S11\nB10-B11, S13 B12-B13, S10b B13-B14). kind: 'clip' (rendered by tools/storyboard/animate.js via\ntools/storyboard/render_timeline.py into render/clips/<ID>.mp4), 'black' (B15's 1.0 s of true black, made in the edit)\nor 'freeze' (B19: the S19c clip's LAST frame held to the end, made in the edit). Edit-made segments carry frozen: true,\nso render_timeline.py skips them; their frames still count. The episode is ceil(86.67 * 30) = 2601 frames (86.700 s):\nthe freeze absorbs the extra 0.03 s and the mix is padded with 30 ms of silence. Frame math (frame-exact, no gaps, no\noverlaps, asserted): frame0 = round(start*30), frame1 = round(end*30), frames = frame1 - frame0; local time of frame i =\ni/30, measured from the segment's FIRST FRAME (frame0/30, which can sit up to half a frame off the beat time). An\nanimator's episode time is epT = frame0/30 + local t (lib/ep03-guest-pose.js poses the monster from it).\nEach segment lists 'beats': the beat-local time of its local 0 ('beat_t0': beat_t = local + beat_t0) for every beat it\ncovers, so a module that times itself in beat seconds (setupStateP3 / p3State(beat, t)) can convert; 'stills': the\napproved frames it must pass through (local time and frame); 'new_stills' (v3): the new moments to render a still of;\n'fixes': the approved look fixes it carries; 'monster': where the monster is and what it does in it (the phase names\nof ep03-guest-pose.js guestPhase). The top-level 'v3' block says which segments are UNCHANGED, RE-TIMED or NEW.\n\nCuts: an in-beat cut comes from the beat_sheet span (the wordless B06 times and B15's action times are beats.json's),\nexcept where CUT_RULES puts it on a spoken word or in a word gap (asserted: no cut frame lands inside a measured word;\na cut 'on' a word sits on the last frame boundary at or before its onset, so the picture leads the word by < 1 frame).\nThe beat_sheet must agree with the result within half a frame (asserted), so the storyboard docs match this file.\n'near_cut_lines' (THE CREATOR'S RULE): every voice line that ends less than 0.1 s before the next cut, whole episode\n(and, apart, any line a cut lands inside, between two of its words).\n\nEvents: (id, anchor, picture, sound). Anchors: (beat, seconds) = beat start + seconds, snapped to its frame (t is that\nframe's time, so the sound lands on the picture's frame); (beat, 'word') = that word's measured onset; (beat, 'word',\n+s) = onset + s; (beat, 'word', 'end', +s) = the word's measured end + s; ('@', SEG, n) = frame n of segment SEG.\nWord-anchored events follow the voice track automatically. A picture text starting with '(edit only)' is an overlay,\nstamp, clock, strip, caption, black or freeze made in the edit: nobody animates it (edit_only: true). The sound step\nplaces its effects at the SAME event times, so picture and sound stay in sync by construction. 'plan' notes where the\nstep-3 state (lib/ep03-set.js), a still or a doc timed the moment differently: this file (the locked script + the\nmeasured audio) wins. 'disagreements' lists every such conflict found while building it.\n\nNo edit-made punch-ins in Part 3: 'small' (S09b) and the B17 close (S19b) are rendered lenses (separate segments). The frame shakes (VIDEO_RULES C4) are listed under 'shakes'.",
+ "v3": {
+  "unchanged": [
+   "S01",
+   "S02a",
+   "S03a",
+   "S04",
+   "S02b",
+   "S05a",
+   "S03b",
+   "S06a",
+   "S07",
+   "S05b",
+   "S06b",
+   "S06c",
+   "S08a",
+   "S09a",
+   "S09b",
+   "S10a",
+   "S11",
+   "S12"
+  ],
+  "new": [
+   "S05d"
+  ],
+  "retimed": [
+   "S13",
+   "S10b",
+   "S14",
+   "S15",
+   "S16a",
+   "S17",
+   "S18",
+   "S16b",
+   "S05c",
+   "BLACK",
+   "S08b",
+   "S19a",
+   "S19b",
+   "S20",
+   "S19c",
+   "FREEZE"
+  ],
+  "segments": [
+   {
+    "id": "S01",
+    "status": "UNCHANGED",
+    "frame0": 0,
+    "frame1": 15,
+    "frames": 15,
+    "v2": {
+     "frame0": 0,
+     "frame1": 15,
+     "frames": 15
+    }
+   },
+   {
+    "id": "S02a",
+    "status": "UNCHANGED",
+    "frame0": 15,
+    "frame1": 58,
+    "frames": 43,
+    "v2": {
+     "frame0": 15,
+     "frame1": 58,
+     "frames": 43
+    }
+   },
+   {
+    "id": "S03a",
+    "status": "UNCHANGED",
+    "frame0": 58,
+    "frame1": 101,
+    "frames": 43,
+    "v2": {
+     "frame0": 58,
+     "frame1": 101,
+     "frames": 43
+    }
+   },
+   {
+    "id": "S04",
+    "status": "UNCHANGED",
+    "frame0": 101,
+    "frame1": 158,
+    "frames": 57,
+    "v2": {
+     "frame0": 101,
+     "frame1": 158,
+     "frames": 57
+    }
+   },
+   {
+    "id": "S02b",
+    "status": "UNCHANGED",
+    "frame0": 158,
+    "frame1": 229,
+    "frames": 71,
+    "v2": {
+     "frame0": 158,
+     "frame1": 229,
+     "frames": 71
+    }
+   },
+   {
+    "id": "S05a",
+    "status": "UNCHANGED",
+    "frame0": 229,
+    "frame1": 311,
+    "frames": 82,
+    "v2": {
+     "frame0": 229,
+     "frame1": 311,
+     "frames": 82
+    }
+   },
+   {
+    "id": "S03b",
+    "status": "UNCHANGED",
+    "frame0": 311,
+    "frame1": 366,
+    "frames": 55,
+    "v2": {
+     "frame0": 311,
+     "frame1": 366,
+     "frames": 55
+    }
+   },
+   {
+    "id": "S06a",
+    "status": "UNCHANGED",
+    "frame0": 366,
+    "frame1": 406,
+    "frames": 40,
+    "v2": {
+     "frame0": 366,
+     "frame1": 406,
+     "frames": 40
+    }
+   },
+   {
+    "id": "S07",
+    "status": "UNCHANGED",
+    "frame0": 406,
+    "frame1": 454,
+    "frames": 48,
+    "v2": {
+     "frame0": 406,
+     "frame1": 454,
+     "frames": 48
+    }
+   },
+   {
+    "id": "S05b",
+    "status": "UNCHANGED",
+    "frame0": 454,
+    "frame1": 499,
+    "frames": 45,
+    "v2": {
+     "frame0": 454,
+     "frame1": 499,
+     "frames": 45
+    }
+   },
+   {
+    "id": "S06b",
+    "status": "UNCHANGED",
+    "frame0": 499,
+    "frame1": 550,
+    "frames": 51,
+    "v2": {
+     "frame0": 499,
+     "frame1": 550,
+     "frames": 51
+    }
+   },
+   {
+    "id": "S06c",
+    "status": "UNCHANGED",
+    "frame0": 550,
+    "frame1": 613,
+    "frames": 63,
+    "v2": {
+     "frame0": 550,
+     "frame1": 613,
+     "frames": 63
+    }
+   },
+   {
+    "id": "S08a",
+    "status": "UNCHANGED",
+    "frame0": 613,
+    "frame1": 695,
+    "frames": 82,
+    "v2": {
+     "frame0": 613,
+     "frame1": 695,
+     "frames": 82
+    }
+   },
+   {
+    "id": "S09a",
+    "status": "UNCHANGED",
+    "frame0": 695,
+    "frame1": 759,
+    "frames": 64,
+    "v2": {
+     "frame0": 695,
+     "frame1": 759,
+     "frames": 64
+    }
+   },
+   {
+    "id": "S09b",
+    "status": "UNCHANGED",
+    "frame0": 759,
+    "frame1": 786,
+    "frames": 27,
+    "v2": {
+     "frame0": 759,
+     "frame1": 786,
+     "frames": 27
+    }
+   },
+   {
+    "id": "S10a",
+    "status": "UNCHANGED",
+    "frame0": 786,
+    "frame1": 868,
+    "frames": 82,
+    "v2": {
+     "frame0": 786,
+     "frame1": 868,
+     "frames": 82
+    }
+   },
+   {
+    "id": "S11",
+    "status": "UNCHANGED",
+    "frame0": 868,
+    "frame1": 975,
+    "frames": 107,
+    "v2": {
+     "frame0": 868,
+     "frame1": 975,
+     "frames": 107
+    }
+   },
+   {
+    "id": "S12",
+    "status": "UNCHANGED",
+    "frame0": 975,
+    "frame1": 1073,
+    "frames": 98,
+    "v2": {
+     "frame0": 975,
+     "frame1": 1073,
+     "frames": 98
+    }
+   },
+   {
+    "id": "S13",
+    "status": "RE-TIMED",
+    "frame0": 1073,
+    "frame1": 1262,
+    "frames": 189,
+    "v2": {
+     "frame0": 1073,
+     "frame1": 1216,
+     "frames": 143
+    }
+   },
+   {
+    "id": "S10b",
+    "status": "RE-TIMED",
+    "frame0": 1262,
+    "frame1": 1375,
+    "frames": 113,
+    "v2": {
+     "frame0": 1216,
+     "frame1": 1270,
+     "frames": 54
+    }
+   },
+   {
+    "id": "S14",
+    "status": "RE-TIMED",
+    "frame0": 1375,
+    "frame1": 1545,
+    "frames": 170,
+    "v2": {
+     "frame0": 1270,
+     "frame1": 1397,
+     "frames": 127
+    }
+   },
+   {
+    "id": "S05d",
+    "status": "NEW",
+    "frame0": 1545,
+    "frame1": 1602,
+    "frames": 57,
+    "v2": null
+   },
+   {
+    "id": "S15",
+    "status": "RE-TIMED",
+    "frame0": 1602,
+    "frame1": 1659,
+    "frames": 57,
+    "v2": {
+     "frame0": 1397,
+     "frame1": 1442,
+     "frames": 45
+    }
+   },
+   {
+    "id": "S16a",
+    "status": "RE-TIMED",
+    "frame0": 1659,
+    "frame1": 1724,
+    "frames": 65,
+    "v2": {
+     "frame0": 1442,
+     "frame1": 1490,
+     "frames": 48
+    }
+   },
+   {
+    "id": "S17",
+    "status": "RE-TIMED",
+    "frame0": 1724,
+    "frame1": 1772,
+    "frames": 48,
+    "v2": {
+     "frame0": 1490,
+     "frame1": 1541,
+     "frames": 51
+    }
+   },
+   {
+    "id": "S18",
+    "status": "RE-TIMED",
+    "frame0": 1772,
+    "frame1": 1833,
+    "frames": 61,
+    "v2": {
+     "frame0": 1541,
+     "frame1": 1607,
+     "frames": 66
+    }
+   },
+   {
+    "id": "S16b",
+    "status": "RE-TIMED",
+    "frame0": 1833,
+    "frame1": 1869,
+    "frames": 36,
+    "v2": {
+     "frame0": 1607,
+     "frame1": 1643,
+     "frames": 36
+    }
+   },
+   {
+    "id": "S05c",
+    "status": "RE-TIMED",
+    "frame0": 1869,
+    "frame1": 1904,
+    "frames": 35,
+    "v2": {
+     "frame0": 1643,
+     "frame1": 1673,
+     "frames": 30
+    }
+   },
+   {
+    "id": "BLACK",
+    "status": "RE-TIMED",
+    "frame0": 1904,
+    "frame1": 1934,
+    "frames": 30,
+    "v2": {
+     "frame0": 1673,
+     "frame1": 1703,
+     "frames": 30
+    }
+   },
+   {
+    "id": "S08b",
+    "status": "RE-TIMED",
+    "frame0": 1934,
+    "frame1": 2048,
+    "frames": 114,
+    "v2": {
+     "frame0": 1703,
+     "frame1": 1818,
+     "frames": 115
+    }
+   },
+   {
+    "id": "S19a",
+    "status": "RE-TIMED",
+    "frame0": 2048,
+    "frame1": 2164,
+    "frames": 116,
+    "v2": {
+     "frame0": 1818,
+     "frame1": 1934,
+     "frames": 116
+    }
+   },
+   {
+    "id": "S19b",
+    "status": "RE-TIMED",
+    "frame0": 2164,
+    "frame1": 2318,
+    "frames": 154,
+    "v2": {
+     "frame0": 1934,
+     "frame1": 2010,
+     "frames": 76
+    }
+   },
+   {
+    "id": "S20",
+    "status": "RE-TIMED",
+    "frame0": 2318,
+    "frame1": 2353,
+    "frames": 35,
+    "v2": {
+     "frame0": 2010,
+     "frame1": 2045,
+     "frames": 35
+    }
+   },
+   {
+    "id": "S19c",
+    "status": "RE-TIMED",
+    "frame0": 2353,
+    "frame1": 2453,
+    "frames": 100,
+    "v2": {
+     "frame0": 2045,
+     "frame1": 2087,
+     "frames": 42
+    }
+   },
+   {
+    "id": "FREEZE",
+    "status": "RE-TIMED",
+    "frame0": 2453,
+    "frame1": 2601,
+    "frames": 148,
+    "v2": {
+     "frame0": 2087,
+     "frame1": 2235,
+     "frames": 148
+    }
+   }
+  ],
+  "reuse": {
+   "S20": "35 frames as in v2 and locked off (one head nod keyed to 'Brody.'): the word's onset sits at local 0.213 s (v2 0.220 s), so the v2 clip render/clips/S20.mp4 is usable as is (or re-render with frame0 2318)",
+   "S19a": "116 frames as in v2 with the same two lines (bit-identical renders) at the same local times (+3 ms): it is v2's S19a moved by +230 frames; reusable as is if lib/ep03-anim-g6.js's absolute frames (the breath, STILL_FRAMES) are shifted by +230 for it",
+   "FREEZE": "148 frames as in v2, the CTA at the same local frames (16, 135): only its source frame moves (S19c's last frame, f2452)"
+  }
+ },
+ "near_cut_lines": {
+  "rule": "THE CREATOR'S RULE: every voice line that ends less than 0.1 s before the next cut (the line's last measured word end -> the first cut at or after it), whole episode",
+  "lines": [],
+  "cut_inside_line": [
+   {
+    "beat": "B08",
+    "sentence": 2,
+    "speaker": "BRODY",
+    "text": "Your jacket's too small.",
+    "start": 24.559,
+    "end": 25.609,
+    "cut": 25.3,
+    "cut_frame": 759,
+    "to": "S09b",
+    "runs_on_ms": 309
+   }
+  ],
+  "closest": [
+   {
+    "gap_ms": 127,
+    "beat": "B15",
+    "sentence": 4,
+    "text": "Catch!"
+   },
+   {
+    "gap_ms": 159,
+    "beat": "B15",
+    "sentence": 2,
+    "text": "The flashlight has no batteries."
+   },
+   {
+    "gap_ms": 181,
+    "beat": "B15",
+    "sentence": 1,
+    "text": "Still no power."
+   },
+   {
+    "gap_ms": 219,
+    "beat": "B17",
+    "sentence": 2,
+    "text": "It found him anyway."
+   },
+   {
+    "gap_ms": 235,
+    "beat": "B15",
+    "sentence": 5,
+    "text": "Too late."
+   },
+   {
+    "gap_ms": 292,
+    "beat": "B18",
+    "sentence": 4,
+    "text": "What's behind me?"
+   }
+  ]
+ },
  "segments": [
   {
    "id": "S01",
@@ -1451,11 +1973,11 @@
    "seg": null,
    "clip": "render/clips/S13.mp4",
    "start": 35.7667,
-   "end": 40.5333,
+   "end": 42.0667,
    "frame0": 1073,
-   "frame1": 1216,
-   "frames": 143,
-   "dur": 4.7667,
+   "frame1": 1262,
+   "frames": 189,
+   "dur": 6.3,
    "beats": [
     {
      "beat": "B12",
@@ -1466,7 +1988,7 @@
     {
      "beat": "B13",
      "local_from": 3.0,
-     "local_to": 4.7667,
+     "local_to": 6.3,
      "beat_t0": -3.0033
     }
    ],
@@ -1538,8 +2060,28 @@
      "t": 39.3667,
      "frame": 1181,
      "edit_only": false,
-     "picture": "rolled onto his side, both hands clamp over his mouth (hands 0.0-0.6, EASE.inOut), then held: a held breath only (S13-end at 1.2)",
+     "picture": "rolled onto his side, both hands clamp over his mouth (hands 0.0-0.6, EASE.inOut), then held through 'Silence won't hide him.': a held breath only (S13-end at 1.2)",
      "sound": "(none)"
+    },
+    {
+     "id": "hands-lower",
+     "local": 4.3703,
+     "local_frame": 131,
+     "t": 40.137,
+     "frame": 1204,
+     "edit_only": false,
+     "picture": "NEW (v3): in the 0.62 s gap after 'him' he lowers both hands from his mouth to his chest, where he lies (EASE.inOut, from this frame, done ~0.1 s before 'Then'); its head high above, frozen",
+     "sound": "(none: the gap after the narrator's line)"
+    },
+    {
+     "id": "leave",
+     "local": 4.9943,
+     "local_frame": 150,
+     "t": 40.761,
+     "frame": 1223,
+     "edit_only": false,
+     "picture": "NEW (v3): 'Then I'll just leave.': he lies still, hands at his chest, staring up at it (no lip-sync: the mouth decal never moves); nothing else moves (new still S13-leave); held to the cut on 'It'",
+     "sound": "(voice) BRODY on the floor under it (S13), pan -0.2, dry and close, read flat: no comic sound"
     }
    ],
    "monster": {
@@ -1548,11 +2090,24 @@
      {
       "phase": "frozen",
       "from_local_frame": 0,
-      "to_local_frame": 142
+      "to_local_frame": 188
      }
     ],
     "call": "poseGuest(guest, 1073 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
-   }
+   },
+   "new_stills": [
+    {
+     "file": "S13-leave.png",
+     "beat": "B13",
+     "beat_t": 2.2,
+     "t": 40.97,
+     "frame": 1229,
+     "local": 5.2033,
+     "local_frame": 156,
+     "what": "hands lowered from his mouth to his chest where he lies, staring up at it: 'Then I'll just leave.' (S13 local 156)",
+     "status": "to render from the animated segment (v3 moment)"
+    }
+   ]
   },
   {
    "id": "S10b",
@@ -1561,27 +2116,33 @@
    "scene": "scenes/ep03/S10.js",
    "seg": "b",
    "clip": "render/clips/S10b.mp4",
-   "start": 40.5333,
-   "end": 42.3333,
-   "frame0": 1216,
-   "frame1": 1270,
-   "frames": 54,
-   "dur": 1.8,
+   "start": 42.0667,
+   "end": 45.8333,
+   "frame0": 1262,
+   "frame1": 1375,
+   "frames": 113,
+   "dur": 3.7667,
    "beats": [
     {
      "beat": "B13",
      "local_from": 0.0,
-     "local_to": 1.8,
-     "beat_t0": 1.7633
+     "local_to": 1.7667,
+     "beat_t0": 3.2967
+    },
+    {
+     "beat": "B14",
+     "local_from": 1.7667,
+     "local_to": 3.7667,
+     "beat_t0": -1.7633
     }
    ],
    "stills": [
     {
      "file": "S10.png",
      "beat": "B13",
-     "beat_t": 1.7633,
-     "t": 40.5333,
-     "frame": 1216,
+     "beat_t": 3.2967,
+     "t": 42.0667,
+     "frame": 1262,
      "local": 0.0,
      "local_frame": 0,
      "also": true
@@ -1589,10 +2150,10 @@
     {
      "file": "S10-blink.png",
      "beat": "B13",
-     "beat_t": 2.67,
-     "t": 41.44,
-     "frame": 1243,
-     "local": 0.9067,
+     "beat_t": 4.1967,
+     "t": 42.9667,
+     "frame": 1289,
+     "local": 0.9,
      "local_frame": 27
     }
    ],
@@ -1601,22 +2162,32 @@
      "id": "cut-it",
      "local": 0.0,
      "local_frame": 0,
-     "t": 40.5333,
-     "frame": 1216,
+     "t": 42.0667,
+     "frame": 1262,
      "edit_only": false,
-     "picture": "the cut on 'It' (1 frame before the onset) to S10 again: its peephole in daylight (S10's framing)",
+     "picture": "the cut on 'It' (1 frame boundary before the onset, 0.42 s after 'leave.') to S10 again: its peephole in daylight (S10's framing)",
      "sound": "(voice)",
-     "plan": "frames.json and ep03-set.js B13 'cut' said 1.79 s (frame 1217, 9 ms inside 'It' 40.558): now 1.7633 (frame 1216, 40.533 s); frames.json updated"
+     "plan": "v2: frames.json and ep03-set.js B13 'cut' said 1.79 s (9 ms inside 'It'), set to 1.7633. v3: 'It' is at 42.068 s (timing.json's cut stamp is that onset): the cut is frame 1262 (42.0667 s, 1 ms before it), B13 3.2967 in frames.json; ep03-set.js still holds the v2 value (nothing reads it for timing)"
     },
     {
      "id": "blink-lens",
-     "local": 0.8067,
+     "local": 0.7833,
      "local_frame": 24,
-     "t": 41.34,
-     "frame": 1240,
+     "t": 42.85,
+     "frame": 1286,
      "edit_only": false,
-     "picture": "the brass lens blinks once: 6 frames from the word's onset frame, the 3D lid per frame [0.45, 0.1, 0, 0, 0.1, 0.45] (setOpen; S10-blink at B13 2.67 = the 4th frame, shut); it can blink while held",
+     "picture": "the brass lens blinks once: 6 frames from the word's onset frame, the 3D lid per frame [0.45, 0.1, 0, 0, 0.1, 0.45] (setOpen; S10-blink = the 4th frame, shut); it can blink while held",
      "sound": "a dry brass tick on the blink"
+    },
+    {
+     "id": "held-day",
+     "local": 1.9793,
+     "local_frame": 59,
+     "t": 44.046,
+     "frame": 1321,
+     "edit_only": false,
+     "picture": "NEW (v3): S10b carries on into B14: its head frozen in the daylight, the lens open, nothing on it moves (no blink) over 'All day, the light holds it.'; the cut on 'Up' ends it",
+     "sound": "(voice) daylight room tone under S10"
     }
    ],
    "monster": {
@@ -1625,10 +2196,10 @@
      {
       "phase": "frozen",
       "from_local_frame": 0,
-      "to_local_frame": 53
+      "to_local_frame": 112
      }
     ],
-    "call": "poseGuest(guest, 1216 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+    "call": "poseGuest(guest, 1262 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
    }
   },
   {
@@ -1638,99 +2209,123 @@
    "scene": "scenes/ep03/S14.js",
    "seg": null,
    "clip": "render/clips/S14.mp4",
-   "start": 42.3333,
-   "end": 46.5667,
-   "frame0": 1270,
-   "frame1": 1397,
-   "frames": 127,
-   "dur": 4.2333,
+   "start": 45.8333,
+   "end": 51.5,
+   "frame0": 1375,
+   "frame1": 1545,
+   "frames": 170,
+   "dur": 5.6667,
    "beats": [
     {
      "beat": "B14",
      "local_from": 0.0,
-     "local_to": 4.2333,
-     "beat_t0": 0.0133
+     "local_to": 5.6667,
+     "beat_t0": 2.0033
     }
    ],
    "stills": [
     {
      "file": "S14.png",
      "beat": "B14",
-     "beat_t": 1.3,
-     "t": 43.62,
-     "frame": 1309,
-     "local": 1.2867,
-     "local_frame": 39
+     "beat_t": 2.7367,
+     "t": 46.5667,
+     "frame": 1397,
+     "local": 0.7334,
+     "local_frame": 22,
+     "rerender": "moved (v3: S14 now opens on 'Up'): the same moment, 'Up' + 21 frames; re-render only if S14's drop changes"
     },
     {
      "file": "S14-mid.png",
      "beat": "B14",
-     "beat_t": 2.0,
-     "t": 44.32,
-     "frame": 1330,
-     "local": 1.9867,
-     "local_frame": 60
+     "beat_t": 3.4367,
+     "t": 47.2667,
+     "frame": 1418,
+     "local": 1.4334,
+     "local_frame": 43,
+     "rerender": "moved: the same moment, 'Up' + 42 frames"
     },
     {
      "file": "S14-end.png",
      "beat": "B14",
-     "beat_t": 2.9,
-     "t": 45.22,
-     "frame": 1357,
-     "local": 2.8867,
-     "local_frame": 87
+     "beat_t": 4.3367,
+     "t": 48.1667,
+     "frame": 1445,
+     "local": 2.3334,
+     "local_frame": 70,
+     "rerender": "moved: the same moment, 'sunset' + 7 frames (the jolt)"
     }
    ],
    "events": [
     {
-     "id": "timelapse",
+     "id": "cut-up",
      "local": 0.0,
      "local_frame": 0,
-     "t": 42.3333,
-     "frame": 1270,
+     "t": 45.8333,
+     "frame": 1375,
      "edit_only": false,
-     "picture": "S14 from beside the TV, locked off: the light ladder runs (timelapseK from 'Up' to 'sunset', linear), daylight sweeps across the room; the two phones on the table stay black; Brody's bedroom door open at the back (never pointed at); the monster out of frame",
-     "sound": "a fast-forward whirr starts"
+     "picture": "the cut on 'Up' (the frame boundary 24 ms before the onset) to S14 from beside the TV, locked off: the light ladder runs (timelapseK from this frame to 'sunset', linear), daylight sweeps across the room; the two phones on the table stay black; Brody's bedroom door open at the back (never pointed at); the monster out of frame",
+     "sound": "a fast-forward whirr starts on the cut",
+     "plan": "beats.json B14: 'cut on Up to S14'. v2 S14 opened 0.6 s before 'Up' (the boys walking in); v3 opens on 'Up' (S10b holds 'All day, the light holds it.' before it), so the drop starts on the cut"
     },
     {
      "id": "clock-spin",
      "local": 0.0,
      "local_frame": 0,
-     "t": 42.3333,
-     "frame": 1270,
+     "t": 45.8333,
+     "frame": 1375,
      "edit_only": true,
-     "picture": "(edit only) the corner clock spins '6:02 AM' -> '5:57 PM', landing on 'sunset'",
+     "picture": "(edit only) the corner clock spins '6:02 AM' -> '5:57 PM' from the cut on 'Up', landing on 'sunset'",
      "sound": "(none: under the whirr)"
     },
     {
      "id": "drop",
-     "local": 0.6037,
-     "local_frame": 18,
-     "t": 42.937,
-     "frame": 1288,
+     "local": 0.0237,
+     "local_frame": 1,
+     "t": 45.857,
+     "frame": 1376,
      "edit_only": false,
-     "picture": "both boys drop onto the couch on 'Up all night' (drop 0.62-1.20)",
+     "picture": "both boys drop onto the couch on 'Up all night' (the drop starts on the cut: v2's drop, 0.58 s, from S14's first frame; v2's walk-in frames before it are gone)",
      "sound": "(voice, under the whirr)"
     },
     {
      "id": "asleep",
-     "local": 1.9587,
-     "local_frame": 59,
-     "t": 44.292,
-     "frame": 1329,
+     "local": 1.3787,
+     "local_frame": 41,
+     "t": 47.212,
+     "frame": 1416,
      "edit_only": false,
-     "picture": "out cold by 'sleep' at the latest, heads together (eyes-closed decals; Brody keeps the locked grin; S14 at 1.3 already asleep, S14-mid at 2.0)",
+     "picture": "out cold by 'sleep' at the latest, heads together (eyes-closed decals; Brody keeps the locked grin; S14 at 'Up' +21 frames already asleep, S14-mid at 'Up' +42 frames)",
      "sound": "(voice)"
     },
     {
      "id": "jolt",
-     "local": 2.6667,
-     "local_frame": 80,
-     "t": 45.0,
-     "frame": 1350,
+     "local": 2.0867,
+     "local_frame": 63,
+     "t": 47.92,
+     "frame": 1438,
      "edit_only": false,
-     "picture": "on 'sunset' the light goes dim orange and both jolt upright (jolt 2.68-2.95, EASE.out; S14-end at 2.9)",
+     "picture": "on 'sunset' the light goes dim orange and both jolt upright (jolt from this frame, 0.27 s, EASE.out; S14-end at +7 frames); the time-lapse ends here: real time from now on, the orange light holding (it may sink a hair)",
      "sound": "the whirr stops dead"
+    },
+    {
+     "id": "stare",
+     "local": 3.3867,
+     "local_frame": 102,
+     "t": 49.22,
+     "frame": 1477,
+     "edit_only": false,
+     "picture": "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody says it flat (no lip-sync); nothing else moves",
+     "sound": "(voice) BRODY on the couch beside Milo, pan -0.2, dry and close, read flat: no comic sound"
+    },
+    {
+     "id": "sun-down",
+     "local": 4.2577,
+     "local_frame": 128,
+     "t": 50.091,
+     "frame": 1503,
+     "edit_only": false,
+     "picture": "NEW (v3): 'The sun's going down.': both still staring at the window (new still S14-sundown); held 0.42 s after 'down.' to the cut on 'When'",
+     "sound": "(voice) BRODY, flat"
     }
    ],
    "monster": {
@@ -1739,11 +2334,97 @@
      {
       "phase": "frozen",
       "from_local_frame": 0,
-      "to_local_frame": 126
+      "to_local_frame": 169
      }
     ],
-    "call": "poseGuest(guest, 1270 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
-   }
+    "call": "poseGuest(guest, 1375 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+   },
+   "new_stills": [
+    {
+     "file": "S14-sundown.png",
+     "beat": "B14",
+     "beat_t": 6.6,
+     "t": 50.43,
+     "frame": 1513,
+     "local": 4.5967,
+     "local_frame": 138,
+     "what": "both boys upright on the couch in the dim orange, staring at the window: 'The sun's going down.' (S14 local 138)",
+     "status": "to render from the animated segment (v3 moment)"
+    }
+   ]
+  },
+  {
+   "id": "S05d",
+   "kind": "clip",
+   "shot": "S05",
+   "scene": "scenes/ep03/S05.js",
+   "seg": "d",
+   "clip": "render/clips/S05d.mp4",
+   "start": 51.5,
+   "end": 53.4,
+   "frame0": 1545,
+   "frame1": 1602,
+   "frames": 57,
+   "dur": 1.9,
+   "beats": [
+    {
+     "beat": "B14",
+     "local_from": 0.0,
+     "local_to": 1.9,
+     "beat_t0": 7.67
+    }
+   ],
+   "fixes": [
+    3
+   ],
+   "stills": [],
+   "events": [
+    {
+     "id": "cut-when",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 51.5,
+     "frame": 1545,
+     "edit_only": false,
+     "picture": "NEW (v3, segment S05d): the cut on 'When' (1 ms before the onset) to S05 at sunset (the S05c lens): its frozen fingers by the casing in a WIDE orange strip of sun (one step earlier on the dusk ladder than S05c: the strip wider and higher on the fingers); sunlit gray fingers with separate joints, the strip a band of warm light across them and the casing (fix 3's look, no emissive glow); nothing moves but the light, very slowly (the strip narrows a hair over the shot); the fingers never move",
+     "sound": "(voice) a thin evening room tone under S05 (no sting)",
+     "plan": "beats.json B14: 'cut on When to S05 at sunset'; the task's shot plan says 'cut in the gap after it' (Brody's line): the cut on 'When' (f1545, 51.500 s) is also 0.42 s after 'down.' ends (51.084), inside that gap: both hold"
+    },
+    {
+     "id": "moves",
+     "local": 0.94,
+     "local_frame": 28,
+     "t": 52.44,
+     "frame": 1573,
+     "edit_only": false,
+     "picture": "NEW (v3): 'it moves.' lands on stillness: the fingers do NOT move (lit); the 0.5 s hold after the word to B15's first frame (new still S05-b14)",
+     "sound": "(voice)"
+    }
+   ],
+   "monster": {
+    "door": "milo",
+    "phases": [
+     {
+      "phase": "frozen",
+      "from_local_frame": 0,
+      "to_local_frame": 56
+     }
+    ],
+    "call": "poseGuest(guest, 1545 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+   },
+   "new_stills": [
+    {
+     "file": "S05-b14.png",
+     "beat": "B14",
+     "beat_t": 8.6,
+     "t": 52.43,
+     "frame": 1573,
+     "local": 0.93,
+     "local_frame": 28,
+     "what": "S05 at the B14 sunset (S05d): its frozen fingers by the casing in a WIDE orange strip of sun, on 'moves' (S05d local 28)",
+     "status": "to render from the animated segment (v3 moment)"
+    }
+   ]
   },
   {
    "id": "S15",
@@ -1752,18 +2433,18 @@
    "scene": "scenes/ep03/S15.js",
    "seg": null,
    "clip": "render/clips/S15.mp4",
-   "start": 46.5667,
-   "end": 48.0667,
-   "frame0": 1397,
-   "frame1": 1442,
-   "frames": 45,
-   "dur": 1.5,
+   "start": 53.4,
+   "end": 55.3,
+   "frame0": 1602,
+   "frame1": 1659,
+   "frames": 57,
+   "dur": 1.9,
    "beats": [
     {
      "beat": "B15",
      "local_from": 0.0,
-     "local_to": 1.5,
-     "beat_t0": -0.0133
+     "local_to": 1.9,
+     "beat_t0": 0.0
     }
    ],
    "stills": [
@@ -1771,18 +2452,18 @@
      "file": "S15.png",
      "beat": "B15",
      "beat_t": 0.05,
-     "t": 46.63,
-     "frame": 1399,
-     "local": 0.0633,
+     "t": 53.45,
+     "frame": 1604,
+     "local": 0.05,
      "local_frame": 2
     },
     {
      "file": "S15-end.png",
      "beat": "B15",
      "beat_t": 1.45,
-     "t": 48.03,
-     "frame": 1441,
-     "local": 1.4633,
+     "t": 54.85,
+     "frame": 1646,
+     "local": 1.45,
      "local_frame": 44
     }
    ],
@@ -1791,20 +2472,20 @@
      "id": "clock-558",
      "local": 0.0,
      "local_frame": 0,
-     "t": 46.5667,
-     "frame": 1397,
+     "t": 53.4,
+     "frame": 1602,
      "edit_only": true,
      "picture": "(edit only) the corner clock reads '5:58 PM' from the first frame",
      "sound": "(none)"
     },
     {
      "id": "switch-slap",
-     "local": 0.0666,
+     "local": 0.0667,
      "local_frame": 2,
-     "t": 46.6333,
-     "frame": 1399,
+     "t": 53.4667,
+     "frame": 1604,
      "edit_only": false,
-     "picture": "S15: Milo's hand slaps flat onto the wall-switch plate beside his doorway (S15.png); behind him, an arm's length off, its frozen fingers in the narrowing orange strip of sun (strip 1.0 -> 0.6 over 0-1.5)",
+     "picture": "S15: Milo's hand slaps flat onto the wall-switch plate beside his doorway (S15.png); behind him, an arm's length off, its frozen fingers in the narrowing orange strip of sun (strip 1.0 -> 0.6 over the shot, 0-1.9 s)",
      "sound": "the slap of his palm on the plate",
      "plan": "S15.png (t 0.05) is the palm flat on the plate; ep03-set.js switchAt 0.6 is the toggle: two events, the slap then the dead click"
     },
@@ -1812,11 +2493,21 @@
      "id": "switch-click",
      "local": 0.6,
      "local_frame": 18,
-     "t": 47.1667,
-     "frame": 1415,
+     "t": 54.0,
+     "frame": 1620,
      "edit_only": false,
      "picture": "he flicks the toggle up: nothing, no power (S15-end at 1.45: his hand still on the toggle)",
-     "sound": "a dead switch click"
+     "sound": "a dead switch click (0.12 s before 'Still')"
+    },
+    {
+     "id": "no-power",
+     "local": 0.725,
+     "local_frame": 22,
+     "t": 54.125,
+     "frame": 1624,
+     "edit_only": false,
+     "picture": "NEW (v3): 'Still no power.' over his hand still up on the dead toggle; S15 holds 0.18 s after 'power.' to the cut",
+     "sound": "(voice) NARRATOR"
     }
    ],
    "monster": {
@@ -1825,10 +2516,10 @@
      {
       "phase": "frozen",
       "from_local_frame": 0,
-      "to_local_frame": 44
+      "to_local_frame": 56
      }
     ],
-    "call": "poseGuest(guest, 1397 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+    "call": "poseGuest(guest, 1602 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
    }
   },
   {
@@ -1838,18 +2529,18 @@
    "scene": "scenes/ep03/S16.js",
    "seg": "a",
    "clip": "render/clips/S16a.mp4",
-   "start": 48.0667,
-   "end": 49.6667,
-   "frame0": 1442,
-   "frame1": 1490,
-   "frames": 48,
-   "dur": 1.6,
+   "start": 55.3,
+   "end": 57.4667,
+   "frame0": 1659,
+   "frame1": 1724,
+   "frames": 65,
+   "dur": 2.1667,
    "beats": [
     {
      "beat": "B15",
      "local_from": 0.0,
-     "local_to": 1.6,
-     "beat_t0": 1.4867
+     "local_to": 2.1667,
+     "beat_t0": 1.9
     }
    ],
    "stills": [
@@ -1857,32 +2548,131 @@
      "file": "S16.png",
      "beat": "B15",
      "beat_t": 2.6,
-     "t": 49.18,
-     "frame": 1475,
-     "local": 1.1133,
-     "local_frame": 33
+     "t": 56.0,
+     "frame": 1680,
+     "local": 0.7,
+     "local_frame": 21
     }
    ],
    "events": [
     {
      "id": "flashlight-click",
-     "local": 0.4,
-     "local_frame": 12,
-     "t": 48.4667,
-     "frame": 1454,
+     "local": 0.0667,
+     "local_frame": 2,
+     "t": 55.3667,
+     "frame": 1661,
      "edit_only": false,
-     "picture": "S16: the old flashlight in Milo's hands: click, nothing",
-     "sound": "a dead flashlight click"
+     "picture": "S16a (the cut at 1.90 s, in the gap after 'power.'): the old flashlight in Milo's hands; his thumb clicks it on local frame 2: nothing",
+     "sound": "a dead flashlight click (0.25 s after 'power.', 0.28 s before 'The')",
+     "plan": "beats.json B15 plan: 'click, nothing (1.90)', i.e. on S16a's first frame; here 2 frames in (1.9667 s) so the flashlight reads before the click (v2 had 0.4 s of it)"
     },
     {
      "id": "shake-empty",
-     "local": 0.7666,
-     "local_frame": 23,
-     "t": 48.8333,
-     "frame": 1465,
+     "local": 0.3667,
+     "local_frame": 11,
+     "t": 55.6667,
+     "frame": 1670,
      "edit_only": false,
-     "picture": "he shakes it, the battery door open: the slot is empty (shake 2.25-2.90; S16 at 2.6)",
-     "sound": "the empty rattle"
+     "picture": "he shakes it, the battery door open (shake 2.25-2.90, as v2; S16 at 2.6)",
+     "sound": "the hollow rattle, kept LOW under 'The flashlight has' (the plan puts the line over the shake)",
+     "plan": "beats.json B15 sfx keeps every effect off the words, but its plan puts 'The flashlight has no batteries.' (2.24-3.91) over the shake (2.25-2.90): the rattle plays low under the line"
+    },
+    {
+     "id": "empty-slot",
+     "local": 1.4,
+     "local_frame": 42,
+     "t": 56.7,
+     "frame": 1701,
+     "edit_only": false,
+     "picture": "NEW (v3): on 'batteries' he tips the open battery door to the lens: the slot EMPTY, held to the cut (0.16 s after the word)",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "door": "milo",
+    "phases": [
+     {
+      "phase": "frozen",
+      "from_local_frame": 0,
+      "to_local_frame": 64
+     }
+    ],
+    "call": "poseGuest(guest, 1659 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+   }
+  },
+  {
+   "id": "S17",
+   "kind": "clip",
+   "shot": "S17",
+   "scene": "scenes/ep03/S17.js",
+   "seg": null,
+   "clip": "render/clips/S17.mp4",
+   "start": 57.4667,
+   "end": 59.0667,
+   "frame0": 1724,
+   "frame1": 1772,
+   "frames": 48,
+   "dur": 1.6,
+   "beats": [
+    {
+     "beat": "B15",
+     "local_from": 0.0,
+     "local_to": 1.6,
+     "beat_t0": 4.0667
+    }
+   ],
+   "stills": [
+    {
+     "file": "S17.png",
+     "beat": "B15",
+     "beat_t": 4.2333,
+     "t": 57.6333,
+     "frame": 1729,
+     "local": 0.1666,
+     "local_frame": 5,
+     "rerender": "moved with v3's B15 plan (crack 4.15, pop 4.27): the frame before the pop"
+    },
+    {
+     "file": "S17-end.png",
+     "beat": "B15",
+     "beat_t": 4.8667,
+     "t": 58.2667,
+     "frame": 1748,
+     "local": 0.8,
+     "local_frame": 24,
+     "rerender": "moved: the roll (4.35-5.25) + 15 frames, as v2"
+    }
+   ],
+   "events": [
+    {
+     "id": "remote-crack",
+     "local": 0.1,
+     "local_frame": 3,
+     "t": 57.5667,
+     "frame": 1727,
+     "edit_only": false,
+     "picture": "S17 (the cut at 4.05 s): Milo cracks the TV remote open on the coffee table (local frame 3)",
+     "sound": "the remote's back snapping off"
+    },
+    {
+     "id": "batteries-pop",
+     "local": 0.2,
+     "local_frame": 6,
+     "t": 57.6667,
+     "frame": 1730,
+     "edit_only": false,
+     "picture": "both batteries pop out (S17 one frame before)",
+     "sound": "batteries pinging on the table"
+    },
+    {
+     "id": "battery-roll",
+     "local": 0.3,
+     "local_frame": 9,
+     "t": 57.7667,
+     "frame": 1733,
+     "edit_only": false,
+     "picture": "one battery rolls off for the couch (roll 4.35-5.25, EASE.out; S17-end at +15 frames), gone under it",
+     "sound": "the battery rolling"
     }
    ],
    "monster": {
@@ -1894,92 +2684,7 @@
       "to_local_frame": 47
      }
     ],
-    "call": "poseGuest(guest, 1442 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
-   }
-  },
-  {
-   "id": "S17",
-   "kind": "clip",
-   "shot": "S17",
-   "scene": "scenes/ep03/S17.js",
-   "seg": null,
-   "clip": "render/clips/S17.mp4",
-   "start": 49.6667,
-   "end": 51.3667,
-   "frame0": 1490,
-   "frame1": 1541,
-   "frames": 51,
-   "dur": 1.7,
-   "beats": [
-    {
-     "beat": "B15",
-     "local_from": 0.0,
-     "local_to": 1.7,
-     "beat_t0": 3.0867
-    }
-   ],
-   "stills": [
-    {
-     "file": "S17.png",
-     "beat": "B15",
-     "beat_t": 3.6,
-     "t": 50.18,
-     "frame": 1505,
-     "local": 0.5133,
-     "local_frame": 15
-    },
-    {
-     "file": "S17-end.png",
-     "beat": "B15",
-     "beat_t": 4.2,
-     "t": 50.78,
-     "frame": 1523,
-     "local": 1.1133,
-     "local_frame": 33
-    }
-   ],
-   "events": [
-    {
-     "id": "remote-crack",
-     "local": 0.4,
-     "local_frame": 12,
-     "t": 50.0667,
-     "frame": 1502,
-     "edit_only": false,
-     "picture": "S17: Milo cracks the TV remote open on the coffee table",
-     "sound": "the remote's back snapping off"
-    },
-    {
-     "id": "batteries-pop",
-     "local": 0.5333,
-     "local_frame": 16,
-     "t": 50.2,
-     "frame": 1506,
-     "edit_only": false,
-     "picture": "both batteries pop out",
-     "sound": "batteries pinging on the table"
-    },
-    {
-     "id": "battery-roll",
-     "local": 0.6,
-     "local_frame": 18,
-     "t": 50.2667,
-     "frame": 1508,
-     "edit_only": false,
-     "picture": "one battery rolls off for the couch (roll 3.70-4.60, EASE.out; S17-end at 4.2), gone under it",
-     "sound": "the battery rolling"
-    }
-   ],
-   "monster": {
-    "door": "milo",
-    "phases": [
-     {
-      "phase": "frozen",
-      "from_local_frame": 0,
-      "to_local_frame": 50
-     }
-    ],
-    "call": "poseGuest(guest, 1490 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+    "call": "poseGuest(guest, 1724 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
    }
   },
   {
@@ -1989,71 +2694,83 @@
    "scene": "scenes/ep03/S18.js",
    "seg": null,
    "clip": "render/clips/S18.mp4",
-   "start": 51.3667,
-   "end": 53.5667,
-   "frame0": 1541,
-   "frame1": 1607,
-   "frames": 66,
-   "dur": 2.2,
+   "start": 59.0667,
+   "end": 61.1,
+   "frame0": 1772,
+   "frame1": 1833,
+   "frames": 61,
+   "dur": 2.0333,
    "beats": [
     {
      "beat": "B15",
      "local_from": 0.0,
-     "local_to": 2.2,
-     "beat_t0": 4.7867
+     "local_to": 2.0333,
+     "beat_t0": 5.6667
     }
    ],
    "stills": [
     {
      "file": "S18.png",
      "beat": "B15",
-     "beat_t": 5.6,
-     "t": 52.18,
-     "frame": 1565,
-     "local": 0.8133,
-     "local_frame": 24
+     "beat_t": 6.1667,
+     "t": 59.5667,
+     "frame": 1787,
+     "local": 0.5,
+     "local_frame": 15,
+     "rerender": "moved: v3's dive is quicker (5.70-6.55, v2 1.3 s): the same point of it; re-render from S18"
     },
     {
      "file": "S18-end.png",
      "beat": "B15",
-     "beat_t": 6.9,
-     "t": 53.48,
-     "frame": 1604,
-     "local": 2.1133,
-     "local_frame": 63
+     "beat_t": 7.3667,
+     "t": 60.7667,
+     "frame": 1823,
+     "local": 1.7,
+     "local_frame": 51,
+     "rerender": "moved: the toss 7.05-7.60 on 'Catch!' (v2 6.55-7.15): the same point of it; re-render from S18"
     }
    ],
    "events": [
     {
      "id": "dive",
-     "local": 0.1,
-     "local_frame": 3,
-     "t": 51.4667,
-     "frame": 1544,
+     "local": 0.0333,
+     "local_frame": 1,
+     "t": 59.1,
+     "frame": 1773,
      "edit_only": false,
-     "picture": "S18, from high behind him: Brody dives under the couch after it, flat out, arms first (dive 4.90-6.20; S18 at 5.6)",
-     "sound": "Brody's slide-sandal slap on the take-off; the dive thump where he lands (the animator sets the contact frame)",
-     "plan": "S18.js's header says S18.png is t 5.05; its TAGS and frames.json say 5.6 (the still is at 5.6)"
+     "picture": "S18 (the cut at 5.65 s), from high behind him: Brody dives under the couch after it, flat out, arms first: the take-off on local frame 1, his body on the floor by ~5.85 s (before 'I'), then the slide in under the couch, arm in to the shoulder (dive 5.70-6.55; S18 at 6.1667)",
+     "sound": "Brody's slide-sandal slap on the take-off; the dive thump on the floor contact (by 5.88 s: off 'I got it!')",
+     "plan": "v2: dive 4.90-6.20, pop-up 6.20, toss 6.55-7.15 (S18.png 5.6, S18-end 6.9). v3 (beats.json B15 plan): dive 5.65-6.55 on 'I got it!', pop-up ~6.65, toss 7.05-7.60 on 'Catch!' in a 2.05 s shot (v2: 2.2 s): the dive is quicker. Its floor contact is set by ~5.85 s so the thump stays off 'I' (5.916); stills moved to S18.png 6.1667 and S18-end 7.3667 (the same fractions of the dive and the toss)"
+    },
+    {
+     "id": "got-it",
+     "local": 0.2493,
+     "local_frame": 7,
+     "t": 59.316,
+     "frame": 1779,
+     "edit_only": false,
+     "picture": "NEW (v3): 'I got it!' as he slides in and grabs the battery under the couch (no lip-sync)",
+     "sound": "(voice) BRODY diving under the couch, pan -0.2, dry and close, read flat: no comic sound"
     },
     {
      "id": "pop-up",
-     "local": 1.4,
-     "local_frame": 42,
-     "t": 52.7667,
-     "frame": 1583,
+     "local": 1.0,
+     "local_frame": 30,
+     "t": 60.0667,
+     "frame": 1802,
      "edit_only": false,
      "picture": "he pops up beside his own open bedroom door, the battery in his hand (the lens now from the coffee table)",
      "sound": "(none)"
     },
     {
      "id": "toss",
-     "local": 1.7666,
-     "local_frame": 53,
-     "t": 53.1333,
-     "frame": 1594,
+     "local": 1.4363,
+     "local_frame": 43,
+     "t": 60.503,
+     "frame": 1815,
      "edit_only": false,
-     "picture": "he tosses the battery to Milo, off frame (toss 6.55-7.15; S18-end at 6.9)",
-     "sound": "(none)"
+     "picture": "he tosses the battery to Milo, off frame: the wind-up from ~7.05 s, the release on 'Catch!', the follow-through to the cut (toss 7.05-7.60; S18-end at 7.3667)",
+     "sound": "(voice) BRODY up beside his door, flat (no whoosh)"
     }
    ],
    "monster": {
@@ -2062,10 +2779,10 @@
      {
       "phase": "frozen",
       "from_local_frame": 0,
-      "to_local_frame": 65
+      "to_local_frame": 60
      }
     ],
-    "call": "poseGuest(guest, 1541 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+    "call": "poseGuest(guest, 1772 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
    }
   },
   {
@@ -2075,10 +2792,10 @@
    "scene": "scenes/ep03/S16.js",
    "seg": "b",
    "clip": "render/clips/S16b.mp4",
-   "start": 53.5667,
-   "end": 54.7667,
-   "frame0": 1607,
-   "frame1": 1643,
+   "start": 61.1,
+   "end": 62.3,
+   "frame0": 1833,
+   "frame1": 1869,
    "frames": 36,
    "dur": 1.2,
    "beats": [
@@ -2086,49 +2803,51 @@
      "beat": "B15",
      "local_from": 0.0,
      "local_to": 1.2,
-     "beat_t0": 6.9867
+     "beat_t0": 7.7
     }
    ],
    "stills": [
     {
      "file": "S16-end.png",
      "beat": "B15",
-     "beat_t": 7.9,
-     "t": 54.48,
-     "frame": 1634,
-     "local": 0.9133,
-     "local_frame": 27
+     "beat_t": 8.4333,
+     "t": 61.8333,
+     "frame": 1855,
+     "local": 0.7333,
+     "local_frame": 22,
+     "rerender": "moved: 2 frames before the battery clicks home (8.50; v2 7.95)"
     }
    ],
    "events": [
     {
      "id": "catch",
-     "local": 0.2,
-     "local_frame": 6,
-     "t": 53.7667,
-     "frame": 1613,
+     "local": 0.0667,
+     "local_frame": 2,
+     "t": 61.1667,
+     "frame": 1835,
      "edit_only": false,
-     "picture": "S16 again: Milo catches it",
-     "sound": "the catch (the battery smacks into his palm)"
+     "picture": "S16 again (the cut at 7.70 s, 0.13 s after 'Catch!'): Milo catches it (local frame 2)",
+     "sound": "the catch (the battery smacks into his palm)",
+     "plan": "beats.json B15 plan: catch about 7.75, jam about 8.00-8.50 (v2: 7.20 / 7.55-7.95 / home 7.95)"
     },
     {
      "id": "battery-jam",
-     "local": 0.5666,
-     "local_frame": 17,
-     "t": 54.1333,
-     "frame": 1624,
+     "local": 0.3,
+     "local_frame": 9,
+     "t": 61.4,
+     "frame": 1842,
      "edit_only": false,
-     "picture": "he jams it into the slot (jam 7.55-7.95)",
+     "picture": "he jams it into the slot (jam 8.00-8.50)",
      "sound": "(none)"
     },
     {
      "id": "battery-home",
-     "local": 0.9666,
-     "local_frame": 29,
-     "t": 54.5333,
-     "frame": 1636,
+     "local": 0.8,
+     "local_frame": 24,
+     "t": 61.9,
+     "frame": 1857,
      "edit_only": false,
-     "picture": "the battery door snaps shut: loaded (S16-end at 7.9)",
+     "picture": "the battery door snaps shut: loaded (S16-end 2 frames before)",
      "sound": "the battery clicking home"
     }
    ],
@@ -2141,7 +2860,7 @@
       "to_local_frame": 35
      }
     ],
-    "call": "poseGuest(guest, 1607 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+    "call": "poseGuest(guest, 1833 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
    }
   },
   {
@@ -2151,18 +2870,18 @@
    "scene": "scenes/ep03/S05.js",
    "seg": "c",
    "clip": "render/clips/S05c.mp4",
-   "start": 54.7667,
-   "end": 55.7667,
-   "frame0": 1643,
-   "frame1": 1673,
-   "frames": 30,
-   "dur": 1.0,
+   "start": 62.3,
+   "end": 63.4667,
+   "frame0": 1869,
+   "frame1": 1904,
+   "frames": 35,
+   "dur": 1.1667,
    "beats": [
     {
      "beat": "B15",
      "local_from": 0.0,
-     "local_to": 1.0,
-     "beat_t0": 8.1867
+     "local_to": 1.1667,
+     "beat_t0": 8.9
     }
    ],
    "fixes": [
@@ -2172,32 +2891,44 @@
     {
      "file": "S05-b15.png",
      "beat": "B15",
-     "beat_t": 8.52,
-     "t": 55.1,
-     "frame": 1653,
+     "beat_t": 9.2333,
+     "t": 62.6333,
+     "frame": 1879,
      "local": 0.3333,
-     "local_frame": 10
+     "local_frame": 10,
+     "rerender": "moved: the strip slide is 8.95-9.95 (v2 8.25-9.15): 8 frames into it, as v2"
     }
    ],
    "events": [
     {
      "id": "strip-slide",
-     "local": 0.0666,
+     "local": 0.0667,
      "local_frame": 2,
-     "t": 54.8333,
-     "frame": 1645,
+     "t": 62.3667,
+     "frame": 1871,
      "edit_only": false,
-     "picture": "S05 at sunset, fix 3: the last orange strip of sun slides off its fingertips (slide 8.25-9.15, linear); sunlit gray fingers with separate joints, the strip a band of warm light across them and the casing (no emissive glow); the fingers never move (frozen pose)",
-     "sound": "(none)"
+     "picture": "S05 at sunset (S05c, the cut at 8.90 s), fix 3: the last orange strip of sun slides off its fingertips (slide 8.95-9.95, linear; S05-b15 at +8 frames); sunlit gray fingers with separate joints, the strip a band of warm light across them and the casing (no emissive glow); the fingers never move (frozen pose)",
+     "sound": "(none)",
+     "plan": "beats.json B15 plan: 'the last strip of orange sun slides off its fingertips (about 8.95-9.95)'; v2 8.25-9.15; 'Too late.' (9.17-9.83) lies over the slide"
+    },
+    {
+     "id": "too-late",
+     "local": 0.268,
+     "local_frame": 8,
+     "t": 62.568,
+     "frame": 1877,
+     "edit_only": false,
+     "picture": "NEW (v3): 'Too late.' while the strip slides off its fingertips",
+     "sound": "(voice) NARRATOR"
     },
     {
      "id": "strip-off",
-     "local": 0.9666,
-     "local_frame": 29,
-     "t": 55.7333,
-     "frame": 1672,
+     "local": 1.0667,
+     "local_frame": 32,
+     "t": 63.3667,
+     "frame": 1901,
      "edit_only": false,
-     "picture": "the strip has left the fingertips (they are in the dusk shadow on S05c's last frames)",
+     "picture": "the strip has left the fingertips (they are in the dusk shadow on S05c's last 3 frames)",
      "sound": "(none)"
     }
    ],
@@ -2207,10 +2938,10 @@
      {
       "phase": "frozen",
       "from_local_frame": 0,
-      "to_local_frame": 29
+      "to_local_frame": 34
      }
     ],
-    "call": "poseGuest(guest, 1643 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
+    "call": "poseGuest(guest, 1869 / 30 + t)  // ep03-guest-pose.js: guestAtMiloDoor"
    }
   },
   {
@@ -2222,11 +2953,11 @@
     0,
     0
    ],
-   "note": "true black made in the edit (B15 9.20-10.20 s: one cut, no flicker; it changes doors here, unseen; the creak and 'CREEEAK.' over it); nothing to render",
-   "start": 55.7667,
-   "end": 56.7667,
-   "frame0": 1673,
-   "frame1": 1703,
+   "note": "true black made in the edit (B15 10.07-11.07 s: one cut, no flicker; it changes doors here, unseen; the creak and 'CREEEAK.' over it); nothing to render",
+   "start": 63.4667,
+   "end": 64.4667,
+   "frame0": 1904,
+   "frame1": 1934,
    "frames": 30,
    "dur": 1.0,
    "beats": [
@@ -2234,7 +2965,7 @@
      "beat": "B15",
      "local_from": 0.0,
      "local_to": 1.0,
-     "beat_t0": 9.1867
+     "beat_t0": 10.0667
     }
    ],
    "stills": [],
@@ -2243,8 +2974,8 @@
      "id": "black",
      "local": 0.0,
      "local_frame": 0,
-     "t": 55.7667,
-     "frame": 1673,
+     "t": 63.4667,
+     "frame": 1904,
      "edit_only": true,
      "picture": "(edit only) ONE cut to true black for 1.0 s (30 frames, no flicker). It changes doors here, unseen. The red sound caption 'CREEEAK.' on the right side",
      "sound": "one long door creak from the right of frame (Brody's side) and a small crack of wood"
@@ -2269,18 +3000,18 @@
    "scene": "scenes/ep03/S08.js",
    "seg": "b",
    "clip": "render/clips/S08b.mp4",
-   "start": 56.7667,
-   "end": 60.6,
-   "frame0": 1703,
-   "frame1": 1818,
-   "frames": 115,
-   "dur": 3.8333,
+   "start": 64.4667,
+   "end": 68.2667,
+   "frame0": 1934,
+   "frame1": 2048,
+   "frames": 114,
+   "dur": 3.8,
    "beats": [
     {
      "beat": "B16",
      "local_from": 0.0,
-     "local_to": 3.8333,
-     "beat_t0": -0.0133
+     "local_to": 3.8,
+     "beat_t0": 0.0167
     }
    ],
    "stills": [
@@ -2288,19 +3019,19 @@
      "file": "S08-b16.png",
      "beat": "B16",
      "beat_t": 0.05,
-     "t": 56.83,
-     "frame": 1705,
-     "local": 0.0633,
-     "local_frame": 2
+     "t": 64.5,
+     "frame": 1935,
+     "local": 0.0333,
+     "local_frame": 1
     },
     {
      "file": "S08-b16-end.png",
      "beat": "B16",
      "beat_t": 3.82,
-     "t": 60.6,
-     "frame": 1818,
-     "local": 3.8333,
-     "local_frame": 114,
+     "t": 68.27,
+     "frame": 2048,
+     "local": 3.8033,
+     "local_frame": 113,
      "note": "the frame at the cut (this segment's end edge: render it as the last frame's look)"
     }
    ],
@@ -2309,8 +3040,8 @@
      "id": "click-beam",
      "local": 0.0,
      "local_frame": 0,
-     "t": 56.7667,
-     "frame": 1703,
+     "t": 64.4667,
+     "frame": 1934,
      "edit_only": false,
      "picture": "CLICK on frame 1: the beam snaps on and lands on Milo's bedroom doorway, seen from the room (S08's reveal framing): EMPTY, the open door and the dark room beyond (S08-b16). The monster is in Brody's doorway now (guestAtBrodyDoor), off this lens",
      "sound": "the flashlight click on frame 1"
@@ -2319,18 +3050,18 @@
      "id": "clock-559",
      "local": 0.0,
      "local_frame": 0,
-     "t": 56.7667,
-     "frame": 1703,
+     "t": 64.4667,
+     "frame": 1934,
      "edit_only": true,
      "picture": "(edit only) the corner clock flips '5:58 PM' -> '5:59 PM' on the click",
      "sound": "(none)"
     },
     {
      "id": "drift",
-     "local": 2.6803,
+     "local": 2.6503,
      "local_frame": 80,
-     "t": 59.447,
-     "frame": 1783,
+     "t": 67.117,
+     "frame": 2014,
      "edit_only": false,
      "picture": "after 'doors' the beam drifts right, off the empty doorway (EASE.inOut to the cut; S08-b16-end is the frame at the cut), in total silence",
      "sound": "every sound cuts dead at the end of 'doors' (a 5-10 ms fade-out): 1.15 s of total digital silence to the peak",
@@ -2343,10 +3074,10 @@
      {
       "phase": "brody",
       "from_local_frame": 0,
-      "to_local_frame": 114
+      "to_local_frame": 113
      }
     ],
-    "call": "poseGuest(guest, 1703 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
+    "call": "poseGuest(guest, 1934 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
    }
   },
   {
@@ -2356,10 +3087,10 @@
    "scene": "scenes/ep03/S19.js",
    "seg": "a",
    "clip": "render/clips/S19a.mp4",
-   "start": 60.6,
-   "end": 64.4667,
-   "frame0": 1818,
-   "frame1": 1934,
+   "start": 68.2667,
+   "end": 72.1333,
+   "frame0": 2048,
+   "frame1": 2164,
    "frames": 116,
    "dur": 3.8667,
    "beats": [
@@ -2367,7 +3098,7 @@
      "beat": "B17",
      "local_from": 0.0,
      "local_to": 3.8667,
-     "beat_t0": 0.0
+     "beat_t0": -0.0033
     }
    ],
    "stills": [
@@ -2375,9 +3106,9 @@
      "file": "S19.png",
      "beat": "B17",
      "beat_t": 1.0,
-     "t": 61.6,
-     "frame": 1848,
-     "local": 1.0,
+     "t": 69.27,
+     "frame": 2078,
+     "local": 1.0033,
      "local_frame": 30
     }
    ],
@@ -2386,10 +3117,10 @@
      "id": "scare-peak",
      "local": 0.0,
      "local_frame": 0,
-     "t": 60.6,
-     "frame": 1818,
+     "t": 68.2667,
+     "frame": 2048,
      "edit_only": false,
-     "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~60 px at 1080 wide); nothing moves (it is lit); 0.95 s hold before the line. (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
+     "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.99 s hold before the line; 'He didn't say a word. It found him anyway.' over the wide (as v2). (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
      "sound": "the scare peak on this frame: a hard brass CLACK with sub-bass, the loudest sound in the episode; then silence under the lines"
     }
    ],
@@ -2402,7 +3133,7 @@
       "to_local_frame": 115
      }
     ],
-    "call": "poseGuest(guest, 1818 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
+    "call": "poseGuest(guest, 2048 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
    }
   },
   {
@@ -2413,18 +3144,18 @@
    "seg": "b",
    "clip": "render/clips/S19b.mp4",
    "variant": "close",
-   "start": 64.4667,
-   "end": 67.0,
-   "frame0": 1934,
-   "frame1": 2010,
-   "frames": 76,
-   "dur": 2.5333,
+   "start": 72.1333,
+   "end": 77.2667,
+   "frame0": 2164,
+   "frame1": 2318,
+   "frames": 154,
+   "dur": 5.1333,
    "beats": [
     {
      "beat": "B17",
      "local_from": 0.0,
-     "local_to": 2.5333,
-     "beat_t0": 3.8667
+     "local_to": 5.1333,
+     "beat_t0": 3.8633
     }
    ],
    "fixes": [
@@ -2434,11 +3165,12 @@
     {
      "file": "S19-close.png",
      "beat": "B17",
-     "beat_t": 5.0,
-     "t": 65.6,
-     "frame": 1968,
-     "local": 1.1333,
-     "local_frame": 34
+     "beat_t": 4.0633,
+     "t": 72.3333,
+     "frame": 2170,
+     "local": 0.2,
+     "local_frame": 6,
+     "rerender": "REQUIRED (v3): the close now opens in the gap before 'Light' (v2: before 'If', still at v2's S19b frame 34): render it again as S19b's frame on 'Light' (static shot: only the breath can differ)"
     }
    ],
    "events": [
@@ -2446,11 +3178,42 @@
      "id": "close-cut",
      "local": 0.0,
      "local_frame": 0,
-     "t": 64.4667,
-     "frame": 1934,
+     "t": 72.1333,
+     "frame": 2164,
      "edit_only": false,
-     "picture": "fix 6: the cut in the gap before 'If' to S19's second appearance, a tighter 3D lens (not a crop) on its fingers and the top edge of Brody's shadow on the wall, the gap between them readable; the same frozen pose and light as S19 wide; nothing moves; held to B17's end",
-     "sound": "(none: silence, then 'If he turns, his shadow hits its hand.')"
+     "picture": "fix 6, v3: the cut in the gap before 'Light' (v2: before 'If') to S19's second appearance, a tighter 3D lens (not a crop) on its fingers and the top edge of Brody's shadow on the wall, the gap between them readable; the same frozen pose and light as S19 wide; nothing moves; held to B17's end (5.13 s, three lines)",
+     "sound": "(none: silence, then 'Light holds it.')",
+     "plan": "v2's fix 6 cut was an extra cut not in beats.json (the gap before 'If'); v3's beats.json lists it ('at': 'Light', from the gap before 'Light'): the cut sits at the gap's midpoint (frame 2164, 72.133 s), not on 'Light' (timing.json stamps 72.329, the word onset)"
+    },
+    {
+     "id": "light-holds",
+     "local": 0.1957,
+     "local_frame": 6,
+     "t": 72.329,
+     "frame": 2170,
+     "edit_only": false,
+     "picture": "NEW (v3): 'Light holds it.' over its lit fingers (nothing moves: it is lit; S19-close re-rendered on this frame)",
+     "sound": "(voice)"
+    },
+    {
+     "id": "shadows-dont",
+     "local": 1.4967,
+     "local_frame": 45,
+     "t": 73.63,
+     "frame": 2209,
+     "edit_only": false,
+     "picture": "NEW (v3): 'Shadows don't.' over the edge of Brody's shadow a hair under them; nothing moves",
+     "sound": "(voice)"
+    },
+    {
+     "id": "if-turns",
+     "local": 2.7847,
+     "local_frame": 84,
+     "t": 74.918,
+     "frame": 2248,
+     "edit_only": false,
+     "picture": "'If he turns, his shadow hits its hand.' (the locked line) over the same close; nothing moves",
+     "sound": "(voice)"
     }
    ],
    "monster": {
@@ -2459,10 +3222,10 @@
      {
       "phase": "brody",
       "from_local_frame": 0,
-      "to_local_frame": 75
+      "to_local_frame": 153
      }
     ],
-    "call": "poseGuest(guest, 1934 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
+    "call": "poseGuest(guest, 2164 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
    }
   },
   {
@@ -2472,10 +3235,10 @@
    "scene": "scenes/ep03/S20.js",
    "seg": null,
    "clip": "render/clips/S20.mp4",
-   "start": 67.0,
-   "end": 68.1667,
-   "frame0": 2010,
-   "frame1": 2045,
+   "start": 77.2667,
+   "end": 78.4333,
+   "frame0": 2318,
+   "frame1": 2353,
    "frames": 35,
    "dur": 1.1667,
    "beats": [
@@ -2483,7 +3246,7 @@
      "beat": "B18",
      "local_from": 0.0,
      "local_to": 1.1667,
-     "beat_t0": 0.0
+     "beat_t0": 0.0067
     }
    ],
    "stills": [
@@ -2491,19 +3254,19 @@
      "file": "S20.png",
      "beat": "B18",
      "beat_t": 0.3,
-     "t": 67.3,
-     "frame": 2019,
-     "local": 0.3,
+     "t": 77.56,
+     "frame": 2327,
+     "local": 0.2933,
      "local_frame": 9
     }
    ],
    "events": [
     {
      "id": "out-loud",
-     "local": 0.22,
-     "local_frame": 7,
-     "t": 67.22,
-     "frame": 2017,
+     "local": 0.2133,
+     "local_frame": 6,
+     "t": 77.48,
+     "frame": 2324,
      "edit_only": true,
      "picture": "(edit only) the small white italic '(OUT LOUD)' tag above Milo's caption. Under it S20: Milo behind the flashlight, the beam toward the lens (a soft flare), locked off: nothing moves (no lip-sync)",
      "sound": "(voice) MILO out loud, the narrator's exact render, placed behind the flashlight off frame left (pan -0.3), dry, over silence"
@@ -2518,7 +3281,7 @@
       "to_local_frame": 34
      }
     ],
-    "call": "poseGuest(guest, 2010 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
+    "call": "poseGuest(guest, 2318 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
    }
   },
   {
@@ -2528,18 +3291,18 @@
    "scene": "scenes/ep03/S19.js",
    "seg": "c",
    "clip": "render/clips/S19c.mp4",
-   "start": 68.1667,
-   "end": 69.5667,
-   "frame0": 2045,
-   "frame1": 2087,
-   "frames": 42,
-   "dur": 1.4,
+   "start": 78.4333,
+   "end": 81.7667,
+   "frame0": 2353,
+   "frame1": 2453,
+   "frames": 100,
+   "dur": 3.3333,
    "beats": [
     {
      "beat": "B18",
      "local_from": 0.0,
-     "local_to": 1.4,
-     "beat_t0": 1.1667
+     "local_to": 3.3333,
+     "beat_t0": 1.1733
     }
    ],
    "fixes": [
@@ -2549,44 +3312,76 @@
     {
      "file": "S19-b18.png",
      "beat": "B18",
-     "beat_t": 1.9,
-     "t": 68.9,
-     "frame": 2067,
-     "local": 0.7333,
-     "local_frame": 22
+     "beat_t": 3.9733,
+     "t": 81.2333,
+     "frame": 2437,
+     "local": 2.8,
+     "local_frame": 84,
+     "rerender": "REQUIRED (v3): the turn now starts on 'behind' (v2: on 'Don't'; the still was S19c frame 22): render it again as S19c's local frame 84"
     },
     {
      "file": "S19-end.png",
      "beat": "B19",
      "beat_t": 3.0,
-     "t": 72.58,
-     "frame": 2177,
-     "local": 1.3667,
-     "local_frame": 41,
+     "t": 84.77,
+     "frame": 2543,
+     "local": 3.3,
+     "local_frame": 99,
+     "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose)",
      "note": "held by the FREEZE (B19 t 3.0): this clip's LAST frame"
     }
    ],
    "events": [
     {
-     "id": "turn-start",
-     "local": 0.0193,
-     "local_frame": 1,
-     "t": 68.186,
-     "frame": 2046,
+     "id": "cut-dont",
+     "local": 0.0127,
+     "local_frame": 0,
+     "t": 78.446,
+     "frame": 2353,
      "edit_only": false,
-     "picture": "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap ~51 px -> ~35 px (S19-b18 at B18 1.9) -> ~20 px at the freeze (1080 wide; fix phase restage: was ~60 -> ~48 -> ~28), never 0, never on them",
-     "sound": "(voice)",
-     "plan": "frames.json and ep03-set.js B18 'cut' said 1.19 s (frame 2046, 14 ms inside 'Don't' 68.186): now 1.1667 (frame 2045, 68.167 s). ep03-set.js turn [1.25, 2.58] starts 2 frames after the word and runs to the freeze frame: here it starts on 'Don't' and is done by S19c f37 (5 still frames for a sharp freeze)"
+     "picture": "the cut on 'Don't' (the frame boundary 13 ms before the onset) to S19 wide (S19c): Brody front-on in the beam, back to the pale wall, hands over his mouth, STILL through 'Don't turn around.' and his own 'Why?' (breath only); behind him it, frozen; his shadow's top edge ~51 px under its fingertips (1080 wide)",
+     "sound": "(voice) MILO, off frame left"
+    },
+    {
+     "id": "tag-off",
+     "local": 1.4267,
+     "local_frame": 43,
+     "t": 79.86,
+     "frame": 2396,
+     "edit_only": true,
+     "picture": "(edit only) the '(OUT LOUD)' tag goes off for Brody's lines (his captions green, no tag)",
+     "sound": "(none)"
+    },
+    {
+     "id": "why",
+     "local": 1.4267,
+     "local_frame": 43,
+     "t": 79.86,
+     "frame": 2396,
+     "edit_only": false,
+     "picture": "NEW (v3): 'Why?': he doesn't move (no lip-sync)",
+     "sound": "(voice) BRODY front-on in the beam, his back to his own doorway, pan -0.2, dry, read flat, over silence"
+    },
+    {
+     "id": "turn-start",
+     "local": 2.5367,
+     "local_frame": 76,
+     "t": 80.97,
+     "frame": 2429,
+     "edit_only": false,
+     "picture": "on 'behind' (v3; v2: on 'Don't') Brody's head AND shoulders begin the quarter turn toward his door (fix 5: the waist twist to headTurn 0.42, feet planted, EASE.inOut, 20 frames); his shadow's edge visibly creeps toward its fingers: the gap ~51 px -> ~35 px (S19-b18, the last frame of 'behind') -> >= 20 px at the freeze (1080 wide), never under 20 px, never on them",
+     "sound": "(voice) BRODY",
+     "plan": "v2 started the turn on 'Don't' (S19c f0-f37, 5 still frames). v3 (beats.json B18): Brody stays still through 'Don't turn around.' and 'Why?' and the turn starts on 'behind' (f2429, S19c local 76); the freeze is fixed by the CTA at f2453, so the turn has 20 frames (0.67 s, v2: 37) + 4 still frames for a sharp freeze. ep03-set.js turn [1.25, 2.58] is v2's"
     },
     {
      "id": "turned",
-     "local": 1.2333,
-     "local_frame": 37,
-     "t": 69.4,
-     "frame": 2082,
+     "local": 3.2,
+     "local_frame": 96,
+     "t": 81.6333,
+     "frame": 2449,
      "edit_only": false,
-     "picture": "the turn is done: Brody holds DEAD STILL f37-f41, so the clip's last frame (the freeze frame, S19-end) is sharp, with no motion blur",
-     "sound": "(none: the line's tail)"
+     "picture": "the turn is done: Brody holds DEAD STILL f96-f99, so the clip's last frame (the freeze frame, S19-end) is sharp, with no motion blur",
+     "sound": "(none: 'me?' ended at local f91)"
     }
    ],
    "monster": {
@@ -2595,10 +3390,10 @@
      {
       "phase": "brody",
       "from_local_frame": 0,
-      "to_local_frame": 41
+      "to_local_frame": 99
      }
     ],
-    "call": "poseGuest(guest, 2045 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
+    "call": "poseGuest(guest, 2353 / 30 + t)  // ep03-guest-pose.js: guestAtBrodyDoor"
    }
   },
   {
@@ -2609,14 +3404,14 @@
    "source": {
     "segment": "S19c",
     "clip": "render/clips/S19c.mp4",
-    "local_frame": 41,
-    "frame": 2086
+    "local_frame": 99,
+    "frame": 2452
    },
-   "note": "the last frame of the S19c clip held to the last frame (f2234), made in the edit (red flash, the circle round its fingers and Brody's shadow edge, the end card)",
-   "start": 69.5667,
-   "end": 74.5,
-   "frame0": 2087,
-   "frame1": 2235,
+   "note": "the last frame of the S19c clip held to the last frame (f2600), made in the edit (red flash, the circle round its fingers and Brody's shadow edge, the end card)",
+   "start": 81.7667,
+   "end": 86.7,
+   "frame0": 2453,
+   "frame1": 2601,
    "frames": 148,
    "dur": 4.9333,
    "beats": [
@@ -2624,7 +3419,7 @@
      "beat": "B19",
      "local_from": 0.0,
      "local_to": 4.9333,
-     "beat_t0": -0.0133
+     "beat_t0": -0.0033
     }
    ],
    "stills": [
@@ -2632,10 +3427,11 @@
      "file": "S19-end.png",
      "beat": "B19",
      "beat_t": 3.0,
-     "t": 72.58,
-     "frame": 2177,
-     "local": 3.0133,
-     "local_frame": 90
+     "t": 84.77,
+     "frame": 2543,
+     "local": 3.0033,
+     "local_frame": 90,
+     "rerender": "only if S19c's last frame changes (the FREEZE holds it; v3 keeps the turn's end pose)"
     }
    ],
    "events": [
@@ -2643,30 +3439,30 @@
      "id": "freeze",
      "local": 0.0,
      "local_frame": 0,
-     "t": 69.5667,
-     "frame": 2087,
+     "t": 81.7667,
+     "frame": 2453,
      "edit_only": true,
-     "picture": "(edit only) FREEZE on the S19c clip's last frame for the rest of the video: a red flash, then the held frame; a red marker circle around its fingers taking in the edge of Brody's shadow (placed on the rendered frame in step 5); the end card '1K LIKES = PART 4' pops and stays; the spoken captions, top label and tally go off (C5; the clock '5:59 PM' stays); the end-card zone y 715-1275 keeps clear of the key action",
+     "picture": "(edit only) FREEZE on the S19c clip's last frame for the rest of the video (0.29 s after 'me?'): a red flash, then the held frame; a red marker circle around its fingers taking in the edge of Brody's shadow (placed on the rendered frame in step 5); the end card '1K LIKES = PART 4' pops and stays; the spoken captions, top label and tally go off (C5; the clock '5:59 PM' stays); the end-card zone y 715-1275 keeps clear of the key action",
      "sound": "the 0.5 s freeze stinger (a dry hit with a short tail) on this frame, then the CTA over silence"
     },
     {
      "id": "cta",
-     "local": 0.5453,
+     "local": 0.5353,
      "local_frame": 16,
-     "t": 70.112,
-     "frame": 2103,
+     "t": 82.302,
+     "frame": 2469,
      "edit_only": true,
      "picture": "(edit only) the CTA captions under the card (HIT 1K LIKES / FOR PART 4. / BEFORE BRODY TURNS / TO HIS DOOR.)",
      "sound": "(voice) the CTA"
     },
     {
      "id": "loop",
-     "local": 4.5153,
+     "local": 4.5053,
      "local_frame": 135,
-     "t": 74.082,
-     "frame": 2222,
+     "t": 86.272,
+     "frame": 2588,
      "edit_only": true,
-     "picture": "(edit only) the freeze holds to the last frame (f2234)",
+     "picture": "(edit only) the freeze holds to the last frame (f2600)",
      "sound": "'his door.' ends; on the loop it hands over to B01's latch click on frame 0"
     }
    ],
@@ -2977,246 +3773,264 @@
    }
   },
   {
-   "frame": 1216,
-   "t": 40.5333,
+   "frame": 1262,
+   "t": 42.0667,
    "from": "S13",
    "to": "S10b",
    "kind": "in-beat",
    "beat": "B13",
-   "beat_local": 1.7633,
-   "sits": "on 'It' (onset 40.558, the frame boundary 25 ms before it)",
+   "beat_local": 3.2967,
+   "sits": "on 'It' (onset 42.068, the frame boundary 1 ms before it)",
    "gap": {
-    "after": "B13 'him.' ends 40.137",
-    "before": "B13 'It' starts 40.558",
-    "clear_after_ms": 396,
-    "clear_before_ms": 25
+    "after": "B13 'leave.' ends 41.648",
+    "before": "B13 'It' starts 42.068",
+    "clear_after_ms": 419,
+    "clear_before_ms": 1
    },
    "rule": "before 'It'"
   },
   {
-   "frame": 1270,
-   "t": 42.3333,
+   "frame": 1375,
+   "t": 45.8333,
    "from": "S10b",
    "to": "S14",
-   "kind": "beat",
+   "kind": "in-beat",
    "beat": "B14",
-   "beat_local": 0.0133,
-   "sits": "in a word gap",
+   "beat_local": 2.0033,
+   "sits": "on 'Up' (onset 45.857, the frame boundary 24 ms before it)",
    "gap": {
-    "after": "B13 'anywhere.' ends 41.873",
-    "before": "B14 'Up' starts 42.937",
-    "clear_after_ms": 460,
-    "clear_before_ms": 604
-   }
+    "after": "B14 'it.' ends 45.440",
+    "before": "B14 'Up' starts 45.857",
+    "clear_after_ms": 393,
+    "clear_before_ms": 24
+   },
+   "rule": "before 'Up'"
   },
   {
-   "frame": 1397,
-   "t": 46.5667,
+   "frame": 1545,
+   "t": 51.5,
    "from": "S14",
+   "to": "S05d",
+   "kind": "in-beat",
+   "beat": "B14",
+   "beat_local": 7.67,
+   "sits": "on 'When' (onset 51.501, the frame boundary 1 ms before it)",
+   "gap": {
+    "after": "B14 'down.' ends 51.084",
+    "before": "B14 'When' starts 51.501",
+    "clear_after_ms": 416,
+    "clear_before_ms": 1
+   },
+   "rule": "before 'When'"
+  },
+  {
+   "frame": 1602,
+   "t": 53.4,
+   "from": "S05d",
    "to": "S15",
    "kind": "beat",
    "beat": "B15",
-   "beat_local": -0.0133,
+   "beat_local": 0.0,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 982,
-    "clear_before_ms": 10832
+    "after": "B14 'moves.' ends 52.899",
+    "before": "B15 'Still' starts 54.125",
+    "clear_after_ms": 501,
+    "clear_before_ms": 725
    }
   },
   {
-   "frame": 1442,
-   "t": 48.0667,
+   "frame": 1659,
+   "t": 55.3,
    "from": "S15",
    "to": "S16a",
    "kind": "in-beat",
    "beat": "B15",
-   "beat_local": 1.4867,
+   "beat_local": 1.9,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 2482,
-    "clear_before_ms": 9332
+    "after": "B15 'power.' ends 55.119",
+    "before": "B15 'The' starts 55.644",
+    "clear_after_ms": 181,
+    "clear_before_ms": 344
    }
   },
   {
-   "frame": 1490,
-   "t": 49.6667,
+   "frame": 1724,
+   "t": 57.4667,
    "from": "S16a",
    "to": "S17",
    "kind": "in-beat",
    "beat": "B15",
-   "beat_local": 3.0867,
+   "beat_local": 4.0667,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 4082,
-    "clear_before_ms": 7732
+    "after": "B15 'batteries.' ends 57.308",
+    "before": "B15 'I' starts 59.316",
+    "clear_after_ms": 159,
+    "clear_before_ms": 1849
    }
   },
   {
-   "frame": 1541,
-   "t": 51.3667,
+   "frame": 1772,
+   "t": 59.0667,
    "from": "S17",
    "to": "S18",
    "kind": "in-beat",
    "beat": "B15",
-   "beat_local": 4.7867,
+   "beat_local": 5.6667,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 5782,
-    "clear_before_ms": 6032
+    "after": "B15 'batteries.' ends 57.308",
+    "before": "B15 'I' starts 59.316",
+    "clear_after_ms": 1759,
+    "clear_before_ms": 249
    }
   },
   {
-   "frame": 1607,
-   "t": 53.5667,
+   "frame": 1833,
+   "t": 61.1,
    "from": "S18",
    "to": "S16b",
    "kind": "in-beat",
    "beat": "B15",
-   "beat_local": 6.9867,
+   "beat_local": 7.7,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 7982,
-    "clear_before_ms": 3832
+    "after": "B15 'Catch!' ends 60.973",
+    "before": "B15 'Too' starts 62.568",
+    "clear_after_ms": 127,
+    "clear_before_ms": 1468
    }
   },
   {
-   "frame": 1643,
-   "t": 54.7667,
+   "frame": 1869,
+   "t": 62.3,
    "from": "S16b",
    "to": "S05c",
    "kind": "in-beat",
    "beat": "B15",
-   "beat_local": 8.1867,
+   "beat_local": 8.9,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 9182,
-    "clear_before_ms": 2632
+    "after": "B15 'Catch!' ends 60.973",
+    "before": "B15 'Too' starts 62.568",
+    "clear_after_ms": 1327,
+    "clear_before_ms": 268
    }
   },
   {
-   "frame": 1673,
-   "t": 55.7667,
+   "frame": 1904,
+   "t": 63.4667,
    "from": "S05c",
    "to": "BLACK",
    "kind": "in-beat",
    "beat": "B15",
-   "beat_local": 9.1867,
+   "beat_local": 10.0667,
    "sits": "in a word gap",
    "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 10182,
-    "clear_before_ms": 1632
-   }
-  },
-  {
-   "frame": 1703,
-   "t": 56.7667,
-   "from": "BLACK",
-   "to": "S08b",
-   "kind": "beat",
-   "beat": "B16",
-   "beat_local": -0.0133,
-   "sits": "in a word gap",
-   "gap": {
-    "after": "B14 'sunset.' ends 45.585",
-    "before": "B16 'In' starts 57.399",
-    "clear_after_ms": 11182,
-    "clear_before_ms": 632
-   }
-  },
-  {
-   "frame": 1818,
-   "t": 60.6,
-   "from": "S08b",
-   "to": "S19a",
-   "kind": "beat",
-   "beat": "B17",
-   "beat_local": 0.0,
-   "sits": "in a word gap",
-   "gap": {
-    "after": "B16 'doors.' ends 59.447",
-    "before": "B17 'He' starts 61.592",
-    "clear_after_ms": 1153,
-    "clear_before_ms": 992
+    "after": "B15 'late.' ends 63.232",
+    "before": "B16 'In' starts 65.069",
+    "clear_after_ms": 235,
+    "clear_before_ms": 1602
    }
   },
   {
    "frame": 1934,
    "t": 64.4667,
+   "from": "BLACK",
+   "to": "S08b",
+   "kind": "beat",
+   "beat": "B16",
+   "beat_local": 0.0167,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B15 'late.' ends 63.232",
+    "before": "B16 'In' starts 65.069",
+    "clear_after_ms": 1235,
+    "clear_before_ms": 602
+   }
+  },
+  {
+   "frame": 2048,
+   "t": 68.2667,
+   "from": "S08b",
+   "to": "S19a",
+   "kind": "beat",
+   "beat": "B17",
+   "beat_local": -0.0033,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B16 'doors.' ends 67.117",
+    "before": "B17 'He' starts 69.262",
+    "clear_after_ms": 1150,
+    "clear_before_ms": 995
+   }
+  },
+  {
+   "frame": 2164,
+   "t": 72.1333,
    "from": "S19a",
    "to": "S19b",
    "kind": "in-beat",
    "beat": "B17",
-   "beat_local": 3.8667,
+   "beat_local": 3.8633,
    "sits": "in a word gap",
    "gap": {
-    "after": "B17 'anyway.' ends 64.244",
-    "before": "B17 'If' starts 64.658",
-    "clear_after_ms": 223,
-    "clear_before_ms": 191
+    "after": "B17 'anyway.' ends 71.914",
+    "before": "B17 'Light' starts 72.329",
+    "clear_after_ms": 219,
+    "clear_before_ms": 196
    },
-   "rule": "gap 'anyway.' / 'If'"
+   "rule": "gap 'anyway.' / 'Light'"
   },
   {
-   "frame": 2010,
-   "t": 67.0,
+   "frame": 2318,
+   "t": 77.2667,
    "from": "S19b",
    "to": "S20",
    "kind": "beat",
    "beat": "B18",
-   "beat_local": 0.0,
+   "beat_local": 0.0067,
    "sits": "in a word gap",
    "gap": {
-    "after": "B17 'hand.' ends 66.603",
-    "before": "B18 'Brody.' starts 67.220",
-    "clear_after_ms": 397,
-    "clear_before_ms": 220
+    "after": "B17 'hand.' ends 76.863",
+    "before": "B18 'Brody.' starts 77.480",
+    "clear_after_ms": 404,
+    "clear_before_ms": 213
    }
   },
   {
-   "frame": 2045,
-   "t": 68.1667,
+   "frame": 2353,
+   "t": 78.4333,
    "from": "S20",
    "to": "S19c",
    "kind": "in-beat",
    "beat": "B18",
-   "beat_local": 1.1667,
-   "sits": "on \"Don't\" (onset 68.186, the frame boundary 19 ms before it)",
+   "beat_local": 1.1733,
+   "sits": "on \"Don't\" (onset 78.446, the frame boundary 13 ms before it)",
    "gap": {
-    "after": "B18 'Brody.' ends 67.773",
-    "before": "B18 \"Don't\" starts 68.186",
-    "clear_after_ms": 394,
-    "clear_before_ms": 19
+    "after": "B18 'Brody.' ends 78.033",
+    "before": "B18 \"Don't\" starts 78.446",
+    "clear_after_ms": 400,
+    "clear_before_ms": 13
    },
    "rule": "before \"Don't\""
   },
   {
-   "frame": 2087,
-   "t": 69.5667,
+   "frame": 2453,
+   "t": 81.7667,
    "from": "S19c",
    "to": "FREEZE",
    "kind": "freeze",
    "beat": "B19",
-   "beat_local": -0.0133,
+   "beat_local": -0.0033,
    "sits": "in a word gap",
    "gap": {
-    "after": "B18 'around.' ends 69.183",
-    "before": "B19 'Hit' starts 70.112",
-    "clear_after_ms": 384,
-    "clear_before_ms": 545
+    "after": "B18 'me?' ends 81.475",
+    "before": "B19 'Hit' starts 82.302",
+    "clear_after_ms": 292,
+    "clear_before_ms": 535
    }
   }
  ],
@@ -3843,117 +4657,217 @@
    "beat_local": 0.5967,
    "anchor": "B13 +0.60 s",
    "edit_only": false,
-   "picture": "rolled onto his side, both hands clamp over his mouth (hands 0.0-0.6, EASE.inOut), then held: a held breath only (S13-end at 1.2)",
+   "picture": "rolled onto his side, both hands clamp over his mouth (hands 0.0-0.6, EASE.inOut), then held through 'Silence won't hide him.': a held breath only (S13-end at 1.2)",
    "sound": "(none)"
   },
   {
+   "id": "hands-lower",
+   "t": 40.137,
+   "frame": 1204,
+   "segment": "S13",
+   "local": 4.3703,
+   "local_frame": 131,
+   "beat": "B13",
+   "beat_local": 1.367,
+   "anchor": "B13 'him.' end",
+   "edit_only": false,
+   "picture": "NEW (v3): in the 0.62 s gap after 'him' he lowers both hands from his mouth to his chest, where he lies (EASE.inOut, from this frame, done ~0.1 s before 'Then'); its head high above, frozen",
+   "sound": "(none: the gap after the narrator's line)"
+  },
+  {
+   "id": "leave",
+   "t": 40.761,
+   "frame": 1223,
+   "segment": "S13",
+   "local": 4.9943,
+   "local_frame": 150,
+   "beat": "B13",
+   "beat_local": 1.991,
+   "anchor": "B13 'Then'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'Then I'll just leave.': he lies still, hands at his chest, staring up at it (no lip-sync: the mouth decal never moves); nothing else moves (new still S13-leave); held to the cut on 'It'",
+   "sound": "(voice) BRODY on the floor under it (S13), pan -0.2, dry and close, read flat: no comic sound"
+  },
+  {
    "id": "cut-it",
-   "t": 40.5333,
-   "frame": 1216,
+   "t": 42.0667,
+   "frame": 1262,
    "segment": "S10b",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B13",
-   "beat_local": 1.7633,
+   "beat_local": 3.2967,
    "anchor": "S10b frame 0",
    "edit_only": false,
-   "picture": "the cut on 'It' (1 frame before the onset) to S10 again: its peephole in daylight (S10's framing)",
+   "picture": "the cut on 'It' (1 frame boundary before the onset, 0.42 s after 'leave.') to S10 again: its peephole in daylight (S10's framing)",
    "sound": "(voice)",
-   "plan": "frames.json and ep03-set.js B13 'cut' said 1.79 s (frame 1217, 9 ms inside 'It' 40.558): now 1.7633 (frame 1216, 40.533 s); frames.json updated"
+   "plan": "v2: frames.json and ep03-set.js B13 'cut' said 1.79 s (9 ms inside 'It'), set to 1.7633. v3: 'It' is at 42.068 s (timing.json's cut stamp is that onset): the cut is frame 1262 (42.0667 s, 1 ms before it), B13 3.2967 in frames.json; ep03-set.js still holds the v2 value (nothing reads it for timing)"
   },
   {
    "id": "blink-lens",
-   "t": 41.34,
-   "frame": 1240,
+   "t": 42.85,
+   "frame": 1286,
    "segment": "S10b",
-   "local": 0.8067,
+   "local": 0.7833,
    "local_frame": 24,
    "beat": "B13",
-   "beat_local": 2.57,
+   "beat_local": 4.08,
    "anchor": "B13 'anywhere.'",
    "edit_only": false,
-   "picture": "the brass lens blinks once: 6 frames from the word's onset frame, the 3D lid per frame [0.45, 0.1, 0, 0, 0.1, 0.45] (setOpen; S10-blink at B13 2.67 = the 4th frame, shut); it can blink while held",
+   "picture": "the brass lens blinks once: 6 frames from the word's onset frame, the 3D lid per frame [0.45, 0.1, 0, 0, 0.1, 0.45] (setOpen; S10-blink = the 4th frame, shut); it can blink while held",
    "sound": "a dry brass tick on the blink"
   },
   {
-   "id": "timelapse",
-   "t": 42.3333,
-   "frame": 1270,
+   "id": "held-day",
+   "t": 44.046,
+   "frame": 1321,
+   "segment": "S10b",
+   "local": 1.9793,
+   "local_frame": 59,
+   "beat": "B14",
+   "beat_local": 0.216,
+   "anchor": "B14 'All'",
+   "edit_only": false,
+   "picture": "NEW (v3): S10b carries on into B14: its head frozen in the daylight, the lens open, nothing on it moves (no blink) over 'All day, the light holds it.'; the cut on 'Up' ends it",
+   "sound": "(voice) daylight room tone under S10"
+  },
+  {
+   "id": "cut-up",
+   "t": 45.8333,
+   "frame": 1375,
    "segment": "S14",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B14",
-   "beat_local": 0.0133,
-   "anchor": "B14 +0.00 s",
+   "beat_local": 2.0033,
+   "anchor": "S14 frame 0",
    "edit_only": false,
-   "picture": "S14 from beside the TV, locked off: the light ladder runs (timelapseK from 'Up' to 'sunset', linear), daylight sweeps across the room; the two phones on the table stay black; Brody's bedroom door open at the back (never pointed at); the monster out of frame",
-   "sound": "a fast-forward whirr starts"
+   "picture": "the cut on 'Up' (the frame boundary 24 ms before the onset) to S14 from beside the TV, locked off: the light ladder runs (timelapseK from this frame to 'sunset', linear), daylight sweeps across the room; the two phones on the table stay black; Brody's bedroom door open at the back (never pointed at); the monster out of frame",
+   "sound": "a fast-forward whirr starts on the cut",
+   "plan": "beats.json B14: 'cut on Up to S14'. v2 S14 opened 0.6 s before 'Up' (the boys walking in); v3 opens on 'Up' (S10b holds 'All day, the light holds it.' before it), so the drop starts on the cut"
   },
   {
    "id": "clock-spin",
-   "t": 42.3333,
-   "frame": 1270,
+   "t": 45.8333,
+   "frame": 1375,
    "segment": "S14",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B14",
-   "beat_local": 0.0133,
-   "anchor": "B14 +0.00 s",
+   "beat_local": 2.0033,
+   "anchor": "S14 frame 0",
    "edit_only": true,
-   "picture": "(edit only) the corner clock spins '6:02 AM' -> '5:57 PM', landing on 'sunset'",
+   "picture": "(edit only) the corner clock spins '6:02 AM' -> '5:57 PM' from the cut on 'Up', landing on 'sunset'",
    "sound": "(none: under the whirr)"
   },
   {
    "id": "drop",
-   "t": 42.937,
-   "frame": 1288,
+   "t": 45.857,
+   "frame": 1376,
    "segment": "S14",
-   "local": 0.6037,
-   "local_frame": 18,
+   "local": 0.0237,
+   "local_frame": 1,
    "beat": "B14",
-   "beat_local": 0.617,
+   "beat_local": 2.027,
    "anchor": "B14 'Up'",
    "edit_only": false,
-   "picture": "both boys drop onto the couch on 'Up all night' (drop 0.62-1.20)",
+   "picture": "both boys drop onto the couch on 'Up all night' (the drop starts on the cut: v2's drop, 0.58 s, from S14's first frame; v2's walk-in frames before it are gone)",
    "sound": "(voice, under the whirr)"
   },
   {
    "id": "asleep",
-   "t": 44.292,
-   "frame": 1329,
+   "t": 47.212,
+   "frame": 1416,
    "segment": "S14",
-   "local": 1.9587,
-   "local_frame": 59,
+   "local": 1.3787,
+   "local_frame": 41,
    "beat": "B14",
-   "beat_local": 1.972,
+   "beat_local": 3.382,
    "anchor": "B14 'sleep'",
    "edit_only": false,
-   "picture": "out cold by 'sleep' at the latest, heads together (eyes-closed decals; Brody keeps the locked grin; S14 at 1.3 already asleep, S14-mid at 2.0)",
+   "picture": "out cold by 'sleep' at the latest, heads together (eyes-closed decals; Brody keeps the locked grin; S14 at 'Up' +21 frames already asleep, S14-mid at 'Up' +42 frames)",
    "sound": "(voice)"
   },
   {
    "id": "jolt",
-   "t": 45.0,
-   "frame": 1350,
+   "t": 47.92,
+   "frame": 1438,
    "segment": "S14",
-   "local": 2.6667,
-   "local_frame": 80,
+   "local": 2.0867,
+   "local_frame": 63,
    "beat": "B14",
-   "beat_local": 2.68,
+   "beat_local": 4.09,
    "anchor": "B14 'sunset.'",
    "edit_only": false,
-   "picture": "on 'sunset' the light goes dim orange and both jolt upright (jolt 2.68-2.95, EASE.out; S14-end at 2.9)",
+   "picture": "on 'sunset' the light goes dim orange and both jolt upright (jolt from this frame, 0.27 s, EASE.out; S14-end at +7 frames); the time-lapse ends here: real time from now on, the orange light holding (it may sink a hair)",
    "sound": "the whirr stops dead"
   },
   {
+   "id": "stare",
+   "t": 49.22,
+   "frame": 1477,
+   "segment": "S14",
+   "local": 3.3867,
+   "local_frame": 102,
+   "beat": "B14",
+   "beat_local": 5.39,
+   "anchor": "B14 'Bro.'",
+   "edit_only": false,
+   "picture": "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody says it flat (no lip-sync); nothing else moves",
+   "sound": "(voice) BRODY on the couch beside Milo, pan -0.2, dry and close, read flat: no comic sound"
+  },
+  {
+   "id": "sun-down",
+   "t": 50.091,
+   "frame": 1503,
+   "segment": "S14",
+   "local": 4.2577,
+   "local_frame": 128,
+   "beat": "B14",
+   "beat_local": 6.261,
+   "anchor": "B14 'The'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'The sun's going down.': both still staring at the window (new still S14-sundown); held 0.42 s after 'down.' to the cut on 'When'",
+   "sound": "(voice) BRODY, flat"
+  },
+  {
+   "id": "cut-when",
+   "t": 51.5,
+   "frame": 1545,
+   "segment": "S05d",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B14",
+   "beat_local": 7.67,
+   "anchor": "S05d frame 0",
+   "edit_only": false,
+   "picture": "NEW (v3, segment S05d): the cut on 'When' (1 ms before the onset) to S05 at sunset (the S05c lens): its frozen fingers by the casing in a WIDE orange strip of sun (one step earlier on the dusk ladder than S05c: the strip wider and higher on the fingers); sunlit gray fingers with separate joints, the strip a band of warm light across them and the casing (fix 3's look, no emissive glow); nothing moves but the light, very slowly (the strip narrows a hair over the shot); the fingers never move",
+   "sound": "(voice) a thin evening room tone under S05 (no sting)",
+   "plan": "beats.json B14: 'cut on When to S05 at sunset'; the task's shot plan says 'cut in the gap after it' (Brody's line): the cut on 'When' (f1545, 51.500 s) is also 0.42 s after 'down.' ends (51.084), inside that gap: both hold"
+  },
+  {
+   "id": "moves",
+   "t": 52.44,
+   "frame": 1573,
+   "segment": "S05d",
+   "local": 0.94,
+   "local_frame": 28,
+   "beat": "B14",
+   "beat_local": 8.61,
+   "anchor": "B14 'moves.'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'it moves.' lands on stillness: the fingers do NOT move (lit); the 0.5 s hold after the word to B15's first frame (new still S05-b14)",
+   "sound": "(voice)"
+  },
+  {
    "id": "clock-558",
-   "t": 46.5667,
-   "frame": 1397,
+   "t": 53.4,
+   "frame": 1602,
    "segment": "S15",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B15",
-   "beat_local": -0.0133,
+   "beat_local": 0.0,
    "anchor": "B15 +0.00 s",
    "edit_only": true,
    "picture": "(edit only) the corner clock reads '5:58 PM' from the first frame",
@@ -3961,225 +4875,285 @@
   },
   {
    "id": "switch-slap",
-   "t": 46.6333,
-   "frame": 1399,
+   "t": 53.4667,
+   "frame": 1604,
    "segment": "S15",
-   "local": 0.0666,
+   "local": 0.0667,
    "local_frame": 2,
    "beat": "B15",
-   "beat_local": 0.0533,
+   "beat_local": 0.0667,
    "anchor": "B15 +0.05 s",
    "edit_only": false,
-   "picture": "S15: Milo's hand slaps flat onto the wall-switch plate beside his doorway (S15.png); behind him, an arm's length off, its frozen fingers in the narrowing orange strip of sun (strip 1.0 -> 0.6 over 0-1.5)",
+   "picture": "S15: Milo's hand slaps flat onto the wall-switch plate beside his doorway (S15.png); behind him, an arm's length off, its frozen fingers in the narrowing orange strip of sun (strip 1.0 -> 0.6 over the shot, 0-1.9 s)",
    "sound": "the slap of his palm on the plate",
    "plan": "S15.png (t 0.05) is the palm flat on the plate; ep03-set.js switchAt 0.6 is the toggle: two events, the slap then the dead click"
   },
   {
    "id": "switch-click",
-   "t": 47.1667,
-   "frame": 1415,
+   "t": 54.0,
+   "frame": 1620,
    "segment": "S15",
    "local": 0.6,
    "local_frame": 18,
    "beat": "B15",
-   "beat_local": 0.5867,
+   "beat_local": 0.6,
    "anchor": "B15 +0.60 s",
    "edit_only": false,
    "picture": "he flicks the toggle up: nothing, no power (S15-end at 1.45: his hand still on the toggle)",
-   "sound": "a dead switch click"
+   "sound": "a dead switch click (0.12 s before 'Still')"
+  },
+  {
+   "id": "no-power",
+   "t": 54.125,
+   "frame": 1624,
+   "segment": "S15",
+   "local": 0.725,
+   "local_frame": 22,
+   "beat": "B15",
+   "beat_local": 0.725,
+   "anchor": "B15 'Still'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'Still no power.' over his hand still up on the dead toggle; S15 holds 0.18 s after 'power.' to the cut",
+   "sound": "(voice) NARRATOR"
   },
   {
    "id": "flashlight-click",
-   "t": 48.4667,
-   "frame": 1454,
+   "t": 55.3667,
+   "frame": 1661,
    "segment": "S16a",
-   "local": 0.4,
-   "local_frame": 12,
+   "local": 0.0667,
+   "local_frame": 2,
    "beat": "B15",
-   "beat_local": 1.8867,
-   "anchor": "B15 +1.90 s",
+   "beat_local": 1.9667,
+   "anchor": "B15 +1.97 s",
    "edit_only": false,
-   "picture": "S16: the old flashlight in Milo's hands: click, nothing",
-   "sound": "a dead flashlight click"
+   "picture": "S16a (the cut at 1.90 s, in the gap after 'power.'): the old flashlight in Milo's hands; his thumb clicks it on local frame 2: nothing",
+   "sound": "a dead flashlight click (0.25 s after 'power.', 0.28 s before 'The')",
+   "plan": "beats.json B15 plan: 'click, nothing (1.90)', i.e. on S16a's first frame; here 2 frames in (1.9667 s) so the flashlight reads before the click (v2 had 0.4 s of it)"
   },
   {
    "id": "shake-empty",
-   "t": 48.8333,
-   "frame": 1465,
+   "t": 55.6667,
+   "frame": 1670,
    "segment": "S16a",
-   "local": 0.7666,
-   "local_frame": 23,
+   "local": 0.3667,
+   "local_frame": 11,
    "beat": "B15",
-   "beat_local": 2.2533,
+   "beat_local": 2.2667,
    "anchor": "B15 +2.25 s",
    "edit_only": false,
-   "picture": "he shakes it, the battery door open: the slot is empty (shake 2.25-2.90; S16 at 2.6)",
-   "sound": "the empty rattle"
+   "picture": "he shakes it, the battery door open (shake 2.25-2.90, as v2; S16 at 2.6)",
+   "sound": "the hollow rattle, kept LOW under 'The flashlight has' (the plan puts the line over the shake)",
+   "plan": "beats.json B15 sfx keeps every effect off the words, but its plan puts 'The flashlight has no batteries.' (2.24-3.91) over the shake (2.25-2.90): the rattle plays low under the line"
+  },
+  {
+   "id": "empty-slot",
+   "t": 56.7,
+   "frame": 1701,
+   "segment": "S16a",
+   "local": 1.4,
+   "local_frame": 42,
+   "beat": "B15",
+   "beat_local": 3.3,
+   "anchor": "B15 'batteries.'",
+   "edit_only": false,
+   "picture": "NEW (v3): on 'batteries' he tips the open battery door to the lens: the slot EMPTY, held to the cut (0.16 s after the word)",
+   "sound": "(voice) NARRATOR"
   },
   {
    "id": "remote-crack",
-   "t": 50.0667,
-   "frame": 1502,
+   "t": 57.5667,
+   "frame": 1727,
    "segment": "S17",
-   "local": 0.4,
-   "local_frame": 12,
+   "local": 0.1,
+   "local_frame": 3,
    "beat": "B15",
-   "beat_local": 3.4867,
-   "anchor": "B15 +3.50 s",
+   "beat_local": 4.1667,
+   "anchor": "B15 +4.15 s",
    "edit_only": false,
-   "picture": "S17: Milo cracks the TV remote open on the coffee table",
+   "picture": "S17 (the cut at 4.05 s): Milo cracks the TV remote open on the coffee table (local frame 3)",
    "sound": "the remote's back snapping off"
   },
   {
    "id": "batteries-pop",
-   "t": 50.2,
-   "frame": 1506,
+   "t": 57.6667,
+   "frame": 1730,
    "segment": "S17",
-   "local": 0.5333,
-   "local_frame": 16,
+   "local": 0.2,
+   "local_frame": 6,
    "beat": "B15",
-   "beat_local": 3.62,
-   "anchor": "B15 +3.62 s",
+   "beat_local": 4.2667,
+   "anchor": "B15 +4.27 s",
    "edit_only": false,
-   "picture": "both batteries pop out",
+   "picture": "both batteries pop out (S17 one frame before)",
    "sound": "batteries pinging on the table"
   },
   {
    "id": "battery-roll",
-   "t": 50.2667,
-   "frame": 1508,
+   "t": 57.7667,
+   "frame": 1733,
    "segment": "S17",
-   "local": 0.6,
-   "local_frame": 18,
+   "local": 0.3,
+   "local_frame": 9,
    "beat": "B15",
-   "beat_local": 3.6867,
-   "anchor": "B15 +3.70 s",
+   "beat_local": 4.3667,
+   "anchor": "B15 +4.35 s",
    "edit_only": false,
-   "picture": "one battery rolls off for the couch (roll 3.70-4.60, EASE.out; S17-end at 4.2), gone under it",
+   "picture": "one battery rolls off for the couch (roll 4.35-5.25, EASE.out; S17-end at +15 frames), gone under it",
    "sound": "the battery rolling"
   },
   {
    "id": "dive",
-   "t": 51.4667,
-   "frame": 1544,
+   "t": 59.1,
+   "frame": 1773,
    "segment": "S18",
-   "local": 0.1,
-   "local_frame": 3,
+   "local": 0.0333,
+   "local_frame": 1,
    "beat": "B15",
-   "beat_local": 4.8867,
-   "anchor": "B15 +4.90 s",
+   "beat_local": 5.7,
+   "anchor": "B15 +5.70 s",
    "edit_only": false,
-   "picture": "S18, from high behind him: Brody dives under the couch after it, flat out, arms first (dive 4.90-6.20; S18 at 5.6)",
-   "sound": "Brody's slide-sandal slap on the take-off; the dive thump where he lands (the animator sets the contact frame)",
-   "plan": "S18.js's header says S18.png is t 5.05; its TAGS and frames.json say 5.6 (the still is at 5.6)"
+   "picture": "S18 (the cut at 5.65 s), from high behind him: Brody dives under the couch after it, flat out, arms first: the take-off on local frame 1, his body on the floor by ~5.85 s (before 'I'), then the slide in under the couch, arm in to the shoulder (dive 5.70-6.55; S18 at 6.1667)",
+   "sound": "Brody's slide-sandal slap on the take-off; the dive thump on the floor contact (by 5.88 s: off 'I got it!')",
+   "plan": "v2: dive 4.90-6.20, pop-up 6.20, toss 6.55-7.15 (S18.png 5.6, S18-end 6.9). v3 (beats.json B15 plan): dive 5.65-6.55 on 'I got it!', pop-up ~6.65, toss 7.05-7.60 on 'Catch!' in a 2.05 s shot (v2: 2.2 s): the dive is quicker. Its floor contact is set by ~5.85 s so the thump stays off 'I' (5.916); stills moved to S18.png 6.1667 and S18-end 7.3667 (the same fractions of the dive and the toss)"
+  },
+  {
+   "id": "got-it",
+   "t": 59.316,
+   "frame": 1779,
+   "segment": "S18",
+   "local": 0.2493,
+   "local_frame": 7,
+   "beat": "B15",
+   "beat_local": 5.916,
+   "anchor": "B15 'I'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'I got it!' as he slides in and grabs the battery under the couch (no lip-sync)",
+   "sound": "(voice) BRODY diving under the couch, pan -0.2, dry and close, read flat: no comic sound"
   },
   {
    "id": "pop-up",
-   "t": 52.7667,
-   "frame": 1583,
+   "t": 60.0667,
+   "frame": 1802,
    "segment": "S18",
-   "local": 1.4,
-   "local_frame": 42,
+   "local": 1.0,
+   "local_frame": 30,
    "beat": "B15",
-   "beat_local": 6.1867,
-   "anchor": "B15 +6.20 s",
+   "beat_local": 6.6667,
+   "anchor": "B15 +6.65 s",
    "edit_only": false,
    "picture": "he pops up beside his own open bedroom door, the battery in his hand (the lens now from the coffee table)",
    "sound": "(none)"
   },
   {
    "id": "toss",
-   "t": 53.1333,
-   "frame": 1594,
+   "t": 60.503,
+   "frame": 1815,
    "segment": "S18",
-   "local": 1.7666,
-   "local_frame": 53,
+   "local": 1.4363,
+   "local_frame": 43,
    "beat": "B15",
-   "beat_local": 6.5533,
-   "anchor": "B15 +6.55 s",
+   "beat_local": 7.103,
+   "anchor": "B15 'Catch!'",
    "edit_only": false,
-   "picture": "he tosses the battery to Milo, off frame (toss 6.55-7.15; S18-end at 6.9)",
-   "sound": "(none)"
+   "picture": "he tosses the battery to Milo, off frame: the wind-up from ~7.05 s, the release on 'Catch!', the follow-through to the cut (toss 7.05-7.60; S18-end at 7.3667)",
+   "sound": "(voice) BRODY up beside his door, flat (no whoosh)"
   },
   {
    "id": "catch",
-   "t": 53.7667,
-   "frame": 1613,
+   "t": 61.1667,
+   "frame": 1835,
    "segment": "S16b",
-   "local": 0.2,
-   "local_frame": 6,
+   "local": 0.0667,
+   "local_frame": 2,
    "beat": "B15",
-   "beat_local": 7.1867,
-   "anchor": "B15 +7.20 s",
+   "beat_local": 7.7667,
+   "anchor": "B15 +7.75 s",
    "edit_only": false,
-   "picture": "S16 again: Milo catches it",
-   "sound": "the catch (the battery smacks into his palm)"
+   "picture": "S16 again (the cut at 7.70 s, 0.13 s after 'Catch!'): Milo catches it (local frame 2)",
+   "sound": "the catch (the battery smacks into his palm)",
+   "plan": "beats.json B15 plan: catch about 7.75, jam about 8.00-8.50 (v2: 7.20 / 7.55-7.95 / home 7.95)"
   },
   {
    "id": "battery-jam",
-   "t": 54.1333,
-   "frame": 1624,
+   "t": 61.4,
+   "frame": 1842,
    "segment": "S16b",
-   "local": 0.5666,
-   "local_frame": 17,
+   "local": 0.3,
+   "local_frame": 9,
    "beat": "B15",
-   "beat_local": 7.5533,
-   "anchor": "B15 +7.55 s",
+   "beat_local": 8.0,
+   "anchor": "B15 +8.00 s",
    "edit_only": false,
-   "picture": "he jams it into the slot (jam 7.55-7.95)",
+   "picture": "he jams it into the slot (jam 8.00-8.50)",
    "sound": "(none)"
   },
   {
    "id": "battery-home",
-   "t": 54.5333,
-   "frame": 1636,
+   "t": 61.9,
+   "frame": 1857,
    "segment": "S16b",
-   "local": 0.9666,
-   "local_frame": 29,
+   "local": 0.8,
+   "local_frame": 24,
    "beat": "B15",
-   "beat_local": 7.9533,
-   "anchor": "B15 +7.95 s",
+   "beat_local": 8.5,
+   "anchor": "B15 +8.50 s",
    "edit_only": false,
-   "picture": "the battery door snaps shut: loaded (S16-end at 7.9)",
+   "picture": "the battery door snaps shut: loaded (S16-end 2 frames before)",
    "sound": "the battery clicking home"
   },
   {
    "id": "strip-slide",
-   "t": 54.8333,
-   "frame": 1645,
+   "t": 62.3667,
+   "frame": 1871,
    "segment": "S05c",
-   "local": 0.0666,
+   "local": 0.0667,
    "local_frame": 2,
    "beat": "B15",
-   "beat_local": 8.2533,
-   "anchor": "B15 +8.25 s",
+   "beat_local": 8.9667,
+   "anchor": "B15 +8.95 s",
    "edit_only": false,
-   "picture": "S05 at sunset, fix 3: the last orange strip of sun slides off its fingertips (slide 8.25-9.15, linear); sunlit gray fingers with separate joints, the strip a band of warm light across them and the casing (no emissive glow); the fingers never move (frozen pose)",
-   "sound": "(none)"
+   "picture": "S05 at sunset (S05c, the cut at 8.90 s), fix 3: the last orange strip of sun slides off its fingertips (slide 8.95-9.95, linear; S05-b15 at +8 frames); sunlit gray fingers with separate joints, the strip a band of warm light across them and the casing (no emissive glow); the fingers never move (frozen pose)",
+   "sound": "(none)",
+   "plan": "beats.json B15 plan: 'the last strip of orange sun slides off its fingertips (about 8.95-9.95)'; v2 8.25-9.15; 'Too late.' (9.17-9.83) lies over the slide"
+  },
+  {
+   "id": "too-late",
+   "t": 62.568,
+   "frame": 1877,
+   "segment": "S05c",
+   "local": 0.268,
+   "local_frame": 8,
+   "beat": "B15",
+   "beat_local": 9.168,
+   "anchor": "B15 'Too'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'Too late.' while the strip slides off its fingertips",
+   "sound": "(voice) NARRATOR"
   },
   {
    "id": "strip-off",
-   "t": 55.7333,
-   "frame": 1672,
+   "t": 63.3667,
+   "frame": 1901,
    "segment": "S05c",
-   "local": 0.9666,
-   "local_frame": 29,
+   "local": 1.0667,
+   "local_frame": 32,
    "beat": "B15",
-   "beat_local": 9.1533,
-   "anchor": "B15 +9.15 s",
+   "beat_local": 9.9667,
+   "anchor": "B15 +9.95 s",
    "edit_only": false,
-   "picture": "the strip has left the fingertips (they are in the dusk shadow on S05c's last frames)",
+   "picture": "the strip has left the fingertips (they are in the dusk shadow on S05c's last 3 frames)",
    "sound": "(none)"
   },
   {
    "id": "black",
-   "t": 55.7667,
-   "frame": 1673,
+   "t": 63.4667,
+   "frame": 1904,
    "segment": "BLACK",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B15",
-   "beat_local": 9.1867,
+   "beat_local": 10.0667,
    "anchor": "BLACK frame 0",
    "edit_only": true,
    "picture": "(edit only) ONE cut to true black for 1.0 s (30 frames, no flicker). It changes doors here, unseen. The red sound caption 'CREEEAK.' on the right side",
@@ -4187,13 +5161,13 @@
   },
   {
    "id": "click-beam",
-   "t": 56.7667,
-   "frame": 1703,
+   "t": 64.4667,
+   "frame": 1934,
    "segment": "S08b",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B16",
-   "beat_local": -0.0133,
+   "beat_local": 0.0167,
    "anchor": "S08b frame 0",
    "edit_only": false,
    "picture": "CLICK on frame 1: the beam snaps on and lands on Milo's bedroom doorway, seen from the room (S08's reveal framing): EMPTY, the open door and the dark room beyond (S08-b16). The monster is in Brody's doorway now (guestAtBrodyDoor), off this lens",
@@ -4201,13 +5175,13 @@
   },
   {
    "id": "clock-559",
-   "t": 56.7667,
-   "frame": 1703,
+   "t": 64.4667,
+   "frame": 1934,
    "segment": "S08b",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B16",
-   "beat_local": -0.0133,
+   "beat_local": 0.0167,
    "anchor": "B16 +0.00 s",
    "edit_only": true,
    "picture": "(edit only) the corner clock flips '5:58 PM' -> '5:59 PM' on the click",
@@ -4215,10 +5189,10 @@
   },
   {
    "id": "drift",
-   "t": 59.447,
-   "frame": 1783,
+   "t": 67.117,
+   "frame": 2014,
    "segment": "S08b",
-   "local": 2.6803,
+   "local": 2.6503,
    "local_frame": 80,
    "beat": "B16",
    "beat_local": 2.667,
@@ -4230,39 +5204,82 @@
   },
   {
    "id": "scare-peak",
-   "t": 60.6,
-   "frame": 1818,
+   "t": 68.2667,
+   "frame": 2048,
    "segment": "S19a",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B17",
-   "beat_local": 0.0,
+   "beat_local": -0.0033,
    "anchor": "S19a frame 0",
    "edit_only": false,
-   "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~60 px at 1080 wide); nothing moves (it is lit); 0.95 s hold before the line. (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
+   "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.99 s hold before the line; 'He didn't say a word. It found him anyway.' over the wide (as v2). (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
    "sound": "the scare peak on this frame: a hard brass CLACK with sub-bass, the loudest sound in the episode; then silence under the lines"
   },
   {
    "id": "close-cut",
-   "t": 64.4667,
-   "frame": 1934,
+   "t": 72.1333,
+   "frame": 2164,
    "segment": "S19b",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B17",
-   "beat_local": 3.8667,
+   "beat_local": 3.8633,
    "anchor": "S19b frame 0",
    "edit_only": false,
-   "picture": "fix 6: the cut in the gap before 'If' to S19's second appearance, a tighter 3D lens (not a crop) on its fingers and the top edge of Brody's shadow on the wall, the gap between them readable; the same frozen pose and light as S19 wide; nothing moves; held to B17's end",
-   "sound": "(none: silence, then 'If he turns, his shadow hits its hand.')"
+   "picture": "fix 6, v3: the cut in the gap before 'Light' (v2: before 'If') to S19's second appearance, a tighter 3D lens (not a crop) on its fingers and the top edge of Brody's shadow on the wall, the gap between them readable; the same frozen pose and light as S19 wide; nothing moves; held to B17's end (5.13 s, three lines)",
+   "sound": "(none: silence, then 'Light holds it.')",
+   "plan": "v2's fix 6 cut was an extra cut not in beats.json (the gap before 'If'); v3's beats.json lists it ('at': 'Light', from the gap before 'Light'): the cut sits at the gap's midpoint (frame 2164, 72.133 s), not on 'Light' (timing.json stamps 72.329, the word onset)"
+  },
+  {
+   "id": "light-holds",
+   "t": 72.329,
+   "frame": 2170,
+   "segment": "S19b",
+   "local": 0.1957,
+   "local_frame": 6,
+   "beat": "B17",
+   "beat_local": 4.059,
+   "anchor": "B17 'Light'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'Light holds it.' over its lit fingers (nothing moves: it is lit; S19-close re-rendered on this frame)",
+   "sound": "(voice)"
+  },
+  {
+   "id": "shadows-dont",
+   "t": 73.63,
+   "frame": 2209,
+   "segment": "S19b",
+   "local": 1.4967,
+   "local_frame": 45,
+   "beat": "B17",
+   "beat_local": 5.36,
+   "anchor": "B17 'Shadows'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'Shadows don't.' over the edge of Brody's shadow a hair under them; nothing moves",
+   "sound": "(voice)"
+  },
+  {
+   "id": "if-turns",
+   "t": 74.918,
+   "frame": 2248,
+   "segment": "S19b",
+   "local": 2.7847,
+   "local_frame": 84,
+   "beat": "B17",
+   "beat_local": 6.648,
+   "anchor": "B17 'If'",
+   "edit_only": false,
+   "picture": "'If he turns, his shadow hits its hand.' (the locked line) over the same close; nothing moves",
+   "sound": "(voice)"
   },
   {
    "id": "out-loud",
-   "t": 67.22,
-   "frame": 2017,
+   "t": 77.48,
+   "frame": 2324,
    "segment": "S20",
-   "local": 0.22,
-   "local_frame": 7,
+   "local": 0.2133,
+   "local_frame": 6,
    "beat": "B18",
    "beat_local": 0.22,
    "anchor": "B18 'Brody.'",
@@ -4271,54 +5288,96 @@
    "sound": "(voice) MILO out loud, the narrator's exact render, placed behind the flashlight off frame left (pan -0.3), dry, over silence"
   },
   {
-   "id": "turn-start",
-   "t": 68.186,
-   "frame": 2046,
+   "id": "cut-dont",
+   "t": 78.446,
+   "frame": 2353,
    "segment": "S19c",
-   "local": 0.0193,
-   "local_frame": 1,
+   "local": 0.0127,
+   "local_frame": 0,
    "beat": "B18",
    "beat_local": 1.186,
    "anchor": "B18 \"Don't\"",
    "edit_only": false,
-   "picture": "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap ~51 px -> ~35 px (S19-b18 at B18 1.9) -> ~20 px at the freeze (1080 wide; fix phase restage: was ~60 -> ~48 -> ~28), never 0, never on them",
-   "sound": "(voice)",
-   "plan": "frames.json and ep03-set.js B18 'cut' said 1.19 s (frame 2046, 14 ms inside 'Don't' 68.186): now 1.1667 (frame 2045, 68.167 s). ep03-set.js turn [1.25, 2.58] starts 2 frames after the word and runs to the freeze frame: here it starts on 'Don't' and is done by S19c f37 (5 still frames for a sharp freeze)"
+   "picture": "the cut on 'Don't' (the frame boundary 13 ms before the onset) to S19 wide (S19c): Brody front-on in the beam, back to the pale wall, hands over his mouth, STILL through 'Don't turn around.' and his own 'Why?' (breath only); behind him it, frozen; his shadow's top edge ~51 px under its fingertips (1080 wide)",
+   "sound": "(voice) MILO, off frame left"
+  },
+  {
+   "id": "tag-off",
+   "t": 79.86,
+   "frame": 2396,
+   "segment": "S19c",
+   "local": 1.4267,
+   "local_frame": 43,
+   "beat": "B18",
+   "beat_local": 2.6,
+   "anchor": "B18 'Why?'",
+   "edit_only": true,
+   "picture": "(edit only) the '(OUT LOUD)' tag goes off for Brody's lines (his captions green, no tag)",
+   "sound": "(none)"
+  },
+  {
+   "id": "why",
+   "t": 79.86,
+   "frame": 2396,
+   "segment": "S19c",
+   "local": 1.4267,
+   "local_frame": 43,
+   "beat": "B18",
+   "beat_local": 2.6,
+   "anchor": "B18 'Why?'",
+   "edit_only": false,
+   "picture": "NEW (v3): 'Why?': he doesn't move (no lip-sync)",
+   "sound": "(voice) BRODY front-on in the beam, his back to his own doorway, pan -0.2, dry, read flat, over silence"
+  },
+  {
+   "id": "turn-start",
+   "t": 80.97,
+   "frame": 2429,
+   "segment": "S19c",
+   "local": 2.5367,
+   "local_frame": 76,
+   "beat": "B18",
+   "beat_local": 3.71,
+   "anchor": "B18 'behind'",
+   "edit_only": false,
+   "picture": "on 'behind' (v3; v2: on 'Don't') Brody's head AND shoulders begin the quarter turn toward his door (fix 5: the waist twist to headTurn 0.42, feet planted, EASE.inOut, 20 frames); his shadow's edge visibly creeps toward its fingers: the gap ~51 px -> ~35 px (S19-b18, the last frame of 'behind') -> >= 20 px at the freeze (1080 wide), never under 20 px, never on them",
+   "sound": "(voice) BRODY",
+   "plan": "v2 started the turn on 'Don't' (S19c f0-f37, 5 still frames). v3 (beats.json B18): Brody stays still through 'Don't turn around.' and 'Why?' and the turn starts on 'behind' (f2429, S19c local 76); the freeze is fixed by the CTA at f2453, so the turn has 20 frames (0.67 s, v2: 37) + 4 still frames for a sharp freeze. ep03-set.js turn [1.25, 2.58] is v2's"
   },
   {
    "id": "turned",
-   "t": 69.4,
-   "frame": 2082,
+   "t": 81.6333,
+   "frame": 2449,
    "segment": "S19c",
-   "local": 1.2333,
-   "local_frame": 37,
+   "local": 3.2,
+   "local_frame": 96,
    "beat": "B18",
-   "beat_local": 2.4,
-   "anchor": "S19c frame 37",
+   "beat_local": 4.3733,
+   "anchor": "S19c frame 96",
    "edit_only": false,
-   "picture": "the turn is done: Brody holds DEAD STILL f37-f41, so the clip's last frame (the freeze frame, S19-end) is sharp, with no motion blur",
-   "sound": "(none: the line's tail)"
+   "picture": "the turn is done: Brody holds DEAD STILL f96-f99, so the clip's last frame (the freeze frame, S19-end) is sharp, with no motion blur",
+   "sound": "(none: 'me?' ended at local f91)"
   },
   {
    "id": "freeze",
-   "t": 69.5667,
-   "frame": 2087,
+   "t": 81.7667,
+   "frame": 2453,
    "segment": "FREEZE",
    "local": 0.0,
    "local_frame": 0,
    "beat": "B19",
-   "beat_local": -0.0133,
+   "beat_local": -0.0033,
    "anchor": "FREEZE frame 0",
    "edit_only": true,
-   "picture": "(edit only) FREEZE on the S19c clip's last frame for the rest of the video: a red flash, then the held frame; a red marker circle around its fingers taking in the edge of Brody's shadow (placed on the rendered frame in step 5); the end card '1K LIKES = PART 4' pops and stays; the spoken captions, top label and tally go off (C5; the clock '5:59 PM' stays); the end-card zone y 715-1275 keeps clear of the key action",
+   "picture": "(edit only) FREEZE on the S19c clip's last frame for the rest of the video (0.29 s after 'me?'): a red flash, then the held frame; a red marker circle around its fingers taking in the edge of Brody's shadow (placed on the rendered frame in step 5); the end card '1K LIKES = PART 4' pops and stays; the spoken captions, top label and tally go off (C5; the clock '5:59 PM' stays); the end-card zone y 715-1275 keeps clear of the key action",
    "sound": "the 0.5 s freeze stinger (a dry hit with a short tail) on this frame, then the CTA over silence"
   },
   {
    "id": "cta",
-   "t": 70.112,
-   "frame": 2103,
+   "t": 82.302,
+   "frame": 2469,
    "segment": "FREEZE",
-   "local": 0.5453,
+   "local": 0.5353,
    "local_frame": 16,
    "beat": "B19",
    "beat_local": 0.532,
@@ -4329,34 +5388,39 @@
   },
   {
    "id": "loop",
-   "t": 74.082,
-   "frame": 2222,
+   "t": 86.272,
+   "frame": 2588,
    "segment": "FREEZE",
-   "local": 4.5153,
+   "local": 4.5053,
    "local_frame": 135,
    "beat": "B19",
    "beat_local": 4.502,
    "anchor": "B19 'door.' end",
    "edit_only": true,
-   "picture": "(edit only) the freeze holds to the last frame (f2234)",
+   "picture": "(edit only) the freeze holds to the last frame (f2600)",
    "sound": "'his door.' ends; on the loop it hands over to B01's latch click on frame 0"
   }
  ],
  "disagreements": [
-  "Cut frames: frames.json beat_sheet (and ep03-set.js 'cut' fields) put the B05, B11, B13 and B18 cuts at 1.84, 0.52, 1.79 and 1.19 s; each rounds to a frame 3-14 ms INSIDE the word ('The', 'Pitch', 'It', 'Don't'). The cuts sit on the last frame boundary at or before the onset: 1.82, 0.49, 1.7633, 1.1667 s (frames.json and beat-sheet.jpg updated; ep03-set.js still holds the old 'cut' values, which nothing reads for timing). timing.json's cut list gives the exact onsets (12.219 s etc.), which are not frame boundaries.",
-  "Fix 6 adds a cut beats.json does not list: S19a -> S19b (the close) at 64.467 s, in the 0.41 s gap between 'anyway.' (ends 64.244) and 'If' (64.658): 223 ms after, 191 ms before.",
-  "B06: beats.json shots (consecutive) list S06 once; the locked script's cuts (src/data.py, timing.json) make the rip a second S06 segment at 4.80 s, and the S06 module uses one lens for all its frames: two segments here (S06b jam, S06c rip + the B07 dawn), the S06c animator either continues S06b's last frame or gives the rip its own angle.",
+  "Cut frames: frames.json beat_sheet (and ep03-set.js 'cut' fields) put the B05, B11, B13 and B18 cuts at 1.84, 0.52, 1.79 and 1.19 s (v2); each rounded to a frame 3-14 ms INSIDE the word ('The', 'Pitch', 'It', 'Don't'). The cuts sit on the last frame boundary at or before the onset (frames.json updated; ep03-set.js still holds the old 'cut' values, which nothing reads for timing). timing.json's cut list gives the exact onsets (v3: 42.068, 45.857, 51.501, 72.329, 78.446 s), which are not frame boundaries: here 42.0667, 45.8333, 51.5000, 72.1333 (the gap) and 78.4333 s.",
+  "B17 (v3): beats.json now lists the close ('at': 'Light', 'from the gap before Light'); the cut sits at the gap's midpoint, 72.133 s (219 ms after 'anyway.' ends 71.914, 196 ms before 'Light' 72.329), not on the word.",
+  "B14 (v3): data.py/beats.json say 'cut on When to S05 at sunset'; the task's shot plan says 'cut in the gap after' Brody's line. The cut on 'When' (51.500 s) is 416 ms after 'down.' ends: both hold.",
+  "B13 (v3): beats.json says Brody clamps his hands 'on his back' and says 'Then I'll just leave.' 'flat, still on his back'; the approved S13 take (S13-end.png, step 4) has him rolled onto his side toward the lens, knees drawn up. The events keep the approved staging (he lowers his hands where he lies); rolling flat again is the animator's call (more motion in the 0.62 s gap).",
+  "B15 (v3): beats.json's plan has the flashlight click at 1.90 s, S16a's first frame; here it is 2 frames in (1.9667 s) so the flashlight reads first. Its plan also puts 'The flashlight has no batteries.' over the shake (2.25-2.90) while its sfx keeps every effect off the words: the rattle plays low under the line.",
+  "B15 (v3): the plan's dive 5.65-6.55 (v2 4.90-6.20) is quicker; the dive's floor contact is set by ~5.85 s so its thump stays off 'I got it!' (5.916). S17/S18/S16b/S05c stills moved with their moments (S17 4.2333, S17-end 4.8667, S18 6.1667, S18-end 7.3667, S16-end 8.4333, S05-b15 9.2333).",
+  "B18 (v3): Brody says 'Why? What's behind me?' with his hands still over his mouth (S19's approved pose, no lip-sync); nothing in the script lowers them, and lowering them would change the edge of his head's shadow that fix 5 measures. Kept as is; flagged for the creator.",
+  "B18 (v3): v2's turn ran 37 frames from 'Don't'; v3 starts it on 'behind' (f2429) and the CTA fixes the freeze at f2453: the quarter turn gets 20 frames (0.67 s) + 4 still frames, quicker than the approved one. S19-b18.png (v2: S19c frame 22) moves to the last frame of 'behind' and needs re-rendering.",
+  "B18 (v3): S20 -> S19c stays on 'Don't' (beats.json; the approved v2 cut): 'Don't turn around.' plays over what he must not turn to. The alternative, the gap after 'around.' (~79.65 s), would hold the locked-off S20 for 2.4 s and give Brody's shot only 2.1 s.",
+  "B14 (v3): v2's S14 opened 0.6 s before 'Up' (the boys walking to the couch); it now opens on 'Up', so the drop starts on the cut (v2's first ~17 frames are gone) and it holds 2.9 s past the jolt for Brody's two lines.",
   "B12: beats.json sfx puts 'a chair clatter and a body thud on the cut'; the stills (S13 in the air at 0.30, S13-back down at 0.54) and the state (fall 0-0.5) land him at 0.50: the clatter on the cut, the thud at 0.50.",
   "B16: ep03-set.js starts the beam drift at 2.3 s, inside 'doors.' (2.240-2.667); the script has it in the 1.15 s of silence after 'doors': the drift starts at the word's end.",
-  "B18: ep03-set.js turn [1.25, 2.58] starts 2 frames after 'Don't' and ends on the freeze frame; the task and fix 5 put the start on 'Don't' and the freeze frame must be sharp: done by S19c f37, held f37-f41.",
+  "B06: beats.json shots (consecutive) list S06 once; the locked script's cuts (src/data.py, timing.json) make the rip a second S06 segment at 4.80 s, and the S06 module uses one lens for all its frames: two segments here (S06b jam, S06c rip + the B07 dawn), the S06c animator either continues S06b's last frame or gives the rip its own angle.",
   "B10: ep03-set.js chairStep 1.60-2.05 starts 0.17 s before 'face' (beats.json: 'On face he steps up'): kept as the anticipation; the weight lands on the word.",
   "B15: S15.png at t 0.05 shows the palm flat on the switch plate, ep03-set.js flips the toggle at 0.60: two sync events (the slap, then the dead click).",
   "B04/B06 creep: ep03-set.js ramps creep linearly per beat (B04 0 -> 0.15, B05 0.15 -> 0.2, B06 0.2 -> 1.0); the one smooth path of ep03-guest-pose.js gives S05-end k 0.147 (0.150 in the still: tips 0.029 off, 8 px), S07 0.205 (0.200: 0.044, 12 px), S07-end 0.215 (0.206: 0.079, 15 px), S05-b06 0.294 (0.515: tips 2.18 off; fix 2 re-frames that shot anyway).",
   "S11-S18 stills were staged with S11-S20-lib.js frozenMiloGuest: its left hand sits up to 0.27 off the approved S08 reveal pose (fingertips; 0.40 at a sleeve corner; head, peephole and feet identical). The S08 reveal wins: S11/S11-end shift ~70 px on screen, S13/S13-end ~49 px, S15 ~93 px; S16-S18 do not see the hand (0 px).",
   "B04 camera (beats.json): 'close on its fingers, Brody's grin soft at frame right'; the approved S05.png lens does not show Brody (fix 2 asks for the grin in frame in S05b, B06, only).",
-  "S18.js header says S18.png is at t 5.05; its TAGS and frames.json say 5.6.",
   "B01 action says \"'Milo?' at 0.95 s\"; the measured onset is 0.967 s (S02-end's 'what' says 0.97).",
-  "The runtime is 74.48 s = 2234.4 frames: the episode is 2235 frames (74.500 s); the freeze absorbs the extra 0.02 s and the mix is padded with 20 ms of silence.",
-  "S10.png 'also' B13 1.79 (the old cut): updated to 1.7633, the S10b cut."
+  "The runtime is 86.67 s = 2600.1 frames: the episode is 2601 frames (86.700 s); the freeze absorbs the extra 0.03 s and the mix is padded with 30 ms of silence."
  ]
 }

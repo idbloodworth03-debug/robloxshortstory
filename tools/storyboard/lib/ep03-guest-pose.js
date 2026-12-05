@@ -1,4 +1,4 @@
-// Part 3 ('It Looks Back', story v2), step 4: THE MONSTER'S POSE over the whole episode. The ONE shared source: every
+// Part 3 ('It Looks Back', story v3), step 4: THE MONSTER'S POSE over the whole episode. The ONE shared source: every
 // animated shot poses the monster through this file, nobody poses it by hand. (Local three.js toy-block figures.)
 //
 // USE (in a scene module's update(t, info)):
@@ -18,11 +18,16 @@
 //               on the frozen reach of the approved S08 reveal with zero speed. Seen: S05a (k 0 -> 0.15, S05-end at k
 //               0.15), S07 (k ~0.2), S05b (k 0.235 -> 0.30); the rest (k 0.30 -> 1, f499-f600) is off screen (S06's window
 //               lens never sees Milo's doorway).
-//   f601-f1672  FROZEN: the S08 reveal pose, the SAME numbers every frame (B07's light frame to B15's black: S08, S09,
-//               S10, S11, S12 (POV), S13, S15, S16-S18 where seen, S05c). Only the peephole lid moves, twice (BLINKS).
-//   f1673-f1702 B15's black (edit-made): not on screen. It changes doors here (and only here).
-//   f1703-f2234 FROZEN in Brody's doorway: the S19 pose (unseen in B16's beam on Milo's empty doorway, seen from B17's
-//               first frame, f1818, to the freeze).
+//   f601-f1903  FROZEN: the S08 reveal pose, the SAME numbers every frame (B07's light frame to B15's black: S08, S09,
+//               S10, S11, S12 (POV), S13, S10b, S05d (v3: the B14 sunset), S15, S16-S18 where seen, S05c). Only the
+//               peephole lid moves, twice (BLINKS: f1038 in S12, f1286 in S10b on 'anywhere').
+//   f1904-f1933 B15's black (edit-made): not on screen. It changes doors here (and only here).
+//   f1934-f2600 FROZEN in Brody's doorway: the S19 pose (unseen in B16's beam on Milo's empty doorway, seen from B17's
+//               first frame, f2048, to the freeze).
+// STORY v3 (creator-approved, the second half re-timed to 86.67 s): only the frame table moved (black, Brody's door, the
+// 'anywhere' blink, EPISODE_FRAMES); every pose of f0-f1072 (B01-B12, the finished clips, incl. the S12 blink f1038-f1043)
+// is unchanged (the v3 self-test compares every frame and sub-frame with the v2 module). v2's table: black [1673, 1703],
+// brody 1703, blinks [1038, 1240], 2235 frames.
 // Arms, torso, head and feet never move otherwise: in Milo's doorway only the LEFT arm (curl + creep) changes between
 // f0 and f600; the feet stay on the threshold (doorwayPose). It never touches anyone: the frozen reach keeps the gap
 // reachWithGap solved (55 px in REF's profile check and in S08's lens, >= 0.1 in 3D).
@@ -45,7 +50,7 @@ import { EASE, remap } from './anim-g4.js';
 
 // ------------------------------------------------------------------------------------------------ the frame table
 export const FPS = 30;
-export const EPISODE_FRAMES = 2235;
+export const EPISODE_FRAMES = 2601;   // ceil(86.67 * 30), story v3 (v2: 2235)
 /** The episode frame of an episode time (round half up; motion-blur sub-frames stay on their frame). */
 export const frameOf = (epT) => Math.floor(epT * FPS + 0.5 + 1e-6);
 /** Episode time of a segment-local time: frame0 from edit/timeline.json. */
@@ -54,9 +59,9 @@ export const FRAMES = {
   curl: [18, 27],            // B01 0.60-0.90 s: the curl 0 -> 1
   creep: [229, 600.5],       // B04's first frame -> half a frame before B07's light frame
   frozen: 601,               // B07's first frame (20.0333 s): the light lands, the S08 pose from here
-  black: [1673, 1703],       // B15 9.20-10.20 s: the edit's black (it changes doors)
-  brody: 1703,               // B16's first frame: Brody's doorway from here
-  blinks: [1038, 1240],      // the onset frames of 'blinks' (B11, 34.600 s) and 'anywhere' (B13, 41.340 s)
+  black: [1904, 1934],       // B15 10.05-11.05 s (63.467-64.467 s): the edit's black (it changes doors)
+  brody: 1934,               // B16's first frame (64.467 s): Brody's doorway from here
+  blinks: [1038, 1286],      // the onset frames of 'blinks' (B11, 34.600 s) and 'anywhere' (B13, 42.850 s)
 };
 /** The lid per frame of a blink (1 = open): 6 frames, closing, shut 2 frames, opening. setOpen(k) shows the 3D lid
  * while k < 0.5 (all 6 frames); S12's 2D POV lid covers (1 - k) of the glass (55% on the first frame = S12-blink). */
@@ -97,7 +102,7 @@ const S19 = { armR: [0.62, -0.3, 0.35], pole: [0, 0, -1], palm: [0, -1, 0], tipF
   curlR: [[0.2, 0.35, 0.45, 0.5], [0.18, 0.33, 0.43, 0.48], [0.22, 0.37, 0.47, 0.52]],
   curlL: [[0.32, 0.42, 0.5, 0.55], [0.3, 0.4, 0.48, 0.52], [0.34, 0.44, 0.52, 0.57]] };
 // The fixed world points the edit and the animators need (measured with makeApartmentP3; the self-test re-measures):
-// the three brass DOOR peepholes (Brody's leaf open 1.62 = BRODY_OPEN / S19's DOOR_OPEN; it is on his door from f1703).
+// the three brass DOOR peepholes (Brody's leaf open 1.62 = BRODY_OPEN / S19's DOOR_OPEN; it is on his door from f1934).
 export const DOOR_PEEPHOLES = { milo: [-7.999, 6.212, -5.453], brody: [8.449, 6.212, 4.846], closet: [5.7, 6.212, -8.45] };
 // The guard: the middle fingertips of the solves when this file was written (world units).
 const SOLVED_TIPS = { gripL: [-4.6043, 5.0125, -4.7438], frozenL: [-6.2138, 5.3801, 4.7924], s19L: [5.8672, 6.6432, 8.9627] };   // s19L: fix phase restage (was [5.8672, 6.6832, 8.5627])
@@ -504,7 +509,7 @@ function curlXf(c) {
 const CACHE = new Map();
 const pose = (door, phase, epT, extra, xf) => Object.freeze({ door, phase, epT, frame: frameOf(epT), lid: blinkAt(epT), ...extra, xf });
 
-/** Milo's doorway, B01 to B15's black (episode frames 0-1672). Returns { door: 'milo', phase, frame, curl, creep, lid,
+/** Milo's doorway, B01 to B15's black (episode frames 0-1903). Returns { door: 'milo', phase, frame, curl, creep, lid,
  * xf }: apply it with applyGuestPose(guest, pose). From f601 the SAME xf object every frame. */
 export function guestAtMiloDoor(epT) {
   const f = frameOf(epT);
@@ -521,7 +526,7 @@ export function guestAtMiloDoor(epT) {
   CACHE.set(key, p);
   return p;
 }
-/** Brody's doorway, B16 on (episode frames 1703-2234): the S19 pose, constant (the same xf object every frame). */
+/** Brody's doorway, B16 on (episode frames 1934-2600): the S19 pose, constant (the same xf object every frame). */
 export function guestAtBrodyDoor(epT) {
   const f = frameOf(epT);
   if (f < FRAMES.brody) throw new Error(`guestAtBrodyDoor: frame ${f} is before B16 (f${FRAMES.brody}); it is in Milo's doorway`);
@@ -572,7 +577,7 @@ function pointsOfXf(g, xf) {
   applyXf(g, keep);
   return out;
 }
-/** The two frozen poses' world points (Milo's doorway f601-f1672, Brody's f1703-f2234) + the door peepholes. */
+/** The two frozen poses' world points (Milo's doorway f601-f1903, Brody's f1934-f2600) + the door peepholes. */
 export function frozenPoints() {
   return { milo: pointsOfXf(solveMilo().guest, solveMilo().xfFrozen), brody: pointsOfXf(solveBrody().guest, solveBrody().xfFrozen), doorPeepholes: DOOR_PEEPHOLES };
 }
