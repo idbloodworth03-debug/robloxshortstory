@@ -376,6 +376,9 @@ def chart(path, beats, manifest, lines_dir, total):
 # muffle. The beats are laid out from the measured clips exactly as data.py scripts them: lead + clip + GAP + clip ...
 # + tail (a beat's own 'gaps', one per pair of sentences, replace GAP where data.py sets them). Selected by
 # MODE = 'fixed_sentences' in <ep>/src/voices.py; a config without MODE runs the fitting mode above, unchanged.
+# Mixed speakers in one beat (Part 3 v3 on): a beat may carry 'speakers', one speaker per sentence (beats.json); each
+# sentence is then rendered, named (<beat>_<its speaker>_s<n>.wav), placed (its speaker's PAN_SPEAKER) and listed as
+# its own speaker. A beat without 'speakers' is all its 'voice', exactly as before.
 # --place-only re-places the finished clips without rendering anything: each clip file stays as it is, and its
 # samples are moved, exactly as they sit in the current audio/voice-track.wav, from its current place (the current
 # manifest t0) to its new one, so every clip keeps its samples bit for bit (a re-sum of the 24-bit files would round
@@ -515,11 +518,22 @@ def fixed_clip(L, cfg, speaker, text, key, pan=0.0):
     return y48.astype(np.float32), info
 
 
-def clip_pan(cfg, b):
-    """Where a beat's voice sits in the voice track: a copy by where it comes from (PAN_BY_SOURCE), else its speaker."""
-    if b['voice'] in cfg.COPIES:
+def clip_pan(cfg, b, speaker=None):
+    """Where a beat's voice sits in the voice track: a copy by where it comes from (PAN_BY_SOURCE), else its speaker.
+    `speaker` = one sentence's own speaker in a mixed beat (speakers_of); None = the beat's voice, as before."""
+    spk = speaker or b['voice']
+    if spk in cfg.COPIES:
         return next(p for key, p in cfg.PAN_BY_SOURCE if key in (b.get('source') or ''))
-    return cfg.PAN_SPEAKER.get(b['voice'], 0.0)
+    return cfg.PAN_SPEAKER.get(spk, 0.0)
+
+
+def speakers_of(b):
+    """Each sentence's speaker: the beat's own 'speakers' (one per sentence; a beat with mixed speakers), else its
+    voice for every sentence (every beat before Part 3 v3)."""
+    n = len(b['sentences']) if b['voice'] else 0
+    s = list(b.get('speakers') or [b['voice']] * n)
+    assert len(s) == n, (b['id'], 'one speaker per sentence', s)
+    return s
 
 
 def update_data_py(path, durs, clips):
@@ -542,7 +556,7 @@ def update_data_py(path, durs, clips):
     path.write_text(src[:a] + head + ''.join(out) + src[b:])
 
 
-def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None):
+def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None, story='story v2'):
     """A readable picture of the voice track: the approved beats, the measured beats (with how far each start moved),
     each sentence clip as a labelled box, and every clip's loudness envelope, in the speakers' caption colours."""
     from PIL import Image, ImageDraw, ImageFont
@@ -558,7 +572,7 @@ def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None):
     short = {'NARRATOR': 'N', 'BRODY': 'BR', 'GUEST-MILO': 'G-M', 'GUEST-BRODY': 'G-B', 'MILO': 'MO'}
     # MILO = Milo out loud in the scene (Part 3 on): the narrator's exact render, placed where he stands
     d.text((pad, 16), f'Voice track: {total:.2f} s, {len(manifest)} sentence clips in {len(beats)} beats', font=F28, fill=ink)
-    d.text((pad, 54), 'Row 1: approved beats (story v2, pre-measured). Row 2: beats as measured from the clips '
+    d.text((pad, 54), f'Row 1: approved beats ({story}, pre-measured). Row 2: beats as measured from the clips '
                       '(yellow: start moved). Row 3: each sentence clip. Below: each clip\'s loudness (20 ms RMS).',
            font=F18, fill=ink2)
     for s in range(0, int(total) + 1):  # time grid
@@ -691,9 +705,9 @@ def main_fixed(ep, cfg, a):
             continue
         sents = split_sentences(b['narration'])
         assert sents == b['sentences'], (b['id'], sents)
-        for k, s in enumerate(sents, 1):
+        for k, (s, spk) in enumerate(zip(sents, speakers_of(b)), 1):
             key = f"{b['id']}_s{k}"
-            y48, info = fixed_clip(L, cfg, b['voice'], s, key, clip_pan(cfg, b))
+            y48, info = fixed_clip(L, cfg, spk, s, key, clip_pan(cfg, b, spk))
             ok, heard = (True, '') if a.no_asr else heard_every_word(L, y48, s, SR48)
             clips[key] = {'y': y48, 'info': info, 'heard': heard, 'heard_ok': ok, 'text': s}
     for bid, (src, ks) in ({} if place_only else cfg.REUSE).items():  # 2. a beat that IS another beat's take
@@ -731,11 +745,12 @@ def main_fixed(ep, cfg, a):
     for b in beats:
         s_t = b['start'] + b['lead']
         b['placed'] = []
+        spks = speakers_of(b)
         for k in range(1, len(b['sentences']) + 1):
             c = clips[f"{b['id']}_s{k}"]
             y = c['y']
-            spk = b['voice']
-            pan = clip_pan(cfg, b)
+            spk = spks[k - 1]
+            pan = clip_pan(cfg, b, spk)
             fname = f"{b['id']}_{spk}_s{k}.wav"
             i0 = int(round(s_t * SR48))
             if place_only:  # the clip's own samples from the current voice track, moved to its new place
@@ -831,6 +846,7 @@ def main_fixed(ep, cfg, a):
         pl = b['placed']
         tb[b['id']] = {
             'dur': round(b['end'] - b['start'], 2), 'start': b['start'], 'end': b['end'], 'speaker': b['voice'],
+            **({'speakers': speakers_of(b)} if b.get('speakers') else {}),
             'lead': b['lead'], 'tail': b['tail'], 'hold': b['hold'], 'gap': GAP, 'gaps': b['gaps'],
             'clip': round(sum(b['clip_lens']), 3), 'clip_lens': [round(x, 4) for x in b['clip_lens']],
             'first_word_t': round(pl[0]['t0'], 3) if pl else b['start'],
@@ -860,13 +876,15 @@ def main_fixed(ep, cfg, a):
                            'voice_track': trk},
               'beats': tb, 'cuts': cuts, 'lines_under_0_1s_before_cut': tight}
     (ep / 'audio' / 'timing.json').write_text(json.dumps(timing, indent=1))
-    chart_fixed(ep / 'audio' / 'voice-timeline.png', beats, manifest, lines_dir, total, approved, cuts)
+    chart_fixed(ep / 'audio' / 'voice-timeline.png', beats, manifest, lines_dir, total, approved, cuts,
+                getattr(cfg, 'CHART_STORY', 'story v2'))
     if a.update_data:
         update_data_py(ep / 'src' / 'data.py', [tb[b['id']]['dur'] for b in beats], [b['clips_cs'] for b in beats])
     # 8. report
     for b in beats:
         x = tb[b['id']]
-        report.append(f"{b['id']} {str(b['voice'] or '(wordless)'):11s} approved {x['approved_dur']:.2f} measured {x['dur']:.2f} "
+        who = '+'.join(dict.fromkeys(speakers_of(b))) if b.get('speakers') else str(b['voice'] or '(wordless)')
+        report.append(f"{b['id']} {who:11s} approved {x['approved_dur']:.2f} measured {x['dur']:.2f} "
                       f"start {x['start']:6.2f} (moved {x['moved_start']:+.2f}, length {x['moved_dur']:+.2f})  clips "
                       + ' + '.join(f'{c:.3f}' for c in b['clip_lens']))
     print('\n'.join(report))

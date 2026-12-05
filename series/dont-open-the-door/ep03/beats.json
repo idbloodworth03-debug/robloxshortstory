@@ -2,16 +2,17 @@
   "series": "Don't Open The Door",
   "episode": 3,
   "title": "It Looks Back",
-  "story_version": 2,
+  "story_version": 3,
   "like_goal": 1000,
   "target_wps": 2.7,
   "target_wps_range": [
     2.5,
     2.9
   ],
-  "status": "story v2 approved (with the creator's two line changes); times measured from the rendered voice lines",
+  "status": "story v3 approved (\"Approved\"; B01-B12 as v2); times measured from the rendered voice lines",
+  "runtime_note": "the creator approved about 86 s for this episode (story v3), over the ~75 s house guide",
   "gap_between_sentences": 0.4,
-  "runtime": 74.48,
+  "runtime": 86.67,
   "voices": {
     "NARRATOR": {
       "kokoro": "am_adam",
@@ -65,6 +66,12 @@
         "Milo"
       ],
       "voice": "BRODY",
+      "speakers": [
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "at Milo's bedroom door, frame left (his shoulder in S02)"
+      },
       "sync_voice": null,
       "part": "HOOK",
       "whisper": false,
@@ -81,6 +88,9 @@
         "start": 0.0,
         "end": 1.94,
         "speaker": "BRODY",
+        "speakers": [
+          "BRODY"
+        ],
         "lead": 0.95,
         "tail": 0.5,
         "hold": 0.0,
@@ -161,6 +171,11 @@
         "voice"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "HOOK 2",
       "whisper": false,
@@ -177,6 +192,10 @@
         "start": 1.94,
         "end": 5.27,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
         "lead": 0.1,
         "tail": 0.45,
         "hold": 0.0,
@@ -268,6 +287,13 @@
         "tall"
       ],
       "voice": "BRODY",
+      "speakers": [
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "under the doorway, frame left of S02"
+      },
       "sync_voice": null,
       "part": "FRIEND",
       "whisper": false,
@@ -284,6 +310,10 @@
         "start": 5.27,
         "end": 7.64,
         "speaker": "BRODY",
+        "speakers": [
+          "BRODY",
+          "BRODY"
+        ],
         "lead": 0.2,
         "tail": 0.6,
         "hold": 0.0,
@@ -375,6 +405,10 @@
         "door"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "RULE OF THE TAKE",
       "whisper": false,
@@ -391,6 +425,9 @@
         "start": 7.64,
         "end": 10.38,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR"
+        ],
         "lead": 0.1,
         "tail": 0.9,
         "hold": 0.9,
@@ -472,6 +509,11 @@
         "shut"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "THE PLAN",
       "whisper": false,
@@ -488,6 +530,10 @@
         "start": 10.38,
         "end": 13.53,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
         "lead": 0.1,
         "tail": 0.3,
         "hold": 0.0,
@@ -594,6 +640,8 @@
       "onscreen_text": "Sound caption 'RRRIP.' (red) on the rip. Captions: Sound caption RRRIP. (red) on the rip only",
       "emphasis": [],
       "voice": null,
+      "speakers": [],
+      "sources": {},
       "sync_voice": null,
       "part": "ACTION 1",
       "whisper": false,
@@ -670,6 +718,10 @@
         "light"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "TURN: THE REVEAL",
       "whisper": false,
@@ -686,6 +738,9 @@
         "start": 20.03,
         "end": 23.17,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR"
+        ],
         "lead": 1.3,
         "tail": 0.6,
         "hold": 0.9,
@@ -765,6 +820,13 @@
         "small"
       ],
       "voice": "BRODY",
+      "speakers": [
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "a step out from under its arm, frame left of S09"
+      },
       "sync_voice": null,
       "part": "FRIEND",
       "whisper": false,
@@ -781,6 +843,10 @@
         "start": 23.17,
         "end": 26.21,
         "speaker": "BRODY",
+        "speakers": [
+          "BRODY",
+          "BRODY"
+        ],
         "lead": 0.5,
         "tail": 0.6,
         "hold": 0.0,
@@ -872,6 +938,10 @@
         "peephole"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "RULE",
       "whisper": false,
@@ -888,6 +958,9 @@
         "start": 26.21,
         "end": 28.92,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR"
+        ],
         "lead": 0.3,
         "tail": 0.5,
         "hold": 0.0,
@@ -962,6 +1035,13 @@
         "face"
       ],
       "voice": "BRODY",
+      "speakers": [
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "beside it with a kitchen chair, frame left of S11"
+      },
       "sync_voice": null,
       "part": "FRIEND + PLAN",
       "whisper": false,
@@ -978,6 +1058,10 @@
         "start": 28.92,
         "end": 32.01,
         "speaker": "BRODY",
+        "speakers": [
+          "BRODY",
+          "BRODY"
+        ],
         "lead": 0.1,
         "tail": 0.9,
         "hold": 0.0,
@@ -1075,6 +1159,11 @@
         "blinks"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "TEST: THE LOOK",
       "whisper": false,
@@ -1091,6 +1180,10 @@
         "start": 32.01,
         "end": 35.76,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
         "lead": 0.5,
         "tail": 0.6,
         "hold": 0.0,
@@ -1183,6 +1276,11 @@
         "face"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "RULE BROKEN",
       "whisper": false,
@@ -1199,6 +1297,10 @@
         "start": 35.76,
         "end": 38.77,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
         "lead": 0.1,
         "tail": 0.5,
         "hold": 0.0,
@@ -1270,8 +1372,8 @@
     {
       "id": "B13",
       "start": 38.77,
-      "end": 42.32,
-      "narration": "Silence won't hide him. It can find him anywhere.",
+      "end": 43.83,
+      "narration": "Silence won't hide him. Then I'll just leave. It can find him anywhere.",
       "shots": [
         "S13",
         "S10"
@@ -1289,39 +1391,54 @@
         }
       ],
       "continues": true,
-      "sfx": "VOICE: NARRATOR (am_adam x1.09). A dry brass tick on the blink.",
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentences 1, 3); BRODY (am_puck x1.15, placed on his back on the floor under it (S13), pan -0.2; sentence 2). A dry brass tick on the blink. Brody's line dry and close, read flat: no comic sound.",
       "music": "Low tone.",
-      "onscreen_text": "(none) Captions: SILENCE WON'T / HIDE HIM. / IT CAN FIND HIM / ANYWHERE. (red on 'anywhere')",
+      "onscreen_text": "(none) Captions: SILENCE WON'T / HIDE HIM. (white) / THEN I'LL / JUST LEAVE. (green) / IT CAN FIND HIM / ANYWHERE. (white, red on 'anywhere')",
       "emphasis": [
         "anywhere"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "BRODY",
+        "NARRATOR"
+      ],
+      "sources": {
+        "BRODY": "on his back on the floor under it (S13)"
+      },
       "sync_voice": null,
       "part": "ESCALATION",
       "whisper": false,
       "freeze": false,
-      "emotion": "Brody, on his back, clamps both hands over his mouth (Milo's move from Part 2)",
-      "action": "S13: Brody clamps his hands over his mouth. Cut on 'It' to S10: its peephole in daylight. On 'anywhere' the brass lens blinks once (it can blink while held).",
+      "emotion": "Brody, on his back, clamps both hands over his mouth (Milo's move from Part 2), then lowers them and says, flat, that he'll just leave",
+      "action": "S13 carries on from B12: on 'Silence won't hide him.' Brody, on his back, clamps both hands over his mouth (Milo's move from Part 2). In the 0.6 s after 'him' he lowers his hands from his mouth, then, flat, still on his back: 'Then I'll just leave.' Cut on 'It' to S10: its peephole in daylight. On 'anywhere' the brass lens blinks once (it can blink while held).",
       "location": "The floor, then its face",
       "camera": "S13 carries on; cut on 'It' to S10",
-      "captions": "SILENCE WON'T / HIDE HIM. / IT CAN FIND HIM / ANYWHERE. (red on 'anywhere')",
-      "target_dur": 3.55,
+      "captions": "SILENCE WON'T / HIDE HIM. (white) / THEN I'LL / JUST LEAVE. (green) / IT CAN FIND HIM / ANYWHERE. (white, red on 'anywhere')",
+      "target_dur": 5.06,
       "target_start": 38.82,
       "audio": {
-        "dur": 3.55,
+        "dur": 5.06,
         "start": 38.77,
-        "end": 42.32,
+        "end": 43.83,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "BRODY",
+          "NARRATOR"
+        ],
         "lead": 0.1,
         "tail": 0.45,
         "hold": 0.0,
         "gap": 0.4,
         "gaps": [
+          0.6,
           0.4
         ],
-        "clip": 2.601,
+        "clip": 3.509,
         "clip_lens": [
           1.2674,
+          0.9082,
           1.3334
         ],
         "first_word_t": 38.87,
@@ -1337,162 +1454,265 @@
             "pan": 0.0
           },
           {
-            "file": "B13_NARRATOR_s2.wav",
+            "file": "B13_BRODY_s2.wav",
             "sentence": 2,
+            "text": "Then I'll just leave.",
+            "speaker": "BRODY",
+            "start": 40.74,
+            "end": 41.6482,
+            "pan": -0.2
+          },
+          {
+            "file": "B13_NARRATOR_s3.wav",
+            "sentence": 3,
             "text": "It can find him anywhere.",
             "speaker": "NARRATOR",
-            "start": 40.54,
-            "end": 41.8734,
+            "start": 42.05,
+            "end": 43.3834,
             "pan": 0.0
           }
         ],
-        "approved_dur": 3.55,
+        "approved_dur": 5.06,
         "approved_start": 38.82,
         "moved_start": -0.05,
         "moved_dur": -0.0,
-        "heard_beat": "YES SILENCE WON'T HIDE HIM IT CAN FIND HIM ANYWHERE",
+        "heard_beat": "WELL SILENCE WON'T HIDE HIM THEN I'LL JUST LEAVE IT CAN FIND HIM ANYWHERE",
         "heard_beat_ok": true
       },
       "source": null,
       "hold": 0.0,
       "hold_in": null,
-      "held": 0.0,
+      "held": 0.2,
       "lead": 0.1,
       "tail": 0.45,
       "gaps": [
+        0.6,
         0.4
       ],
       "clips": [
         1.27,
+        0.91,
         1.33
       ],
       "sentences": [
         "Silence won't hide him.",
+        "Then I'll just leave.",
         "It can find him anywhere."
       ],
       "sentence_starts": [
         38.87,
-        40.54
+        40.74,
+        42.05
       ],
-      "words": 9,
-      "wps": 2.54,
+      "words": 13,
+      "wps": 2.57,
       "laugh": false,
       "peak_at": null,
       "light": "daylight"
     },
     {
       "id": "B14",
-      "start": 42.32,
-      "end": 46.58,
-      "narration": "Up all night. We sleep straight to sunset.",
+      "start": 43.83,
+      "end": 53.4,
+      "narration": "All day, the light holds it. Up all night. We sleep straight to sunset. Bro. The sun's going down. When the light goes, it moves.",
       "shots": [
-        "S14"
+        "S10",
+        "S14",
+        "S05"
       ],
       "segments": [
         {
           "at": 0.0,
+          "setup": "S10",
+          "what": "beat start (carries on)"
+        },
+        {
+          "at": "Up",
           "setup": "S14",
-          "what": "beat start"
+          "what": "cut on 'Up' to S14, the time-lapse"
+        },
+        {
+          "at": "When",
+          "setup": "S05",
+          "what": "cut on 'When' to S05 at sunset"
         }
       ],
-      "continues": false,
-      "sfx": "VOICE: NARRATOR (am_adam x1.09). A fast-forward whirr under the time-lapse that stops dead on 'sunset'.",
-      "music": "A thin warm day tone that sours on 'sunset'.",
-      "onscreen_text": "The corner clock spins '6:02 AM' to '5:57 PM', landing on 'sunset'. Captions: UP ALL NIGHT. / WE SLEEP STRAIGHT / TO SUNSET. (yellow on 'night', red on 'sunset')",
+      "continues": true,
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentences 1, 2, 3, 6); BRODY (am_puck x1.15, placed on the couch beside Milo, staring at the window (S14), pan -0.2; sentences 4, 5). Daylight room tone under S10. A fast-forward whirr under the time-lapse from the cut on 'Up' that stops dead on 'sunset'. Brody's line dry and close, read flat: no comic sound. Under S05 a thin evening room tone.",
+      "music": "A thin warm day tone that sours on 'sunset'; a low pulse starts under S05.",
+      "onscreen_text": "The corner clock spins '6:02 AM' to '5:57 PM' from the cut on 'Up', landing on 'sunset'. Captions: ALL DAY, THE LIGHT / HOLDS IT. / UP ALL NIGHT. / WE SLEEP STRAIGHT / TO SUNSET. (white) / BRO. / THE SUN'S GOING DOWN. (green) / WHEN THE LIGHT GOES, / IT MOVES. (white, red on 'moves')",
       "emphasis": [
-        "night",
-        "sunset"
+        "moves"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR",
+        "BRODY",
+        "BRODY",
+        "NARRATOR"
+      ],
+      "sources": {
+        "BRODY": "on the couch beside Milo, staring at the window (S14)"
+      },
       "sync_voice": null,
       "part": "TIME CUT",
       "whisper": false,
       "freeze": false,
-      "emotion": "After the whole night, both boys slump onto the couch and sleep sitting up, heads together. On 'sunset' both jolt awake",
-      "action": "S14, a time-lapse from beside the TV, locked off: the boys drop onto the couch on 'Up all night' and are out cold by 'sleep', heads together, while daylight sweeps across the room. On the coffee table two phones, plugged into the wall, still black (no power). Behind the couch on the right wall, Brody's bedroom door stands open (never pointed at: the rewatch plant). The monster is out of frame. On 'sunset' the light goes orange and both boys jolt upright.",
-      "location": "Living room, day to sunset",
-      "camera": "S14: time-lapse wide from beside the TV, locked off",
-      "captions": "UP ALL NIGHT. / WE SLEEP STRAIGHT / TO SUNSET. (yellow on 'night', red on 'sunset')",
-      "target_dur": 4.08,
-      "target_start": 42.37,
+      "emotion": "After the whole night, both boys slump onto the couch and sleep sitting up, heads together. On 'sunset' both jolt awake; Brody stares at the window",
+      "action": "S10 carries on from B13 for 'All day, the light holds it.': its peephole head in daylight, frozen (no blink). Cut on 'Up' to S14, a time-lapse from beside the TV, locked off: the boys drop onto the couch on 'Up all night' and are out cold by 'sleep', heads together, while daylight sweeps across the room. On the coffee table two phones, plugged into the wall, still black (no power). Behind the couch on the right wall, Brody's bedroom door stands open (never pointed at: the rewatch plant). The monster is out of frame. On 'sunset' the light goes orange and both boys jolt upright; 0.7 s after the line Brody, staring at the window, says flat: 'Bro. The sun's going down.' Cut on 'When' to S05 at sunset: its frozen fingers in a wide orange strip of sun; nothing moves. A 0.5 s hold on them after 'moves'.",
+      "location": "Its face (daylight), the living room from day to sunset, its fingers at sunset",
+      "camera": "S10 carries on; cut on 'Up' to S14: time-lapse wide from beside the TV, locked off; cut on 'When' to S05 at sunset",
+      "captions": "ALL DAY, THE LIGHT / HOLDS IT. / UP ALL NIGHT. / WE SLEEP STRAIGHT / TO SUNSET. (white) / BRO. / THE SUN'S GOING DOWN. (green) / WHEN THE LIGHT GOES, / IT MOVES. (white, red on 'moves')",
+      "target_dur": 9.57,
+      "target_start": 43.88,
       "audio": {
-        "dur": 4.26,
-        "start": 42.32,
-        "end": 46.58,
+        "dur": 9.57,
+        "start": 43.83,
+        "end": 53.4,
         "speaker": "NARRATOR",
-        "lead": 0.6,
-        "tail": 1.0,
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR",
+          "BRODY",
+          "BRODY",
+          "NARRATOR"
+        ],
+        "lead": 0.2,
+        "tail": 0.5,
         "hold": 0.0,
         "gap": 0.4,
         "gaps": [
+          0.4,
+          0.4,
+          0.7,
+          0.4,
           0.4
         ],
-        "clip": 2.269,
+        "clip": 6.577,
         "clip_lens": [
+          1.41,
           0.8443,
-          1.4246
+          1.4246,
+          0.4651,
+          1.0138,
+          1.4194
         ],
-        "first_word_t": 42.92,
-        "tail_measured": 0.995,
+        "first_word_t": 44.03,
+        "tail_measured": 0.501,
         "clips": [
           {
             "file": "B14_NARRATOR_s1.wav",
             "sentence": 1,
-            "text": "Up all night.",
+            "text": "All day, the light holds it.",
             "speaker": "NARRATOR",
-            "start": 42.92,
-            "end": 43.7643,
+            "start": 44.03,
+            "end": 45.44,
             "pan": 0.0
           },
           {
             "file": "B14_NARRATOR_s2.wav",
             "sentence": 2,
+            "text": "Up all night.",
+            "speaker": "NARRATOR",
+            "start": 45.84,
+            "end": 46.6843,
+            "pan": 0.0
+          },
+          {
+            "file": "B14_NARRATOR_s3.wav",
+            "sentence": 3,
             "text": "We sleep straight to sunset.",
             "speaker": "NARRATOR",
-            "start": 44.16,
-            "end": 45.5846,
+            "start": 47.08,
+            "end": 48.5046,
+            "pan": 0.0
+          },
+          {
+            "file": "B14_BRODY_s4.wav",
+            "sentence": 4,
+            "text": "Bro.",
+            "speaker": "BRODY",
+            "start": 49.2,
+            "end": 49.6651,
+            "pan": -0.2
+          },
+          {
+            "file": "B14_BRODY_s5.wav",
+            "sentence": 5,
+            "text": "The sun's going down.",
+            "speaker": "BRODY",
+            "start": 50.07,
+            "end": 51.0838,
+            "pan": -0.2
+          },
+          {
+            "file": "B14_NARRATOR_s6.wav",
+            "sentence": 6,
+            "text": "When the light goes, it moves.",
+            "speaker": "NARRATOR",
+            "start": 51.48,
+            "end": 52.8994,
             "pan": 0.0
           }
         ],
-        "approved_dur": 4.08,
-        "approved_start": 42.37,
+        "approved_dur": 9.57,
+        "approved_start": 43.88,
         "moved_start": -0.05,
-        "moved_dur": 0.18,
-        "heard_beat": "BUT UP ALL NIGHT WE SLEEP STRAIGHT TO SUNSET WEEK",
-        "heard_beat_ok": true
+        "moved_dur": 0.0,
+        "heard_beat": "WELL ALL DAY THE LIGHT HOLDS IT UP ALL NIGHT WE SLEEP STRAIGHT TO SUNSET GRO THE SUN'S GOING DOWN WHEN THE LIGHT GOES IT MOVES",
+        "heard_beat_ok": false
       },
       "source": null,
       "hold": 0.0,
       "hold_in": null,
-      "held": 0.8,
-      "lead": 0.6,
-      "tail": 1.0,
+      "held": 0.3,
+      "lead": 0.2,
+      "tail": 0.5,
       "gaps": [
+        0.4,
+        0.4,
+        0.7,
+        0.4,
         0.4
       ],
       "clips": [
+        1.41,
         0.84,
+        1.42,
+        0.47,
+        1.01,
         1.42
       ],
       "sentences": [
+        "All day, the light holds it.",
         "Up all night.",
-        "We sleep straight to sunset."
+        "We sleep straight to sunset.",
+        "Bro.",
+        "The sun's going down.",
+        "When the light goes, it moves."
       ],
       "sentence_starts": [
-        42.92,
-        44.16
+        44.03,
+        45.84,
+        47.08,
+        49.2,
+        50.07,
+        51.48
       ],
-      "words": 8,
-      "wps": 1.88,
+      "words": 25,
+      "wps": 2.61,
       "laugh": false,
       "peak_at": null,
       "light": null
     },
     {
       "id": "B15",
-      "start": 46.58,
-      "end": 56.78,
-      "narration": "",
+      "start": 53.4,
+      "end": 64.45,
+      "narration": "Still no power. The flashlight has no batteries. I got it! Catch! Too late.",
       "shots": [
         "S15",
         "S16",
@@ -1508,93 +1728,194 @@
           "what": "beat start"
         },
         {
-          "at": 1.5,
+          "at": 1.9,
           "setup": "S16",
           "what": "S15 -> S16: the dead flashlight"
         },
         {
-          "at": 3.1,
+          "at": 4.05,
           "setup": "S17",
           "what": "S16 -> S17: the TV remote"
         },
         {
-          "at": 4.8,
+          "at": 5.65,
           "setup": "S18",
           "what": "S17 -> S18: Brody's dive and toss"
         },
         {
-          "at": 7.0,
+          "at": 7.7,
           "setup": "S16",
           "what": "S18 -> S16: the catch"
         },
         {
-          "at": 8.2,
+          "at": 8.9,
           "setup": "S05",
           "what": "S16 -> S05: the last strip of sun leaves its fingertips"
         },
         {
-          "at": 9.2,
+          "at": 10.05,
           "setup": "BLACK",
           "what": "one cut to black, 1.0 s"
         }
       ],
       "continues": false,
-      "sfx": "NO VOICE (wordless action). A dead switch click; a dead flashlight click and the empty rattle; the remote's back snapping off; batteries pinging and one rolling; Brody's slide-sandal slap and dive thump; the catch; the battery clicking home. On the black: one long door creak from the right of frame (Brody's side) and a small crack of wood.",
-      "music": "The pulse returns, faster, and cuts dead on the black.",
-      "onscreen_text": "Clock '5:58 PM' from the first frame. Sound caption 'CREEEAK.' (red, right side) on the black. Captions: Sound caption CREEEAK. (red, right side) on the black only",
-      "emphasis": [],
-      "voice": null,
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentences 1, 2, 5); BRODY (am_puck x1.15, placed diving under the couch, then up beside his open bedroom door (S18), pan -0.2; sentences 3, 4). A dead switch click; a dead flashlight click and the empty rattle; the remote's back snapping off; batteries pinging and one rolling; Brody's slide-sandal slap and dive thump; the catch; the battery clicking home (all kept off the words). On the black: one long door creak from the right of frame (Brody's side) and a small crack of wood. Brody's lines dry and close, read flat: no comic sound.",
+      "music": "The pulse returns, faster, ducked under the lines, and cuts dead on the black.",
+      "onscreen_text": "Clock '5:58 PM' from the first frame. Sound caption 'CREEEAK.' (red, right side) on the black. Captions: STILL NO POWER. / THE FLASHLIGHT / HAS NO BATTERIES. (white) / I GOT IT! / CATCH! (green) / TOO LATE. (white, red on 'late'); sound caption CREEEAK. (red, right side) on the black",
+      "emphasis": [
+        "late"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "BRODY",
+        "BRODY",
+        "NARRATOR"
+      ],
+      "sources": {
+        "BRODY": "diving under the couch, then up beside his open bedroom door (S18)"
+      },
       "sync_voice": null,
       "part": "ACTION 2",
       "whisper": false,
       "freeze": false,
-      "emotion": "Milo moves fast and exact; Brody dives full length",
-      "action": "Seven segments, each one cause and one result. (1) 0.00-1.50 s, S15: Milo slaps the wall switch beside his bedroom doorway, an arm's length from its frozen fingers, which sit in a narrowing orange strip of sun: nothing (no power). (2) 1.50-3.10 s, S16: the old flashlight: click, nothing; Milo shakes it and the battery slot is empty. (3) 3.10-4.80 s, S17: Milo cracks the TV remote open on the coffee table; two batteries pop out and one rolls under the couch. (4) 4.80-7.00 s, S18: Brody dives under the couch, pops up beside his own open bedroom door and tosses the battery. (5) 7.00-8.20 s, S16: Milo catches it and jams it in. (6) 8.20-9.20 s, S05 at sunset: the last strip of orange sun slides off its fingertips; they don't move while lit. (7) 9.20-10.20 s: one cut to black, 1.0 s, no flicker. All the fast action is the boys'.",
+      "emotion": "Milo moves fast and exact; Brody dives full length; both read their lines flat",
+      "action": "The same seven-part scramble, each part one cause and one result, now with short lines placed on the action (seconds into the beat; each line's clip from the voice track). (1) 0.00-1.90 s, S15: Milo slaps the wall switch beside his bedroom doorway (0.05), an arm's length from its frozen fingers, which sit in a narrowing orange strip of sun, and flicks it (0.60): nothing. 'Still no power.' 0.70-1.72, after the dead switch. (2) 1.90-4.05 s, S16: the old flashlight: click, nothing (1.90); Milo shakes it (about 2.25-2.90) and the battery door shows the slot is empty. 'The flashlight has no batteries.' 2.22-3.91, over the shake and the empty slot. (3) 4.05-5.65 s, S17: Milo cracks the TV remote open on the coffee table (about 4.15); two batteries pop out (4.27) and one rolls under the couch (about 4.35-5.25). No line. (4) 5.65-7.70 s, S18: Brody dives under the couch (5.65-6.55): 'I got it!' 5.90-6.54, on the dive; he pops up beside his own open bedroom door (about 6.65) and tosses the battery (about 7.05-7.60): 'Catch!' 7.09-7.57, on the toss. (5) 7.70-8.90 s, S16: Milo catches it (about 7.75) and jams it in (about 8.00-8.50). No line. (6) 8.90-10.05 s, S05 at sunset: the last strip of orange sun slides off its fingertips (about 8.95-9.95): 'Too late.' 9.15-9.83; the fingers don't move while lit. (7) 10.05-11.05 s: one cut to black, 1.0 s, no flicker, the red 'CREEEAK.' (no line). All the fast action is the boys'.",
       "location": "Living room at sunset",
       "camera": "S15, S16, S17, S18, S16, S05, black",
-      "captions": "Sound caption CREEEAK. (red, right side) on the black only",
-      "target_dur": 10.2,
-      "target_start": 46.45,
+      "captions": "STILL NO POWER. / THE FLASHLIGHT / HAS NO BATTERIES. (white) / I GOT IT! / CATCH! (green) / TOO LATE. (white, red on 'late'); sound caption CREEEAK. (red, right side) on the black",
+      "target_dur": 11.05,
+      "target_start": 53.45,
       "audio": {
-        "dur": 10.2,
-        "start": 46.58,
-        "end": 56.78,
-        "speaker": null,
-        "lead": 0.0,
-        "tail": 0.0,
+        "dur": 11.05,
+        "start": 53.4,
+        "end": 64.45,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "BRODY",
+          "BRODY",
+          "NARRATOR"
+        ],
+        "lead": 0.7,
+        "tail": 1.22,
         "hold": 1.0,
         "gap": 0.4,
-        "gaps": [],
-        "clip": 0,
-        "clip_lens": [],
-        "first_word_t": 46.58,
-        "tail_measured": null,
-        "clips": [],
-        "approved_dur": 10.2,
-        "approved_start": 46.45,
-        "moved_start": 0.13,
-        "moved_dur": 0.0
+        "gaps": [
+          0.5,
+          1.99,
+          0.55,
+          1.58
+        ],
+        "clip": 4.508,
+        "clip_lens": [
+          1.0186,
+          1.6882,
+          0.6366,
+          0.4832,
+          0.6818
+        ],
+        "first_word_t": 54.1,
+        "tail_measured": 1.218,
+        "clips": [
+          {
+            "file": "B15_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Still no power.",
+            "speaker": "NARRATOR",
+            "start": 54.1,
+            "end": 55.1186,
+            "pan": 0.0
+          },
+          {
+            "file": "B15_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "The flashlight has no batteries.",
+            "speaker": "NARRATOR",
+            "start": 55.62,
+            "end": 57.3082,
+            "pan": 0.0
+          },
+          {
+            "file": "B15_BRODY_s3.wav",
+            "sentence": 3,
+            "text": "I got it!",
+            "speaker": "BRODY",
+            "start": 59.3,
+            "end": 59.9366,
+            "pan": -0.2
+          },
+          {
+            "file": "B15_BRODY_s4.wav",
+            "sentence": 4,
+            "text": "Catch!",
+            "speaker": "BRODY",
+            "start": 60.49,
+            "end": 60.9732,
+            "pan": -0.2
+          },
+          {
+            "file": "B15_NARRATOR_s5.wav",
+            "sentence": 5,
+            "text": "Too late.",
+            "speaker": "NARRATOR",
+            "start": 62.55,
+            "end": 63.2318,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 11.05,
+        "approved_start": 53.45,
+        "moved_start": -0.05,
+        "moved_dur": 0.0,
+        "heard_beat": "NO STILL NO POWER THE FLASHLIGHT HAS NO BATTERIES I GOT IT CATCH TOO LATE",
+        "heard_beat_ok": true
       },
       "source": null,
       "hold": 1.0,
       "hold_in": "black",
-      "held": 10.2,
-      "lead": 0.0,
-      "tail": 0.0,
-      "gaps": [],
-      "clips": [],
-      "sentences": [],
-      "sentence_starts": [],
-      "words": 0,
-      "wps": 0.0,
+      "held": 4.14,
+      "lead": 0.7,
+      "tail": 1.22,
+      "gaps": [
+        0.5,
+        1.99,
+        0.55,
+        1.58
+      ],
+      "clips": [
+        1.02,
+        1.69,
+        0.64,
+        0.48,
+        0.68
+      ],
+      "sentences": [
+        "Still no power.",
+        "The flashlight has no batteries.",
+        "I got it!",
+        "Catch!",
+        "Too late."
+      ],
+      "sentence_starts": [
+        54.1,
+        55.62,
+        59.3,
+        60.49,
+        62.55
+      ],
+      "words": 14,
+      "wps": 1.27,
       "laugh": false,
       "peak_at": null,
       "light": "sunset strip"
     },
     {
       "id": "B16",
-      "start": 56.78,
-      "end": 60.6,
+      "start": 64.45,
+      "end": 68.27,
       "narration": "In one second of dark, it switched doors.",
       "shots": [
         "S08"
@@ -1614,6 +1935,10 @@
         "doors"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "TURN",
       "whisper": false,
@@ -1624,12 +1949,15 @@
       "camera": "S08 (the reveal framing, now dark and empty in the beam)",
       "captions": "IN ONE SECOND / OF DARK, / IT SWITCHED DOORS. (red on 'doors')",
       "target_dur": 3.77,
-      "target_start": 56.65,
+      "target_start": 64.5,
       "audio": {
         "dur": 3.82,
-        "start": 56.78,
-        "end": 60.6,
+        "start": 64.45,
+        "end": 68.27,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR"
+        ],
         "lead": 0.6,
         "tail": 1.15,
         "hold": 1.15,
@@ -1639,7 +1967,7 @@
         "clip_lens": [
           2.0671
         ],
-        "first_word_t": 57.38,
+        "first_word_t": 65.05,
         "tail_measured": 1.153,
         "clips": [
           {
@@ -1647,14 +1975,14 @@
             "sentence": 1,
             "text": "In one second of dark, it switched doors.",
             "speaker": "NARRATOR",
-            "start": 57.38,
-            "end": 59.4471,
+            "start": 65.05,
+            "end": 67.1171,
             "pan": 0.0
           }
         ],
         "approved_dur": 3.77,
-        "approved_start": 56.65,
-        "moved_start": 0.13,
+        "approved_start": 64.5,
+        "moved_start": -0.05,
         "moved_dur": 0.05,
         "heard_beat": "IN ONE SECOND OF DARK IT SWITCHED DOORS",
         "heard_beat_ok": true
@@ -1673,7 +2001,7 @@
         "In one second of dark, it switched doors."
       ],
       "sentence_starts": [
-        57.38
+        65.05
       ],
       "words": 8,
       "wps": 2.09,
@@ -1683,9 +2011,9 @@
     },
     {
       "id": "B17",
-      "start": 60.6,
-      "end": 67.0,
-      "narration": "He didn't say a word. It found him anyway. If he turns, his shadow hits its hand.",
+      "start": 68.27,
+      "end": 77.26,
+      "narration": "He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.",
       "shots": [
         "S19"
       ],
@@ -1694,48 +2022,71 @@
           "at": 0.0,
           "setup": "S19",
           "what": "beat start"
+        },
+        {
+          "at": "Light",
+          "setup": "S19",
+          "what": "the S19 close (fix 6's tighter lens) from the gap before 'Light'"
         }
       ],
       "continues": false,
       "sfx": "VOICE: NARRATOR (am_adam x1.09). The scare peak on frame 1: a hard brass CLACK with sub-bass, the loudest sound in the episode. Then silence under the lines.",
       "music": "None.",
-      "onscreen_text": "(none) Captions: HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (red on 'anyway' and 'hand')",
+      "onscreen_text": "(none) Captions: HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
       "emphasis": [
-        "anyway",
         "hand"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "CLIFFHANGER: THE PEAK",
       "whisper": false,
       "freeze": false,
       "emotion": "Brody stands frozen, front-on in the beam, both hands clamped over his mouth again (he clapped them back on after the toss). He hasn't seen it",
-      "action": "Frame 1, hard cut to S19 on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.95 s hold before the line. The shadow staging, which 'If he turns, his shadow hits its hand.' points at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them (a gap you can see at phone size), so turning his body would swing the shadow onto its hand. Nothing moves: it is lit.",
+      "action": "Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.95 s hold before the line. 'He didn't say a word. It found him anyway.' over the wide. In the gap before 'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow hits its hand.' The staging those lines point at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand. Nothing moves: it is lit.",
       "location": "Brody's bedroom door, on the living room's right wall (5:59 PM)",
-      "camera": "S19, static",
-      "captions": "HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (red on 'anyway' and 'hand')",
-      "target_dur": 4.09,
-      "target_start": 60.42,
+      "camera": "S19 wide, static; from the gap before 'Light' the S19 close, static, to the beat's end",
+      "captions": "HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
+      "target_dur": 8.99,
+      "target_start": 68.27,
       "audio": {
-        "dur": 6.4,
-        "start": 60.6,
-        "end": 67.0,
+        "dur": 8.99,
+        "start": 68.27,
+        "end": 77.26,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR"
+        ],
         "lead": 0.95,
         "tail": 0.4,
         "hold": 0.95,
         "gap": 0.4,
         "gaps": [
           0.4,
+          0.4,
+          0.4,
           0.4
         ],
-        "clip": 4.257,
+        "clip": 6.051,
         "clip_lens": [
           1.1703,
           1.124,
+          0.892,
+          0.9013,
           1.9631
         ],
-        "first_word_t": 61.55,
+        "first_word_t": 69.22,
         "tail_measured": 0.397,
         "clips": [
           {
@@ -1743,8 +2094,8 @@
             "sentence": 1,
             "text": "He didn't say a word.",
             "speaker": "NARRATOR",
-            "start": 61.55,
-            "end": 62.7203,
+            "start": 69.22,
+            "end": 70.3903,
             "pan": 0.0
           },
           {
@@ -1752,25 +2103,43 @@
             "sentence": 2,
             "text": "It found him anyway.",
             "speaker": "NARRATOR",
-            "start": 63.12,
-            "end": 64.244,
+            "start": 70.79,
+            "end": 71.914,
             "pan": 0.0
           },
           {
             "file": "B17_NARRATOR_s3.wav",
             "sentence": 3,
+            "text": "Light holds it.",
+            "speaker": "NARRATOR",
+            "start": 72.31,
+            "end": 73.202,
+            "pan": 0.0
+          },
+          {
+            "file": "B17_NARRATOR_s4.wav",
+            "sentence": 4,
+            "text": "Shadows don't.",
+            "speaker": "NARRATOR",
+            "start": 73.6,
+            "end": 74.5013,
+            "pan": 0.0
+          },
+          {
+            "file": "B17_NARRATOR_s5.wav",
+            "sentence": 5,
             "text": "If he turns, his shadow hits its hand.",
             "speaker": "NARRATOR",
-            "start": 64.64,
-            "end": 66.6031,
+            "start": 74.9,
+            "end": 76.8631,
             "pan": 0.0
           }
         ],
-        "approved_dur": 4.09,
-        "approved_start": 60.42,
-        "moved_start": 0.18,
-        "moved_dur": 2.31,
-        "heard_beat": "NO HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY IF HE TURNS HIS SHADOW HITS ITS HAND",
+        "approved_dur": 8.99,
+        "approved_start": 68.27,
+        "moved_start": 0.0,
+        "moved_dur": 0.0,
+        "heard_beat": "HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND",
         "heard_beat_ok": true
       },
       "source": null,
@@ -1781,34 +2150,42 @@
       "tail": 0.4,
       "gaps": [
         0.4,
+        0.4,
+        0.4,
         0.4
       ],
       "clips": [
         1.17,
         1.12,
+        0.89,
+        0.9,
         1.96
       ],
       "sentences": [
         "He didn't say a word.",
         "It found him anyway.",
+        "Light holds it.",
+        "Shadows don't.",
         "If he turns, his shadow hits its hand."
       ],
       "sentence_starts": [
-        61.55,
-        63.12,
-        64.64
+        69.22,
+        70.79,
+        72.31,
+        73.6,
+        74.9
       ],
-      "words": 17,
-      "wps": 2.66,
+      "words": 22,
+      "wps": 2.45,
       "laugh": false,
       "peak_at": 0.0,
       "light": "beam"
     },
     {
       "id": "B18",
-      "start": 67.0,
-      "end": 69.58,
-      "narration": "Brody. Don't turn around.",
+      "start": 77.26,
+      "end": 81.77,
+      "narration": "Brody. Don't turn around. Why? What's behind me?",
       "shots": [
         "S20",
         "S19"
@@ -1826,51 +2203,71 @@
         }
       ],
       "continues": false,
-      "sfx": "VOICE: MILO (am_adam x1.09, the NARRATOR's exact render, placed behind the flashlight, off frame left of S19 (left of centre in S20), pan -0.3). Milo's line placed where he stands (off frame left), dry, in the narrator's exact voice, speed and level, over silence.",
+      "sfx": "VOICES: MILO (am_adam x1.09, the NARRATOR's exact render, placed behind the flashlight, off frame left of S19 (left of centre in S20), pan -0.3; sentences 1, 2); BRODY (am_puck x1.15, placed front-on in the beam, his back to his own doorway (S19), pan -0.2; sentences 3, 4). Milo's lines placed where he stands (off frame left), dry, in the narrator's exact voice, speed and level, over silence. Brody's lines dry and close, read flat, over silence.",
       "music": "None.",
-      "onscreen_text": "A small white italic tag '(OUT LOUD)' above Milo's caption. Captions: (OUT LOUD) tag, then \"BRODY. / DON'T TURN AROUND.\" (white in quote marks, red on 'around')",
+      "onscreen_text": "A small white italic tag '(OUT LOUD)' above Milo's caption (off for Brody's lines). Captions: (OUT LOUD) tag, then \"BRODY. / DON'T TURN AROUND.\" (white in quote marks, red on 'around'); then WHY? / WHAT'S BEHIND ME? (green, no tag)",
       "emphasis": [
         "around"
       ],
       "voice": "MILO",
+      "speakers": [
+        "MILO",
+        "MILO",
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "MILO": "behind the flashlight, off frame left of S19 (left of centre in S20)",
+        "BRODY": "front-on in the beam, his back to his own doorway (S19)"
+      },
       "sync_voice": null,
       "part": "CLIFFHANGER: DON'T TURN AROUND",
       "whisper": false,
       "freeze": false,
-      "emotion": "Milo holds the beam rock steady. Brody's head starts a quarter turn (his grin decal never changes)",
-      "action": "S20: Milo behind the flashlight, the beam toward camera (a soft flare), framed left of centre. He says it out loud (no lip-sync: his mouth decal never moves). Cut on 'Don't' to S19: Brody's head begins a quarter turn toward his door; the edge of his shadow edges toward its fingers but never reaches them.",
+      "emotion": "Milo holds the beam rock steady. Brody, hands still up at his mouth, doesn't move on 'Why?'; on 'behind' his head starts a quarter turn (his grin decal never changes)",
+      "action": "S20: Milo behind the flashlight, the beam toward camera (a soft flare), framed left of centre. He says it out loud (no lip-sync: his mouth decal never moves). Cut on 'Don't' to S19 (wide): Brody, front-on in the beam, stays still through 'Don't turn around.' and his flat 'Why?' (no lip-sync). On 'behind' his head and shoulders begin a quarter turn toward his door; the edge of his shadow edges toward its fingers but never reaches them. The freeze (B19) comes right after 'me?' (0.3 s).",
       "location": "Living room, then Brody's door",
-      "camera": "S20; cut on 'Don't' to S19",
-      "captions": "(OUT LOUD) tag, then \"BRODY. / DON'T TURN AROUND.\" (white in quote marks, red on 'around')",
-      "target_dur": 2.59,
-      "target_start": 64.51,
+      "camera": "S20; cut on 'Don't' to S19 (wide)",
+      "captions": "(OUT LOUD) tag, then \"BRODY. / DON'T TURN AROUND.\" (white in quote marks, red on 'around'); then WHY? / WHAT'S BEHIND ME? (green, no tag)",
+      "target_dur": 4.51,
+      "target_start": 77.26,
       "audio": {
-        "dur": 2.58,
-        "start": 67.0,
-        "end": 69.58,
+        "dur": 4.51,
+        "start": 77.26,
+        "end": 81.77,
         "speaker": "MILO",
+        "speakers": [
+          "MILO",
+          "MILO",
+          "BRODY",
+          "BRODY"
+        ],
         "lead": 0.2,
-        "tail": 0.4,
+        "tail": 0.3,
         "hold": 0.0,
         "gap": 0.4,
         "gaps": [
+          0.4,
+          0.4,
           0.4
         ],
-        "clip": 1.587,
+        "clip": 2.818,
         "clip_lens": [
           0.5733,
-          1.0133
+          1.0133,
+          0.4167,
+          0.8149
         ],
-        "first_word_t": 67.2,
-        "tail_measured": 0.397,
+        "first_word_t": 77.46,
+        "tail_measured": 0.295,
         "clips": [
           {
             "file": "B18_MILO_s1.wav",
             "sentence": 1,
             "text": "Brody.",
             "speaker": "MILO",
-            "start": 67.2,
-            "end": 67.7733,
+            "start": 77.46,
+            "end": 78.0333,
             "pan": -0.3
           },
           {
@@ -1878,16 +2275,34 @@
             "sentence": 2,
             "text": "Don't turn around.",
             "speaker": "MILO",
-            "start": 68.17,
-            "end": 69.1833,
+            "start": 78.43,
+            "end": 79.4433,
             "pan": -0.3
+          },
+          {
+            "file": "B18_BRODY_s3.wav",
+            "sentence": 3,
+            "text": "Why?",
+            "speaker": "BRODY",
+            "start": 79.84,
+            "end": 80.2567,
+            "pan": -0.2
+          },
+          {
+            "file": "B18_BRODY_s4.wav",
+            "sentence": 4,
+            "text": "What's behind me?",
+            "speaker": "BRODY",
+            "start": 80.66,
+            "end": 81.4749,
+            "pan": -0.2
           }
         ],
-        "approved_dur": 2.59,
-        "approved_start": 64.51,
-        "moved_start": 2.49,
-        "moved_dur": -0.01,
-        "heard_beat": "NOW BRODIE DON'T TURN AROUND",
+        "approved_dur": 4.51,
+        "approved_start": 77.26,
+        "moved_start": 0.0,
+        "moved_dur": -0.0,
+        "heard_beat": "BUT BRODIE DON'T TURN AROUND WHY WHAT'S BEHIND ME WHY",
         "heard_beat_ok": true
       },
       "source": "behind the flashlight, off frame left of S19 (left of centre in S20)",
@@ -1895,32 +2310,40 @@
       "hold_in": null,
       "held": 0.0,
       "lead": 0.2,
-      "tail": 0.4,
+      "tail": 0.3,
       "gaps": [
+        0.4,
+        0.4,
         0.4
       ],
       "clips": [
         0.57,
-        1.01
+        1.01,
+        0.42,
+        0.81
       ],
       "sentences": [
         "Brody.",
-        "Don't turn around."
+        "Don't turn around.",
+        "Why?",
+        "What's behind me?"
       ],
       "sentence_starts": [
-        67.2,
-        68.17
+        77.46,
+        78.43,
+        79.84,
+        80.66
       ],
-      "words": 4,
-      "wps": 1.55,
+      "words": 8,
+      "wps": 1.77,
       "laugh": false,
       "peak_at": null,
       "light": "beam"
     },
     {
       "id": "B19",
-      "start": 69.58,
-      "end": 74.48,
+      "start": 81.77,
+      "end": 86.67,
       "narration": "Hit one thousand likes for part four. Before Brody turns to his door.",
       "shots": [
         "S19"
@@ -1940,6 +2363,11 @@
         "door"
       ],
       "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
       "sync_voice": null,
       "part": "FREEZE + CTA",
       "whisper": false,
@@ -1950,12 +2378,16 @@
       "camera": "S19 frozen (the freeze frame)",
       "captions": "HIT 1K LIKES / FOR PART 4. / BEFORE BRODY TURNS / TO HIS DOOR. (red on 'door')",
       "target_dur": 4.88,
-      "target_start": 67.1,
+      "target_start": 81.77,
       "audio": {
         "dur": 4.9,
-        "start": 69.58,
-        "end": 74.48,
+        "start": 81.77,
+        "end": 86.67,
         "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
         "lead": 0.5,
         "tail": 0.4,
         "hold": 0.5,
@@ -1968,7 +2400,7 @@
           1.9295,
           1.6721
         ],
-        "first_word_t": 70.08,
+        "first_word_t": 82.27,
         "tail_measured": 0.398,
         "clips": [
           {
@@ -1976,8 +2408,8 @@
             "sentence": 1,
             "text": "Hit one thousand likes for part four.",
             "speaker": "NARRATOR",
-            "start": 70.08,
-            "end": 72.0095,
+            "start": 82.27,
+            "end": 84.1995,
             "pan": 0.0
           },
           {
@@ -1985,14 +2417,14 @@
             "sentence": 2,
             "text": "Before Brody turns to his door.",
             "speaker": "NARRATOR",
-            "start": 72.41,
-            "end": 74.0821,
+            "start": 84.6,
+            "end": 86.2721,
             "pan": 0.0
           }
         ],
         "approved_dur": 4.88,
-        "approved_start": 67.1,
-        "moved_start": 2.48,
+        "approved_start": 81.77,
+        "moved_start": 0.0,
         "moved_dur": 0.02,
         "heard_beat": "HE HIT ONE THOUSAND LIKES FOR PART FOUR BEFORE BRODIE TURNS TO HIS DOOR",
         "heard_beat_ok": true
@@ -2015,8 +2447,8 @@
         "Before Brody turns to his door."
       ],
       "sentence_starts": [
-        70.08,
-        72.41
+        82.27,
+        84.6
       ],
       "words": 13,
       "wps": 2.65,
@@ -2058,10 +2490,11 @@
     },
     {
       "id": "S05",
-      "setup": "Close on its fingers: creeping toward Brody's grin in the dark (B04, B06); in the last orange strip of sunset (B15). One setup, two light states.",
+      "setup": "Close on its fingers: creeping toward Brody's grin in the dark (B04, B06); frozen in a wide orange strip of sunset for 'When the light goes, it moves.' (B14, story v3: nothing moves); in the last orange strip of sunset as it slides off them, 'Too late.' (B15). One setup, two light states.",
       "beats": [
         "B04",
         "B06",
+        "B14",
         "B15"
       ]
     },
@@ -2098,10 +2531,11 @@
     },
     {
       "id": "S10",
-      "setup": "Extreme close-up of its head in daylight, the brass peephole, the rule strip above; it blinks (B13). The cylinder's round top shows (a slightly high or 3/4 camera): never a box with a lens.",
+      "setup": "Extreme close-up of its head in daylight, the brass peephole, the rule strip above (B09-B10); it blinks on 'anywhere' (B13). Story v3 holds it longer: from the cut on 'It' in B13 through 'All day, the light holds it.' (B14), frozen, no second blink. The cylinder's round top shows (a slightly high or 3/4 camera): never a box with a lens.",
       "beats": [
         "B09",
-        "B13"
+        "B13",
+        "B14"
       ]
     },
     {
@@ -2121,7 +2555,7 @@
     },
     {
       "id": "S13",
-      "setup": "Low from the floor: Brody falls onto his back, its head high above him.",
+      "setup": "Low from the floor: Brody falls onto his back, its head high above him (B12); he clamps his hands over his mouth, then lowers them for 'Then I'll just leave.' (B13).",
       "beats": [
         "B12",
         "B13"
@@ -2129,7 +2563,7 @@
     },
     {
       "id": "S14",
-      "setup": "Time-lapse from beside the TV: the boys asleep on the couch, dead phones on the coffee table, Brody's bedroom door open on the right wall; the monster out of frame. Daylight to sunset.",
+      "setup": "Time-lapse from beside the TV: the boys asleep on the couch, dead phones on the coffee table, Brody's bedroom door open on the right wall; the monster out of frame. Daylight to sunset; on 'sunset' both jolt awake and Brody, staring at the window, says 'Bro. The sun's going down.' (B14).",
       "beats": [
         "B14"
       ]
@@ -2157,14 +2591,14 @@
     },
     {
       "id": "S18",
-      "setup": "Brody dives under the couch and pops up beside his open bedroom door, tossing the battery.",
+      "setup": "Brody dives under the couch ('I got it!') and pops up beside his open bedroom door, tossing the battery ('Catch!').",
       "beats": [
         "B15"
       ]
     },
     {
       "id": "S19",
-      "setup": "THE PEAK: the beam on Brody, front-on, and the monster stooped in his open doorway behind him, fingers an inch from the back of his head, a new peephole high on his door. The warm beam (an old bulb, so its gray head never reads white) comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand ('If he turns, his shadow hits its hand.'). Brody's quarter head turn (B18) brings the edge closer but never onto them. It becomes the freeze.",
+      "setup": "THE PEAK: the beam on Brody, front-on, and the monster stooped in his open doorway behind him, fingers an inch from the back of his head, a new peephole high on his door. The warm beam (an old bulb, so its gray head never reads white) comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand ('If he turns, his shadow hits its hand.'). Two framings of the one setup: S19 wide from the scare peak, and fix 6's S19 close (a tighter 3D lens on its fingers and the edge of Brody's shadow) from the gap before 'Light' (story v3: 'Light holds it. Shadows don't.' play on it) to B17's end; S19 wide again from the cut on 'Don't' in B18. Brody's quarter head turn starts on 'behind' (B18, story v3) and brings the edge closer but never onto them. It becomes the freeze.",
       "beats": [
         "B17",
         "B18",
@@ -2301,6 +2735,22 @@
       "moves": "blink"
     },
     {
+      "beat": "B14",
+      "setup": "S10",
+      "framing": "As B13, carrying on through 'All day, the light holds it.'",
+      "light": "daylight",
+      "visible": "The peephole head, frozen; no second blink",
+      "moves": null
+    },
+    {
+      "beat": "B14",
+      "setup": "S05",
+      "framing": "Close on its fingers at sunset (story v3)",
+      "light": "sunset strip",
+      "visible": "Its frozen fingers and cuff in a wide orange strip of sun, for 'When the light goes, it moves.'; nothing moves",
+      "moves": null
+    },
+    {
       "beat": "B15",
       "setup": "S15",
       "framing": "Milo at the switch, its fingers behind him",
@@ -2325,9 +2775,17 @@
       "moves": null
     },
     {
+      "beat": "B17",
+      "setup": "S19",
+      "framing": "The S19 close (fix 6's tighter lens), from the gap before 'Light'",
+      "light": "beam",
+      "visible": "Its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable; frozen",
+      "moves": null
+    },
+    {
       "beat": "B18",
       "setup": "S19",
-      "framing": "As B17, Brody's head starting a quarter turn",
+      "framing": "As B17 wide; Brody's head starts a quarter turn on 'behind'",
       "light": "beam",
       "visible": "As B17; the shadow's edge closer, never on its fingers",
       "moves": null

@@ -980,10 +980,63 @@
   {
    "beat": "B13",
    "sentence": 2,
+   "speaker": "BRODY",
+   "file": "B13_BRODY_s2.wav",
+   "t0": 40.74,
+   "t1": 41.6482,
+   "text": "Then I'll just leave.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": null,
+   "tts_lead": null,
+   "tts_phonemes": "\u00f0\u02c8\u025b\u02d0n a\u026al d\u0292\u02c8\u028cst l\u02c8i\u02d0v.",
+   "limiter_db": 8.75,
+   "heard": "WELL THEN I'LL JUST LEAVE I",
+   "heard_ok": true,
+   "lufs": -16.194,
+   "lufs_padded": -16.047,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9082,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Then",
+     "start": 40.761,
+     "end": 40.891,
+     "heard": "THEN"
+    },
+    {
+     "w": "I'll",
+     "start": 40.891,
+     "end": 41.02,
+     "heard": "I'LL"
+    },
+    {
+     "w": "just",
+     "start": 41.02,
+     "end": 41.3,
+     "heard": "JUST"
+    },
+    {
+     "w": "leave.",
+     "start": 41.3,
+     "end": 41.648,
+     "heard": "LEAVE"
+    }
+   ]
+  },
+  {
+   "beat": "B13",
+   "sentence": 3,
    "speaker": "NARRATOR",
-   "file": "B13_NARRATOR_s2.wav",
-   "t0": 40.54,
-   "t1": 41.8734,
+   "file": "B13_NARRATOR_s3.wav",
+   "t0": 42.05,
+   "t1": 43.3834,
    "text": "It can find him anywhere.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1006,32 +1059,32 @@
    "words": [
     {
      "w": "It",
-     "start": 40.558,
-     "end": 40.67,
+     "start": 42.068,
+     "end": 42.18,
      "heard": "IT"
     },
     {
      "w": "can",
-     "start": 40.67,
-     "end": 40.82,
+     "start": 42.18,
+     "end": 42.33,
      "heard": "CAN"
     },
     {
      "w": "find",
-     "start": 40.82,
-     "end": 41.14,
+     "start": 42.33,
+     "end": 42.65,
      "heard": "FIND"
     },
     {
      "w": "him",
-     "start": 41.14,
-     "end": 41.34,
+     "start": 42.65,
+     "end": 42.85,
      "heard": "HIM"
     },
     {
      "w": "anywhere.",
-     "start": 41.34,
-     "end": 41.873,
+     "start": 42.85,
+     "end": 43.383,
      "heard": "ANYWHERE"
     }
    ]
@@ -1041,8 +1094,73 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B14_NARRATOR_s1.wav",
-   "t0": 42.92,
-   "t1": 43.7643,
+   "t0": 44.03,
+   "t1": 45.44,
+   "text": "All day, the light holds it.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "All day, the light holds it.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.94,
+   "heard": "YES ALL DAY THE LIGHT HOLDS IT AND",
+   "heard_ok": true,
+   "lufs": -16.197,
+   "lufs_padded": -16.174,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.41,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "All",
+     "start": 44.046,
+     "end": 44.199,
+     "heard": "ALL"
+    },
+    {
+     "w": "day,",
+     "start": 44.199,
+     "end": 44.39,
+     "heard": "DAY"
+    },
+    {
+     "w": "the",
+     "start": 44.39,
+     "end": 44.59,
+     "heard": "THE"
+    },
+    {
+     "w": "light",
+     "start": 44.59,
+     "end": 44.87,
+     "heard": "LIGHT"
+    },
+    {
+     "w": "holds",
+     "start": 44.87,
+     "end": 45.31,
+     "heard": "HOLDS"
+    },
+    {
+     "w": "it.",
+     "start": 45.31,
+     "end": 45.44,
+     "heard": "IT"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR_s2.wav",
+   "t0": 45.84,
+   "t1": 46.6843,
    "text": "Up all night.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1065,31 +1183,31 @@
    "words": [
     {
      "w": "Up",
-     "start": 42.937,
-     "end": 43.08,
+     "start": 45.857,
+     "end": 46.0,
      "heard": "UP"
     },
     {
      "w": "all",
-     "start": 43.08,
-     "end": 43.32,
+     "start": 46.0,
+     "end": 46.24,
      "heard": "ALL"
     },
     {
      "w": "night.",
-     "start": 43.32,
-     "end": 43.764,
+     "start": 46.24,
+     "end": 46.684,
      "heard": "NIGHT"
     }
    ]
   },
   {
    "beat": "B14",
-   "sentence": 2,
+   "sentence": 3,
    "speaker": "NARRATOR",
-   "file": "B14_NARRATOR_s2.wav",
-   "t0": 44.16,
-   "t1": 45.5846,
+   "file": "B14_NARRATOR_s3.wav",
+   "t0": 47.08,
+   "t1": 48.5046,
    "text": "We sleep straight to sunset.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1112,33 +1230,415 @@
    "words": [
     {
      "w": "We",
-     "start": 44.178,
-     "end": 44.292,
+     "start": 47.098,
+     "end": 47.212,
      "heard": "WE"
     },
     {
      "w": "sleep",
-     "start": 44.292,
-     "end": 44.52,
+     "start": 47.212,
+     "end": 47.44,
      "heard": "SLEEP"
     },
     {
      "w": "straight",
-     "start": 44.52,
-     "end": 44.84,
+     "start": 47.44,
+     "end": 47.76,
      "heard": "STRAIGHT"
     },
     {
      "w": "to",
-     "start": 44.84,
-     "end": 45.0,
+     "start": 47.76,
+     "end": 47.92,
      "heard": "TO"
     },
     {
      "w": "sunset.",
-     "start": 45.0,
-     "end": 45.585,
+     "start": 47.92,
+     "end": 48.505,
      "heard": "SUNSET"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 4,
+   "speaker": "BRODY",
+   "file": "B14_BRODY_s4.wav",
+   "t0": 49.2,
+   "t1": 49.6651,
+   "text": "Bro.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Bro.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 15.2,
+   "heard": "AND BROWN",
+   "heard_ok": false,
+   "lufs": -16.19,
+   "lufs_padded": -18.314,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4651,
+   "match": 0.0,
+   "words": [
+    {
+     "w": "Bro.",
+     "start": 49.22,
+     "end": 49.665,
+     "heard": null
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 5,
+   "speaker": "BRODY",
+   "file": "B14_BRODY_s5.wav",
+   "t0": 50.07,
+   "t1": 51.0838,
+   "text": "The sun's going down.",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": null,
+   "tts_lead": null,
+   "tts_phonemes": "\u00f0\u02c8\u0259 s\u02c8\u028cnz \u0261\u02cco\u028a\u026a\u014b d\u02c8a\u028an.",
+   "limiter_db": 6.77,
+   "heard": "WELL THE SUN'S GOING DOWN",
+   "heard_ok": true,
+   "lufs": -16.206,
+   "lufs_padded": -16.176,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0138,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 50.091,
+     "end": 50.259,
+     "heard": "THE"
+    },
+    {
+     "w": "sun's",
+     "start": 50.259,
+     "end": 50.51,
+     "heard": "SUN'S"
+    },
+    {
+     "w": "going",
+     "start": 50.51,
+     "end": 50.79,
+     "heard": "GOING"
+    },
+    {
+     "w": "down.",
+     "start": 50.79,
+     "end": 51.084,
+     "heard": "DOWN"
+    }
+   ]
+  },
+  {
+   "beat": "B14",
+   "sentence": 6,
+   "speaker": "NARRATOR",
+   "file": "B14_NARRATOR_s6.wav",
+   "t0": 51.48,
+   "t1": 52.8994,
+   "text": "When the light goes, it moves.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "When the light goes, it moves.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.34,
+   "heard": "THEN WHEN THE LIGHT GOES IT MOVES",
+   "heard_ok": true,
+   "lufs": -16.206,
+   "lufs_padded": -16.728,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.4194,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "When",
+     "start": 51.501,
+     "end": 51.677,
+     "heard": "WHEN"
+    },
+    {
+     "w": "the",
+     "start": 51.677,
+     "end": 51.818,
+     "heard": "THE"
+    },
+    {
+     "w": "light",
+     "start": 51.818,
+     "end": 52.029,
+     "heard": "LIGHT"
+    },
+    {
+     "w": "goes,",
+     "start": 52.029,
+     "end": 52.24,
+     "heard": "GOES"
+    },
+    {
+     "w": "it",
+     "start": 52.24,
+     "end": 52.44,
+     "heard": "IT"
+    },
+    {
+     "w": "moves.",
+     "start": 52.44,
+     "end": 52.899,
+     "heard": "MOVES"
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "sentence": 1,
+   "speaker": "NARRATOR",
+   "file": "B15_NARRATOR_s1.wav",
+   "t0": 54.1,
+   "t1": 55.1186,
+   "text": "Still no power.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Still no power.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.72,
+   "heard": "STILL NO POWER BUT",
+   "heard_ok": true,
+   "lufs": -16.194,
+   "lufs_padded": -16.483,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.0186,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Still",
+     "start": 54.125,
+     "end": 54.34,
+     "heard": "STILL"
+    },
+    {
+     "w": "no",
+     "start": 54.34,
+     "end": 54.66,
+     "heard": "NO"
+    },
+    {
+     "w": "power.",
+     "start": 54.66,
+     "end": 55.119,
+     "heard": "POWER"
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "sentence": 2,
+   "speaker": "NARRATOR",
+   "file": "B15_NARRATOR_s2.wav",
+   "t0": 55.62,
+   "t1": 57.3082,
+   "text": "The flashlight has no batteries.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "The flashlight has no batteries.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.17,
+   "heard": "YES THE FLASHLIGHT HAS NO BATTERIES NO",
+   "heard_ok": true,
+   "lufs": -16.2,
+   "lufs_padded": -16.328,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 1.6882,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "The",
+     "start": 55.644,
+     "end": 55.808,
+     "heard": "THE"
+    },
+    {
+     "w": "flashlight",
+     "start": 55.808,
+     "end": 56.26,
+     "heard": "FLASHLIGHT"
+    },
+    {
+     "w": "has",
+     "start": 56.26,
+     "end": 56.46,
+     "heard": "HAS"
+    },
+    {
+     "w": "no",
+     "start": 56.46,
+     "end": 56.7,
+     "heard": "NO"
+    },
+    {
+     "w": "batteries.",
+     "start": 56.7,
+     "end": 57.308,
+     "heard": "BATTERIES"
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "sentence": 3,
+   "speaker": "BRODY",
+   "file": "B15_BRODY_s3.wav",
+   "t0": 59.3,
+   "t1": 59.9366,
+   "text": "I got it!",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "I got it!",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 13.18,
+   "heard": "YES I GOT IT I",
+   "heard_ok": true,
+   "lufs": -16.192,
+   "lufs_padded": -17.021,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6366,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "I",
+     "start": 59.316,
+     "end": 59.417,
+     "heard": "I"
+    },
+    {
+     "w": "got",
+     "start": 59.417,
+     "end": 59.62,
+     "heard": "GOT"
+    },
+    {
+     "w": "it!",
+     "start": 59.62,
+     "end": 59.937,
+     "heard": "IT"
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "sentence": 4,
+   "speaker": "BRODY",
+   "file": "B15_BRODY_s4.wav",
+   "t0": 60.49,
+   "t1": 60.9732,
+   "text": "Catch!",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Catch!",
+   "tts_lead": "Here,",
+   "tts_phonemes": null,
+   "limiter_db": 17.68,
+   "heard": "I CATCH SAID HE",
+   "heard_ok": true,
+   "lufs": -16.205,
+   "lufs_padded": -17.072,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4832,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Catch!",
+     "start": 60.503,
+     "end": 60.973,
+     "heard": "CATCH"
+    }
+   ]
+  },
+  {
+   "beat": "B15",
+   "sentence": 5,
+   "speaker": "NARRATOR",
+   "file": "B15_NARRATOR_s5.wav",
+   "t0": 62.55,
+   "t1": 63.2318,
+   "text": "Too late.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Too late.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 1.67,
+   "heard": "IT IS TOO LATE",
+   "heard_ok": true,
+   "lufs": -16.194,
+   "lufs_padded": -16.619,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.6818,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Too",
+     "start": 62.568,
+     "end": 62.79,
+     "heard": "TOO"
+    },
+    {
+     "w": "late.",
+     "start": 62.79,
+     "end": 63.232,
+     "heard": "LATE"
     }
    ]
   },
@@ -1147,8 +1647,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B16_NARRATOR_s1.wav",
-   "t0": 57.38,
-   "t1": 59.4471,
+   "t0": 65.05,
+   "t1": 67.1171,
    "text": "In one second of dark, it switched doors.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1171,51 +1671,51 @@
    "words": [
     {
      "w": "In",
-     "start": 57.399,
-     "end": 57.479,
+     "start": 65.069,
+     "end": 65.149,
      "heard": "IN"
     },
     {
      "w": "one",
-     "start": 57.476,
-     "end": 57.58,
+     "start": 65.146,
+     "end": 65.25,
      "heard": "ONE"
     },
     {
      "w": "second",
-     "start": 57.58,
-     "end": 57.98,
+     "start": 65.25,
+     "end": 65.65,
      "heard": "SECOND"
     },
     {
      "w": "of",
-     "start": 57.98,
-     "end": 58.14,
+     "start": 65.65,
+     "end": 65.81,
      "heard": "OF"
     },
     {
      "w": "dark,",
-     "start": 58.14,
-     "end": 58.47,
+     "start": 65.81,
+     "end": 66.14,
      "heard": "DARK"
     },
     {
      "w": "it",
-     "start": 58.47,
-     "end": 58.58,
+     "start": 66.14,
+     "end": 66.25,
      "heard": "IT",
-     "stamp": 58.42
+     "stamp": 66.09
     },
     {
      "w": "switched",
-     "start": 58.58,
-     "end": 59.02,
+     "start": 66.25,
+     "end": 66.69,
      "heard": "SWITCHED"
     },
     {
      "w": "doors.",
-     "start": 59.02,
-     "end": 59.447,
+     "start": 66.69,
+     "end": 67.117,
      "heard": "DOORS"
     }
    ]
@@ -1225,8 +1725,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B17_NARRATOR_s1.wav",
-   "t0": 61.55,
-   "t1": 62.7203,
+   "t0": 69.22,
+   "t1": 70.3903,
    "text": "He didn't say a word.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1249,32 +1749,32 @@
    "words": [
     {
      "w": "He",
-     "start": 61.592,
-     "end": 61.687,
+     "start": 69.262,
+     "end": 69.357,
      "heard": "HE"
     },
     {
      "w": "didn't",
-     "start": 61.687,
-     "end": 61.91,
+     "start": 69.357,
+     "end": 69.58,
      "heard": "DIDN'T"
     },
     {
      "w": "say",
-     "start": 61.91,
-     "end": 62.15,
+     "start": 69.58,
+     "end": 69.82,
      "heard": "SAY"
     },
     {
      "w": "a",
-     "start": 62.15,
-     "end": 62.35,
+     "start": 69.82,
+     "end": 70.02,
      "heard": "A"
     },
     {
      "w": "word.",
-     "start": 62.35,
-     "end": 62.72,
+     "start": 70.02,
+     "end": 70.39,
      "heard": "WORD"
     }
    ]
@@ -1284,8 +1784,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B17_NARRATOR_s2.wav",
-   "t0": 63.12,
-   "t1": 64.244,
+   "t0": 70.79,
+   "t1": 71.914,
    "text": "It found him anyway.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1308,26 +1808,26 @@
    "words": [
     {
      "w": "It",
-     "start": 63.137,
-     "end": 63.251,
+     "start": 70.807,
+     "end": 70.921,
      "heard": "IT"
     },
     {
      "w": "found",
-     "start": 63.251,
-     "end": 63.48,
+     "start": 70.921,
+     "end": 71.15,
      "heard": "FOUND"
     },
     {
      "w": "him",
-     "start": 63.48,
-     "end": 63.72,
+     "start": 71.15,
+     "end": 71.39,
      "heard": "HIM"
     },
     {
      "w": "anyway.",
-     "start": 63.72,
-     "end": 64.244,
+     "start": 71.39,
+     "end": 71.914,
      "heard": "ANYWAY"
     }
    ]
@@ -1337,8 +1837,96 @@
    "sentence": 3,
    "speaker": "NARRATOR",
    "file": "B17_NARRATOR_s3.wav",
-   "t0": 64.64,
-   "t1": 66.6031,
+   "t0": 72.31,
+   "t1": 73.202,
+   "text": "Light holds it.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Light holds it.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 3.3,
+   "heard": "LIGHT HOLDS IT AND",
+   "heard_ok": true,
+   "lufs": -16.201,
+   "lufs_padded": -16.31,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.892,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Light",
+     "start": 72.329,
+     "end": 72.51,
+     "heard": "LIGHT"
+    },
+    {
+     "w": "holds",
+     "start": 72.51,
+     "end": 72.99,
+     "heard": "HOLDS"
+    },
+    {
+     "w": "it.",
+     "start": 72.99,
+     "end": 73.202,
+     "heard": "IT"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 4,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s4.wav",
+   "t0": 73.6,
+   "t1": 74.5013,
+   "text": "Shadows don't.",
+   "gain_db": 0.0,
+   "pan": 0.0,
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null,
+   "tts_text": "Shadows don't.",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 2.66,
+   "heard": "YES SHADOWS DON'T",
+   "heard_ok": true,
+   "lufs": -16.195,
+   "lufs_padded": -16.086,
+   "true_peak_dbtp": -5.02,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.9013,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Shadows",
+     "start": 73.63,
+     "end": 74.08,
+     "heard": "SHADOWS"
+    },
+    {
+     "w": "don't.",
+     "start": 74.08,
+     "end": 74.501,
+     "heard": "DON'T"
+    }
+   ]
+  },
+  {
+   "beat": "B17",
+   "sentence": 5,
+   "speaker": "NARRATOR",
+   "file": "B17_NARRATOR_s5.wav",
+   "t0": 74.9,
+   "t1": 76.8631,
    "text": "If he turns, his shadow hits its hand.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1361,51 +1949,51 @@
    "words": [
     {
      "w": "If",
-     "start": 64.658,
-     "end": 64.749,
+     "start": 74.918,
+     "end": 75.009,
      "heard": "IF"
     },
     {
      "w": "he",
-     "start": 64.749,
-     "end": 64.84,
+     "start": 75.009,
+     "end": 75.1,
      "heard": "HE"
     },
     {
      "w": "turns,",
-     "start": 64.84,
-     "end": 65.315,
+     "start": 75.1,
+     "end": 75.575,
      "heard": "TURNS"
     },
     {
      "w": "his",
-     "start": 65.315,
-     "end": 65.4,
+     "start": 75.575,
+     "end": 75.66,
      "heard": "HIS",
-     "stamp": 65.2
+     "stamp": 75.46
     },
     {
      "w": "shadow",
-     "start": 65.4,
-     "end": 65.8,
+     "start": 75.66,
+     "end": 76.06,
      "heard": "SHADOW"
     },
     {
      "w": "hits",
-     "start": 65.8,
-     "end": 66.08,
+     "start": 76.06,
+     "end": 76.34,
      "heard": "HITS"
     },
     {
      "w": "its",
-     "start": 66.08,
-     "end": 66.269,
+     "start": 76.34,
+     "end": 76.529,
      "heard": "ITS"
     },
     {
      "w": "hand.",
-     "start": 66.269,
-     "end": 66.603,
+     "start": 76.529,
+     "end": 76.863,
      "heard": null
     }
    ]
@@ -1415,8 +2003,8 @@
    "sentence": 1,
    "speaker": "MILO",
    "file": "B18_MILO_s1.wav",
-   "t0": 67.2,
-   "t1": 67.7733,
+   "t0": 77.46,
+   "t1": 78.0333,
    "text": "Brody.",
    "gain_db": 0.0,
    "pan": -0.3,
@@ -1439,8 +2027,8 @@
    "words": [
     {
      "w": "Brody.",
-     "start": 67.22,
-     "end": 67.773,
+     "start": 77.48,
+     "end": 78.033,
      "heard": "BRODIE"
     }
    ]
@@ -1450,8 +2038,8 @@
    "sentence": 2,
    "speaker": "MILO",
    "file": "B18_MILO_s2.wav",
-   "t0": 68.17,
-   "t1": 69.1833,
+   "t0": 78.43,
+   "t1": 79.4433,
    "text": "Don't turn around.",
    "gain_db": 0.0,
    "pan": -0.3,
@@ -1474,21 +2062,103 @@
    "words": [
     {
      "w": "Don't",
-     "start": 68.186,
-     "end": 68.37,
+     "start": 78.446,
+     "end": 78.63,
      "heard": "DON'T"
     },
     {
      "w": "turn",
-     "start": 68.37,
-     "end": 68.61,
+     "start": 78.63,
+     "end": 78.87,
      "heard": "TURN"
     },
     {
      "w": "around.",
-     "start": 68.61,
-     "end": 69.183,
+     "start": 78.87,
+     "end": 79.443,
      "heard": "AROUND"
+    }
+   ]
+  },
+  {
+   "beat": "B18",
+   "sentence": 3,
+   "speaker": "BRODY",
+   "file": "B18_BRODY_s3.wav",
+   "t0": 79.84,
+   "t1": 80.2567,
+   "text": "Why?",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "Why?",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 18.5,
+   "heard": "WHY HE",
+   "heard_ok": true,
+   "lufs": -16.199,
+   "lufs_padded": -17.455,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.4167,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "Why?",
+     "start": 79.86,
+     "end": 80.257,
+     "heard": "WHY"
+    }
+   ]
+  },
+  {
+   "beat": "B18",
+   "sentence": 4,
+   "speaker": "BRODY",
+   "file": "B18_BRODY_s4.wav",
+   "t0": 80.66,
+   "t1": 81.4749,
+   "text": "What's behind me?",
+   "gain_db": 0.0,
+   "pan": -0.2,
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null,
+   "tts_text": "What's behind me?",
+   "tts_lead": null,
+   "tts_phonemes": null,
+   "limiter_db": 8.83,
+   "heard": "WELL WHAT'S BEHIND ME",
+   "heard_ok": true,
+   "lufs": -16.198,
+   "lufs_padded": -16.51,
+   "true_peak_dbtp": -6.2,
+   "true_peak_panned_dbtp": -5.02,
+   "dur": 0.8149,
+   "match": 1.0,
+   "words": [
+    {
+     "w": "What's",
+     "start": 80.68,
+     "end": 80.97,
+     "heard": "WHAT'S"
+    },
+    {
+     "w": "behind",
+     "start": 80.97,
+     "end": 81.26,
+     "heard": "BEHIND"
+    },
+    {
+     "w": "me?",
+     "start": 81.26,
+     "end": 81.475,
+     "heard": "ME"
     }
    ]
   },
@@ -1497,8 +2167,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B19_NARRATOR_s1.wav",
-   "t0": 70.08,
-   "t1": 72.0095,
+   "t0": 82.27,
+   "t1": 84.1995,
    "text": "Hit one thousand likes for part four.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1521,44 +2191,44 @@
    "words": [
     {
      "w": "Hit",
-     "start": 70.112,
-     "end": 70.256,
+     "start": 82.302,
+     "end": 82.446,
      "heard": "HIT"
     },
     {
      "w": "one",
-     "start": 70.256,
-     "end": 70.4,
+     "start": 82.446,
+     "end": 82.59,
      "heard": "ONE"
     },
     {
      "w": "thousand",
-     "start": 70.4,
-     "end": 70.88,
+     "start": 82.59,
+     "end": 83.07,
      "heard": "THOUSAND"
     },
     {
      "w": "likes",
-     "start": 70.88,
-     "end": 71.2,
+     "start": 83.07,
+     "end": 83.39,
      "heard": "LIKES"
     },
     {
      "w": "for",
-     "start": 71.2,
-     "end": 71.4,
+     "start": 83.39,
+     "end": 83.59,
      "heard": "FOR"
     },
     {
      "w": "part",
-     "start": 71.4,
-     "end": 71.68,
+     "start": 83.59,
+     "end": 83.87,
      "heard": "PART"
     },
     {
      "w": "four.",
-     "start": 71.68,
-     "end": 72.01,
+     "start": 83.87,
+     "end": 84.2,
      "heard": "FOUR"
     }
    ]
@@ -1568,8 +2238,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B19_NARRATOR_s2.wav",
-   "t0": 72.41,
-   "t1": 74.0821,
+   "t0": 84.6,
+   "t1": 86.2721,
    "text": "Before Brody turns to his door.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1592,38 +2262,38 @@
    "words": [
     {
      "w": "Before",
-     "start": 72.432,
-     "end": 72.786,
+     "start": 84.622,
+     "end": 84.976,
      "heard": "BEFORE"
     },
     {
      "w": "Brody",
-     "start": 72.786,
-     "end": 73.09,
+     "start": 84.976,
+     "end": 85.28,
      "heard": "BRODIE"
     },
     {
      "w": "turns",
-     "start": 73.09,
-     "end": 73.41,
+     "start": 85.28,
+     "end": 85.6,
      "heard": "TURNS"
     },
     {
      "w": "to",
-     "start": 73.41,
-     "end": 73.57,
+     "start": 85.6,
+     "end": 85.76,
      "heard": "TO"
     },
     {
      "w": "his",
-     "start": 73.57,
-     "end": 73.73,
+     "start": 85.76,
+     "end": 85.92,
      "heard": "HIS"
     },
     {
      "w": "door.",
-     "start": 73.73,
-     "end": 74.082,
+     "start": 85.92,
+     "end": 86.272,
      "heard": "DOOR"
     }
    ]

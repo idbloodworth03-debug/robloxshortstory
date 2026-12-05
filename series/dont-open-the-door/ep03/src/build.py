@@ -16,6 +16,11 @@ one story line, about 14-20 beats, the narrator at about 2.5-2.9 words per secon
 to 75 s, and one voice, one speed and one level per character with no whispers. Part 3 adds: Milo out loud is the
 narrator's exact render placed where he stands; the creator's two approved lines are exact; the monster is never seen
 moving in light and in the dark only as a slow finger creep or curl ('keep the rule'); the scripted holds stay.
+Story v3 adds: the second half's approved lines word for word (data.py APPROVED_V3); a runtime up to data.py's
+RUNTIME_MAX (90 s: the creator approved about 86 s for this episode); mixed speakers inside a beat (data.py 'speakers',
+one per sentence; without it every sentence is the beat's voice, as before) and per-beat gaps; no laugh or comedy sound
+after B10. The narrator's pace is counted over his own sentences, with every scripted hold out (a lead over 0.3 s, a
+tail over 0.5 s, a gap over GAP); for a beat with one speaker and GAP gaps that is exactly the old per-beat count.
 """
 import json
 import re
@@ -29,9 +34,10 @@ import voices as V  # noqa: E402
 
 EP = HERE.parent
 REPO = EP.parent.parent.parent
-STATUS_LINE_DRAFT = "Status: story v2, approved with the creator's two line changes; times pre-measured (step 2 not run)."
-STATUS_LINE_MEASURED = ("Status: story v2, approved with the creator's two line changes; step 2 done: every time below "
-                        "is measured from the rendered voices.")
+STATUS_LINE_DRAFT = ("Status: story v3, approved (\"Approved\"): B01-B12 as v2, new lines in B13-B18; times "
+                     "pre-measured (step 2 not run).")
+STATUS_LINE_MEASURED = ("Status: story v3, approved (\"Approved\"): B01-B12 as v2, new lines in B13-B18; step 2 done: "
+                        "every time below is measured from the rendered voices.")
 
 NUM_WORDS = {250: "two hundred fifty", 500: "five hundred", 1000: "one thousand", 2500: "twenty-five hundred"}
 NEXT_PART = {2: "two", 3: "three", 4: "four", 5: "five"}
@@ -116,7 +122,7 @@ for i, src in enumerate(D.BEATS, 1):
     b = dict(src)
     b["id"] = f"B{i:02d}"
     for k, v in dict(freeze=False, hold=0.0, hold_in=None, hold_min=None, laugh=False, source=None, peak_at=None,
-                     continues=False, gaps=None).items():
+                     continues=False, gaps=None, speakers=None, sources=None).items():
         b.setdefault(k, v)
     b["data_dur"] = src["dur"]
     b["target_dur"] = D.OUTLINE_TARGETS[b["id"]]
@@ -129,13 +135,34 @@ for i, src in enumerate(D.BEATS, 1):
     t += b["dur"]
     b["end"] = round(t, 2)
     b["sentences"] = sentences_of(b["narration"]) if b["voice"] else []
+    # each sentence's speaker (story v3: a beat may mix speakers); without 'speakers' every sentence is the voice
+    b["speakers"] = list(b["speakers"] or [b["voice"]] * len(b["sentences"]))
+    b["mixed"] = len(set(b["speakers"])) > 1
+    b["sources"] = dict(b["sources"] or ({b["voice"]: b["source"]} if b["source"] else {}))
+    if b["source"] is None and b["voice"] in b["sources"]:
+        b["source"] = b["sources"][b["voice"]]
     b["words"] = len(words_of(b["narration"]))
     b["wps"] = b["words"] / b["dur"] if b["words"] else 0.0
-    b["held"] = (max(0.0, b["lead"] - NORMAL_LEAD) + max(0.0, b["tail"] - NORMAL_TAIL)) if b["voice"] else b["dur"]
-    b["talk"] = b["dur"] - b["held"]
-    b["wps_talk"] = b["words"] / b["talk"] if b["words"] else 0.0
     b["gaps"] = list(b["gaps"] or [D.GAP] * max(0, len(b["clips"]) - 1))
     assert len(b["gaps"]) == max(0, len(b["clips"]) - 1), (b["id"], "one gap per pair of sentences")
+    b["held"] = (max(0.0, b["lead"] - NORMAL_LEAD) + max(0.0, b["tail"] - NORMAL_TAIL)
+                 + sum(max(0.0, g - D.GAP) for g in b["gaps"])) if b["voice"] else b["dur"]
+    b["talk"] = b["dur"] - b["held"]
+    b["wps_talk"] = b["words"] / b["talk"] if b["words"] else 0.0
+    # per sentence: its speaker, words, talk time (its clip, plus the lead / gap after it / tail up to the normal
+    # 0.3 / GAP / 0.5 s) and span (the same with the holds in). A beat's sentences sum to its talk and its length.
+    rows, n_s = [], len(b["sentences"])
+    for k, (s_, spk) in enumerate(zip(b["sentences"], b["speakers"])):
+        c = b["clips"][k] if k < len(b["clips"]) else 0.0
+        talk, span = c, c
+        if k == 0:
+            talk, span = talk + min(b["lead"], NORMAL_LEAD), span + b["lead"]
+        if k < n_s - 1:
+            talk, span = talk + min(b["gaps"][k], D.GAP), span + b["gaps"][k]
+        else:
+            talk, span = talk + min(b["tail"], NORMAL_TAIL), span + b["tail"]
+        rows.append({"k": k + 1, "speaker": spk, "text": s_, "words": len(words_of(s_)), "talk": talk, "span": span})
+    b["rows"] = rows
     s_t, starts = b["start"] + b["lead"], []
     for k, c in enumerate(b["clips"]):
         starts.append(round(s_t, 2))
@@ -167,15 +194,18 @@ def check(lst, ok, name, detail):
 words_total = sum(b["words"] for b in beats)
 by_voice = {}
 for b in spoken:
-    by_voice[b["voice"]] = by_voice.get(b["voice"], 0) + b["words"]
+    for r in b["rows"]:
+        by_voice[r["speaker"]] = by_voice.get(r["speaker"], 0) + r["words"]
 freeze_len = sum(b["dur"] for b in beats if b["freeze"])
 goal_words = NUM_WORDS.get(D.LIKE_GOAL, str(D.LIKE_GOAL))
 next_part = NEXT_PART[D.EPISODE + 1]
-narr_words = sum(b["words"] for b in narr)
-narr_avg_talk = narr_words / sum(b["talk"] for b in narr)
-narr_avg_beat = narr_words / sum(b["dur"] for b in narr)
-narr_nocta = [b for b in narr if not b["freeze"]]
-narr_avg_talk_nocta = sum(b["words"] for b in narr_nocta) / sum(b["talk"] for b in narr_nocta)
+# the narrator's pace over his own sentences (a beat with mixed speakers counts only his; see the docstring)
+narr_rows = [r for b in spoken for r in b["rows"] if r["speaker"] == "NARRATOR"]
+narr_words = sum(r["words"] for r in narr_rows)
+narr_avg_talk = narr_words / sum(r["talk"] for r in narr_rows)
+narr_avg_beat = narr_words / sum(r["span"] for r in narr_rows)
+narr_rows_nocta = [r for b in spoken if not b["freeze"] for r in b["rows"] if r["speaker"] == "NARRATOR"]
+narr_avg_talk_nocta = sum(r["words"] for r in narr_rows_nocta) / sum(r["talk"] for r in narr_rows_nocta)
 
 # ---- the creator's direction (hard)
 check(hard, TOTAL <= MAX_RUNTIME, f"Runtime <= {MAX_RUNTIME:.1f} s", f"{TOTAL:.2f} s")
@@ -187,7 +217,7 @@ check(hard, not bad, f"No beat over {BEAT_WPS_MAX:.1f} w/s over its own length (
       ", ".join(bad) or f"max {mx['wps']:.2f} ({mx['id']}, {mx['voice']})")
 check(hard, NARR_AVG_RANGE[0] <= narr_avg_talk <= NARR_AVG_RANGE[1],
       f"Narrator average {NARR_AVG_RANGE[0]}-{NARR_AVG_RANGE[1]} w/s with the scripted holds out (leads over "
-      f"{NORMAL_LEAD} s, tails over {NORMAL_TAIL} s)",
+      f"{NORMAL_LEAD} s, tails over {NORMAL_TAIL} s, gaps over {D.GAP} s; his own sentences)",
       f"{narr_avg_talk:.2f} w/s ({narr_avg_talk_nocta:.2f} without the CTA; {narr_avg_beat:.2f} with the holds in)")
 long_s = [f"{b['id']}: '{s}' ({len(words_of(s))} w)" for b in spoken for s in b["sentences"]
           if len(words_of(s)) > SENTENCE_MAX_WORDS]
@@ -204,6 +234,9 @@ cast_bad = []
 for b in spoken:
     if b["voice"] not in CAST:
         cast_bad.append(f"{b['id']}: {b['voice']} is not in VOICE_CAST")
+    if len(b["speakers"]) != len(b["sentences"]) or b["speakers"][0] != b["voice"]:
+        cast_bad.append(f"{b['id']}: speakers {b['speakers']} (one per sentence, the first = voice)")
+    cast_bad += [f"{b['id']}: speaker {s} is not in VOICE_CAST" for s in set(b["speakers"]) if s not in CAST]
     extra = [k for k in PER_LINE_VOICE_KEYS if k in D.BEATS[int(b["id"][1:]) - 1]]
     if extra:
         cast_bad.append(f"{b['id']}: per-line voice setting {extra}")
@@ -221,11 +254,19 @@ if V.FX.get("bright") != "highpass=f=120,treble=g=3" or V.VOICES["BRODY"] != ("a
     cast_bad.append("BRODY is not am_puck x1.15 with exactly highpass=f=120,treble=g=3")
 if V.VOICES["NARRATOR"] != ("am_adam", 1.09, None):
     cast_bad.append("NARRATOR is not am_adam x1.09, dry")
+# A TTS lead word is VIDEO_RULES D2's fix for a swallowed first consonant (a throwaway word cut off at the first
+# pause: a change to the text sent to the TTS, like a respelling or phonemes, not a voice setting). It is allowed only
+# on a clip whose voices.py TTS_FIX names it; any other lead in a rendered clip is flagged.
+LEAD_OK = {k: v["lead"] for k, v in V.TTS_FIX.items() if v.get("lead")}
 for m in MANIFEST:
     want = V.VOICES[m["speaker"]]
     want_fx = V.FX[want[2]] if want[2] else "none"
-    if (m["kokoro"], m["speed"], m["fx"]) != (want[0], want[1], want_fx) or any(m.get(k) for k in ("tts_lead",)):
+    stray_lead = m.get("tts_lead") and LEAD_OK.get(f"{m['beat']}_s{m['sentence']}") != m["tts_lead"]
+    if (m["kokoro"], m["speed"], m["fx"]) != (want[0], want[1], want_fx) or stray_lead:
         cast_bad.append(f"{m['file']}: rendered {m['kokoro']} x{m['speed']} {m['fx']}")
+    if m["beat"] in BY_ID and BY_ID[m["beat"]]["speakers"][m["sentence"] - 1] != m["speaker"]:
+        cast_bad.append(f"{m['file']}: rendered as {m['speaker']}, the beat says "
+                        f"{BY_ID[m['beat']]['speakers'][m['sentence'] - 1]}")
 spread = (max(m["lufs"] for m in MANIFEST) - min(m["lufs"] for m in MANIFEST)) if MANIFEST else 0.0
 if MANIFEST and spread > 0.1:
     cast_bad.append(f"clip loudness spread {spread:.3f} dB (D3: within about 0.1 dB)")
@@ -248,36 +289,54 @@ if not V.PAN_SPEAKER.get("MILO"):
 if milo and "lip-sync" not in milo["plan"]:
     milo_bad.append("VOICE_CAST MILO does not say 'no lip-sync'")
 for b in spoken:
-    if b["voice"] == "MILO":
-        if "(OUT LOUD)" not in b["captions"] or "(OUT LOUD)" not in b["onscreen"]:
-            milo_bad.append(f"{b['id']}: no '(OUT LOUD)' tag")
-        if not b["source"]:
-            milo_bad.append(f"{b['id']}: no source (where he stands)")
-    if b["voice"] in ("BRODY", "MILO") and not b["source"]:
-        milo_bad.append(f"{b['id']}: in-scene line without a source")
-    if b["voice"] not in ("NARRATOR", "BRODY", "MILO"):
-        milo_bad.append(f"{b['id']}: {b['voice']} speaks (the monster never speaks in Part 3)")
+    for spk in dict.fromkeys(b["speakers"]):  # every speaker of the beat (story v3: a beat may mix them)
+        if spk == "MILO":
+            if "(OUT LOUD)" not in b["captions"] or "(OUT LOUD)" not in b["onscreen"]:
+                milo_bad.append(f"{b['id']}: no '(OUT LOUD)' tag")
+            if not b["sources"].get(spk):
+                milo_bad.append(f"{b['id']}: no source (where he stands)")
+        if spk in ("BRODY", "MILO") and not b["sources"].get(spk):
+            milo_bad.append(f"{b['id']}: in-scene line ({spk}) without a source")
+        if spk not in ("NARRATOR", "BRODY", "MILO"):
+            milo_bad.append(f"{b['id']}: {spk} speaks (the monster never speaks in Part 3)")
+milo_where = [b["id"] for b in spoken if "MILO" in b["speakers"]]
+if milo_where != ["B18"]:
+    milo_bad.append(f"Milo speaks out loud in {milo_where} (only in B18)")
 if V.COPIES or any(v.get("copies") for v in D.VOICE_CAST):
     milo_bad.append("copies are cast, but the monster never speaks in Part 3")
 for m in MANIFEST:
     if m["pan"] != V.PAN_SPEAKER[m["speaker"]]:
         milo_bad.append(f"{m['file']}: placed at pan {m['pan']}, not {V.PAN_SPEAKER[m['speaker']]}")
-mlines = [b for b in spoken if b["voice"] == "MILO"]
+mlines = [b for b in spoken if "MILO" in b["speakers"]]
 check(hard, not milo_bad, "Milo out loud = the narrator's exact render, placed where he stands, tagged (OUT LOUD), no "
-      "lip-sync; in-scene lines placed where the speaker stands; no copies (the monster never speaks)",
+      "lip-sync, only in B18; in-scene lines placed where the speaker stands; no copies (the monster never speaks)",
       "; ".join(milo_bad) or ", ".join(f"{b['id']} MILO at pan {V.PAN_SPEAKER['MILO']:+.1f}" for b in mlines)
       + f"; BRODY at pan {V.PAN_SPEAKER['BRODY']:+.1f}; NARRATOR centred")
 
+# the approved lines, exactly: v2's two locked lines (kept verbatim in story v3: B14's are its 2nd and 3rd sentences,
+# B17's is its last) and story v3's second half, every sentence with its speaker (data.py APPROVED_V3)
 lock_bad = []
-if BY_ID["B14"]["narration"] != D.LOCKED_LINES["B14"]:
-    lock_bad.append(f"B14 is '{BY_ID['B14']['narration']}'")
+b14 = BY_ID["B14"]["sentences"]
+lk14 = sentences_of(D.LOCKED_LINES["B14"])
+if not any(b14[i:i + len(lk14)] == lk14 for i in range(len(b14))):
+    lock_bad.append(f"B14 is {b14}")
 b17 = BY_ID["B17"]["sentences"]
-if len(b17) != 3 or b17[2] != D.LOCKED_LINES["B17_s3"] or b17[:2] != ["He didn't say a word.", "It found him anyway."]:
+if not b17 or b17[-1] != D.LOCKED_LINES["B17_s3"] or b17[:2] != ["He didn't say a word.", "It found him anyway."]:
     lock_bad.append(f"B17 is {b17}")
-if BY_ID["B18"]["voice"] != "MILO" or BY_ID["B18"]["narration"] != "Brody. Don't turn around.":
-    lock_bad.append("B18 is not Milo's out-loud 'Brody. Don't turn around.'")
-check(hard, not lock_bad, "The creator's two approved lines, exactly (B14; B17's third sentence, before Milo's "
-      "out-loud line)", "; ".join(lock_bad) or f"B14 '{D.LOCKED_LINES['B14']}'; B17 s3 '{D.LOCKED_LINES['B17_s3']}'")
+for bid, want in getattr(D, "APPROVED_V3", {}).items():
+    got = [(s, t) for s, t in zip(BY_ID[bid]["speakers"], BY_ID[bid]["sentences"])]
+    if got != [tuple(x) for x in want]:
+        lock_bad.append(f"{bid} is {got}, approved {want}")
+n_v3 = sum(len(v) for v in getattr(D, "APPROVED_V3", {}).values())
+check(hard, not lock_bad, "The approved lines, exactly: story v3's second half (B13-B18, every sentence and its "
+      "speaker) and v2's two locked lines (B14's 'Up all night. We sleep straight to sunset.'; B17's last sentence)",
+      "; ".join(lock_bad) or f"{n_v3} v3 sentences in B13-B18; B14 '{D.LOCKED_LINES['B14']}'; B17 s{len(b17)} "
+      f"'{D.LOCKED_LINES['B17_s3']}'")
+after10 = [b for b in beats if int(b["id"][1:]) > 10]
+gags = [b["id"] for b in after10 if b["laugh"] or re.search(r"bwomp|boing|slide.whistle|kazoo|rimshot|sad trombone",
+                                                            b["sfx"].lower())]
+check(hard, not gags, "No laugh, gag or comedy sound after B10 (Brody's v3 lines read flat)",
+      ", ".join(gags) or f"B11-{beats[-1]['id']}: none")
 digits = [b["id"] for b in beats if re.search(r"\d", b["narration"])]
 check(hard, not digits, "No digits in the narration", ", ".join(digits) or "none")
 hook_done = hook_beats[-1]["end"] if hook_beats else 0.0
@@ -334,7 +393,8 @@ mism += [f"{b['id']} {len(b['sentences'])} sentences vs {len(b['clips'])} clips"
          if len(b["sentences"]) != len(b["clips"])]
 mism += [f"{b['id']} wordless with clips or a lead/tail" for b in beats if not b["voice"]
          and (b["clips"] or b["lead"] or b["tail"])]
-check(hard, not mism, f"Beat lengths add up (lead + clips + {D.GAP} s gaps + tail; one clip per sentence)",
+check(hard, not mism, f"Beat lengths add up (lead + clips + gaps ({D.GAP} s, or the beat's own) + tail; one clip "
+      "per sentence)",
       "; ".join(mism) or "all beats")
 if MEASURED:
     off = [f"{b['id']} data {b['data_dur']:.2f}/{b['clips']} vs audio {b['dur']:.2f}/"
@@ -432,10 +492,18 @@ check(hard, not hits, "No forbidden platform or brand words (A9)", ", ".join(hit
 odd = [f"{b['id']} {b['dur']:.2f} s" for b in narr if b["part"] not in ("HOOK", "HOOK 2") and not b["freeze"]
        and not (3.0 <= b["dur"] <= 6.0)]
 check(soft, not odd, "Narrator beats about 3-6 s (hook and freeze excepted)", ", ".join(odd) or "all in range")
-brody = [b for b in spoken if b["voice"] == "BRODY"]
-bros = [b for b in brody if len(re.findall(r"\bbro\b", b["narration"].lower())) > 1]
-check(soft, 2 <= len(brody) <= 4 and not bros, "Brody: 2-4 lines, at most one 'bro' each",
-      ", ".join(f"{b['id']} {b['words']} w" for b in brody))
+brody = [b for b in spoken if "BRODY" in b["speakers"]]
+brody_early = [b for b in brody if int(b["id"][1:]) <= 10]  # the laughs (story v3's lines after B10 are read flat)
+
+
+def brody_words(b):
+    return " ".join(s_ for s_, sp in zip(b["sentences"], b["speakers"]) if sp == "BRODY")
+
+
+bros = [b for b in brody if len(re.findall(r"\bbro\b", brody_words(b).lower())) > 1]
+check(soft, 2 <= len(brody_early) <= 4 and not bros and not any(b["laugh"] for b in brody if b not in brody_early),
+      "Brody: 2-4 lines up to B10 (the laughs), his lines after B10 read flat (no laugh); at most one 'bro' a line",
+      ", ".join(f"{b['id']} {len(words_of(brody_words(b)))} w" for b in brody))
 ell = sum(b["narration"].count("...") for b in beats)
 check(soft, ell == 0, "No '...' pauses", f"{ell}")
 line_rows = [(b["first_word_t"], b["narration"], b["id"]) for b in spoken]
@@ -481,7 +549,7 @@ shares = {v: 100.0 * n / words_total for v, n in by_voice.items()}
 check(info, True, "Words per voice", f"{words_total} in all: " + ", ".join(
     f"{v['voice']} {by_voice.get(v['voice'], 0)} ({shares.get(v['voice'], 0):.0f}%)" for v in D.VOICE_CAST))
 held_total = sum(b["held"] for b in spoken)
-check(info, True, "Held silence in the spoken beats (leads over 0.3 s, tails over 0.5 s)",
+check(info, True, f"Held silence in the spoken beats (leads over 0.3 s, tails over 0.5 s, gaps over {D.GAP} s)",
       f"{held_total:.2f} s, plus {sum(b['dur'] for b in beats if not b['voice']):.2f} s of wordless action")
 check(info, True, "Laughs", f"{len(laughs)}: " + ", ".join(f"{b['id']} {tc(b['start'])} ({pct(b['start'], TOTAL):.0f}%)"
                                                           for b in laughs)
@@ -523,6 +591,18 @@ def esc(x):
 def voice_tag(b):
     if not b["voice"]:
         return "NO VOICE (wordless action)."
+    if b["mixed"]:  # story v3: each speaker of the beat, with the sentences it speaks
+        parts = []
+        for spk in dict.fromkeys(b["speakers"]):
+            v = CAST[spk]
+            ks = [str(i) for i, x in enumerate(b["speakers"], 1) if x == spk]
+            tag = f"{spk} ({v['kokoro']} x{v['speed']:.2f}"
+            if v.get("same_as"):
+                tag += f", the {v['same_as']}'s exact render"
+            if b["sources"].get(spk):
+                tag += f", placed {b['sources'][spk]}, pan {V.PAN_SPEAKER[spk]:+.1f}"
+            parts.append(tag + f"; sentence{'s' if len(ks) > 1 else ''} {', '.join(ks)})")
+        return "VOICES: " + "; ".join(parts) + "."
     v = CAST[b["voice"]]
     tag = f"VOICE: {b['voice']} ({v['kokoro']} x{v['speed']:.2f}"
     if v.get("same_as"):
@@ -547,8 +627,9 @@ def gaps_txt(b):
 out = {
     "series": D.SERIES, "episode": D.EPISODE, "title": D.TITLE, "story_version": D.STORY_VERSION,
     "like_goal": D.LIKE_GOAL, "target_wps": 2.7, "target_wps_range": list(NARR_AVG_RANGE),
-    "status": ("story v2 approved (with the creator's two line changes); times measured from the rendered voice lines"
-               if MEASURED else "story v2 approved (with the creator's two line changes); times pre-measured"),
+    "status": ("story v3 approved (\"Approved\"; B01-B12 as v2); times measured from the rendered voice lines"
+               if MEASURED else "story v3 approved (\"Approved\"; B01-B12 as v2); times pre-measured"),
+    "runtime_note": D.RUNTIME_NOTE,
     "gap_between_sentences": D.GAP,
     "runtime": TOTAL,
     "voices": {v["voice"]: {"kokoro": v["kokoro"], "speed": v["speed"], "fx": v["fx"], "same_as": v["same_as"],
@@ -558,7 +639,8 @@ out = {
         "segments": b["segments"], "continues": b["continues"],
         "sfx": (voice_tag(b) + " " + b["sfx"]).strip(), "music": b["music"],
         "onscreen_text": (b["onscreen"] + " Captions: " + b["captions"]).strip(), "emphasis": b["emphasis"],
-        "voice": b["voice"], "sync_voice": None, "part": b["part"], "whisper": b["whisper"], "freeze": b["freeze"],
+        "voice": b["voice"], "speakers": b["speakers"], "sources": b["sources"], "sync_voice": None, "part": b["part"],
+        "whisper": b["whisper"], "freeze": b["freeze"],
         "emotion": b["emotion"], "action": b["action"], "location": b["location"], "camera": b["camera"],
         "captions": b["captions"], "target_dur": b["target_dur"], "target_start": b["target_start"],
         "audio": b["audio"], "source": b["source"], "hold": b["hold"], "hold_in": b["hold_in"], "held": round(b["held"], 2),
@@ -592,14 +674,22 @@ bs = [
 for b in beats:
     line = f"\"{b['narration']}\"" if b["narration"] else "(no words: wordless action)"
     spk = SPEAKER_LABEL[b["voice"]] + (f", {b['source']}" if b["source"] else "")
+    if b["mixed"]:  # story v3: each speaker with the sentences it speaks
+        spk = "; ".join(SPEAKER_LABEL[x] + " s" + ", s".join(str(i) for i, y in enumerate(b["speakers"], 1) if y == x)
+                        + (f", {b['sources'][x]}" if b["sources"].get(x) else "") for x in dict.fromkeys(b["speakers"]))
     if b["voice"]:
         v = CAST[b["voice"]]
         clips = b["audio"]["clip_lens"] if b["audio"] else b["clips"]
+        who = [f" ({x})" if b["mixed"] else "" for x in b["speakers"]]
+        vtxt = ("; ".join(f"{x} {CAST[x]['kokoro']} x{CAST[x]['speed']:.2f}"
+                          + (f", pan {V.PAN_SPEAKER[x]:+.1f}" if V.PAN_SPEAKER[x] else "")
+                          for x in dict.fromkeys(b["speakers"])) if b["mixed"] else
+                f"{v['kokoro']} x{v['speed']:.2f}"
+                + (f", pan {V.PAN_SPEAKER[b['voice']]:+.1f}" if V.PAN_SPEAKER[b['voice']] else ""))
         aud = (f"{b['dur']:.2f} s beat{', measured' if b['audio'] else ''} = lead {b['lead']:.2f} + clips "
-               + " + ".join(f"{c:.2f}" for c in clips)
+               + " + ".join(f"{c:.2f}{w}" for c, w in zip(clips, who))
                + (f" (+{gaps_txt(b)} s between)" if len(clips) > 1 else "")
-               + f" + tail {b['tail']:.2f}; {v['kokoro']} x{v['speed']:.2f}"
-               + (f", pan {V.PAN_SPEAKER[b['voice']]:+.1f}" if V.PAN_SPEAKER[b['voice']] else "")
+               + f" + tail {b['tail']:.2f}; {vtxt}"
                + f"; {b['words']} w, {b['wps']:.2f} w/s"
                + (f"; hold {b['hold']:.2f} s ({b['hold_in']})" if b["hold"] else "")
                + f"; outline {b['target_dur']:.2f} s at {tc(b['target_start'])}")
@@ -625,9 +715,19 @@ readthrough = []
 for b in beats:
     head = f"**{b['id']}** `{tc(b['start'])}` "
     body = f"{head}_{esc(b['action'])}_"
-    if b["voice"]:
+    if b["voice"] and not b["mixed"]:
         who = READ_WHO[b["voice"]] + (f", {b['source']}" if b["source"] else "")
         body += f"  \n**{who}:** {b['narration']}"
+    elif b["voice"]:  # story v3: one line per run of the same speaker
+        runs = []
+        for s_, sp in zip(b["sentences"], b["speakers"]):
+            if runs and runs[-1][0] == sp:
+                runs[-1][1].append(s_)
+            else:
+                runs.append((sp, [s_]))
+        for sp, ss in runs:
+            who = READ_WHO[sp] + (f", {b['sources'][sp]}" if b["sources"].get(sp) else "")
+            body += f"  \n**{who}:** {' '.join(ss)}"
     if b["onscreen"] not in ("", "(none)"):
         body += f"  \n*Overlays:* {esc(b['onscreen'])}"
     readthrough.append(body)
@@ -637,15 +737,21 @@ voice_rows = "\n".join(
     f"{V.PAN_SPEAKER[v['voice']]:+.1f} | {esc(v['plan'])} | {esc(v['mix'])} |" for v in D.VOICE_CAST)
 voice_lines = []
 for v in D.VOICE_CAST:
-    bl = [b for b in spoken if b["voice"] == v["voice"]]
-    voice_lines.append(f"**{v['voice']}** ({sum(b['words'] for b in bl)} words, {len(bl)} "
+    bl = [b for b in spoken if v["voice"] in b["speakers"]]
+    voice_lines.append(f"**{v['voice']}** ({by_voice.get(v['voice'], 0)} words, {len(bl)} "
                        f"line{'s' if len(bl) != 1 else ''})\n")
-    voice_lines += [f"- {b['id']} @ {tc(b['start'])} ({b['dur']:.2f} s): {b['narration']}" for b in bl]
+    voice_lines += [f"- {b['id']} @ {tc(b['start'])} ({b['dur']:.2f} s): "
+                    + (" ".join(s_ for s_, sp in zip(b["sentences"], b["speakers"]) if sp == v["voice"])
+                       if b["mixed"] else b["narration"]) for b in bl]
     voice_lines.append("")
 plants = "\n".join(f"| {esc(a)} | {esc(b)} | {esc(c)} |" for a, b, c in D.PLANTS)
 cta_rows = "\n".join(f"| {g} | {line} | {card} |" for g, line, card in D.CTA_ALTERNATES)
 notes_rows = "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in D.NOTES_RESPONSE)
 appr_rows = "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in D.APPROVAL)
+PREV = getattr(D, "APPROVAL_PREVIOUS", None)
+prev_block = ([f"Still in force from the approval of story v{D.STORY_VERSION - 1}: \"{PREV[0]}\".", "",
+               "| Point | What it means |", "|---|---|", "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in PREV[1]), ""]
+              if PREV else [])
 vq_rows = "\n".join(f"| {esc(q)} | {esc(a)} |" for q, a in D.VIEWER_QUESTIONS)
 shot_rows = "\n".join(f"| {s} | {', '.join(x['beats'])} | {esc(d)} |" for (s, d), x in zip(D.SHOT_PLAN, out["shots"]))
 mon_rows = "\n".join(f"| {a} | {s} | {esc(f)} | {li} | {esc(v)} | {m or 'no: frozen or still'} |"
@@ -677,8 +783,8 @@ if MEASURED:
         f"(one WAV per sentence + manifest.json), `audio/voice-track.wav` (48 kHz 24-bit; Brody and Milo out loud "
         f"placed where they stand), `voice-track-preview.mp3`, `voice-timeline.png`, `timing.json`, "
         f"`word_times.json`.", "",
-        "**Against the outline's targets** (v2 as approved, before the two line changes; a move over 0.3 s is "
-        "marked):", "",
+        "**Against the reference lengths** (OUTLINE_TARGETS: B01-B12, B16 and B19 the v2 outline's, as approved "
+        "before its two line changes; B13-B15, B17 and B18 the story v3 plan; a move over 0.3 s is marked):", "",
         "| Beat | Speaker | Outline dur | Measured dur | Outline start | Start | Start moved | Length moved |",
         "|---|---|---|---|---|---|---|---|", *rows, "",
         f"Runtime {TOTAL:.2f} s (outline {sum(D.OUTLINE_TARGETS.values()):.2f} s; limit {MAX_RUNTIME:.1f} s).", "",
@@ -689,7 +795,8 @@ if MEASURED:
         "| Clip | Line | Heard | Every word | LUFS | dBTP | Pan |", "|---|---|---|---|---|---|---|", rec_rows, "",
         "**TTS-text fixes** (`voices.py` TTS_FIX; never a speed):", "", fixes, "",
         "**Still missed after 3 or more tries:**", "", unres, "",
-        "**Each spoken beat as it plays** (its clips in place, 0.4 s apart; a miss here is reported, not fixed):", "",
+        f"**Each spoken beat as it plays** (its clips in place, {D.GAP} s apart or the beat's own gaps; a miss here is "
+        "reported, not fixed):", "",
         "| Beat | Heard | Every word |", "|---|---|---|",
         "\n".join(f"| {k} | {esc(x['heard_beat'])} | {'yes' if x['heard_beat_ok'] else 'NO'} |"
                   for k, x in TIMING.items() if x.get('heard_beat') is not None), "",
@@ -706,7 +813,8 @@ S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
       f"| **Rule** | {D.RULE_NO}: \"{D.RULE_TEXT}\" (broken on screen in B10-B11; the stamp lands on 'back' in "
       f"{stamp['id']}, {tc(stamp_t)}, {pct(stamp_t, TOTAL):.0f}%; tally 2 -> 3) |",
       f"| **Story clock** | {D.CLOCK} |",
-      f"| **Runtime** | {TOTAL:.2f} s (limit {MAX_RUNTIME:.1f} s), one cut for YouTube Shorts and TikTok |",
+      f"| **Runtime** | {TOTAL:.2f} s (limit {MAX_RUNTIME:.1f} s: {D.RUNTIME_NOTE}), one cut for YouTube Shorts and "
+      "TikTok |",
       f"| **Spoken words** | {words_total} ({nar_bar}). The monster never speaks |",
       f"| **Narrator pace** | {narr_avg_talk:.2f} words/s across his beats with the held silences out "
       f"({narr_avg_talk_nocta:.2f} without the CTA; {narr_avg_beat:.2f} with them in); fastest beat over its own "
@@ -728,8 +836,8 @@ S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
       "this file, BEAT_SHEET.md, beats.json and narration.txt |", "",
       "**The episode in one breath:** " + D.SUMMARY, "", "---", "",
       "## What the approval settles", "",
-      f"The creator's reply to story v2: \"{D.APPROVAL_REPLY}\".", "",
-      "| Point | What it means |", "|---|---|", appr_rows, "", "---", "",
+      f"The creator's reply to story v{D.STORY_VERSION}: \"{D.APPROVAL_REPLY}\".", "",
+      "| Point | What it means |", "|---|---|", appr_rows, ""] + prev_block + ["---", "",
       "## Your notes, and what Part 3 does", "",
       "| Your note | What Part 3 does |", "|---|---|", notes_rows, "", "---", "",
       "## 1. Read-through", "",
@@ -747,8 +855,9 @@ S += [f"- {c}" for c in D.CANON_CHECKS]
 S += ["", "---", "",
       "## 4. Voices", "",
       "One voice, one speed and one level per character, for every line. No whispering, no emotional delivery, no "
-      "pitch shifts and no per-line speed changes. Milo's one line in the scene is the narrator's exact render; only "
-      "where he stands and the (OUT LOUD) tag set it apart.", "",
+      "pitch shifts and no per-line speed changes. Milo's lines in the scene (B18) are the narrator's exact render; "
+      "only where he stands and the (OUT LOUD) tag set them apart. In a beat with mixed speakers (story v3: B13, B14, "
+      "B15, B18) each sentence is its own clip in its own speaker's voice.", "",
       "| Voice | Who | Kokoro voice | Speed | Effects | Pan | Plan | Mix |",
       "|---|---|---|---|---|---|---|---|", voice_rows, "",
       "**Lines per voice:**", ""] + voice_lines + [
@@ -770,7 +879,8 @@ S += ["", "---", "",
       "## 8. Where this departs from the house rules (approved with the story)", ""] + [
       f"{i}. {d}" for i, d in enumerate(D.DEVIATIONS, 1)] + [
       "", "---", "",
-      "## 9. Bible changes (approved; applied to SERIES_BIBLE.md in commit 1aa82a0)", ""] + [
+      "## 9. Bible changes (approved; applied to SERIES_BIBLE.md: story v2's in commit 1aa82a0, story v3's with the "
+      "v3 voices)", ""] + [
       f"{i}. {d}" for i, d in enumerate(D.BIBLE_ADDITIONS, 1)] + [
       "", "---", "",
       "## 10. Alternate CTA lines (same beat, same timing)", "",
