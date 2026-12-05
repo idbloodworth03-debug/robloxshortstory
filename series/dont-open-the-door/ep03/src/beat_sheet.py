@@ -4,10 +4,12 @@
   storyboard/beat-sheet.jpg    one tile per beat B01-B19: the still(s) on screen during the beat (one per timeline
                                segment in beats.json, in story order; a white arrow between two stills = a hard cut
                                inside the beat; a black slot = the one cut to black), each still's span in the beat
-                               under it, then the beat id, its measured time in the episode and its spoken line, the
-                               speaker coloured like the captions (Milo narrating white, Brody green; Milo out loud
-                               pale blue here, to tell him apart: his caption is white in quote marks with the OUT LOUD
-                               tag); ACTION for the two wordless beats, with what happens in them
+                               under it (a 'variant' framing shows its own still once step 4 has rendered it,
+                               outlined: B17's fix-6 close S19-close.png), then the beat id, its measured time in
+                               the episode and its spoken line, the speaker coloured like the captions (Milo
+                               narrating white, Brody green; Milo out loud pale blue here, to tell him apart: his
+                               caption is white in quote marks with the OUT LOUD tag); ACTION for the two wordless
+                               beats, with what happens in them
   storyboard/phone-check.jpg   every still with the monster in frame (MONSTER below, plus S08's empty doorway), shrunk
                                to 360x640 and shown at 1:1, the size it has on a phone, in story order; labels sit
                                outside the frames. Gutter ticks beside each frame mark the caption band (y 1150-1270
@@ -51,8 +53,8 @@ TILE_H = SH + SLOT_H + HEAD_H + SPK_H + MAX_LINES * LINE_H + 16
 MONSTER = ['S02.png', 'S02-end.png', 'S02-b03.png', 'S04.png', 'S05.png', 'S05-end.png', 'S07.png', 'S07-end.png',
            'S05-b06.png', 'S08.png', 'S09.png', 'S09-end.png', 'S09-punch.png', 'S10.png', 'S10-end.png', 'S11.png',
            'S11-end.png', 'S12.png', 'S12-blink.png', 'S13.png', 'S13-back.png', 'S13-end.png', 'S10-blink.png',
-           'S15.png', 'S15-end.png', 'S05-b15.png', 'S08-b16.png', 'S08-b16-end.png', 'S19.png', 'S19-b18.png',
-           'S19-end.png']
+           'S15.png', 'S15-end.png', 'S05-b15.png', 'S08-b16.png', 'S08-b16-end.png', 'S19.png', 'S19-close.png',
+           'S19-b18.png', 'S19-end.png']
 PW, PH = 360, 640
 CAPTION_BAND = (1150, 1270)  # of 1920
 
@@ -141,7 +143,12 @@ def beat_sheet(beats, man):
                     d.text((sx + 1 + d.textlength('BLACK  ', font=f_slot), sy + SH + 5), f'{fmt(a)}-{fmt(z)} s', font=f_slot, fill=GREY)
                     label_cut = 'to black'
                 else:
-                    p = SB / fr['file']
+                    sid = setup_of(fr['file'])
+                    # a 'variant' (a second framing of the setup, e.g. fix 6's close) shows its own still once step 4 has
+                    # rendered one (<setup>-<variant>.png, listed in frames.json); until then the setup's still, marked
+                    vfile = f"{sid}-{fr['variant']}.png" if fr.get('variant') else None
+                    has_variant = bool(vfile and vfile in known and (SB / vfile).exists())
+                    p = SB / (vfile if has_variant else fr['file'])
                     if not p.exists():
                         warnings.append(f"{row['beat']}: {fr['file']} is missing")
                         d.rectangle((sx, sy, sx + SW, sy + SH), outline=(255, 60, 60), width=3)
@@ -149,10 +156,13 @@ def beat_sheet(beats, man):
                         sheet.paste(Image.open(p).convert('RGB').resize((SW, SH), Image.LANCZOS), (sx, sy))
                     if fr['file'] not in known:
                         warnings.append(f"{row['beat']}: {fr['file']} is not in frames.json's frame list")
-                    sid = setup_of(fr['file'])
                     setups.append(sid)
                     tag = fr.get('variant') or Path(fr['file']).stem[len(sid):].lstrip('-')
-                    if fr.get('variant'):  # a second framing with no still of its own yet: the setup's still, marked
+                    if has_variant:  # the variant's own still: outlined, its fix named in the tag
+                        d.rectangle((sx, sy, sx + SW, sy + SH), outline=ORANGE, width=3)
+                        fx = (fr.get('note') or '').split(':')[0]
+                        tag = fr['variant'] + (f', {fx}' if fx else '')
+                    elif fr.get('variant'):  # a second framing with no still of its own yet: the setup's still, marked
                         d.rectangle((sx, sy, sx + SW, sy + SH), outline=ORANGE, width=3)
                         d.rectangle((sx + 3, sy + SH / 2 - 52, sx + SW - 3, sy + SH / 2 + 52), fill=(0, 0, 0))
                         fx = (fr.get('note') or '').split(':')[0]
