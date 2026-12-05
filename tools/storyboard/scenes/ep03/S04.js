@@ -13,6 +13,14 @@
 // CHEATS (noted): the coffee table and its props (mug, remote, tray) are out of this lens's foreground (they hid his
 //   legs and the shape's hanging hand); the fridge note hidden as in every Part 3 shot.
 // LIGHT 'dark' only: the render fill from the lens side aimed between them (fill 0.7, hemi 0.12), exposure 2.2.
+// FIX PHASE (look must_fix, fix 2 still did not read at phone size): the lens drops to the floor (y 0.45) in front of
+//   the couch's west end and swings ~25 degrees round toward its face: its gray head and the brass disc loom at the top
+//   right over Brody, who is fully in frame at lower left looking up at it; its hanging hand and long curled fingers
+//   at right. Two cold kickers (no source in the world): a rim on its head from behind and above, and a small one on
+//   the brass disc. Cheats for this lens: the couch (right behind it) is out; the fridge is ~40% darker. The casing grip
+//   is now off frame right (the pose is unchanged). The head is silhouetted against the dark, not the fridge or the door
+//   leaf: from the floor that close, no lens puts the fridge (top at y 8) or the leaf (inside Milo's room) behind it.
+//   Screen gap 211 px (was 75).
 // THE GAP (the monster rule): >= 55 px at 1080 between any part of him and any part of it in this lens (screenGap,
 //   reported: 75 px); in 3D he is 1.8+ units clear of it.
 // ANIMATION (params.segment 'S04', 57 frames, local 0-1.9 s = B02 1.4267-3.3267): locked off. It doesn't move
@@ -26,10 +34,13 @@ import { poseGuest } from '../../lib/ep03-guest-pose.js';
 import { screenGap } from '../../lib/ep02-anim-open.js';
 import { G1, liveShot, cheatTable, brodyFigure } from '../../lib/ep03-anim-g1.js';
 
-const CAM = [4.5, 1.1, -1.6], LOOK = [-6.6, 5.0, -1.3], FOV = 70;
+// fix phase (look must_fix: fix 2 did not read at phone size): a WORM'S-EYE lens on the floor in front of the couch's
+// west end, swung ~25 degrees round toward its face (was side-on from the east: 4.5, 1.1, -1.6 / -6.6, 5.0, -1.3 / 70),
+// so its head sits high in frame over a small Brody, fully in frame at lower left, and the brass disc reads
+const CAM = [-2.6, 0.45, 1.45], LOOK = [-11.64, 5.0, 2.9], FOV = 84;
 const STILL_T = 0.3733; // S04.png = local f11
 const SPOT = { u: -2.8, w: 7.5 }, YAW_OFF = 0.5, HEAD_YAW = -0.45, LOOK_UP = 0.4;
-export const CAMERA = { pos: CAM, target: LOOK, fov: FOV, label: 'low side-on two-shot in the dark: the shape towering, stooped out of the doorway over a small Brody at left; its fingers curled round the casing at right' };
+export const CAMERA = { pos: CAM, target: LOOK, fov: FOV, label: 'worm\'s-eye two-shot in the dark from the floor: the shape\'s head looms high at right, its brass peephole caught by a cold kick, rimmed against the black; Brody at left, grinning up (fix phase re-block)' };
 
 export default async function ({ W, H, params, renderer }) {
   const anim = params.segment === 'S04';
@@ -41,6 +52,11 @@ export default async function ({ W, H, params, renderer }) {
   const apt = makeApartmentP3(s); scene.add(apt);
   { const n = apt.userData.fridge && apt.userData.fridge.userData.note; if (n) n.visible = false; }
   cheatTable(apt);
+  // fix phase cheats for the worm's-eye lens: the couch (right behind the lens; its west arm filled frame left) is out;
+  // the fridge is cheated ~40% darker so its pale face is no longer the brightest shape; its head's edge is
+  for (const nm of ['COUCH', 'COUCH2']) { const c = apt.getObjectByName(nm); if (c) c.visible = false; }
+  { const fr = apt.getObjectByName('FRIDGE'); const k = P(params, 'fridgeDim', 0.6);
+    if (fr) fr.traverse((o) => { if (o.isMesh && o.material && o.material.color) { o.material = o.material.clone(); o.material.color.multiplyScalar(k); } }); }
   const st = stageMiloDoor(scene, { W, H });
   poseGuest(st.guest, seg.frame0 / 30 + t0);
   // Brody in the doorway's mouth, facing its head, his body turned a little toward the lens, head back to it
@@ -59,9 +75,19 @@ export default async function ({ W, H, params, renderer }) {
   const camera = mkCam(W, H, P(params, 'cam', CAM), P(params, 'look', LOOK), P(params, 'fov', FOV));
   const L = lightState(renderer, scene, apt, 'dark', { camera, at: V(-8.0, 5.0, 1.6), fill: P(params, 'fill', 0.7), hemi: P(params, 'hemi', 0.12) });
   L.finish();
+  // fix phase: two cold kickers with no source in the world: a rim on its head from behind and above (its edge against
+  // the dark is the strongest contrast in frame), and a small one from Brody's side on the brass disc
+  { const COLD = 0x8fa6e0, head = gp.head, peep = gp.peephole;
+    const rim = new THREE.SpotLight(COLD, P(params, 'headRim', 60), 6, 0.35, 0.7, 1.0);
+    rim.position.copy(head.clone().add(V(...P(params, 'rimOff', [-2.6, 2.2, -1.6])))); rim.target.position.copy(head); scene.add(rim, rim.target); rim.target.updateMatrixWorld();
+    const kick = new THREE.SpotLight(COLD, P(params, 'discKick', 10), 3.5, 0.18, 0.6, 1.0);
+    kick.position.copy(peep.clone().add(V(...P(params, 'kickOff', [0.9, -0.6, 2.2])))); kick.target.position.copy(peep); scene.add(kick, kick.target); kick.target.updateMatrixWorld(); }
   const bh = () => st.brody.userData.rig.head.getWorldPosition(V(0, 0, 0));
   if (params.report) console.error('REPORT ' + JSON.stringify({ beat, t: seg.beatT0 + t0, gapPx: +screenGap(camera, W, H, [st.brody], [st.guest]).toFixed(1),
-    ...pixels(camera, W, H, { head: gp.head, top: gp.top, peep: gp.peephole, grip: gp.tipL, brodyHead: bh(), brodyFeet: st.brody.position }) }));
+    ...pixels(camera, W, H, { head: gp.head, top: gp.top, peep: gp.peephole, grip: gp.tipL, brodyHead: bh(), brodyFeet: st.brody.position }),
+    world: { head: gp.head.toArray().map((x) => +x.toFixed(2)), peep: gp.peephole.toArray().map((x) => +x.toFixed(2)), lensDir: gp.lensDir ? gp.lensDir.toArray().map((x) => +x.toFixed(2)) : null,
+      brodyHead: bh().toArray().map((x) => +x.toFixed(2)), brodyFeet: st.brody.position.toArray().map((x) => +x.toFixed(2)), grip: gp.tipL.toArray().map((x) => +x.toFixed(2)),
+      fridge: apt.userData.fridge ? new THREE.Box3().setFromObject(apt.userData.fridge).min.toArray().concat(new THREE.Box3().setFromObject(apt.userData.fridge).max.toArray()).map((x) => +x.toFixed(2)) : null } }));
   const focus = gp.head.clone().lerp(bh(), 0.5);
   if (!anim) return bake(renderer, scene, camera, W, H, { focus, exposure: P(params, 'exposure', 2.2) });
   return liveShot(renderer, scene, camera, W, H, {

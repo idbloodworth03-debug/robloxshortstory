@@ -6,7 +6,7 @@
   { "file": "S02.png", "setup": "S02", "beat": "B01", "t": 0.5, "what": "low past Brody up into the dark doorway: the stooped shape, its fingers back across the latch-side casing" },
   { "file": "S02-end.png", "setup": "S02", "beat": "B01", "t": 0.95, "also": [ { "beat": "B03", "t": 0.0 } ], "what": "its fingers curled round the casing (dark: a finger curl is its only motion); 'Milo?' at 0.97" },
   { "file": "S03.png", "setup": "S03", "beat": "B02", "t": 0.7, "what": "Milo on the hall floor by the open closet, hands over his mouth: 'That's not me.'" },
-  { "file": "S04.png", "setup": "S04", "beat": "B02", "t": 1.8, "what": "dark two-shot from the hall mouth (cut on 'It's'): Brody small at left, grinning; the shape stooped over him" },
+  { "file": "S04.png", "setup": "S04", "beat": "B02", "t": 1.8, "what": "dark worm's-eye two-shot from the floor (cut on 'It's'): Brody at left, grinning; the shape's head looms high at right, its brass peephole lit (fix phase re-block)" },
   { "file": "S02-b03.png", "setup": "S02", "beat": "B03", "t": 1.55, "what": "'You got tall.': Brody's arm swings open past the lens toward it" },
   { "file": "S05.png", "setup": "S05", "beat": "B04", "t": 0.0, "what": "its three long gray fingers across the casing (dark)" },
   { "file": "S05-end.png", "setup": "S05", "beat": "B04", "t": 2.7, "what": "the hand has peeled off the casing and crept out a hand's width toward Brody (creep 0.15, dark)" },

@@ -136,10 +136,12 @@ EVENTS = [
     ('creep-start', ('B04', 0.0),
      "S05, close on the three long gray fingers across the casing (S05.png): THE CREEP starts. The hand peels off the "
      "casing and creeps toward Brody along ONE smooth path (guestAtMiloDoor: k 0 -> 0.15 by the cut; S05-end at B04 "
-     "2.7 = k 0.148); slow, never a lunge or a grab; only its left arm moves",
+     "2.7 = k 0.148); slow, never a lunge or a grab; only its left arm moves, and in this lens only the hand is seen "
+     "(fix phase: the fingers slide back behind the casing, the arm travels out of frame, the hand slides down into "
+     "view from the top into S05-end)",
      "a dry plastic creak per finger joint, slow (the peel, f229-f254, turns the joints most)"),
     ('door-hold', ('B04', 'door.', 'end', 0.0),
-     "the 0.9 s hold after 'door': only the fingers creep on, slower (k ~0.13 -> 0.15)",
+     "the 0.9 s hold after 'door': only the hand creeps on, slower, easing down into S05-end (k ~0.13 -> 0.15)",
      '(none)'),
     # ---------------------------------------------------------------- B05 (S03b, then S06a on 'The')
     ('hands-down', ('B05', 0.3),
@@ -387,7 +389,8 @@ EVENTS = [
     ('turn-start', ('B18', "Don't"),
      "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn "
      "toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap "
-     "~60 px -> ~48 px (S19-b18 at B18 1.9) -> ~28 px at the freeze (1080 wide), never 0, never on them",
+     "~51 px -> ~35 px (S19-b18 at B18 1.9) -> ~20 px at the freeze (1080 wide; fix phase restage: was ~60 -> ~48 -> "
+     "~28), never 0, never on them",
      '(voice)'),
     ('turned', ('@', 'S19c', 37),
      "the turn is done: Brody holds DEAD STILL f37-f41, so the clip's last frame (the freeze frame, S19-end) is sharp, "

@@ -54,6 +54,33 @@ export default async function (args) {
   return still(args);
 }
 
+// fix phase (look must_fix, B06's dark end): after the burst the sprint fell to frame luma 6.5-8 and his exit read as
+// dark blocks among its limbs. Three cold lights with no source in the world (the S06 rim's colour):
+//   rim:   on Milo from behind him (away from the lens, high), following his head, in over the burst (lf11-14)
+//   back:  a soft pool on the kitchen's back wall at frame left (x -12), so his silhouette crosses a lit patch as he
+//          leaves frame left; in during the whip (lf14-22)
+//   edge:  a narrow, short-range cold edge on its frozen hands and fingers (both, from behind and screen right) for
+//          the final hold; in lf14-22
+// S07-end.png (lf24) is re-rendered with them; S07.png (lf9, before any of them) is unchanged.
+const COLD = 0x7f97d8;
+function coldLights(scene, guest, params) {
+  const rim = new THREE.SpotLight(COLD, 0, 0, 0.5, 0.8, 1.6); scene.add(rim, rim.target);
+  const back = new THREE.SpotLight(COLD, 0, 0, P(params, 'backAngle', 0.5), 0.95, 1.0);
+  back.position.set(...P(params, 'backFrom', [-6.5, 9.0, 6.5])); back.target.position.set(...P(params, 'backAt', [-12, 4.4, 2.8])); scene.add(back, back.target);
+  const gp = guestPointsP3(guest);
+  const edge = [gp.tipL, gp.tipR].map((tip) => { const l = new THREE.SpotLight(COLD, 0, P(params, 'edgeRange', 3.4), 0.22, 0.6, 1.0);   // short range: it stops at the hand
+    l.position.copy(tip.clone().add(V(...P(params, 'edgeOff', [-1.2, 0.8, -1.8])))); l.target.position.copy(tip); scene.add(l, l.target); return l; });
+  for (const l of [rim, back, ...edge]) l.target.updateMatrixWorld();
+  // k: 0..1 how far in; head: Milo's head (world), cam: the lens position
+  const set = (kRim, kOn, head, cam) => {
+    rim.intensity = P(params, 'rim', 22) * kRim; back.intensity = P(params, 'back', 30) * kOn;
+    for (const l of edge) l.intensity = P(params, 'edge', 40) * kOn;
+    if (head) { const away = head.clone().sub(cam).setY(0).normalize();
+      rim.position.copy(head).addScaledVector(away, 3.0).add(V(0, 2.2, 0)); rim.target.position.copy(head).add(V(0, -1.4, 0)); rim.target.updateMatrixWorld(); }
+  };
+  return { set };
+}
+
 // ------------------------------------------------------------------------------------------------ step-3 still mode
 // (S07.png, S07-end.png: unchanged; the animation passes through them at lf9 / lf24, see the report)
 async function still({ W, H, params, renderer }) {
@@ -87,6 +114,7 @@ async function still({ W, H, params, renderer }) {
   const mh = r.head.getWorldPosition(V(0, 0, 0));
   const L = lightState(renderer, scene, apt, 'dark', { camera, at: mh.clone().lerp(V(-5.6, 4.6, -1.5), 0.4), fill: P(params, 'fill', 0.8), hemi: P(params, 'hemi', 0.12) });
   L.finish();
+  if (end) coldLights(scene, st.guest, params).set(1, 1, mh, camera.position);   // fix phase: the dark end's cold lights
   if (params.report) console.error('REPORT ' + JSON.stringify({ t, sprintK: s.sprintK, creep: s.creep, k: +k.toFixed(3), milo: p.toArray().map((x) => +x.toFixed(2)),
     px: pixels(camera, W, H, { miloHead: mh, miloFeet: p, gTipR: gp.tipR, gHead: gp.head, gShL: gp.shoulderL, gHips: gp.hips, tipL: gp.tipL, brodyHead: st.bh.centre }) }));
   return bake(renderer, scene, camera, W, H, { focus: mh, exposure: P(params, 'exposure', 1.6) });
@@ -109,11 +137,14 @@ const HEADX_K = [[0, -0.85, 0], [3, -0.92, 0], [6, -0.55, 0.06], [9, -0.3, 0]];
 const HEADY_K = [[0, 0.0, 0], [9, 0.15, 0.012], [24, 0.35, 0], [36, 0.15, -0.01], [47, 0.05, 0]];
 const R_PLANT0 = 0.5, T_OFF = 7;
 // the duck (extra lean) as he passes under its arm: 0 at the stills (lf9, lf24)
-const DUCK_K = [[9, 0, 0.25], [11, 0.45, 0.05], [17, 0.45, -0.03], [22, 0.08, -0.04], [24, 0, 0]];
+// fix phase (look must_fix, no-touch): a quicker duck out of the still (lf10: his head was 16 px INTO its knuckles on
+// screen) and straightening earlier (lf18-22: its arm passed 4 px behind his neck in the whip); hand-to-head screen
+// gaps now >= 28 px from lf10 on (left hand) and >= 53 px (right hand) at 1080. lf9 = S07.png is unchanged (6 px)
+const DUCK_K = [[9, 0, 0.6], [11, 0.6, 0], [17, 0.3, -0.05], [20, 0, -0.02], [24, 0, 0]];
 // the lens: locked to lf9, the arc round the couch's left end and along its front, CAM1 at lf24, easing on after
 // the arc (lf9-24): round him on an orbit centred on his path (eased from rest at CAM0 to rest at CAM1), rising over the
 // couch's back (its top is y 3.9) between its ends, so the lens never passes through it
-const CAM_Y = [[9, CAM0[1], 0], [11, 4.3, 0.8], [13, 5.6, 0.3], [16, 5.9, 0], [19, 5.0, -0.4], [22, 4.05, -0.2], [24, CAM1[1], 0]];
+const CAM_Y = [[9, CAM0[1], 0], [11, 4.8, 0.6], [13, 5.7, 0.2], [16, 5.9, 0], [19, 5.0, -0.4], [22, 4.05, -0.2], [24, CAM1[1], 0]];   // fix phase: lf11 4.3 -> 4.8 (rises off the knuckles quicker)
 const ANG_P = 1.6;   // the orbit's angle lags its travel (it climbs first, then swings round): measured best for the screen gaps
 // the aim: the keys (LOOK0 to lf9, LOOK1 at lf24) plus, between them, his chest's departure from where it is in the two
 // stills (so the whip keeps him framed); exactly the stills' aims at lf9 and lf24
@@ -244,11 +275,15 @@ async function animated({ W, H, params, renderer }) {
   const mh0 = r.head.getWorldPosition(V(0, 0, 0));
   const L = lightState(renderer, scene, apt, 'dark', { camera, at: mh0.clone().lerp(V(-5.6, 4.6, -1.5), 0.4), fill: P(params, 'fill', 0.8), hemi: P(params, 'hemi', 0.12) });
   L.finish();
+  poseGuest(g, f0 / FPS + 0.8);
+  const cold = coldLights(scene, g, params);
+  const ramp = (x, a, b) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
   const setState = (t) => {
     const lf = t * FPS;
     poseGuest(g, f0 / FPS + t);
     poseAt(lf); camAt(lf);
     const mh = r.head.getWorldPosition(V(0, 0, 0));
+    cold.set(ramp(lf, 11, 14), ramp(lf, 14, 22), mh.clone(), camera.position);
     darkFillFollow(L.fill, camera, mh.lerp(V(-5.6, 4.6, -1.5), 0.4));
   };
   // 12 where he bursts at the lens (lf9.5-12.5: his face crosses ~150 px a frame; 6 strobes the eyes into dashes)

@@ -134,7 +134,8 @@ export default async function ({ W, H, params, renderer }) {
 //            ducking into a crouch (bow 0.4: his legs are rigid), arms swung back
 //   f47-f55  [step-up f53 'face'] push-off f47: up beside the chair, the bow deepening under its arm (1.0 at the top,
 //            f52-f54), legs tucked, across onto the seat on 'face', feet down f55; the crane rises with him (f44-f64,
-//            its aim drawn toward his head f40-f60 so the hop stays in frame)
+//            its aim drawn toward his head f40-f60 so the hop stays in frame). Fix phase: the hop arc runs nearer the
+//            lens and further right (hopShift), and its head takes no shadow f48-f55 (his body crossed the key's line)
 //   f55-f61  [eye-at-lens f61] bows in from the hips, slowing over the last finger's width: his eye 0.42 off the brass
 //            (never touching), = S11-end.png's pose; then DEAD STILL to the cut (S11-end at f104)
 const A11 = { hook: 8, plant: 12, finger: 19, duck: 38, step1: 45, takeoff: 47, land: 55, lens: 61, craneA: 44, craneB: 64, cuffOn: 49 };
@@ -150,6 +151,10 @@ export function stageS11Anim(scene, W, H, params = {}) {
   // the S11.png REVIEW cheat (the reaching sleeve's dark cuff band seen edge-on drew a rod to Brody's beanie): off while
   // the lens is low, back on (as S11-end has it) from f49, where it is out of sight behind him: no visible switch
   const cuffBand = []; gr.armL.children.forEach((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0x0c1022) cuffBand.push(o); });
+  // fix phase (look must_fix): mid-hop his body crosses the key's line to its head and darkened it for 5 frames; its
+  // head (skull + peephole) takes no shadow f48-f55 (the hop only: before f48 and from f55 his shadow is off it or the
+  // still's own ~2%, so the switch is invisible)
+  const headMeshes = []; for (const k of ['skull', 'peephole']) if (gr[k]) gr[k].traverse((o) => { if (o.isMesh && !headMeshes.includes(o)) { o.userData.rs0 = o.receiveShadow; headMeshes.push(o); } });
   const camS = { pos: v3(START_CAM.pos), look: v3(START_CAM.target), fov: START_CAM.fov };
   const camE = { pos: v3(CAMERA.pos), look: v3(CAMERA.target), fov: CAMERA.fov };
   const camera = mkCam(W, H, camS.pos, camS.look, camS.fov);
@@ -188,8 +193,14 @@ export function stageS11Anim(scene, W, H, params = {}) {
   // ---- the back-step (f38-f45) and the hop (f47-f55): the path a harness search found clear of its frozen arm and
   // head at every half frame (his body faces the lens the whole way: yaw psi from f45)
   const TAKE = v3(P(params, 'take', [-7.25, 0, 2.85])); TAKE.y = stance.y;   // (the feet base sits 0.13 under the sole points)
-  const HOP = [[A11.takeoff, TAKE.toArray()], [50, [-7.4, 1.55, 3.1]], [52, [-7.0, 2.5, 3.45]], [53.5, [-6.35, 2.4, 3.75]], [54.4, [END.feet.x - 0.08, END.feet.y + 0.11, END.feet.z - 0.01]],
-    [A11.land, END.feet.toArray()]];
+  // fix phase (look must_fix): the mid-hop keys pushed by hopShift (per-key weights hopW) toward the lens, up and to
+  // screen right, so his head stays clear of its head on screen: >= 49 px at 1080 every half frame f44-f62 (was -207,
+  // flush at f50-f54); 3D his head to its skull >= 0.32 (was 0.21); his legs to the chair as before (-0.17 on the
+  // blurred landing half-frame f54.5, the approved end pose itself sits 0.10 into its back post); f55-f106 unchanged
+  const HS = v3(P(params, 'hopShift', [-0.4, 0.3, 0.75])), HW = P(params, 'hopW', [0.6, 1, 0.6, 0.15]);
+  const hk = (p, w) => V(...p).addScaledVector(HS, w).toArray();
+  const HOP = [[A11.takeoff, TAKE.toArray()], [50, hk([-7.4, 1.55, 3.1], HW[0])], [52, hk([-7.0, 2.5, 3.45], HW[1])], [53.5, hk([-6.35, 2.4, 3.75], HW[2])],
+    [54.4, hk([END.feet.x - 0.08, END.feet.y + 0.11, END.feet.z - 0.01], HW[3])], [A11.land, END.feet.toArray()]];
   // the soles at the take-off spot (yaw psi, the crouch bow, legs straight)
   const takeBow = 0.4;
   setJoints(brody, { yaw: psi, bow: takeBow }); brody.position.set(0, 0, 0); placeFeet(brody, TAKE);
@@ -217,6 +228,8 @@ export function stageS11Anim(scene, W, H, params = {}) {
     const f = t * FPS;
     poseGuest(guest, seg.frame0 / FPS + t);
     for (const o of cuffBand) o.visible = f >= P(params, 'cuffOn', A11.cuffOn);
+    const hopLit = f >= P(params, 'litA', 48) && f < P(params, 'litB', 55);
+    for (const o of headMeshes) o.receiveShadow = o.userData.rs0 && !hopLit;
     setChair(t);
     // Brody
     br.body.position.set(0, 0, 0);

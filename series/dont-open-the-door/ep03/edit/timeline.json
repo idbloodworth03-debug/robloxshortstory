@@ -499,7 +499,7 @@
      "t": 7.6333,
      "frame": 229,
      "edit_only": false,
-     "picture": "S05, close on the three long gray fingers across the casing (S05.png): THE CREEP starts. The hand peels off the casing and creeps toward Brody along ONE smooth path (guestAtMiloDoor: k 0 -> 0.15 by the cut; S05-end at B04 2.7 = k 0.148); slow, never a lunge or a grab; only its left arm moves",
+     "picture": "S05, close on the three long gray fingers across the casing (S05.png): THE CREEP starts. The hand peels off the casing and creeps toward Brody along ONE smooth path (guestAtMiloDoor: k 0 -> 0.15 by the cut; S05-end at B04 2.7 = k 0.148); slow, never a lunge or a grab; only its left arm moves, and in this lens only the hand is seen (fix phase: the fingers slide back behind the casing, the arm travels out of frame, the hand slides down into view from the top into S05-end)",
      "sound": "a dry plastic creak per finger joint, slow (the peel, f229-f254, turns the joints most)",
      "plan": "ep03-set.js B04 creepRamp 0 -> 0.15 (EASE.inOut over the beat, no peel): the creep now comes from ep03-guest-pose.js (CREEP_KNOTS: the peel first, k 0.15 at f311)"
     },
@@ -510,7 +510,7 @@
      "t": 9.484,
      "frame": 285,
      "edit_only": false,
-     "picture": "the 0.9 s hold after 'door': only the fingers creep on, slower (k ~0.13 -> 0.15)",
+     "picture": "the 0.9 s hold after 'door': only the hand creeps on, slower, easing down into S05-end (k ~0.13 -> 0.15)",
      "sound": "(none)"
     }
    ],
@@ -2574,7 +2574,7 @@
      "t": 68.186,
      "frame": 2046,
      "edit_only": false,
-     "picture": "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap ~60 px -> ~48 px (S19-b18 at B18 1.9) -> ~28 px at the freeze (1080 wide), never 0, never on them",
+     "picture": "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap ~51 px -> ~35 px (S19-b18 at B18 1.9) -> ~20 px at the freeze (1080 wide; fix phase restage: was ~60 -> ~48 -> ~28), never 0, never on them",
      "sound": "(voice)",
      "plan": "frames.json and ep03-set.js B18 'cut' said 1.19 s (frame 2046, 14 ms inside 'Don't' 68.186): now 1.1667 (frame 2045, 68.167 s). ep03-set.js turn [1.25, 2.58] starts 2 frames after the word and runs to the freeze frame: here it starts on 'Don't' and is done by S19c f37 (5 still frames for a sharp freeze)"
     },
@@ -3387,7 +3387,7 @@
    "beat_local": -0.0067,
    "anchor": "B04 +0.00 s",
    "edit_only": false,
-   "picture": "S05, close on the three long gray fingers across the casing (S05.png): THE CREEP starts. The hand peels off the casing and creeps toward Brody along ONE smooth path (guestAtMiloDoor: k 0 -> 0.15 by the cut; S05-end at B04 2.7 = k 0.148); slow, never a lunge or a grab; only its left arm moves",
+   "picture": "S05, close on the three long gray fingers across the casing (S05.png): THE CREEP starts. The hand peels off the casing and creeps toward Brody along ONE smooth path (guestAtMiloDoor: k 0 -> 0.15 by the cut; S05-end at B04 2.7 = k 0.148); slow, never a lunge or a grab; only its left arm moves, and in this lens only the hand is seen (fix phase: the fingers slide back behind the casing, the arm travels out of frame, the hand slides down into view from the top into S05-end)",
    "sound": "a dry plastic creak per finger joint, slow (the peel, f229-f254, turns the joints most)",
    "plan": "ep03-set.js B04 creepRamp 0 -> 0.15 (EASE.inOut over the beat, no peel): the creep now comes from ep03-guest-pose.js (CREEP_KNOTS: the peel first, k 0.15 at f311)"
   },
@@ -3402,7 +3402,7 @@
    "beat_local": 1.844,
    "anchor": "B04 'door.' end",
    "edit_only": false,
-   "picture": "the 0.9 s hold after 'door': only the fingers creep on, slower (k ~0.13 -> 0.15)",
+   "picture": "the 0.9 s hold after 'door': only the hand creeps on, slower, easing down into S05-end (k ~0.13 -> 0.15)",
    "sound": "(none)"
   },
   {
@@ -4281,7 +4281,7 @@
    "beat_local": 1.186,
    "anchor": "B18 \"Don't\"",
    "edit_only": false,
-   "picture": "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap ~60 px -> ~48 px (S19-b18 at B18 1.9) -> ~28 px at the freeze (1080 wide), never 0, never on them",
+   "picture": "the cut on 'Don't' (1 frame before the onset) to S19; fix 5: Brody's head AND shoulders begin a quarter turn toward his door (to headTurn 0.42, EASE.inOut); his shadow's edge visibly creeps toward its fingers: the gap ~51 px -> ~35 px (S19-b18 at B18 1.9) -> ~20 px at the freeze (1080 wide; fix phase restage: was ~60 -> ~48 -> ~28), never 0, never on them",
    "sound": "(voice)",
    "plan": "frames.json and ep03-set.js B18 'cut' said 1.19 s (frame 2046, 14 ms inside 'Don't' 68.186): now 1.1667 (frame 2045, 68.167 s). ep03-set.js turn [1.25, 2.58] starts 2 frames after the word and runs to the freeze frame: here it starts on 'Don't' and is done by S19c f37 (5 still frames for a sharp freeze)"
   },
