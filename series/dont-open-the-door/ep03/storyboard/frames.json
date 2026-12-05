@@ -1,5 +1,5 @@
 {
- "note": "Every Part 3 (story v2, 'It Looks Back') storyboard still in this folder (local three.js mockups, not AI output, not final frames): the beat it shows and its local time in that beat in seconds (t), plus 'also' where the same framing is on screen again later. Times follow the locked script (beats.json: the measured voice track) and the measured word stamps (audio/word_times.json): cuts on a word sit on that word's first stamp. Each t is the state time the shot module renders the frame at (its TAGS / defaults). Read by tools/storyboard/contact_sheet.py (story order + labels) and ep03/src/beat_sheet.py (the per-beat sheet). REF-P3-*, FLOORPLAN and the review sheets are not listed: they are not shot frames. beat_sheet: per beat, one still per timeline segment (beats.json segments), in story order, each with its span in the beat (from/to, local s; no 'to' = to the beat's end; 'black_to' = the picture cuts to black at 'to' and stays black until then).",
+ "note": "Every Part 3 (story v2, 'It Looks Back') storyboard still in this folder (local three.js mockups, not AI output, not final frames): the beat it shows and its local time in that beat in seconds (t), plus 'also' where the same framing is on screen again later. Times follow the locked script (beats.json: the measured voice track) and the measured word stamps (audio/word_times.json): a cut on a word sits on the last frame boundary at or before that word's first stamp (src/timeline.py builds edit/timeline.json from these spans and asserts no cut lands inside a word). Each t is the state time the shot module renders the frame at (its TAGS / defaults). Read by tools/storyboard/contact_sheet.py (story order + labels) and ep03/src/beat_sheet.py (the per-beat sheet). REF-P3-*, FLOORPLAN and the review sheets are not listed: they are not shot frames. beat_sheet: per beat, one still per timeline segment (beats.json segments), in story order, each with its span in the beat (from/to, local s; no 'to' = to the beat's end; 'black_to' = the picture cuts to black at 'to' and stays black until then; 'variant' = a second framing of the setup with no still of its own yet, shown with the setup's still, marked).",
  "frames": [
   { "file": "S01.png", "setup": "S01", "beat": "B01", "t": 0.0, "what": "close on Milo's door from Brody's side, pitch dark: his wristband hand on the knob, the brass peephole high" },
   { "file": "S01-end.png", "setup": "S01", "beat": "B01", "t": 0.5, "what": "the latch clicks and the door has swung in onto black: the cut to S02" },
@@ -22,7 +22,7 @@
   { "file": "S09.png", "setup": "S09", "beat": "B08", "t": 0.25, "what": "Brody limbos out under its frozen lit hand, grinning ('Bro.')" },
   { "file": "S09-end.png", "setup": "S09", "beat": "B08", "t": 0.5, "what": "out the other side, standing under its stooped head and arm" },
   { "file": "S09-punch.png", "setup": "S09", "beat": "B08", "t": 2.13, "what": "snap punch-in on the too-small navy blazer on 'small'" },
-  { "file": "S10.png", "setup": "S10", "beat": "B09", "t": 1.0, "also": [ { "beat": "B13", "t": 1.79 } ], "what": "'Rule three': XCU its head in daylight, the round top, brass peephole, dark lens; room above for the rule strip" },
+  { "file": "S10.png", "setup": "S10", "beat": "B09", "t": 1.0, "also": [ { "beat": "B13", "t": 1.7633 } ], "what": "'Rule three': XCU its head in daylight, the round top, brass peephole, dark lens; room above for the rule strip" },
   { "file": "S10-end.png", "setup": "S10", "beat": "B09", "t": 2.5, "what": "the push-in on the peephole" },
   { "file": "S11.png", "setup": "S11", "beat": "B10", "t": 0.64, "what": "Brody on the floor by the chair, grinning up at its head: 'That's not a peephole.'" },
   { "file": "S11-end.png", "setup": "S11", "beat": "B11", "t": 0.4, "what": "Brody up on the chair, his eye a finger's width from its lens (not touching)" },
@@ -85,8 +85,8 @@
   {
    "beat": "B05",
    "frames": [
-    { "file": "S03-b05.png", "from": 0.0, "to": 1.84 },
-    { "file": "S06.png", "from": 1.84 }
+    { "file": "S03-b05.png", "from": 0.0, "to": 1.82 },
+    { "file": "S06.png", "from": 1.82 }
    ],
    "how": "S03, Milo's hands come down; cut on 'The' to S06, the shut blind"
   },
@@ -133,8 +133,8 @@
   {
    "beat": "B11",
    "frames": [
-    { "file": "S11-end.png", "from": 0.0, "to": 0.52 },
-    { "file": "S12.png", "from": 0.52 }
+    { "file": "S11-end.png", "from": 0.0, "to": 0.49 },
+    { "file": "S12.png", "from": 0.49 }
    ],
    "how": "S11 carries on (Brody at the lens); cut on 'Pitch' to S12, the POV; the blink on 'blinks' (S12-blink)"
   },
@@ -148,8 +148,8 @@
   {
    "beat": "B13",
    "frames": [
-    { "file": "S13-end.png", "from": 0.0, "to": 1.79 },
-    { "file": "S10-blink.png", "from": 1.79 }
+    { "file": "S13-end.png", "from": 0.0, "to": 1.7633 },
+    { "file": "S10-blink.png", "from": 1.7633 }
    ],
    "how": "S13 carries on (hands over his mouth); cut on 'It' to S10, the blink on 'anywhere'"
   },
@@ -182,15 +182,16 @@
   {
    "beat": "B17",
    "frames": [
-    { "file": "S19.png", "from": 0.0 }
+    { "file": "S19.png", "from": 0.0, "to": 3.8667 },
+    { "file": "S19.png", "from": 3.8667, "variant": "close", "note": "fix 6: a second appearance of S19, a tighter lens (rendered in 3D, not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'If'; no still of its own yet (the sheet reuses S19.png, marked)" }
    ],
-   "how": "hard cut on the scare peak to S19, locked off"
+   "how": "hard cut on the scare peak to S19, locked off; in the gap before 'If' the close on its fingers and his shadow's edge (fix 6)"
   },
   {
    "beat": "B18",
    "frames": [
-    { "file": "S20.png", "from": 0.0, "to": 1.19 },
-    { "file": "S19-b18.png", "from": 1.19 }
+    { "file": "S20.png", "from": 0.0, "to": 1.1667 },
+    { "file": "S19-b18.png", "from": 1.1667 }
    ],
    "how": "S20 on Milo out loud; cut on 'Don't' to S19, his head begins to turn"
   },

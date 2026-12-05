@@ -151,7 +151,15 @@ def beat_sheet(beats, man):
                         warnings.append(f"{row['beat']}: {fr['file']} is not in frames.json's frame list")
                     sid = setup_of(fr['file'])
                     setups.append(sid)
-                    tag = Path(fr['file']).stem[len(sid):].lstrip('-')
+                    tag = fr.get('variant') or Path(fr['file']).stem[len(sid):].lstrip('-')
+                    if fr.get('variant'):  # a second framing with no still of its own yet: the setup's still, marked
+                        d.rectangle((sx, sy, sx + SW, sy + SH), outline=ORANGE, width=3)
+                        d.rectangle((sx + 3, sy + SH / 2 - 52, sx + SW - 3, sy + SH / 2 + 52), fill=(0, 0, 0))
+                        fx = (fr.get('note') or '').split(':')[0]
+                        for i, (txt, f_, col) in enumerate(((fr['variant'].upper() + (f' ({fx})' if fx else ''), f_beat, ORANGE),
+                                                            (f'no still yet: this is {sid} wide,', f_slot, GREY),
+                                                            ('a tighter 3D lens in step 4', f_slot, GREY))):
+                            d.text((sx + SW / 2, sy + SH / 2 - 30 + i * 28 + (6 if i else 0)), txt, font=f_, fill=col, anchor='mm')
                     to = fr.get('to', dur)
                     span = f"{fmt(fr['from'])}-{fmt(to)} s" if (fr['from'] or 'to' in fr) else 'the whole beat'
                     name = sid + (f' ({tag})' if tag else '')
