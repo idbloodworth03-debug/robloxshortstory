@@ -125,13 +125,15 @@ export default async function ({ W, H, params, renderer }) {
 }
 
 // ============================================================================================ step 4: the animation
-// The S15 segment of edit/timeline.json (episode f1397-f1441, 45 frames; B15 -0.0133-1.4867 s; cut to S16a). Local
-// three.js toy-figure animation (not AI output). Still mode above is untouched (render.js passes no segment).
-// THE MONSTER: lib/ep03-guest-pose.js poseGuest(guest, 1397 / 30 + t) every sub-frame: the frozen S08 reveal pose (its
+// The S15 segment of edit/timeline.json (story v3: episode f1602-f1658, 57 frames; B15 0.0-1.9 s; cut to S16a in the gap
+// after 'power.'). Local three.js toy-figure animation (not AI output). Still mode above is untouched (render.js passes
+// no segment).
+// THE MONSTER: lib/ep03-guest-pose.js poseGuest(guest, 1602 / 30 + t) every sub-frame: the frozen S08 reveal pose (its
 // head, peephole and feet are the stills'; its reaching left hand sits where S08 put it, about 0.27 off the stills'
 // frozenMiloGuest hand: the timeline's reconciliation says the S08 pose wins). It is lit: it never moves. The strip is
 // aimed at ITS fingertip (this pose's), so the band lies on its fingers as in the stills.
-// ANIMATION PLAN (local frames, 30 fps; the stills: S15.png = f2, S15-end.png = f44):
+// ANIMATION PLAN (local frames, 30 fps; the stills: S15.png = f2, S15-end.png = f44; the line 'Still no power.' runs
+//   f22-f52, the cut at f57):
 //   f0-f2    [switch-slap f2, the slap of his palm] his right arm swings up from his side (already 2/3 of the way at f0)
 //            and lands flat on the plate on f2, accelerating into it (EASE.in: the hard stop is the slap); 6 sub-frames
 //            on f0-f1, the contact frame f2 crisp (1 sub-frame) = S15.png's pose
@@ -139,18 +141,20 @@ export default async function ({ W, H, params, renderer }) {
 //   f12-f15  anticipation: the hand slides down off the toggle (0.08)
 //   f15-f18  [switch-click f18, the dead click] the flick: the hand snaps up over the toggle (EASE.out); the toggle is up
 //            from f18 (one-frame click); his eyes snap down to the switch with it (f13-f17)
-//   f18-f24  NOTHING: dead still on the switch (no light), eyes on it
-//   f24-f33  his eyes go back up to it (a 0.3 s head turn, sine ease, to S15-end's look)
-//   f26-f38  his hand comes off the plate (pulled off the wall by f30, so it never passes through it) and drops to
-//            S15-end's pose; f38-f44 held: S15-end.png = f44
+//   f18-f30  NOTHING: dead still, his hand up on the dead toggle, eyes on it [no-power f22: 'Still no power.' starts
+//            over the hand still on the toggle]
+//   f26-f35  on 'no', his eyes go back up to it (a 0.3 s head turn, sine ease, to S15-end's look)
+//   f30-f42  on 'power', his hand comes off the plate (pulled off the wall by f34, so it never passes through it) and
+//            drops to S15-end's pose; f42-f56 held: S15-end.png = f44 (the hold carries 0.18 s past 'power.' to the cut)
 //   all the way: fear breathing (a 1.4 s cycle, 0.03 bob, exactly 0 on f2 and f44) and a fine tremble in his free left
-//            hand (8 Hz, 0.02 rad, windowed to 0 on f2 and f44)
+//            hand (8 Hz, 0.02 rad, windowed to 0 on f2 and f44, then on again to the cut)
 // LIGHT: the strip narrows with the B15 state (stripW 1.0 -> 0.6, EASE.inOut over B15 0-1.5 s, the cookie redrawn per
-//   frame); the dusk level falls along duskLevel() (0.8 at f2 -> 0.72 at f44: the hemi 0.3 x level and Milo's bounce
-//   18 x level / 0.55); the exposure blends 1.04 -> 1.56 (DUSK_EXPOSURE S15 -> S15-end) in stops with the strip's ease.
+//   frame; then held); the dusk level falls along duskLevel() the whole shot (0.8 at f2 -> 0.72 at f44 -> on down to the
+//   cut: the hemi 0.3 x level and Milo's bounce 18 x level / 0.55); the exposure blends 1.04 -> 1.56 (DUSK_EXPOSURE S15 ->
+//   S15-end) in stops with the strip's ease.
 // params: { segment: 'S15' (or anim: true), report: true (per-frame clearance + hand/toggle table on stderr) }
 async function animated({ W, H, params, renderer }) {
-  const ID = 'S15', A = { slap: 2, ringEnd: 6, dip0: 12, dip: 15, click: 18, look0: 24, look1: 33, off0: 26, off: 30, drop: 38, end: 44 };
+  const sg = segOf(params, 'S15'), ID = 'S15', A = { slap: 2, ringEnd: 6, dip0: 12, dip: 15, click: 18, look0: 26, look1: 35, off0: 30, off: 34, drop: 42, end: 44 };
   const scene = new THREE.Scene();
   const s = setupStateP3('S15', { beat: 'B15', t: 0.05 });
   const apt = makeApartmentP3(s); scene.add(apt);
@@ -202,7 +206,8 @@ async function animated({ W, H, params, renderer }) {
     [A.look1 + 3, HEAD.end, 'inOut'], [A.end, HEAD.end]];
   const qa = new THREE.Quaternion();
   const anchors = [F(A.slap), F(A.end)];
-  const win = (t) => { const k = remap(t, anchors[0], anchors[1]); return k <= 0 || k >= 1 ? 0 : Math.sin(Math.PI * k) ** 2; };
+  // (v3: the hold after S15-end runs 0.4 s to the cut: the tremble comes back on from f44, 0 with zero slope there)
+  const win = (t) => { const k = remap(t, anchors[0], anchors[1]); if (k >= 1) return Math.sin(0.5 * Math.PI * clamp01((t - anchors[1]) / 0.4)) ** 2; return k <= 0 ? 0 : Math.sin(Math.PI * k) ** 2; };
   function setState(tt) {
     const fr = Math.round(tt * FPS + 1e-6);
     poseGuest(guest, epTime(ID, tt));
@@ -242,10 +247,10 @@ async function animated({ W, H, params, renderer }) {
     mf.intensity = 18 * lv / 0.55;
     rnd.toneMappingExposure = logLerp(EXP[0], EXP[1], EASE.inOut(clamp01(remap(t, F(A.slap), F(A.end)))));
   }
-  const subs = subsF([[0, 1, 6], [2, 2, 1], [3, 6, 3], [13, 19, 4], [20, 24, 2], [25, 39, 3]], 1);
+  const subs = subsF([[0, 1, 6], [2, 2, 1], [3, 6, 3], [13, 19, 4], [26, 43, 3]], 1);
   if (params.report) {
     const rows = [];
-    for (let f = 0; f < 45; f++) {
+    for (let f = 0; f < sg.frames; f++) {
       setState(F(f));
       const g = minGap(meshObbs(milo, (o) => o.name !== 'FACE'), meshObbs(guest));
       const hand = mr.armR.localToWorld(V(0, -1.85, 0));

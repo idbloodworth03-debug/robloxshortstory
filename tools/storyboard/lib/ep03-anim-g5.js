@@ -36,11 +36,12 @@ export const F = (f) => f / FPS;
 // beatT0: the beat-local time of the segment's local 0 (beat_t = local + beatT0).
 export const SEGS = {
   S14: { frame0: 1375, frames: 170, beat: 'B14', beatT0: 2.0033 },   // story v3: opens on 'Up' (v2 1270, 127 frames, B14 0.0133)
-  S15: { frame0: 1397, frames: 45, beat: 'B15', beatT0: -0.0133 },
-  S16a: { frame0: 1442, frames: 48, beat: 'B15', beatT0: 1.4867 },
-  S17: { frame0: 1490, frames: 51, beat: 'B15', beatT0: 3.0867 },
-  S18: { frame0: 1541, frames: 66, beat: 'B15', beatT0: 4.7867 },
-  S16b: { frame0: 1607, frames: 36, beat: 'B15', beatT0: 6.9867 },
+  // story v3 (B15 with lines; edit/timeline.json v3): v2 was S15 1397/45, S16a 1442/48, S17 1490/51, S18 1541/66, S16b 1607/36
+  S15: { frame0: 1602, frames: 57, beat: 'B15', beatT0: 0.0 },
+  S16a: { frame0: 1659, frames: 65, beat: 'B15', beatT0: 1.9 },
+  S17: { frame0: 1724, frames: 48, beat: 'B15', beatT0: 4.0667 },
+  S18: { frame0: 1772, frames: 61, beat: 'B15', beatT0: 5.6667 },
+  S16b: { frame0: 1833, frames: 36, beat: 'B15', beatT0: 7.7 },
 };
 // render_timeline.py passes { segment: 'S16b', seg: 'b' }; still mode (render.js) passes neither (the module keeps its
 // storyboard behaviour: tag params). An animate.js test may pass seg alone, or anim: true for the single-use setups.
@@ -122,8 +123,11 @@ export const bump = (t, t0, t1) => { const k = remap(t, t0, t1); return k <= 0 |
 // ------------------------------------------------------------------------------------------------ the B15 dusk ladder
 // ep03-set.js DUSK_LADDER is one level per approved still in story order; here each sits at its still's FRAME (beat-local
 // time of the frame the timeline puts it on), and the level is the straight line between them (extended past the ends),
-// so it falls at every frame of B15 and the stills stay exact. S05-b15 (G2's, B15 8.52) closes the line.
-export const DUSK_KEYS = [[0.0533, 0.8], [1.4533, 0.72], [2.5867, 0.65], [3.5867, 0.55], [4.1867, 0.5], [5.5867, 0.45], [6.8867, 0.42], [7.8867, 0.35], [8.52, 0.25]];
+// so it falls at every frame of B15 and the stills stay exact. S05-b15 (G2's) closes the line.
+// Story v3: the stills' v3 frames (timeline.json): S15 L2, S15-end L44, S16 (S16a L21), S17 L5, S17-end L24, S18 L15,
+// S18-end L51, S16-end (S16b L22), S05-b15 (S05c L10). (v2: 0.0533, 1.4533, 2.5867, 3.5867, 4.1867, 5.5867, 6.8867,
+// 7.8867, 8.52.)
+export const DUSK_KEYS = [[0.0667, 0.8], [1.4667, 0.72], [2.6, 0.65], [4.2333, 0.55], [4.8667, 0.5], [6.1667, 0.45], [7.3667, 0.42], [8.4333, 0.35], [9.2333, 0.25]];
 export function duskLevel(beatT) {
   const K = DUSK_KEYS;
   let i = 0; while (i < K.length - 2 && beatT > K[i + 1][0]) i++;
@@ -208,7 +212,10 @@ export const qE = (x, y, z, order = 'XYZ') => new THREE.Quaternion().setFromEule
 // THE TOSS (B15 6.88 -> 7.19): ONE flight from S18-end's battery (S18.js end pose: 0.35 out of Brody's left hand, on
 // episode frame 1604 = S18 f63) to Milo's palm (S16.js S16b's catch pose, episode frame 1613 = S16b f6). S18 flies it out
 // of its lens (f63-f65), S16b flies it in (f0-f6). g 40: a flat, hard throw across the room with a visible lift.
-export const TOSS = { A: [2.88, 4.51, 5.71], tA: 1604 / 30, B: [-7.497, 4.658, 4.44], tB: 1613 / 30, g: 40 };
+// Story v3: the release ON 'Catch!' (onset 60.503 s = S18 L43.1 = episode frame 1815.1), the catch on S16b L2 (episode
+// frame 1835): a 0.66 s lob across the room (v2: 1604 -> 1613, 0.3 s, g 40; A was [2.88, 4.51, 5.71]). A: 0.35 out of
+// his hand along the flight, his underhand arm on its way up at the release (S18 v3, its report's grip + 0.35 v-hat).
+export const TOSS = { A: [2.742, 4.180, 5.570], tA: 1815.1 / 30, B: [-7.497, 4.658, 4.44], tB: 1835 / 30, g: 30 };
 export function ballistic(A, tA, B, tB, g = 32) {
   const T = tB - tA, vx = (B.x - A.x) / T, vz = (B.z - A.z) / T, vy = (B.y - A.y + 0.5 * g * T * T) / T;
   return {

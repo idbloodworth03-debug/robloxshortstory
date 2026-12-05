@@ -20,7 +20,7 @@ export const FPS = 30;
 // ------------------------------------------------------------------------------------------------ the segments
 // From series/dont-open-the-door/ep03/edit/timeline.json (the source of truth; tools check these numbers against it).
 export const SEGS = {
-  S05a: { frame0: 229, frames: 82, beat: 'B04' }, S05b: { frame0: 454, frames: 45, beat: 'B06' }, S05c: { frame0: 1643, frames: 30, beat: 'B15' },
+  S05a: { frame0: 229, frames: 82, beat: 'B04' }, S05b: { frame0: 454, frames: 45, beat: 'B06' }, S05c: { frame0: 1869, frames: 35, beat: 'B15', beatT0: 8.9 },   // (story v3; v2 1643, 30 frames, B15 8.19)
   S06a: { frame0: 366, frames: 40, beat: 'B05' }, S06b: { frame0: 499, frames: 51, beat: 'B06' }, S06c: { frame0: 550, frames: 63, beat: 'B06' },
   S07: { frame0: 406, frames: 48, beat: 'B06' },
   // story v3: S05 at B14's sunset ('When the light goes, it moves.'): the S05c lens, a wide strip, one dusk step earlier

@@ -13,7 +13,7 @@
 //   across the top of the frame, hanging down beside Brody's head, and Brody's open-armed grin square to the lens at frame
 //   left below them; the fingers creep toward his face (screen gap 140 -> 105 px at 1080 wide over the shot, never
 //   touching: REPORT).
-// B15 (S05-b15.png, step 4 FIX 3, B15 8.52 = S05c local f10): the frozen reach in the last strip of sun, seen from in
+// B15 (S05-b15.png, step 4 FIX 3, S05c local f10: v2 B15 8.52, story v3 9.2333): the frozen reach in the last strip of sun, seen from in
 //   front of the fingertips and above (on the strip's side of the room) so the three fingers stand apart (the old lens
 //   looked along the row of fingers and they read as one orange bar): sunlit GRAY fingers, every joint, a narrow warm
 //   band ACROSS them (its angle computed from the hand as the strip's source sees it) that runs on across the casing and
@@ -34,9 +34,11 @@
 //   S05b (B06 1.60-3.10, f454-f498, 45 f, FIX 2): f0 creep-closer: k 0.235 -> 0.30 (the module), the fingers an inch
 //     closer to his grin; a slow push-in 0 -> 3% of the lens's distance (eased, focus on the fingertips); Brody breathes
 //     (calm, 3.0 s cycle, anchored at f42 = the still) with his arms open and his grin locked; 1 sub-frame (slow).
-//   S05c (B15 8.19-9.19, f1643-f1672, 30 f, FIX 3): the monster FROZEN (the module returns the same pose every frame);
-//     the lens locked off; f2 strip-slide: the warm band slides across and off the fingertips (B15 8.25 -> 9.15,
-//     linear, the timeline's slide), f29 strip-off: the fingertips in the dusk shadow. Only the light moves. 1 sub-frame.
+//   S05c (story v3: B15 8.9-10.0667, f1869-f1903, 35 f; v2 B15 8.19-9.19, f1643-f1672, 30 f; FIX 3): the monster FROZEN
+//     (the module returns the same pose every frame); the lens locked off; L2 strip-slide: the warm band slides across
+//     and off the fingertips (B15 8.95 -> 9.95, linear, the timeline's slide; v2 8.25 -> 9.15), L8 'Too late.' over it,
+//     L32 strip-off: the fingertips in the dusk shadow for the last 3 frames, then the cut to black. Only the light
+//     moves. 1 sub-frame. S05-b15.png = local L10.
 //   S05d (story v3, NEW: B14 7.67-9.57, f1545-f1601, 57 f, 'When the light goes, it moves.'): S05c's lens and frozen
 //     fingers one dusk step earlier: a WIDE deep-orange strip (0.22 of the cookie, S05c 0.09) on the fingers' middle
 //     joints, drifting very slowly toward the tips (centre 0.30 -> 0.40 of the way bases -> tips, linear over the shot)
@@ -98,7 +100,9 @@ async function animated({ W, H, params, renderer }, id, stillT) {
   const B0 = { B04: 7.64, B06: 13.53, B15: 46.58 }[beat];
   const tMid = stillT ?? (SEG.frames / 2) / FPS;
   // (story v3 'd', B14: S05 is not a B14 setup in ep03-set.js; its set is B15's at t 0: the same dusk room, Brody off frame)
-  const s = part === 'd' ? setupStateP3('S05', { beat: 'B15', t: 0 }) : setupStateP3('S05', { beat, t: f0 / FPS + tMid - B0 });
+  // (story v3 'c', S05c: ep03-set.js's B15 table is still v2's (its black from 9.2), so S05c's set is read at the v2
+  // segment's time, B15 8.19 + tMid: the same set as the approved v2 frames)
+  const s = part === 'd' ? setupStateP3('S05', { beat: 'B15', t: 0 }) : setupStateP3('S05', { beat, t: id === 'S05c' ? 8.19 + tMid : f0 / FPS + tMid - B0 });
   const scene = new THREE.Scene();
   const apt = makeApartmentP3(s); scene.add(apt);
   { const n = apt.userData.fridge && apt.userData.fridge.userData.note; if (n) n.visible = false; }
@@ -177,7 +181,8 @@ async function animated({ W, H, params, renderer }, id, stillT) {
     const bounce = new THREE.SpotLight(P(params, 'bounceColor', 0xc9b4a2), P(params, 'bounce', 30), 0, P(params, 'bAng', 0.16), 1.0, 1.4);
     bounce.position.copy(camera.position.clone().add(V(0.4, 1.2, 0.3))); bounce.target.position.copy(handMid); scene.add(bounce, bounce.target);
     const key0 = L.key.intensity, FADE = P(params, 'fade', 0.2);
-    const SLIDE = P(params, 'slideT', [8.25, 9.15]), S0 = P(params, 'slide0', sOn), S1 = P(params, 'slide1', sOff);
+    // story v3 (S05c): the slide 8.95-9.95 of B15 (timeline.json strip-slide; v2 8.25-9.15), 'Too late.' over it
+    const SLIDE = P(params, 'slideT', [8.95, 9.95]), S0 = P(params, 'slide0', sOn), S1 = P(params, 'slide1', sOff);
     if (params.report) console.error('STRIP ' + JSON.stringify({ ang: +ang.toFixed(3), sOn: +sOn.toFixed(3), sOff: +sOff.toFixed(3), tips: tips.map((q) => q.toArray().map((x) => +x.toFixed(3))), bases: bases.map((q) => q.toArray().map((x) => +x.toFixed(3))) }));
     setState = (t) => {
       pose(t);
@@ -187,7 +192,7 @@ async function animated({ W, H, params, renderer }, id, stillT) {
         L.key.intensity = key0 * (1 - D5.fade * u);
         return;
       }
-      const bt = f0 / FPS + t - B0;
+      const bt = SEG.beatT0 + t;   // (story v3: the beat-local time from timeline.json's beat_t0, B15 8.9 at S05c's local 0)
       const u = clamp01(remap(bt, SLIDE[0], SLIDE[1]));
       cookie.set(params.slide ?? lerp(S0, S1, u));
       L.key.intensity = key0 * (1 - FADE * u);            // the sun going down as the strip leaves: the light only ever leaves
