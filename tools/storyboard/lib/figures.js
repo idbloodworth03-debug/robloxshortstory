@@ -355,3 +355,227 @@ export function pose(fig, p = {}) {
   if (p.body) set(r.body, p.body);
   return fig;
 }
+
+// ================================================================================================================
+// The Late Guest, HERO model (Part 3 look test, first on-screen reveal). ADDITIVE: makeGuest() above is unchanged, so
+// every Part 1 / Part 2 caller renders exactly as before. Built to the MONSTER LOCK point by point (bible section 6):
+//   - towering, about twice a figure's height: 10.27 upright (1.96 x the standard 5.25), ~10.0 at the default stoop;
+//   - stooping: the upper body pitches forward from the hips (rig.body) and the head nods forward on its neck (rig.head);
+//   - a broad, flat torso shaped like a door: a 2.8 x 4.8 x 0.72 putty-gray slab (door proportions) with molded raised
+//     door panels; the legs are short for its height (4.0) so the long part of it is the door;
+//   - matte putty-gray unpainted-toy skin (roughness 0.9), everywhere the blazer doesn't cover (legs included);
+//   - a dark-navy blazer ONE SIZE TOO SMALL: the hem rides up over the torso's lower door panel, the sleeves stop well
+//     short of the wrists (bare gray forearms), the fronts can't close (lapels open on a gray V), strain creases;
+//   - tiny brass buttons (three, r 0.06) on the closure line;
+//   - three extra-long gray fingers per hand, each with ONE JOINT TOO MANY: four segments (three crease joints plus the
+//     knuckle), every joint a pivot so they can curl;
+//   - a blank putty-gray cylinder head (a toy head with its face decal missing: nothing printed on it) with one small
+//     round brass door peephole sunk in where the face should be (a low brass flange with the lens recessed inside it,
+//     the plastic around it dimpled, with a few faint stress marks, painted into the head's own texture).
+// Not Slender Man (bible section 13): broad (door-wide), short-legged and putty-gray, never thin, black-suited or
+// white-faced; and the head is a toy cylinder, never a box with a lens.
+// RIG (faces +z; the character's RIGHT side is -x, as assemble()): root -> legR / legL (hip pivots at y 4.0) and body
+// (the stoop pivot at the hips) -> torso, blazer, armR / armL (shoulder pivots) -> wristR / wristL (the hand) ->
+// fingersR / fingersL: [3][4] joint pivots (j0 = the knuckle); body -> neck (the head's base) -> head (rig.head, the
+// group that nods). rig.peephole.userData.setOpen(k): 1 = open lens (faint cold gleam + catchlight), 0 = the blink.
+// pose(guest, {...}) works on it (armL / armR / legL / legR / head / body). arm.userData.length = shoulder -> hand centre.
+// OPTIONS: { stoop = 0.2 (rad, hips), neck = 0.32 (rad, head nod), headFwd = 0.18, legs = 'putty' | 'trousers',
+//   curl = 0.22 (the resting finger curl), fingerW = 0.16 }
+export const GUEST_HERO = {
+  hipY: 4.0, torso: { w: 2.8, h: 4.8, d: 0.72 }, blazer: { w: 2.96, d: 0.88, hem: 1.45, top: 4.84, vBot: 3.15 },
+  shoulder: { x: 1.9, y: 4.66 }, sleeve: 2.75, forearm: [2.55, 3.6], wristY: 3.56, hand: { w: 0.78, h: 0.62, d: 0.6 },
+  fingerX: [-0.25, 0, 0.25], fingerSegs: [0.52, 0.49, 0.46, 0.44], head: { r: 0.74, h: 1.37, gap: 0.1 }, peepY: 0.06,
+};
+
+// The brass peephole sunk into the Guest's head, built facing +z with its origin ON the head's front surface: a low,
+// slightly domed brass door-viewer flange (outer r 0.2, 0.036 proud at its inner lip) whose inner wall drops into a dark
+// well, and a shallow glass lens dome down in the well (r 0.075, its crown 0.024 below the lip: sunk in) with a
+// catchlight. The dimple and stress marks in the plastic around it are painted into the head's own texture
+// (guestHeadTexture), so they light and shadow exactly like the head.
+export function makeHeadPeephole() {
+  const g = new THREE.Group(); g.name = 'PEEPHOLE_HEAD';
+  const prof = [[0.2, -0.03], [0.199, 0.0], [0.194, 0.012], [0.184, 0.02], [0.165, 0.026], [0.145, 0.03], [0.128, 0.034], [0.118, 0.036], [0.11, 0.031], [0.104, 0.014], [0.1, -0.02]];
+  const flMat = brass(); flMat.side = THREE.DoubleSide;
+  const flange = shadowed(new THREE.Mesh(new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(r, h)), 64), flMat));
+  flange.rotation.x = Math.PI / 2; g.add(flange); // lathe axis (y) -> +z, out of the face
+  const well = new THREE.Mesh(new THREE.CircleGeometry(0.102, 40), new THREE.MeshBasicMaterial({ color: 0x030303 }));
+  well.position.z = -0.012; g.add(well);
+  const lensMat = new THREE.MeshPhysicalMaterial({ color: 0x0b0f16, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.04, emissive: 0x8aa0c4, emissiveIntensity: 0.3 });
+  const LR = 0.11, LT = Math.asin(0.075 / LR);
+  const lens = new THREE.Mesh(new THREE.SphereGeometry(LR, 40, 12, 0, Math.PI * 2, 0, LT), lensMat);
+  lens.rotation.x = Math.PI / 2; lens.position.z = 0.012 - LR; g.add(lens); // crown at z 0.012 (the flange lip is 0.036)
+  const cat = new THREE.Mesh(new THREE.CircleGeometry(0.012, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(1.4) }));
+  cat.position.set(-0.022, 0.026, 0.01); g.add(cat);
+  const base = { color: lensMat.color.clone(), em: lensMat.emissiveIntensity };
+  g.userData = {
+    flange, lens, catchlight: cat, well,
+    setOpen(k) {
+      k = Math.max(0, Math.min(1, k));
+      lensMat.color.copy(base.color).multiplyScalar(k); lensMat.emissiveIntensity = base.em * k;
+      lensMat.roughness = 0.05 + 0.9 * (1 - k); lensMat.clearcoat = k; lensMat.specularIntensity = k;
+      cat.visible = k > 0.5;
+    },
+  };
+  return g;
+}
+
+// The Guest's head skin as a texture (u around the cylinder with the front at u 0.5, v up its height, ~440 px per unit
+// both ways): flat putty-gray, plus a soft dimple where the plastic is pressed in around the peephole and a few faint,
+// short, DARK strain hairlines running around the dimple (never radial or light: a light radial ring reads as lashes).
+// Use with guestHeadGeometry (which carries the matching UVs).
+export function guestHeadTexture({ r = GUEST_HERO.head.r, h = GUEST_HERO.head.h, peepY = GUEST_HERO.peepY } = {}) {
+  const W = 2048, H = Math.round(W * h / (2 * Math.PI * r)), S = W / (2 * Math.PI * r);
+  return canvasTexture(W, H, (c, w, hh) => {
+    c.fillStyle = '#8d8a85'; c.fillRect(0, 0, w, hh);
+    const cx = w / 2, cy = (1 - (h / 2 + peepY) / h) * hh;
+    const rg = c.createRadialGradient(cx, cy, S * 0.19, cx, cy, S * 0.36);
+    rg.addColorStop(0, 'rgba(52,49,45,0.6)'); rg.addColorStop(0.4, 'rgba(70,67,62,0.28)'); rg.addColorStop(1, 'rgba(70,67,62,0)');
+    c.fillStyle = rg; c.beginPath(); c.arc(cx, cy, S * 0.36, 0, Math.PI * 2); c.fill();
+    let seed = 41; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    c.lineCap = 'round';
+    for (const a0 of [0.35, 1.5, 2.2, 3.4, 4.3, 5.6]) { // a few short, irregular stress marks: DARK hairlines that run
+      // AROUND the dimple (strain rings in pressed plastic), never radial and never light (a light radial ring reads as lashes)
+      const rr = S * (0.22 + rnd() * 0.08); let th = a0 + rnd() * 0.3, x = cx + Math.cos(th) * rr, y = cy + Math.sin(th) * rr;
+      let a = th + Math.PI / 2 * (rnd() < 0.5 ? 1 : -1);
+      const len = S * (0.04 + rnd() * 0.06), n = 6;
+      c.strokeStyle = 'rgba(66,62,57,0.3)'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(x, y);
+      for (let k = 0; k < n; k++) { a += (rnd() - 0.5) * 0.5; x += Math.cos(a) * len / n; y += Math.sin(a) * len / n; c.lineTo(x, y); }
+      c.stroke();
+    }
+  });
+}
+export function guestHeadGeometry({ r = GUEST_HERO.head.r, h = GUEST_HERO.head.h } = {}) {
+  const geo = roundedCylinderGeometry(r, h, 0.18, 96);
+  const p = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const u = Math.hypot(x, z) < 1e-6 ? 0.5 : 0.5 + Math.atan2(x, z) / (2 * Math.PI);
+    uv.setXY(i, u, (y + h / 2) / h);
+  }
+  uv.needsUpdate = true;
+  return geo;
+}
+
+function guestFinger(skin, crease, fw, segs) {
+  const joints = [];
+  let parent = null;
+  segs.forEach((len, i) => {
+    const j = new THREE.Group(); j.name = `J${i}`;
+    if (parent) { j.position.y = -segs[i - 1]; parent.add(j); }
+    const tip = i === segs.length - 1;
+    const s = rbox(fw * (tip ? 0.84 : 1), len - 0.04, fw * (tip ? 0.84 : 1), skin, tip ? 0.066 : 0.045);
+    s.position.y = -len / 2 - 0.02; j.add(s);
+    const band = rbox(fw * 1.16, 0.055, fw * 1.16, crease, 0.022); // the joint crease (the knuckle at j0)
+    band.position.y = -0.006; j.add(band);
+    joints.push(j); parent = j;
+  });
+  return joints; // joints[0] is the root (add it to the hand)
+}
+
+export function makeGuestHero({ stoop = 0.2, neck = 0.32, headFwd = 0.18, legs = 'putty', curl = 0.22, fingerW = 0.16 } = {}) {
+  const G = GUEST_HERO;
+  const root = new THREE.Group(); root.name = 'GUEST_HERO';
+  const skin = matte(C.guestSkin, 0.9);
+  const crease = matte(0x6a6762, 0.9);
+  const panelEdge = matte(0x76736e, 0.92);
+  const blazerMat = plastic(C.blazer, { roughness: 0.6, clearcoat: 0.15 });
+  const lapelMat = plastic(0x24305a, { roughness: 0.5, clearcoat: 0.2 });
+  const seamMat = matte(0x0c1022, 0.8);
+  const legMat = legs === 'trousers' ? matte(0x23263a, 0.7) : skin;
+  // ---- legs (rigid blocks on hip pivots; no knees)
+  const legArr = [];
+  for (const s of [-1, 1]) {
+    const l = new THREE.Group(); l.position.set(s * 0.75, G.hipY, 0); root.add(l);
+    const m = rbox(1.0, G.hipY, 0.82, legMat, 0.1); m.position.y = -G.hipY / 2; l.add(m);
+    l.userData.length = G.hipY; legArr.push(l);
+  }
+  // ---- body: the stoop pivot at the hips
+  const body = new THREE.Group(); body.name = 'BODY'; body.position.y = G.hipY; root.add(body);
+  const T = G.torso;
+  const tor = rbox(T.w, T.h, T.d, skin, 0.1); tor.position.y = T.h / 2; body.add(tor);
+  // molded door panels on the gray torso (raised, with a darker edge): the lower one shows under the riding-up hem
+  for (const [y, h] of [[3.35, 2.4], [0.78, 1.0]]) {
+    const edge = rbox(1.94, h + 0.06, 0.03, panelEdge, 0.02); edge.position.set(0, y - T.h / 2, T.d / 2 + 0.005); tor.add(edge);
+    const p = rbox(1.84, h - 0.04, 0.06, skin, 0.025); p.position.set(0, y - T.h / 2, T.d / 2 + 0.02); tor.add(p);
+  }
+  // ---- the blazer, one size too small
+  const B = G.blazer, bh = B.top - B.hem;
+  const blazer = new THREE.Group(); blazer.name = 'BLAZER'; body.add(blazer);
+  const shell = rbox(B.w, bh, B.d, blazerMat, 0.1); shell.position.y = B.hem + bh / 2; blazer.add(shell);
+  const fz = B.d / 2; // the blazer's front face
+  const vTop = B.top - 0.02, vBot = B.vBot, vHalf = 0.6;
+  { // the gray V where the fronts can't close (the torso showing between the lapels)
+    const sh = new THREE.Shape(); sh.moveTo(-vHalf, vTop); sh.lineTo(vHalf, vTop); sh.lineTo(0, vBot); sh.closePath();
+    const v = new THREE.Mesh(new THREE.ShapeGeometry(sh), skin); v.position.z = fz + 0.004; v.receiveShadow = true; blazer.add(v);
+  }
+  const vLen = Math.hypot(vHalf, vTop - vBot), vAng = Math.atan2(vHalf, vTop - vBot);
+  for (const s of [-1, 1]) { // lapels along the V's edges
+    const lp = rbox(0.34, vLen, 0.07, lapelMat, 0.03);
+    const nx = Math.cos(vAng), ny = -Math.sin(vAng); // outward normal of the right edge
+    lp.position.set(s * (vHalf / 2 + nx * 0.17), (vTop + vBot) / 2 + ny * 0.17, fz + 0.025); lp.rotation.z = -s * vAng; blazer.add(lp);
+  }
+  const collar = rbox(1.55, 0.3, 0.5, lapelMat, 0.08); collar.position.set(0, B.top + 0.02, -0.16); blazer.add(collar);
+  const closure = rbox(0.03, vBot - B.hem - 0.04, 0.02, seamMat, 0.01); closure.position.set(0, (vBot + B.hem) / 2, fz + 0.006); blazer.add(closure);
+  const buttons = [];
+  for (let i = 0; i < 3; i++) { // tiny brass buttons, with strain creases pulling out from each
+    const y = vBot - 0.3 - i * 0.42;
+    const b = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), brass())); b.position.set(0.1, y, fz + 0.03); b.scale.z = 0.6; blazer.add(b); buttons.push(b);
+    for (const s of [-1, 1]) { const cr = rbox(0.42, 0.026, 0.016, seamMat, 0.008); cr.position.set(0.1 + s * 0.3, y + 0.05, fz + 0.006); cr.rotation.z = s * 0.28; blazer.add(cr); }
+  }
+  for (const s of [-1, 1]) { const flap = rbox(0.72, 0.09, 0.05, lapelMat, 0.02); flap.position.set(s * 0.86, B.hem + 0.5, fz + 0.02); blazer.add(flap); }
+  const welt = rbox(0.46, 0.07, 0.04, lapelMat, 0.015); welt.position.set(0.98, B.top - 0.75, fz + 0.015); blazer.add(welt); // breast pocket, his left
+  const hemLine = rbox(B.w - 0.1, 0.035, 0.02, seamMat, 0.01); hemLine.position.set(0, B.hem + 0.09, fz + 0.004); blazer.add(hemLine);
+  // ---- arms: too-short sleeves, bare gray forearms, block hands, three long fingers with a joint too many
+  const arms = [], wrists = [], fingers = [];
+  for (const s of [-1, 1]) {
+    const a = new THREE.Group(); a.position.set(s * G.shoulder.x, G.shoulder.y, 0); body.add(a);
+    const sleeve = rbox(0.8, G.sleeve, 0.8, blazerMat, 0.09); sleeve.position.y = 0.05 - G.sleeve / 2; a.add(sleeve);
+    const cuff = rbox(0.84, 0.05, 0.84, seamMat, 0.02); cuff.position.y = 0.05 - G.sleeve + 0.22; a.add(cuff);
+    const fa = rbox(0.58, G.forearm[1] - G.forearm[0], 0.58, skin, 0.08); fa.position.y = -(G.forearm[0] + G.forearm[1]) / 2; a.add(fa);
+    const w = new THREE.Group(); w.name = 'WRIST'; w.position.y = -G.wristY; a.add(w);
+    const wc = rbox(0.64, 0.05, 0.64, crease, 0.02); wc.position.y = 0.0; w.add(wc); // the wrist crease (forearm | hand)
+    const H = G.hand, hand = rbox(H.w, H.h, H.d, skin, 0.09); hand.position.y = -H.h / 2 - 0.01; w.add(hand);
+    const fs = G.fingerX.map((x) => { const j = guestFinger(skin, crease, fingerW, G.fingerSegs); j[0].position.set(x, -H.h + 0.01, 0); w.add(j[0]); return j; });
+    a.userData.length = G.wristY + H.h / 2;
+    arms.push(a); wrists.push(w); fingers.push(fs);
+  }
+  // ---- neck + head: a blank putty-gray toy cylinder with the brass peephole sunk in where the face should be
+  const HD = G.head;
+  const neckG = new THREE.Group(); neckG.name = 'NECK'; neckG.position.set(0, T.h + HD.gap, 0); body.add(neckG);
+  const hd = new THREE.Group(); hd.name = 'HEAD'; neckG.add(hd);
+  const skull = shadowed(new THREE.Mesh(guestHeadGeometry(HD), matte(0xffffff, 0.9, { map: guestHeadTexture(HD) }))); skull.position.y = HD.h / 2; hd.add(skull);
+  const ph = makeHeadPeephole(); ph.position.set(0, HD.h / 2 + G.peepY, HD.r); hd.add(ph);
+  // ---- default stance: the stoop
+  body.rotation.x = stoop;
+  neckG.position.z = headFwd; hd.rotation.x = neck;
+  // arms hang straight down (the stoop cancelled), twisted so the fingers' curl turns in toward the body
+  arms[0].rotation.set(-stoop, -Math.PI / 2, 0.05); arms[1].rotation.set(-stoop, Math.PI / 2, -0.05);
+  const rig = { root, body, neck: neckG, head: hd, torso: tor, blazer, buttons, peephole: ph,
+    armR: arms[0], armL: arms[1], wristR: wrists[0], wristL: wrists[1], fingersR: fingers[0], fingersL: fingers[1], legR: legArr[0], legL: legArr[1] };
+  root.userData.rig = rig;
+  curlGuestFingers(root, 'both', curl);
+  return root;
+}
+
+// Bend a hero Guest's fingers. side 'R' | 'L' | 'both'. curl: a number (every joint), [f0, f1, f2] (per finger, every
+// joint) or [[j0..j3] x 3] (per joint). Positive curls toward the wrist group's -z (with the arms' default twist, in
+// toward the body; when the arm is aimed forward with no twist, down). spread (rad) fans the three fingers at the knuckle.
+export function curlGuestFingers(guest, side = 'both', curl = 0.2, { spread = 0.06 } = {}) {
+  const r = guest.userData.rig;
+  const sets = side === 'both' ? [r.fingersR, r.fingersL] : [side === 'R' ? r.fingersR : r.fingersL];
+  for (const fs of sets) fs.forEach((joints, f) => joints.forEach((j, k) => {
+    const c = Array.isArray(curl) ? (Array.isArray(curl[f]) ? curl[f][k] : curl[f]) : curl;
+    j.rotation.set(c, 0, k === 0 ? (f - 1) * spread : 0);
+  }));
+  guest.updateMatrixWorld(true);
+  return guest;
+}
+
+// World position of a hero Guest fingertip (side 'R' | 'L', finger 0..2): the end of its fourth segment.
+export function guestFingertip(guest, side = 'R', f = 1) {
+  const fs = (side === 'R' ? guest.userData.rig.fingersR : guest.userData.rig.fingersL)[f];
+  const last = fs[fs.length - 1];
+  last.updateWorldMatrix(true, false);
+  return new THREE.Vector3(0, -GUEST_HERO.fingerSegs[GUEST_HERO.fingerSegs.length - 1], 0).applyMatrix4(last.matrixWorld);
+}
