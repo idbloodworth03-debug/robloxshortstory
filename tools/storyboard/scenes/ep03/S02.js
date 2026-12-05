@@ -169,13 +169,25 @@ async function animate({ W, H, params, renderer }) {
   // the fill where the approved stills had it (it hangs off the lens position): S02a from S02.png's lens (its lens is
   // pulled back, the light is not), S02b from S02-b03's (so f47 matches S02-b03)
   const fillFrom = { position: v3(A ? CAM : CAM_B03).clone() };
-  const L = lightState(renderer, scene, apt, 'dark', { camera: fillFrom, at: gp.head.clone().add(V(0, -1.5, 0)).lerp(st.grip0.knuckle, 0.6), fill: P(params, 'fill', 0.8), hemi: P(params, 'hemi', 0.09) });
+  const fillAt = gp.head.clone().add(V(0, -1.5, 0)).lerp(st.grip0.knuckle, 0.6);
+  const L = lightState(renderer, scene, apt, 'dark', { camera: fillFrom, at: fillAt, fill: P(params, 'fill', 0.8), hemi: P(params, 'hemi', 0.09) });
   L.finish();
+  // fix phase (look must_fix, S02a -> S02b): the same lens came back ~30% darker at f158 (the fill pinned to S02-b03's
+  // lens from S02b's first frame). S02b's fill now starts where S02a's hangs (off S02.png's lens: darkAmbient's rule,
+  // 2.2 up and 1.5 back from the lens) and slides to the B03 pin over the truck (local f9 -> f37, eased), so f158
+  // matches f57 and f47 still matches S02-b03.png.
+  let fillSlide = () => {};
+  if (!A && L.fill) {
+    const fromOf = (c) => v3(c).add(V(0, 2.2, 0)).addScaledVector(v3(c).sub(fillAt).setY(0).normalize(), 1.5);
+    const fA = fromOf(CAM), fB = fromOf(CAM_B03);
+    fillSlide = (tt) => { L.fill.position.copy(fA).lerp(fB, EASE.inOut(remap(tt * 30, 9, 37))); L.fill.lookAt(fillAt); L.fill.updateMatrixWorld(); };
+    fillSlide(0);
+  }
   if (params.report) console.error('REPORT ' + JSON.stringify({ id, cam: camera.position.toArray() }));
   const report = (tt) => { if (!params.report) return; console.error('GAP ' + tt.toFixed(3) + ' ' + screenGap(camera, W, H, [st.brody], [st.guest]).toFixed(1) + ' px@' + W + ' his right arm vs its right hand ' + screenGap(camera, W, H, [st.brody.userData.rig.armR], [st.guest.userData.rig.armR.getObjectByName('WRIST') || st.guest.userData.rig.armR]).toFixed(1) + ' brody ' + st.brody.position.toArray().map((x) => +x.toFixed(2))); };
   return liveShot(renderer, scene, camera, W, H, {
     focus: st.grip0.knuckle, ap: 0.0004, exposure: P(params, 'exposure', 2.0), bloom: { strength: 0.3, radius: 0.5, threshold: 0.92 }, post: { grain: 0.05, vignette: 0.45 },
     sub: A ? subAt([[0, 12, 3]]) : subAt([[5, 8, 2], [9, 56, 3]]),
-    setState(tt) { camAt(tt); poseGuest(st.guest, epT(tt)); poseBrody(tt); report(tt); },
+    setState(tt) { camAt(tt); fillSlide(tt); poseGuest(st.guest, epT(tt)); poseBrody(tt); report(tt); },
   });
 }

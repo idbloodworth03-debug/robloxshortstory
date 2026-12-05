@@ -62,18 +62,24 @@ import { poseGuest } from '../../lib/ep03-guest-pose.js';
 import { animBake, subsFor } from '../../lib/ep03-anim-g4.js';
 import { segOf, brodyAt, setBrody, brodyOnlyFill, fineShadowGap, STILL_FRAMES, TURN_END_FRAME, EASE, remap, FPS } from '../../lib/ep03-anim-g6.js';
 
-export const CAMERA = { pos: [-7.5, 6.8, 9.8], target: [5.0, 3.35, 6.95], fov: 44, label: 'S19' };
-export const BRODY_SPOT = [5.6, 0, 8.4];              // beside his door (latch side), his back a step from the wall
+// fix phase (sync must_fix 1): the lens 0.7 lower (y 6.8 -> 6.1, a touch more upward: it towers more), opened 44 -> 50
+// degrees and panned a hair left (target [5.0, 3.35, 6.95] -> [5.0, 3.2, 6.7]; the side wall at z 10 stays just out of
+// frame right), with the restaged pair (lib/ep03-guest-pose.js S19_GUEST_POSE.u, BRODY_SPOT, TIP_FROM_TOP): its sleeve
+// clears his beanie, its peephole, its fingers and his head shadow all stay in frame, and the door's new peephole still
+// shows past its stooped back (rep.doorPeepholeSeen; lower than y ~6.0 the back hides it)
+export const CAMERA = { pos: [-7.5, 6.1, 9.8], target: [5.0, 3.2, 6.7], fov: 50, label: 'S19' };
+export const BRODY_SPOT = [5.6, 0, 8.62];              // beside his door (latch side), his back a step from the wall
+                                                       // (fix phase: 8.4 -> 8.62 with GUEST_POSE.u -0.6: its sleeve clears his beanie)
 export const BRODY_YAW = -Math.PI / 2 + 0.15;          // facing the room and the beam, a little toward the lens
 export const BULB = [-5.4, 4.6, 5.45];                 // Milo's flashlight bulb, held out at his chest (S20 uses the same beam)
-export const GUEST_POSE = { hips: 1.1, knees: 0.45, head: 0.3, yaw: 0.0, u: -0.05, armFwd: 0.05, armIn: 0.1 };
+export const GUEST_POSE = { hips: 1.1, knees: 0.45, head: 0.3, yaw: 0.0, u: -0.6, armFwd: 0.05, armIn: 0.1 };
 export const ARM_R = [0.62, -0.3, 0.35];                // its right arm: swing back from hanging, in toward the body, elbow
 export const ARM_POLE = [0, 0, -1];                      // the left arm's elbow: out to its side (toward the hinge), so the forearm
                                                        // comes over his beanie from frame left and the fingers drape over it
 export const ARM_PALM = [0, -1, 0];
 export const DOOR_OPEN = 1.62;                         // Brody's leaf (BRODY_OPEN 1.62): its room face toward the lens
 // the fingertip target from the top of his beanie (world): behind (+x), up, a little toward the wall side
-export const TIP_FROM_TOP = [0.55, 0.7, 0.12];
+export const TIP_FROM_TOP = [0.55, 0.66, 0.3];    // fix phase: [0.55, 0.7, 0.12] -> here (fix 5's shadow gap still closes to ~27 px)
 export const GUEST_LOOK = [-3, 4.5, 9];               // its peephole turned toward the beam / the lens
 // frame: the still's episode frame (edit/timeline.json): Brody's state there comes from lib/ep03-anim-g6.js brodyAt, so a
 // still is the same picture as that frame of the animated clip (S19-end = S19c's last frame, which the FREEZE holds).
@@ -82,7 +88,7 @@ const TAGS = { '': { beat: 'B17', t: 1.0, frame: STILL_FRAMES.s19 }, b18: { beat
 // FIX 6 (B17's second appearance, S19b): the SAME camera position (no new setup), a tighter lens (rendered in 3D, not a
 // crop) turned onto its fingers and the top edge of Brody's head shadow on the wall under them. CLOSE.look is set from
 // the scene (between the lowest fingertip and the top of his beanie) plus CLOSE.shift (world units).
-export const CLOSE = { fov: 19, shift: [0, -0.1, 0.25], label: 'S19 close (fix 6)' };
+export const CLOSE = { fov: 19, shift: [0, -0.1, 0.05], label: 'S19 close (fix 6)' };   // fix phase: shift z 0.25 -> 0.05 (the restage; the side wall stays out)
 // S19a: a barely visible push (C1; 'no camera move, or a barely visible push'): a dolly of PUSH units along the lens
 // axis over the segment, eased, anchored so the camera is exactly CAMERA at S19.png's frame (local 1.0 s).
 export const PUSH = 0.34;
@@ -139,6 +145,10 @@ export default async function ({ W, H, params, renderer }) {
   const st = stageS19(scene, apt, { spot: P(params, 'spot', BRODY_SPOT), yaw: P(params, 'yaw', BRODY_YAW), pose: { ...GUEST_POSE, ...(params.pose || {}) },
     tipFromTop: P(params, 'tipFromTop', TIP_FROM_TOP), doorOpen: P(params, 'doorOpen', DOOR_OPEN), lookAt: P(params, 'gLook', GUEST_LOOK), armR: P(params, 'armR', ARM_R), pole: P(params, 'pole', ARM_POLE), palm: P(params, 'palm', ARM_PALM) });
   const { guest, brody, D } = st;
+  // fix phase (look review, nice): one rib of his beanie cuff caught the beam as a hard white hairline (very visible in the
+  // close); the ribs get a matte finish in this setup only (roughness 0.6 -> 0.95, no clearcoat)
+  brody.userData.rig.head.traverse((o) => { if (o.isMesh && o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width < 0.05 && o.material) {
+    o.material = o.material.clone(); o.material.roughness = 0.95; if ('clearcoat' in o.material) o.material.clearcoat = 0; } });
   if (params.noCast) for (const f of [params.noCast === 'guest' ? guest : brody]) f.traverse((o) => { if (o.isMesh) o.castShadow = false; }); // debug: whose shadow is whose
   // THE MONSTER: posed only by lib/ep03-guest-pose.js (Brody's doorway, the one frozen pose from f1703; identical to
   // stageS19's solve, which it copies). Every sub-frame in the clips, the still's frame here.

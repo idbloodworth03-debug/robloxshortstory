@@ -27,9 +27,10 @@
 // ANIMATION PLAN (step 4; local frames of edit/timeline.json; the monster ONLY through lib/ep03-guest-pose.js
 // poseGuest(guest, frame0 / 30 + t) on every sub-frame; the timeline wins over the step-3 state):
 //   S05a (B04, f229-f310, 82 f): the lens locked off (S05.png / S05-end.png). f0 creep-start: the hand peels off the
-//     casing (the module's peel, k 0 -> 0.15, the forearm swinging up across the frame; fastest joint ~0.1 rad a frame
-//     at f18-f25: 2 sub-frames f10-f40, else 1). f56 door-hold: the 0.9 s hold after 'door', only the fingers creep on,
-//     slower. Brody is off frame (still in the scene, in his B07 pose). Nothing else moves.
+//     casing (the module's HIDDEN PEEL, fix phase: its arm stays out of this lens, the wrist rising through the dark
+//     doorway beside its own body and sliding along the top of frame while the hand turns and the fingers uncurl, one
+//     even slow move over all 82 frames into S05-end; 2 sub-frames throughout). f56 door-hold: the 0.9 s after 'door',
+//     the same slow slide carries on. Brody is off frame (still in the scene, in his B07 pose). Nothing else moves.
 //   S05b (B06 1.60-3.10, f454-f498, 45 f, FIX 2): f0 creep-closer: k 0.235 -> 0.30 (the module), the fingers an inch
 //     closer to his grin; a slow push-in 0 -> 3% of the lens's distance (eased, focus on the fingertips); Brody breathes
 //     (calm, 3.0 s cycle, anchored at f42 = the still) with his arms open and his grin locked; 1 sub-frame (slow).
@@ -107,7 +108,7 @@ async function animated({ W, H, params, renderer }, id, stillT) {
     camera = mkCam(W, H, P(params, 'cam', v3(CAMERA.pos)), P(params, 'look', v3(CAMERA.target)), P(params, 'fov', CAMERA.fov));
     L = lightState(renderer, scene, apt, 'dark', { camera, at: st.grip0.knuckle.clone(), fill: P(params, 'fill', 0.6), hemi: P(params, 'hemi', 0.09) });
     setState = (t) => pose(t);
-    subs = (t) => (t >= 10 / FPS && t <= 40 / FPS ? 2 : 1);   // the peel swings the forearm up across the frame
+    subs = () => 2;   // fix phase: the hand slides at an even ~15-20 px a frame over the whole shot
     exposure = P(params, 'exposure', 1.7); focus = tipNow;
   } else if (part === 'b') { // ---------------------------------------------------------- B06: an inch closer (FIX 2)
     const c0 = v3(P(params, 'cam', CAMERA.b06.pos)), lk = v3(P(params, 'look', CAMERA.b06.target)), fov = P(params, 'fov', CAMERA.b06.fov);

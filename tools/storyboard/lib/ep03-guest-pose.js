@@ -83,16 +83,24 @@ const REACH = { curl: [[0.12, 0.2, 0.26, 0.32], [0.1, 0.18, 0.24, 0.3], [0.14, 0
 const REACH_LIFT = 0.1;
 const S08_CAM = { pos: [-3.6, 9.3, 9.8], target: [-7.0, 3.45, 1.0], fov: 70 };
 // Brody's door (S19.js)
-export const S19_GUEST_POSE = { hips: 1.1, knees: 0.45, head: 0.3, yaw: 0.0, u: -0.05, armFwd: 0.05, armIn: 0.1 };
-const S19 = { armR: [0.62, -0.3, 0.35], pole: [0, 0, -1], palm: [0, -1, 0], tipFromTop: [0.55, 0.7, 0.12], look: [-3, 4.5, 9],
-  brodySpot: [5.6, 0, 8.4], brodyYaw: -Math.PI / 2 + 0.15,
+// FIX PHASE (step-4 review, sync must_fix 1): on screen its left sleeve sat on Brody's beanie (no gap at phone size) from
+// B17 to the freeze: its left shoulder is almost in line with his head from S19's lens, so no arm pose could clear it.
+// Restaged with small moves (S19.js also lowers the wide 0.7, opens it 44 -> 50 degrees and pans it a hair left): it
+// stands 0.55 further toward the hinge in its doorway (u -0.05 -> -0.6), Brody 0.22 further toward the latch side
+// (z 8.4 -> 8.62), and the fingertip target sits 0.04 lower and 0.18 further toward the latch side (tipFromTop
+// [0.55, 0.7, 0.12] -> [0.55, 0.66, 0.3]), so its sleeve clears his beanie and its fingers clear his head by >= 20 px at
+// 1080 in every S19 frame, and fix 5's shadow gap still closes. (Its right arm and right leg now dip into the hinge-side
+// casing/leaf volumes: hidden behind its own body and the couch from S19's lens; S08b never sees this doorway's monster.)
+export const S19_GUEST_POSE = { hips: 1.1, knees: 0.45, head: 0.3, yaw: 0.0, u: -0.6, armFwd: 0.05, armIn: 0.1 };
+const S19 = { armR: [0.62, -0.3, 0.35], pole: [0, 0, -1], palm: [0, -1, 0], tipFromTop: [0.55, 0.66, 0.3], look: [-3, 4.5, 9],
+  brodySpot: [5.6, 0, 8.62], brodyYaw: -Math.PI / 2 + 0.15,
   curlR: [[0.2, 0.35, 0.45, 0.5], [0.18, 0.33, 0.43, 0.48], [0.22, 0.37, 0.47, 0.52]],
   curlL: [[0.32, 0.42, 0.5, 0.55], [0.3, 0.4, 0.48, 0.52], [0.34, 0.44, 0.52, 0.57]] };
 // The fixed world points the edit and the animators need (measured with makeApartmentP3; the self-test re-measures):
 // the three brass DOOR peepholes (Brody's leaf open 1.62 = BRODY_OPEN / S19's DOOR_OPEN; it is on his door from f1703).
 export const DOOR_PEEPHOLES = { milo: [-7.999, 6.212, -5.453], brody: [8.449, 6.212, 4.846], closet: [5.7, 6.212, -8.45] };
 // The guard: the middle fingertips of the solves when this file was written (world units).
-const SOLVED_TIPS = { gripL: [-4.6043, 5.0125, -4.7438], frozenL: [-6.2138, 5.3801, 4.7924], s19L: [5.8672, 6.6832, 8.5627] };
+const SOLVED_TIPS = { gripL: [-4.6043, 5.0125, -4.7438], frozenL: [-6.2138, 5.3801, 4.7924], s19L: [5.8672, 6.6432, 8.9627] };   // s19L: fix phase restage (was [5.8672, 6.6832, 8.5627])
 
 // The creep's arm roll about the shoulder->fingertip line, per k (step 1/200), in the pure reach shape: the continuous
 // optimum of reachArm's own score (pole 1, palm 0.6), followed from k 0 (no 2*PI/72 steps, so no pops). Regenerate
@@ -288,8 +296,9 @@ export function creepPoint(k) {
   const M = solveMilo();
   return M.tipA.clone().lerp(M.tipB, k).add(V(0, 0, 0.5 * smooth01(k / 0.1) * (1 - k)));
 }
-// THE PEEL (k 0 -> KB, B04 f229-f310): the hand goes from the grip (S05: fingers wrapped round the casing, arm straight,
-// forearm in from frame left) to the reach (S05-end: elbow bent ~2 rad, forearm in from the top of frame). The approved
+// THE PEEL (k 0 -> KB, B04 f229-f310; since the fix phase it is only the exact pose at k 0.148 = f310 = S05-end and
+// the last hair f310 -> f311; S05a runs THE HIDDEN PEEL below): the hand goes from the grip (S05: fingers wrapped round
+// the casing, arm straight, forearm in from frame left) to the reach (S05-end: elbow bent ~2 rad, forearm in from the top of frame). The approved
 // stills ask for that whole change inside S05a, so the forearm does swing up across S05's frame over B04. Blended in HAND
 // space, not joint space (a joint blend loops the fingertips ~2 units up and back): the fingers' curl and the hand's world
 // orientation blend grip -> reach; the wrist aims PEEL_BETA of the way from the plain wrist blend toward the point that
@@ -378,11 +387,100 @@ function peel(k) {   // k in (0, KB): leaves the guest's left arm posed (see THE
   const pq = wr.parent.getWorldQuaternion(new THREE.Quaternion()); wr.quaternion.copy(pq.invert().multiply(Q));
   g.updateMatrixWorld(true);
 }
+// THE HIDDEN PEEL (fix phase, sync must_fix 2; S05a f229-f310 only, k 0 -> 0.148): the review saw the peel above swing
+// the whole forearm and sleeve up across S05's lens as a dark block (~20% of the frame, a leading edge ~30 px a frame).
+// Now its arm stays out of the lens: the wrist rises through the dark doorway beside its own dark body and then slides
+// along the top of frame (PEEL_PATH: the wrist per frame, solved offline against S05's lens, CAMERA [-1.6, 4.4, 1.6] ->
+// [-4.0, 4.7, -2.85], fov 52), the elbow and sleeve kept off frame or over the black doorway by the arm's roll about
+// shoulder -> wrist (PEEL_PATH's 4th number, at most 0.1 rad a frame), while the hand turns evenly from the grip to the
+// reach and the fingers uncurl off the casing (a trapezoid ease: 10% in, 3% out, so the motion fills all 82 frames).
+// Exactly the grip at f229 and exactly the old peel's pose at f310 (k 0.148 = S05-end), so the approved stills S05.png
+// and S05-end.png and every frame from f310 on are unchanged. Measured at 1080x1920 (scratch probe): the sleeve +
+// forearm cover at most ~5% of the frame (the grip itself, S05.png, has 4%), at most 4% over the pale wall and casing
+// (the old peel: 20% sleeve + 11% forearm, mostly over the wall); fingertips <= 9.6 px a frame; the fastest hand vertex
+// (the palm's wrist edge) <= 20.5 px a frame (the old peel: 36). The palm has to cross ~1150 px of frame between the two
+// approved poses, so 82 frames cannot hold it under ~14 px a frame.
+const PEEL_PATH = [
+  [-5.8787, 5.0125, -3.3503, 5.0615], [-5.8769, 5.0153, -3.3490, 5.1615], [-5.8715, 5.0238, -3.3453, 5.2615],
+  [-5.8627, 5.0379, -3.3392, 5.3615], [-5.8503, 5.0576, -3.3305, 5.4615], [-5.8346, 5.0829, -3.3192, 5.5615],
+  [-5.8154, 5.1136, -3.3054, 5.6615], [-5.7929, 5.1496, -3.2891, 5.7615], [-5.7671, 5.1909, -3.2701, 5.8615],
+  [-5.7394, 5.2350, -3.2496, 5.9615], [-5.7118, 5.2787, -3.2291, 6.0615], [-5.6843, 5.3220, -3.2086, 6.1615],
+  [-5.6568, 5.3648, -3.1880, 6.2615], [-5.6294, 5.4073, -3.1675, 6.3615], [-5.6020, 5.4492, -3.1470, 6.4615],
+  [-5.5747, 5.4907, -3.1264, 6.5615], [-5.5474, 5.5318, -3.1059, 6.6615], [-5.5202, 5.5725, -3.0854, 6.7615],
+  [-5.4929, 5.6127, -3.0649, 6.8615], [-5.4657, 5.6524, -3.0444, 6.9615], [-5.4385, 5.6917, -3.0240, 7.0615],
+  [-5.4113, 5.7305, -3.0036, 7.1615], [-5.3841, 5.7689, -2.9832, 7.2607], [-5.3569, 5.8069, -2.9628, 7.3552],
+  [-5.3296, 5.8443, -2.9425, 7.4380], [-5.3023, 5.8813, -2.9223, 7.5052], [-5.2750, 5.9179, -2.9021, 7.5607],
+  [-5.2476, 5.9540, -2.8820, 7.6115], [-5.2201, 5.9896, -2.8619, 7.6615], [-5.1926, 6.0247, -2.8419, 7.7115],
+  [-5.1649, 6.0594, -2.8220, 7.7615], [-5.1371, 6.0935, -2.8023, 7.8115], [-5.1091, 6.1272, -2.7826, 7.8615],
+  [-5.0809, 6.1603, -2.7632, 7.9115], [-5.0524, 6.1929, -2.7439, 7.9615], [-5.0235, 6.2249, -2.7248, 8.0115],
+  [-4.9942, 6.2563, -2.7060, 8.0615], [-4.9651, 6.2874, -2.6871, 8.1115], [-4.9363, 6.3180, -2.6682, 8.1615],
+  [-4.9075, 6.3482, -2.6492, 8.2115], [-4.8789, 6.3780, -2.6301, 8.2615], [-4.8503, 6.4073, -2.6111, 8.3115],
+  [-4.8216, 6.4361, -2.5922, 8.3615], [-4.7928, 6.4645, -2.5733, 8.4115], [-4.7638, 6.4923, -2.5546, 8.4615],
+  [-4.7345, 6.5195, -2.5361, 8.5115], [-4.7047, 6.5461, -2.5179, 8.5615], [-4.6745, 6.5720, -2.5000, 8.6115],
+  [-4.6437, 6.5971, -2.4824, 8.6615], [-4.6122, 6.6215, -2.4653, 8.7115], [-4.5799, 6.6450, -2.4487, 8.7615],
+  [-4.5467, 6.6674, -2.4326, 8.8115], [-4.5125, 6.6888, -2.4171, 8.8615], [-4.4774, 6.7090, -2.4022, 8.9115],
+  [-4.4412, 6.7280, -2.3880, 8.9615], [-4.4041, 6.7455, -2.3744, 9.0115], [-4.3660, 6.7616, -2.3614, 9.0615],
+  [-4.3269, 6.7762, -2.3490, 9.1115], [-4.2868, 6.7890, -2.3373, 9.1615], [-4.2454, 6.7996, -2.3264, 9.2115],
+  [-4.2033, 6.8083, -2.3161, 9.2615], [-4.1606, 6.8154, -2.3061, 9.3115], [-4.1176, 6.8211, -2.2965, 9.3615],
+  [-4.0745, 6.8256, -2.2870, 9.4115], [-4.0312, 6.8291, -2.2776, 9.4615], [-3.9880, 6.8316, -2.2682, 9.5115],
+  [-3.9449, 6.8333, -2.2589, 9.5615], [-3.9018, 6.8342, -2.2496, 9.6115], [-3.8590, 6.8345, -2.2402, 9.6615],
+  [-3.8163, 6.8342, -2.2308, 9.7115], [-3.7739, 6.8333, -2.2213, 9.7615], [-3.7317, 6.8319, -2.2117, 9.8115],
+  [-3.6897, 6.8301, -2.2019, 9.8607], [-3.6481, 6.8279, -2.1921, 9.9060], [-3.6067, 6.8253, -2.1821, 9.9435],
+  [-3.5657, 6.8225, -2.1719, 9.9732], [-3.5251, 6.8195, -2.1616, 9.9997], [-3.4848, 6.8164, -2.1510, 10.0294],
+  [-3.4450, 6.8134, -2.1402, 10.0668], [-3.4072, 6.8109, -2.1295, 10.1112], [-3.3834, 6.8097, -2.1224, 10.1577],
+  [-3.3756, 6.8095, -2.1200, 10.2033]];
+const PEEL_F = [229, 310], PEEL_RAMP = [0.1, 0.03];
+let PEEL_KEND = null, PEEL_A = null, PEEL_E = null;
+function trapEase(u, a, b) {   // a trapezoid velocity profile: ease in over a, out over b (fractions of the shot)
+  if (u <= 0) return 0; if (u >= 1) return 1;
+  const v = 1 / (1 - a / 2 - b / 2);
+  if (u < a) return v * u * u / (2 * a);
+  if (u > 1 - b) return 1 - v * (1 - u) * (1 - u) / (2 * b);
+  return v * (a / 2 + (u - a));
+}
+function frameOfCreep(k) {   // the episode frame (fractional) where the creep schedule reaches k, in [f229, f311]
+  let lo = PEEL_F[0], hi = 311;
+  for (let i = 0; i < 48; i++) { const m = (lo + hi) / 2; if (creepOfFrame(m) < k) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function peelEnds() {
+  if (PEEL_A) return;
+  const M = solveMilo(), g = M.guest, r = g.userData.rig;
+  PEEL_KEND = creepOfFrame(PEEL_F[1]);
+  applyXf(g, M.xfGrip); PEEL_A = captureArmPose(g, 'L');
+  peel(PEEL_KEND); PEEL_E = { Q: r.wristL.getWorldQuaternion(new THREE.Quaternion()), P: captureArmPose(g, 'L') };
+  applyXf(g, M.xfGrip);
+}
+function peelHidden(k) {   // k in (0, PEEL_KEND): leaves the guest's left arm posed (see THE HIDDEN PEEL)
+  peelEnds();
+  const M = solveMilo(), g = M.guest, r = g.userData.rig, arm = r.armL, wr = r.wristL, el = arm.userData.elbow;
+  const x = Math.min(PEEL_F[1], Math.max(PEEL_F[0], frameOfCreep(k))) - PEEL_F[0], n = PEEL_PATH.length - 1;
+  const i = Math.min(n - 1, Math.floor(x)), t = x - i;
+  const cr = (c) => { const p0 = PEEL_PATH[Math.max(0, i - 1)][c], p1 = PEEL_PATH[i][c], p2 = PEEL_PATH[i + 1][c], p3 = PEEL_PATH[Math.min(n, i + 2)][c];
+    return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t); };
+  const Wt = V(cr(0), cr(1), cr(2)), roll = cr(3), s = trapEase(x / n, PEEL_RAMP[0], PEEL_RAMP[1]);
+  const Q = M.QA.clone().slerp(PEEL_E.Q, s);
+  applyXf(g, M.xfGrip);
+  r.fingersL.forEach((js, f) => js.forEach((j, q) => { const a = PEEL_A.fingers[f][q], b = PEEL_E.P.fingers[f][q]; j.rotation.set(lerp(a.x, b.x, s), lerp(a.y, b.y, s), lerp(a.z, b.z, s)); }));
+  arm.quaternion.identity(); wr.quaternion.identity(); g.updateMatrixWorld(true);
+  // the elbow: the bend that puts the wrist at Wt's distance; the arm: that wrist direction, rolled about it by `roll`
+  const S = arm.getWorldPosition(V(0, 0, 0)), want = S.distanceTo(Wt);
+  const wl = () => arm.worldToLocal(wr.getWorldPosition(V(0, 0, 0)));
+  const wLen = (e) => { el.rotation.set(e, 0, 0); arm.updateMatrixWorld(true); return wl().length(); };
+  let eb = 0;
+  if (wLen(0) > want) { let lo = 0, hi = 2.6; for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2; if (wLen(m) > want) lo = m; else hi = m; } eb = (lo + hi) / 2; }
+  el.rotation.set(eb, 0, 0); arm.updateMatrixWorld(true);
+  const dl = wl().normalize();
+  const tP = Wt.clone().applyMatrix4(new THREE.Matrix4().copy(arm.parent.matrixWorld).invert()).sub(arm.position).normalize();
+  arm.quaternion.setFromAxisAngle(tP, roll).multiply(new THREE.Quaternion().setFromUnitVectors(dl, tP)); arm.updateMatrixWorld(true);
+  const pq = wr.parent.getWorldQuaternion(new THREE.Quaternion()); wr.quaternion.copy(pq.invert().multiply(Q));
+  g.updateMatrixWorld(true);
+}
 function creepXf(k) {
   const M = solveMilo(), g = M.guest;
   if (k <= 0) return M.xfGrip;
   if (k >= 1) return M.xfFrozen;
-  if (k < KB) peel(k);
+  if (k < KB) { peelEnds(); if (k < PEEL_KEND) peelHidden(k); else peel(k); }   // fix phase: the hidden peel (S05a)
   else {
     applyXf(g, M.xfGrip); setShape(g, M.A, M.R, 1);
     ikAt(g, creepPoint(k), rollC(k));

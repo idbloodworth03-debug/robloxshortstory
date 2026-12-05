@@ -52,7 +52,9 @@ export const epTime = (id, t) => SEGS[id].frame0 / FPS + t;
 
 // ------------------------------------------------------------------------------------------------ Brody on S19
 // The approved stills' turn numbers (S19.js TAGS): '' B17 (0, 0, 0), 'b18' (0.12, 0.25, 0.06), 'end' (0.25, 0.5, 0.13).
-export const TURN = { b17: { body: 0, head: 0, hunch: 0 }, b18: { body: 0.12, head: 0.25, hunch: 0.06 }, end: { body: 0.25, head: 0.5, hunch: 0.13 } };
+// FIX PHASE (step-4 look review, nice): the body twist +0.06 rad at the end (0.12 -> 0.15 at b18, 0.25 -> 0.31 at the
+// freeze), so the shoulders read the turn faster at phone size.
+export const TURN = { b17: { body: 0, head: 0, hunch: 0 }, b18: { body: 0.15, head: 0.25, hunch: 0.06 }, end: { body: 0.31, head: 0.5, hunch: 0.13 } };
 // Episode frames of the approved stills on screen: S19.png = B17 t 1.0 (S19a local f30); S19-b18.png = S19c local f22;
 // S19-end.png = S19c local f41 (the clip's last frame, which the FREEZE holds).
 export const STILL_FRAMES = { s19: 1848, b18: 2067, end: 2086 };

@@ -370,8 +370,31 @@ async function animated({ W, H, params, renderer }) {
     const hp = wd.milo.userData.rig.head.getWorldPosition(V(0, 0, 0));
     wd.rim.position.copy(hp.clone().add(V(-1.2, 2.2, -3.0))); wd.rim.target.position.copy(hp.clone().add(V(0, -1.4, 0))); wd.rim.target.updateMatrixWorld();
   }
+  // fix phase (look must_fix, S06c): right after the slab lands (F574-F581) the top of his hand turned into the parked
+  // cold rim and flared near-white for 3 frames (frame luma 12.6 -> 16.4 -> 12.6, in the caption band next to RRRIP).
+  // His arms' materials go fully matte through those frames (eased in F571-F574, out F581-F584): no specular, no
+  // clearcoat, the diffuse a touch lower, so the hand stays below the blind's brightness. The stills (F565, F607) are
+  // untouched.
+  const armMats = [];
+  for (const wd of worlds) if (wd.milo && part === 'c') {
+    const r = wd.milo.userData.rig;
+    for (const a of [r.armL, r.armR]) a.traverse((o) => { if (o.isMesh && o.material) {
+      o.material = o.material.clone();
+      armMats.push({ m: o.material, rough: o.material.roughness, cc: o.material.clearcoat ?? 0, spec: o.material.specularIntensity ?? 1, col: o.material.color.clone() });
+    } });
+  }
+  const matte = (F) => {
+    const w = F <= 571 || F >= 584 ? 0 : F < 574 ? (F - 571) / 3 : F > 581 ? (584 - F) / 3 : 1;
+    for (const a of armMats) {
+      a.m.roughness = lerp(a.rough, 1, w);
+      if ('clearcoat' in a.m) a.m.clearcoat = lerp(a.cc, 0, w);
+      if ('specularIntensity' in a.m) a.m.specularIntensity = lerp(a.spec, 0, w);
+      a.m.color.copy(a.col).multiplyScalar(1 - P(params, 'handDim', 0.35) * w);
+    }
+  };
   const setState = (t) => {
     const F = f0 + t * FPS;
+    if (armMats.length) matte(F);
     if (part === 'a') { // the slow push through the still
       camera.position.copy(camHome).lerp(look, 0.015 * (F - 386) / 20); camera.lookAt(look); camera.updateMatrixWorld(true);
       return;

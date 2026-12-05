@@ -128,8 +128,9 @@ export default async function ({ W, H, params, renderer }) {
 // BRODY (local frames; timeline events in brackets), every pose through the stills' own layBack():
 //   f0-f9    [fall f0, the chair's clatter on the cut] he falls into frame backwards, tipping from about 30 to 75
 //            degrees, arms flung up, the right leg kicking: f9 = S13.png exactly
-//   f9-f15   [land f15, the thud] the arms come down, he hits the boards (the lowest point reaches the floor still
-//            falling: no ease into the floor); the shoulders bounce up off it
+//   f9-f13   [land f15, the thud] the arms come down, he hits the boards at f13 (fix phase: was f15; the lowest point
+//            reaches the floor still falling: no ease into the floor); f13-f16 the shoulders bounce up off it (eased,
+//            3 frames, 6 sub-frames), f16-f21 a small sag and settle under the pant (the thud stamp stays at f15)
 //   f16      [stamp f16 'back', edit only] = S13-back.png exactly: head and shoulders up, staring at it; all the
 //            impact accents are exactly 0 here
 //   f16-f88  winded: a small fast pant (exactly 0 at f16, gone by f88), otherwise still
@@ -137,7 +138,7 @@ export default async function ({ W, H, params, renderer }) {
 //            hands over his mouth (miloHandsOverMouth, EASE.inOut over local 3.0-3.6 s, the timeline's numbers)
 //   f108-f142 DEAD STILL (S13-end.png at f126 exactly) to the cut
 // THE CHAIR: it tumbles onto its front at its fallen spot off the left of frame (fallenChair) by f9, then lies still.
-const A13 = { still: 9, land: 15, back: 16, pantEnd: 88, roll0: 90, hands: 108, end: 126 };
+const A13 = { still: 9, land: 13, back: 16, pantEnd: 88, roll0: 90, hands: 108, end: 126 };   // fix phase: contact f15 -> f13
 export function stageS13Anim(scene, W, H, params = {}) {
   const seg = SEGS.S13;
   const s0 = setupStateP3('S13', { beat: 'B12', t: 0.3 });
@@ -169,18 +170,20 @@ export function stageS13Anim(scene, W, H, params = {}) {
   resetJoints();
   // ---- keys (local frames). FALL keys run to the landing (the spline ends there, still moving); POST from the landing
   const K = {
-    tilt: [[0, -0.5], [4, -0.86], [A13.still, -1.3], [12, -1.47], [A13.land, -1.37]],
-    tiltPost: [[A13.land, -1.37], [A13.back, TB], [A13.roll0, TB], [A13.hands, -Math.PI / 2], [150, -Math.PI / 2]],
+    tilt: [[0, -0.5], [4, -0.86], [A13.still, -1.3], [11, -1.47], [A13.land, -1.4]],
+    // fix phase (look must_fix): the rebound off the boards spread over f13 -> f16 (was one frame, f15 -> f16), then a
+    // small sag and settle f16 -> f21 under the pant; f16 is the rebound's peak (PCHIP: zero slope there) = S13-back
+    tiltPost: [[A13.land, -1.4], [A13.back, TB], [18, TB - 0.035], [20.5, TB - 0.004], [22, TB], [A13.roll0, TB], [A13.hands, -Math.PI / 2], [150, -Math.PI / 2]],
     back: [[0, 1.2], [A13.still, 0.6], [A13.land, 0]],                // the hips' distance back along his length
-    y0: [[0, 1.7], [5, 1.35], [A13.still, 0.7], [12, 0.27], [A13.land, 0]],
+    y0: [[0, 1.7], [5, 1.35], [A13.still, 0.7], [11, 0.24], [A13.land, 0]],
     roll: [[A13.roll0, 0], [A13.hands, -1.2], [150, -1.2]],
-    armR: [[0, [-1.0, 0, -0.25]], [5, [-2.1, 0, -0.4]], [A13.still, [-2.5, 0, -0.45]], [12, [-1.2, 0, -0.5]], [14.5, [0.2, 0, -0.44]], [A13.back, [0.37, 0, -0.42]],
+    armR: [[0, [-1.0, 0, -0.25]], [5, [-2.1, 0, -0.4]], [A13.still, [-2.5, 0, -0.45]], [11, [-1.2, 0, -0.5]], [14, [0.2, 0, -0.44]], [A13.back, [0.37, 0, -0.42]],
       [A13.roll0, [0.37, 0, -0.42]], [A13.hands, [0, 0, 0]], [150, [0, 0, 0]]],
-    armL: [[0, [-0.8, 0, 0.25]], [5, [-1.9, 0, 0.45]], [A13.still, [-2.2, 0, 0.5]], [12, [-1.0, 0, 0.5]], [14.5, [0.2, 0, 0.44]], [A13.back, [0.37, 0, 0.42]],
+    armL: [[0, [-0.8, 0, 0.25]], [5, [-1.9, 0, 0.45]], [A13.still, [-2.2, 0, 0.5]], [11, [-1.0, 0, 0.5]], [14, [0.2, 0, 0.44]], [A13.back, [0.37, 0, 0.42]],
       [A13.roll0, [0.37, 0, 0.42]], [A13.hands, [0, 0, 0]], [150, [0, 0, 0]]],
-    legR: [[0, [-0.35, 0, 0]], [A13.still, [-0.9, 0, 0]], [12, [-0.7, 0, -0.15]], [A13.land, [-0.28, 0, -0.3]], [A13.back, [-0.1, 0, -0.32]],
+    legR: [[0, [-0.35, 0, 0]], [A13.still, [-0.9, 0, 0]], [11, [-0.7, 0, -0.15]], [A13.land, [-0.28, 0, -0.3]], [A13.back, [-0.1, 0, -0.32]],
       [A13.roll0, [-0.1, 0, -0.32]], [A13.hands, [-0.9, 0, -0.1]], [150, [-0.9, 0, -0.1]]],
-    legL: [[0, [-0.1, 0, 0]], [A13.still, [-0.25, 0, 0]], [12, [-0.32, 0, 0.18]], [A13.land, [-0.1, 0, 0.3]], [A13.back, [0.05, 0, 0.32]],
+    legL: [[0, [-0.1, 0, 0]], [A13.still, [-0.25, 0, 0]], [11, [-0.32, 0, 0.18]], [A13.land, [-0.1, 0, 0.3]], [A13.back, [0.05, 0, 0.32]],
       [A13.roll0, [0.05, 0, 0.32]], [A13.hands, [-0.75, 0, 0.1]], [150, [-0.75, 0, 0.1]]],
     head: [[0, [H9[0] + 0.3, H9[1] - 0.1, H9[2]]], [A13.still, H9], [A13.land, [H16[0] + 0.12, H16[1], H16[2]]], [A13.back, H16], [A13.roll0, H16], [A13.hands, [0, 0, 0]], [150, [0, 0, 0]]],
   };

@@ -19,8 +19,9 @@
 // ANIMATION PLAN (local frames, 30 fps):
 //   S08a (82 f, B07 0.4033-3.1366; episode f613-694): locked off, static. f0 the reveal (sub hit on the cut). The
 //     monster: poseGuest(613/30 + t), frozen every frame. Brody: dead still f0-f33 (the held breath: the 0.9 s silent hold
-//     and 'It can't'), then a shallow breath (0.35 of the calm amplitude, 3.2 s cycle) eases in from f34; it never moves
-//     his head more than 0.006 rad. S08.png = f18 (dead still: exact). No anticipation (no move), 1 sub-frame throughout.
+//     and 'It can't'), then a shallow breath (0.35 of the calm amplitude, 3.2 s cycle) eases in from f34 (fix phase: and
+//     from f76 the limbo's knee dip and lean back begin, so S09a's cut lands on the move); before f76 it never moves
+//     his head more than 0.006 rad. S08.png = f18 (dead still: exact). 1 sub-frame, 2 on f76-f81 (the limbo's start).
 //   S08b (115 f, B16 -0.0133-3.82; episode f1703-1817): locked off. f0 CLICK: the beam snaps on at full on frame 0 (no
 //     ramp) on the empty doorway. A scared hand: the aim trembles (smooth noise 7 + 11 Hz, 0.05 units at the doorway) and
 //     wanders slowly (0.6 Hz, 0.06). f80 (2.6803 s, the end of 'doors'): the drift starts, EASE.inOut to the doorway's
@@ -70,6 +71,18 @@ export default async function ({ W, H, params, renderer }) {
         r.head.rotation.x += 0.018 * 0.35 * a * Math.sin(w * d + 0.6);
         st.brody.updateMatrixWorld(true);
       }
+      if (tt > F(75.5)) {                      // fix phase (sync must_fix 4): the limbo starts here, on screen
+        // the knee dip and the lean back begin in S08a's last 6 frames (ease-in), so the cut to S09a (its f0: lean 0.22,
+        // a third into the limbo) lands on the move, not after it: lean 0 -> ~0.16 rad by f81 (the limbo's own build-up,
+        // S09's lean keys run backwards at ~0.055 rad a frame), knees by LIMBO.kneeK, head tipping back, arms coming in
+        const r = st.brody.userData.rig, a = Math.min(1, ((tt - F(75.5)) / F(6.5)) ** 2), lean = 0.22 * a, knee = 0.62 * lean;
+        r.body.rotation.x -= lean;
+        r.legL.rotation.x += lean - knee; r.legR.rotation.x += lean - knee;
+        r.body.position.y += 2 * Math.cos(knee) - 2 * Math.cos(lean); r.body.position.z += 2 * Math.sin(lean) - 2 * Math.sin(knee);
+        r.head.rotation.x -= 0.12 * a;
+        r.armL.rotation.z *= 1 - 0.3 * a; r.armR.rotation.z *= 1 - 0.3 * a;
+        st.brody.updateMatrixWorld(true);
+      }
     };
     pose(tStill);
     const gp = guestPointsP3(st.guest);
@@ -77,6 +90,7 @@ export default async function ({ W, H, params, renderer }) {
     L = lightState(renderer, scene, apt, 'dawn', { at: v3(P(params, 'keyAt', [-6.2, 4.6, -1.2])), intensity: P(params, 'key', 45), hemi: P(params, 'hemi', 0.55), angle: 0.8, penumbra: 0.8 });
     L.finish();
     setState = pose;
+    subs = subsF([[76, 81, 2]]);
     exposure = P(params, 'exposure', 1.1);
     if (params.report) {
       const hb = headBackdrop(camera, W, H, scene, st.guest, apt);
