@@ -47,6 +47,21 @@ function partsPx(camera, obj, maxPts = 600) { // one tight screen box per visibl
   });
   return out;
 }
+function forearmPartsPx(camera, arm, wrist, maxPts = 600) { // the forearm: every visible mesh of the arm below the
+  // sleeve and above the wrist (the elbow cap and the bare forearm block: under arm.userData.elbow when the arm has an
+  // elbow, else the arm's own meshes after its sleeve and cuff), one tight screen box each (on screen ones only)
+  const out = [];
+  const el = arm.userData.elbow;
+  const under = (m, g) => { for (let q = m; q; q = q.parent) { if (q === g) return true; if (q === arm) return false; } return false; };
+  const keep = (m) => !under(m, wrist) && (el ? under(m, el) : m.parent === arm && arm.children.indexOf(m) >= 2);
+  arm.updateMatrixWorld(true);
+  arm.traverse((m) => {
+    if (!m.isMesh || !shown(m) || !keep(m)) return;
+    const b = meshPx(camera, m, maxPts, (q) => q !== m);
+    if (b && b[2] > 0 && b[0] < OW && b[3] > 0 && b[1] < OH) out.push(b);
+  });
+  return out;
+}
 function allByName(scene, name) { const out = []; scene.traverse((c) => { if (c.name === name) out.push(c); }); return out; }
 function first(scene, name) { return allByName(scene, name).find(shown) || null; }
 
@@ -75,7 +90,7 @@ function measure(scene, camera, spec, f) {
     out[key + 'BodyBox'] = meshPx(camera, fig, 1500);
   }
   // the monster (GUEST_P3): its head, the brass peephole (its 'face'), both hands (wrist group: hand + three fingers),
-  // the fingertips, its whole box
+  // its forearms (below the sleeve, above the wrist), the fingertips, its whole box
   const g = first(scene, 'GUEST_P3');
   if (g && g.userData.rig) {
     const r = g.userData.rig;
@@ -89,6 +104,10 @@ function measure(scene, camera, spec, f) {
     // covers empty wall, so the keep-clear for its hands (where they are the subject) is the union of these
     out.guestHandLParts = partsPx(camera, r.wristL);
     out.guestHandRParts = partsPx(camera, r.wristR);
+    // STEP 6, ITEM 14: its forearms too (the bare gray forearm and the elbow cap at the sleeve's mouth), one box per
+    // mesh: with the hands above, every hand part (fingers, palm, forearm) the HUD must keep clear of in every shot
+    out.guestForearmLParts = forearmPartsPx(camera, r.armL, r.wristL);
+    out.guestForearmRParts = forearmPartsPx(camera, r.armR, r.wristR);
     out.guestTipsL = [0, 1, 2].map((k) => px(camera, guestFingertip(g, 'L', k)).slice(0, 2));
     // each left fingertip's last segment (the one the beam lights; S19's third is lit by its beam touch, approved
     // rough-cut change 3): its centre (the world box centre of its meshes) and its tight screen box

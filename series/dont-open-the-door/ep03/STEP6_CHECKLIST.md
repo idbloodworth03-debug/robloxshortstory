@@ -1,33 +1,34 @@
 # Part 3 Step 6 self-check (final build)
 
-Video: `final/dont-open-the-door-ep03.mp4`, 86.70 s, 1080x1920, 30 fps, 2601 frames, H.264 High yuv420p bt709 (CRF 22, maxrate 9M), AAC LC 48 kHz stereo asked at 320 kb/s (326 kb/s over the continuous bed, 210 kb/s after 'doors', 297 kb/s file average), 93.22 MB.
-Picture: local three.js 3D animation and a local edit (not AI video). Voices: Kokoro TTS (local). QA sheet: `final/qa-sheet.jpg`.
-Checks on the final files: `src/export.py` 37 PASS, 0 FAIL, 0 MISS, 6 INFO; `check_picture.py` 40 PASS, 0 FAIL, 7 INFO; `check_sound.py` 15/15 PASS on the mix (with speech recognition) and 17/17 PASS on the MP4; `src/sound_listen.py` (every scripted stop 8.00 ms, no clicks at the 34 cuts); `src/qa_review.py` (0 one-frame glitches). The step-6 monster probes (`src/qa_probes/`) find one failure that is not fixed: item 1. The independent final check added item 14 (the HUD over its hand outside S19), which was missing from this document.
-The final MP4, the preview, mix.wav and the picture master are byte-identical to the build that went in (md5 625c684d…, e7ce2201…, 1cfbd58c…, 178d6fa7…). Nothing was re-rendered or re-exported in this step.
+Video: `final/dont-open-the-door-ep03.mp4`, 86.70 s, 1080x1920, 30 fps, 2601 frames, H.264 High yuv420p bt709 (CRF 22, maxrate 9M), AAC LC 48 kHz stereo asked at 320 kb/s (326 kb/s over the continuous bed, 210 kb/s after 'doors', 297 kb/s file average), 93.13 MB.
+Picture: local three.js 3D animation and a local edit (not AI video). Voices: Kokoro TTS (local). QA sheet: `final/qa-sheet.jpg`. Before/after of items 1 and 14: `final/items-1-14-before-after.jpg`.
+Checks on the final files (re-run after items 1 and 14): `src/export.py` 37 PASS, 0 FAIL, 0 MISS, 6 INFO; `check_picture.py` 44 PASS, 0 FAIL, 9 INFO (it now FAILS on any HUD box over a tracked hand part); `check_sound.py` 15/15 PASS on the mix (with speech recognition) and 17/17 PASS on the MP4; `src/sound_listen.py` (every scripted stop 8.00 ms, no clicks at the 34 cuts); `src/qa_review.py` (0 one-frame glitches). The step-6 monster probes (`src/qa_probes/`, all 33 shots) find no 3D contact anywhere.
+**Items 1 and 14 are fixed** with the creator's decisions ("Tuck his elbow in", "Move them clear"). S19a/b/c were re-rendered with Brody's right arm tucked in (Brody only; the monster, `lib/ep03-guest-pose.js`, the light, camera and lenses unchanged), the HUD was moved in the edit, and the picture, the export and the cover were rebuilt. The voices, their timing and mix.wav are unchanged (md5 1cfbd58c…).
+md5s: final MP4 0b8f758c… (was 625c684d…), preview 0f0626a0… (was e7ce2201…), mix.wav 1cfbd58c… (unchanged), picture master e0668241… (was 178d6fa7…). The step-5 evidence for items 1 and 14 is in the before/after sheet; the per-frame review sheets in `final/qa-review/` show the fixed build.
 
-Key: ✅ pass · ✅F failed the first check, fixed and re-checked in this build · ⚠️ judgement call or conflict (see the end) · ❌ fails and is not fixed (it needs the creator's decision; see the end) · — not applicable (no line, or nobody on screen)
+Key: ✅ pass · ✅F failed the first check, fixed and re-checked in this build (items 1 and 14: fixed with the creator's decision) · ⚠️ judgement call or conflict (see the end) · ❌ fails and is not fixed · — not applicable (no line, or nobody on screen)
 
 | Beat # | Line matches script word for word? | Correct speaker on screen? | Action matches script? | Emotion matches? | Audio clean (no gap/click/cut-off)? | Synced (action during its line)? | Character looks the same as bible? | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 1 | ✅ | ✅ Brody (his hand in S01, his shoulder in S02a) | ✅ | ✅ | ✅ | ✅ | ✅ | the latch is in the first 10 ms (peak -4.0 dBFS); the curl f18-f27 is in the dark; ⚠️ 'Milo?' heard as MY LORD (item 9); ⚠️ S02a's on-screen depth overlap (item 2) |
 | 2 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the top label and the tally start on the cut to S03 (f58); the cut on 'It's' sits 12 ms before the word (item 12) |
 | 3 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ 'Bro.' heard as AND BROWN (item 9); ⚠️ S02b's depth overlap (item 2); ⚠️ a 2.37 s friend beat |
-| 4 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ a 2.74 s narrator beat (item 5); the creep in the dark; ⚠️ the HUD over its creeping hand f260-310 (item 14) |
+| 4 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ a 2.74 s narrator beat (item 5); the creep in the dark; ✅F the HUD moved clear of its creeping hand in S05a (label 12 px, clock 60, tally 80; item 14) |
 | 5 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the clock pulses on 'six'; ⚠️ 'Sunrise' heard as SUNRISES in the mix only (the clean clip 1.00; item 9) |
-| 6 | — | — (no words) | ✅ | ✅ | ✅ | ✅ | ✅ | RRRIP. sound caption f554-568; ⚠️ S07's depth overlap, Milo past its fingers (3D 0.156 apart; item 2); ⚠️ the HUD over its hand in S07 and S05b (item 14) |
+| 6 | — | — (no words) | ✅ | ✅ | ✅ | ✅ | ✅ | RRRIP. sound caption f554-568; ⚠️ S07's depth overlap, Milo past its fingers (3D 0.156 apart; item 2); ✅F the HUD off in S07 (no clear spot; the clock too, see item 14) and moved clear in S05b (label off, clock 16 px, tally 19) |
 | 7 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the dawn cut f601: the drone and pulse stop with 8.00 ms fades; the monster is frozen from this frame |
-| 8 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | the 120% snap punch-in on 'small' (f759); ⚠️ 'Your jacket's too small.' runs 309 ms past that cut (item 7); ⚠️ 'Bro.' heard as AND BROWN |
+| 8 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | the 120% snap punch-in on 'small' (f759); ⚠️ 'Your jacket's too small.' runs 309 ms past that cut (item 7); ⚠️ 'Bro.' heard as AND BROWN; ✅F the clock moved clear of its forearm in S09b (40 px; found once the forearm was tracked, item 14) |
 | 9 | ✅ | ✅ V.O. | ✅ | — | ✅ | ✅ | ✅ | rule strip 3 from the beat's start to B10's end; ⚠️ a 2.71 s narrator beat (item 5); ⚠️ 'peephole' heard as PEEP HOLE |
 | 10 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | name tag on his tracked head (0.5 px max drift); ⚠️ PEEP HOLE (0.75); ⚠️ S11's depth overlap (item 2) |
 | 11 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the blink f1038 (S12's POV lid, 6 frames); ⚠️ the faint bed: music 35.4 and 38.1 dB under (item 11) |
-| 12 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the stamp on 'back' (f1089), 'land' on its measured contact frame (-6 ms); ⚠️ S13 is 6.30 s (item 6); ⚠️ S13's depth overlap, kept by the creator (item 2); ⚠️ the top label over its raised hand through S13 (item 14) |
-| 13 | ✅ | ✅ V.O. + Brody (on his back, S13) | ✅ | ✅ | ✅ | ✅ | ✅ | hands clamp on 'Silence', down on 'Then'; the blink f1286 on 'anywhere'; 'FIND HIM' pops 1 frame late (item 10); ⚠️ the top label over its raised hand (S13, item 14) |
-| 14 | ✅ | ✅ V.O. + Brody (on the couch, S14) | ✅ | ✅ | ✅ | ✅ | ✅ | the scripted asleep decals (Brody's grin unchanged), the jolt on 'sunset' (the whirr stops in 8.00 ms); ⚠️ a 9.57 s beat (item 5); ⚠️ S14 is 5.67 s (item 6); ⚠️ 'Bro.' AND BROWN; ⚠️ the HUD over its hand in S05d (item 14) |
-| 15 | ✅ | ✅ V.O. + Brody (the dive, S18) | ✅ | ✅ | ✅ | ✅ | ✅ | the music stops dead at the black f1904 (8.00 ms); CREEEAK. f1904-1918; ⚠️ an 11.05 s beat (item 5); ⚠️ S16a/S16b depth overlaps (item 2); 'Catch!' ends 127 ms before f1833 (the closest); ⚠️ the HUD over its hand in S15 and S05c (item 14) |
+| 12 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the stamp on 'back' (f1089), 'land' on its measured contact frame (-6 ms); ⚠️ S13 is 6.30 s (item 6); ⚠️ S13's depth overlap, kept by the creator (item 2); ✅F the top label off in S13 (no clear spot) and the tally moved to (531, 461), 127 px clear (item 14) |
+| 13 | ✅ | ✅ V.O. + Brody (on his back, S13) | ✅ | ✅ | ✅ | ✅ | ✅ | hands clamp on 'Silence', down on 'Then'; the blink f1286 on 'anywhere'; 'FIND HIM' pops 1 frame late (item 10); ✅F the top label off in S13 (item 14) |
+| 14 | ✅ | ✅ V.O. + Brody (on the couch, S14) | ✅ | ✅ | ✅ | ✅ | ✅ | the scripted asleep decals (Brody's grin unchanged), the jolt on 'sunset' (the whirr stops in 8.00 ms); ⚠️ a 9.57 s beat (item 5); ⚠️ S14 is 5.67 s (item 6); ⚠️ 'Bro.' AND BROWN; ✅F the HUD moved clear of its hand in S05d (label 14 px, clock 41, tally 64; item 14) |
+| 15 | ✅ | ✅ V.O. + Brody (the dive, S18) | ✅ | ✅ | ✅ | ✅ | ✅ | the music stops dead at the black f1904 (8.00 ms); CREEEAK. f1904-1918; ⚠️ an 11.05 s beat (item 5); ⚠️ S16a/S16b depth overlaps (item 2); 'Catch!' ends 127 ms before f1833 (the closest); ✅F the HUD moved clear of its hand in S15 (label 44 px, clock 393, tally 14) and S05c (as S05d; item 14) |
 | 16 | ✅ | ✅ V.O. | ✅ | — | ✅ (scripted silence) | ✅ | — | 1.150 s of digital silence from 'doors' to the CLACK in the mix (1.132 s in the MP4); the clock flips to 5:59 PM on the click |
-| 17 | ✅ | ✅ V.O. | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ Brody's right arm is inside its blazer in 3D on every frame of S19a/S19b (item 1); ⚠️ the peak at 78.7% (item 3); ⚠️ a 0.523 s hold after the peak (item 4); ⚠️ an 8.99 s beat (item 5); ⚠️ S19b is 5.13 s (item 6); ⚠️ 'hand' heard as HANDS on the clean clip (the mix hears it) |
-| 18 | ✅ | ✅ Milo out loud (S20, then off frame left of S19) + Brody (S19c) | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ item 1 (S19c); '(OUT LOUD)' tag on Milo's lines; ⚠️ Brody's lines are not muffled by his hands (item 7) |
-| 19 | ✅ | ✅ V.O. | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ the freeze holds S19c's last frame (item 1); ⚠️ freeze punch-in 1.13x (item 8); ⚠️ the CTA over silence (item 11); 'his door.' ends 0.428 s before the loop |
+| 17 | ✅ | ✅ V.O. | ✅F | ✅ | ✅ | ✅ | ✅ | ✅F Brody's right arm tucked in: 0.341 clear of its blazer in 3D, side by side on screen >= 23.2 px in S19a and 65.8 px in S19b (item 1); ⚠️ the peak at 78.7% (item 3); ⚠️ a 0.523 s hold after the peak (item 4); ⚠️ an 8.99 s beat (item 5); ⚠️ S19b is 5.13 s (item 6); ⚠️ 'hand' heard as HANDS on the clean clip (the mix hears it) |
+| 18 | ✅ | ✅ Milo out loud (S20, then off frame left of S19) + Brody (S19c) | ✅F | ✅ | ✅ | ✅ | ✅ | ✅F item 1 (S19c: 0.326 clear in 3D; >= 20.8 px side by side until his turn brings his tucked arm in front of its blazer's lower edge, f2434 on); S20 has no Brody and is unchanged; '(OUT LOUD)' tag on Milo's lines; ⚠️ Brody's lines are not muffled by his hands (item 7) |
+| 19 | ✅ | ✅ V.O. | ✅F | ✅ | ✅ | ✅ | ✅ | ✅F the freeze holds S19c's fixed last frame: his arm in front of its blazer, 0.326 clear in 3D, hands over his mouth, the circle unchanged (item 1); ⚠️ freeze punch-in 1.13x (item 8); ⚠️ the CTA over silence (item 11); 'his door.' ends 0.428 s before the loop |
 
 How each column was checked:
 - **Line:**
@@ -42,17 +43,18 @@ How each column was checked:
   - What I checked: Brody's orange wristband on his right wrist, the beanie, the slides, Milo's hoodie and hair, the blazer, the peephole, the set states, and the clock.
   - A scan of all 2601 frames for one-frame glitches (a frame unlike both of its neighbours while they agree with each other) found 0.
   - I compared the final MP4 with the picture master frame by frame at 270x480:
-    - median mean absolute difference 0.853, max 1.300 (f1409)
-    - worst PSNR 43.35 dB (f1409), median 46.63 dB
-    - none of the 578 moving frames (master motion over 2.0 of 255 to both neighbours) is closer to a neighbour than to its own frame; the smallest margin is 0.65 (f1416)
+    - median mean absolute difference 0.856, max 1.332 (f1403)
+    - worst PSNR 42.95 dB (f1403), median 46.61 dB
+    - none of the 574 moving frames (master motion over 2.0 of 255 to both neighbours) is closer to a neighbour than to its own frame; the smallest margin is 0.77 (f5)
   - `export.py`: every segment matches the step-4 preview at shift 0, and both sides of every cut land on their own frames.
   - The `src/qa_probes/` probes ran on the scene modules that rendered the clips (built in node, no rendering), on every frame and every motion-blur sub-frame:
     - **frozen:** on every lit frame (f601-f1903 at Milo's door, f1934-f2600 at Brody's), every monster mesh keeps the same world matrix (rounded to 1e-5). 0 meshes moved. The only changes are in visibility:
       - the S10b blink lid, f1286-f1291
       - a peephole mesh that is off from S05d on, for the dusk look
       - S11's cuff band, which comes on at f917 behind Brody, mid-hop; I looked at f915-f918 and the switch does not show
-    - **no-touch:** the 2D silhouette gap (`silgap.mjs`, px at 1080x1920) and a 3D box-overlap and penetration test (`contact3d.mjs`) between the monster and each boy. Item 1 has the S19 failure; item 2 has the depth overlaps.
-    - **feet:** posed by `lib/ep03-guest-pose.js` on every frame. The pose module is unchanged since d235122.
+    - **no-touch:** the 2D silhouette gap (`silgap.mjs`, px at 1080x1920) and a 3D box-overlap and penetration test (`contact3d.mjs`) between the monster and each boy, re-run on all 33 shots after item 1: no shot has 3D contact (`final/qa-review/monster_probes.json`, `contact3d_all_shots`). Item 1 has the S19 numbers; item 2 has the depth overlaps.
+    - **feet:** posed by `lib/ep03-guest-pose.js` on every frame. The pose module is unchanged since d235122 (item 1 changed Brody only).
+    - All three probes were re-run over every shot on the final scene modules; frozen (0 meshes moved) and feet give the same numbers as before item 1.
   - Face decals, searched in every scene file (H2):
     - Brody keeps his locked grin. The only swap is S14's scripted asleep decal (eyes closed, the grin unchanged), on from the drop and off on the jolt.
     - Milo uses his scared decal, plus S14's tired and closed-eye decals.
@@ -104,26 +106,28 @@ How each column was checked:
 
 ## Items I could not fix, or left as judgement calls
 
-1. **B17-B19, S19 and the freeze: the monster touches Brody. This breaks the creator's "never touches anyone" rule. It is NOT fixed and needs the creator's decision.**
-   - What was measured (`src/qa_probes/contact3d.mjs`):
-     - On every frame and sub-frame of S19a (f2048-2163), S19b (f2164-2317) and S19c (f2353-2452), Brody's right arm sits inside the monster's blazer: 304 of the arm's vertices are inside the blazer box, up to 0.352 world units deep.
-     - The oriented-box overlap is -0.505 (wide) and -0.587 (S19c). It is exact for these box meshes.
-     - The freeze f2453-2600 holds S19c's last frame, so it shows the same contact.
-   - On screen, Brody's yellow elbow sinks into its dark torso:
-     - 364 frames (12.1 s) show it: S19a, S19c and the freeze.
-     - In S19b's close-up the contact is off frame (the probe projects it to x < 0).
-     - At the freeze, the 1.13x punch puts it at about x 482-552, y 596-778, partly under the end card.
-     - The screen gap is -122 / -120 px (torso/armR). S19c also has its torso 17.4 px from his torso on f2449.
-     - Its fingers stay 52.7 px (B17) and 33.2 px (S19c) clear of his head, and its feet stay on the threshold.
-     - Crops of f2131, f2452 and f2600 with the contact region marked are in `final/qa-sheet.jpg`.
-   - Every other shot is clear in 3D (item 2).
-   - Why it is there: the step-4 fix phase restaged S19 to clear its sleeve off his beanie (GUEST_POSE.u -0.05 → -0.6, BRODY_SPOT z 8.4 → 8.62). That pass measured the arm-to-beanie gap, not its torso against his elbow.
-   - Why not fixed here: every fix changes the approved peak, freeze and thumbnail picture, and re-solves the monster's frozen Brody-door pose in `lib/ep03-guest-pose.js`, which this step may not edit.
-   - What fixing it would cost:
-     - (a) Move Brody 0.64 units along the wall, away from his door (`s19move.mjs` at the freeze frame: 0.56-0.66 in the S19a/b frames, 0.66-0.74 for nearby directions). No move toward the room or the door clears it. Its fingers would then have to be re-solved over his head, with the arm and shadow gaps re-checked.
-     - (b) Tuck his right elbow in about 0.4 units (his hands-over-mouth pose).
-     - Either way: re-render S19a/b/c (370 frames; S19c's turn at 3 sub-frames) and the S19 stills, then rebuild the picture, the freeze circle, the edit and the export, and re-run every check. The thumbnail, made by the other agent from the S19 freeze plate, would need the same change.
-2. **On-screen depth overlaps with a clear 3D gap: S02a, S02b, S07, S11, S13, S16a, S16b.**
+1. **FIXED (the creator's decision, "Tuck his elbow in"): B17-B19, S19 and the freeze no longer have the monster touching Brody.**
+   - The step-5 state (kept for the record): on every frame and sub-frame of S19a (f2048-2163), S19b (f2164-2317) and S19c (f2353-2452) Brody's right arm sat inside the monster's blazer, 304 of the arm's vertices up to 0.352 units deep (`src/qa_probes/contact3d.mjs`); on screen his yellow elbow sank into its dark torso for 364 frames (S19a, S19c, the freeze; gap -122 / -120 px).
+   - The change (Brody only, `tools/storyboard/scenes/ep03/S19.js`, `TUCK_R` and `brodyTuckR`): his right arm is tucked in against his chest. Its shoulder pivot moves 0.9 in toward his middle and 0.7 down, the arm is re-aimed at the same hand point over his mouth (its length kept), the hand point is nudged 0.1 toward the lens and 0.1 up so the hand block covers his mouth at the freeze (at 0 up, the top of his grin showed as his head turns), and its twist (-1.185 rad) keeps the hand block square to the lens. His left arm, head, beanie, shadow, position, the hands-over-mouth read, the light, the camera, the lenses and the whole monster (`lib/ep03-guest-pose.js` untouched) are unchanged.
+   - Re-rendered: S19a 116, S19b 154 and S19c 100 frames (S19c's turn at 3 motion-blur sub-frames, as before), the four S19 stills, the S19a/b/c key-frame sheets and `storyboard/frames.json`; then `preview.py` (all checks passed; FREEZE vs S19c f99 0.421), the tracks, the edit, the export, every check and the cover.
+   - **(a) 3D, `contact3d.mjs` over every frame and sub-frame of all 33 shots: no contact anywhere.** Brody's part clearances to the nearest monster mesh (`monster_probes.json`, `brody_part_clearance_3d_units`):
+
+     | Shot | His right arm (to its blazer) | His torso | His head (to its fingers) |
+     |---|---|---|---|
+     | S19a | 0.341 | 0.375 | 0.269 |
+     | S19b | 0.341 | 0.375 | 0.269 |
+     | S19c | 0.326 (f2449) | 0.366 | 0.161 (f2449) |
+
+     No vertex of his right arm is inside its blazer on f2131, f2310, f2444 or f2452 (`s19px`; step 5: 304, 304, 644, 602).
+   - **(b) On screen (`silgap.mjs`, 1080x1920), where the two silhouettes are side by side the gap holds:** S19a at least 23.2 px (f2088), S19b 65.8 px, S19c local f0-79 at least 23.2 px and 20.8 px on f2433.
+     - From f2434 Brody's turn brings his tucked arm across the lower edge of its blazer, IN FRONT of it in depth: 13.5 px on f2434 and 6.0 px on f2435 as the edges cross, then an overlap from f2436 (-1.1 px) to -42.4 px on f2449-f2452 and the freeze. His arm is nearer the lens and 0.326 units clear of its blazer in 3D there.
+     - S19c's torso/torso screen gap (17.4 px on f2449) is the step-5 figure and is now inside that depth overlap.
+   - **(c) Its fingers and his head:** its fingertips stay 52.7 px (S19a) and 33.2 px (S19c) clear of his head on screen (0.269 and 0.161 in 3D). At the freeze his head shadow is 20 px from the lit fingertip in the source frame, and the freeze circle is unchanged (centre (859.0, 343.3), punch 1.13x, the fingertips, the shadow edge and the circle above the end card). Stills: S19.png fingertip gap 48.1 px, S19-close.png 112.8, S19-b18.png 37.4, S19-end.png 24.8.
+   - **(d) Continuity:** S19a, S19b and S19c share the tucked arm (the same `TUCK_R` in every S19 shot), so the arm does not change across the S19a→b and S20→S19c cuts; the FREEZE holds S19c's fixed last frame. S20 has no Brody and is unchanged. preview.py's cut and still checks pass (S19a f30 vs S19c f0: 1.14).
+   - Frozen: 0 monster meshes moved on any lit frame. Feet: unchanged (Milo's door -0.538 to +0.249, Brody's -0.503 to +0.242).
+   - Evidence: `final/items-1-14-before-after.jpg` (left: S19a f2131, S19c f2452 and the freeze f2600, step 5 against this build, with 1:1 crops) and `final/qa-sheet.jpg` (the per-frame crops, with the probe's arm box in green).
+   - The cover was re-made from the re-rendered freeze plate: his elbow is clear, and his hands cover his mouth (POST.md, section 4).
+2. **On-screen depth overlaps with a clear 3D gap: S02a, S02b, S07, S11, S13, S16a, S16b, and (since item 1) the end of S19c and the freeze.**
    - Under the 20 px silhouette measure (`silgap.mjs`), these shots overlap on screen, because one figure passes in front of the other:
 
      | Shot | Who | Screen overlap | Smallest 3D gap |
@@ -135,9 +139,10 @@ How each column was checked:
      | S13 | Brody | -154 px | 0.528 |
      | S16a | Milo | -472 px | 0.986 |
      | S16b | Milo | -494 px | 0.736 |
+     | S19c f2436-2452 + the freeze | Brody (his tucked right arm in front of the lower edge of its blazer as he turns) | -42 px | 0.326 |
 
    - The creator kept S13's overlap at the rough cut. The others are the same kind.
-   - Everywhere a hand comes near a boy without passing in front of him, the gap holds: S04 226 px, S05b 132, S08a 110, S09a 82, S15 26, S17 122, S18 55.
+   - Everywhere a hand comes near a boy without passing in front of him, the gap holds: S04 226 px, S05b 132, S08a 110, S09a 82, S15 26, S17 122, S18 55, S19a 23, S19b 66 (S19c 20.8 px before his turn; item 1).
    - Re-staging seven approved shots would be the cost of a literal 20 px everywhere.
 3. **Runtime and the peak's position.**
    - 86.70 s, against the ~75 s cap. The creator approved this for story v3's extra dialogue, and the bible records it.
@@ -151,7 +156,7 @@ How each column was checked:
 6. **Three shots run over C2's 4.5 s: S13 6.30 s, S14 5.67 s, S19b 5.13 s.** Each has a visible change near 60% (measured as mean |luma| change from the shot's first frame, 135x240):
    - **S13:** the fall and the stamp (18.7 at local f16), the hands clamping on 'Silence' at f108, which is 57% (22.8), and the hands coming down on 'Then' at f150 (21.6).
    - **S14:** the time-lapse light and the drop (21.5 at f22), the jolt on 'sunset' at f63, 37% (48.1), and Brody's nod on 'Bro.' at f102, 60%.
-   - **S19b:** the second push from local f80 (52%) to f150. Its change rises from 5.0 at f45 to 12.8 at f84 and 27.5 at f153. Nothing else moves, because it is lit.
+   - **S19b:** the second push from local f80 (52%) to f150. Its change rises from 2.3 at f45 to 9.9 at f84 and 28.0 at f153 (re-measured on the item-1 render). Nothing else moves, because it is lit.
    - The lengths come from the approved v3 timeline: the shots hold the new dialogue. Splitting them would add cuts to approved picture.
 7. **Voices held constant (the creator's rule), and one line across a cut.**
    - Brody's B18 'Why?' and 'What's behind me?' are spoken through his hands but are not muffled. Every voice keeps one model, speed, level and treatment.
@@ -164,7 +169,7 @@ How each column was checked:
      - 'Too late.' 235 ms (f1904)
 8. **Encode, limiter and loudness-range numbers that miss Part E / G:**
    - **Video:** CRF 22, maxrate 9M, bufsize 18M, instead of Part G's CRF 20 / 11M / 22M. At G's settings this cut encodes to 114.0 MB, over the 95 MB commit limit (the render's film grain takes the bits).
-     - CRF 22 / 9M gives 93.22 MB, and its mean SSIM against the master is 0.88313, against 0.88341 for G's 114 MB encode (`export.py`, the encode choice).
+     - CRF 22 / 9M gives 93.13 MB, and its mean SSIM against the master is 0.88313, against 0.88341 for G's 114 MB encode (`export.py`, the encode choice).
      - Keeping G's settings would mean storing the file outside git.
    - **Master limiter:** at most 2.90 dB of gain reduction (E3 aims for at most 2 dB), on the CLACK at 68.285 s, measured from the stems against mix.wav in 5 ms blocks.
      - Over 0.5 dB for 0.99 s of the file, and over 2 dB for 0.125 s. Master gain is +3.1 dB, and the peak before the limiter is +1.10 dBFS.
@@ -201,15 +206,28 @@ How each column was checked:
     - The soles span w -0.538 to +0.249 at Milo's door and -0.503 to +0.242 at Brody's: the 0.79-long feet are longer than the wall is deep.
     - So the toes reach 0.25 past the wall face, but stay 0.04 behind the door casing's front (+0.29). If "past the threshold" means past the wall face rather than past the casing, this is a miss of 0.25 units; changing it means re-solving the approved frozen pose in `lib/ep03-guest-pose.js`.
 
-14. **The HUD (top label, corner tally, clock) sits over the monster's hand outside S19. Added by the independent final check; it needs the creator's decision.**
-   - The creator's rough-cut change 1 took the HUD off its fingers in S19 and the freeze only. The same overlap is in seven other shots, and this document did not list it.
-   - Measured from the tracked hand box (`edit/tracks.json`) against each HUD box (`edit/overlays.json`), at 1080x1920:
-     - **S13, f1073-1261 (189 frames, 6.3 s, B12-B13):** the top label lies across its raised left hand, a box overlap of up to 230 x 38 px. At full size on f1150, the label's 'PART 3' sits on its palm. The label also grazes the top of its head, by 9 px. Its peephole stays clear.
-     - **S07, f406-453 (B06, the sprint):** the label (22 frames), the tally (43) and the clock (18) are over its hand at the top of frame during Milo's sprint. The camera whips there, so part of it is motion-blurred.
-     - **S05a f260-310 (B04), S05b f454-498 (B06), S05d f1545-1601 (B14), S15 f1602-1658 (B15), S05c f1869-1903 (B15):** the label, the tally or the clock over the hand as it creeps in from the top.
-   - `check_picture.py` lists the S05 and S15 shots as an INFO judgement ("the HUD stays put"). It never tests S07 or S13: its keep-clear list has its hands only in S02, S05, S08a, S15 and S19.
-   - Faces stay clear. Its peephole is never covered, except S07's two blurred frames f427-428 under the clock (`check_picture.py` lists these as an exception).
-   - Fixing it is an edit-layer change only, like change 1: move or drop the label and tally in these shots (`src/edit.py`), then rebuild the picture, re-export and re-run `check_picture.py` and `export.py`. No 3D re-render is needed.
+14. **FIXED (the creator's decision, "Move them clear"): the HUD (top label, corner tally, clock) no longer sits on the monster's hand anywhere.**
+   - The step-5 state (kept for the record): the creator's rough-cut change 1 had taken the HUD off its fingers in S19 and the freeze only. The same overlap was in seven other shots: S13 f1073-1261 (the label across its raised hand, up to 230 x 38 px), S07 f406-453 (label, tally and clock during the sprint), and S05a, S05b, S05d, S15 and S05c as the hand creeps in from the top.
+   - Tracking: `src/track_page.js` / `src/track.js` now track every hand part of the monster (each finger segment, the palm and, new, the forearm) in every shot, and `edit/tracks.json` carries them per frame. The forearm tracking found one more shot, S09b (the punch), where the clock sat on its forearm.
+   - The change is edit-only (`src/edit.py`: `LABEL_SEG`, `CLOCK_XY_SEG`, `TALLY_XY_SEG` and the `*_OFF_SEG` sets): one steady spot per shot, at least 12 px clear of every hand part on every frame, inside the safe zone, with its ink bottom at or above y 1125 (30 px over the caption band), and clear of the boys' heads. No 3D re-render was needed for this item.
+
+     | Shot | Top label | Clock | Tally |
+     |---|---|---|---|
+     | S05a (B04) | centred, 38 px, under the creep (ink y 1016-1054): 12 px clear | (84, 1092): 60 px | (920, 1092): 80 px |
+     | S07 (B06, the sprint, 1.6 s) | off | off | off |
+     | S05b (B06) | off | (84, 560): 16 px | (920, 883): 19 px |
+     | S09b (B08) | centred, 38 px (ink y 904-942): 30 px | (84, 990): 40 px | (920, 990): 238 px |
+     | S13 (B12-B13) | off | the corner, unchanged: 275 px | (531, 461): 127 px; the stamp flies there |
+     | S05d (B14), S05c (B15) | left, 32 px (ink y 936-970): 14 px | the corner, unchanged: 41 px | (432, 1005): 64 px |
+     | S15 (B15) | left, 36 px: 44 px | (84, 414), unchanged: 393 px | (920, 428): 14 px |
+
+   - Where it is off, and why (no clear spot exists for that shot): S07's arm and hand sweep the whole safe zone but a 140 px strip at the right edge (the clock needs 250 px, the label more), so the label, the tally AND the clock are off for that one shot (1.6 s) and come back on the cut. The clock going off goes beyond "move them clear" for the label and tally; it is flagged here for the creator. S05b: its fingers sweep the top 860 px and Brody's head the left half under them (the widest gap is 480 px; the label needs 526 at 32 px). S13: its lit head fills the top middle, its fingers the top right, Brody's head the right half and its hanging hand the left (no gap wider than 280 px).
+   - The check: `check_picture.py` now FAILS on any HUD box (clock, label, tally) over any tracked hand part on any frame of any shot. Result: 1676 frames with its hand parts on screen, none touched; every item-14 shot at least 12 px clear on every frame (the table above), every moved box above the caption band (lowest ink bottom y 1120) and inside the safe zone.
+   - Notes from the same check (INFO, not failures):
+     - The smallest gap to a boy's head box or its peephole: the S13 tally 11 px from Brody's head box, the S15 clock 21 px (unchanged) and the S15 label 35 px from its peephole.
+     - Over its own dark head box (not its face): the S15 label (-131 px, the label moved left into the dark top left; its peephole stays 35 px under the ink), and, as before this step, the clock in S05d/S05c (-101/-103) and S15 (-118).
+   - Captions over a tracked hand part (reported, not moved, as asked): B03 'YOU GOT TALL.' in S02b f191-215 (25 frames); B10 'THAT'S NOT' f871-883, 'A PEEPHOLE.' f884-904 and 'THAT'S A FACE.' f912-916 in S11; B15 'THE FLASHLIGHT' f1669-1686 and 'BATTERIES' f1702-1723 in S16a.
+   - Evidence: `final/items-1-14-before-after.jpg` (right: S13 f1150, S05a f290 and S07 f430, step 5 against this build) and `final/qa-sheet.jpg` (call 11).
 
 ### Deviations from VIDEO_RULES and who approved them
 
@@ -221,14 +239,14 @@ How each column was checked:
 | Narrator beats outside 3-6 s | B04 2.74, B09 2.71, B14 9.57, B15 11.05, B17 8.99 s | fixed-speed voices, approved lines | the creator (v3 beat sheet) |
 | Shots over 4.5 s (C2) | S13 6.30, S14 5.67, S19b 5.13 s | the shots hold the v3 dialogue; each has a change near 60% | the creator (v3 timeline; S13 kept at the rough cut) |
 | S13 depth overlap (20 px rule) | -154 px on screen, 0.528 in 3D | Brody falls in front of its legs | the creator (rough cut) |
-| Other depth overlaps (20 px rule) | item 2 | one figure in front of the other, no 3D contact | not yet: the same kind as S13, for the creator to confirm |
+| Other depth overlaps (20 px rule) | item 2 (now incl. S19c's end and the freeze: -42 px, 0.326 in 3D) | one figure in front of the other, no 3D contact | not yet: the same kind as S13, for the creator to confirm |
 | Brody's B18 lines unmuffled | the same voice and treatment as every line | one voice, one level, no muffle | the creator's standing rule |
 | B08 line across the f759 punch-in | 309 ms | the punch-in lands on 'small' | the creator (rough cut) |
-| Encode CRF 22 / 9M (Part G CRF 20 / 11M) | 93.22 MB, SSIM 0.88313 | the 95 MB commit limit | my call, measured (`export.py`); for the creator to confirm |
+| Encode CRF 22 / 9M (Part G CRF 20 / 11M) | 93.13 MB, SSIM 0.88313 | the 95 MB commit limit | my call, measured (`export.py`); for the creator to confirm |
 | Master limiter (E3 <= 2 dB) | 2.90 dB, on the CLACK | keeps the CLACK the loudest | my call, measured |
 | WAV ceiling (E3 -1.5 dBTP) | -1.8 / -2.0 dBTP | keeps the AAC at or under -1.5 dBTP | my call, measured |
 | LRA (E3 ~1.5 LU) | 3.0 LU | untouched voices, silences | the creator's no-processing rule |
 | Freeze punch-in (C5 120%) | 1.13x | the framing above the card | the creator (rough cut, the freeze circle) |
 | CTA over silence (E2 heartbeat) | the music stem is exact zero after f1904 | the approved sheet, as in Part 2 | the creator (Part 2's decision; the v3 sheet) |
-| HUD over its hand outside S19 (F6: no overlays over hands) | S13 label over its raised hand for 189 frames (230 x 38 px); S05a-d, S07, S15 shorter | the edit's judgement that the HUD stays put | not yet: the creator approved it off its fingers in S19 only (item 14) |
-| **Monster touching Brody in S19 and the freeze** | **0.352 units inside its blazer, 364 frames on screen** | **a staging side effect, found in this step** | **nobody: NOT approved; it needs the creator's decision (item 1)** |
+| HUD over its hand outside S19 (F6: no overlays over hands) | fixed: every HUD box >= 12 px clear of every tracked hand part on every frame (check_picture FAILS on any overlap); the label, tally and clock off in S07, the label off in S05b and S13 | no clear spot in those shots for that element (item 14) | the creator (step 6 item 14: 'Move them clear'; S07's clock off is flagged for confirmation) |
+| Monster touching Brody in S19 and the freeze | fixed: no 3D contact in any of the 33 shots; Brody's arm 0.326-0.341 clear of its blazer; side by side >= 20.8 px, then -42 px in depth (Brody in front) from f2436 | Brody's right elbow tucked in (Brody only; the monster unchanged) | the creator (step 6 item 1: 'Tuck his elbow in') |

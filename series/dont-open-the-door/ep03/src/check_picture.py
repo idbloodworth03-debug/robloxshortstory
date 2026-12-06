@@ -56,10 +56,15 @@ EXCEPTIONS = {
            "smear there, nothing of the brass reads (looked at full size)"),
 }
 CHROME = ('clock', 'label', 'tally')  # the persistent HUD (F6: the corner clock, the top label, the corner tally): kept
-#   clear of every face; where its hands are the subject (S05's creep, S15) they come in from the top of frame under the
-#   HUD row, which stays put (Part 2 style): listed, not failed. In S19 (S19a, the S19b close, S19c and the freeze) the
-#   creator approved the HUD OFF its fingers (APPROVED ROUGH-CUT CHANGE 1): there a HUD box on a hand part FAILS
+#   clear of every face. In S19 (S19a, the S19b close, S19c and the freeze) the creator approved the HUD OFF its fingers
+#   (APPROVED ROUGH-CUT CHANGE 1); STEP 6 ITEM 14 (the creator: 'Move them clear') extends that to every shot: a HUD box
+#   on any tracked hand part (fingers, palm, forearm) on any frame FAILS (check_hud_clear_hand_parts)
 HUD_OFF_HANDS = ('S19a', 'S19b', 'S19c', 'FREEZE')  # check_hud_off_hands: no HUD box on a tracked hand part on any frame
+HUD_MOVED = ('S05a', 'S07', 'S05b', 'S09b', 'S13', 'S05d', 'S15', 'S05c')  # STEP 6, ITEM 14 (the creator: 'Move
+#   them clear'): the shots where the label / tally / clock sat over its hand and moved off it (src/edit.py LABEL_SEG,
+#   TALLY_XY_SEG, CLOCK_XY_SEG; off for the shot alone where no spot is clear: LABEL_OFF_SEG, TALLY_OFF_SEG,
+#   CLOCK_OFF_SEG): the creator's seven, plus S09b (the punch), where the forearm tracking added for this item found the
+#   HUD on its forearm. check_hud_clear_hand_parts wants >= edit.HUD_HAND_MARGIN px there
 STAMP_MARGIN = 10  # px: F6, the stamp's ink box stays this far from Brody's head and face (and its peephole) on every frame
 results = []
 
@@ -317,7 +322,81 @@ class Checker:
                + ', '.join(f"{k} {'-' if a is None else f'{a:.0f}'} / {'-' if h is None else f'{h:.0f}'} px" for k, (a, h) in gaps.items())
                + f"; clock at {E.CLOCK_XY_SEG.get('S19b')} in S19b, {E.CLOCK_XY} elsewhere")
 
-    # ------------------------------------------------------------------ 2b. the freeze (C5)
+    # ------------------------------------------------------------------ 2b. the HUD clear of every hand part (item 14)
+    def check_hud_clear_hand_parts(self):
+        """STEP 6, ITEM 14 (the creator: 'Move them clear'): on every frame of EVERY shot, no HUD box (clock, label,
+        tally; settled or not) overlaps any tracked hand part of the monster (edit/tracks.json hand_parts: one box per
+        mesh, each finger segment, the palm, the forearm, in every shot it is on screen; src/edit.py Edit.hand_parts,
+        mapped through the frame's view: the shakes, the freeze punch-in). FAILS on any overlap. Then the smallest gap
+        between each HUD element and the hand parts per shot: in the seven shots the creator's item 14 moved (HUD_MOVED)
+        it must be at least E.HUD_HAND_MARGIN px (FAIL below); elsewhere listed. Then (report only, nothing moved) every
+        caption box over a hand part."""
+        ed = self.ed
+
+        def gap(a, b):  # > 0: clear by that many px (the larger axis gap); <= 0: overlapping
+            return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
+
+        bad, n_hp, per = defaultdict(set), 0, {}
+        cap_on = defaultdict(set)
+        for f in range(self.N):
+            hp = ed.hand_parts(f)
+            if not hp:
+                continue
+            n_hp += 1
+            sid = ed.seg_of(f)['id']
+            for name, el, kind, grp, b, chk in self.boxes.get(f, []):
+                if el in CHROME:
+                    g = min(gap(b, kb) for _, _, kb in hp)
+                    k = (sid, el)
+                    per[k] = min(per.get(k, 1e9), g)
+                    if g <= 0:
+                        bad[k].add(f)
+                elif kind in ('caption', 'sound') and any(inter(b, kb) > 0 for _, _, kb in hp):
+                    cap_on[(sid, el)].add(f)
+        report('the HUD (clock, label, tally) never overlaps a tracked hand part of the monster (each finger segment, the '
+               'palm, the forearm) on any frame of any shot (STEP 6 item 14, the creator: \'Move them clear\')', not bad,
+               f'{n_hp} frames with its hand parts on screen; ' + ('no HUD box touches one' if not bad else
+               '; '.join(f'{el} x its hand parts in {sid} {fmt_runs(v)}' for (sid, el), v in sorted(bad.items()))))
+        short = {k: g for k, g in per.items() if k[0] in HUD_MOVED and g < E.HUD_HAND_MARGIN}
+        report(f'item 14 shots ({", ".join(HUD_MOVED)}): every HUD element at least {E.HUD_HAND_MARGIN} px clear of every '
+               'hand part on every frame', not short,
+               '; '.join(f'{sid} {el} {g:.0f}' for (sid, el), g in sorted(per.items(), key=lambda kv: (self.ed.SEG[kv[0][0]]['f0'], kv[0][1]))
+                         if sid in HUD_MOVED) + ' px')
+        # the moved HUD's other rules: ink bottom at or above edit.HUD_BAND_BOTTOM (30 px over the caption band), clear
+        # of the boys' head boxes (tracks.json brodyHeadBox / miloHeadBox) and its peephole (its face); its head box
+        # (its dark gray cylinder) listed
+        low, heads, ghead = {}, {}, {}
+        for sid in HUD_MOVED:
+            seg = ed.SEG[sid]
+            T = self.tracks['segments'][sid]
+            for f in range(seg['f0'], seg['f1']):
+                lf, win = f - seg['f0'], ed.view(f, seg)
+                hb = {k: ed.map_box(win, T[k][lf]) for k in ('brodyHeadBox', 'miloHeadBox', 'guestPeepBox', 'guestHeadBox')
+                      if T.get(k) and T[k][lf]}
+                for name, el, kind, grp, b, chk in self.boxes.get(f, []):
+                    if el not in CHROME:
+                        continue
+                    low[(sid, el)] = max(low.get((sid, el), 0), b[3])
+                    for k, v in hb.items():
+                        d = ghead if k == 'guestHeadBox' else heads
+                        d[(sid, el)] = min(d.get((sid, el), 1e9), gap(b, v))
+        bad_low = {k: v for k, v in low.items() if v > E.HUD_BAND_BOTTOM}
+        bad_head = {k: v for k, v in heads.items() if v <= 0}
+        report(f'item 14 shots: every HUD box above the caption band (ink bottom <= {E.HUD_BAND_BOTTOM}) and clear of '
+               "the boys' head boxes and its peephole (its face) on every frame", not bad_low and not bad_head,
+               'lowest ink bottom ' + ', '.join(f'{sid} {el} {v:.0f}' for (sid, el), v in sorted(low.items(), key=lambda kv: ed.SEG[kv[0][0]]['f0']))
+               + '; smallest gap to a boy\'s head box / its peephole ' + ', '.join(
+                   f'{sid} {el} {v:.0f}' for (sid, el), v in sorted(heads.items(), key=lambda kv: ed.SEG[kv[0][0]]['f0'])) + ' px')
+        report("item 14 shots: the HUD's smallest gap to its head box (its gray head; < 0 = over it)", None,
+               ', '.join(f'{sid} {el} {v:.0f}' for (sid, el), v in sorted(ghead.items(), key=lambda kv: ed.SEG[kv[0][0]]['f0'])) or 'none')
+        report('the smallest HUD-to-hand-part gap in the other shots with its hands on screen (px)', None,
+               '; '.join(f'{sid} {el} {g:.0f}' for (sid, el), g in sorted(per.items(), key=lambda kv: (self.ed.SEG[kv[0][0]]['f0'], kv[0][1]))
+                         if sid not in HUD_MOVED) or 'none')
+        report('captions over a tracked hand part (any part, incl. the forearm; reported, not moved)', None,
+               '; '.join(f'{el} in {sid} {fmt_runs(v)} ({len(v)} fr)' for (sid, el), v in
+                         sorted(cap_on.items(), key=lambda kv: min(kv[1]))) or 'none')
+
+    # ------------------------------------------------------------------ 2c. the freeze (C5)
     def check_freeze(self):
         """C5 on every freeze frame: captions, top label and tally off; the only captions are the CTA's (B19), under the
         end card; the corner clock stays ('5:59 PM'); nothing else but the freeze circle and the end card's parts."""
@@ -351,14 +430,25 @@ class Checker:
                or f"{self.N - f0} frames: clock, freeze circle, end card, B19's CTA captions only (each below the card)")
         lab = sorted(f for f, bs in self.boxes.items() if any(el == 'label' for _, el, *_ in bs))
         tal = sorted(f for f, bs in self.boxes.items() if any(el == 'tally' for _, el, *_ in bs))
+        clk = sorted(f for f, bs in self.boxes.items() if any(el == 'clock' for _, el, *_ in bs))
         peak = self.FE['scare-peak']  # APPROVED ROUGH-CUT CHANGE 1: off on the scare-peak cut (S19a's first frame)
-        on_ok = (lab and tal and lab[0] == tal[0] == ed.SEG['S03a']['f0'] and lab[-1] == tal[-1] == peak - 1 == ed.f_label1 - 1
-                 and peak == ed.SEG['S19a']['f0'] and len(runs(lab)) == len(runs(tal)) == 1)
+        # STEP 6, ITEM 14: off for the shot alone where it has no clear spot (edit.py LABEL_OFF_SEG, TALLY_OFF_SEG,
+        # CLOCK_OFF_SEG): the frames each must be on = the span less those shots' frames, exactly
+        span = range(ed.SEG['S03a']['f0'], peak)
+        off_f = lambda segs: {f for sid in segs for f in range(ed.SEG[sid]['f0'], ed.SEG[sid]['f1'])}
+        want_lab = sorted(set(span) - off_f(E.LABEL_OFF_SEG))
+        want_tal = sorted(set(span) - off_f(E.TALLY_OFF_SEG))
+        want_clk = sorted(set(range(self.N)) - off_f(E.CLOCK_OFF_SEG))
+        on_ok = (lab == want_lab and tal == want_tal and peak == ed.SEG['S19a']['f0'] and peak == ed.f_label1)
         report("top label + tally on screen from the cut to S03 to the scare-peak cut (data.OVERLAYS; the creator approved "
-               "them off from the scare peak), one run each", on_ok,
-               f'label f{lab[0]}-f{lab[-1]} ({len(lab)} frames, one run: {len(runs(lab)) == 1}); tally f{tal[0]}-f{tal[-1]} '
-               f'(one run: {len(runs(tal)) == 1}); cut to S03 f{ed.SEG["S03a"]["f0"]}, '
-               f'scare-peak cut f{peak} (S19a f{ed.SEG["S19a"]["f0"]}), freeze f{f0}')
+               "them off from the scare peak), off only in the item 14 shots with no clear spot for them (label: "
+               f"{', '.join(sorted(E.LABEL_OFF_SEG, key=lambda k: ed.SEG[k]['f0']))}; tally: "
+               f"{', '.join(sorted(E.TALLY_OFF_SEG, key=lambda k: ed.SEG[k]['f0']))})", on_ok,
+               f'label {fmt_runs(lab)} ({len(lab)} frames); tally {fmt_runs(tal)} ({len(tal)} frames); cut to S03 '
+               f'f{ed.SEG["S03a"]["f0"]}, scare-peak cut f{peak} (S19a f{ed.SEG["S19a"]["f0"]}), freeze f{f0}')
+        report('the corner clock on every frame but the item 14 shot(s) with no clear spot for it (clock: '
+               f"{', '.join(sorted(E.CLOCK_OFF_SEG))})", clk == want_clk,
+               f'clock {fmt_runs(clk)} ({len(clk)} of {self.N} frames)')
         # the end card's zone (y 715-1275) keeps clear of Brody's face and the circled fingers/shadow (after the punch)
         fz = self.tracks['freeze']['after_punch']
         card_top = E.CTA_XY[1] - E.CTA_CARD[1] / 2
@@ -743,7 +833,8 @@ class Checker:
                f">= {margin} px clear of Brody's head and face (S13 tracks, through the shake) and of its peephole", ok,
                f"{len(rows) - len(missing)} frames; closest: " + ', '.join(f'{k} {v:.1f} px (f{f})' for k, (v, f) in worst.items())
                + (f'; frames without a stamp box: {missing}' if missing else '')
-               + f"; its head block is listed for the record (the tally itself sits 1 px from it); rest centre {E.STAMP_REST}")
+               + f"; its head block is listed for the record; the flight ends in the tally at {E.TALLY_XY_SEG.get('S13', E.TALLY_XY)} "
+                 f"(right edge, centre y; item 14 moved it off its fingers); rest centre {E.STAMP_REST}")
 
     # ------------------------------------------------------------------ 6. pixels
     def needed_frames(self):
@@ -1093,6 +1184,7 @@ def main():
     ck.check_timeline()
     ck.check_layout()
     ck.check_hud_off_hands()
+    ck.check_hud_clear_hand_parts()
     ck.check_freeze()
     ck.check_captions()
     ck.check_texts()

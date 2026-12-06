@@ -2501,7 +2501,7 @@
   {
    "stem": "music",
    "t": 20.0333,
-   "edge": "low pulse",
+   "edge": "night drone",
    "hf_db": -87.2,
    "hf_before_db": -74.8,
    "jump_db": -12.4,
@@ -2510,7 +2510,7 @@
   {
    "stem": "music",
    "t": 20.0333,
-   "edge": "night drone",
+   "edge": "low pulse",
    "hf_db": -87.2,
    "hf_before_db": -74.8,
    "jump_db": -12.4,
@@ -2969,6 +2969,15 @@
   {
    "stem": "music",
    "t": 63.4667,
+   "edge": "panic riser",
+   "hf_db": -54.4,
+   "hf_before_db": -35.8,
+   "jump_db": -18.6,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 63.4667,
    "edge": "cold tone",
    "hf_db": -54.4,
    "hf_before_db": -35.8,
@@ -2979,15 +2988,6 @@
    "stem": "music",
    "t": 63.4667,
    "edge": "low pulse (returns)",
-   "hf_db": -54.4,
-   "hf_before_db": -35.8,
-   "jump_db": -18.6,
-   "click": false
-  },
-  {
-   "stem": "music",
-   "t": 63.4667,
-   "edge": "panic riser",
    "hf_db": -54.4,
    "hf_before_db": -35.8,
    "jump_db": -18.6,

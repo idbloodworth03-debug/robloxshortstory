@@ -16,7 +16,7 @@ files the checks wrote on the final files (local three.js render + local edit + 
              as % of the runtime (A2's 83 / 85 / 92 %), B17's hold
   loop       the last frame and frame 1 side by side, and the mix's last / first 0.3 s as the loop plays them
   last 10 s  the mix's spectrogram over the last 10 s (H1: the stinger, the CTA over silence, the end)
-  monster    the no-touch rule: S19's 3D contact (final MP4 crops at full size with the probe's contact region), the
+  monster    the no-touch rule: S19 after step 6 item 1 (final MP4 crops at full size with the probe's box on Brody's tucked arm), the
              per-shot screen gaps and 3D separations, the frozen-pose and feet probes (final/qa-review/monster_probes.json,
              written by src/qa_probes/*.mjs)
   long shots S13, S14 and S19b (over C2's 4.5 s): six frames each and the measured change from each shot's first frame
@@ -195,7 +195,9 @@ def main():
     totals = [(f"export.py on the MP4 + preview: {E['summary']}", True), (f"check_picture.py: {cp_pass} PASS, {cp_fail} FAIL", cp_fail == 0),
               (f"check_sound.py (mix + ASR): {s_pass}/{len(S['checks'])} PASS", s_pass == len(S['checks'])),
               (f"check_sound.py --mp4: {m_pass}/{len(SM['checks'])} PASS", m_pass == len(SM['checks'])),
-              ("monster rule: S19 3D contact (below)", False)]
+              (f"monster rule: 3D contact in {MP['contact3d_all_shots']['segments']} shots: "
+               + ('none' if not MP['contact3d_all_shots']['touching'] else ', '.join(MP['contact3d_all_shots']['touching'])),
+               not MP['contact3d_all_shots']['touching'])]
     x = 40
     for t, ok in totals:
         tlen = dr.textlength(t, font=F['sb'])
@@ -407,35 +409,50 @@ def main():
     bx = (40, y4, W - 40, y4 + ph4)
     ps = MP['per_segment']
     c19 = MP['s19_contact']
-    pen = ps['S19a']['BRODY']['penetration']
-    panel(dr, bx, "Monster rule: never touches anyone (FAILS in S19), never moves in light (passes), feet on the threshold (passes)",
-          f"FAIL: in S19a f2048-2163, S19b f2164-2317 (its contact off frame there) and S19c f2353-2452, and so on the freeze f2453-2600 that "
-          f"holds S19c's last frame, Brody's right arm sits {pen['depth']:.3f} world units inside the monster's blazer ({pen['verts']} of its "
-          f"vertices inside the blazer box on every frame; 3D probe, exact for these box meshes). On screen his yellow elbow sinks into its "
-          f"dark torso: 364 frames (12.1 s) on screen. Not fixed: it needs S19 restaged (approved look, the freeze, the thumbnail plate) and "
-          f"the frozen pose re-solved; the creator's call (STEP6_CHECKLIST.md item 1).")
+    bef = c19['before_step6_item1']
+    pen = bef['penetration']
+    cl3 = c19['brody_part_clearance_3d_units']
+    arm3 = min(cl3[k]['armR'][0] for k in ('S19a', 'S19b', 'S19c'))
+    turn = c19['s19c_turn_silhouette_px']
+    side = [v for v in turn.values() if v['min_px'] >= 20]
+    cross = [v for v in turn.values() if 0 <= v['min_px'] < 20]
+    over = [v for v in turn.values() if v['min_px'] < 0]
+    touch = MP['contact3d_all_shots']['touching']
+    cross_s = ', '.join(f"{v['min_px']:.1f}" for v in cross)
+    panel(dr, bx, "Monster rule: never touches anyone (passes: S19 fixed in step 6 item 1), never moves in light (passes), feet on the threshold (passes)",
+          f"FIXED (step 6 item 1, the creator's decision 'tuck his elbow in'): in S19a, S19b, S19c and so the freeze, Brody's right arm is tucked in "
+          f"against his chest (S19.js TUCK_R; Brody only: the monster, its lit fingertip, the light, camera and lenses unchanged). Before: his arm sat "
+          f"{pen['depth']:.3f} units inside its blazer ({pen['verts']} vertices, every frame; screen {bef['screen_gap_min_px']['S19a']:.0f} px). Now: "
+          f"3D contact in any of {MP['contact3d_all_shots']['segments']} shots: {'none' if not touch else touch}; his arm >= {arm3:.3f} units clear of its "
+          f"blazer; 0 of his arm's vertices inside it; side by side on screen >= {ps['S19a']['BRODY']['screen_gap_min_px']:.1f} px (S19a), "
+          f"{ps['S19b']['BRODY']['screen_gap_min_px']:.1f} (S19b), >= {min(v['min_px'] for v in side):.1f} (S19c to f{max(v['f'] for v in side)}); in S19c's "
+          f"turn his tucked arm crosses in front of its blazer's lower edge (f{min(v['f'] for v in cross)}-f{max(v['f'] for v in cross)}: "
+          f"{cross_s} px) and stays in front in depth to the freeze "
+          f"({min(v['min_px'] for v in over):.0f} px on screen, 3D {cl3['S19c']['armR'][0]:.3f}).")
     cx0, cy0 = bx[0] + 20, bx[1] + 150
     pz = OV['freeze_punch']
-    crop = (360, 520, 800, 960)
+    crops = {2131: (380, 560, 1000, 1180), 2452: (380, 560, 1000, 1180), N - 1: (330, 330, 900, 900)}   # the freeze: above the card (y 715)
     cs = 400
     for j, (f, lab) in enumerate([(2131, 'S19a f2131 (B17, the wide)'), (2452, 'S19c f2452 (the freeze source)'), (N - 1, f'FREEZE f{N - 1} (1.13x punch)')]):
+        crop = crops[f]
         tile = big[f].crop(crop).resize((cs, cs), Image.LANCZOS)
         td = ImageDraw.Draw(tile)
         key = '2131' if f == 2131 else '2452'
-        x0_, y0_, x1_, y1_ = c19['screen_px_of_brody_armR_vertices_inside_its_blazer'][key]['inside_bbox']
+        x0_, y0_, x1_, y1_ = c19['screen_px_of_brody_armR_vertices_inside_its_blazer'][key]['armR_bbox']
         if f == N - 1:
             cxp, cyp = pz['fix']
             x0_, x1_ = cxp + (x0_ - cxp) * pz['zoom'], cxp + (x1_ - cxp) * pz['zoom']
             y0_, y1_ = cyp + (y0_ - cyp) * pz['zoom'], cyp + (y1_ - cyp) * pz['zoom']
         sc = cs / (crop[2] - crop[0])
-        td.rectangle(((x0_ - crop[0]) * sc - 4, (y0_ - crop[1]) * sc - 4, (x1_ - crop[0]) * sc + 4, (y1_ - crop[1]) * sc + 4), outline=BAD, width=3)
+        td.rectangle(((x0_ - crop[0]) * sc - 4, (y0_ - crop[1]) * sc - 4, (x1_ - crop[0]) * sc + 4, (y1_ - crop[1]) * sc + 4), outline=GOOD, width=3)
         im.paste(tile, (cx0 + j * (cs + 20), cy0 + 24))
         dr.text((cx0 + j * (cs + 20), cy0), lab, font=F['sb'], fill=ACC)
-    wtext(dr, (cx0, cy0 + cs + 34), f"Full-size crops of the final MP4 (x {crop[0]}-{crop[2]}, y {crop[1]}-{crop[3]}). Red box: where the probe "
-          "projects Brody's right-arm vertices that sit inside its blazer (the freeze's box mapped through the 1.13x punch; the end card "
-          "covers its lower part there). To clear by 0.05 in 3D Brody would move "
-          + ', '.join(f"{d[1]:.2f} (dir {d[0]} deg)" for d in c19['brody_move_to_clear_3d_by_0p05']['S19c@99']['dirs'] if d[1] is not None and d[0] in (60, 90, 120))
-          + " units along the wall (90 deg = +z, away from his door) at the freeze frame; no move toward the room or the door clears it.",
+    wtext(dr, (cx0, cy0 + cs + 34), "Full-size crops of the final MP4 (" + '; '.join(f"x {c[0]}-{c[2]}, y {c[1]}-{c[3]}" for c in (crops[2131], crops[N - 1]))
+          + " for the freeze). Green box: where the probe "
+          "projects Brody's right arm (src/qa_probes/s19px.mjs: 0 of its vertices inside its blazer on f2131, f2310, f2444, f2452; the freeze's box "
+          "mapped through the 1.13x punch). Step 5 (before): " + ', '.join(f"f{k} {v['inside_n']}" for k, v in
+          bef['screen_px_of_brody_armR_vertices_inside_its_blazer'].items()) + " vertices inside; the crops and numbers of the old state are in "
+          "final/items-1-14-before-after.jpg and final/qa-review/monster_probes.json (before_step6_item1).",
           3 * cs + 40)
     # the table
     tx = cx0 + 3 * (cs + 20) + 20
@@ -463,9 +480,10 @@ def main():
                     col = ACC
                 dr.text((tx + k_, ty), v_, font=F['s'], fill=col)
             ty += 19
-    ty = wtext(dr, (tx, ty + 8), "Yellow: the silhouettes overlap on screen (one figure in front of the other). Only S19 touches in 3D; every "
-               "other overlap is depth with a 3D gap (S11's skull/head boxes overlap at their corners, but no vertex of either is inside the "
-               "other: nearest 0.28). S13's overlap was kept by the creator; S02a/b, S07, S11, S16a/b are the same kind (item 2).",
+    ty = wtext(dr, (tx, ty + 8), "Yellow: the silhouettes overlap on screen (one figure in front of the other). Nothing touches in 3D in any "
+               "shot; every overlap is depth with a 3D gap (S11's skull/head boxes overlap at their corners, but no vertex of either is inside the "
+               "other: nearest 0.28). S13's overlap was kept by the creator; S02a/b, S07, S11, S16a/b and S19c's turn (his tucked arm in front of "
+               "its blazer's lower edge, 3D 0.344) are the same kind (item 2).",
                W - 80 - tx + 20) + 10
     fzn = MP['frozen']
     feet = MP['feet']
@@ -507,8 +525,8 @@ def main():
     cl = [c for c in E['checks'] if c['name'].startswith('the closest line ends')]
     ms = SC['master']
     calls = [
-        "1. S19 (B17-B19 and the freeze): Brody's right arm is inside its blazer in 3D (0.352 units, every frame): the monster touches him. Not fixed (approved staging); the creator's call.",
-        "2. On-screen depth overlaps with a 3D gap in S02a, S02b, S07, S11, S13 (kept by the creator), S16a, S16b: under the 20 px silhouette measure, no contact.",
+        f"1. FIXED (step 6, the creator's decision 'tuck his elbow in'): S19 (B17-B19 and the freeze): Brody's right arm is tucked in; no 3D contact in any shot (his arm >= {arm3:.3f} units clear of its blazer; was 0.352 inside).",
+        "2. On-screen depth overlaps with a 3D gap in S02a, S02b, S07, S11, S13 (kept by the creator), S16a, S16b and S19c's turn into the freeze (his tucked arm in front of its blazer, 3D 0.326): under the 20 px silhouette measure, no contact.",
         f"3. Runtime {dur:.1f} s against the ~75 s cap (creator-approved for story v3's dialogue); the peak at {peak_t / dur * 100:.1f}%, 'doors' at {doors / dur * 100:.1f}%.",
         f"4. B17's hold after the peak {this_t - peak_t:.3f} s (story v3.1, creator-approved; v3's was 0.95 s).",
         "5. Narrator beats outside 3-6 s: " + ', '.join(f'{i} {d:.2f} s' for i, d in out36) + " (the approved v3 beat sheet).",
@@ -519,12 +537,15 @@ def main():
         f"{ms['ceiling_dbtp']} dBTP at the CLACK (E3 -1.5); LRA {lm['LRA_LU']:.1f} LU (E3 ~1.5); freeze punch {pz['zoom']:.2f}x (C5 1.20x).",
         "9. No voice line ends < 0.1 s before a cut. " + (cl[0]['measured'][:150] + '...' if cl else ''),
         "10. Speech recognition misses on the dry clips: 'Milo?', 'Bro.' x3, 'peephole' x2, 'hand' (HANDS); in the mix 'Sunrise' (SUNRISES); SII >= 0.966 on all.",
+        "11. FIXED (step 6, the creator's decision 'move them clear'): the label, tally and clock sit >= 12 px clear of every tracked monster hand part (fingers, "
+        "palm, forearm) in S05a/b/c/d, S09b, S13, S15; off where no clear spot exists (label: S05b, S07, S13; tally and clock: S07); check_picture.py fails on any HUD "
+        "box over a tracked hand part on any frame of any shot. Captions over its hand (reported, not moved): S02b 'YOU GOT TALL.', S11 B10 x3, S16a 'THE FLASHLIGHT', 'BATTERIES'.",
     ]
     yy = y6 + 10
     dr.text((40, yy), 'Judgement calls and open items (STEP6_CHECKLIST.md, the numbered list, has the measurements and costs)', font=F['h'], fill=INK)
     yy += 40
     for c in calls:
-        yy = wtext(dr, (40, yy), c, W - 80, font=F['r'], fill=BAD if c.startswith('1.') else INK, lh=24) + 6
+        yy = wtext(dr, (40, yy), c, W - 80, font=F['r'], fill=INK, lh=24) + 6
     yend = yy + 20
     dr.text((40, yend), 'Sources: final/export_check.json, final/sound_check.json, render/check/sound-mp4/sound_check.json, render/check/check_picture.json, '
                         'final/sound_listen.json, edit/captions.json, final/qa-review/qa_review.json, final/qa-review/monster_probes.json; the silence runs, '

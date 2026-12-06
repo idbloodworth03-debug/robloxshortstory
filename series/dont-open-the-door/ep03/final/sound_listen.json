@@ -235,7 +235,15 @@
    "click_scan": [
     {
      "stem": "music",
-     "edge": "pulse knock (phone band)",
+     "edge": "panic riser",
+     "hf_db": -54.4,
+     "hf_before_db": -35.8,
+     "jump_db": -18.6,
+     "click": false
+    },
+    {
+     "stem": "music",
+     "edge": "cold tone",
      "hf_db": -54.4,
      "hf_before_db": -35.8,
      "jump_db": -18.6,
@@ -251,15 +259,7 @@
     },
     {
      "stem": "music",
-     "edge": "panic riser",
-     "hf_db": -54.4,
-     "hf_before_db": -35.8,
-     "jump_db": -18.6,
-     "click": false
-    },
-    {
-     "stem": "music",
-     "edge": "cold tone",
+     "edge": "pulse knock (phone band)",
      "hf_db": -54.4,
      "hf_before_db": -35.8,
      "jump_db": -18.6,

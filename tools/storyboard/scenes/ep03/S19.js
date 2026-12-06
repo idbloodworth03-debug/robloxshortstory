@@ -115,6 +115,38 @@ export const FILL = { intensity: 10, color: 0x6c80b8, angle: 0.3, penumbra: 0.7 
 // k = the share of the beam's strength there, back = the spot's distance before the segment on the beam's ray
 export const TIP_TOUCH = { finger: 2, k: 1.1, back: 1.2 };   // k 1.1: the tip's mean luma on the freeze still matches the same tip with its arm's shadow switched off (the unblocked beam: 100 vs 91 at k 1.0)
 
+// STEP 6, ITEM 1 (the creator's decision: "Tuck his elbow in"): with the step-4 hands-over-mouth arms his RIGHT arm's
+// shoulder end (the yellow sleeve, his 'elbow' on screen) stuck out 0.88 past his torso's side, toward its doorway, and
+// sat 0.352 deep inside its blazer box on every frame of S19a/b/c (src/qa_probes/contact3d.mjs; its torso is only 0.375
+// from his own torso's side). Brody only, the monster untouched: his right arm is tucked in against his chest. Its
+// pivot moves IN toward his middle (`in`, body x) and DOWN (`down`, body y), and it is re-aimed at his hand point over
+// his mouth (the arm's length kept; `hand` nudges that point, body units: 0.1 toward the lens so the hand block stays
+// in front of his face, not sunk into it, and 0.1 up so its top edge still covers his mouth at the freeze, where his
+// head turns and rises past his hands; at 0 up the top of his grin showed above it). `twist` sets the arm's turn about its own axis: -1.185 rad (the
+// step-4 arm had -pi/4), so the re-aimed hand block faces the lens upright and square over his mouth, as before,
+// instead of a tilted diamond; null keeps the old twist. The arm now rises from his chest to his mouth: the sleeve end
+// sits inside his torso (no corner above his shoulder line or out of his back), and nothing of the arm is out past his
+// torso's side. Measured (contact3d over every frame and sub-frame of S19a/b/c): see STEP6_CHECKLIST.md item 1. The
+// left arm, his head, beanie and the hands-over-mouth read are unchanged. params.tuck false renders the step-5 arm.
+export const TUCK_R = { in: 0.9, down: 0.7, hand: [0, 0.1, 0.1], twist: -1.185 };
+const _DOWN = new THREE.Vector3(0, -1, 0), _UP = new THREE.Vector3(0, 1, 0);
+export function brodyTuckR(brody, { in: din = TUCK_R.in, down = TUCK_R.down, hand = TUCK_R.hand, twist = TUCK_R.twist ?? null } = {}) {
+  const r = brody.userData.rig, a = r.armR;
+  brody.updateMatrixWorld(true);
+  const L = (a.userData.length || 2.1) - 0.19;              // pivot -> the hand's centre (figures.js limb: the hand box sits there)
+  const handB = r.body.worldToLocal(V(0, -L, 0).applyMatrix4(a.matrixWorld)).add(v3(hand));
+  const dir0 = handB.clone().sub(a.position).normalize();
+  let qTw = new THREE.Quaternion().setFromUnitVectors(_DOWN, dir0).invert().multiply(a.quaternion);   // its twist about its own axis
+  if (twist != null) qTw = new THREE.Quaternion().setFromAxisAngle(_UP, twist);
+  const P = a.position.clone(); P.x += din; P.y -= down;    // armR sits at -x: + x is in toward his middle
+  const dx = handB.x - P.x, dy = handB.y - P.y;
+  P.z = handB.z - Math.sqrt(Math.max(0, L * L - dx * dx - dy * dy));
+  a.position.copy(P);
+  a.quaternion.setFromUnitVectors(_DOWN, handB.clone().sub(P).normalize()).multiply(qTw);
+  brody.updateMatrixWorld(true);
+  return { pivot: P.toArray().map((x) => +x.toFixed(3)), hand: handB.toArray().map((x) => +x.toFixed(3)), twist: +(2 * Math.atan2(qTw.y, qTw.w)).toFixed(4) };
+}
+
 // Brody's turn: the whole figure turns `body` toward his door (behind him on his right: - yaw from facing the room),
 // the head turns `head` more, and the shoulders hunch up `hunch` (the arms' pivots and the head rise together).
 export function brodyTurn(brody, { body = 0, head = 0, hunch = 0 } = {}) {
@@ -128,7 +160,7 @@ export function brodyTurn(brody, { body = 0, head = 0, hunch = 0 } = {}) {
 
 // The staging (also used by FLOORPLAN.js): the set state applied, the monster in Brody's doorway with its left arm over
 // his head, Brody on his spot (B17 pose unless `turn` is given). Returns { guest, brody, D, reach, tipTarget }.
-export function stageS19(scene, apt, { spot = BRODY_SPOT, yaw = BRODY_YAW, pose = GUEST_POSE, tipFromTop = TIP_FROM_TOP, turn = null, doorOpen = DOOR_OPEN, lookAt = null, armR = ARM_R, pole = ARM_POLE, palm = ARM_PALM } = {}) {
+export function stageS19(scene, apt, { spot = BRODY_SPOT, yaw = BRODY_YAW, pose = GUEST_POSE, tipFromTop = TIP_FROM_TOP, turn = null, doorOpen = DOOR_OPEN, lookAt = null, armR = ARM_R, pole = ARM_POLE, palm = ARM_PALM, tuck = TUCK_R } = {}) {
   if (apt.userData.doors.brody) { apt.userData.doors.brody.hinge.rotation.y = doorOpen; apt.updateMatrixWorld(true); }
   const D = DOORS.brody;
   const guest = makeGuestP3(); scene.add(guest);
@@ -141,6 +173,7 @@ export function stageS19(scene, apt, { spot = BRODY_SPOT, yaw = BRODY_YAW, pose 
   const brody = makeBrodyP3({ sandals: true }); scene.add(brody);
   standAt(brody, v3(spot), yaw);
   brodyHandsOverMouth(brody, 1);
+  const tucked = tuck ? brodyTuckR(brody, tuck) : null;   // STEP 6 ITEM 1: his right elbow tucked in (Brody only; his head is untouched)
   const bh0 = brodyHeadPoints(brody);
   guestLookAt(guest, lookAt ? v3(lookAt) : bh0.top.clone().add(V(0, 0.4, 0)), { maxYaw: 0.7, maxPitch: 0.9 });
   // the left arm: arched up over his beanie (the elbow toward the ceiling), the middle fingertip hanging behind its top
@@ -148,7 +181,7 @@ export function stageS19(scene, apt, { spot = BRODY_SPOT, yaw = BRODY_YAW, pose 
   const reach = reachArm(guest, 'L', tipTarget, { curl: [[0.32, 0.42, 0.5, 0.55], [0.3, 0.4, 0.48, 0.52], [0.34, 0.44, 0.52, 0.57]], spread: 0.16,
     wrist: [0.55, 0, 0], maxElbow: 1.6, pole: v3(pole).normalize(), palm: v3(palm).normalize(), poleW: 1, palmW: 0.8 });
   if (turn) brodyTurn(brody, turn);
-  return { guest, brody, D, reach, tipTarget };
+  return { guest, brody, D, reach, tipTarget, tucked };
 }
 
 export default async function ({ W, H, params, renderer }) {
@@ -163,7 +196,8 @@ export default async function ({ W, H, params, renderer }) {
   // the right-wall picture (z 9.0) is taken down for this setup: the wall behind its fingers is clean
   { const living = apt.getObjectByName('LIVING'); if (living) for (const o of living.children) if (o.isGroup && Math.abs(o.position.x - 6.92) < 0.06 && Math.abs(o.position.z - 9.0) < 0.06) o.visible = false; }
   const st = stageS19(scene, apt, { spot: P(params, 'spot', BRODY_SPOT), yaw: P(params, 'yaw', BRODY_YAW), pose: { ...GUEST_POSE, ...(params.pose || {}) },
-    tipFromTop: P(params, 'tipFromTop', TIP_FROM_TOP), doorOpen: P(params, 'doorOpen', DOOR_OPEN), lookAt: P(params, 'gLook', GUEST_LOOK), armR: P(params, 'armR', ARM_R), pole: P(params, 'pole', ARM_POLE), palm: P(params, 'palm', ARM_PALM) });
+    tipFromTop: P(params, 'tipFromTop', TIP_FROM_TOP), doorOpen: P(params, 'doorOpen', DOOR_OPEN), lookAt: P(params, 'gLook', GUEST_LOOK), armR: P(params, 'armR', ARM_R), pole: P(params, 'pole', ARM_POLE), palm: P(params, 'palm', ARM_PALM),
+    tuck: params.tuck === false || params.tuck === 0 ? null : { ...TUCK_R, ...(params.tuck || {}) } });   // params.tuck false: the step-5 arm (before/after renders only)
   const { guest, brody, D } = st;
   // fix phase (look review, nice): one rib of his beanie cuff caught the beam as a hard white hairline (very visible in the
   // close); the ribs get a matte finish in this setup only (roughness 0.6 -> 0.95, no clearcoat)
@@ -175,6 +209,7 @@ export default async function ({ W, H, params, renderer }) {
   const epOf = (t) => (seg.anim ? seg.frame0 / FPS + t : T.frame / FPS);
   poseGuest(guest, epOf(0));
   rep.reach = { err: +st.reach.err.toFixed(3), elbow: +st.reach.elbow.toFixed(2) };
+  rep.tuckR = st.tucked;
   // Brody's state: from the G6 schedule at the still's frame (trial overrides: body / head / hunch / nod)
   const stateAt = (epT) => { const b = brodyAt(epT); for (const k of ['body', 'head', 'hunch', 'nod']) if (params[k] !== undefined) b[k] = params[k]; return b; };
   const mode = P(params, 'turnMode', 'twist');

@@ -1,5 +1,5 @@
 {
- "what": "Part 3 step 6: the monster rule measured on the scenes that rendered the final clips (local three.js scene modules built in node, no rendering; not AI). Probes: src/qa_probes/*.mjs.",
+ "what": "Part 3 step 6: the monster rule measured on the scenes that rendered the final clips (local three.js scene modules built in node, no rendering; not AI). Probes: src/qa_probes/*.mjs. Re-run in step 6 items 1+14 on the re-rendered S19a/b/c.",
  "units": "screen px at 1080x1920 (the 2D silhouette probe: negative = the projected silhouettes overlap); 3D in world units (a standard figure is 5.25 units tall)",
  "per_segment": {
   "S02a": {
@@ -346,97 +346,60 @@
   },
   "S19a": {
    "BRODY": {
-    "screen_gap_min_px": -122.5,
-    "at_f": 2131,
+    "screen_gap_min_px": 23.2,
+    "at_f": 2088,
     "parts": "torso/armR",
-    "frames_under_20px": [
-     2048,
-     2163,
-     116
-    ],
+    "frames_under_20px": [],
     "hand_gap_min_px": 52.7,
     "hand_pair": "fingersL2/head",
     "hand_at_f": 2089,
-    "obb_sep_min_units": -0.505,
-    "obb_at_f": 2083,
-    "obb_parts": "blazer/armR",
-    "touching_3d": [
-     2048,
-     2163,
-     116
-    ],
-    "penetration": {
-     "depth": 0.3522,
-     "verts": 304,
-     "at_f": 2109,
-     "g": "blazer",
-     "b": "armR",
-     "how": "box"
-    }
+    "obb_sep_min_units": 0.269,
+    "obb_at_f": 2131,
+    "obb_parts": "fingersL2/head",
+    "touching_3d": [],
+    "penetration": null
    }
   },
   "S19b": {
    "BRODY": {
-    "screen_gap_min_px": -389.1,
-    "at_f": 2310,
+    "screen_gap_min_px": 65.8,
+    "at_f": 2171,
     "parts": "torso/armR",
-    "frames_under_20px": [
-     2164,
-     2317,
-     154
-    ],
+    "frames_under_20px": [],
     "hand_gap_min_px": null,
     "hand_pair": null,
     "hand_at_f": null,
-    "obb_sep_min_units": -0.505,
-    "obb_at_f": 2166,
-    "obb_parts": "blazer/armR",
-    "touching_3d": [
-     2164,
-     2317,
-     154
-    ],
-    "penetration": {
-     "depth": 0.3522,
-     "verts": 304,
-     "at_f": 2193,
-     "g": "blazer",
-     "b": "armR",
-     "how": "box"
-    }
+    "obb_sep_min_units": 0.269,
+    "obb_at_f": 2299,
+    "obb_parts": "fingersL2/head",
+    "touching_3d": [],
+    "penetration": null
    }
   },
   "S19c": {
    "BRODY": {
-    "screen_gap_min_px": -120.1,
-    "at_f": 2379,
+    "screen_gap_min_px": -42.4,
+    "at_f": 2449,
     "parts": "torso/armR",
     "frames_under_20px": [
-     2353,
+     2434,
      2452,
-     100
+     19
     ],
     "hand_gap_min_px": 33.2,
     "hand_pair": "fingersL2/head",
     "hand_at_f": 2449,
-    "obb_sep_min_units": -0.587,
-    "obb_at_f": 2444,
-    "obb_parts": "blazer/armR",
-    "touching_3d": [
-     2353,
-     2452,
-     100
-    ],
-    "penetration": {
-     "depth": 0.3522,
-     "verts": 304,
-     "at_f": 2361,
-     "g": "blazer",
-     "b": "armR",
-     "how": "box"
-    }
+    "obb_sep_min_units": 0.161,
+    "obb_at_f": 2449,
+    "obb_parts": "fingersL2/head",
+    "touching_3d": [],
+    "penetration": null
    }
   }
+ },
+ "contact3d_all_shots": {
+  "segments": 33,
+  "touching": {}
  },
  "s11_skull_head_exact": {
   "frames": "f908-f930, every render call",
@@ -637,7 +600,7 @@
     ]
    }
   },
-  "note": "f601-f1903 (Milo's door) and f1934-f2600 (Brody's door): every monster mesh keeps the same world matrix (rounded to 1e-5) on every frame and sub-frame of every clip it is in. Visibility switches only: the peephole lid (the S10b blink f1286-f1291; the S12 blink f1038 is S12's own 2D POV lid), a peephole mesh hidden from S05d on (the dusk look), the S11 cuff band (hidden before local f49, behind Brody mid-hop)."
+  "note": "f601-f1903 (Milo's door) and f1934-f2600 (Brody's door): every monster mesh keeps the same world matrix (rounded to 1e-5) on every frame and sub-frame of every clip it is in. Visibility switches only: the peephole lid (the S10b blink f1286-f1291; the S12 blink f1038 is S12's own 2D POV lid), a peephole mesh hidden from S05d on (the dusk look), the S11 cuff band (hidden before local f49, behind Brody mid-hop). Re-run after step 6 item 1 (Brody-only change): 0 meshes moved; the same visibility switches."
  },
  "feet": {
   "soles_w_units": {
@@ -660,368 +623,1140 @@
   "note": "w along the door normal into the living room. The root sits on the threshold centre; the toes reach 0.249 / 0.242 past the wall face, 0.04 behind the casing front (0.29); the feet never move"
  },
  "s19_contact": {
+  "status": "FIXED in step 6 item 1 (the creator's decision: 'tuck his elbow in'): Brody's right arm tucked in against his chest (tools/storyboard/scenes/ep03/S19.js TUCK_R); Brody only; the monster, light, camera and lenses unchanged.",
   "screen_px_of_brody_armR_vertices_inside_its_blazer": {
    "2131": {
     "seg": "S19a",
     "lf": 83,
-    "inside_n": 304,
-    "inside_bbox": [
-     539,
-     688,
-     595,
-     707
-    ],
+    "inside_n": 0,
+    "inside_bbox": null,
     "armR_bbox": [
-     528,
-     685,
-     897,
-     901
+     660,
+     687,
+     922,
+     985
     ]
    },
    "2310": {
     "seg": "S19b",
     "lf": 146,
-    "inside_n": 304,
-    "inside_bbox": [
-     -478,
-     1557,
-     -307,
-     1617
-    ],
+    "inside_n": 0,
+    "inside_bbox": null,
     "armR_bbox": [
-     -511,
-     1551,
-     606,
-     2214
+     -97,
+     1552,
+     680,
+     2456
     ]
    },
    "2444": {
     "seg": "S19c",
     "lf": 91,
-    "inside_n": 644,
-    "inside_bbox": [
-     538,
-     677,
-     604,
-     836
-    ],
+    "inside_n": 0,
+    "inside_bbox": null,
     "armR_bbox": [
-     538,
-     673,
-     824,
-     886
+     613,
+     675,
+     864,
+     970
     ]
    },
    "2452": {
     "seg": "S19c",
     "lf": 99,
-    "inside_n": 602,
-    "inside_bbox": [
-     541,
-     674,
-     603,
-     835
-    ],
+    "inside_n": 0,
+    "inside_bbox": null,
     "armR_bbox": [
-     541,
-     669,
-     819,
-     883
+     606,
+     672,
+     864,
+     968
     ]
    }
   },
-  "brody_move_to_clear_3d_by_0p05": {
-   "S19a@30": {
-    "now": -0.504,
-    "brodyPos": [
-     5.6,
-     0,
-     8.62
+  "brody_part_clearance_3d_units": {
+   "S19a": {
+    "torso": [
+     0.375,
+     "blazer",
+     2163
     ],
-    "dirs": [
-     [
-      0,
-      null
-     ],
-     [
-      30,
-      1.08
-     ],
-     [
-      60,
-      0.66
-     ],
-     [
-      90,
-      0.56
-     ],
-     [
-      120,
-      0.64
-     ],
-     [
-      150,
-      1.08
-     ],
-     [
-      180,
-      null
-     ],
-     [
-      210,
-      null
-     ],
-     [
-      240,
-      null
-     ],
-     [
-      270,
-      null
-     ],
-     [
-      300,
-      null
-     ],
-     [
-      330,
-      null
-     ]
+    "head": [
+     0.269,
+     "fingersL2",
+     2131
+    ],
+    "armR": [
+     0.341,
+     "blazer",
+     2087
+    ],
+    "armL": [
+     1.461,
+     "armL",
+     2087
+    ],
+    "legR": [
+     0.51,
+     "legL",
+     2048
+    ],
+    "legL": [
+     1.538,
+     "torso",
+     2163
     ]
    },
-   "S19a@83": {
-    "now": -0.505,
-    "brodyPos": [
-     5.6,
-     0,
-     8.62
+   "S19b": {
+    "torso": [
+     0.375,
+     "blazer",
+     2317
     ],
-    "dirs": [
-     [
-      0,
-      null
-     ],
-     [
-      30,
-      1.08
-     ],
-     [
-      60,
-      0.66
-     ],
-     [
-      90,
-      0.56
-     ],
-     [
-      120,
-      0.64
-     ],
-     [
-      150,
-      1.08
-     ],
-     [
-      180,
-      null
-     ],
-     [
-      210,
-      null
-     ],
-     [
-      240,
-      null
-     ],
-     [
-      270,
-      null
-     ],
-     [
-      300,
-      null
-     ],
-     [
-      330,
-      null
-     ]
+    "head": [
+     0.269,
+     "fingersL2",
+     2299
+    ],
+    "armR": [
+     0.341,
+     "blazer",
+     2170
+    ],
+    "armL": [
+     1.461,
+     "armL",
+     2170
+    ],
+    "legR": [
+     0.51,
+     "legL",
+     2164
+    ],
+    "legL": [
+     1.538,
+     "torso",
+     2317
     ]
    },
-   "S19b@146": {
-    "now": -0.504,
-    "brodyPos": [
-     5.6,
-     0,
-     8.62
+   "S19c": {
+    "torso": [
+     0.366,
+     "blazer",
+     2449
     ],
-    "dirs": [
-     [
-      0,
-      null
-     ],
-     [
-      30,
-      1.08
-     ],
-     [
-      60,
-      0.66
-     ],
-     [
-      90,
-      0.56
-     ],
-     [
-      120,
-      0.64
-     ],
-     [
-      150,
-      1.08
-     ],
-     [
-      180,
-      null
-     ],
-     [
-      210,
-      null
-     ],
-     [
-      240,
-      null
-     ],
-     [
-      270,
-      null
-     ],
-     [
-      300,
-      null
-     ],
-     [
-      330,
-      null
-     ]
-    ]
-   },
-   "S19c@26": {
-    "now": -0.505,
-    "brodyPos": [
-     5.6,
-     0,
-     8.62
+    "head": [
+     0.161,
+     "fingersL2",
+     2449
     ],
-    "dirs": [
-     [
-      0,
-      null
-     ],
-     [
-      30,
-      1.08
-     ],
-     [
-      60,
-      0.66
-     ],
-     [
-      90,
-      0.56
-     ],
-     [
-      120,
-      0.64
-     ],
-     [
-      150,
-      1.08
-     ],
-     [
-      180,
-      null
-     ],
-     [
-      210,
-      null
-     ],
-     [
-      240,
-      null
-     ],
-     [
-      270,
-      null
-     ],
-     [
-      300,
-      null
-     ],
-     [
-      330,
-      null
-     ]
-    ]
-   },
-   "S19c@99": {
-    "now": -0.568,
-    "brodyPos": [
-     5.6,
-     0,
-     8.62
+    "armR": [
+     0.326,
+     "blazer",
+     2449
     ],
-    "dirs": [
-     [
-      0,
-      null
-     ],
-     [
-      30,
-      1.12
-     ],
-     [
-      60,
-      0.66
-     ],
-     [
-      90,
-      0.64
-     ],
-     [
-      120,
-      0.74
-     ],
-     [
-      150,
-      1.2
-     ],
-     [
-      180,
-      null
-     ],
-     [
-      210,
-      null
-     ],
-     [
-      240,
-      null
-     ],
-     [
-      270,
-      null
-     ],
-     [
-      300,
-      null
-     ],
-     [
-      330,
-      null
-     ]
+    "armL": [
+     1.166,
+     "armL",
+     2452
+    ],
+    "legR": [
+     0.51,
+     "legL",
+     2353
+    ],
+    "legL": [
+     1.538,
+     "torso",
+     2452
     ]
    }
   },
-  "note": "move = the distance Brody must move along a horizontal direction (deg: 0 = +x, 90 = +z) for every monster/Brody OBB pair to separate by >= 0.05; null = not within 1.5 units. S19b's contact is off frame (x < 0)."
+  "brody_part_clearance_note": "per Brody part: [smallest OBB separation to any monster mesh over every frame and sub-frame, that monster mesh, at frame]",
+  "s19c_turn_silhouette_px": {
+   "0": {
+    "f": 2353,
+    "min_px": 23.8,
+    "torso_armR": 23.8,
+    "torso_torso": 28.6
+   },
+   "1": {
+    "f": 2354,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "2": {
+    "f": 2355,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "3": {
+    "f": 2356,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "4": {
+    "f": 2357,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "5": {
+    "f": 2358,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "6": {
+    "f": 2359,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "7": {
+    "f": 2360,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "8": {
+    "f": 2361,
+    "min_px": 24.2,
+    "torso_armR": 24.2,
+    "torso_torso": 28.6
+   },
+   "9": {
+    "f": 2362,
+    "min_px": 24.2,
+    "torso_armR": 24.2,
+    "torso_torso": 28.6
+   },
+   "10": {
+    "f": 2363,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "11": {
+    "f": 2364,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "12": {
+    "f": 2365,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "13": {
+    "f": 2366,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "14": {
+    "f": 2367,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "15": {
+    "f": 2368,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "16": {
+    "f": 2369,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "17": {
+    "f": 2370,
+    "min_px": 23.8,
+    "torso_armR": 23.8,
+    "torso_torso": 28.6
+   },
+   "18": {
+    "f": 2371,
+    "min_px": 23.7,
+    "torso_armR": 23.7,
+    "torso_torso": 28.6
+   },
+   "19": {
+    "f": 2372,
+    "min_px": 23.7,
+    "torso_armR": 23.7,
+    "torso_torso": 28.6
+   },
+   "20": {
+    "f": 2373,
+    "min_px": 23.6,
+    "torso_armR": 23.6,
+    "torso_torso": 28.6
+   },
+   "21": {
+    "f": 2374,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 28.6
+   },
+   "22": {
+    "f": 2375,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "23": {
+    "f": 2376,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "24": {
+    "f": 2377,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "25": {
+    "f": 2378,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "26": {
+    "f": 2379,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "27": {
+    "f": 2380,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "28": {
+    "f": 2381,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "29": {
+    "f": 2382,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "30": {
+    "f": 2383,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "31": {
+    "f": 2384,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "32": {
+    "f": 2385,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "33": {
+    "f": 2386,
+    "min_px": 23.2,
+    "torso_armR": 23.2,
+    "torso_torso": 28.6
+   },
+   "34": {
+    "f": 2387,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "35": {
+    "f": 2388,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "36": {
+    "f": 2389,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "37": {
+    "f": 2390,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "38": {
+    "f": 2391,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 28.6
+   },
+   "39": {
+    "f": 2392,
+    "min_px": 23.6,
+    "torso_armR": 23.6,
+    "torso_torso": 28.6
+   },
+   "40": {
+    "f": 2393,
+    "min_px": 23.7,
+    "torso_armR": 23.7,
+    "torso_torso": 28.6
+   },
+   "41": {
+    "f": 2394,
+    "min_px": 23.7,
+    "torso_armR": 23.7,
+    "torso_torso": 28.6
+   },
+   "42": {
+    "f": 2395,
+    "min_px": 23.8,
+    "torso_armR": 23.8,
+    "torso_torso": 28.6
+   },
+   "43": {
+    "f": 2396,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "44": {
+    "f": 2397,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "45": {
+    "f": 2398,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "46": {
+    "f": 2399,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "47": {
+    "f": 2400,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "48": {
+    "f": 2401,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "49": {
+    "f": 2402,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "50": {
+    "f": 2403,
+    "min_px": 24.2,
+    "torso_armR": 24.2,
+    "torso_torso": 28.6
+   },
+   "51": {
+    "f": 2404,
+    "min_px": 24.2,
+    "torso_armR": 24.2,
+    "torso_torso": 28.6
+   },
+   "52": {
+    "f": 2405,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "53": {
+    "f": 2406,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "54": {
+    "f": 2407,
+    "min_px": 24.1,
+    "torso_armR": 24.1,
+    "torso_torso": 28.6
+   },
+   "55": {
+    "f": 2408,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "56": {
+    "f": 2409,
+    "min_px": 24.0,
+    "torso_armR": 24,
+    "torso_torso": 28.6
+   },
+   "57": {
+    "f": 2410,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "58": {
+    "f": 2411,
+    "min_px": 23.9,
+    "torso_armR": 23.9,
+    "torso_torso": 28.6
+   },
+   "59": {
+    "f": 2412,
+    "min_px": 23.8,
+    "torso_armR": 23.8,
+    "torso_torso": 28.6
+   },
+   "60": {
+    "f": 2413,
+    "min_px": 23.7,
+    "torso_armR": 23.7,
+    "torso_torso": 28.6
+   },
+   "61": {
+    "f": 2414,
+    "min_px": 23.7,
+    "torso_armR": 23.7,
+    "torso_torso": 28.6
+   },
+   "62": {
+    "f": 2415,
+    "min_px": 23.6,
+    "torso_armR": 23.6,
+    "torso_torso": 28.6
+   },
+   "63": {
+    "f": 2416,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 28.6
+   },
+   "64": {
+    "f": 2417,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "65": {
+    "f": 2418,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "66": {
+    "f": 2419,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "67": {
+    "f": 2420,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "68": {
+    "f": 2421,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "69": {
+    "f": 2422,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "70": {
+    "f": 2423,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "71": {
+    "f": 2424,
+    "min_px": 23.3,
+    "torso_armR": 23.3,
+    "torso_torso": 28.6
+   },
+   "72": {
+    "f": 2425,
+    "min_px": 23.4,
+    "torso_armR": 23.4,
+    "torso_torso": 28.6
+   },
+   "73": {
+    "f": 2426,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 28.6
+   },
+   "74": {
+    "f": 2427,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 28.6
+   },
+   "75": {
+    "f": 2428,
+    "min_px": 23.6,
+    "torso_armR": 23.6,
+    "torso_torso": 28.6
+   },
+   "76": {
+    "f": 2429,
+    "min_px": 23.6,
+    "torso_armR": 23.6,
+    "torso_torso": 28.6
+   },
+   "77": {
+    "f": 2430,
+    "min_px": 23.6,
+    "torso_armR": 23.6,
+    "torso_torso": 28.4
+   },
+   "78": {
+    "f": 2431,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 28
+   },
+   "79": {
+    "f": 2432,
+    "min_px": 23.5,
+    "torso_armR": 23.5,
+    "torso_torso": 27.1
+   },
+   "80": {
+    "f": 2433,
+    "min_px": 20.8,
+    "torso_armR": 20.8,
+    "torso_torso": 25.8
+   },
+   "81": {
+    "f": 2434,
+    "min_px": 13.5,
+    "torso_armR": 13.5,
+    "torso_torso": 24.2
+   },
+   "82": {
+    "f": 2435,
+    "min_px": 6.0,
+    "torso_armR": 6,
+    "torso_torso": 22.8
+   },
+   "83": {
+    "f": 2436,
+    "min_px": -1.1,
+    "torso_armR": -1.1,
+    "torso_torso": 21.7
+   },
+   "84": {
+    "f": 2437,
+    "min_px": -6.4,
+    "torso_armR": -6.4,
+    "torso_torso": 21
+   },
+   "85": {
+    "f": 2438,
+    "min_px": -10.9,
+    "torso_armR": -10.9,
+    "torso_torso": 20.4
+   },
+   "86": {
+    "f": 2439,
+    "min_px": -15.4,
+    "torso_armR": -15.4,
+    "torso_torso": 19.9
+   },
+   "87": {
+    "f": 2440,
+    "min_px": -19.8,
+    "torso_armR": -19.8,
+    "torso_torso": 19.4
+   },
+   "88": {
+    "f": 2441,
+    "min_px": -24.0,
+    "torso_armR": -24,
+    "torso_torso": 19
+   },
+   "89": {
+    "f": 2442,
+    "min_px": -27.9,
+    "torso_armR": -27.9,
+    "torso_torso": 18.7
+   },
+   "90": {
+    "f": 2443,
+    "min_px": -31.5,
+    "torso_armR": -31.5,
+    "torso_torso": 18.4
+   },
+   "91": {
+    "f": 2444,
+    "min_px": -34.7,
+    "torso_armR": -34.7,
+    "torso_torso": 18.2
+   },
+   "92": {
+    "f": 2445,
+    "min_px": -37.4,
+    "torso_armR": -37.4,
+    "torso_torso": 17.9
+   },
+   "93": {
+    "f": 2446,
+    "min_px": -39.6,
+    "torso_armR": -39.6,
+    "torso_torso": 17.7
+   },
+   "94": {
+    "f": 2447,
+    "min_px": -41.2,
+    "torso_armR": -41.2,
+    "torso_torso": 17.5
+   },
+   "95": {
+    "f": 2448,
+    "min_px": -42.2,
+    "torso_armR": -42.2,
+    "torso_torso": 17.5
+   },
+   "96": {
+    "f": 2449,
+    "min_px": -42.4,
+    "torso_armR": -42.4,
+    "torso_torso": 17.4
+   },
+   "97": {
+    "f": 2450,
+    "min_px": -42.4,
+    "torso_armR": -42.4,
+    "torso_torso": 17.4
+   },
+   "98": {
+    "f": 2451,
+    "min_px": -42.4,
+    "torso_armR": -42.4,
+    "torso_torso": 17.4
+   },
+   "99": {
+    "f": 2452,
+    "min_px": -42.4,
+    "torso_armR": -42.4,
+    "torso_torso": 17.4
+   }
+  },
+  "s19c_turn_note": "S19c's turn (B18 'behind' to the freeze): side by side >= 23.2 px on local f0-79 and 20.8 on f80 (f2433); his tucked arm then crosses in front of the lower edge of its blazer: 13.5 / 6.0 px on f2434-f2435, overlapping from f2436 (-1.1) to -42.4 px at f2449-f2452 and the freeze; Brody is in front in depth there (3D: his arm 0.326 clear of its blazer). torso/torso (17.4 px at f2449) is unchanged from step 5.",
+  "before_step6_item1": {
+   "screen_px_of_brody_armR_vertices_inside_its_blazer": {
+    "2131": {
+     "seg": "S19a",
+     "lf": 83,
+     "inside_n": 304,
+     "inside_bbox": [
+      539,
+      688,
+      595,
+      707
+     ],
+     "armR_bbox": [
+      528,
+      685,
+      897,
+      901
+     ]
+    },
+    "2310": {
+     "seg": "S19b",
+     "lf": 146,
+     "inside_n": 304,
+     "inside_bbox": [
+      -478,
+      1557,
+      -307,
+      1617
+     ],
+     "armR_bbox": [
+      -511,
+      1551,
+      606,
+      2214
+     ]
+    },
+    "2444": {
+     "seg": "S19c",
+     "lf": 91,
+     "inside_n": 644,
+     "inside_bbox": [
+      538,
+      677,
+      604,
+      836
+     ],
+     "armR_bbox": [
+      538,
+      673,
+      824,
+      886
+     ]
+    },
+    "2452": {
+     "seg": "S19c",
+     "lf": 99,
+     "inside_n": 602,
+     "inside_bbox": [
+      541,
+      674,
+      603,
+      835
+     ],
+     "armR_bbox": [
+      541,
+      669,
+      819,
+      883
+     ]
+    }
+   },
+   "brody_move_to_clear_3d_by_0p05": {
+    "S19a@30": {
+     "now": -0.504,
+     "brodyPos": [
+      5.6,
+      0,
+      8.62
+     ],
+     "dirs": [
+      [
+       0,
+       null
+      ],
+      [
+       30,
+       1.08
+      ],
+      [
+       60,
+       0.66
+      ],
+      [
+       90,
+       0.56
+      ],
+      [
+       120,
+       0.64
+      ],
+      [
+       150,
+       1.08
+      ],
+      [
+       180,
+       null
+      ],
+      [
+       210,
+       null
+      ],
+      [
+       240,
+       null
+      ],
+      [
+       270,
+       null
+      ],
+      [
+       300,
+       null
+      ],
+      [
+       330,
+       null
+      ]
+     ]
+    },
+    "S19a@83": {
+     "now": -0.505,
+     "brodyPos": [
+      5.6,
+      0,
+      8.62
+     ],
+     "dirs": [
+      [
+       0,
+       null
+      ],
+      [
+       30,
+       1.08
+      ],
+      [
+       60,
+       0.66
+      ],
+      [
+       90,
+       0.56
+      ],
+      [
+       120,
+       0.64
+      ],
+      [
+       150,
+       1.08
+      ],
+      [
+       180,
+       null
+      ],
+      [
+       210,
+       null
+      ],
+      [
+       240,
+       null
+      ],
+      [
+       270,
+       null
+      ],
+      [
+       300,
+       null
+      ],
+      [
+       330,
+       null
+      ]
+     ]
+    },
+    "S19b@146": {
+     "now": -0.504,
+     "brodyPos": [
+      5.6,
+      0,
+      8.62
+     ],
+     "dirs": [
+      [
+       0,
+       null
+      ],
+      [
+       30,
+       1.08
+      ],
+      [
+       60,
+       0.66
+      ],
+      [
+       90,
+       0.56
+      ],
+      [
+       120,
+       0.64
+      ],
+      [
+       150,
+       1.08
+      ],
+      [
+       180,
+       null
+      ],
+      [
+       210,
+       null
+      ],
+      [
+       240,
+       null
+      ],
+      [
+       270,
+       null
+      ],
+      [
+       300,
+       null
+      ],
+      [
+       330,
+       null
+      ]
+     ]
+    },
+    "S19c@26": {
+     "now": -0.505,
+     "brodyPos": [
+      5.6,
+      0,
+      8.62
+     ],
+     "dirs": [
+      [
+       0,
+       null
+      ],
+      [
+       30,
+       1.08
+      ],
+      [
+       60,
+       0.66
+      ],
+      [
+       90,
+       0.56
+      ],
+      [
+       120,
+       0.64
+      ],
+      [
+       150,
+       1.08
+      ],
+      [
+       180,
+       null
+      ],
+      [
+       210,
+       null
+      ],
+      [
+       240,
+       null
+      ],
+      [
+       270,
+       null
+      ],
+      [
+       300,
+       null
+      ],
+      [
+       330,
+       null
+      ]
+     ]
+    },
+    "S19c@99": {
+     "now": -0.568,
+     "brodyPos": [
+      5.6,
+      0,
+      8.62
+     ],
+     "dirs": [
+      [
+       0,
+       null
+      ],
+      [
+       30,
+       1.12
+      ],
+      [
+       60,
+       0.66
+      ],
+      [
+       90,
+       0.64
+      ],
+      [
+       120,
+       0.74
+      ],
+      [
+       150,
+       1.2
+      ],
+      [
+       180,
+       null
+      ],
+      [
+       210,
+       null
+      ],
+      [
+       240,
+       null
+      ],
+      [
+       270,
+       null
+      ],
+      [
+       300,
+       null
+      ],
+      [
+       330,
+       null
+      ]
+     ]
+    }
+   },
+   "penetration": {
+    "depth": 0.3522,
+    "verts": 304,
+    "at_f": 2109,
+    "g": "blazer",
+    "b": "armR",
+    "how": "box"
+   },
+   "screen_gap_min_px": {
+    "S19a": -122.5,
+    "S19b": -389.1,
+    "S19c": -120.1
+   },
+   "obb_sep_min_units": {
+    "S19a": -0.505,
+    "S19b": -0.505,
+    "S19c": -0.587
+   }
+  }
  }
 }

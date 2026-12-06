@@ -21,22 +21,29 @@ WHAT THE PICTURE IS
   narrower lens would cut one of them. The shift is applied by the wrapper scene tools/storyboard/scenes/thumb/
   part3-freeze.js, which imports S19.js unchanged and only calls setViewOffset on its camera. No lights added, nothing
   in the scene changed (with no thumbShift the wrapper gives S19-end.png bit for bit, md5
-  6a962d05d44852dbabaabc23c17ecb18). Exact command (about 5 s; re-running it gives a bit-identical PNG, md5
-  09f38bfc93c0260c5f8e15ea122df77d):
+  ddbe3de2fa80c206c3f25e23dc667d47). Exact command (about 6 s; re-running it gives a bit-identical PNG, md5
+  c4637d1cd648ac1c8d56025e426b3681):
 
     cd <repo>/tools/storyboard && node render.js <DIR> \\
       'scenes/thumb/part3-freeze.js:1080x1920@{"tag":"end","report":true,"thumbShift":-0.28}'
     -> <DIR>/part3-freeze-end.png, copied here as source-s19-freeze-plate.png
 
-  Rendered from the working-tree files S19.js (git blob 451417a2), lib/ep03-guest-pose.js 305ca2a4, lib/ep03-set.js
-  611e825c and lib/ep03-anim-g6.js 5933e060, and rendered again from g6 3b325a91 (the final pass's later edit) with a
-  bit-identical result. If any of them changes the freeze frame (the S19c light, say), re-run the command, copy the
-  plate and run this script again so the cover stays the video's picture.
+  Step 6 item 1 (the creator's decision "tuck his elbow in"): re-rendered from S19.js git blob cd0b66e4, which tucks
+  Brody's right arm in against his chest (TUCK_R; Brody only: the monster, its lit fingertip, the light, camera and
+  lens are unchanged), with lib/ep03-guest-pose.js 305ca2a4, lib/ep03-set.js 611e825c and lib/ep03-anim-g6.js
+  e82426d3. On the step-5 plate (md5 09f38bfc93c0260c5f8e15ea122df77d, S19.js 451417a2) his yellow elbow sank into its
+  dark torso; on this one his tucked arm is in front of its blazer's lower edge, 0.326 units clear of it in 3D
+  (src/qa_probes, every frame of S19c), and his hands still cover his mouth. If any of these files changes the freeze
+  frame (the S19c light, say), re-run the command, copy the plate and run this script again so the cover stays the
+  video's picture.
 
   The scene's report for that view (its y + 538 for the shift) gives: its peephole (165, 1056), its head (146, 1017),
   fingertips (962, 893), (929, 944) and (867, 994), Brody's head (849, 1203), beanie top (854, 1030), face (758, 1209),
   the edge of his shadow a hair under its fingertips at (879, 1014) (about 20 px gap: the video's freeze). The brass
-  flange's measured outer radius is about 44 px; his face strip, measured on the plate, is y 1178-1222.
+  flange's measured outer radius is about 44 px; his face strip, measured on the plate, is y 1178-1222 (his beanie
+  cuff to his hands; since step 6 item 1 the tucked right hand's top edge runs from y 1216 at the face's left edge to
+  about 1230 under his mouth, so the strip's lower-left corner holds the top of that hand, kept at the face gain as the
+  step-5 plate's orange cuff was there).
 
 WHY THIS ONE (Part I: 4 concepts from real moments, scored 1-5 on five criteria; candidates-sheet.jpg)
   FREEZE (B19, the settled freeze: this one), FACE (B09: its peephole face close in daylight, S10 with the aim raised
@@ -59,7 +66,7 @@ WHAT THIS SCRIPT DOES
   Grades the plate with VIDEO_RULES Part I's grade:
     1. highlight roll-off, soft knee 0.48 luma, slope 0.45 (on everything but Brody: see below);
     2. the brightest large surfaces about a stop down: Brody's beam-lit forearms across his mouth (lum up to 0.98, the
-       biggest pale block at feed size) by 45%, his yellow shirt by 12% more and his beanie (its cuff ribs catch the
+       biggest pale block at feed size) by 45% (ramping in from y 1212, the tucked right hand's top edge), his yellow shirt by 12% more and his beanie (its cuff ribs catch the
        beam) by 22%, so the brass eye is the hottest spot outside his face. On Brody this is done with smooth gain
        fields only (body_gain, times the same vignette and top/bottom fields as the rest of the picture, blended in by
        a flat-topped smooth window over his body): the roll-off and the curve flattened his beam-lit plastic into
@@ -214,7 +221,7 @@ def body_gain(xx, yy):
     FACE_GAIN on his face strip (y 1178-1222), the forearms over his mouth (the brightest large surface, lum up to
     0.98) and the shirt about a stop down, the beanie (its cuff ribs catch the beam) about 0.35 stop down"""
     xwin = smoothstep(560, 640, xx)
-    arms = 0.45 * smoothstep(1222, 1250, yy) * xwin
+    arms = 0.45 * smoothstep(1212, 1240, yy) * xwin   # the hands' top edge: y 1216 (left) to 1232 since step 6 item 1 (was 1222)
     shirt = 0.12 * smoothstep(1398, 1478, yy)
     beanie = 0.22 * (1 - smoothstep(1150, 1177, yy))
     return FACE_GAIN * (1 - arms) * (1 - shirt) * (1 - beanie)

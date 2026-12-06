@@ -8,7 +8,8 @@
 // in headless Chromium exactly as render_timeline.py does (params { segment, seg, dur, fps }), steps it frame by frame
 // with the module's own update(t) (a tiny 108x192 render, so the state is the module's own), and projects world points
 // with the module's own camera (src/track_page.js): the boys' heads, printed faces, arms and bodies; the monster's head,
-// brass peephole, hands (whole, and one box per mesh: the palm, each finger segment) and fingertips; the old flashlight's
+// brass peephole, hands (whole, and one box per mesh: the palm, each finger segment), forearms (one box per mesh: the
+// bare forearm, the elbow cap; step 6 item 14) and fingertips; the old flashlight's
 // open tail (S16); on S19c's last frame (the freeze frame) the edge of Brody's head shadow nearest
 // its fingers. src/edit.py --tracks turns these rows into edit/tracks.json. Frames are the segment's local frames.
 const http = require('http');

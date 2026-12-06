@@ -120,8 +120,33 @@ LABEL_Y = 200
 LABEL_SEG = {'S05d': (920, 'right', 36), 'S05c': (920, 'right', 36),  # (x, align, size): in the two dusk strip shots
              #   its brass peephole (its face) sits top left at x 158-303, y 74-218, under the label's left end: the
              #   label moves right (right edge on the safe zone's) at 36 px, 26 px clear of it
-             'S04': (84, 'left', 34)}  # S04: its head (x 669-994, y 67-434) fills the top right; the centred label ran
-#   'PART 3' across it: left-aligned at 34 px the ink ends ~28 px short of the head
+             'S04': (84, 'left', 34),  # S04: its head (x 669-994, y 67-434) fills the top right; the centred label ran
+             #   'PART 3' across it: left-aligned at 34 px the ink ends ~28 px short of the head
+             # STEP 6, ITEM 14 (the creator: 'Move them clear'): (x, align, size, y) in the shots where the label sat on
+             # its hand parts (fingers, palm, forearm; edit/tracks.json hand_parts, every frame of the shot): one steady
+             # spot per shot, >= HUD_HAND_MARGIN px off every hand part, inside the safe zone, above the caption band
+             # (ink bottom <= HUD_BAND_BOTTOM), clear of every head and face; measured on every frame, see
+             # src/check_picture.py check_hud_clear_hand_parts
+             'S05a': (W / 2, 'center', 38, 1035),  # S05a: the creep covers the whole top of frame down to y ~1004 over
+             #   the shot (the arm comes in from the top): the HUD block drops under it, the label first (ink y 1016-1054,
+             #   12 px under its lowest hand part), the clock and the tally in a row under it (y 1064-1120), 35 px over
+             #   the caption ('IT TAKES', ink top 1155)
+             'S09b': (W / 2, 'center', 38, 923),  # S09b (the punch; its forearm, newly tracked, crosses the whole top
+             #   two thirds down to y ~880 on the left): the same block under it (label ink y 904-942, clock / tally row
+             #   y 962-1018), far over the captions (ink top >= 1150)
+             'S15': (84, 'left', 36, LABEL_Y),  # S15: its fingers fill the top right (x >= 719, y 84-484): the label
+             #   moves left (ink x 84-675, 44 px clear) at 36 px, over the dark top left; its brass peephole (its face,
+             #   y 253-365) stays 35 px under the ink
+             'S05d': (84, 'left', 32, 953), 'S05c': (84, 'left', 32, 953),  # S05d / S05c (the dusk strip; the same
+             #   set-up): its fingers lie across the whole frame from the top right down to y ~1070 (x >= 632 there); the
+             #   only space wide enough for the label is under the fingertips, left (x 84-610, y 936-970), at 32 px (at 34
+             #   px it does not fit: 559 px wide in a 540 px gap); the clock stays in its corner (41 px clear of them)
+             }
+LABEL_OFF_SEG = {'S05b', 'S07', 'S13'}  # STEP 6, ITEM 14: the shots with no clear spot for the label (it is off there,
+#   for that shot alone): S05b (its fingers sweep the top 860 px and Brody's head box the left half under them; the
+#   widest gap is 480 px, the label needs >= 526 at 32 px), S07 (the sprint: its arm and hand sweep the whole safe zone
+#   but a 140 px strip at the right edge), S13 (its lit head fills the top middle, its fingers the top right, Brody's
+#   head the right half and its hanging hand the left: no gap wider than 280 px clear of hands and heads)
 CLOCK_XY = (84, 300)
 CLOCK_XY_SEG = {
     'S01': (670, 370),  # S01 is Part 2's last shot continued (its S12 composition): the corner spot sits on the side of
@@ -131,6 +156,11 @@ CLOCK_XY_SEG = {
     #                    frame (the clock spins from this cut): 10 px up keeps it clear
     'S15': (84, 414),  # S15: its brass peephole (its face) sits at x 194-296, y 253-365, behind the corner spot: the
     #                    clock drops under it (19 px clear) for the shot
+    # STEP 6, ITEM 14 (the creator: 'Move them clear'): where the clock sat on its hand parts
+    'S05a': (84, 1092),  # S05a: under the label, in the row with the tally (ink y 1064-1120): the creep covers the top
+    'S05b': (84, 560),  # S05b: its fingers sweep the top: the clock drops under them on the left (ink y 532-588, 16 px
+    #                     under its lowest hand part there), over Brody's head box (top y 720)
+    'S09b': (84, 990),  # S09b: under the label, in the row with the tally (ink y 962-1018)
     'S19b': (84, 940),  # APPROVED ROUGH-CUT CHANGE 1 (the creator: 'approved with your recommendations'): the S19b close
     #   fills the corner spot with its fingers (its hand parts run from the top-left corner down to y ~850): the clock
     #   moves off them onto the dark door, frame left: its ink x 84-326, y 912-968, under every hand part in that
@@ -138,9 +168,27 @@ CLOCK_XY_SEG = {
     #   through the whole 3D push; src/check_picture.py tests every frame
 }
 TALLY_XY = (920, 284)
-TALLY_XY_SEG = {'S04': (600, 380)}  # S04: its head (x 669-994, y 67-434; its brass peephole, its face, x 688-726,
-#   y 262-340) fills the corner spot: the tally drops under the clock for the shot (right edge x 600: ~69 px left of
-#   its head, ~30 px under the clock, far above Brody's head at y 706)
+TALLY_XY_SEG = {'S04': (600, 380),  # S04: its head (x 669-994, y 67-434; its brass peephole, its face, x 688-726,
+                #   y 262-340) fills the corner spot: the tally drops under the clock for the shot (right edge x 600: ~69
+                #   px left of its head, ~30 px under the clock, far above Brody's head at y 706)
+                # STEP 6, ITEM 14 (the creator: 'Move them clear'): (right edge x, centre y) where the tally sat on its
+                # hand parts; one steady spot per shot (src/check_picture.py check_hud_clear_hand_parts)
+                'S05a': (920, 1092),  # S05a: right, in the clock's row under the label (ink y 1073-1111)
+                'S05b': (920, 883),  # S05b: under its fingers on the right, beside Brody's head (ink y 864-902)
+                'S09b': (920, 990),  # S09b: right, in the clock's row under the label (ink y 971-1009)
+                'S13': (531, 461),  # S13: the only clear spot wide enough: left middle, under its head box (bottom y
+                #   ~425; its pop on the stamp's landing too), over its hanging hand (top y 580) and left of Brody's head
+                #   box (x >= 541); right-aligned at x 531 so the 1.3x pop (x 86-531) stays inside the safe zone. The
+                #   stamp flies there (stamp_path)
+                'S15': (920, 428),  # S15: under its fingers (their lowest bottom on the right: y ~395), level with
+                #   the clock (y 386-442): ink y 409-447
+                'S05d': (432, 1005), 'S05c': (432, 1005),  # S05d / S05c: under the label, left (ink x 84-432, y 986-1024)
+                }
+TALLY_OFF_SEG = {'S07'}  # STEP 6, ITEM 14: no clear spot for the tally in S07 (the sprint; see LABEL_OFF_SEG)
+CLOCK_OFF_SEG = {'S07'}  # STEP 6, ITEM 14: nor for the clock in S07 (1.6 s): its arm and hand sweep the whole safe zone
+#   but a 140 px strip at the right edge over the shot (the clock needs 250); off for that shot alone, back on the cut
+HUD_BAND_BOTTOM = 1125  # px: item 14's moved HUD keeps its ink bottom at or above this: 30 px over the caption band
+#   (the CAP_Y 1210 captions' ink top, y 1155)
 LABEL_TALLY_OFF_SEGS = {'S19a', 'S19b', 'S20', 'S19c'}  # APPROVED ROUGH-CUT CHANGE 1 (the creator: 'approved with your
 #   recommendations'): the top label and the tally go off on the scare-peak cut (S19a's first frame, f2048; data.OVERLAYS),
 #   so nothing sits on its fingers in S19 (its left hand comes in under the HUD row there); before, they stayed to the
@@ -150,10 +198,12 @@ STAMP_REST = (640, 1100)  # centre at rest in S13: on the floor right of its low
 #   slam grows up from the resting bottom edge, so its first frame reaches y ~926, >= 10 px under Brody's head box
 #   (bottom y ~905 on f1089 through the stamp shake); at rest it is y ~1029-1171 (src/check_picture.py tests every frame)
 STAMP_SCALE, STAMP_HOLD, STAMP_FLY = 0.66, 0.5, 0.27
-STAMP_PATH = [(330, 900), (300, 600), (420, 458), (720, 458)]  # the flight's waypoints (the stamp's centre, screen px),
-#   from rest to the tally: out to the left of Brody's head, up past it, then right through the gap between its head
-#   block (bottom y 419; its peephole, its face, y 270-328) and Brody's head (top y ~498), then up into the tally. A
-#   Catmull-Rom curve through them, travelled at even speed (arc length) on the eased fly clock
+STAMP_PATH = [(330, 900), (300, 600)]  # the flight's waypoints (the stamp's centre, screen px), from rest to the tally:
+#   out to the left of Brody's head, up past it, into the tally. STEP 6, ITEM 14: the S13 tally moved off its fingers
+#   (top right) to the left middle (TALLY_XY_SEG['S13'], centre ~(358, 461)), so the flight ends there, under its head
+#   block, instead of turning right through the gap over Brody's head into the top-right corner (before: waypoints
+#   (420, 458), (720, 458)). A Catmull-Rom curve through them, travelled at even speed (arc length) on the eased fly
+#   clock
 STAMP_FLY_W, STAMP_SHRINK = 0.45, 0.3  # in flight the stamp is 45% of its resting width (flat, ~40 px tall: it fits the
 #   gap) from m 0.3 until it has passed the last waypoint, then grows into the tally's width
 TAG = (200, 140, 36)  # name tag box w, h, arrow (F6)
@@ -632,6 +682,29 @@ class Edit:
                         out.append((kc['name'], kc.get('kind', 'area'), self.map_box(win, b)))
         return out
 
+    def hand_parts(self, fi, win=None):
+        """STEP 6, ITEM 14: [(label, 'handpart', box)] on frame fi in screen pixels: every tracked hand part of the
+        monster (each finger segment, the palm, the forearm; edit/tracks.json hand_parts) in any shot, mapped through the
+        frame's view like keep_clear (the freeze: S19c's last frame, punched in). What the HUD keeps clear of."""
+        seg = self.seg_of(fi)
+        win = win or self.view(fi, seg)
+        if seg['kind'] == 'freeze':
+            sid, lf = seg['source']['segment'], seg['source']['local_frame']
+        elif seg['kind'] == 'clip':
+            sid, lf = seg['id'], fi - seg['f0']
+        else:
+            return []
+        out = []
+        for hp in self.tracks.get('hand_parts', []):
+            if hp['segment'] != sid:
+                continue
+            node = self.tracks
+            for k in hp['per_frame'].split('.'):
+                node = node[k]
+            if lf < len(node) and node[lf]:
+                out += [(hp['name'], 'handpart', self.map_box(win, b)) for b in node[lf]]
+        return out
+
     # ------------------------------------------------ captions
     def build_captions(self):
         """Every spoken caption chunk: from each beat's plan (beats.json 'captions', its groups in order) over the
@@ -925,24 +998,28 @@ class Edit:
             put(ov, with_alpha(txt.img, alpha), ox, oy)
             boxes.append((name, kind, group, ox + txt.ink[0], oy + txt.ink[1], ox + txt.ink[2], oy + txt.ink[3], check))
 
-        # ---- corner clock (F6 status readout, red, top-left): on from frame 0 to the end (C5: it stays on the freeze)
+        # ---- corner clock (F6 status readout, red, top-left): on from frame 0 to the end (C5: it stays on the freeze);
+        # item 14: off in CLOCK_OFF_SEG (S07) alone
         clock, sq, sc = self.clock_state(fi)
-        c = text([(clock, RED)], 56 * sc, stroke=6, shadow=3)
-        cxy = CLOCK_XY_SEG.get(sid, CLOCK_XY)
-        im = c.img if sq == 1.0 else c.img.resize((c.img.width, max(1, int(c.img.height * sq))), Image.BILINEAR)
-        put(ov, im, cxy[0] - c.ink[0], cxy[1] - c.ay * sq)
-        boxes.append(('clock', 'overlay', None, cxy[0], cxy[1] - (c.ay - c.ink[1]) * sq, cxy[0] + c.ink[2] - c.ink[0],
-                      cxy[1] + (c.ink[3] - c.ay) * sq, sq == 1.0 and sc == 1.0))
-        texts.append(('clock', clock))
-        # ---- top label + corner tally: fade in over 0.25 s on the cut to S03 (labels-in); off on the freeze (C5)
+        if sid not in CLOCK_OFF_SEG:
+            c = text([(clock, RED)], 56 * sc, stroke=6, shadow=3)
+            cxy = CLOCK_XY_SEG.get(sid, CLOCK_XY)
+            im = c.img if sq == 1.0 else c.img.resize((c.img.width, max(1, int(c.img.height * sq))), Image.BILINEAR)
+            put(ov, im, cxy[0] - c.ink[0], cxy[1] - c.ay * sq)
+            boxes.append(('clock', 'overlay', None, cxy[0], cxy[1] - (c.ay - c.ink[1]) * sq, cxy[0] + c.ink[2] - c.ink[0],
+                          cxy[1] + (c.ink[3] - c.ay) * sq, sq == 1.0 and sc == 1.0))
+            texts.append(('clock', clock))
+        # ---- top label + corner tally: fade in over 0.25 s on the cut to S03 (labels-in); off on the freeze (C5);
+        # item 14: off in LABEL_OFF_SEG / TALLY_OFF_SEG alone, elsewhere at LABEL_SEG / TALLY_XY_SEG's spot per shot
         la = 0.0
         if self.f_label0 <= fi < self.f_label1 and sid not in LABEL_TALLY_OFF_SEGS:
             la = min(1.0, (fi - self.f_label0 + 1) / (0.25 * FPS))
-        if la > 0:
-            lx, lal, lsz = LABEL_SEG.get(sid, (W / 2, 'center', 38))
-            text_at(text(LABEL_TEXT, lsz, stroke=5, shadow=3), lx, LABEL_Y, lal, 'label', 'overlay', check=la >= 1,
-                    alpha=la)
+        if la > 0 and sid not in LABEL_OFF_SEG:
+            lx, lal, lsz, *ly = LABEL_SEG.get(sid, (W / 2, 'center', 38))
+            text_at(text(LABEL_TEXT, lsz, stroke=5, shadow=3), lx, ly[0] if ly else LABEL_Y, lal, 'label', 'overlay',
+                    check=la >= 1, alpha=la)
             texts.append(('label', LABEL_TEXT))
+        if la > 0 and sid not in TALLY_OFF_SEG:
             n3 = fi >= self.f_land
             s = 1 + 0.3 * max(0.0, 1 - (fi - self.f_land) / 6) if n3 else 1.0
             txt = TEXTS['tally3'] if n3 else TEXTS['tally2']
@@ -1107,7 +1184,8 @@ class Edit:
             im = im.resize((max(1, int(im.width * s * STAMP_SCALE)), max(1, int(im.height * s * STAMP_SCALE))), Image.BICUBIC)
             cx, cy = bx, by - im.height / 2
         else:
-            pts, arc, m_last = self.stamp_path((TALLY_XY[0] - tally.w / 2, TALLY_XY[1]))
+            txy = TALLY_XY_SEG.get(self.seg_of(self.f_land)['id'], TALLY_XY)  # the tally where the stamp lands (S13)
+            pts, arc, m_last = self.stamp_path((txy[0] - tally.w / 2, txy[1]))
             k = ease(m / STAMP_SHRINK)
             g = ease((m - m_last) / (1 - m_last))
             s = (1 - k) + k * STAMP_FLY_W
@@ -1244,10 +1322,11 @@ class Edit:
                       'spin 6:02 AM -> 5:57 PM': [self.FE['clock-spin'], self.FE['jolt']],
                       '5:57 PM': [self.FE['jolt'], self.FE['clock-558'] - 1], '5:58 PM': [self.FE['clock-558'], self.FE['clock-559'] - 1],
                       '5:59 PM': [self.FE['clock-559'], self.N - 1],
-                      'positions': {**CLOCK_XY_SEG, 'else': CLOCK_XY}},
+                      'positions': {**CLOCK_XY_SEG, 'else': CLOCK_XY}, 'off_segments': sorted(CLOCK_OFF_SEG)},
             'label': [self.f_label0, self.f_label1 - 1], 'tally': {'RULES BROKEN: 2': [self.f_label0, self.f_land - 1],
                                                                   'RULES BROKEN: 3': [self.f_land, self.f_label1 - 1],
-                                                                  'positions': {**TALLY_XY_SEG, 'else': TALLY_XY}},
+                                                                  'positions': {**TALLY_XY_SEG, 'else': TALLY_XY},
+                                                                  'off_segments': sorted(TALLY_OFF_SEG)},
             'stamp': {'slam': self.f_stamp, 'rest_until': self.f_fly0 - 1, 'fly': [self.f_fly0, self.f_land - 1],
                       'rest_centre': STAMP_REST},
             'rule_strip': {'slide_in': [self.FE['rule3-strip'], self.FE['rule3-strip'] + 7],
@@ -1271,8 +1350,11 @@ class Edit:
             'fps': FPS, 'safe_zone': list(SAFE), 'boxes': boxes, 'texts': texts, 'events': events, 'timings': timings,
             'layout': {'caption_positions': self.cap_choice, 'caption_y_candidates': CAP_Y_CANDIDATES,
                        'clock': CLOCK_XY, 'clock_per_segment': CLOCK_XY_SEG, 'tally': TALLY_XY, 'tally_per_segment': TALLY_XY_SEG,
-                       'label_per_segment': LABEL_SEG,
+                       'label_per_segment': LABEL_SEG, 'label_y': LABEL_Y,
                        'label_tally_off_segments': sorted(LABEL_TALLY_OFF_SEGS),
+                       'item14_off_segments': {'label': sorted(LABEL_OFF_SEG), 'tally': sorted(TALLY_OFF_SEG),
+                                               'clock': sorted(CLOCK_OFF_SEG)},
+                       'item14_hud_hand_margin': HUD_HAND_MARGIN, 'item14_hud_band_bottom': HUD_BAND_BOTTOM,
                        'sound_captions': SOUND_CAPS, 'freeze_punch': self.freeze_punch,
                        'freeze_circle_source_px': list(self.freeze_circle), 'freeze_circle_r': FREEZE_CIRCLE_R,
                        'name_tag': nt, 'stamp_rest': STAMP_REST},
@@ -1298,6 +1380,12 @@ HAND_SUBJECT = {s: 'LR' for s in ('S02a', 'S02b', 'S05a', 'S05b', 'S05c', 'S05d'
 #   subject (S15: its frozen fingers in the strip behind Milo's hand on the switch); in S19 (and the freeze) the subject
 #   is its left hand, the fingers a hair from Brody's shadow (its right hand hangs low left, behind the end card)
 HAND_SUBJECT.update({s: 'L' for s in ('S19a', 'S19b', 'S19c')})
+HAND_ALL_KEYS = ('guestHandLParts', 'guestHandRParts', 'guestForearmLParts', 'guestForearmRParts')  # STEP 6, ITEM 14
+#   (the creator: 'Move them clear'): every hand part of the monster (each finger segment, the palm, the forearm; one
+#   screen box per mesh, src/track_page.js) in EVERY shot it is on screen, for the HUD (clock, label, tally) to keep
+#   clear of (edit/tracks.json hand_parts; Edit.hand_parts). Not a caption keep-clear: the captions keep their places
+#   (src/check_picture.py reports any caption over one)
+HUD_HAND_MARGIN = 12  # px: the HUD's ink box stays at least this far from every tracked hand part (item 14)
 SLOT_SEG = 'S16a'  # the empty battery slot: the plot clue ('has no batteries')
 DIVE_SEG = 'S18'  # Brody's dive under the couch: his whole figure keep-clear (the task: keep 'I got it!' off him)
 STRIP_GAP = 60  # px between the rule strip's ink bottom and the top of its peephole (S10a)
@@ -1318,6 +1406,24 @@ def clip_box(b):
     return None if b is None else [max(0.0, b[0]), max(0.0, b[1]), min(float(W), b[2]), min(float(H), b[3])]
 
 
+def hand_part_boxes(row):
+    """Every on-screen hand part box of one tracked frame (HAND_ALL_KEYS), widened to whole pixels (floor / ceil), with
+    the boxes that sit wholly inside another one dropped (the knuckles and the crease inside the palm, a joint cap inside
+    its finger segment): the same area, fewer boxes."""
+    bs = []
+    for k in HAND_ALL_KEYS:
+        for b in (row.get(k) or []):
+            b = clip_box(sane(b))
+            if b and b[2] > b[0] and b[3] > b[1]:
+                bs.append([math.floor(b[0]), math.floor(b[1]), math.ceil(b[2]), math.ceil(b[3])])
+    bs = sorted({tuple(b) for b in bs}, key=lambda b: -(b[2] - b[0]) * (b[3] - b[1]))
+    keep = []
+    for b in bs:
+        if not any(k[0] <= b[0] and k[1] <= b[1] and k[2] >= b[2] and k[3] >= b[3] for k in keep):
+            keep.append(b)
+    return [list(b) for b in keep]
+
+
 def build_tracks():
     """edit/tracks.json (Part 3, story v3) from the scene-camera measurements (render/track/<SEG>.json, src/track.js),
     plus one image measurement (S12's brass ring, a 2D comp with no camera to project), and the layout decisions that
@@ -1326,7 +1432,8 @@ def build_tracks():
     assert tl['story_version'] == 3 and tl['frames'] == N_FRAMES
     SEG = {s['id']: s for s in tl['segments']}
     R = {p.stem: json.loads(p.read_text())['rows'] for p in sorted((EP / 'render' / 'track').glob('*.json'))}
-    out = {'version': 4, 'story_version': 3, 'fps': FPS, 'size': [W, H], 'segments': {}, 'faces': {}, 'keep_clear': []}
+    out = {'version': 4, 'story_version': 3, 'fps': FPS, 'size': [W, H], 'segments': {}, 'faces': {}, 'keep_clear': [],
+           'hand_parts': []}
     for sid, s in SEG.items():
         if s['kind'] == 'clip' and sid != 'S12':
             assert sid in R and len(R[sid]) == s['frames'], (sid, len(R.get(sid, [])), s['frames'])
@@ -1368,6 +1475,12 @@ def build_tracks():
                     seg[k + 'Keep'] = parts
                     out['keep_clear'].append({'name': f"{sid} its {'left' if k[-1] == 'L' else 'right'} hand", 'segment': sid,
                                               'kind': 'hand', 'per_frame': f'segments.{sid}.{k}Keep', 'parts': True})
+        # STEP 6, ITEM 14: every hand part on screen, in every shot (the HUD keeps HUD_HAND_MARGIN px clear of them)
+        allp = [hand_part_boxes(r) or None for r in rows]
+        if any(allp):
+            seg['guestHandAll'] = allp
+            out['hand_parts'].append({'name': f'{sid} its hand parts', 'segment': sid,
+                                      'per_frame': f'segments.{sid}.guestHandAll'})
         if sid == SLOT_SEG and seg.get('flashSlotBox'):
             out['keep_clear'].append({'name': f'{sid} the battery slot', 'segment': sid, 'kind': 'clue',
                                       'per_frame': f'segments.{sid}.flashSlotBox'})

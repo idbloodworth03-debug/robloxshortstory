@@ -30,7 +30,7 @@
    "group": null,
    "frames": [
     15,
-    341
+    228
    ],
    "box": [
     84,
@@ -462,7 +462,7 @@
    "group": null,
    "frames": [
     158,
-    1544
+    228
    ],
    "box": [
     228,
@@ -478,7 +478,7 @@
    "group": null,
    "frames": [
     158,
-    1111
+    228
    ],
    "box": [
     573,
@@ -613,6 +613,54 @@
     1084,
     918,
     1176
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    229,
+    310
+   ],
+   "box": [
+    84,
+    1064,
+    334,
+    1120
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    229,
+    310
+   ],
+   "box": [
+    228,
+    1016,
+    852,
+    1054
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    229,
+    310
+   ],
+   "box": [
+    573,
+    1073,
+    920,
+    1111
    ],
    "checked": true
   },
@@ -805,6 +853,54 @@
     1168,
     918,
     1252
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    311,
+    341
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    311,
+    405
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    311,
+    405
+   ],
+   "box": [
+    573,
+    265,
+    920,
+    303
    ],
    "checked": true
   },
@@ -1054,7 +1150,7 @@
    "group": null,
    "frames": [
     350,
-    598
+    405
    ],
    "box": [
     84,
@@ -1189,6 +1285,86 @@
     1156,
     848,
     1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    454,
+    498
+   ],
+   "box": [
+    84,
+    532,
+    334,
+    588
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    454,
+    498
+   ],
+   "box": [
+    573,
+    864,
+    920,
+    902
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    499,
+    598
+   ],
+   "box": [
+    84,
+    272,
+    334,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    499,
+    758
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    499,
+    758
+   ],
+   "box": [
+    573,
+    265,
+    920,
+    303
    ],
    "checked": true
   },
@@ -1422,7 +1598,7 @@
    "group": null,
    "frames": [
     604,
-    1374
+    758
    ],
    "box": [
     84,
@@ -1749,6 +1925,102 @@
     1156,
     914,
     1263
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    759,
+    785
+   ],
+   "box": [
+    84,
+    962,
+    340,
+    1018
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    759,
+    785
+   ],
+   "box": [
+    228,
+    904,
+    852,
+    942
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    759,
+    785
+   ],
+   "box": [
+    573,
+    971,
+    920,
+    1009
+   ],
+   "checked": true
+  },
+  {
+   "name": "clock",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    786,
+    1374
+   ],
+   "box": [
+    84,
+    272,
+    340,
+    328
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    786,
+    1072
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    786,
+    1072
+   ],
+   "box": [
+    573,
+    265,
+    920,
+    303
    ],
    "checked": true
   },
@@ -3177,6 +3449,22 @@
    "checked": true
   },
   {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1073,
+    1111
+   ],
+   "box": [
+    184,
+    442,
+    531,
+    480
+   ],
+   "checked": true
+  },
+  {
    "name": "B12 IT LOOKED BACK",
    "kind": "caption",
    "group": null,
@@ -3329,10 +3617,10 @@
     1105
    ],
    "box": [
-    364,
-    1004,
-    815,
-    1138
+    384,
+    1015,
+    835,
+    1149
    ],
    "checked": false
   },
@@ -3345,10 +3633,10 @@
     1106
    ],
    "box": [
-    289,
-    960,
-    618,
-    1037
+    362,
+    999,
+    691,
+    1076
    ],
    "checked": false
   },
@@ -3361,10 +3649,10 @@
     1107
    ],
    "box": [
-    201,
-    828,
-    408,
-    864
+    307,
+    954,
+    514,
+    990
    ],
    "checked": false
   },
@@ -3377,10 +3665,10 @@
     1108
    ],
    "box": [
-    197,
-    580,
-    404,
-    616
+    207,
+    843,
+    414,
+    879
    ],
    "checked": false
   },
@@ -3393,10 +3681,10 @@
     1109
    ],
    "box": [
-    372,
-    434,
-    579,
-    470
+    189,
+    692,
+    396,
+    728
    ],
    "checked": false
   },
@@ -3409,10 +3697,10 @@
     1110
    ],
    "box": [
-    590,
-    448,
-    797,
-    484
+    195,
+    559,
+    410,
+    596
    ],
    "checked": false
   },
@@ -3425,10 +3713,10 @@
     1111
    ],
    "box": [
-    591,
-    315,
-    905,
-    371
+    177,
+    464,
+    504,
+    521
    ],
    "checked": false
   },
@@ -3441,10 +3729,10 @@
     1112
    ],
    "box": [
-    475,
-    260,
-    920,
-    308
+    86,
+    437,
+    531,
+    485
    ],
    "checked": false
   },
@@ -3473,10 +3761,10 @@
     1113
    ],
    "box": [
-    494,
-    262,
-    920,
-    306
+    105,
+    439,
+    531,
+    483
    ],
    "checked": false
   },
@@ -3505,10 +3793,10 @@
     1114
    ],
    "box": [
-    511,
-    262,
-    920,
-    306
+    122,
+    440,
+    531,
+    482
    ],
    "checked": false
   },
@@ -3537,10 +3825,10 @@
     1115
    ],
    "box": [
-    529,
-    264,
-    920,
-    304
+    140,
+    440,
+    531,
+    482
    ],
    "checked": false
   },
@@ -3569,10 +3857,10 @@
     1116
    ],
    "box": [
-    546,
-    264,
-    920,
-    304
+    157,
+    441,
+    531,
+    481
    ],
    "checked": false
   },
@@ -3585,10 +3873,10 @@
     1117
    ],
    "box": [
-    564,
-    265,
-    920,
-    303
+    175,
+    442,
+    531,
+    480
    ],
    "checked": false
   },
@@ -3598,13 +3886,13 @@
    "group": null,
    "frames": [
     1118,
-    2047
+    1261
    ],
    "box": [
-    572,
-    265,
-    920,
-    303
+    183,
+    442,
+    531,
+    480
    ],
    "checked": true
   },
@@ -3925,6 +4213,38 @@
     1198,
     918,
     1302
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1262,
+    1544
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1262,
+    1544
+   ],
+   "box": [
+    572,
+    265,
+    920,
+    303
    ],
    "checked": true
   },
@@ -5761,10 +6081,26 @@
     1601
    ],
    "box": [
-    329,
-    182,
-    920,
-    218
+    84,
+    936,
+    611,
+    970
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1545,
+    1601
+   ],
+   "box": [
+    84,
+    986,
+    432,
+    1024
    ],
    "checked": true
   },
@@ -5982,13 +6318,29 @@
    "group": null,
    "frames": [
     1602,
-    1868
+    1658
    ],
    "box": [
-    228,
-    181,
-    852,
-    219
+    84,
+    182,
+    675,
+    218
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1602,
+    1658
+   ],
+   "box": [
+    572,
+    409,
+    920,
+    447
    ],
    "checked": true
   },
@@ -6069,6 +6421,38 @@
     272,
     326,
     328
+   ],
+   "checked": true
+  },
+  {
+   "name": "label",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1659,
+    1868
+   ],
+   "box": [
+    228,
+    181,
+    852,
+    219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1659,
+    1868
+   ],
+   "box": [
+    572,
+    265,
+    920,
+    303
    ],
    "checked": true
   },
@@ -6401,10 +6785,26 @@
     1903
    ],
    "box": [
-    329,
-    182,
-    920,
-    218
+    84,
+    936,
+    611,
+    970
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1869,
+    1903
+   ],
+   "box": [
+    84,
+    986,
+    432,
+    1024
    ],
    "checked": true
   },
@@ -6485,6 +6885,22 @@
     181,
     852,
     219
+   ],
+   "checked": true
+  },
+  {
+   "name": "tally",
+   "kind": "overlay",
+   "group": null,
+   "frames": [
+    1904,
+    2047
+   ],
+   "box": [
+    572,
+    265,
+    920,
+    303
    ],
    "checked": true
   },
@@ -14815,7 +15231,7 @@
    "text": "5:59 AM",
    "frames": [
     0,
-    600
+    405
    ]
   },
   {
@@ -14831,7 +15247,7 @@
    "text": "DON'T OPEN THE DOOR - PART 3",
    "frames": [
     58,
-    2047
+    405
    ]
   },
   {
@@ -14839,7 +15255,7 @@
    "text": "RULES BROKEN: 2",
    "frames": [
     58,
-    1111
+    405
    ]
   },
   {
@@ -14944,6 +15360,30 @@
    "frames": [
     380,
     400
+   ]
+  },
+  {
+   "element": "clock",
+   "text": "5:59 AM",
+   "frames": [
+    454,
+    600
+   ]
+  },
+  {
+   "element": "tally",
+   "text": "RULES BROKEN: 2",
+   "frames": [
+    454,
+    1111
+   ]
+  },
+  {
+   "element": "label",
+   "text": "DON'T OPEN THE DOOR - PART 3",
+   "frames": [
+    499,
+    1072
    ]
   },
   {
@@ -15176,6 +15616,14 @@
    "frames": [
     1230,
     1253
+   ]
+  },
+  {
+   "element": "label",
+   "text": "DON'T OPEN THE DOOR - PART 3",
+   "frames": [
+    1262,
+    2047
    ]
   },
   {
@@ -16355,6 +16803,18 @@
      84,
      414
     ],
+    "S05a": [
+     84,
+     1092
+    ],
+    "S05b": [
+     84,
+     560
+    ],
+    "S09b": [
+     84,
+     990
+    ],
     "S19b": [
      84,
      940
@@ -16363,7 +16823,10 @@
      84,
      300
     ]
-   }
+   },
+   "off_segments": [
+    "S07"
+   ]
   },
   "label": [
    58,
@@ -16383,11 +16846,42 @@
      600,
      380
     ],
+    "S05a": [
+     920,
+     1092
+    ],
+    "S05b": [
+     920,
+     883
+    ],
+    "S09b": [
+     920,
+     990
+    ],
+    "S13": [
+     531,
+     461
+    ],
+    "S15": [
+     920,
+     428
+    ],
+    "S05d": [
+     432,
+     1005
+    ],
+    "S05c": [
+     432,
+     1005
+    ],
     "else": [
      920,
      284
     ]
-   }
+   },
+   "off_segments": [
+    "S07"
+   ]
   },
   "stamp": {
    "slam": 1089,
@@ -16834,6 +17328,18 @@
     84,
     414
    ],
+   "S05a": [
+    84,
+    1092
+   ],
+   "S05b": [
+    84,
+    560
+   ],
+   "S09b": [
+    84,
+    990
+   ],
    "S19b": [
     84,
     940
@@ -16847,31 +17353,95 @@
    "S04": [
     600,
     380
+   ],
+   "S05a": [
+    920,
+    1092
+   ],
+   "S05b": [
+    920,
+    883
+   ],
+   "S09b": [
+    920,
+    990
+   ],
+   "S13": [
+    531,
+    461
+   ],
+   "S15": [
+    920,
+    428
+   ],
+   "S05d": [
+    432,
+    1005
+   ],
+   "S05c": [
+    432,
+    1005
    ]
   },
   "label_per_segment": {
    "S05d": [
-    920,
-    "right",
-    36
+    84,
+    "left",
+    32,
+    953
    ],
    "S05c": [
-    920,
-    "right",
-    36
+    84,
+    "left",
+    32,
+    953
    ],
    "S04": [
     84,
     "left",
     34
+   ],
+   "S05a": [
+    540.0,
+    "center",
+    38,
+    1035
+   ],
+   "S09b": [
+    540.0,
+    "center",
+    38,
+    923
+   ],
+   "S15": [
+    84,
+    "left",
+    36,
+    200
    ]
   },
+  "label_y": 200,
   "label_tally_off_segments": [
    "S19a",
    "S19b",
    "S19c",
    "S20"
   ],
+  "item14_off_segments": {
+   "label": [
+    "S05b",
+    "S07",
+    "S13"
+   ],
+   "tally": [
+    "S07"
+   ],
+   "clock": [
+    "S07"
+   ]
+  },
+  "item14_hud_hand_margin": 12,
+  "item14_hud_band_bottom": 1125,
   "sound_captions": [
    [
     "rrrip-caption",
