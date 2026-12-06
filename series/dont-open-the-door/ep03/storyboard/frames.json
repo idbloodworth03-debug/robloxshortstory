@@ -192,7 +192,7 @@
     { "file": "S19.png", "from": 0.0, "to": 3.8633 },
     { "file": "S19.png", "from": 3.8633, "variant": "close", "note": "fix 6: a second appearance of S19, a tighter lens (rendered in 3D, not a crop) on its fingers and the edge of Brody's shadow, cut in the gap before 'Light' (v3; v2: before 'If'); its own still is S19-close.png (this entry keeps 'file' S19.png because src/timeline.py's CUT_RULES key the cut on it)" }
    ],
-   "how": "hard cut on the scare peak to S19, locked off ('He didn't say a word. It found him anyway.'); in the gap before 'Light' the close on its fingers and his shadow's edge: 'Light holds it. Shadows don't. If he turns, his shadow hits its hand.'"
+   "how": "hard cut on the scare peak to S19, locked off ('This time, he didn't say a word. It found him anyway.'; v3.1: the first line now starts 0.52 s after the peak, after the peak shake); in the gap before 'Light' the close on its fingers and his shadow's edge: 'Light holds it. Shadows don't. If he turns, his shadow hits its hand.'"
   },
   {
    "beat": "B18",

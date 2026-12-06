@@ -469,8 +469,9 @@ EVENTS = [
      "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, "
      "hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen "
      "(guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the "
-     "wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.99 s hold before the line; 'He "
-     "didn't say a word. It found him anyway.' over the wide (as v2). (edit) the scare-peak frame shake (C4: 12 frames, "
+     "wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.52 s hold before the line "
+     "(v3.1; v3: 0.99 s); 'This time, he didn't say a word. It found him anyway.' over the wide (the first line "
+     "re-voiced in v3.1, after the peak shake). (edit) the scare-peak frame shake (C4: 12 frames, "
      "24 px, 6% bump)",
      "the scare peak on this frame: a hard brass CLACK with sub-bass, the loudest sound in the episode; then silence "
      "under the lines"),
@@ -907,8 +908,11 @@ def main(out=None):
     assert E['stamp']['frame'] == 1089, 'the stamp shake stays on f1089'
     # B16: the 1.15 s of total silence after 'doors' to the scare peak on B17's first frame
     assert abs((byid['S19a']['start'] - word('B16', 'doors.')['end']) - 1.15) < 0.02
-    # holds after the scare stay inside their beat
-    assert byid['S19a']['frame0'] == fr(B['B17']['start']) and word('B17', 'He')['start'] - byid['S19a']['start'] >= 0.9
+    # holds after the scare stay inside their beat. v3.1: B17's first line is 'This time, he didn't say a word.' (was 'He
+    # didn't say a word.', 0.995 s after the peak); its first word comes 0.523 s after the peak, after the 12-frame peak
+    # shake, so the hold is at least the house floor of 0.5 s
+    assert byid['S19a']['frame0'] == fr(B['B17']['start']) and word('B17', 'This')['start'] - byid['S19a']['start'] >= 0.5
+    assert fr(word('B17', 'This')['start']) >= E['scare-peak']['frame'] + 12, 'the first word after the peak shake'
     # v3: each new line sits over its picture (one sentence = one clip; the segment its words are under)
     def under(beat, sentence, sid):
         ln = line_of(beat, sentence)
@@ -1024,9 +1028,10 @@ def main(out=None):
     v3['reuse'] = {
         'S20': "35 frames as in v2 and locked off (one head nod keyed to 'Brody.'): the word's onset sits at local "
                "0.213 s (v2 0.220 s), so the v2 clip render/clips/S20.mp4 is usable as is (or re-render with frame0 2318)",
-        'S19a': "116 frames as in v2 with the same two lines (bit-identical renders) at the same local times (+3 ms): "
-                "it is v2's S19a moved by +230 frames; reusable as is if lib/ep03-anim-g6.js's absolute frames (the "
-                "breath, STILL_FRAMES) are shifted by +230 for it",
+        'S19a': "116 frames as in v2 (two lines over it; v3.1 re-voiced the first as 'This time, he didn't say a "
+                "word.', 0.523 s after the peak instead of 0.995 s; the picture is unchanged, nothing on it is keyed to "
+                "the line): it is v2's S19a moved by +230 frames; reusable as is if lib/ep03-anim-g6.js's absolute "
+                "frames (the breath, STILL_FRAMES) are shifted by +230 for it",
         'FREEZE': "148 frames as in v2, the CTA at the same local frames (16, 135): only its source frame moves (S19c's "
                   "last frame, f2452)",
     }

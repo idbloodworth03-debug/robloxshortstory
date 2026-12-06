@@ -528,7 +528,7 @@
   ],
   "reuse": {
    "S20": "35 frames as in v2 and locked off (one head nod keyed to 'Brody.'): the word's onset sits at local 0.213 s (v2 0.220 s), so the v2 clip render/clips/S20.mp4 is usable as is (or re-render with frame0 2318)",
-   "S19a": "116 frames as in v2 with the same two lines (bit-identical renders) at the same local times (+3 ms): it is v2's S19a moved by +230 frames; reusable as is if lib/ep03-anim-g6.js's absolute frames (the breath, STILL_FRAMES) are shifted by +230 for it",
+   "S19a": "116 frames as in v2 (two lines over it; v3.1 re-voiced the first as 'This time, he didn't say a word.', 0.523 s after the peak instead of 0.995 s; the picture is unchanged, nothing on it is keyed to the line): it is v2's S19a moved by +230 frames; reusable as is if lib/ep03-anim-g6.js's absolute frames (the breath, STILL_FRAMES) are shifted by +230 for it",
    "FREEZE": "148 frames as in v2, the CTA at the same local frames (16, 135): only its source frame moves (S19c's last frame, f2452)"
   }
  },
@@ -2023,11 +2023,12 @@
     {
      "file": "S13-leave.png",
      "beat": "B13",
-     "beat_t": 2.2,
-     "t": 40.97,
-     "frame": 1229,
-     "local": 5.2033,
-     "local_frame": 156
+     "beat_t": 2.6633,
+     "t": 41.4333,
+     "frame": 1243,
+     "local": 5.6666,
+     "local_frame": 170,
+     "rerender": "moved (v3.1, Brody's tell): v3 had it at t 2.2 (local f156, hands already down before the line); the hands now come down on 'Then' (f150-f166) and the head lifts on 'leave', so it is re-rendered at local f170"
     }
    ],
    "events": [
@@ -2074,13 +2075,13 @@
     },
     {
      "id": "hands-lower",
-     "local": 4.3703,
-     "local_frame": 131,
-     "t": 40.137,
-     "frame": 1204,
+     "local": 4.9943,
+     "local_frame": 150,
+     "t": 40.761,
+     "frame": 1223,
      "edit_only": false,
-     "picture": "NEW (v3): in the 0.62 s gap after 'him' he lowers both hands from his mouth to his chest, where he lies (EASE.inOut, from this frame, done ~0.1 s before 'Then'); its head high above, frozen",
-     "sound": "(none: the gap after the narrator's line)"
+     "picture": "v3.1 (Brody's tell, no lip-sync): his hands stay clamped over his mouth through the gap after 'him.'; on 'Then' he lowers both hands from his mouth to his chest, where he lies (the script's '(lowering his hands from his mouth)': EASE.inOut from this frame, S13 local f150, done on 'leave', local f166), and on 'leave' his head lifts a little off the boards (a small head tip, the grin still to the lens), then he holds, breathing only, to the cut; its head high above, frozen",
+     "sound": "(none: under his own line)"
     },
     {
      "id": "leave",
@@ -2089,7 +2090,7 @@
      "t": 40.761,
      "frame": 1223,
      "edit_only": false,
-     "picture": "NEW (v3): 'Then I'll just leave.': he lies still, hands at his chest, staring up at it (no lip-sync: the mouth decal never moves); nothing else moves (new still S13-leave); held to the cut on 'It'",
+     "picture": "NEW (v3): 'Then I'll just leave.' (no lip-sync: the mouth decal never moves): his hands come down from his mouth over 'Then I'll just' and his head lifts on 'leave' (hands-lower, v3.1), staring up at it; nothing else moves (S13-leave: the head up, the hands down); held, breathing only, to the cut on 'It'",
      "sound": "(voice) BRODY on the floor under it (S13), pan -0.2, dry and close, read flat: no comic sound"
     }
    ],
@@ -2253,11 +2254,12 @@
     {
      "file": "S14-sundown.png",
      "beat": "B14",
-     "beat_t": 6.6,
-     "t": 50.43,
-     "frame": 1513,
-     "local": 4.5967,
-     "local_frame": 138
+     "beat_t": 5.5033,
+     "t": 49.3333,
+     "frame": 1480,
+     "local": 3.5,
+     "local_frame": 105,
+     "rerender": "moved (v3.1, Brody's tell): v3 had it at t 6.6 (local f138, both still); re-rendered at the nod's peak, local f105"
     }
    ],
    "events": [
@@ -2319,8 +2321,18 @@
      "t": 49.22,
      "frame": 1477,
      "edit_only": false,
-     "picture": "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody says it flat (no lip-sync); nothing else moves",
+     "picture": "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody says it flat (no lip-sync; his tell is the nod, v3.1); nothing else moves",
      "sound": "(voice) BRODY on the couch beside Milo, pan -0.2, dry and close, read flat: no comic sound"
+    },
+    {
+     "id": "nod",
+     "local": 3.3867,
+     "local_frame": 102,
+     "t": 49.22,
+     "frame": 1477,
+     "edit_only": false,
+     "picture": "v3.1 (Brody's tell, no lip-sync): Brody only, one small chin nod, his head dipping toward the window on 'Bro.': from rest after S14 local f101.2, the dip's peak at local f104.6 (3 frames after the onset; S14-sundown at local f105), back up and settled by local f117, before 'The sun's going down.'; Milo holds; a tiny second tilt on 'going' (peak local f143.2, settled by f154)",
+     "sound": "(none)"
     },
     {
      "id": "sun-down",
@@ -2329,7 +2341,7 @@
      "t": 50.091,
      "frame": 1503,
      "edit_only": false,
-     "picture": "NEW (v3): 'The sun's going down.': both still staring at the window (new still S14-sundown); held 0.42 s after 'down.' to the cut on 'When'",
+     "picture": "NEW (v3): 'The sun's going down.': both still staring at the window (Brody's tiny tilt on 'going', v3.1); held 0.42 s after 'down.' to the cut on 'When'",
      "sound": "(voice) BRODY, flat"
     }
    ],
@@ -3124,7 +3136,7 @@
      "t": 68.2667,
      "frame": 2048,
      "edit_only": false,
-     "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.99 s hold before the line; 'He didn't say a word. It found him anyway.' over the wide (as v2). (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
+     "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.52 s hold before the line (v3.1; v3: 0.99 s); 'This time, he didn't say a word. It found him anyway.' over the wide (the first line re-voiced in v3.1, after the peak shake). (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
      "sound": "the scare peak on this frame: a hard brass CLACK with sub-bass, the loudest sound in the episode; then silence under the lines"
     }
    ],
@@ -3966,9 +3978,9 @@
    "sits": "in a word gap",
    "gap": {
     "after": "B16 'doors.' ends 67.117",
-    "before": "B17 'He' starts 69.262",
+    "before": "B17 'This' starts 68.790",
     "clear_after_ms": 1150,
-    "clear_before_ms": 995
+    "clear_before_ms": 523
    }
   },
   {
@@ -4666,17 +4678,17 @@
   },
   {
    "id": "hands-lower",
-   "t": 40.137,
-   "frame": 1204,
+   "t": 40.761,
+   "frame": 1223,
    "segment": "S13",
-   "local": 4.3703,
-   "local_frame": 131,
+   "local": 4.9943,
+   "local_frame": 150,
    "beat": "B13",
-   "beat_local": 1.367,
-   "anchor": "B13 'him.' end",
+   "beat_local": 1.991,
+   "anchor": "B13 'Then'",
    "edit_only": false,
-   "picture": "NEW (v3): in the 0.62 s gap after 'him' he lowers both hands from his mouth to his chest, where he lies (EASE.inOut, from this frame, done ~0.1 s before 'Then'); its head high above, frozen",
-   "sound": "(none: the gap after the narrator's line)"
+   "picture": "v3.1 (Brody's tell, no lip-sync): his hands stay clamped over his mouth through the gap after 'him.'; on 'Then' he lowers both hands from his mouth to his chest, where he lies (the script's '(lowering his hands from his mouth)': EASE.inOut from this frame, S13 local f150, done on 'leave', local f166), and on 'leave' his head lifts a little off the boards (a small head tip, the grin still to the lens), then he holds, breathing only, to the cut; its head high above, frozen",
+   "sound": "(none: under his own line)"
   },
   {
    "id": "leave",
@@ -4689,7 +4701,7 @@
    "beat_local": 1.991,
    "anchor": "B13 'Then'",
    "edit_only": false,
-   "picture": "NEW (v3): 'Then I'll just leave.': he lies still, hands at his chest, staring up at it (no lip-sync: the mouth decal never moves); nothing else moves (new still S13-leave); held to the cut on 'It'",
+   "picture": "NEW (v3): 'Then I'll just leave.' (no lip-sync: the mouth decal never moves): his hands come down from his mouth over 'Then I'll just' and his head lifts on 'leave' (hands-lower, v3.1), staring up at it; nothing else moves (S13-leave: the head up, the hands down); held, breathing only, to the cut on 'It'",
    "sound": "(voice) BRODY on the floor under it (S13), pan -0.2, dry and close, read flat: no comic sound"
   },
   {
@@ -4817,8 +4829,22 @@
    "beat_local": 5.39,
    "anchor": "B14 'Bro.'",
    "edit_only": false,
-   "picture": "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody says it flat (no lip-sync); nothing else moves",
+   "picture": "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody says it flat (no lip-sync; his tell is the nod, v3.1); nothing else moves",
    "sound": "(voice) BRODY on the couch beside Milo, pan -0.2, dry and close, read flat: no comic sound"
+  },
+  {
+   "id": "nod",
+   "t": 49.22,
+   "frame": 1477,
+   "segment": "S14",
+   "local": 3.3867,
+   "local_frame": 102,
+   "beat": "B14",
+   "beat_local": 5.39,
+   "anchor": "B14 'Bro.'",
+   "edit_only": false,
+   "picture": "v3.1 (Brody's tell, no lip-sync): Brody only, one small chin nod, his head dipping toward the window on 'Bro.': from rest after S14 local f101.2, the dip's peak at local f104.6 (3 frames after the onset; S14-sundown at local f105), back up and settled by local f117, before 'The sun's going down.'; Milo holds; a tiny second tilt on 'going' (peak local f143.2, settled by f154)",
+   "sound": "(none)"
   },
   {
    "id": "sun-down",
@@ -4831,7 +4857,7 @@
    "beat_local": 6.261,
    "anchor": "B14 'The'",
    "edit_only": false,
-   "picture": "NEW (v3): 'The sun's going down.': both still staring at the window (new still S14-sundown); held 0.42 s after 'down.' to the cut on 'When'",
+   "picture": "NEW (v3): 'The sun's going down.': both still staring at the window (Brody's tiny tilt on 'going', v3.1); held 0.42 s after 'down.' to the cut on 'When'",
    "sound": "(voice) BRODY, flat"
   },
   {
@@ -5217,7 +5243,7 @@
    "beat_local": -0.0033,
    "anchor": "S19a frame 0",
    "edit_only": false,
-   "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.99 s hold before the line; 'He didn't say a word. It found him anyway.' over the wide (as v2). (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
+   "picture": "frame 1 of B17, the hard cut on the scare peak (S19.png): Brody front-on in the beam, back to the pale wall, hands over his mouth; behind him, stooped out of his own doorway, the monster whole in the beam and frozen (guestAtBrodyDoor), its fingers an inch over the back of his head; his shadow's top edge a gap under them on the wall (~51 px at 1080 wide, the fix-phase restage); nothing moves (it is lit); a 0.52 s hold before the line (v3.1; v3: 0.99 s); 'This time, he didn't say a word. It found him anyway.' over the wide (the first line re-voiced in v3.1, after the peak shake). (edit) the scare-peak frame shake (C4: 12 frames, 24 px, 6% bump)",
    "sound": "the scare peak on this frame: a hard brass CLACK with sub-bass, the loudest sound in the episode; then silence under the lines"
   },
   {
