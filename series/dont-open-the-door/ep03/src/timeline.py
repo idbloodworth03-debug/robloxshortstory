@@ -156,7 +156,8 @@ EVENTS = [
      '(faint room tone)'),
     ('labels-in', ('B02', 0.0),
      "(edit only) the top label 'DON'T OPEN THE DOOR - PART 3' and the corner tally 'RULES BROKEN: 2' fade in on the "
-     "cut to S03 and stay to the freeze; the corner clock '5:59 AM' (on since frame 0)",
+     "cut to S03 and stay to the scare peak (off on its hard cut, approved by the creator at the rough cut); the "
+     "corner clock '5:59 AM' (on since frame 0)",
      '(none)'),
     ('cut-its', ('@', 'S04', 0),
      "the cut on 'It's' (1 frame before the onset), fix 2: the dark side-on two-shot, the stooped shape towering over a "

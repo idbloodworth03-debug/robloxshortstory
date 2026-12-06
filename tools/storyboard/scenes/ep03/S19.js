@@ -66,7 +66,7 @@ import { shotBake, pixels } from '../../lib/ep02v2-s0813.js';
 import { mkCam, P, v3, layoutFlags, fallenChair, seen } from './S11-S20-lib.js';
 import { poseGuest } from '../../lib/ep03-guest-pose.js';
 import { animBake, subsFor } from '../../lib/ep03-anim-g4.js';
-import { segOf, brodyAt, setBrody, brodyOnlyFill, fineShadowGap, STILL_FRAMES, TURN_START_FRAME, TURN_END_FRAME, EASE, remap, FPS } from '../../lib/ep03-anim-g6.js';
+import { segOf, brodyAt, setBrody, brodyOnlyFill, beamTouch, fineShadowGap, STILL_FRAMES, TURN_START_FRAME, TURN_END_FRAME, EASE, remap, FPS } from '../../lib/ep03-anim-g6.js';
 
 // fix phase (sync must_fix 1): the lens 0.7 lower (y 6.8 -> 6.1, a touch more upward: it towers more), opened 44 -> 50
 // degrees and panned a hair left (target [5.0, 3.35, 6.95] -> [5.0, 3.2, 6.7]; the side wall at z 10 stays just out of
@@ -110,6 +110,10 @@ export const PUSH_IF = { units: 0.85, f0: 80, f1: 150 };
 const CLOSE_STILL_LF = 6;
 // FIX 5/6: the Brody-only cold fill (lib/ep03-anim-g6.js brodyOnlyFill): intensity, colour, cone
 export const FILL = { intensity: 10, color: 0x6c80b8, angle: 0.3, penumbra: 0.7 };
+// APPROVED ROUGH-CUT CHANGE 3 (lib/ep03-anim-g6.js beamTouch): the beam's touch on its third fingertip (rig.fingersL[2],
+// its last segment, the lowest tip, the one his head shadow is a hair from), which its own arm keeps out of the beam;
+// k = the share of the beam's strength there, back = the spot's distance before the segment on the beam's ray
+export const TIP_TOUCH = { finger: 2, k: 1.1, back: 1.2 };   // k 1.1: the tip's mean luma on the freeze still matches the same tip with its arm's shadow switched off (the unblocked beam: 100 vs 91 at k 1.0)
 
 // Brody's turn: the whole figure turns `body` toward his door (behind him on his right: - yaw from facing the room),
 // the head turns `head` more, and the shoulders hunch up `hunch` (the arms' pivots and the head rise together).
@@ -202,6 +206,12 @@ export default async function ({ W, H, params, renderer }) {
   const fillI = P(params, 'g6fill', FILL.intensity);
   if (fillI > 0) brodyOnlyFill(scene, { from, at: v3(P(params, 'g6fillAt', bh0.top.clone().lerp(tipLow, 0.4).add(V(0.6, 0, 0)).toArray())), exclude: [guest],
     intensity: fillI, color: P(params, 'g6fillColor', FILL.color), angle: P(params, 'g6fillAngle', FILL.angle), penumbra: FILL.penumbra });
+  // APPROVED ROUGH-CUT CHANGE 3: a touch of the beam on its third fingertip (lib/ep03-anim-g6.js beamTouch), in every
+  // S19 picture (S19a, S19b, S19c and the stills: the same light and the same frozen hand, so it never blinks on or off
+  // across the cuts). 0 turns it off (the approved rough cut's look).
+  const touchK = P(params, 'tipTouch', TIP_TOUCH.k);
+  if (touchK > 0) rep.tipTouch = beamTouch(scene, light.key, guest.userData.rig.fingersL[TIP_TOUCH.finger][3], { from, k: touchK,
+    back: P(params, 'tipTouchBack', TIP_TOUCH.back) }).userData.touch;
   light.finish();
   // ---------------------------------------------------------------------------------------- per-frame state
   const camDir = lookAt.clone().sub(camPos).normalize();     // the lens axis (the wide: camLook; the close: its own)

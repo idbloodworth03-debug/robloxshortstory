@@ -696,12 +696,22 @@ def clack(seed='brass-clack'):
 
 
 # ============================================================================ B19: the freeze stinger
+FREEZE_LAYERS = {'boom': 0.6, 'body': 1.0, 'crack': 0.6, 'stab': 1.3, 'drive': 2.0}  # APPROVED ROUGH-CUT CHANGE 2 (the
+#   creator: 'approved with your recommendations'): the reviewer's weights (Part 2's were boom 1.0, body 0.55, crack 0.35,
+#   stab 0.5, no drive) and a tanh drive of 2 on the whole stinger, renormalized by sound.py to FREEZE_PEAK (-7.0 dBFS):
+#   less of the boom a phone speaker never plays, more of the body, the crack and the stab it does; the drive lowers the
+#   crest factor so the hit fills a phone under the same peak. Isolated, after the master gain (+3.1 dB), measured
+#   (scratchpad ep03-fix5/freeze_test.py): full-range momentary max -13.0 LUFS, 250 Hz high-passed -15.4, phone band
+#   (500 Hz - 8 kHz) -16.2, true peak -3.9 dBTP; still under the B17 CLACK by true peak and by loudness (check_sound)
+
+
 def freeze_hit(dur=0.5, seed='freeze-hit'):
     """B19's stinger: 'a 0.5 s dry hit with a short tail', on the freeze frame. Part 2's freeze stinger, the same
-    function and seed (the series' freeze sound): a sharp contact crack, a deep boom (72 -> 34 Hz, ringing about 0.4 s,
+    layers and seed (the series' freeze sound): a sharp contact crack, a deep boom (72 -> 34 Hz, ringing about 0.4 s,
     gently driven and low-passed at 160 Hz), a clean low-mid body for phone speakers (damped sines 180-290 Hz with a
     7 ms raised-cosine attack) and a short high string stab (a dissonant cluster bowed sfz, a 4 ms bow bite, dying in
-    about 0.2 s). Over in `dur`."""
+    about 0.2 s), mixed at FREEZE_LAYERS' weights (the creator approved the reviewer's at the rough cut) and saturated
+    together (tanh FREEZE_LAYERS['drive']). Over in `dur`. Peak 1."""
     rng = seeded(seed)
     n = n_(dur)
     t = t_(n)
@@ -712,8 +722,10 @@ def freeze_hit(dur=0.5, seed='freeze-hit'):
     stab = sd.strings([(1397.0, 1.0), (1480.0, 0.9), (1568.0, 0.85), (1661.0, 0.8)], dur, seed + '-stab', trem_hz=24,
                       gliss=lambda tt: 2 ** (1.0 * smoothstep(tt / 0.08) / 12),
                       dyn=lambda tt: np.minimum(1, tt / 0.004) * np.exp(-tt / 0.09), players=3, kmax_hz=12000)
-    x = lay((0, norm(boom), 1.0), (0, norm(body), 0.55), (0, crack, 0.35), (0, norm(stab), 0.5))[:n]
-    return x * np.clip((dur - t_(len(x))) / 0.04, 0, 1)
+    w = FREEZE_LAYERS
+    x = lay((0, norm(boom), w['boom']), (0, norm(body), w['body']), (0, crack, w['crack']), (0, norm(stab), w['stab']))[:n]
+    x = x * np.clip((dur - t_(len(x))) / 0.04, 0, 1)
+    return norm(np.tanh(w['drive'] * norm(x)))
 
 
 # ============================================================================ music (all original, no melody)

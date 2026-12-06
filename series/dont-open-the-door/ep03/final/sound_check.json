@@ -1180,8 +1180,8 @@
    "kind": "onset",
    "detected": 81.7586875,
    "err_ms": -8.0,
-   "own_onset_ms": 0.31,
-   "rise_db": 60.7,
+   "own_onset_ms": 0.21,
+   "rise_db": 64.6,
    "ok": true
   },
   {
@@ -1492,10 +1492,10 @@
    "LRA_LU": 3.0,
    "TP_dBTP": -1.8,
    "loudnorm": {
-    "input_i": -14.06,
+    "input_i": -14.05,
     "input_tp": -1.8,
     "input_lra": 2.7,
-    "input_thresh": -24.84
+    "input_thresh": -24.83
    }
   }
  },
@@ -1580,7 +1580,7 @@
    "sii_ok": true,
    "heard_voice": "YOU SEE YOU GOT TALL",
    "match_voice": 1.0,
-   "heard_mix": "YOU GOT TALL",
+   "heard_mix": "SAID YOU GOT TALL",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1614,7 +1614,7 @@
    "sii_ok": true,
    "heard_voice": "ONE SUNRISES AT SIX SUN",
    "match_voice": 0.5,
-   "heard_mix": "SEVEN SUNRISES AT SIX SUN",
+   "heard_mix": "THREE SUNRISES AT SIX SUN",
    "match_mix": 0.5,
    "dry_match": 1.0,
    "masked": false
@@ -2022,7 +2022,7 @@
    "sii_ok": true,
    "heard_voice": "I CATCH SAID",
    "match_voice": 1.0,
-   "heard_mix": "CALL CATCH SAID HE",
+   "heard_mix": "CALL CATCH SAID",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2141,7 +2141,7 @@
    "sii_ok": true,
    "heard_voice": "THEN IF HE TURNS HIS SHADOW HITS ITS HAND",
    "match_voice": 1.0,
-   "heard_mix": "BUT IF HE TURNS HIS SHADOW HITS ITS HAND",
+   "heard_mix": "THEN IF HE TURNS HIS SHADOW HITS ITS HAND",
    "match_mix": 1.0,
    "dry_match": 0.88,
    "masked": false
@@ -2243,7 +2243,7 @@
    "sii_ok": true,
    "heard_voice": "THEN BEFORE BRODIE TURNS TO HIS DOOR HE SAYS",
    "match_voice": 1.0,
-   "heard_mix": "THEN BEFORE BRODIE TURNS TO HIS DOOR HE IS",
+   "heard_mix": "THEN BEFORE BRODIE TURNS TO HIS DOOR OPEN",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2969,15 +2969,6 @@
   {
    "stem": "music",
    "t": 63.4667,
-   "edge": "panic riser",
-   "hf_db": -54.4,
-   "hf_before_db": -35.8,
-   "jump_db": -18.6,
-   "click": false
-  },
-  {
-   "stem": "music",
-   "t": 63.4667,
    "edge": "cold tone",
    "hf_db": -54.4,
    "hf_before_db": -35.8,
@@ -2988,6 +2979,15 @@
    "stem": "music",
    "t": 63.4667,
    "edge": "low pulse (returns)",
+   "hf_db": -54.4,
+   "hf_before_db": -35.8,
+   "jump_db": -18.6,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 63.4667,
+   "edge": "panic riser",
    "hf_db": -54.4,
    "hf_before_db": -35.8,
    "jump_db": -18.6,
@@ -3132,8 +3132,8 @@
    "stem": "fx",
    "t": 82.2667,
    "edge": "freeze",
-   "hf_db": -117.7,
-   "hf_before_db": -88.4,
+   "hf_db": -105.7,
+   "hf_before_db": -76.4,
    "jump_db": -29.3,
    "click": false
   },
@@ -3263,7 +3263,7 @@
     "stinger_tp_dbtp": -3.9,
     "tp_margin_db": 2.1,
     "scare_M_max": -6.7,
-    "stinger_M_max": -15.7,
+    "stinger_M_max": -13.0,
     "ok": true
    },
    "ok": true
@@ -3303,7 +3303,7 @@
   {
    "name": "loudness -14.0 LUFS +-0.05 (mix.wav)",
    "pass": true,
-   "measured": "-14.0 LUFS (loudnorm -14.06), LRA 3.0 LU"
+   "measured": "-14.0 LUFS (loudnorm -14.05), LRA 3.0 LU"
   },
   {
    "name": "true peak <= -1.5 dBTP (mix.wav)",
@@ -3343,7 +3343,7 @@
   {
    "name": "the stinger (freeze) stays under the biggest scare: true peak >= 1 dB under it, loudness under it",
    "pass": true,
-   "measured": "mix.wav: true peak -3.9 against -1.8 dBTP (margin +2.10 dB), M -15.7 against -6.7 LUFS"
+   "measured": "mix.wav: true peak -3.9 against -1.8 dBTP (margin +2.10 dB), M -13.0 against -6.7 LUFS"
   }
  ],
  "all_checks_pass": true

@@ -1475,14 +1475,14 @@
    "event": "freeze",
    "anchor": "event freeze",
    "peak_dbfs": -7.0,
-   "attack_ms": 3.1,
-   "onset_ms": 0.31,
+   "attack_ms": 0.4,
+   "onset_ms": 0.21,
    "hard_end": false,
    "duck_db": 8,
-   "note": "the freeze stinger (Part 2's file, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, deep boom 72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab) on the freeze frame; then the CTA over silence, no music",
-   "audible_db": 243.5,
+   "note": "the freeze stinger (Part 2's layers and seed, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, deep boom 72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab) on the freeze frame; then the CTA over silence, no music. APPROVED ROUGH-CUT CHANGE 2 (the creator: 'approved with your recommendations'): the reviewer's weights (boom 0.6, body 1.0, crack 0.6, stab 1.3; Part 2's were 1.0 / 0.55 / 0.35 / 0.5) and a whole-stinger tanh drive of 2, renormalized to -7.0 dBFS: more of it reaches a phone speaker (isolated, after the master gain: 250 Hz high-passed momentary max -15.4 LUFS, was -25.3; phone band -16.2, was -26.4); still under the B17 CLACK by true peak and by loudness (check_sound)",
+   "audible_db": 241.2,
    "audible_band_hz": 63,
-   "audible_at_s": 0.01
+   "audible_at_s": 0.04
   },
   {
    "id": "B19 s1 NARRATOR",
@@ -2372,9 +2372,9 @@
     "t": 81.7667,
     "peak_dbfs": -7.0,
     "true_peak_dbtp": -7.0,
-    "momentary_max_lufs": -18.7,
-    "hp250_peak_dbfs": -14.27,
-    "hp250_momentary_max_lufs": -28.4
+    "momentary_max_lufs": -16.1,
+    "hp250_peak_dbfs": -5.34,
+    "hp250_momentary_max_lufs": -18.6
    }
   },
   "clack_tops_every_other_hit": {
@@ -2480,6 +2480,41 @@
   }
  },
  "no_music_after_the_black": "B16-B18 music 'None', B19 'Stinger only': the music stem is exact digital silence from the black's hard cut to the end (the stinger is on the fx stem); the CTA is over silence.",
+ "approved_rough_cut_changes": {
+  "approval": "the creator approved the rough cut 'with your recommendations' (86.7 s, three changes)",
+  "freeze_stinger": {
+   "cue": "freeze",
+   "layers": {
+    "boom": 0.6,
+    "body": 1.0,
+    "crack": 0.6,
+    "stab": 1.3,
+    "drive": 2.0
+   },
+   "peak_dbfs": -7.0,
+   "was": {
+    "boom": 1.0,
+    "body": 0.55,
+    "crack": 0.35,
+    "stab": 0.5,
+    "drive": null
+   },
+   "decision": "the reviewer's weights (boom 0.6, body 1.0, crack 0.6, stab 1.3) plus a whole-stinger tanh drive of 2, renormalized to FREEZE_PEAK -7.0 dBFS: the freeze hit reaches a phone speaker; it stays under the B17 CLACK by true peak and by momentary loudness, full range and 250 Hz high-passed (big_hits; check_sound's stinger check)",
+   "isolated_after_master_gain": {
+    "momentary_max_lufs": -13.0,
+    "hp250_momentary_max_lufs": -15.4,
+    "phone_band_momentary_max_lufs": -16.2,
+    "true_peak_dbtp": -3.9,
+    "how": "the stinger alone, padded with 0.5 s of silence, x master gain +3.1 dB, ffmpeg ebur128 (phone band: 500 Hz high-pass x2, 8 kHz low-pass)"
+   },
+   "was_isolated_after_master_gain": {
+    "momentary_max_lufs": -15.6,
+    "hp250_momentary_max_lufs": -25.3,
+    "phone_band_momentary_max_lufs": -26.4,
+    "true_peak_dbtp": -3.9
+   }
+  }
+ },
  "voice_placement": {
   "voice_stem_vs_voice_track_max_abs": 1.4347273777359781e-07,
   "voice_track_padded_samples": 1440,

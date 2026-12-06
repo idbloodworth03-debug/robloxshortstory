@@ -90,6 +90,10 @@ function measure(scene, camera, spec, f) {
     out.guestHandLParts = partsPx(camera, r.wristL);
     out.guestHandRParts = partsPx(camera, r.wristR);
     out.guestTipsL = [0, 1, 2].map((k) => px(camera, guestFingertip(g, 'L', k)).slice(0, 2));
+    // each left fingertip's last segment (the one the beam lights; S19's third is lit by its beam touch, approved
+    // rough-cut change 3): its centre (the world box centre of its meshes) and its tight screen box
+    out.guestTipSegsL = r.fingersL.map((fs) => { const seg = fs[fs.length - 1]; seg.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(seg); return { c: px(camera, bb.getCenter(V(0, 0, 0))).slice(0, 2), box: meshPx(camera, seg) }; });
     out.guestTipsR = [0, 1, 2].map((k) => px(camera, guestFingertip(g, 'R', k)).slice(0, 2));
     out.guestBox = meshPx(camera, g, 1500);
     const top = r.head.localToWorld(V(0, 0, 0));

@@ -236,18 +236,21 @@ OVERLAYS = [
     "Corner clock, small, red, top-left: '5:59 AM' (B01-B06); flips to '6:00 AM' on the dawn (B07); spins '6:02 AM' to "
     "'5:57 PM' in the B14 time-lapse (from the cut on 'Up'), landing on 'sunset'; '5:58 PM' from B15's first frame; "
     "flips to '5:59 PM' on B16's click and stays to the end.",
-    "Top label 'DON'T OPEN THE DOOR - PART 3' (small, white, top safe zone) from the cut to S03 in B02 to the freeze.",
+    "Top label 'DON'T OPEN THE DOOR - PART 3' (small, white, top safe zone) from the cut to S03 in B02 to the scare "
+    "peak: it goes off on the hard cut that opens B17 (approved by the creator at the rough cut, so nothing sits on "
+    "its fingers in S19; before, it stayed to the freeze).",
     "Corner tally 'RULES BROKEN: 2' (carried over from Part 2) from the cut to S03 in B02; the 'RULE 3: BROKEN' stamp "
-    "slams center on 'back' in B12 and shrinks into it: 'RULES BROKEN: 3', on screen to the freeze, where it goes off "
-    "with the top label and the spoken captions (C5).",
+    "slams center on 'back' in B12 and shrinks into it: 'RULES BROKEN: 3', on screen to the scare peak, where it goes "
+    "off with the top label (approved by the creator at the rough cut; the spoken captions go off on the freeze, C5).",
     "B09-B10: the rule 3 strip, held from B09's start to B10's end (pause-bait).",
     "B10: Brody's name tag with an arrow: 'BRODY - SURVIVAL SKILLS: STILL 0' (bible 10.4's sequence).",
     "Sound captions, red: 'RRRIP.' on the blind coming down (B06) and 'CREEEAK.' (right side) on the black (B15). "
     "Nothing else is captioned as a sound.",
     "B18: a small white italic tag '(OUT LOUD)' above Milo's caption, off again for Brody's green 'WHY?' and 'WHAT'S "
     "BEHIND ME?'.",
-    "B19: a red flash on the freeze, a red marker circle around its fingers (taking in the edge of Brody's shadow a "
-    "hair from them), and the end card '1K LIKES = PART 4', on from the freeze to the end.",
+    "B19: a red flash on the freeze, a red marker circle around its fingers (round its lowest fingertip, lit by a touch "
+    "of the beam, and taking in the edge of Brody's shadow a hair from it; the lit tip approved by the creator at the "
+    "rough cut), and the end card '1K LIKES = PART 4', on from the freeze to the end.",
     "Caption colours: narrator white with one yellow or red key word; Brody green; Milo out loud white in quote marks "
     "under the '(OUT LOUD)' tag; sound captions red. In a beat with mixed speakers (B13, B14, B15, B18) each "
     "sentence takes its own speaker's colour, and the beat's one key word sits in the narrator's (or Milo's) words.",
@@ -369,7 +372,8 @@ BEATS = [
          music="Drone.",
          captions="THAT'S NOT ME. / IT'S BEEN USING / MY VOICE. (white, red on 'voice')",
          onscreen="The top label 'DON'T OPEN THE DOOR - PART 3' and the corner tally 'RULES BROKEN: 2' fade in on the "
-                  "cut to S03 and stay to the freeze. Clock '5:59 AM'.",
+                  "cut to S03 and stay to the scare peak (off on the hard cut that opens B17; approved by the creator "
+                  "at the rough cut). Clock '5:59 AM'.",
          emphasis=["voice"]),
     dict(part="FRIEND", dur=2.37, voice="BRODY", laugh=True, source="under the doorway, frame left of S02",
          narration="Bro. You got tall.",
@@ -686,7 +690,9 @@ BEATS = [
          music="None.",
          captions="THIS TIME, / HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. "
                   "/ IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
-         onscreen="(none)",
+         onscreen="The top label and the corner tally go off on this hard cut, frame 1 (approved by the creator at the "
+                  "rough cut: nothing on its fingers in S19); only the corner clock '5:59 PM' stays, low on the dark "
+                  "door in the S19 close.",
          emphasis=["hand"]),
     dict(part="CLIFFHANGER: DON'T TURN AROUND", dur=4.51, voice="MILO", speakers=["MILO", "MILO", "BRODY", "BRODY"],
          sources={"MILO": "behind the flashlight, off frame left of S19 (left of centre in S20)",
@@ -721,13 +727,16 @@ BEATS = [
          location="Brody's door (5:59 PM)",
          camera="S19 frozen (the freeze frame)",
          shots=["S19"],
-         sfx="A 0.5 s freeze stinger (a dry hit with a short tail), then the CTA over silence. On the loop, 'his door.' "
-             "hands over to the hook's latch click.",
+         sfx="A 0.5 s freeze stinger (a dry hit with a short tail; its body and string stab brought up and driven so it "
+             "reaches a phone speaker, still under the CLACK: approved by the creator at the rough cut), then the CTA "
+             "over silence. On the loop, 'his door.' hands over to the hook's latch click.",
          music="Stinger only.",
          captions="HIT 1K LIKES / FOR PART 4. / BEFORE BRODY TURNS / TO HIS DOOR. (red on 'door')",
          onscreen="End card '1K LIKES = PART 4' pops on the freeze and stays to the end. A red marker circle around its "
-                  "fingers (taking in the edge of Brody's shadow a hair from them). Clock '5:59 PM'. The tally, the top "
-                  "label and the spoken captions go off on the freeze (C5); only the CTA captions, under the card.",
+                  "fingers: round its lowest fingertip, lit by a touch of the beam (approved by the creator at the rough "
+                  "cut), taking in the edge of Brody's shadow a hair from it. Clock '5:59 PM'. The spoken captions go off "
+                  "on the freeze (C5); the tally and the top label are already off (since the scare peak); only the CTA "
+                  "captions, under the card.",
          emphasis=["door"]),
 ]
 

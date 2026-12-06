@@ -138,7 +138,7 @@
    "click_scan": [
     {
      "stem": "music",
-     "edge": "low pulse",
+     "edge": "night drone",
      "hf_db": -87.2,
      "hf_before_db": -74.8,
      "jump_db": -12.4,
@@ -146,7 +146,7 @@
     },
     {
      "stem": "music",
-     "edge": "night drone",
+     "edge": "low pulse",
      "hf_db": -87.2,
      "hf_before_db": -74.8,
      "jump_db": -12.4,
@@ -235,15 +235,7 @@
    "click_scan": [
     {
      "stem": "music",
-     "edge": "panic riser",
-     "hf_db": -54.4,
-     "hf_before_db": -35.8,
-     "jump_db": -18.6,
-     "click": false
-    },
-    {
-     "stem": "music",
-     "edge": "cold tone",
+     "edge": "pulse knock (phone band)",
      "hf_db": -54.4,
      "hf_before_db": -35.8,
      "jump_db": -18.6,
@@ -259,7 +251,15 @@
     },
     {
      "stem": "music",
-     "edge": "pulse knock (phone band)",
+     "edge": "panic riser",
+     "hf_db": -54.4,
+     "hf_before_db": -35.8,
+     "jump_db": -18.6,
+     "click": false
+    },
+    {
+     "stem": "music",
+     "edge": "cold tone",
      "hf_db": -54.4,
      "hf_before_db": -35.8,
      "jump_db": -18.6,
@@ -1602,9 +1602,9 @@
     },
     "fx": {
      "hf_before_db": -200.0,
-     "hf_at_cut_db": -30.6,
-     "hf_jump_db": 169.4,
-     "step_at_cut_vs_p99": 1.4,
+     "hf_at_cut_db": -21.9,
+     "hf_jump_db": 178.1,
+     "step_at_cut_vs_p99": 1.03,
      "cue_starts_here": [
       "freeze"
      ],
@@ -1615,9 +1615,9 @@
     },
     "mix": {
      "hf_before_db": -200.0,
-     "hf_at_cut_db": -27.5,
-     "hf_jump_db": 172.5,
-     "step_at_cut_vs_p99": 1.4,
+     "hf_at_cut_db": -18.8,
+     "hf_jump_db": 181.2,
+     "step_at_cut_vs_p99": 1.03,
      "cue_starts_here": [
       "freeze"
      ],
@@ -1985,10 +1985,10 @@
     "kind": "hit",
     "t": 81.7667,
     "true_peak_dbtp": -3.9,
-    "M_max": -15.7,
-    "S_max": -13.6,
-    "hp250_M_max": -25.3,
-    "hp250_S_max": -15.2
+    "M_max": -13.0,
+    "S_max": -13.3,
+    "hp250_M_max": -15.5,
+    "hp250_S_max": -14.7
    },
    {
     "what": "line B01 s1 BRODY",
@@ -2396,7 +2396,7 @@
     "t": 79.84,
     "true_peak_dbtp": -2.0,
     "M_max": -12.9,
-    "S_max": -14.4,
+    "S_max": -14.2,
     "hp250_M_max": -14.4,
     "hp250_S_max": -15.8
    },
@@ -2406,9 +2406,9 @@
     "t": 80.66,
     "true_peak_dbtp": -2.0,
     "M_max": -12.0,
-    "S_max": -13.7,
+    "S_max": -13.4,
     "hp250_M_max": -13.4,
-    "hp250_S_max": -15.3
+    "hp250_S_max": -14.9
    },
    {
     "what": "line B19 s1 NARRATOR",
@@ -2416,7 +2416,7 @@
     "t": 82.27,
     "true_peak_dbtp": -2.0,
     "M_max": -11.4,
-    "S_max": -13.5,
+    "S_max": -13.3,
     "hp250_M_max": -12.5,
     "hp250_S_max": -14.5
    },
@@ -2912,14 +2912,14 @@
  ],
  "aac_320k_test": {
   "how": "ffmpeg -c:a aac -b:a 320k -ar 48000 -ac 2 (Part 2's export settings), measured with ffmpeg ebur128",
-  "I_LUFS": -14.1,
+  "I_LUFS": -14.0,
   "LRA_LU": 3.0,
   "TP_dBTP": -1.7,
   "loudnorm": {
-   "input_i": -14.07,
+   "input_i": -14.06,
    "input_tp": -1.73,
    "input_lra": 2.7,
-   "input_thresh": -24.86
+   "input_thresh": -24.85
   },
   "tp_max_mp4": -1.5,
   "ok": true

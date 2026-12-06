@@ -56,8 +56,10 @@ EXCEPTIONS = {
            "smear there, nothing of the brass reads (looked at full size)"),
 }
 CHROME = ('clock', 'label', 'tally')  # the persistent HUD (F6: the corner clock, the top label, the corner tally): kept
-#   clear of every face; where its hands are the subject (S05's creep, S15, the S19b close) they come in from the top of
-#   frame under the HUD row, which stays put (Part 2 style): listed, not failed
+#   clear of every face; where its hands are the subject (S05's creep, S15) they come in from the top of frame under the
+#   HUD row, which stays put (Part 2 style): listed, not failed. In S19 (S19a, the S19b close, S19c and the freeze) the
+#   creator approved the HUD OFF its fingers (APPROVED ROUGH-CUT CHANGE 1): there a HUD box on a hand part FAILS
+HUD_OFF_HANDS = ('S19a', 'S19b', 'S19c', 'FREEZE')  # check_hud_off_hands: no HUD box on a tracked hand part on any frame
 STAMP_MARGIN = 10  # px: F6, the stamp's ink box stays this far from Brody's head and face (and its peephole) on every frame
 results = []
 
@@ -268,6 +270,53 @@ class Checker:
                (f'all below it (min gap {min(gaps):.0f} px)' if gaps else 'no caption with the strip')
                if not bad_strip else fmt_runs(bad_strip))
 
+    # ------------------------------------------------------------------ 2a. the HUD off its fingers in S19
+    def check_hud_off_hands(self):
+        """APPROVED ROUGH-CUT CHANGE 1: on every frame of S19a, S19b, S19c and the freeze, no HUD box (clock, label, tally;
+        settled or not) touches a tracked hand part (edit/tracks.json: one box per mesh, the palm and each finger segment,
+        mapped through the frame's view: the peak shake, the freeze punch-in); the label and the tally are off there. Also
+        the clock's smallest gap to its hand parts and to Brody's head box (tracks.json brodyHeadBox) per shot."""
+        ed = self.ed
+        bad, on, n = defaultdict(set), defaultdict(set), 0
+        gaps = {}
+
+        def gap(a, b):  # > 0: clear by that many px (the larger axis gap); <= 0: overlapping
+            return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
+
+        for sid in HUD_OFF_HANDS:
+            seg = ed.SEG[sid]
+            src = seg['source']['segment'] if seg['kind'] == 'freeze' else sid
+            g_hand, g_head = [], []
+            for f in range(seg['f0'], seg['f1']):
+                n += 1
+                hands = [kb for lab, kk, kb in self.keep_clear(f) if kk == 'hand']
+                lf = seg['source']['local_frame'] if seg['kind'] == 'freeze' else f - seg['f0']
+                hb = self.tracks['segments'][src].get('brodyHeadBox', [None] * (lf + 1))[lf]
+                head = ed.map_box(ed.view(f, seg), hb) if hb else None
+                for name, el, kind, grp, b, chk in self.boxes.get(f, []):
+                    if el not in CHROME:
+                        continue
+                    if el != 'clock':
+                        on[el].add(f)
+                    for kb in hands:
+                        if inter(b, kb) > 0:
+                            bad[(el, sid)].add(f)
+                    if el == 'clock':
+                        if hands:
+                            g_hand.append(min(gap(b, kb) for kb in hands))
+                        if head:
+                            g_head.append(gap(b, head))
+            gaps[sid] = (min(g_hand) if g_hand else None, min(g_head) if g_head else None)
+        ok = not bad and not on
+        report('S19a, S19b, S19c and the freeze: no HUD box (clock, label, tally) on any tracked hand part (the palm, each '
+               'finger segment) on any frame; the label and the tally off there (the creator approved the HUD off its '
+               'fingers)', ok,
+               (f'{n} frames, none touches; ' if ok else '; '.join([f'{a} x {b}\'s hand {fmt_runs(v)}' for (a, b), v in sorted(bad.items())]
+                                                                + [f'{k} on {fmt_runs(v)}' for k, v in on.items()]) + '; ')
+               + 'clock clear of its hand parts / of Brody\'s head box by at least: '
+               + ', '.join(f"{k} {'-' if a is None else f'{a:.0f}'} / {'-' if h is None else f'{h:.0f}'} px" for k, (a, h) in gaps.items())
+               + f"; clock at {E.CLOCK_XY_SEG.get('S19b')} in S19b, {E.CLOCK_XY} elsewhere")
+
     # ------------------------------------------------------------------ 2b. the freeze (C5)
     def check_freeze(self):
         """C5 on every freeze frame: captions, top label and tally off; the only captions are the CTA's (B19), under the
@@ -302,11 +351,14 @@ class Checker:
                or f"{self.N - f0} frames: clock, freeze circle, end card, B19's CTA captions only (each below the card)")
         lab = sorted(f for f, bs in self.boxes.items() if any(el == 'label' for _, el, *_ in bs))
         tal = sorted(f for f, bs in self.boxes.items() if any(el == 'tally' for _, el, *_ in bs))
-        on_ok = lab and tal and lab[0] == tal[0] == ed.SEG['S03a']['f0'] and lab[-1] == tal[-1] == f0 - 1 and len(runs(lab)) == len(runs(tal)) == 1
-        report("top label + tally on screen from the cut to S03 to the freeze (data.OVERLAYS), one run each", on_ok,
+        peak = self.FE['scare-peak']  # APPROVED ROUGH-CUT CHANGE 1: off on the scare-peak cut (S19a's first frame)
+        on_ok = (lab and tal and lab[0] == tal[0] == ed.SEG['S03a']['f0'] and lab[-1] == tal[-1] == peak - 1 == ed.f_label1 - 1
+                 and peak == ed.SEG['S19a']['f0'] and len(runs(lab)) == len(runs(tal)) == 1)
+        report("top label + tally on screen from the cut to S03 to the scare-peak cut (data.OVERLAYS; the creator approved "
+               "them off from the scare peak), one run each", on_ok,
                f'label f{lab[0]}-f{lab[-1]} ({len(lab)} frames, one run: {len(runs(lab)) == 1}); tally f{tal[0]}-f{tal[-1]} '
                f'(one run: {len(runs(tal)) == 1}); cut to S03 f{ed.SEG["S03a"]["f0"]}, '
-               f'freeze f{f0}')
+               f'scare-peak cut f{peak} (S19a f{ed.SEG["S19a"]["f0"]}), freeze f{f0}')
         # the end card's zone (y 715-1275) keeps clear of Brody's face and the circled fingers/shadow (after the punch)
         fz = self.tracks['freeze']['after_punch']
         card_top = E.CTA_XY[1] - E.CTA_CARD[1] / 2
@@ -625,14 +677,17 @@ class Checker:
         msgs.append(f"name tag arrow tip on Brody's tracked head ({nt['gap']} px off its {('left' if nt['side'] == 'left' else 'right')} "
                     f"edge, {nt['tip_frac']:.0%} down): max {max(errs):.1f} px over {len(errs)} settled frames "
                     f"(S11 lf {nt['lf'][0]}-{nt['lf'][1] - 1}, f{s11['f0'] + nt['lf'][0]}-f{s11['f0'] + nt['lf'][1] - 1})")
-        # the freeze circle: round the lowest fingertip and the shadow edge (after the punch), r 46
+        # the freeze circle: round the lowest fingertip, its lit last segment (approved rough-cut change 3: the beam's
+        # touch) and the shadow edge (after the punch), r 46: each at least 8 px inside the circle
         fz = tr['freeze']['after_punch']
         circ = [b for _, el, _, _, b, _ in self.boxes.get(self.N - 1, []) if el == 'freeze circle'][0]
         cc = ((circ[0] + circ[2]) / 2, (circ[1] + circ[3]) / 2)
         low = max(fz['tipsL'], key=lambda p: p[1])
-        d_tip, d_edge = math.dist(cc, low), math.dist(cc, fz['shadowEdge'])
-        ok &= d_tip <= E.FREEZE_CIRCLE_R - 8 and d_edge <= E.FREEZE_CIRCLE_R - 8 and circ[2] <= SAFE[2] + 1 and circ[1] >= SAFE[1] - 1
+        d_tip, d_lit, d_edge = math.dist(cc, low), math.dist(cc, fz['litTip']['centre']), math.dist(cc, fz['shadowEdge'])
+        ok &= (max(d_tip, d_lit, d_edge) <= E.FREEZE_CIRCLE_R - 8 and circ[2] <= SAFE[2] + 1 and circ[1] >= SAFE[1] - 1
+               and tr['freeze']['litTip']['finger'] == 2)
         msgs.append(f'freeze circle centre ({cc[0]:.1f}, {cc[1]:.1f}) r {E.FREEZE_CIRCLE_R}: lowest fingertip {d_tip:.1f} px from it, '
+                    f"its lit last segment's centre {d_lit:.1f} px (finger {tr['freeze']['litTip']['finger']}, S19.js TIP_TOUCH), "
                     f'shadow edge {d_edge:.1f} px (gap {tr["freeze"]["shadowGapPx"]} px in the source frame), box '
                     f'{[round(v) for v in circ]}')
         # the strip above its head in S10a (clear of the peephole), under Brody's chin in S11, captions below it
@@ -1037,6 +1092,7 @@ def main():
     have = ck.check_file() if not a.no_pixels else False
     ck.check_timeline()
     ck.check_layout()
+    ck.check_hud_off_hands()
     ck.check_freeze()
     ck.check_captions()
     ck.check_texts()

@@ -166,7 +166,7 @@
       "continues": false,
       "sfx": "VOICE: NARRATOR (am_adam x1.09). None under the line. Faint room tone.",
       "music": "Drone.",
-      "onscreen_text": "The top label 'DON'T OPEN THE DOOR - PART 3' and the corner tally 'RULES BROKEN: 2' fade in on the cut to S03 and stay to the freeze. Clock '5:59 AM'. Captions: THAT'S NOT ME. / IT'S BEEN USING / MY VOICE. (white, red on 'voice')",
+      "onscreen_text": "The top label 'DON'T OPEN THE DOOR - PART 3' and the corner tally 'RULES BROKEN: 2' fade in on the cut to S03 and stay to the scare peak (off on the hard cut that opens B17; approved by the creator at the rough cut). Clock '5:59 AM'. Captions: THAT'S NOT ME. / IT'S BEEN USING / MY VOICE. (white, red on 'voice')",
       "emphasis": [
         "voice"
       ],
@@ -2032,7 +2032,7 @@
       "continues": false,
       "sfx": "VOICE: NARRATOR (am_adam x1.09). The scare peak on frame 1: a hard brass CLACK with sub-bass, the loudest sound in the episode. Then silence under the lines.",
       "music": "None.",
-      "onscreen_text": "(none) Captions: THIS TIME, / HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
+      "onscreen_text": "The top label and the corner tally go off on this hard cut, frame 1 (approved by the creator at the rough cut: nothing on its fingers in S19); only the corner clock '5:59 PM' stays, low on the dark door in the S19 close. Captions: THIS TIME, / HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
       "emphasis": [
         "hand"
       ],
@@ -2356,9 +2356,9 @@
         }
       ],
       "continues": true,
-      "sfx": "VOICE: NARRATOR (am_adam x1.09). A 0.5 s freeze stinger (a dry hit with a short tail), then the CTA over silence. On the loop, 'his door.' hands over to the hook's latch click.",
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A 0.5 s freeze stinger (a dry hit with a short tail; its body and string stab brought up and driven so it reaches a phone speaker, still under the CLACK: approved by the creator at the rough cut), then the CTA over silence. On the loop, 'his door.' hands over to the hook's latch click.",
       "music": "Stinger only.",
-      "onscreen_text": "End card '1K LIKES = PART 4' pops on the freeze and stays to the end. A red marker circle around its fingers (taking in the edge of Brody's shadow a hair from them). Clock '5:59 PM'. The tally, the top label and the spoken captions go off on the freeze (C5); only the CTA captions, under the card. Captions: HIT 1K LIKES / FOR PART 4. / BEFORE BRODY TURNS / TO HIS DOOR. (red on 'door')",
+      "onscreen_text": "End card '1K LIKES = PART 4' pops on the freeze and stays to the end. A red marker circle around its fingers: round its lowest fingertip, lit by a touch of the beam (approved by the creator at the rough cut), taking in the edge of Brody's shadow a hair from it. Clock '5:59 PM'. The spoken captions go off on the freeze (C5); the tally and the top label are already off (since the scare peak); only the CTA captions, under the card. Captions: HIT 1K LIKES / FOR PART 4. / BEFORE BRODY TURNS / TO HIS DOOR. (red on 'door')",
       "emphasis": [
         "door"
       ],

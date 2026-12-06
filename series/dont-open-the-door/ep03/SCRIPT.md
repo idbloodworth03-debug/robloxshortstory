@@ -84,7 +84,7 @@ Every line in order, with what we see. The full per-beat production columns are 
 
 **B02** `0:01.94` _'That's not me.' over S03: hard cut to Milo exactly where Part 2 left him, on the hall floor by the open closet, both hands clamped over his mouth. Cut on 'It's' to S04: a dark side-on two-shot, Brody small at left in the doorway's mouth, the shape towering over him, stooped. It doesn't move._  
 **MILO (V.O.):** That's not me. It's been using my voice.  
-*Overlays:* The top label 'DON'T OPEN THE DOOR - PART 3' and the corner tally 'RULES BROKEN: 2' fade in on the cut to S03 and stay to the freeze. Clock '5:59 AM'.
+*Overlays:* The top label 'DON'T OPEN THE DOOR - PART 3' and the corner tally 'RULES BROKEN: 2' fade in on the cut to S03 and stay to the scare peak (off on the hard cut that opens B17; approved by the creator at the rough cut). Clock '5:59 AM'.
 
 **B03** `0:05.27` _S02: Brody looks up and up at the shape. On 'tall' his arms swing open for a hug. The shape doesn't move._  
 **BRODY, under the doorway, frame left of S02:** Bro. You got tall.
@@ -143,7 +143,8 @@ Every line in order, with what we see. The full per-beat production columns are 
 *Overlays:* The clock flips '5:58 PM' to '5:59 PM' on the click.
 
 **B17** `1:08.27` _Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.5 s hold before the line (story v3.1; v3's was 0.95 s). 'This time, he didn't say a word. It found him anyway.' over the wide. In the gap before 'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow hits its hand.' The staging those lines point at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand. Nothing moves: it is lit._  
-**MILO (V.O.):** This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.
+**MILO (V.O.):** This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.  
+*Overlays:* The top label and the corner tally go off on this hard cut, frame 1 (approved by the creator at the rough cut: nothing on its fingers in S19); only the corner clock '5:59 PM' stays, low on the dark door in the S19 close.
 
 **B18** `1:17.26` _S20: Milo behind the flashlight, the beam toward camera (a soft flare), framed left of centre. He says it out loud (no lip-sync: his mouth decal never moves). Cut on 'Don't' to S19 (wide): Brody, front-on in the beam, stays still through 'Don't turn around.' and his flat 'Why?' (no lip-sync). On 'behind' his head and shoulders begin a quarter turn toward his door; the edge of his shadow edges toward its fingers but never reaches them. The freeze (B19) comes right after 'me?' (0.3 s)._  
 **MILO (OUT LOUD), behind the flashlight, off frame left of S19 (left of centre in S20):** Brody. Don't turn around.  
@@ -152,7 +153,7 @@ Every line in order, with what we see. The full per-beat production columns are 
 
 **B19** `1:21.77` _Freeze on S19's last frame with a red flash. The end card pops._  
 **MILO (V.O.):** Hit one thousand likes for part four. Before Brody turns to his door.  
-*Overlays:* End card '1K LIKES = PART 4' pops on the freeze and stays to the end. A red marker circle around its fingers (taking in the edge of Brody's shadow a hair from them). Clock '5:59 PM'. The tally, the top label and the spoken captions go off on the freeze (C5); only the CTA captions, under the card.
+*Overlays:* End card '1K LIKES = PART 4' pops on the freeze and stays to the end. A red marker circle around its fingers: round its lowest fingertip, lit by a touch of the beam (approved by the creator at the rough cut), taking in the edge of Brody's shadow a hair from it. Clock '5:59 PM'. The spoken captions go off on the freeze (C5); the tally and the top label are already off (since the scare peak); only the CTA captions, under the card.
 
 ---
 
@@ -284,13 +285,13 @@ One rule strip, never the whole note: H.'s marker handwriting on a torn strip of
 ```
 
 - Corner clock, small, red, top-left: '5:59 AM' (B01-B06); flips to '6:00 AM' on the dawn (B07); spins '6:02 AM' to '5:57 PM' in the B14 time-lapse (from the cut on 'Up'), landing on 'sunset'; '5:58 PM' from B15's first frame; flips to '5:59 PM' on B16's click and stays to the end.
-- Top label 'DON'T OPEN THE DOOR - PART 3' (small, white, top safe zone) from the cut to S03 in B02 to the freeze.
-- Corner tally 'RULES BROKEN: 2' (carried over from Part 2) from the cut to S03 in B02; the 'RULE 3: BROKEN' stamp slams center on 'back' in B12 and shrinks into it: 'RULES BROKEN: 3', on screen to the freeze, where it goes off with the top label and the spoken captions (C5).
+- Top label 'DON'T OPEN THE DOOR - PART 3' (small, white, top safe zone) from the cut to S03 in B02 to the scare peak: it goes off on the hard cut that opens B17 (approved by the creator at the rough cut, so nothing sits on its fingers in S19; before, it stayed to the freeze).
+- Corner tally 'RULES BROKEN: 2' (carried over from Part 2) from the cut to S03 in B02; the 'RULE 3: BROKEN' stamp slams center on 'back' in B12 and shrinks into it: 'RULES BROKEN: 3', on screen to the scare peak, where it goes off with the top label (approved by the creator at the rough cut; the spoken captions go off on the freeze, C5).
 - B09-B10: the rule 3 strip, held from B09's start to B10's end (pause-bait).
 - B10: Brody's name tag with an arrow: 'BRODY - SURVIVAL SKILLS: STILL 0' (bible 10.4's sequence).
 - Sound captions, red: 'RRRIP.' on the blind coming down (B06) and 'CREEEAK.' (right side) on the black (B15). Nothing else is captioned as a sound.
 - B18: a small white italic tag '(OUT LOUD)' above Milo's caption, off again for Brody's green 'WHY?' and 'WHAT'S BEHIND ME?'.
-- B19: a red flash on the freeze, a red marker circle around its fingers (taking in the edge of Brody's shadow a hair from them), and the end card '1K LIKES = PART 4', on from the freeze to the end.
+- B19: a red flash on the freeze, a red marker circle around its fingers (round its lowest fingertip, lit by a touch of the beam, and taking in the edge of Brody's shadow a hair from it; the lit tip approved by the creator at the rough cut), and the end card '1K LIKES = PART 4', on from the freeze to the end.
 - Caption colours: narrator white with one yellow or red key word; Brody green; Milo out loud white in quote marks under the '(OUT LOUD)' tag; sound captions red. In a beat with mixed speakers (B13, B14, B15, B18) each sentence takes its own speaker's colour, and the beat's one key word sits in the narrator's (or Milo's) words.
 - Not used in Part 3: the full rules note, the knock counter, the battery icon, door-to-door arrows, the corner pops, the goofy music.
 

@@ -94,7 +94,8 @@ KNOCK_RMS, KNOCK_DUCK_ENV = -31.0, (0.01, 0.12, 0.06, 0.02)  # B15's phone-band 
 RISER_DUR, RISER_PEAK = 2.0, -24.0  # B15's panic riser into the black (E1): length (s), peak (dBFS)
 BWOMP_PEAK = -13.0  # B08's laugh sting (the last gags' level; -18 barely registered on a phone)
 FREEZE_PEAK = -7.0  # the stinger, as Part 2 placed it (-8.5 left it the quietest thing in the last 5 s on a phone): under
-#   the scare by true peak and loudness (E1), checked by check_sound
+#   the scare by true peak and loudness (E1), checked by check_sound. Its layers and drive: sfx.FREEZE_LAYERS (approved
+#   rough-cut change 2), renormalized to this peak
 WAV_CEILING = -1.8  # dBTP, the WAV master's ceiling (Part 2's: ffmpeg's AAC at 320k overshoots the WAV by ~0.2 dB)
 REST_CEILING = -2.0  # dBTP, the ceiling everywhere but the CLACK: the CLACK is the one loudest peak (0.2 dB over all else;
 #   lower costs the voice lines: the master gain puts their own peaks near -2.0 dBTP, and the limiter must leave them be)
@@ -458,9 +459,15 @@ def build():
                   f"master, on the peak-shake frame; the loudest sound in the episode (checked: big_hits, check_sound, sound_listen); its "
                   f"tail ducks {CLACK_DUCK:.0f} dB under 'This time,' from {CLACK_DUCK_AFTER} s; after it, silence under the lines")
     ev('scare-peak', clack, peak=CLACK_PEAK, duck=CLACK_DUCK, duck_after=CLACK_DUCK_AFTER, note=clack_note)
+    FL = sfx.FREEZE_LAYERS
     ev('freeze', sfx.freeze_hit(), peak=FREEZE_PEAK, duck=8, duck_after=0.25,
-       note="the freeze stinger (Part 2's file, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, deep boom "
-            "72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab) on the freeze frame; then the CTA over silence, no music")
+       note=f"the freeze stinger (Part 2's layers and seed, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, "
+            f"deep boom 72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab) on the freeze frame; then the CTA over "
+            f"silence, no music. APPROVED ROUGH-CUT CHANGE 2 (the creator: 'approved with your recommendations'): the "
+            f"reviewer's weights (boom {FL['boom']}, body {FL['body']}, crack {FL['crack']}, stab {FL['stab']}; Part 2's were "
+            f"1.0 / 0.55 / 0.35 / 0.5) and a whole-stinger tanh drive of {FL['drive']:g}, renormalized to {FREEZE_PEAK} dBFS: "
+            f"more of it reaches a phone speaker (isolated, after the master gain: 250 Hz high-passed momentary max -15.4 LUFS, "
+            f"was -25.3; phone band -16.2, was -26.4); still under the B17 CLACK by true peak and by loudness (check_sound)")
 
     # ------------------------------------------------ music: the night (drone + pulse) to the light
     t_hold, t_sprint = EV['door-hold'], EV['sprint']
@@ -841,6 +848,21 @@ def main():
                                                   "frame): the thud is on the contact frame measured from the clip"}},
                 'no_music_after_the_black': "B16-B18 music 'None', B19 'Stinger only': the music stem is exact digital silence from the "
                                             "black's hard cut to the end (the stinger is on the fx stem); the CTA is over silence.",
+                'approved_rough_cut_changes': {
+                    'approval': "the creator approved the rough cut 'with your recommendations' (86.7 s, three changes)",
+                    'freeze_stinger': {'cue': 'freeze', 'layers': dict(sfx.FREEZE_LAYERS), 'peak_dbfs': FREEZE_PEAK,
+                                       'was': {'boom': 1.0, 'body': 0.55, 'crack': 0.35, 'stab': 0.5, 'drive': None},
+                                       'decision': "the reviewer's weights (boom 0.6, body 1.0, crack 0.6, stab 1.3) plus a whole-stinger "
+                                                   "tanh drive of 2, renormalized to FREEZE_PEAK -7.0 dBFS: the freeze hit reaches a phone "
+                                                   "speaker; it stays under the B17 CLACK by true peak and by momentary loudness, full "
+                                                   "range and 250 Hz high-passed (big_hits; check_sound's stinger check)",
+                                       'isolated_after_master_gain': {'momentary_max_lufs': -13.0, 'hp250_momentary_max_lufs': -15.4,
+                                                                      'phone_band_momentary_max_lufs': -16.2, 'true_peak_dbtp': -3.9,
+                                                                      'how': 'the stinger alone, padded with 0.5 s of silence, x master gain '
+                                                                             '+3.1 dB, ffmpeg ebur128 (phone band: 500 Hz high-pass x2, 8 kHz '
+                                                                             'low-pass)'},
+                                       'was_isolated_after_master_gain': {'momentary_max_lufs': -15.6, 'hp250_momentary_max_lufs': -25.3,
+                                                                          'phone_band_momentary_max_lufs': -26.4, 'true_peak_dbtp': -3.9}}},
                 'voice_placement': {'voice_stem_vs_voice_track_max_abs': R['voice_residual'],
                                     'voice_track_padded_samples': R['voice_pad'],
                                     'lines': {L['name']: {'sample': L['i0'], 'residual_vs_voice_track_db': L['match_db']} for L in R['lines']}}})

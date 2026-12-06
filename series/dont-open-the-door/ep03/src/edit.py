@@ -131,15 +131,20 @@ CLOCK_XY_SEG = {
     #                    frame (the clock spins from this cut): 10 px up keeps it clear
     'S15': (84, 414),  # S15: its brass peephole (its face) sits at x 194-296, y 253-365, behind the corner spot: the
     #                    clock drops under it (19 px clear) for the shot
+    'S19b': (84, 940),  # APPROVED ROUGH-CUT CHANGE 1 (the creator: 'approved with your recommendations'): the S19b close
+    #   fills the corner spot with its fingers (its hand parts run from the top-left corner down to y ~850): the clock
+    #   moves off them onto the dark door, frame left: its ink x 84-326, y 912-968, under every hand part in that
+    #   column (their lowest bottom there: y 578) and above Brody's head box (its highest top over the push: y 987)
+    #   through the whole 3D push; src/check_picture.py tests every frame
 }
 TALLY_XY = (920, 284)
 TALLY_XY_SEG = {'S04': (600, 380)}  # S04: its head (x 669-994, y 67-434; its brass peephole, its face, x 688-726,
 #   y 262-340) fills the corner spot: the tally drops under the clock for the shot (right edge x 600: ~69 px left of
 #   its head, ~30 px under the clock, far above Brody's head at y 706)
-LABEL_TALLY_OFF_SEGS = set()  # data.OVERLAYS: the label and the tally stay 'to the freeze', where they go off with the
-#   spoken captions (C5). Shots listed here would take them off early (from the first listed shot's first frame): the
-#   option for S19 ({'S19a', 'S19b', 'S20', 'S19c'}), where its left hand comes in under the HUD row as it does in S05's
-#   creep (the HUD stays put there too; every face stays clear)
+LABEL_TALLY_OFF_SEGS = {'S19a', 'S19b', 'S20', 'S19c'}  # APPROVED ROUGH-CUT CHANGE 1 (the creator: 'approved with your
+#   recommendations'): the top label and the tally go off on the scare-peak cut (S19a's first frame, f2048; data.OVERLAYS),
+#   so nothing sits on its fingers in S19 (its left hand comes in under the HUD row there); before, they stayed to the
+#   freeze, where C5 takes them off with the spoken captions. Only the corner clock stays to the end (C5)
 STAMP_REST = (640, 1100)  # centre at rest in S13: on the floor right of its low hand (x <= 395), under Brody's head
 #   and over the B12 caption (top y 1208). F6: a stamp is never over a head or a face, on ANY of its frames: the 170%
 #   slam grows up from the resting bottom edge, so its first frame reaches y ~926, >= 10 px under Brody's head box
@@ -1417,8 +1422,13 @@ def build_tracks():
     src = next(s for s in tl['segments'] if s['id'] == 'FREEZE')['source']
     last = R[src['segment']][src['local_frame']]
     tips, edge = last['guestTipsL'], last['shadowEdge']
-    low = max(tips, key=lambda p: p[1])  # the lowest fingertip: the one Brody's shadow edge is a hair from
-    centre = [round((low[0] + edge[0]) / 2, 1), round((low[1] + edge[1]) / 2, 1)]
+    low_i = max(range(len(tips)), key=lambda i: tips[i][1])
+    low = tips[low_i]  # the lowest fingertip: the one Brody's shadow edge is a hair from
+    # APPROVED ROUGH-CUT CHANGE 3: that fingertip's last segment is lit now (S19.js TIP_TOUCH, the beam's touch), so the
+    # circle rings the lit tip: it is centred between the lit segment's centre (track_page.js guestTipSegsL) and the
+    # shadow edge (before: between the fingertip's end point and the shadow edge, 23 px lower, round a dark tip)
+    lit = last['guestTipSegsL'][low_i]
+    centre = [round((lit['c'][0] + edge[0]) / 2, 1), round((lit['c'][1] + edge[1]) / 2, 1)]
     # C5 punch-in: 100% -> up to 120%, eased out over 8 frames, centred on the action. Everything sits at the frame's
     # right edge (the circle's right edge at x 927 already, before any punch), so the fixed point of the zoom is solved:
     # for the largest zoom (1% steps from 1.20) there is a fixed point that keeps the circle (with its stroke) inside
@@ -1453,12 +1463,14 @@ def build_tracks():
     z, (fx, fy) = zoom, fix
     after = lambda p: [round(fx + (p[0] - fx) * z, 1), round(fy + (p[1] - fy) * z, 1)]  # noqa: E731
     fb = lambda b: None if not b else after(b[:2]) + after(b[2:])  # noqa: E731
-    out['freeze'] = {'source': src, 'tipsL': tips, 'lowestTip': low, 'shadowEdge': edge, 'shadowGapPx': last.get('shadowGapPx'),
+    out['freeze'] = {'source': src, 'tipsL': tips, 'lowestTip': low, 'litTip': {'finger': low_i, 'centre': lit['c'], 'box': lit['box']},
+                     'shadowEdge': edge, 'shadowGapPx': last.get('shadowGapPx'),
                      'shadowOn': last.get('shadowOn'), 'brodyHeadBox': last['brodyHeadBox'], 'brodyFaceBox': last['brodyFaceBox'],
                      'brodyFaceCos': last.get('brodyFaceCos'), 'guestPeep': last['guestPeep'], 'guestPeepBox': last['guestPeepBox'],
                      'guestHeadBox': last['guestHeadBox'], 'guestHandLBox': last['guestHandLBox'], 'guestHandRBox': last['guestHandRBox'],
                      'circle_centre': centre, 'circle_r': FREEZE_CIRCLE_R, 'punch': punch,
-                     'after_punch': {'tipsL': [after(p) for p in tips], 'shadowEdge': after(edge), 'circle_centre': after(centre),
+                     'after_punch': {'tipsL': [after(p) for p in tips], 'litTip': {'centre': after(lit['c']), 'box': fb(lit['box'])},
+                                     'shadowEdge': after(edge), 'circle_centre': after(centre),
                                      'circle_r': FREEZE_CIRCLE_R,
                                      'brodyHeadBox': fb(last['brodyHeadBox']), 'brodyFaceBox': fb(last['brodyFaceBox']),
                                      'guestPeepBox': fb(last['guestPeepBox']), 'guestHeadBox': fb(last['guestHeadBox']),
@@ -1481,13 +1493,14 @@ def build_tracks():
         "shot; name_tag = its side and S11 span; freeze = S19c's last frame (the freeze frame): the fingertips (ep03-set.js "
         "guestFingertip), the edge of Brody's head shadow nearest them (ep03-anim-g6.js fineShadowGap: ray casts from the "
         "scene's own beam position S19.js BULB, 1 px steps), Brody's face; the circle is centred between the lowest "
-        "fingertip and the shadow edge; punch = C5's punch-in about the circle (the largest zoom <= 1.2 keeping the circle, "
+        "fingertip's last segment (litTip: lit by the beam's touch, S19.js TIP_TOUCH; its world box centre projected) and "
+        "the shadow edge; punch = C5's punch-in about the circle (the largest zoom <= 1.2 keeping the circle, "
         "his face and its peephole in the safe zone's width and above the end card); after_punch maps them through it "
         "(x' = fx + (x - fx) * zoom). Local three.js render data, not AI output.")
     (EP / 'edit' / 'tracks.json').write_text(json.dumps(out, separators=(',', ':')))
     print(f"wrote edit/tracks.json: {len(out['segments'])} segments, faces in {sorted(out['faces'])}, "
           f"{len(out['keep_clear'])} keep-clear entries; S12 ring {ring}; strip {out['strip']}; name tag {out['name_tag']['lf']}; "
-          f"freeze circle {centre} -> {after(centre)}, punch {punch}, lowest tip {low}, shadow edge {edge}, gap "
+          f"freeze circle {centre} -> {after(centre)}, punch {punch}, lowest tip {low}, lit tip centre {lit['c']}, shadow edge {edge}, gap "
           f"{last.get('shadowGapPx')} px")
 
 

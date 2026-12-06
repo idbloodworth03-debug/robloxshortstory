@@ -185,3 +185,105 @@ export function miloAt(t) {
   const b = Math.sin(2 * Math.PI * (t - 0.3) / MILO_BREATH.period);
   return { pitch: spline(MILO_KEYS.pitch, t), fwd: spline(MILO_KEYS.fwd, t), rise: b * MILO_BREATH.rise };
 }
+
+// ------------------------------------------------------------------------------------------------ the beam's touch
+// APPROVED ROUGH-CUT CHANGE 3 (the creator approved the rough cut 'with your recommendations', which included this one):
+// a touch of the flashlight beam on its THIRD fingertip (rig.fingersL[2], the lowest one, the one Brody's head shadow is
+// a hair from). In the approved look that fingertip was the only one the beam missed: measured with ray casts from
+// S19.js BULB, its own left arm (rig.armL, its sleeve) stands in the beam 3.3 units before the tip, so the tip sat in
+// the monster's OWN shadow (luma ~12 on the freeze frame), and at phone size the freeze circle round it held a small
+// dark tick, not a fingertip. It is not Brody's shadow (debug renders with his shadow switched off change nothing there).
+// The touch is a light change only (no pose, no camera, the monster frozen as before; Brody's shadow and its gap to the
+// fingers are the key's and do not change):
+//   - one small spot ON THE BEAM'S OWN RAY to the fingertip (the same direction as the key, so the fingertip is shaded
+//     exactly as the beam would shade it), set `back` units before the fingertip: past the arm that blocks the key, so
+//     the arm is behind it and gets none of its light;
+//   - shaped by a gobo (its light map) to the fingertip segment's own silhouette as seen from that spot, with a soft
+//     inner margin, so its light lands on the fingertip and nothing else: the wall, the casing and Brody's beanie get
+//     none of it (it casts shadows too, the fingertip included);
+//   - the beam's strength there: the key's intensity over distance^decay, times the key's cone falloff and cookie at
+//     the fingertip's angle off the beam's axis (what the beam would give the tip if the arm were not in the way), times
+//     `k`; no falloff of its own (decay 0: the far bulb's even light, not a near point's).
+// Static: the light, the monster (frozen) and the gobo never change, so the touch is the same on every frame (nothing
+// pops). Returns the light (userData.touch: the numbers).
+export function beamTouch(scene, key, part, { from, k = 1, back = 1.2, margin = 1.3, tex = 2048, edge = [10, 22], mapSize = 2048 } = {}) {
+  part.updateMatrixWorld(true);
+  const pts = [], tris = [];
+  part.traverse((m) => {
+    if (!m.isMesh || !m.geometry || !m.geometry.attributes.position) return;
+    const pos = m.geometry.attributes.position, idx = m.geometry.index, base = pts.length;
+    for (let i = 0; i < pos.count; i++) pts.push(V().fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
+    const n = idx ? idx.count : pos.count;
+    for (let i = 0; i + 2 < n; i += 3) tris.push([0, 1, 2].map((j) => base + (idx ? idx.getX(i + j) : i + j)));
+  });
+  const bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(V());
+  const dir = c.clone().sub(from), dKey = dir.length();
+  dir.normalize();
+  const at = c.clone().addScaledVector(dir, -back);
+  // the beam's strength at c
+  key.updateMatrixWorld(true); key.target.updateMatrixWorld(true);
+  const kp = key.getWorldPosition(V()), axis = key.target.getWorldPosition(V()).sub(kp).normalize();
+  const theta = axis.angleTo(c.clone().sub(kp).normalize());
+  const cosO = Math.cos(key.angle), cosI = Math.cos(key.angle * (1 - key.penumbra));
+  const sm = (x) => { const t = Math.min(1, Math.max(0, (x - cosO) / (cosI - cosO))); return t * t * (3 - 2 * t); };
+  const cone = sm(Math.cos(theta));
+  // the key's cookie (ep03-set.js beamCookie, an sRGB canvas over black): its radial stops, value = mean(rgb) x alpha
+  const stops = [[0, 1], [0.32, 0.95 * 248.3 / 255], [0.45, 0.62 * 186.7 / 255], [0.52, 0.75 * 221.7 / 255], [0.8, 0.25 * 108.3 / 255], [1, 0]];
+  const r = Math.tan(theta) / Math.tan(key.angle);
+  let ck = 0;
+  for (let i = 0; i < stops.length - 1; i++) if (r >= stops[i][0] && r <= stops[i + 1][0]) { const u = (r - stops[i][0]) / (stops[i + 1][0] - stops[i][0]); ck = stops[i][1] + u * (stops[i + 1][1] - stops[i][1]); }
+  const lin = (s) => (s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4));
+  const intensity = key.intensity * cone * lin(ck) / Math.pow(dKey, key.decay) * k;
+  // the spot: on the ray, aimed at the fingertip, its cone just wider than the segment
+  let maxA = 0;
+  for (const p of pts) maxA = Math.max(maxA, dir.angleTo(p.clone().sub(at)));
+  const s = new THREE.SpotLight(key.color, intensity, 0, Math.min(1.2, maxA * margin), 0, 0);
+  s.name = 'G6_BEAM_TOUCH';
+  s.position.copy(at); s.target.position.copy(c);
+  s.castShadow = true; s.shadow.mapSize.set(mapSize, mapSize); s.shadow.bias = -0.0004; s.shadow.normalBias = 0.001; s.shadow.radius = 1;
+  s.shadow.camera.near = 0.05; s.shadow.camera.far = back + 6;
+  scene.add(s, s.target);
+  s.updateMatrixWorld(true); s.target.updateMatrixWorld(true);
+  s.shadow.updateMatrices(s);
+  // the gobo: the segment's exact silhouette from the spot (every triangle through the spot's own map projection, filled
+  // and thresholded), then a soft inner edge from a chamfer distance transform (3-4 weights, ~Euclidean): 0 within
+  // edge[0] texels of the silhouette, rising smoothly to 1 at edge[1] texels in (at 2048 texels across the spot's cone
+  // about 0.0012 and 0.005 units on the fingertip). No ray of the touch passes the fingertip's edge, so none reaches the
+  // wall behind it (a convex hull bridged past the tapered segment and drew two hairlines there; an unshrunk soft edge
+  // drew one round its shadow), and the lit side fades to the unlit one like the beam's own shading (a square erosion
+  // left a hard band and a step on the tip in the S19b close)
+  const uv = pts.map((p) => { const q = p.clone().applyMatrix4(s.shadow.matrix); return [q.x * tex, (1 - q.y) * tex]; });
+  const cv = document.createElement('canvas'); cv.width = cv.height = tex;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, tex, tex);
+  g.fillStyle = '#fff';
+  for (const t of tris) { g.beginPath(); g.moveTo(...uv[t[0]]); g.lineTo(...uv[t[1]]); g.lineTo(...uv[t[2]]); g.closePath(); g.fill(); }
+  const clampT = (x) => Math.max(0, Math.min(tex, Math.round(x)));
+  const X0 = clampT(Math.min(...uv.map((q) => q[0])) - 2), X1 = clampT(Math.max(...uv.map((q) => q[0])) + 3);
+  const Y0 = clampT(Math.min(...uv.map((q) => q[1])) - 2), Y1 = clampT(Math.max(...uv.map((q) => q[1])) + 3);
+  const w = Math.max(1, X1 - X0), h = Math.max(1, Y1 - Y0);
+  const img = g.getImageData(X0, Y0, w, h), px = img.data;
+  const INF = 1e9, dist = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) dist[i] = px[4 * i] > 76 ? INF : 0;
+  const at_ = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : dist[y * w + x]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; if (!dist[i]) continue;
+    dist[i] = Math.min(dist[i], at_(x - 1, y) + 3, at_(x, y - 1) + 3, at_(x - 1, y - 1) + 4, at_(x + 1, y - 1) + 4);
+  }
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+    const i = y * w + x; if (!dist[i]) continue;
+    dist[i] = Math.min(dist[i], at_(x + 1, y) + 3, at_(x, y + 1) + 3, at_(x + 1, y + 1) + 4, at_(x - 1, y + 1) + 4);
+  }
+  let area = 0;
+  for (let i = 0; i < w * h; i++) {
+    const t = Math.max(0, Math.min(1, (dist[i] / 3 - edge[0]) / (edge[1] - edge[0]))), vv = Math.round(255 * t * t * (3 - 2 * t));
+    px[4 * i] = px[4 * i + 1] = px[4 * i + 2] = vv; px[4 * i + 3] = 255; if (vv >= 255) area++;
+  }
+  g.putImageData(img, X0, Y0);
+  const map = new THREE.CanvasTexture(cv);   // linear values (white = 1): the light's colour x the gobo
+  s.map = map;
+  s.userData.touch = { at: at.toArray().map((x) => +x.toFixed(3)), centre: c.toArray().map((x) => +x.toFixed(3)), distFromBulb: +dKey.toFixed(3),
+    thetaOffAxis: +theta.toFixed(4), cone: +cone.toFixed(3), cookie: +ck.toFixed(3), intensity: +intensity.toFixed(4), angle: +s.angle.toFixed(4),
+    goboTexels: area, triangles: tris.length };
+  return s;
+}
