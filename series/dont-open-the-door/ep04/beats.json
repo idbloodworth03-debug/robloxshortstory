@@ -1,0 +1,2695 @@
+{
+  "series": "Don't Open The Door",
+  "episode": 4,
+  "title": "Never Dark",
+  "story_version": 2,
+  "like_goal": 1000,
+  "target_wps": 2.7,
+  "target_wps_range": [
+    2.5,
+    2.9
+  ],
+  "status": "story v2 \"Never Dark\", approved by the creator on 2026-12-06 (\"Approved\"); production follows OUTLINE.md as written; times measured from the rendered voice lines",
+  "runtime_note": "80.65 s as written (question 2, a cut to about 77 s, not answered): the journey (B05-B09) and the figuring-out (B11-B14) on top of an episode that opens on Part 3's freeze and ends on a take; the creator's limit is about 75 s, up to about 86 s with a reason",
+  "gap_between_sentences": 0.4,
+  "runtime": 80.65,
+  "runtime_target": 80.65,
+  "open_items": {
+    "Q13_alternates": [
+      {
+        "key": "B08_s1",
+        "beat": "B08",
+        "sentence": 1,
+        "speaker": "NARRATOR",
+        "as_written": "Light holds it, even with nobody here.",
+        "alternate": "Light holds it, even when we're gone.",
+        "caption_alternate": "LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone')",
+        "why": "'even with nobody here' is said while both boys are still in the room (the outline's question 13b)"
+      },
+      {
+        "key": "B14_s1",
+        "beat": "B14",
+        "sentence": 1,
+        "speaker": "NARRATOR",
+        "as_written": "One second of dark, with Brody as bait.",
+        "alternate": "The plan: one second of dark, Brody as bait.",
+        "caption_alternate": "THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait')",
+        "why": "told in the present tense like every event, 'It gets close. The lights come back.' can sound as if it is happening while nothing changes on screen (question 13a)"
+      }
+    ],
+    "Q14_dryer_stops": true,
+    "Q15_delivery_stamp": "3:47 AM",
+    "Q15_choices": [
+      "3:47 AM",
+      "5:21 AM"
+    ]
+  },
+  "story_clock": [
+    {
+      "beat": "B01",
+      "anchor": 0.0,
+      "shown": "5:59 PM",
+      "t": 0.0
+    },
+    {
+      "beat": "B08",
+      "anchor": "One",
+      "shown": "6:02 PM",
+      "t": 30.699
+    },
+    {
+      "beat": "B09",
+      "anchor": 0.0,
+      "shown": "6:03 PM",
+      "t": 32.24
+    },
+    {
+      "beat": "B10",
+      "anchor": 0.0,
+      "shown": "6:03 PM -> 6:19 PM",
+      "t": 36.7
+    },
+    {
+      "beat": "B11",
+      "anchor": 0.0,
+      "shown": "6:21 PM",
+      "t": 42.74
+    },
+    {
+      "beat": "B15",
+      "anchor": 0.0,
+      "shown": "6:22 PM",
+      "t": 61.61
+    },
+    {
+      "beat": "B17",
+      "anchor": 0.0,
+      "shown": "6:23 PM",
+      "t": 71.93
+    }
+  ],
+  "tally": {
+    "start": "RULES BROKEN: 3",
+    "start_beat": "B02",
+    "end": "RULES BROKEN: 4",
+    "tick_beat": "B17",
+    "tick_word": "gone",
+    "stamp": false,
+    "sound": false
+  },
+  "rules_overlay": [
+    "6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE."
+  ],
+  "voices": {
+    "NARRATOR": {
+      "kokoro": "am_adam",
+      "speed": 1.09,
+      "fx": "none",
+      "copies": null,
+      "pan": 0.0
+    },
+    "BRODY": {
+      "kokoro": "am_puck",
+      "speed": 1.15,
+      "fx": "Part 1's fixed 'bright' EQ, exactly highpass=f=120,treble=g=3",
+      "copies": null,
+      "pan": -0.2
+    },
+    "DRIVER": {
+      "kokoro": "am_michael",
+      "speed": 1.0,
+      "fx": "none",
+      "copies": null,
+      "pan": 0.0
+    },
+    "GUEST-DRIVER": {
+      "kokoro": "am_michael",
+      "speed": 1.0,
+      "fx": "wall muffle",
+      "copies": "DRIVER",
+      "pan": 0.0
+    }
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.0,
+      "end": 1.73,
+      "narration": "Brody is turning around.",
+      "shots": [
+        "S01"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S01",
+          "what": "beat start"
+        }
+      ],
+      "continues": false,
+      "marks": [],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Frame 1: the thin buzz of the old flashlight bulb and the scuff of Brody's slide as he turns. No sub-bass under the line.",
+      "music": "A very low dark drone from frame 1.",
+      "onscreen_text": "Only the small red corner clock '5:59 PM' (top-left). Nothing covers Brody or its fingers. Captions: BRODY IS / TURNING AROUND. (white, red on 'around')",
+      "emphasis": [
+        "around"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "HOOK",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody, front-on in the warm beam, hands still up at his mouth, keeps turning his head and shoulders slowly toward his door. His grin decal never changes",
+      "action": "Straight on from Part 3's freeze, 5:59 PM. Frame 1 (S01): Brody in the flashlight beam from Milo off frame left; behind him, stooped in his open bedroom doorway, the monster, whole and frozen, its fingers an inch from the back of his head (Part 3's freeze pose, unchanged, from ep03-guest-pose.js; Brody's right arm tucked against his chest as Part 3's STEP6 item 1 fix). As he turns, the edge of his shadow on the door creeps toward its lit fingertips, visibly short of them.",
+      "location": "Brody's bedroom door, on the living room's right wall (5:59 PM, Day 1)",
+      "camera": "S01: wide, front-on (Part 3's S19 wide), locked off",
+      "captions": "BRODY IS / TURNING AROUND. (white, red on 'around')",
+      "target_dur": 1.73,
+      "target_start": 0.0,
+      "audio": {
+        "dur": 1.73,
+        "start": 0.0,
+        "end": 1.73,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR"
+        ],
+        "lead": 0.1,
+        "tail": 0.3,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [],
+        "clip": 1.332,
+        "clip_lens": [
+          1.3325
+        ],
+        "first_word_t": 0.1,
+        "tail_measured": 0.297,
+        "clips": [
+          {
+            "file": "B01_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Brody is turning around.",
+            "speaker": "NARRATOR",
+            "start": 0.1,
+            "end": 1.4325,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 1.73,
+        "approved_start": 0.0,
+        "moved_start": 0.0,
+        "moved_dur": 0.0,
+        "heard_beat": "BUT BRODIE IS TURNING AROUND",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.0,
+      "lead": 0.1,
+      "tail": 0.3,
+      "gaps": [],
+      "clips": [
+        1.33
+      ],
+      "sentences": [
+        "Brody is turning around."
+      ],
+      "sentence_starts": [
+        0.1
+      ],
+      "words": 4,
+      "wps": 2.31,
+      "laugh": false,
+      "peak_at": null,
+      "light": "beam"
+    },
+    {
+      "id": "B02",
+      "start": 1.73,
+      "end": 4.56,
+      "narration": "If his shadow hits its hand, it moves.",
+      "shots": [
+        "S02"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S02",
+          "what": "beat start"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the top label and the tally 'RULES BROKEN: 3' fade in on the cut",
+          "t": 1.73
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The bulb buzz; a slow scuff.",
+      "music": "The drone; a slow low pulse starts.",
+      "onscreen_text": "The top label 'DON'T OPEN THE DOOR - PART 4' and the corner tally 'RULES BROKEN: 3' fade in on the cut and stay to the freeze. Clock '5:59 PM'. Captions: IF HIS SHADOW / HITS ITS HAND, / IT MOVES. (red on 'moves')",
+      "emphasis": [
+        "moves"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "HOOK 2",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody's shoulders keep turning, slowly",
+      "action": "Cut to S02 (Part 3's S19 close lens): its three long gray fingers, lit by the beam, and the top edge of Brody's shadow on the door creeping toward them, with a gap you can read at phone size. Nothing of it moves.",
+      "location": "Brody's door, close",
+      "camera": "S02: the close on its fingers and the edge of Brody's shadow",
+      "captions": "IF HIS SHADOW / HITS ITS HAND, / IT MOVES. (red on 'moves')",
+      "target_dur": 2.83,
+      "target_start": 1.73,
+      "audio": {
+        "dur": 2.83,
+        "start": 1.73,
+        "end": 4.56,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.48,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [],
+        "clip": 2.051,
+        "clip_lens": [
+          2.0511
+        ],
+        "first_word_t": 2.03,
+        "tail_measured": 0.479,
+        "clips": [
+          {
+            "file": "B02_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "If his shadow hits its hand, it moves.",
+            "speaker": "NARRATOR",
+            "start": 2.03,
+            "end": 4.0811,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 2.83,
+        "approved_start": 1.73,
+        "moved_start": 0.0,
+        "moved_dur": -0.0,
+        "heard_beat": "THEN IF HIS SHADOW HITS ITS HAND IT MOVES IT",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.0,
+      "lead": 0.3,
+      "tail": 0.48,
+      "gaps": [],
+      "clips": [
+        2.05
+      ],
+      "sentences": [
+        "If his shadow hits its hand, it moves."
+      ],
+      "sentence_starts": [
+        2.03
+      ],
+      "words": 8,
+      "wps": 2.83,
+      "laugh": false,
+      "peak_at": null,
+      "light": "beam"
+    },
+    {
+      "id": "B03",
+      "start": 4.56,
+      "end": 9.46,
+      "narration": "So I lift the light over my head. His shadow drops below its hand.",
+      "shots": [
+        "S03",
+        "S02"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S03",
+          "what": "beat start"
+        },
+        {
+          "at": "His",
+          "setup": "S02",
+          "what": "cut on 'His' to S02: the shadow drops"
+        }
+      ],
+      "continues": false,
+      "marks": [],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Milo's socks squeak as he stretches; the bulb buzz rises with the light.",
+      "music": "The pulse eases on 'hand'.",
+      "onscreen_text": "(none) Captions: SO I LIFT THE LIGHT / OVER MY HEAD. / HIS SHADOW DROPS / BELOW ITS HAND. (red on 'hand')",
+      "emphasis": [
+        "hand"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "THE SAVE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo stretches up on his toes, both hands lifting the flashlight high over his head, arms locked",
+      "action": "'So I lift...' over S03 (Part 3's S20): Milo behind the flashlight, the beam toward camera, a soft flare; he raises it over his head and the flare climbs. Cut on 'His' to S02: as the light rises, the edge of Brody's shadow slides down the door away from its fingers, which stay lit; by 'hand' it sits a hand's width below them. The beam never leaves its fingers. The 0.7 s pause between the sentences is the slide.",
+      "location": "Milo behind the flashlight, then Brody's door",
+      "camera": "S03; cut on 'His' to S02",
+      "captions": "SO I LIFT THE LIGHT / OVER MY HEAD. / HIS SHADOW DROPS / BELOW ITS HAND. (red on 'hand')",
+      "target_dur": 4.9,
+      "target_start": 4.56,
+      "audio": {
+        "dur": 4.9,
+        "start": 4.56,
+        "end": 9.46,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          0.7
+        ],
+        "clip": 3.396,
+        "clip_lens": [
+          1.6687,
+          1.7271
+        ],
+        "first_word_t": 4.86,
+        "tail_measured": 0.503,
+        "clips": [
+          {
+            "file": "B03_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "So I lift the light over my head.",
+            "speaker": "NARRATOR",
+            "start": 4.86,
+            "end": 6.5287,
+            "pan": 0.0
+          },
+          {
+            "file": "B03_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "His shadow drops below its hand.",
+            "speaker": "NARRATOR",
+            "start": 7.23,
+            "end": 8.9571,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.9,
+        "approved_start": 4.56,
+        "moved_start": 0.0,
+        "moved_dur": 0.0,
+        "heard_beat": "I SO I LIFT THE LIGHT OVER MY HEAD HIS SHADOW DROPS BELOW ITS HAND",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.3,
+      "lead": 0.3,
+      "tail": 0.5,
+      "gaps": [
+        0.7
+      ],
+      "clips": [
+        1.67,
+        1.73
+      ],
+      "sentences": [
+        "So I lift the light over my head.",
+        "His shadow drops below its hand."
+      ],
+      "sentence_starts": [
+        4.86,
+        7.23
+      ],
+      "words": 14,
+      "wps": 2.86,
+      "laugh": false,
+      "peak_at": null,
+      "light": "beam"
+    },
+    {
+      "id": "B04",
+      "start": 9.46,
+      "end": 12.04,
+      "narration": "Bro. That's my room.",
+      "shots": [
+        "S04"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S04",
+          "what": "beat start"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": "room",
+          "what": "the thumb jab past it into his bedroom",
+          "t": 11.23
+        }
+      ],
+      "sfx": "VOICE: BRODY (am_puck x1.15, highpass=f=120,treble=g=3, under its frozen hand, side-on in S04 (his one placement, pan -0.2), pan -0.2). Brody's slide scuff. No comic sound: it's in frame (as Part 3). Brody dry and close.",
+      "music": "The drone dips under the line.",
+      "onscreen_text": "(none) Captions: BRO. / THAT'S MY ROOM. (green)",
+      "emphasis": [
+        "room"
+      ],
+      "voice": "BRODY",
+      "speakers": [
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "under its frozen hand, side-on in S04 (his one placement, pan -0.2)"
+      },
+      "sync_voice": null,
+      "part": "FRIEND",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody finishes the turn, tips his head way back to look up at it, then jabs a thumb past it into his bedroom, offended",
+      "action": "S04, side-on in the raised beam: Brody turned to face it, under its frozen hand (a gap of at least 20 px at phone size), his shadow low on the door below its fingers. The 0.5 s lead is the end of his turn and the look up. On 'room', the thumb jab. In the tail he ducks sideways out from under its hand, never touching it. It doesn't move.",
+      "location": "Brody's doorway, side-on",
+      "camera": "S04: side-on in the raised beam",
+      "captions": "BRO. / THAT'S MY ROOM. (green)",
+      "target_dur": 2.58,
+      "target_start": 9.45,
+      "audio": {
+        "dur": 2.58,
+        "start": 9.46,
+        "end": 12.04,
+        "speaker": "BRODY",
+        "speakers": [
+          "BRODY",
+          "BRODY"
+        ],
+        "lead": 0.5,
+        "tail": 0.5,
+        "hold": 0.5,
+        "gap": 0.4,
+        "gaps": [
+          0.4
+        ],
+        "clip": 1.179,
+        "clip_lens": [
+          0.4651,
+          0.7139
+        ],
+        "first_word_t": 9.96,
+        "tail_measured": 0.496,
+        "clips": [
+          {
+            "file": "B04_BRODY_s1.wav",
+            "sentence": 1,
+            "text": "Bro.",
+            "speaker": "BRODY",
+            "start": 9.96,
+            "end": 10.4251,
+            "pan": -0.2
+          },
+          {
+            "file": "B04_BRODY_s2.wav",
+            "sentence": 2,
+            "text": "That's my room.",
+            "speaker": "BRODY",
+            "start": 10.83,
+            "end": 11.5439,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 2.58,
+        "approved_start": 9.46,
+        "moved_start": 0.0,
+        "moved_dur": -0.0,
+        "heard_beat": "I BROUGH THAT'S MY ROOM I",
+        "heard_beat_ok": true
+      },
+      "source": "under its frozen hand, side-on in S04 (his one placement, pan -0.2)",
+      "hold": 0.5,
+      "hold_in": "lead",
+      "held": 0.2,
+      "lead": 0.5,
+      "tail": 0.5,
+      "gaps": [
+        0.4
+      ],
+      "clips": [
+        0.47,
+        0.71
+      ],
+      "sentences": [
+        "Bro.",
+        "That's my room."
+      ],
+      "sentence_starts": [
+        9.96,
+        10.83
+      ],
+      "words": 4,
+      "wps": 1.55,
+      "laugh": true,
+      "peak_at": null,
+      "light": "beam"
+    },
+    {
+      "id": "B05",
+      "start": 12.04,
+      "end": 16.45,
+      "narration": "Remote batteries. Twenty minutes, maybe. Then we leave.",
+      "shots": [
+        "S03",
+        "S05"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S03",
+          "what": "beat start"
+        },
+        {
+          "at": "Then",
+          "setup": "S05",
+          "what": "cut on 'Then' to S05"
+        }
+      ],
+      "continues": false,
+      "marks": [],
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentences 1, 2); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, by the couch, frame left of S05 (his one placement, pan -0.2), pan -0.2; sentence 3). The bulb's buzz sags in pitch as it dims.",
+      "music": "The low pulse.",
+      "onscreen_text": "(none) Captions: REMOTE BATTERIES. / TWENTY MINUTES, / MAYBE. (white, red on 'maybe'); THEN WE LEAVE. (green)",
+      "emphasis": [
+        "maybe"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "by the couch, frame left of S05 (his one placement, pan -0.2)"
+      },
+      "sync_voice": null,
+      "part": "THE BATTERIES",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo, arms still high, gives the flashlight one flat look as the flare yellows. Brody, out from under its hand and by the couch, claps once and throws a thumb at the front door",
+      "action": "S03: the flare yellows and dims a touch, then steadies, weaker (the TV remote's batteries from Part 3). Cut on 'Then' to S05 (wide across the living room from the kitchen side): Brody by the couch, thumb toward the hall mouth and the front door; far right, it stands stooped in Brody's doorway, whole and frozen in the beam from Milo off frame left. The TV on its stand at frame right, below the beam (the plant for B08).",
+      "location": "Milo; the living room",
+      "camera": "S03; cut on 'Then' to S05",
+      "captions": "REMOTE BATTERIES. / TWENTY MINUTES, / MAYBE. (white, red on 'maybe'); THEN WE LEAVE. (green)",
+      "target_dur": 4.41,
+      "target_start": 12.03,
+      "audio": {
+        "dur": 4.41,
+        "start": 12.04,
+        "end": 16.45,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "BRODY"
+        ],
+        "lead": 0.3,
+        "tail": 0.35,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          0.4,
+          0.5
+        ],
+        "clip": 2.858,
+        "clip_lens": [
+          1.0553,
+          1.1211,
+          0.6813
+        ],
+        "first_word_t": 12.34,
+        "tail_measured": 0.349,
+        "clips": [
+          {
+            "file": "B05_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Remote batteries.",
+            "speaker": "NARRATOR",
+            "start": 12.34,
+            "end": 13.3953,
+            "pan": 0.0
+          },
+          {
+            "file": "B05_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Twenty minutes, maybe.",
+            "speaker": "NARRATOR",
+            "start": 13.8,
+            "end": 14.9211,
+            "pan": 0.0
+          },
+          {
+            "file": "B05_BRODY_s3.wav",
+            "sentence": 3,
+            "text": "Then we leave.",
+            "speaker": "BRODY",
+            "start": 15.42,
+            "end": 16.1013,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 4.41,
+        "approved_start": 12.04,
+        "moved_start": 0.0,
+        "moved_dur": 0.0,
+        "heard_beat": "TWO REMOTE BATTERIES TWENTY MINUTES MAYBE THEN WE LEAVE",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.1,
+      "lead": 0.3,
+      "tail": 0.35,
+      "gaps": [
+        0.4,
+        0.5
+      ],
+      "clips": [
+        1.06,
+        1.12,
+        0.68
+      ],
+      "sentences": [
+        "Remote batteries.",
+        "Twenty minutes, maybe.",
+        "Then we leave."
+      ],
+      "sentence_starts": [
+        12.34,
+        13.8,
+        15.42
+      ],
+      "words": 8,
+      "wps": 1.81,
+      "laugh": false,
+      "peak_at": null,
+      "light": "beam"
+    },
+    {
+      "id": "B06",
+      "start": 16.45,
+      "end": 21.61,
+      "narration": "In the dark, it comes for him. Anywhere. So we go where it's never dark.",
+      "shots": [
+        "S01",
+        "S06"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S01",
+          "what": "beat start"
+        },
+        {
+          "at": "So",
+          "setup": "S06",
+          "what": "cut on 'So' to S06: the window"
+        }
+      ],
+      "continues": false,
+      "marks": [],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The bulb buzz; on the cut, a faint far-off fluorescent hum from across the street.",
+      "music": "The pulse; a thin cold tone on the window.",
+      "onscreen_text": "(none) Captions: IN THE DARK, / IT COMES FOR HIM. (red on 'him') / ANYWHERE. (red) / SO WE GO / WHERE IT'S / NEVER DARK. (yellow on 'never dark')",
+      "emphasis": [
+        "him",
+        "Anywhere",
+        "never dark"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "WHY LEAVE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Nothing moves. Milo's beam is rock steady",
+      "action": "S01, the beam on it: it alone in Brody's doorway, whole and frozen, still reaching into the empty air where Brody stood (the light visibly on it). Cut on 'So' to S06: the bare living-room window from inside (no blind since Part 3; it faces west, onto the street). The street below is black, with no streetlight on this block; across it, at street level, one wide white glow: the laundromat, lit edge to edge.",
+      "location": "Brody's doorway; the living-room window",
+      "camera": "S01; cut on 'So' to S06",
+      "captions": "IN THE DARK, / IT COMES FOR HIM. (red on 'him') / ANYWHERE. (red) / SO WE GO / WHERE IT'S / NEVER DARK. (yellow on 'never dark')",
+      "target_dur": 5.15,
+      "target_start": 16.44,
+      "audio": {
+        "dur": 5.16,
+        "start": 16.45,
+        "end": 21.61,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          0.3,
+          0.4
+        ],
+        "clip": 3.654,
+        "clip_lens": [
+          1.455,
+          0.6499,
+          1.5493
+        ],
+        "first_word_t": 16.75,
+        "tail_measured": 0.501,
+        "clips": [
+          {
+            "file": "B06_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "In the dark, it comes for him.",
+            "speaker": "NARRATOR",
+            "start": 16.75,
+            "end": 18.205,
+            "pan": 0.0
+          },
+          {
+            "file": "B06_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Anywhere.",
+            "speaker": "NARRATOR",
+            "start": 18.51,
+            "end": 19.1599,
+            "pan": 0.0
+          },
+          {
+            "file": "B06_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "So we go where it's never dark.",
+            "speaker": "NARRATOR",
+            "start": 19.56,
+            "end": 21.1092,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 5.15,
+        "approved_start": 16.45,
+        "moved_start": 0.0,
+        "moved_dur": 0.01,
+        "heard_beat": "WELL IN THE DARK IT COMES FOR HIM ANYWHERE SO WE GO WHERE IT'S NEVER DARK WELL",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.0,
+      "lead": 0.3,
+      "tail": 0.5,
+      "gaps": [
+        0.3,
+        0.4
+      ],
+      "clips": [
+        1.46,
+        0.65,
+        1.55
+      ],
+      "sentences": [
+        "In the dark, it comes for him.",
+        "Anywhere.",
+        "So we go where it's never dark."
+      ],
+      "sentence_starts": [
+        16.75,
+        18.51,
+        19.56
+      ],
+      "words": 15,
+      "wps": 2.91,
+      "laugh": false,
+      "peak_at": null,
+      "light": "beam"
+    },
+    {
+      "id": "B07",
+      "start": 21.61,
+      "end": 26.34,
+      "narration": "The laundromat across the street never goes dark. I'll bring my laundry.",
+      "shots": [
+        "S06"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S06",
+          "what": "beat start (carries on)"
+        }
+      ],
+      "continues": true,
+      "marks": [
+        {
+          "at": "I'll",
+          "what": "Brody steps in at frame left with the basket",
+          "t": 24.908
+        },
+        {
+          "at": "laundry",
+          "what": "snap punch-in to 120% (not a cut: OUTLINE.md section 9's cut list has none here)",
+          "t": 25.29
+        }
+      ],
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentence 1); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, stepping in at frame left of S06 (his one placement, pan -0.2), pan -0.2; sentence 2). The far fluorescent hum; a plastic basket creak on Brody's entrance; a tiny comic 'boop' just after 'laundry' (it isn't in frame).",
+      "music": "The thin tone.",
+      "onscreen_text": "(none) Captions: THE LAUNDROMAT / ACROSS THE STREET / NEVER GOES DARK. (yellow on 'dark'); I'LL BRING / MY LAUNDRY. (green)",
+      "emphasis": [
+        "dark"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "stepping in at frame left of S06 (his one placement, pan -0.2)"
+      },
+      "sync_voice": null,
+      "part": "THE PLACE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody steps into frame with a full laundry basket on his hip, chin up, ready for the trip",
+      "action": "S06 continues: the white glow across the black street. On 'I'll', Brody steps in at frame left with a plain plastic laundry basket heaped with clothes on his hip and looks out at the glow. A snap punch-in to 120% on 'laundry'.",
+      "location": "The living-room window",
+      "camera": "S06 (punch-in on 'laundry')",
+      "captions": "THE LAUNDROMAT / ACROSS THE STREET / NEVER GOES DARK. (yellow on 'dark'); I'LL BRING / MY LAUNDRY. (green)",
+      "target_dur": 4.73,
+      "target_start": 21.6,
+      "audio": {
+        "dur": 4.73,
+        "start": 21.61,
+        "end": 26.34,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "BRODY"
+        ],
+        "lead": 0.3,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          0.5
+        ],
+        "clip": 3.432,
+        "clip_lens": [
+          2.4777,
+          0.9541
+        ],
+        "first_word_t": 21.91,
+        "tail_measured": 0.496,
+        "clips": [
+          {
+            "file": "B07_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "The laundromat across the street never goes dark.",
+            "speaker": "NARRATOR",
+            "start": 21.91,
+            "end": 24.3877,
+            "pan": 0.0
+          },
+          {
+            "file": "B07_BRODY_s2.wav",
+            "sentence": 2,
+            "text": "I'll bring my laundry.",
+            "speaker": "BRODY",
+            "start": 24.89,
+            "end": 25.8441,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 4.73,
+        "approved_start": 21.6,
+        "moved_start": 0.01,
+        "moved_dur": 0.0,
+        "heard_beat": "WELL THE LAUNDRAMAT ACROSS THE STREET NEVER GOES DARK I'LL BRING MY LAUNDRY",
+        "heard_beat_ok": false
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.1,
+      "lead": 0.3,
+      "tail": 0.5,
+      "gaps": [
+        0.5
+      ],
+      "clips": [
+        2.48,
+        0.95
+      ],
+      "sentences": [
+        "The laundromat across the street never goes dark.",
+        "I'll bring my laundry."
+      ],
+      "sentence_starts": [
+        21.91,
+        24.89
+      ],
+      "words": 12,
+      "wps": 2.54,
+      "laugh": true,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B08",
+      "start": 26.34,
+      "end": 32.24,
+      "narration": "Light holds it, even with nobody here. Twenty minutes of light. One minute away.",
+      "shots": [
+        "S05",
+        "S07"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S05",
+          "what": "beat start"
+        },
+        {
+          "at": "One",
+          "setup": "S07",
+          "what": "cut on 'One' to S07: the corridor"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": "One",
+          "what": "clock '5:59 PM' -> '6:02 PM' on the cut; nothing of it on screen from here on",
+          "t": 30.699
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The flashlight's base clicks down on the TV; off frame, phones and cables clatter into the basket; the front door's latch, then a soft, careful shut.",
+      "music": "The low pulse, rising.",
+      "onscreen_text": "The clock flips '5:59 PM' to '6:02 PM' on the cut to S07. Captions: LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
+      "emphasis": [
+        "nobody here",
+        "light"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "THE ESCAPE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo sets the flashlight down slowly with both hands, never letting the beam leave it, then backs away one step at a time",
+      "action": "S05: Milo stands the flashlight on top of the TV, aimed down across the room at Brody's doorway; the beam covers it from head to feet, and nothing stands between them (a shadow is dark). Far right, it stays frozen in the beam. Brody is out of frame by the hall mouth (two characters in shot: Milo and it). Cut on 'One' to S07: the front door from the dark building corridor (Part 1's corridor; its light died in Part 1): the door opens inward and the boys back out into the black, Brody with the basket, Milo last, eyes on the apartment; down the entry hallway behind them the living room glows from the propped beam (its doorway is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls the door shut.",
+      "location": "The living room; the building corridor (6:02 PM)",
+      "camera": "S05; cut on 'One' to S07",
+      "captions": "LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
+      "target_dur": 5.9,
+      "target_start": 26.33,
+      "audio": {
+        "dur": 5.9,
+        "start": 26.34,
+        "end": 32.24,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.6,
+        "hold": 0.6,
+        "gap": 0.4,
+        "gaps": [
+          0.5,
+          0.4
+        ],
+        "clip": 4.097,
+        "clip_lens": [
+          2.0157,
+          1.1225,
+          0.9588
+        ],
+        "first_word_t": 26.64,
+        "tail_measured": 0.601,
+        "clips": [
+          {
+            "file": "B08_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Light holds it, even with nobody here.",
+            "speaker": "NARRATOR",
+            "start": 26.64,
+            "end": 28.6557,
+            "pan": 0.0
+          },
+          {
+            "file": "B08_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Twenty minutes of light.",
+            "speaker": "NARRATOR",
+            "start": 29.16,
+            "end": 30.2825,
+            "pan": 0.0
+          },
+          {
+            "file": "B08_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "One minute away.",
+            "speaker": "NARRATOR",
+            "start": 30.68,
+            "end": 31.6388,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 5.9,
+        "approved_start": 26.33,
+        "moved_start": 0.01,
+        "moved_dur": 0.0,
+        "heard_beat": "LIGHT HOLDS IT EVEN WITH NOBODY HERE TWENTY MINUTES OF LIGHT ONE MINUTE AWAY",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.6,
+      "hold_in": "tail",
+      "held": 0.2,
+      "lead": 0.3,
+      "tail": 0.6,
+      "gaps": [
+        0.5,
+        0.4
+      ],
+      "clips": [
+        2.02,
+        1.12,
+        0.96
+      ],
+      "sentences": [
+        "Light holds it, even with nobody here.",
+        "Twenty minutes of light.",
+        "One minute away."
+      ],
+      "sentence_starts": [
+        26.64,
+        29.16,
+        30.68
+      ],
+      "words": 14,
+      "wps": 2.37,
+      "laugh": false,
+      "peak_at": null,
+      "light": "propped beam"
+    },
+    {
+      "id": "B09",
+      "start": 32.24,
+      "end": 36.7,
+      "narration": "Not one dark corner. Bro. Where's my shadow?",
+      "shots": [
+        "S08",
+        "S09"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S08",
+          "what": "beat start"
+        },
+        {
+          "at": "Bro",
+          "setup": "S09",
+          "what": "cut on 'Bro.' to S09: the white floor"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the door swings in on the bell; clock '6:03 PM'",
+          "t": 32.24
+        }
+      ],
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentence 1); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, at the white floor, close (S09; his one placement, pan -0.2), pan -0.2; sentences 2, 3). The door bell; the panels' even hum; one dryer tumbling somewhere, steady (so its stop in B15 is heard); a small comic 'bloop' just after 'shadow'.",
+      "music": "The pulse stops on the bell; a thin bright room tone.",
+      "onscreen_text": "The clock flips to '6:03 PM' on the bell. Captions: NOT ONE / DARK CORNER. (white, yellow on 'corner'); BRO. / WHERE'S MY SHADOW? (green)",
+      "emphasis": [
+        "corner"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "at the white floor, close (S09; his one placement, pan -0.2)"
+      },
+      "sync_voice": null,
+      "part": "ARRIVAL",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo, just inside the door, lets his shoulders drop for the first time. Brody sets the basket down, waves his hand over the white floor, then lifts one foot and looks under it",
+      "action": "S08 (the laundromat's glass door from inside, low three-quarter): the black street beyond the glass. In the 0.6 s lead the door swings in (bell) and the boys step into flat white light from every side: a ceiling of glowing panels, white walls and floor, six washers and six dryers with every round glass door propped open and the drums lit inside. Cut on 'Bro.' to S09: close on the white floor: Brody's hand waves over it, then his slide sandal lifts: no shadow under either.",
+      "location": "The laundromat (6:03 PM)",
+      "camera": "S08; cut on 'Bro.' to S09",
+      "captions": "NOT ONE / DARK CORNER. (white, yellow on 'corner'); BRO. / WHERE'S MY SHADOW? (green)",
+      "target_dur": 4.46,
+      "target_start": 32.23,
+      "audio": {
+        "dur": 4.46,
+        "start": 32.24,
+        "end": 36.7,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "BRODY",
+          "BRODY"
+        ],
+        "lead": 0.6,
+        "tail": 0.4,
+        "hold": 0.6,
+        "gap": 0.4,
+        "gaps": [
+          0.5,
+          0.4
+        ],
+        "clip": 2.55,
+        "clip_lens": [
+          1.2085,
+          0.4651,
+          0.8768
+        ],
+        "first_word_t": 32.84,
+        "tail_measured": 0.403,
+        "clips": [
+          {
+            "file": "B09_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Not one dark corner.",
+            "speaker": "NARRATOR",
+            "start": 32.84,
+            "end": 34.0485,
+            "pan": 0.0
+          },
+          {
+            "file": "B09_BRODY_s2.wav",
+            "sentence": 2,
+            "text": "Bro.",
+            "speaker": "BRODY",
+            "start": 34.55,
+            "end": 35.0151,
+            "pan": -0.2
+          },
+          {
+            "file": "B09_BRODY_s3.wav",
+            "sentence": 3,
+            "text": "Where's my shadow?",
+            "speaker": "BRODY",
+            "start": 35.42,
+            "end": 36.2968,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 4.46,
+        "approved_start": 32.23,
+        "moved_start": 0.01,
+        "moved_dur": 0.0,
+        "heard_beat": "NOT ONE DARK CORNER GROW WHERE'S MY SHADOW",
+        "heard_beat_ok": false
+      },
+      "source": null,
+      "hold": 0.6,
+      "hold_in": "lead",
+      "held": 0.4,
+      "lead": 0.6,
+      "tail": 0.4,
+      "gaps": [
+        0.5,
+        0.4
+      ],
+      "clips": [
+        1.21,
+        0.47,
+        0.88
+      ],
+      "sentences": [
+        "Not one dark corner.",
+        "Bro.",
+        "Where's my shadow?"
+      ],
+      "sentence_starts": [
+        32.84,
+        34.55,
+        35.42
+      ],
+      "words": 8,
+      "wps": 1.79,
+      "laugh": true,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B10",
+      "start": 36.7,
+      "end": 42.74,
+      "narration": "Your nuggets were delivered. Last night, to our front door. Forty more. To here.",
+      "shots": [
+        "S10",
+        "S11"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S10",
+          "what": "beat start"
+        },
+        {
+          "at": "Last",
+          "setup": "S11",
+          "what": "cut on 'Last' to S11: the folding-table two-shot"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the clock spins '6:03 PM' to '6:19 PM' in the lead; both screens light up",
+          "t": 36.7
+        },
+        {
+          "at": "Forty",
+          "what": "Brody thumbs the screen hard twice",
+          "t": 40.728
+        },
+        {
+          "at": "here",
+          "what": "Brody points straight down at the table",
+          "t": 41.911
+        }
+      ],
+      "sfx": "VOICES: BRODY (am_puck x1.15, highpass=f=120,treble=g=3, cross-legged on the folding table (S10's hand, S11 frame left; his one placement, pan -0.2), pan -0.2; sentences 1, 3, 4); NARRATOR (am_adam x1.09; sentence 2). A clock-spin whirr in the lead, stopping dead; two phone buzzes; a soft notification 'ding' after 'delivered'; two thumb taps; a tiny 'order placed' chime just after 'here'. No punch-in (the last laugh).",
+      "music": "The thin bright room tone.",
+      "onscreen_text": "The clock spins '6:03 PM' to '6:19 PM' in the lead. The notification 'Your nuggets were delivered.', stamped '3:47 AM' (question 15, open), drawn in step 5. Captions: Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
+      "emphasis": [
+        "front door"
+      ],
+      "voice": "BRODY",
+      "speakers": [
+        "BRODY",
+        "NARRATOR",
+        "BRODY",
+        "BRODY"
+      ],
+      "sources": {
+        "BRODY": "cross-legged on the folding table (S10's hand, S11 frame left; his one placement, pan -0.2)"
+      },
+      "sync_voice": null,
+      "part": "THE PLANT",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody, cross-legged on the folding table, holds his phone up to his face, delighted; on 'Forty more.' he thumbs the screen hard twice; on 'To here.' he points straight down at the table. Milo, in a plastic chair, just looks at him",
+      "action": "S10 (close on the wall outlet on the back wall at the folding table's end, at table height, never under the table: the two phones plugged in, screens dark): in the 0.5 s lead the clock spins '6:03 PM' to '6:19 PM' and both screens light up and buzz, battery icons filling. Brody's hand takes his phone; the notification builds word by word over its screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '3:47 AM' (plain, no app name or logo). Cut on 'Last' to S11 (two-shot at the folding table from the front, the lit open drums behind them): Milo's look; Brody's two hard taps, then the point.",
+      "location": "The laundromat (6:03 to 6:19 PM)",
+      "camera": "S10; cut on 'Last' to S11",
+      "captions": "Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
+      "target_dur": 6.05,
+      "target_start": 36.69,
+      "audio": {
+        "dur": 6.04,
+        "start": 36.7,
+        "end": 42.74,
+        "speaker": "BRODY",
+        "speakers": [
+          "BRODY",
+          "NARRATOR",
+          "BRODY",
+          "BRODY"
+        ],
+        "lead": 0.5,
+        "tail": 0.5,
+        "hold": 0.5,
+        "gap": 0.4,
+        "gaps": [
+          0.5,
+          0.5,
+          0.4
+        ],
+        "clip": 3.648,
+        "clip_lens": [
+          1.1029,
+          1.4027,
+          0.6493,
+          0.4933
+        ],
+        "first_word_t": 37.2,
+        "tail_measured": 0.497,
+        "clips": [
+          {
+            "file": "B10_BRODY_s1.wav",
+            "sentence": 1,
+            "text": "Your nuggets were delivered.",
+            "speaker": "BRODY",
+            "start": 37.2,
+            "end": 38.3029,
+            "pan": -0.2
+          },
+          {
+            "file": "B10_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Last night, to our front door.",
+            "speaker": "NARRATOR",
+            "start": 38.8,
+            "end": 40.2028,
+            "pan": 0.0
+          },
+          {
+            "file": "B10_BRODY_s3.wav",
+            "sentence": 3,
+            "text": "Forty more.",
+            "speaker": "BRODY",
+            "start": 40.7,
+            "end": 41.3493,
+            "pan": -0.2
+          },
+          {
+            "file": "B10_BRODY_s4.wav",
+            "sentence": 4,
+            "text": "To here.",
+            "speaker": "BRODY",
+            "start": 41.75,
+            "end": 42.2433,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 6.05,
+        "approved_start": 36.69,
+        "moved_start": 0.01,
+        "moved_dur": -0.01,
+        "heard_beat": "WELL YOUR NUGGETS WERE DELIVERED LAST NIGHT TO OUR FRONT DOOR FORTY MORE TO HEAR WHAT",
+        "heard_beat_ok": false
+      },
+      "source": "cross-legged on the folding table (S10's hand, S11 frame left; his one placement, pan -0.2)",
+      "hold": 0.5,
+      "hold_in": "lead",
+      "held": 0.4,
+      "lead": 0.5,
+      "tail": 0.5,
+      "gaps": [
+        0.5,
+        0.5,
+        0.4
+      ],
+      "clips": [
+        1.1,
+        1.4,
+        0.65,
+        0.49
+      ],
+      "sentences": [
+        "Your nuggets were delivered.",
+        "Last night, to our front door.",
+        "Forty more.",
+        "To here."
+      ],
+      "sentence_starts": [
+        37.2,
+        38.8,
+        40.7,
+        41.75
+      ],
+      "words": 14,
+      "wps": 2.32,
+      "laugh": true,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B11",
+      "start": 42.74,
+      "end": 47.25,
+      "narration": "Across the street, our window goes dark. It's free.",
+      "shots": [
+        "S12"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S12",
+          "what": "beat start"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": "dark",
+          "what": "the window's glow goes out: one change, no flicker (not a camera cut)",
+          "t": 44.8
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Only the panels' hum and the dryer behind him; no sound at all from across the street.",
+      "music": "The bright room tone drops out on 'dark'; a very low pulse starts under 'It's free.'",
+      "onscreen_text": "The clock flips '6:19 PM' to '6:21 PM' at the beat's start. Captions: ACROSS THE STREET, / OUR WINDOW / GOES DARK. (red on 'dark'); IT'S FREE. (red)",
+      "emphasis": [
+        "dark",
+        "free"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "TURN",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo at the laundromat's front window, one palm flat on the glass, very still (only his shoulder and hand in frame)",
+      "action": "S12 (through the laundromat's front window): across the black street, the apartment building's dark front, and one window glowing faintly yellow: theirs, the propped flashlight. On 'dark' the glow goes out: one change, no flicker. The 1.0 s pause between the sentences is the black window. 'It's free.' over the dark building.",
+      "location": "The laundromat's front window, looking across the street (6:21 PM)",
+      "camera": "S12: through the front window, locked off",
+      "captions": "ACROSS THE STREET, / OUR WINDOW / GOES DARK. (red on 'dark'); IT'S FREE. (red)",
+      "target_dur": 4.52,
+      "target_start": 42.74,
+      "audio": {
+        "dur": 4.51,
+        "start": 42.74,
+        "end": 47.25,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.4,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          1.0
+        ],
+        "clip": 2.815,
+        "clip_lens": [
+          2.0936,
+          0.7216
+        ],
+        "first_word_t": 43.04,
+        "tail_measured": 0.398,
+        "clips": [
+          {
+            "file": "B11_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Across the street, our window goes dark.",
+            "speaker": "NARRATOR",
+            "start": 43.04,
+            "end": 45.1336,
+            "pan": 0.0
+          },
+          {
+            "file": "B11_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "It's free.",
+            "speaker": "NARRATOR",
+            "start": 46.13,
+            "end": 46.8516,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.52,
+        "approved_start": 42.74,
+        "moved_start": 0.0,
+        "moved_dur": -0.01,
+        "heard_beat": "THEN ACROSS THE STREET OUR WINDOW GOES DARK IT'S FREE",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.6,
+      "lead": 0.3,
+      "tail": 0.4,
+      "gaps": [
+        1.0
+      ],
+      "clips": [
+        2.09,
+        0.72
+      ],
+      "sentences": [
+        "Across the street, our window goes dark.",
+        "It's free."
+      ],
+      "sentence_starts": [
+        43.04,
+        46.13
+      ],
+      "words": 9,
+      "wps": 2.0,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B12",
+      "start": 47.25,
+      "end": 51.44,
+      "narration": "Nothing comes. In here, there is no dark.",
+      "shots": [
+        "S13"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S13",
+          "what": "beat start"
+        }
+      ],
+      "continues": false,
+      "marks": [],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The panels' hum, the dryer's tumble, one slow sneaker squeak; nothing from outside.",
+      "music": "The low pulse.",
+      "onscreen_text": "(none) Captions: NOTHING COMES. (white); IN HERE, / THERE IS / NO DARK. (yellow on 'no dark')",
+      "emphasis": [
+        "no dark"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "THE WAIT",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo, in the middle of the floor, turns slowly on the spot, watching the door and the black street. Brody, at the table, thumbs his phone, oblivious",
+      "action": "S13 (high wide from a top corner: the white floor, the twelve lit open drums, the folding table, Milo in the middle, Brody at the table, the glass door and the black street at frame top). The 1.0 s lead is the wait: nothing happens anywhere. A slow push-in.",
+      "location": "The laundromat",
+      "camera": "S13: high wide, a slow push-in",
+      "captions": "NOTHING COMES. (white); IN HERE, / THERE IS / NO DARK. (yellow on 'no dark')",
+      "target_dur": 4.19,
+      "target_start": 47.25,
+      "audio": {
+        "dur": 4.19,
+        "start": 47.25,
+        "end": 51.44,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 1.0,
+        "tail": 0.5,
+        "hold": 1.0,
+        "gap": 0.4,
+        "gaps": [
+          0.4
+        ],
+        "clip": 2.288,
+        "clip_lens": [
+          0.8518,
+          1.4363
+        ],
+        "first_word_t": 48.25,
+        "tail_measured": 0.504,
+        "clips": [
+          {
+            "file": "B12_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Nothing comes.",
+            "speaker": "NARRATOR",
+            "start": 48.25,
+            "end": 49.1018,
+            "pan": 0.0
+          },
+          {
+            "file": "B12_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "In here, there is no dark.",
+            "speaker": "NARRATOR",
+            "start": 49.5,
+            "end": 50.9363,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.19,
+        "approved_start": 47.26,
+        "moved_start": -0.01,
+        "moved_dur": -0.0,
+        "heard_beat": "NOTHING COMES AND HERE THERE IS NO DARK NOTHING",
+        "heard_beat_ok": false
+      },
+      "source": null,
+      "hold": 1.0,
+      "hold_in": "lead",
+      "held": 0.7,
+      "lead": 1.0,
+      "tail": 0.5,
+      "gaps": [
+        0.4
+      ],
+      "clips": [
+        0.85,
+        1.44
+      ],
+      "sentences": [
+        "Nothing comes.",
+        "In here, there is no dark."
+      ],
+      "sentence_starts": [
+        48.25,
+        49.5
+      ],
+      "words": 8,
+      "wps": 1.91,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B13",
+      "start": 51.44,
+      "end": 55.92,
+      "narration": "Not even a shadow. If it's ever in here, it never moves again.",
+      "shots": [
+        "S09",
+        "S14"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S09",
+          "what": "beat start"
+        },
+        {
+          "at": "If",
+          "setup": "S14",
+          "what": "cut on 'If' to S14: Milo close, looking up"
+        }
+      ],
+      "continues": false,
+      "marks": [],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The hum.",
+      "music": "The low pulse, with one rising note under 'again' (the idea).",
+      "onscreen_text": "(none) Captions: NOT EVEN / A SHADOW. (white); IF IT'S EVER / IN HERE, / IT NEVER / MOVES AGAIN. (yellow on 'never moves again')",
+      "emphasis": [
+        "never moves again"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "THE WAY",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo looks down at his own feet, then slowly lifts his chin to the ceiling and holds very still",
+      "action": "S09: Milo's sneakers on the white floor, no shadow under them. Cut on 'If' to S14 (Milo close, low angle, looking up at the glowing ceiling panels, lit flat from everywhere; a slow push-in).",
+      "location": "The laundromat",
+      "camera": "S09; cut on 'If' to S14",
+      "captions": "NOT EVEN / A SHADOW. (white); IF IT'S EVER / IN HERE, / IT NEVER / MOVES AGAIN. (yellow on 'never moves again')",
+      "target_dur": 4.48,
+      "target_start": 51.44,
+      "audio": {
+        "dur": 4.48,
+        "start": 51.44,
+        "end": 55.92,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.5,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          0.5
+        ],
+        "clip": 3.183,
+        "clip_lens": [
+          1.0285,
+          2.1547
+        ],
+        "first_word_t": 51.74,
+        "tail_measured": 0.495,
+        "clips": [
+          {
+            "file": "B13_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Not even a shadow.",
+            "speaker": "NARRATOR",
+            "start": 51.74,
+            "end": 52.7685,
+            "pan": 0.0
+          },
+          {
+            "file": "B13_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "If it's ever in here, it never moves again.",
+            "speaker": "NARRATOR",
+            "start": 53.27,
+            "end": 55.4247,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.48,
+        "approved_start": 51.45,
+        "moved_start": -0.01,
+        "moved_dur": 0.0,
+        "heard_beat": "NO NOT EVEN A SHADOW IF IT'S EVER IN HERE IT NEVER MOVES AGAIN",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.1,
+      "lead": 0.3,
+      "tail": 0.5,
+      "gaps": [
+        0.5
+      ],
+      "clips": [
+        1.03,
+        2.15
+      ],
+      "sentences": [
+        "Not even a shadow.",
+        "If it's ever in here, it never moves again."
+      ],
+      "sentence_starts": [
+        51.74,
+        53.27
+      ],
+      "words": 13,
+      "wps": 2.9,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B14",
+      "start": 55.92,
+      "end": 61.61,
+      "narration": "One second of dark, with Brody as bait. It gets close. The lights come back.",
+      "shots": [
+        "S11",
+        "S14"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S11",
+          "what": "beat start"
+        },
+        {
+          "at": "It",
+          "setup": "S14",
+          "what": "cut on 'It' to S14: Milo's eyes on the panels"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": "Brody",
+          "what": "Milo's head turns slowly to Brody",
+          "t": 57.38
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The hum.",
+      "music": "The pulse; the rising note resolves on 'back'.",
+      "onscreen_text": "(none) Captions: ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
+      "emphasis": [
+        "bait",
+        "close",
+        "back"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "THE TRAP",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Milo's head turns slowly to Brody on 'Brody'; Brody doesn't look up. Then Milo's eyes go back to the ceiling, panel to panel, as if counting them",
+      "action": "S11: the folding-table two-shot; Milo's slow head turn; Brody happily thumbing his phone. On the back wall behind them, beside the outlet, a small plain gray box (the laundromat's breaker), never pointed at. Cut on 'It' to S14: Milo close, eyes on the panels. Nothing in the room changes: it's a plan, in his head.",
+      "location": "The laundromat",
+      "camera": "S11; cut on 'It' to S14",
+      "captions": "ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
+      "target_dur": 5.68,
+      "target_start": 55.93,
+      "audio": {
+        "dur": 5.69,
+        "start": 55.92,
+        "end": 61.61,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 0.4,
+        "hold": 0.0,
+        "gap": 0.4,
+        "gaps": [
+          0.4,
+          0.4
+        ],
+        "clip": 4.182,
+        "clip_lens": [
+          2.1555,
+          0.9175,
+          1.1088
+        ],
+        "first_word_t": 56.22,
+        "tail_measured": 0.401,
+        "clips": [
+          {
+            "file": "B14_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "One second of dark, with Brody as bait.",
+            "speaker": "NARRATOR",
+            "start": 56.22,
+            "end": 58.3755,
+            "pan": 0.0
+          },
+          {
+            "file": "B14_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "It gets close.",
+            "speaker": "NARRATOR",
+            "start": 58.78,
+            "end": 59.6975,
+            "pan": 0.0
+          },
+          {
+            "file": "B14_NARRATOR_s3.wav",
+            "sentence": 3,
+            "text": "The lights come back.",
+            "speaker": "NARRATOR",
+            "start": 60.1,
+            "end": 61.2088,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 5.68,
+        "approved_start": 55.93,
+        "moved_start": -0.01,
+        "moved_dur": 0.01,
+        "heard_beat": "ONE SECOND OF DARK WITH BRODIE IS BAIT IT GETS CLOSE THE LIGHTS COME BACK",
+        "heard_beat_ok": false
+      },
+      "source": null,
+      "hold": 0.0,
+      "hold_in": null,
+      "held": 0.0,
+      "lead": 0.3,
+      "tail": 0.4,
+      "gaps": [
+        0.4,
+        0.4
+      ],
+      "clips": [
+        2.16,
+        0.92,
+        1.11
+      ],
+      "sentences": [
+        "One second of dark, with Brody as bait.",
+        "It gets close.",
+        "The lights come back."
+      ],
+      "sentence_starts": [
+        56.22,
+        58.78,
+        60.1
+      ],
+      "words": 15,
+      "wps": 2.64,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B15",
+      "start": 61.61,
+      "end": 66.75,
+      "narration": "SnackSprint. Forty nuggets for Brody. That's my nuggets!",
+      "shots": [
+        "S08",
+        "S11"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S08",
+          "what": "beat start"
+        },
+        {
+          "at": "That's",
+          "setup": "S11",
+          "what": "cut on 'That's' to S11: Brody springs up"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the clock flips to '6:22 PM'; the dryer stops dead (sound only)",
+          "t": 61.61
+        }
+      ],
+      "sfx": "VOICES: GUEST-DRIVER (am_michael x1.00, DRIVER's exact render + the light wall muffle, from the dark beyond the laundromat's glass door (S08), pan +0.0; sentences 1, 2); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, springing up from the folding table (S11; his one placement, pan -0.2), pan -0.2; sentence 3). The dryer stops dead (bible 10.8: its presence kills appliance hum); the panels' hum stays. The voice comes through the glass door with the light wall muffle, panned to the door. Brody's chair scrapes. Nothing played for a laugh.",
+      "music": "The pulse cuts with the dryer; nothing under the voice.",
+      "onscreen_text": "The clock flips to '6:22 PM' at the beat's start. The copy's captions are purple from its first word (bible section 4). Captions: GUEST-DRIVER: SNACKSPRINT. / FORTY NUGGETS / FOR BRODY. (purple #B58CFF italic, 2-frame jitter); THAT'S MY NUGGETS! (green)",
+      "emphasis": [
+        "Brody"
+      ],
+      "voice": "GUEST-DRIVER",
+      "speakers": [
+        "GUEST-DRIVER",
+        "GUEST-DRIVER",
+        "BRODY"
+      ],
+      "sources": {
+        "GUEST-DRIVER": "from the dark beyond the laundromat's glass door (S08)",
+        "BRODY": "springing up from the folding table (S11; his one placement, pan -0.2)"
+      },
+      "sync_voice": null,
+      "part": "THE VOICE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody jolts upright, both arms up in triumph, and is off the table before the line ends. Milo's head snaps toward the door",
+      "action": "In the 0.5 s lead the running dryer's tumble stops dead (sound only, never pointed at). S08: through the glass door, the lit strip of sidewalk and, past its edge, the black street. Nobody is there. From the dark beyond the glass, the voice. Cut on 'That's' to S11: Brody springs up from the folding table, arms up, and his phone drops onto the table, still plugged in (no light goes out of the door with him: phone light would hold it); Milo's head turns to the door.",
+      "location": "The laundromat's glass door; the folding table (6:22 PM)",
+      "camera": "S08; cut on 'That's' to S11",
+      "captions": "GUEST-DRIVER: SNACKSPRINT. / FORTY NUGGETS / FOR BRODY. (purple #B58CFF italic, 2-frame jitter); THAT'S MY NUGGETS! (green)",
+      "target_dur": 5.14,
+      "target_start": 61.61,
+      "audio": {
+        "dur": 5.14,
+        "start": 61.61,
+        "end": 66.75,
+        "speaker": "GUEST-DRIVER",
+        "speakers": [
+          "GUEST-DRIVER",
+          "GUEST-DRIVER",
+          "BRODY"
+        ],
+        "lead": 0.5,
+        "tail": 0.2,
+        "hold": 0.5,
+        "gap": 0.4,
+        "gaps": [
+          0.4,
+          0.5
+        ],
+        "clip": 3.538,
+        "clip_lens": [
+          1.0474,
+          1.6591,
+          0.8318
+        ],
+        "first_word_t": 62.11,
+        "tail_measured": 0.198,
+        "clips": [
+          {
+            "file": "B15_GUEST-DRIVER_s1.wav",
+            "sentence": 1,
+            "text": "SnackSprint.",
+            "speaker": "GUEST-DRIVER",
+            "start": 62.11,
+            "end": 63.1574,
+            "pan": 0.0
+          },
+          {
+            "file": "B15_GUEST-DRIVER_s2.wav",
+            "sentence": 2,
+            "text": "Forty nuggets for Brody.",
+            "speaker": "GUEST-DRIVER",
+            "start": 63.56,
+            "end": 65.2191,
+            "pan": 0.0
+          },
+          {
+            "file": "B15_BRODY_s3.wav",
+            "sentence": 3,
+            "text": "That's my nuggets!",
+            "speaker": "BRODY",
+            "start": 65.72,
+            "end": 66.5518,
+            "pan": -0.2
+          }
+        ],
+        "approved_dur": 5.14,
+        "approved_start": 61.61,
+        "moved_start": 0.0,
+        "moved_dur": 0.0,
+        "heard_beat": "SNA SNACK SPRINT FORTY NUGGETS FOR BRODIE THAT'S MY NUGGETS",
+        "heard_beat_ok": true
+      },
+      "source": "from the dark beyond the laundromat's glass door (S08)",
+      "hold": 0.5,
+      "hold_in": "lead",
+      "held": 0.3,
+      "lead": 0.5,
+      "tail": 0.2,
+      "gaps": [
+        0.4,
+        0.5
+      ],
+      "clips": [
+        1.05,
+        1.66,
+        0.83
+      ],
+      "sentences": [
+        "SnackSprint.",
+        "Forty nuggets for Brody.",
+        "That's my nuggets!"
+      ],
+      "sentence_starts": [
+        62.11,
+        63.56,
+        65.72
+      ],
+      "words": 8,
+      "wps": 1.56,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B16",
+      "start": 66.75,
+      "end": 71.93,
+      "narration": "It heard last night's driver. Real drivers walk in.",
+      "shots": [
+        "S08"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S08",
+          "what": "beat start"
+        },
+        {
+          "at": 4.18,
+          "setup": "BLACK",
+          "what": "Brody's front foot crosses the light's edge: hard cut to black (1.0 s of total silence)"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the rule 6 strip slides in as Brody hits the push bar",
+          "t": 66.75
+        },
+        {
+          "at": "walk",
+          "what": "Milo's arm and sleeve shoot into frame for the door, one second late",
+          "t": 69.79
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). The push bar's clack and the bell; Brody's slides slapping the sidewalk. On the black every sound is cut dead, even the panels' hum: 1.0 s of total silence.",
+      "music": "None.",
+      "onscreen_text": "'6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.' (the rule 6 strip, from the beat's start to the cut to black), a red circle round the '6'. Captions: Below the strip: IT HEARD / LAST NIGHT'S DRIVER. (red on 'driver'); REAL DRIVERS / WALK IN. (red on 'walk in'); no captions in the black",
+      "emphasis": [
+        "driver",
+        "walk in"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "THE TELL",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Brody hits the push bar with both hands and is out, walking the lit sidewalk toward the dark, waving at it, his back to us. On 'walk', Milo's arm and sleeve shoot into frame from the left for the door, one second too late",
+      "action": "S08: the door bangs open (bell) and Brody is out on the lit strip of sidewalk, walking toward its edge and the black street. The rule 6 strip slides in at the beat's start, as Brody hits the push bar, and stays to the black; a red marker circle draws round the '6' over 0.4 s from the strip's arrival. On 'walk', Milo's arm and sleeve shoot in for the door as it swings shut. In the tail (0.6 s) Brody's front foot crosses the light's edge into the black, and on that frame: hard cut to black. 1.0 s of black. The take is never shown.",
+      "location": "The laundromat's glass door and the sidewalk",
+      "camera": "S08, then black",
+      "captions": "Below the strip: IT HEARD / LAST NIGHT'S DRIVER. (red on 'driver'); REAL DRIVERS / WALK IN. (red on 'walk in'); no captions in the black",
+      "target_dur": 5.19,
+      "target_start": 66.75,
+      "audio": {
+        "dur": 5.18,
+        "start": 66.75,
+        "end": 71.93,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.3,
+        "tail": 1.6,
+        "hold": 1.6,
+        "gap": 0.4,
+        "gaps": [
+          0.4
+        ],
+        "clip": 2.885,
+        "clip_lens": [
+          1.5034,
+          1.382
+        ],
+        "first_word_t": 67.05,
+        "tail_measured": 1.598,
+        "clips": [
+          {
+            "file": "B16_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "It heard last night's driver.",
+            "speaker": "NARRATOR",
+            "start": 67.05,
+            "end": 68.5534,
+            "pan": 0.0
+          },
+          {
+            "file": "B16_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Real drivers walk in.",
+            "speaker": "NARRATOR",
+            "start": 68.95,
+            "end": 70.332,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 5.19,
+        "approved_start": 66.75,
+        "moved_start": 0.0,
+        "moved_dur": -0.01,
+        "heard_beat": "IT HEARD LAST NIGHT'S DRIVER REAL DRIVER'S WALK IN",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 1.6,
+      "hold_in": "tail",
+      "held": 1.1,
+      "lead": 0.3,
+      "tail": 1.6,
+      "gaps": [
+        0.4
+      ],
+      "clips": [
+        1.5,
+        1.38
+      ],
+      "sentences": [
+        "It heard last night's driver.",
+        "Real drivers walk in."
+      ],
+      "sentence_starts": [
+        67.05,
+        68.95
+      ],
+      "words": 9,
+      "wps": 1.74,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    },
+    {
+      "id": "B17",
+      "start": 71.93,
+      "end": 75.95,
+      "narration": "One step past the light. Brody is gone.",
+      "shots": [
+        "S15"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S15",
+          "what": "beat start"
+        }
+      ],
+      "continues": false,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the scare peak; the clock flips to '6:23 PM'",
+          "t": 71.93
+        },
+        {
+          "at": "gone",
+          "what": "the tally ticks 'RULES BROKEN: 3' to '4' in red: no stamp, no sound",
+          "t": 75.21
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). Frame 1: the scare peak, a hard hit with sub-bass, the loudest sound in the episode. Then the door's slow creak as it settles shut, and silence under the lines.",
+      "music": "None.",
+      "onscreen_text": "The clock flips to '6:23 PM' on frame 1; the corner tally ticks 'RULES BROKEN: 3' to '4' in red on 'gone', with no stamp and no sound (question 7 as written). Captions: ONE STEP / PAST THE LIGHT. (red on 'light'); BRODY / IS GONE. (red on 'gone')",
+      "emphasis": [
+        "light",
+        "gone"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "CLIFFHANGER: GONE",
+      "whisper": false,
+      "freeze": false,
+      "emotion": "Nobody is in frame",
+      "action": "Frame 1, the scare peak: S15, low on the sidewalk outside the laundromat, looking along the light's edge: the white light pooled on the concrete from the glass door at frame left (the door still swinging, slowing), and beyond it the black street. Exactly on the line where the light ends, one green slide sandal on its side, half in the light. Nothing in the dark. A 0.8 s hold before the line.",
+      "location": "The sidewalk outside the laundromat (6:23 PM)",
+      "camera": "S15: low on the sidewalk along the light's edge",
+      "captions": "ONE STEP / PAST THE LIGHT. (red on 'light'); BRODY / IS GONE. (red on 'gone')",
+      "target_dur": 4.02,
+      "target_start": 71.93,
+      "audio": {
+        "dur": 4.02,
+        "start": 71.93,
+        "end": 75.95,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.8,
+        "tail": 0.4,
+        "hold": 0.8,
+        "gap": 0.4,
+        "gaps": [
+          0.5
+        ],
+        "clip": 2.322,
+        "clip_lens": [
+          1.3382,
+          0.9838
+        ],
+        "first_word_t": 72.73,
+        "tail_measured": 0.396,
+        "clips": [
+          {
+            "file": "B17_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "One step past the light.",
+            "speaker": "NARRATOR",
+            "start": 72.73,
+            "end": 74.0683,
+            "pan": 0.0
+          },
+          {
+            "file": "B17_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Brody is gone.",
+            "speaker": "NARRATOR",
+            "start": 74.57,
+            "end": 75.5538,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.02,
+        "approved_start": 71.94,
+        "moved_start": -0.01,
+        "moved_dur": -0.0,
+        "heard_beat": "HERE ONE STEP PAST THE LIGHT BRODIE IS GONE THEN",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.8,
+      "hold_in": "lead",
+      "held": 0.6,
+      "lead": 0.8,
+      "tail": 0.4,
+      "gaps": [
+        0.5
+      ],
+      "clips": [
+        1.34,
+        0.98
+      ],
+      "sentences": [
+        "One step past the light.",
+        "Brody is gone."
+      ],
+      "sentence_starts": [
+        72.73,
+        74.57
+      ],
+      "words": 8,
+      "wps": 1.99,
+      "laugh": false,
+      "peak_at": 0.0,
+      "light": null
+    },
+    {
+      "id": "B18",
+      "start": 75.95,
+      "end": 80.65,
+      "narration": "Hit one thousand likes for part five. Before it keeps Brody.",
+      "shots": [
+        "S15"
+      ],
+      "segments": [
+        {
+          "at": 0.0,
+          "setup": "S15",
+          "what": "beat start (carries on)"
+        }
+      ],
+      "continues": true,
+      "marks": [
+        {
+          "at": 0.0,
+          "what": "the freeze, the red flash and the end card",
+          "t": 75.95
+        }
+      ],
+      "sfx": "VOICE: NARRATOR (am_adam x1.09). A 0.5 s freeze stinger (a dry hit, short tail, under the peak), then the CTA over silence. On the loop, 'Brody.' hands over to frame 1's bulb buzz and 'Brody is turning around.'",
+      "music": "Stinger only.",
+      "onscreen_text": "End card '1K LIKES = PART 5' pops on the freeze and stays to the end. A red marker circle round the green slide. Clock '6:23 PM'. The tally, the top label and the spoken captions go off on the freeze (C5), leaving only the CTA captions under the card. Captions: HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY. (red on 'Brody')",
+      "emphasis": [
+        "Brody"
+      ],
+      "voice": "NARRATOR",
+      "speakers": [
+        "NARRATOR",
+        "NARRATOR"
+      ],
+      "sources": {},
+      "sync_voice": null,
+      "part": "FREEZE + CTA",
+      "whisper": false,
+      "freeze": true,
+      "emotion": "Frozen: the green slide on the edge of the light, the black street",
+      "action": "Freeze on S15's last frame with a red flash. A red marker circle round the green slide; the end card pops on the freeze and stays to the end.",
+      "location": "The sidewalk (6:23 PM)",
+      "camera": "S15, frozen (the freeze frame)",
+      "captions": "HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY. (red on 'Brody')",
+      "target_dur": 4.7,
+      "target_start": 75.96,
+      "audio": {
+        "dur": 4.7,
+        "start": 75.95,
+        "end": 80.65,
+        "speaker": "NARRATOR",
+        "speakers": [
+          "NARRATOR",
+          "NARRATOR"
+        ],
+        "lead": 0.6,
+        "tail": 0.43,
+        "hold": 0.6,
+        "gap": 0.4,
+        "gaps": [
+          0.4
+        ],
+        "clip": 3.261,
+        "clip_lens": [
+          2.0059,
+          1.2554
+        ],
+        "first_word_t": 76.55,
+        "tail_measured": 0.435,
+        "clips": [
+          {
+            "file": "B18_NARRATOR_s1.wav",
+            "sentence": 1,
+            "text": "Hit one thousand likes for part five.",
+            "speaker": "NARRATOR",
+            "start": 76.55,
+            "end": 78.5559,
+            "pan": 0.0
+          },
+          {
+            "file": "B18_NARRATOR_s2.wav",
+            "sentence": 2,
+            "text": "Before it keeps Brody.",
+            "speaker": "NARRATOR",
+            "start": 78.96,
+            "end": 80.2154,
+            "pan": 0.0
+          }
+        ],
+        "approved_dur": 4.7,
+        "approved_start": 75.96,
+        "moved_start": -0.01,
+        "moved_dur": 0.0,
+        "heard_beat": "BUT HIT ONE THOUSAND LIKES FOR PART FIVE BEFORE IT KEEPS BRODIE",
+        "heard_beat_ok": true
+      },
+      "source": null,
+      "hold": 0.6,
+      "hold_in": "lead",
+      "held": 0.3,
+      "lead": 0.6,
+      "tail": 0.43,
+      "gaps": [
+        0.4
+      ],
+      "clips": [
+        2.01,
+        1.26
+      ],
+      "sentences": [
+        "Hit one thousand likes for part five.",
+        "Before it keeps Brody."
+      ],
+      "sentence_starts": [
+        76.55,
+        78.96
+      ],
+      "words": 11,
+      "wps": 2.34,
+      "laugh": false,
+      "peak_at": null,
+      "light": null
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "setup": "Brody's doorway, wide and front-on, the frame Part 3 froze on: Brody in the warm beam from off frame left, it stooped in his open doorway behind him, fingers an inch from his head (B01); it alone in the beam, whole and frozen, reaching into the empty air where Brody stood (B06). Part 3's S19 wide (scenes/ep03/S19.js), re-rendered; new: Brody's head turn continuing, the state without Brody.",
+      "beats": [
+        "B01",
+        "B06"
+      ]
+    },
+    {
+      "id": "S02",
+      "setup": "The close: its lit fingers and the top edge of Brody's shadow on the door. The shadow creeps toward them (B02), then slides down below them as the light rises (B03). Part 3's S19 close lens (fix 6); new: the shadow drop.",
+      "beats": [
+        "B02",
+        "B03"
+      ]
+    },
+    {
+      "id": "S03",
+      "setup": "Milo behind the flashlight, the beam toward camera, a soft flare: he lifts it over his head (B03); it yellows and dims (B05). Part 3's S20 (scenes/ep03/S20.js), re-rendered; new: the arms going up, the dimming.",
+      "beats": [
+        "B03",
+        "B05"
+      ]
+    },
+    {
+      "id": "S04",
+      "setup": "Side-on in the raised beam: Brody turned to face it under its frozen hand (a gap of at least 20 px at phone size), his shadow low on the door; the thumb jab; he ducks out. New.",
+      "beats": [
+        "B04"
+      ]
+    },
+    {
+      "id": "S05",
+      "setup": "Wide across the living room from the kitchen side: Brody by the couch with his thumb toward the front door, it far right in Brody's doorway in the beam (B05); Milo standing the flashlight on top of the TV, aimed at it, the beam covering it head to feet with nothing between them (B08; Brody out of frame). New angle on the built set.",
+      "beats": [
+        "B05",
+        "B08"
+      ]
+    },
+    {
+      "id": "S06",
+      "setup": "The bare living-room window from inside, at night: the black street, no streetlight, and across it the laundromat's wide white glow at street level; Brody steps in with the laundry basket (B07, punch-in). New: the window from inside plus a new street backdrop (the laundromat's lit front, small and far).",
+      "beats": [
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "id": "S07",
+      "setup": "The front door from the dark building corridor: the door opens inward, the boys back out into the black, the living room glowing at the far end of the entry hallway (its doorway out of frame); Milo pulls the door shut. Part 1's CORRIDOR group (set.js), light off; re-lit by the spill from inside.",
+      "beats": [
+        "B08"
+      ]
+    },
+    {
+      "id": "S08",
+      "setup": "The laundromat's glass door from inside, low three-quarter: the door, its push bar and bell, the lit strip of sidewalk outside and the black street beyond. The arrival (B09), the empty sidewalk under the voice (B15), Brody out the door and Milo's arm (B16). New set.",
+      "beats": [
+        "B09",
+        "B15",
+        "B16"
+      ]
+    },
+    {
+      "id": "S09",
+      "setup": "Close on the white floor: Brody's hand and lifted slide with no shadow (B09); Milo's sneakers with no shadow (B13). New set.",
+      "beats": [
+        "B09",
+        "B13"
+      ]
+    },
+    {
+      "id": "S10",
+      "setup": "Close on the wall outlet on the back wall at the folding table's end, at table height (never under the table, the one spot a viewer would read as dark): the two plain black phones charging, the clock spin, the notification. New set; PHONE lock.",
+      "beats": [
+        "B10"
+      ]
+    },
+    {
+      "id": "S11",
+      "setup": "Two-shot at the folding table from the front, the twelve lit open drums behind: Milo in a plastic chair, Brody cross-legged on the table; the gray breaker box on the back wall beside the outlet (never pointed at). New set.",
+      "beats": [
+        "B10",
+        "B14",
+        "B15"
+      ]
+    },
+    {
+      "id": "S12",
+      "setup": "Through the laundromat's front window (Milo's shoulder and palm on the glass at frame edge): across the black street, the apartment building's dark front, one window glowing faintly yellow, then black. New backdrop: the building's front.",
+      "beats": [
+        "B11"
+      ]
+    },
+    {
+      "id": "S13",
+      "setup": "High wide from a top corner of the laundromat: the white floor, the drums, the table, Milo in the middle, Brody at the table, the glass door and the black street at frame top. A slow push-in. New set.",
+      "beats": [
+        "B12"
+      ]
+    },
+    {
+      "id": "S14",
+      "setup": "Milo close, low angle, looking up at the ceiling panels, lit flat from everywhere; a slow push-in. New set.",
+      "beats": [
+        "B13",
+        "B14"
+      ]
+    },
+    {
+      "id": "S15",
+      "setup": "Low on the sidewalk outside the laundromat, along the light's edge: the glass door swinging at frame left, the white pool of light on the concrete, the black street beyond, one green slide on its side on the line where the light ends. Becomes the freeze. New; Brody's slide mesh from figures.js.",
+      "beats": [
+        "B17",
+        "B18"
+      ]
+    }
+  ],
+  "monster_shots": [
+    {
+      "beat": "B01",
+      "setup": "S01",
+      "framing": "Wide, front-on: Brody in the beam, it in his doorway behind him",
+      "light": "beam",
+      "visible": "The whole figure, fingers an inch from Brody's head (Part 3's freeze pose, unchanged)",
+      "moves": null
+    },
+    {
+      "beat": "B02",
+      "setup": "S02",
+      "framing": "Close on its fingers and the edge of Brody's shadow",
+      "light": "beam",
+      "visible": "Three long fingers, the blazer cuff; Brody's shadow never reaches them",
+      "moves": null
+    },
+    {
+      "beat": "B03",
+      "setup": "S02",
+      "framing": "As B02, from the cut on 'His': the shadow slides down below its fingers",
+      "light": "beam",
+      "visible": "Three long fingers, the blazer cuff; the beam rising but always on its fingers",
+      "moves": null
+    },
+    {
+      "beat": "B04",
+      "setup": "S04",
+      "framing": "Side-on, Brody under its hand",
+      "light": "beam",
+      "visible": "Torso, arm, head with the brass peephole; Brody under its hand with a clear gap",
+      "moves": null
+    },
+    {
+      "beat": "B05",
+      "setup": "S05",
+      "framing": "Wide, it small at frame right (from the cut on 'Then')",
+      "light": "beam",
+      "visible": "The whole figure, small",
+      "moves": null
+    },
+    {
+      "beat": "B06",
+      "setup": "S01",
+      "framing": "Brody's doorway, front-on, it alone (to the cut on 'So')",
+      "light": "beam",
+      "visible": "The whole figure, reaching into the empty air where Brody stood",
+      "moves": null
+    },
+    {
+      "beat": "B08",
+      "setup": "S05",
+      "framing": "Wide, it small at frame right (to the cut on 'One')",
+      "light": "propped beam",
+      "visible": "The whole figure, small, in the beam from the flashlight on the TV",
+      "moves": null
+    }
+  ],
+  "monster_off_screen_from": 30.699,
+  "references": []
+}

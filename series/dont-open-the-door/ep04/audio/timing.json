@@ -1,0 +1,1166 @@
+{
+ "story_version": 2,
+ "mode": "fixed_sentences",
+ "runtime": 80.65,
+ "approved_runtime": 80.66,
+ "gap": 0.4,
+ "voices": {
+  "NARRATOR": {
+   "kokoro": "am_adam",
+   "speed": 1.09,
+   "fx": "none",
+   "copies": null
+  },
+  "BRODY": {
+   "kokoro": "am_puck",
+   "speed": 1.15,
+   "fx": "highpass=f=120,treble=g=3",
+   "copies": null
+  },
+  "DRIVER": {
+   "kokoro": "am_michael",
+   "speed": 1.0,
+   "fx": null,
+   "copies": null
+  },
+  "GUEST-DRIVER": {
+   "kokoro": "am_michael",
+   "speed": 1.0,
+   "fx": "lowpass=f=3000:poles=2",
+   "copies": "DRIVER"
+  }
+ },
+ "loudness": {
+  "clip_lufs_min": -16.209,
+  "clip_lufs_max": -16.179,
+  "clip_true_peak_max": -5.02,
+  "clip_true_peak_max_as_panned": -5.02,
+  "clip_lufs_padded_min": -18.314,
+  "clip_lufs_padded_max": -16.033,
+  "measure": "lufs = speech_lufs (BS.1770 integrated on the stereo bus, the clip repeated to fill its 400 ms blocks); lufs_padded = SD.line_lufs style (0.5 s silence pad)",
+  "voice_track": {
+   "I": -16.6,
+   "LRA": 2.6,
+   "TP": -5.0
+  }
+ },
+ "beats": {
+  "B01": {
+   "dur": 1.73,
+   "start": 0.0,
+   "end": 1.73,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR"
+   ],
+   "lead": 0.1,
+   "tail": 0.3,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 1.332,
+   "clip_lens": [
+    1.3325
+   ],
+   "first_word_t": 0.1,
+   "tail_measured": 0.297,
+   "clips": [
+    {
+     "file": "B01_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Brody is turning around.",
+     "speaker": "NARRATOR",
+     "start": 0.1,
+     "end": 1.4325,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 1.73,
+   "approved_start": 0.0,
+   "moved_start": 0.0,
+   "moved_dur": 0.0,
+   "heard_beat": "BUT BRODIE IS TURNING AROUND",
+   "heard_beat_ok": true
+  },
+  "B02": {
+   "dur": 2.83,
+   "start": 1.73,
+   "end": 4.56,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.48,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [],
+   "clip": 2.051,
+   "clip_lens": [
+    2.0511
+   ],
+   "first_word_t": 2.03,
+   "tail_measured": 0.479,
+   "clips": [
+    {
+     "file": "B02_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "If his shadow hits its hand, it moves.",
+     "speaker": "NARRATOR",
+     "start": 2.03,
+     "end": 4.0811,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 2.83,
+   "approved_start": 1.73,
+   "moved_start": 0.0,
+   "moved_dur": -0.0,
+   "heard_beat": "THEN IF HIS SHADOW HITS ITS HAND IT MOVES IT",
+   "heard_beat_ok": true
+  },
+  "B03": {
+   "dur": 4.9,
+   "start": 4.56,
+   "end": 9.46,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.7
+   ],
+   "clip": 3.396,
+   "clip_lens": [
+    1.6687,
+    1.7271
+   ],
+   "first_word_t": 4.86,
+   "tail_measured": 0.503,
+   "clips": [
+    {
+     "file": "B03_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "So I lift the light over my head.",
+     "speaker": "NARRATOR",
+     "start": 4.86,
+     "end": 6.5287,
+     "pan": 0.0
+    },
+    {
+     "file": "B03_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "His shadow drops below its hand.",
+     "speaker": "NARRATOR",
+     "start": 7.23,
+     "end": 8.9571,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.9,
+   "approved_start": 4.56,
+   "moved_start": 0.0,
+   "moved_dur": 0.0,
+   "heard_beat": "I SO I LIFT THE LIGHT OVER MY HEAD HIS SHADOW DROPS BELOW ITS HAND",
+   "heard_beat_ok": true
+  },
+  "B04": {
+   "dur": 2.58,
+   "start": 9.46,
+   "end": 12.04,
+   "speaker": "BRODY",
+   "speakers": [
+    "BRODY",
+    "BRODY"
+   ],
+   "lead": 0.5,
+   "tail": 0.5,
+   "hold": 0.5,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 1.179,
+   "clip_lens": [
+    0.4651,
+    0.7139
+   ],
+   "first_word_t": 9.96,
+   "tail_measured": 0.496,
+   "clips": [
+    {
+     "file": "B04_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Bro.",
+     "speaker": "BRODY",
+     "start": 9.96,
+     "end": 10.4251,
+     "pan": -0.2
+    },
+    {
+     "file": "B04_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "That's my room.",
+     "speaker": "BRODY",
+     "start": 10.83,
+     "end": 11.5439,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 2.58,
+   "approved_start": 9.46,
+   "moved_start": 0.0,
+   "moved_dur": -0.0,
+   "heard_beat": "I BROUGH THAT'S MY ROOM I",
+   "heard_beat_ok": true
+  },
+  "B05": {
+   "dur": 4.41,
+   "start": 12.04,
+   "end": 16.45,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR",
+    "BRODY"
+   ],
+   "lead": 0.3,
+   "tail": 0.35,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4,
+    0.5
+   ],
+   "clip": 2.858,
+   "clip_lens": [
+    1.0553,
+    1.1211,
+    0.6813
+   ],
+   "first_word_t": 12.34,
+   "tail_measured": 0.349,
+   "clips": [
+    {
+     "file": "B05_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Remote batteries.",
+     "speaker": "NARRATOR",
+     "start": 12.34,
+     "end": 13.3953,
+     "pan": 0.0
+    },
+    {
+     "file": "B05_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Twenty minutes, maybe.",
+     "speaker": "NARRATOR",
+     "start": 13.8,
+     "end": 14.9211,
+     "pan": 0.0
+    },
+    {
+     "file": "B05_BRODY_s3.wav",
+     "sentence": 3,
+     "text": "Then we leave.",
+     "speaker": "BRODY",
+     "start": 15.42,
+     "end": 16.1013,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 4.41,
+   "approved_start": 12.04,
+   "moved_start": 0.0,
+   "moved_dur": 0.0,
+   "heard_beat": "TWO REMOTE BATTERIES TWENTY MINUTES MAYBE THEN WE LEAVE",
+   "heard_beat_ok": true
+  },
+  "B06": {
+   "dur": 5.16,
+   "start": 16.45,
+   "end": 21.61,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.3,
+    0.4
+   ],
+   "clip": 3.654,
+   "clip_lens": [
+    1.455,
+    0.6499,
+    1.5493
+   ],
+   "first_word_t": 16.75,
+   "tail_measured": 0.501,
+   "clips": [
+    {
+     "file": "B06_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "In the dark, it comes for him.",
+     "speaker": "NARRATOR",
+     "start": 16.75,
+     "end": 18.205,
+     "pan": 0.0
+    },
+    {
+     "file": "B06_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Anywhere.",
+     "speaker": "NARRATOR",
+     "start": 18.51,
+     "end": 19.1599,
+     "pan": 0.0
+    },
+    {
+     "file": "B06_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "So we go where it's never dark.",
+     "speaker": "NARRATOR",
+     "start": 19.56,
+     "end": 21.1092,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 5.15,
+   "approved_start": 16.45,
+   "moved_start": 0.0,
+   "moved_dur": 0.01,
+   "heard_beat": "WELL IN THE DARK IT COMES FOR HIM ANYWHERE SO WE GO WHERE IT'S NEVER DARK WELL",
+   "heard_beat_ok": true
+  },
+  "B07": {
+   "dur": 4.73,
+   "start": 21.61,
+   "end": 26.34,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "BRODY"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.5
+   ],
+   "clip": 3.432,
+   "clip_lens": [
+    2.4777,
+    0.9541
+   ],
+   "first_word_t": 21.91,
+   "tail_measured": 0.496,
+   "clips": [
+    {
+     "file": "B07_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "The laundromat across the street never goes dark.",
+     "speaker": "NARRATOR",
+     "start": 21.91,
+     "end": 24.3877,
+     "pan": 0.0
+    },
+    {
+     "file": "B07_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "I'll bring my laundry.",
+     "speaker": "BRODY",
+     "start": 24.89,
+     "end": 25.8441,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 4.73,
+   "approved_start": 21.6,
+   "moved_start": 0.01,
+   "moved_dur": 0.0,
+   "heard_beat": "WELL THE LAUNDRAMAT ACROSS THE STREET NEVER GOES DARK I'LL BRING MY LAUNDRY",
+   "heard_beat_ok": false
+  },
+  "B08": {
+   "dur": 5.9,
+   "start": 26.34,
+   "end": 32.24,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.6,
+   "hold": 0.6,
+   "gap": 0.4,
+   "gaps": [
+    0.5,
+    0.4
+   ],
+   "clip": 4.097,
+   "clip_lens": [
+    2.0157,
+    1.1225,
+    0.9588
+   ],
+   "first_word_t": 26.64,
+   "tail_measured": 0.601,
+   "clips": [
+    {
+     "file": "B08_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Light holds it, even with nobody here.",
+     "speaker": "NARRATOR",
+     "start": 26.64,
+     "end": 28.6557,
+     "pan": 0.0
+    },
+    {
+     "file": "B08_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Twenty minutes of light.",
+     "speaker": "NARRATOR",
+     "start": 29.16,
+     "end": 30.2825,
+     "pan": 0.0
+    },
+    {
+     "file": "B08_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "One minute away.",
+     "speaker": "NARRATOR",
+     "start": 30.68,
+     "end": 31.6388,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 5.9,
+   "approved_start": 26.33,
+   "moved_start": 0.01,
+   "moved_dur": 0.0,
+   "heard_beat": "LIGHT HOLDS IT EVEN WITH NOBODY HERE TWENTY MINUTES OF LIGHT ONE MINUTE AWAY",
+   "heard_beat_ok": true
+  },
+  "B09": {
+   "dur": 4.46,
+   "start": 32.24,
+   "end": 36.7,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "BRODY",
+    "BRODY"
+   ],
+   "lead": 0.6,
+   "tail": 0.4,
+   "hold": 0.6,
+   "gap": 0.4,
+   "gaps": [
+    0.5,
+    0.4
+   ],
+   "clip": 2.55,
+   "clip_lens": [
+    1.2085,
+    0.4651,
+    0.8768
+   ],
+   "first_word_t": 32.84,
+   "tail_measured": 0.403,
+   "clips": [
+    {
+     "file": "B09_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Not one dark corner.",
+     "speaker": "NARRATOR",
+     "start": 32.84,
+     "end": 34.0485,
+     "pan": 0.0
+    },
+    {
+     "file": "B09_BRODY_s2.wav",
+     "sentence": 2,
+     "text": "Bro.",
+     "speaker": "BRODY",
+     "start": 34.55,
+     "end": 35.0151,
+     "pan": -0.2
+    },
+    {
+     "file": "B09_BRODY_s3.wav",
+     "sentence": 3,
+     "text": "Where's my shadow?",
+     "speaker": "BRODY",
+     "start": 35.42,
+     "end": 36.2968,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 4.46,
+   "approved_start": 32.23,
+   "moved_start": 0.01,
+   "moved_dur": 0.0,
+   "heard_beat": "NOT ONE DARK CORNER GROW WHERE'S MY SHADOW",
+   "heard_beat_ok": false
+  },
+  "B10": {
+   "dur": 6.04,
+   "start": 36.7,
+   "end": 42.74,
+   "speaker": "BRODY",
+   "speakers": [
+    "BRODY",
+    "NARRATOR",
+    "BRODY",
+    "BRODY"
+   ],
+   "lead": 0.5,
+   "tail": 0.5,
+   "hold": 0.5,
+   "gap": 0.4,
+   "gaps": [
+    0.5,
+    0.5,
+    0.4
+   ],
+   "clip": 3.648,
+   "clip_lens": [
+    1.1029,
+    1.4027,
+    0.6493,
+    0.4933
+   ],
+   "first_word_t": 37.2,
+   "tail_measured": 0.497,
+   "clips": [
+    {
+     "file": "B10_BRODY_s1.wav",
+     "sentence": 1,
+     "text": "Your nuggets were delivered.",
+     "speaker": "BRODY",
+     "start": 37.2,
+     "end": 38.3029,
+     "pan": -0.2
+    },
+    {
+     "file": "B10_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Last night, to our front door.",
+     "speaker": "NARRATOR",
+     "start": 38.8,
+     "end": 40.2028,
+     "pan": 0.0
+    },
+    {
+     "file": "B10_BRODY_s3.wav",
+     "sentence": 3,
+     "text": "Forty more.",
+     "speaker": "BRODY",
+     "start": 40.7,
+     "end": 41.3493,
+     "pan": -0.2
+    },
+    {
+     "file": "B10_BRODY_s4.wav",
+     "sentence": 4,
+     "text": "To here.",
+     "speaker": "BRODY",
+     "start": 41.75,
+     "end": 42.2433,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 6.05,
+   "approved_start": 36.69,
+   "moved_start": 0.01,
+   "moved_dur": -0.01,
+   "heard_beat": "WELL YOUR NUGGETS WERE DELIVERED LAST NIGHT TO OUR FRONT DOOR FORTY MORE TO HEAR WHAT",
+   "heard_beat_ok": false
+  },
+  "B11": {
+   "dur": 4.51,
+   "start": 42.74,
+   "end": 47.25,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.4,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    1.0
+   ],
+   "clip": 2.815,
+   "clip_lens": [
+    2.0936,
+    0.7216
+   ],
+   "first_word_t": 43.04,
+   "tail_measured": 0.398,
+   "clips": [
+    {
+     "file": "B11_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Across the street, our window goes dark.",
+     "speaker": "NARRATOR",
+     "start": 43.04,
+     "end": 45.1336,
+     "pan": 0.0
+    },
+    {
+     "file": "B11_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It's free.",
+     "speaker": "NARRATOR",
+     "start": 46.13,
+     "end": 46.8516,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.52,
+   "approved_start": 42.74,
+   "moved_start": 0.0,
+   "moved_dur": -0.01,
+   "heard_beat": "THEN ACROSS THE STREET OUR WINDOW GOES DARK IT'S FREE",
+   "heard_beat_ok": true
+  },
+  "B12": {
+   "dur": 4.19,
+   "start": 47.25,
+   "end": 51.44,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 1.0,
+   "tail": 0.5,
+   "hold": 1.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.288,
+   "clip_lens": [
+    0.8518,
+    1.4363
+   ],
+   "first_word_t": 48.25,
+   "tail_measured": 0.504,
+   "clips": [
+    {
+     "file": "B12_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Nothing comes.",
+     "speaker": "NARRATOR",
+     "start": 48.25,
+     "end": 49.1018,
+     "pan": 0.0
+    },
+    {
+     "file": "B12_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "In here, there is no dark.",
+     "speaker": "NARRATOR",
+     "start": 49.5,
+     "end": 50.9363,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.19,
+   "approved_start": 47.26,
+   "moved_start": -0.01,
+   "moved_dur": -0.0,
+   "heard_beat": "NOTHING COMES AND HERE THERE IS NO DARK NOTHING",
+   "heard_beat_ok": false
+  },
+  "B13": {
+   "dur": 4.48,
+   "start": 51.44,
+   "end": 55.92,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.5
+   ],
+   "clip": 3.183,
+   "clip_lens": [
+    1.0285,
+    2.1547
+   ],
+   "first_word_t": 51.74,
+   "tail_measured": 0.495,
+   "clips": [
+    {
+     "file": "B13_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Not even a shadow.",
+     "speaker": "NARRATOR",
+     "start": 51.74,
+     "end": 52.7685,
+     "pan": 0.0
+    },
+    {
+     "file": "B13_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "If it's ever in here, it never moves again.",
+     "speaker": "NARRATOR",
+     "start": 53.27,
+     "end": 55.4247,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.48,
+   "approved_start": 51.45,
+   "moved_start": -0.01,
+   "moved_dur": 0.0,
+   "heard_beat": "NO NOT EVEN A SHADOW IF IT'S EVER IN HERE IT NEVER MOVES AGAIN",
+   "heard_beat_ok": true
+  },
+  "B14": {
+   "dur": 5.69,
+   "start": 55.92,
+   "end": 61.61,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 0.4,
+   "hold": 0.0,
+   "gap": 0.4,
+   "gaps": [
+    0.4,
+    0.4
+   ],
+   "clip": 4.182,
+   "clip_lens": [
+    2.1555,
+    0.9175,
+    1.1088
+   ],
+   "first_word_t": 56.22,
+   "tail_measured": 0.401,
+   "clips": [
+    {
+     "file": "B14_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "One second of dark, with Brody as bait.",
+     "speaker": "NARRATOR",
+     "start": 56.22,
+     "end": 58.3755,
+     "pan": 0.0
+    },
+    {
+     "file": "B14_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "It gets close.",
+     "speaker": "NARRATOR",
+     "start": 58.78,
+     "end": 59.6975,
+     "pan": 0.0
+    },
+    {
+     "file": "B14_NARRATOR_s3.wav",
+     "sentence": 3,
+     "text": "The lights come back.",
+     "speaker": "NARRATOR",
+     "start": 60.1,
+     "end": 61.2088,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 5.68,
+   "approved_start": 55.93,
+   "moved_start": -0.01,
+   "moved_dur": 0.01,
+   "heard_beat": "ONE SECOND OF DARK WITH BRODIE IS BAIT IT GETS CLOSE THE LIGHTS COME BACK",
+   "heard_beat_ok": false
+  },
+  "B15": {
+   "dur": 5.14,
+   "start": 61.61,
+   "end": 66.75,
+   "speaker": "GUEST-DRIVER",
+   "speakers": [
+    "GUEST-DRIVER",
+    "GUEST-DRIVER",
+    "BRODY"
+   ],
+   "lead": 0.5,
+   "tail": 0.2,
+   "hold": 0.5,
+   "gap": 0.4,
+   "gaps": [
+    0.4,
+    0.5
+   ],
+   "clip": 3.538,
+   "clip_lens": [
+    1.0474,
+    1.6591,
+    0.8318
+   ],
+   "first_word_t": 62.11,
+   "tail_measured": 0.198,
+   "clips": [
+    {
+     "file": "B15_GUEST-DRIVER_s1.wav",
+     "sentence": 1,
+     "text": "SnackSprint.",
+     "speaker": "GUEST-DRIVER",
+     "start": 62.11,
+     "end": 63.1574,
+     "pan": 0.0
+    },
+    {
+     "file": "B15_GUEST-DRIVER_s2.wav",
+     "sentence": 2,
+     "text": "Forty nuggets for Brody.",
+     "speaker": "GUEST-DRIVER",
+     "start": 63.56,
+     "end": 65.2191,
+     "pan": 0.0
+    },
+    {
+     "file": "B15_BRODY_s3.wav",
+     "sentence": 3,
+     "text": "That's my nuggets!",
+     "speaker": "BRODY",
+     "start": 65.72,
+     "end": 66.5518,
+     "pan": -0.2
+    }
+   ],
+   "approved_dur": 5.14,
+   "approved_start": 61.61,
+   "moved_start": 0.0,
+   "moved_dur": 0.0,
+   "heard_beat": "SNA SNACK SPRINT FORTY NUGGETS FOR BRODIE THAT'S MY NUGGETS",
+   "heard_beat_ok": true
+  },
+  "B16": {
+   "dur": 5.18,
+   "start": 66.75,
+   "end": 71.93,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.3,
+   "tail": 1.6,
+   "hold": 1.6,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 2.885,
+   "clip_lens": [
+    1.5034,
+    1.382
+   ],
+   "first_word_t": 67.05,
+   "tail_measured": 1.598,
+   "clips": [
+    {
+     "file": "B16_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "It heard last night's driver.",
+     "speaker": "NARRATOR",
+     "start": 67.05,
+     "end": 68.5534,
+     "pan": 0.0
+    },
+    {
+     "file": "B16_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Real drivers walk in.",
+     "speaker": "NARRATOR",
+     "start": 68.95,
+     "end": 70.332,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 5.19,
+   "approved_start": 66.75,
+   "moved_start": 0.0,
+   "moved_dur": -0.01,
+   "heard_beat": "IT HEARD LAST NIGHT'S DRIVER REAL DRIVER'S WALK IN",
+   "heard_beat_ok": true
+  },
+  "B17": {
+   "dur": 4.02,
+   "start": 71.93,
+   "end": 75.95,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.8,
+   "tail": 0.4,
+   "hold": 0.8,
+   "gap": 0.4,
+   "gaps": [
+    0.5
+   ],
+   "clip": 2.322,
+   "clip_lens": [
+    1.3382,
+    0.9838
+   ],
+   "first_word_t": 72.73,
+   "tail_measured": 0.396,
+   "clips": [
+    {
+     "file": "B17_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "One step past the light.",
+     "speaker": "NARRATOR",
+     "start": 72.73,
+     "end": 74.0683,
+     "pan": 0.0
+    },
+    {
+     "file": "B17_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Brody is gone.",
+     "speaker": "NARRATOR",
+     "start": 74.57,
+     "end": 75.5538,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.02,
+   "approved_start": 71.94,
+   "moved_start": -0.01,
+   "moved_dur": -0.0,
+   "heard_beat": "HERE ONE STEP PAST THE LIGHT BRODIE IS GONE THEN",
+   "heard_beat_ok": true
+  },
+  "B18": {
+   "dur": 4.7,
+   "start": 75.95,
+   "end": 80.65,
+   "speaker": "NARRATOR",
+   "speakers": [
+    "NARRATOR",
+    "NARRATOR"
+   ],
+   "lead": 0.6,
+   "tail": 0.43,
+   "hold": 0.6,
+   "gap": 0.4,
+   "gaps": [
+    0.4
+   ],
+   "clip": 3.261,
+   "clip_lens": [
+    2.0059,
+    1.2554
+   ],
+   "first_word_t": 76.55,
+   "tail_measured": 0.435,
+   "clips": [
+    {
+     "file": "B18_NARRATOR_s1.wav",
+     "sentence": 1,
+     "text": "Hit one thousand likes for part five.",
+     "speaker": "NARRATOR",
+     "start": 76.55,
+     "end": 78.5559,
+     "pan": 0.0
+    },
+    {
+     "file": "B18_NARRATOR_s2.wav",
+     "sentence": 2,
+     "text": "Before it keeps Brody.",
+     "speaker": "NARRATOR",
+     "start": 78.96,
+     "end": 80.2154,
+     "pan": 0.0
+    }
+   ],
+   "approved_dur": 4.7,
+   "approved_start": 75.96,
+   "moved_start": -0.01,
+   "moved_dur": 0.0,
+   "heard_beat": "BUT HIT ONE THOUSAND LIKES FOR PART FIVE BEFORE IT KEEPS BRODIE",
+   "heard_beat_ok": true
+  }
+ },
+ "cuts": [
+  {
+   "t": 1.73,
+   "what": "B01 -> B02 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 4.56,
+   "what": "B02 -> B03 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 7.254,
+   "what": "B03: cut on 'His' to S02: the shadow drops (-> S02) (word start)",
+   "picture_cut": true,
+   "word": "His"
+  },
+  {
+   "t": 9.46,
+   "what": "B03 -> B04 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 12.04,
+   "what": "B04 -> B05 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 15.441,
+   "what": "B05: cut on 'Then' to S05 (-> S05) (word start)",
+   "picture_cut": true,
+   "word": "Then"
+  },
+  {
+   "t": 16.45,
+   "what": "B05 -> B06 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 19.59,
+   "what": "B06: cut on 'So' to S06: the window (-> S06) (word start)",
+   "picture_cut": true,
+   "word": "So"
+  },
+  {
+   "t": 21.61,
+   "what": "B06 -> B07 beat boundary (no picture cut: S06 continues)",
+   "picture_cut": false
+  },
+  {
+   "t": 26.34,
+   "what": "B07 -> B08 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 30.699,
+   "what": "B08: cut on 'One' to S07: the corridor (-> S07) (word start)",
+   "picture_cut": true,
+   "word": "One"
+  },
+  {
+   "t": 32.24,
+   "what": "B08 -> B09 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 34.57,
+   "what": "B09: cut on 'Bro.' to S09: the white floor (-> S09) (word start)",
+   "picture_cut": true,
+   "word": "Bro"
+  },
+  {
+   "t": 36.7,
+   "what": "B09 -> B10 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 38.817,
+   "what": "B10: cut on 'Last' to S11: the folding-table two-shot (-> S11) (word start)",
+   "picture_cut": true,
+   "word": "Last"
+  },
+  {
+   "t": 42.74,
+   "what": "B10 -> B11 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 47.25,
+   "what": "B11 -> B12 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 51.44,
+   "what": "B12 -> B13 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 53.29,
+   "what": "B13: cut on 'If' to S14: Milo close, looking up (-> S14) (word start)",
+   "picture_cut": true,
+   "word": "If"
+  },
+  {
+   "t": 55.92,
+   "what": "B13 -> B14 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 58.799,
+   "what": "B14: cut on 'It' to S14: Milo's eyes on the panels (-> S14) (word start)",
+   "picture_cut": true,
+   "word": "It"
+  },
+  {
+   "t": 61.61,
+   "what": "B14 -> B15 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 65.739,
+   "what": "B15: cut on 'That's' to S11: Brody springs up (-> S11) (word start)",
+   "picture_cut": true,
+   "word": "That's"
+  },
+  {
+   "t": 66.75,
+   "what": "B15 -> B16 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 70.93,
+   "what": "B16: Brody's front foot crosses the light's edge: hard cut to black (1.0 s of total silence) (-> BLACK) (4.18 s in)",
+   "picture_cut": true
+  },
+  {
+   "t": 71.93,
+   "what": "B16 -> B17 beat boundary",
+   "picture_cut": true
+  },
+  {
+   "t": 75.95,
+   "what": "B17 -> B18 beat boundary",
+   "picture_cut": true
+  }
+ ],
+ "lines_under_0_1s_before_cut": []
+}

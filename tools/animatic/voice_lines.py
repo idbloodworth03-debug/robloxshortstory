@@ -396,7 +396,8 @@ def chart(path, beats, manifest, lines_dir, total):
 # --update-data, each beat's dur= and clips=[...] in <ep>/src/data.py.
 LAST_LEVEL = {}  # clean48_fixed's last clip: the limiter's largest gain reduction (dB) and the loudness
 LEVEL_TOL = 0.01  # LU: every clip lands within this of VOICE_LUFS (so all of them sit well within D3's 0.1 dB)
-HEARD_AS_ONE = {('peep', 'hole'): 'peephole'}  # the recognizer writes some compounds as two words: the same word
+# the recognizer writes some compounds as two words: the same word ('snacksprint': Part 4's made-up delivery app)
+HEARD_AS_ONE = {('peep', 'hole'): 'peephole', ('snack', 'sprint'): 'snacksprint'}
 
 
 def split_sentences(text):
@@ -568,8 +569,10 @@ def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None, st
     F28, F22, F18, F16 = f(28), f(22), f(18), f(16)
     X = lambda t: pad + (W - 2 * pad) * t / total
     col = {'NARRATOR': (235, 235, 235), 'BRODY': (61, 255, 110), 'GUEST-MILO': (181, 140, 255),
-           'GUEST-BRODY': (181, 140, 255), 'MILO': (255, 214, 120)}
-    short = {'NARRATOR': 'N', 'BRODY': 'BR', 'GUEST-MILO': 'G-M', 'GUEST-BRODY': 'G-B', 'MILO': 'MO'}
+           'GUEST-BRODY': (181, 140, 255), 'MILO': (255, 214, 120),
+           'GUEST-DRIVER': (181, 140, 255), 'DRIVER': (120, 200, 255)}  # (Part 4 on: the driver and his copy)
+    short = {'NARRATOR': 'N', 'BRODY': 'BR', 'GUEST-MILO': 'G-M', 'GUEST-BRODY': 'G-B', 'MILO': 'MO',
+             'GUEST-DRIVER': 'G-D', 'DRIVER': 'DR'}
     # MILO = Milo out loud in the scene (Part 3 on): the narrator's exact render, placed where he stands
     d.text((pad, 16), f'Voice track: {total:.2f} s, {len(manifest)} sentence clips in {len(beats)} beats', font=F28, fill=ink)
     d.text((pad, 54), f'Row 1: approved beats ({story}, pre-measured). Row 2: beats as measured from the clips '
@@ -626,7 +629,9 @@ def chart_fixed(path, beats, manifest, lines_dir, total, approved, cuts=None, st
     yl = Hh - 44
     spk = {m['speaker'] for m in manifest}
     legend = [('NARRATOR', 'NARRATOR (Milo, am_adam x1.09)'), ('BRODY', 'BRODY (am_puck x1.15, bright EQ)')]
-    if any(s.startswith('GUEST') for s in spk) or 'MILO' not in spk:  # (Part 2: exactly its three items, as before)
+    if 'GUEST-DRIVER' in spk:  # (Part 4 on: the copy of the driver; Parts 2-3 never have it, so they draw as before)
+        legend.append(('GUEST-DRIVER', "GUEST-DRIVER: the driver's exact render + wall muffle (hatched)"))
+    elif any(s.startswith('GUEST') for s in spk) or 'MILO' not in spk:  # (Part 2: exactly its three items, as before)
         legend.append(('GUEST-MILO', 'GUEST-MILO / GUEST-BRODY: exact copies + wall muffle (hatched)'))
     if 'MILO' in spk:
         legend.append(('MILO', "MILO (OUT LOUD): the narrator's exact render, placed where he stands"))
