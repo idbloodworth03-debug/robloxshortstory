@@ -16,7 +16,8 @@ one story line, about 14-20 beats, the narrator at about 2.5-2.9 words per secon
 to 75 s, and one voice, one speed and one level per character with no whispers. Part 3 adds: Milo out loud is the
 narrator's exact render placed where he stands; the creator's two approved lines are exact; the monster is never seen
 moving in light and in the dark only as a slow finger creep or curl ('keep the rule'); the scripted holds stay.
-Story v3 adds: the second half's approved lines word for word (data.py APPROVED_V3); a runtime up to data.py's
+Story v3 adds: the second half's approved lines word for word (data.py APPROVED_V3, with the creator's later line
+changes, APPROVAL_LINE_CHANGES, applied: APPROVED_LINES); a runtime up to data.py's
 RUNTIME_MAX (90 s: the creator approved about 86 s for this episode); mixed speakers inside a beat (data.py 'speakers',
 one per sentence; without it every sentence is the beat's voice, as before) and per-beat gaps; no laugh or comedy sound
 after B10. The narrator's pace is counted over his own sentences, with every scripted hold out (a lead over 0.3 s, a
@@ -36,8 +37,9 @@ EP = HERE.parent
 REPO = EP.parent.parent.parent
 STATUS_LINE_DRAFT = ("Status: story v3, approved (\"Approved\"): B01-B12 as v2, new lines in B13-B18; times "
                      "pre-measured (step 2 not run).")
-STATUS_LINE_MEASURED = ("Status: story v3, approved (\"Approved\"): B01-B12 as v2, new lines in B13-B18; step 2 done: "
-                        "every time below is measured from the rendered voices.")
+STATUS_LINE_MEASURED = ("Status: story v3, approved (\"Approved\"): B01-B12 as v2, new lines in B13-B18 (B17's first "
+                        "sentence since changed, approved: v3.1); step 2 done: every time below is measured from the "
+                        "rendered voices.")
 
 NUM_WORDS = {250: "two hundred fifty", 500: "five hundred", 1000: "one thousand", 2500: "twenty-five hundred"}
 NEXT_PART = {2: "two", 3: "three", 4: "four", 5: "five"}
@@ -314,23 +316,30 @@ check(hard, not milo_bad, "Milo out loud = the narrator's exact render, placed w
       + f"; BRODY at pan {V.PAN_SPEAKER['BRODY']:+.1f}; NARRATOR centred")
 
 # the approved lines, exactly: v2's two locked lines (kept verbatim in story v3: B14's are its 2nd and 3rd sentences,
-# B17's is its last) and story v3's second half, every sentence with its speaker (data.py APPROVED_V3)
+# B17's is its last) and story v3's second half, every sentence with its speaker (data.py APPROVED_V3 with the later
+# approved line changes applied: APPROVED_LINES; v3.1: B17's first sentence is "This time, he didn't say a word.")
+APPROVED = getattr(D, "APPROVED_LINES", getattr(D, "APPROVED_V3", {}))
+B17_OPENING = ["This time, he didn't say a word.", "It found him anyway."]  # v3.1 (data.py APPROVAL_LINE_CHANGES)
 lock_bad = []
 b14 = BY_ID["B14"]["sentences"]
 lk14 = sentences_of(D.LOCKED_LINES["B14"])
 if not any(b14[i:i + len(lk14)] == lk14 for i in range(len(b14))):
     lock_bad.append(f"B14 is {b14}")
 b17 = BY_ID["B17"]["sentences"]
-if not b17 or b17[-1] != D.LOCKED_LINES["B17_s3"] or b17[:2] != ["He didn't say a word.", "It found him anyway."]:
+if not b17 or b17[-1] != D.LOCKED_LINES["B17_s3"] or b17[:2] != B17_OPENING:
     lock_bad.append(f"B17 is {b17}")
-for bid, want in getattr(D, "APPROVED_V3", {}).items():
+for bid, want in APPROVED.items():
     got = [(s, t) for s, t in zip(BY_ID[bid]["speakers"], BY_ID[bid]["sentences"])]
     if got != [tuple(x) for x in want]:
         lock_bad.append(f"{bid} is {got}, approved {want}")
-n_v3 = sum(len(v) for v in getattr(D, "APPROVED_V3", {}).values())
+n_v3 = sum(len(v) for v in APPROVED.values())
+changes = getattr(D, "APPROVAL_LINE_CHANGES", [])
 check(hard, not lock_bad, "The approved lines, exactly: story v3's second half (B13-B18, every sentence and its "
-      "speaker) and v2's two locked lines (B14's 'Up all night. We sleep straight to sunset.'; B17's last sentence)",
-      "; ".join(lock_bad) or f"{n_v3} v3 sentences in B13-B18; B14 '{D.LOCKED_LINES['B14']}'; B17 s{len(b17)} "
+      "speaker, with the later approved line changes) and v2's two locked lines (B14's 'Up all night. We sleep "
+      "straight to sunset.'; B17's last sentence)",
+      "; ".join(lock_bad) or f"{n_v3} v3 sentences in B13-B18"
+      + "".join(f" ({c['beat']} s{c['sentence']} '{c['now']}', approved since)" for c in changes)
+      + f"; B14 '{D.LOCKED_LINES['B14']}'; B17 s1-s2 '{' '.join(B17_OPENING)}', s{len(b17)} "
       f"'{D.LOCKED_LINES['B17_s3']}'")
 after10 = [b for b in beats if int(b["id"][1:]) > 10]
 gags = [b["id"] for b in after10 if b["laugh"] or re.search(r"bwomp|boing|slide.whistle|kazoo|rimshot|sad trombone",
@@ -748,6 +757,10 @@ plants = "\n".join(f"| {esc(a)} | {esc(b)} | {esc(c)} |" for a, b, c in D.PLANTS
 cta_rows = "\n".join(f"| {g} | {line} | {card} |" for g, line, card in D.CTA_ALTERNATES)
 notes_rows = "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in D.NOTES_RESPONSE)
 appr_rows = "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in D.APPROVAL)
+later_block = (["Line changes the creator approved since (each replaces one approved sentence word for word):", "",
+                "| Point | Was | Now | What it means |", "|---|---|---|---|",
+                "\n".join(f"| {esc(c['point'])} | {c['beat']} s{c['sentence']} {c['speaker']}: \"{esc(c['was'])}\" | "
+                          f"\"{esc(c['now'])}\" | {esc(c['means'])} |" for c in changes), ""] if changes else [])
 PREV = getattr(D, "APPROVAL_PREVIOUS", None)
 prev_block = ([f"Still in force from the approval of story v{D.STORY_VERSION - 1}: \"{PREV[0]}\".", "",
                "| Point | What it means |", "|---|---|", "\n".join(f"| {esc(n)} | {esc(r)} |" for n, r in PREV[1]), ""]
@@ -837,7 +850,7 @@ S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
       "**The episode in one breath:** " + D.SUMMARY, "", "---", "",
       "## What the approval settles", "",
       f"The creator's reply to story v{D.STORY_VERSION}: \"{D.APPROVAL_REPLY}\".", "",
-      "| Point | What it means |", "|---|---|", appr_rows, ""] + prev_block + ["---", "",
+      "| Point | What it means |", "|---|---|", appr_rows, ""] + later_block + prev_block + ["---", "",
       "## Your notes, and what Part 3 does", "",
       "| Your note | What Part 3 does |", "|---|---|", notes_rows, "", "---", "",
       "## 1. Read-through", "",

@@ -2013,7 +2013,7 @@
       "id": "B17",
       "start": 68.27,
       "end": 77.26,
-      "narration": "He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.",
+      "narration": "This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.",
       "shots": [
         "S19"
       ],
@@ -2032,7 +2032,7 @@
       "continues": false,
       "sfx": "VOICE: NARRATOR (am_adam x1.09). The scare peak on frame 1: a hard brass CLACK with sub-bass, the loudest sound in the episode. Then silence under the lines.",
       "music": "None.",
-      "onscreen_text": "(none) Captions: HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
+      "onscreen_text": "(none) Captions: THIS TIME, / HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
       "emphasis": [
         "hand"
       ],
@@ -2050,10 +2050,10 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Brody stands frozen, front-on in the beam, both hands clamped over his mouth again (he clapped them back on after the toss). He hasn't seen it",
-      "action": "Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.95 s hold before the line. 'He didn't say a word. It found him anyway.' over the wide. In the gap before 'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow hits its hand.' The staging those lines point at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand. Nothing moves: it is lit.",
+      "action": "Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.5 s hold before the line (story v3.1; v3's was 0.95 s). 'This time, he didn't say a word. It found him anyway.' over the wide. In the gap before 'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow hits its hand.' The staging those lines point at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand. Nothing moves: it is lit.",
       "location": "Brody's bedroom door, on the living room's right wall (5:59 PM)",
       "camera": "S19 wide, static; from the gap before 'Light' the S19 close, static, to the beat's end",
-      "captions": "HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
+      "captions": "THIS TIME, / HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
       "target_dur": 8.99,
       "target_start": 68.27,
       "audio": {
@@ -2068,9 +2068,9 @@
           "NARRATOR",
           "NARRATOR"
         ],
-        "lead": 0.95,
+        "lead": 0.5,
         "tail": 0.4,
-        "hold": 0.95,
+        "hold": 0.5,
         "gap": 0.4,
         "gaps": [
           0.4,
@@ -2078,24 +2078,24 @@
           0.4,
           0.4
         ],
-        "clip": 6.051,
+        "clip": 6.497,
         "clip_lens": [
-          1.1703,
+          1.6168,
           1.124,
           0.892,
           0.9013,
           1.9631
         ],
-        "first_word_t": 69.22,
+        "first_word_t": 68.77,
         "tail_measured": 0.397,
         "clips": [
           {
             "file": "B17_NARRATOR_s1.wav",
             "sentence": 1,
-            "text": "He didn't say a word.",
+            "text": "This time, he didn't say a word.",
             "speaker": "NARRATOR",
-            "start": 69.22,
-            "end": 70.3903,
+            "start": 68.77,
+            "end": 70.3868,
             "pan": 0.0
           },
           {
@@ -2139,14 +2139,14 @@
         "approved_start": 68.27,
         "moved_start": 0.0,
         "moved_dur": 0.0,
-        "heard_beat": "HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND",
+        "heard_beat": "NO THIS TIME HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND",
         "heard_beat_ok": true
       },
       "source": null,
-      "hold": 0.95,
+      "hold": 0.5,
       "hold_in": "lead",
-      "held": 0.65,
-      "lead": 0.95,
+      "held": 0.2,
+      "lead": 0.5,
       "tail": 0.4,
       "gaps": [
         0.4,
@@ -2155,28 +2155,28 @@
         0.4
       ],
       "clips": [
-        1.17,
+        1.62,
         1.12,
         0.89,
         0.9,
         1.96
       ],
       "sentences": [
-        "He didn't say a word.",
+        "This time, he didn't say a word.",
         "It found him anyway.",
         "Light holds it.",
         "Shadows don't.",
         "If he turns, his shadow hits its hand."
       ],
       "sentence_starts": [
-        69.22,
+        68.77,
         70.79,
         72.31,
         73.6,
         74.9
       ],
-      "words": 22,
-      "wps": 2.45,
+      "words": 24,
+      "wps": 2.67,
       "laugh": false,
       "peak_at": 0.0,
       "light": "beam"

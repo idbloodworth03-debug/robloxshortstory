@@ -12,6 +12,8 @@
 # tools/animatic/voice_lines.py with src/voices.py. The dur and clips below are those measured clips
 # (audio/timing.json), each sentence its own clip, GAP seconds apart (or the beat's own gaps), with the scripted lead
 # and tail silences. OUTLINE_TARGETS keeps the reference lengths for the "moved more than 0.3 s" report.
+# Story v3.1: one line change approved since (APPROVAL_LINE_CHANGES): B17's first sentence is "This time, he didn't say
+# a word." Only that clip was new; it starts earlier in B17's hold, so every other clip keeps its samples and its place.
 
 STORY_VERSION = 3
 SERIES = "Don't Open The Door"
@@ -59,9 +61,9 @@ SUMMARY = (
     "under the couch, Brody dives for it (\"I got it!\") and tosses it (\"Catch!\"), and Milo jams it in. \"Too late.\" "
     "The last strip of sun slides off its fingers: one second of black, a creak from Brody's side. Click: the beam "
     "finds Milo's doorway empty. \"In one second of dark, it switched doors.\" It's in Brody's open doorway, right "
-    "behind him. \"He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow "
-    "hits its hand.\" Milo, out loud: \"Brody. Don't turn around.\" Brody: \"Why? What's behind me?\" His head starts "
-    "to turn. Freeze at 5:59 PM, then the CTA."
+    "behind him. \"This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, "
+    "his shadow hits its hand.\" Milo, out loud: \"Brody. Don't turn around.\" Brody: \"Why? What's behind me?\" His "
+    "head starts to turn. Freeze at 5:59 PM, then the CTA."
 )
 
 # ---------------------------------------------------------------- THE CREATOR'S APPROVAL
@@ -116,11 +118,26 @@ APPROVAL_PREVIOUS = ("approved, keep the rule and add both lines", [  # story v2
 ])
 # v3 keeps the two v2 lines word for word: B14's are now its 2nd and 3rd sentences and B17's is its 5th.
 
+# Line changes the creator approved after story v3, newest last (SCRIPT.md, "What the approval settles", after the v3
+# points). Each replaces one sentence of APPROVED_V3 word for word: APPROVED_V3 below stays exactly as story v3 was
+# approved, and build.py checks the beats against APPROVED_LINES (APPROVED_V3 with these changes applied).
+APPROVAL_LINE_CHANGES = [
+    dict(point="B17's first sentence (story v3.1, approved 2026-12-06)", beat="B17", sentence=1, speaker="NARRATOR",
+         was="He didn't say a word.", now="This time, he didn't say a word.",
+         means="A review found that \"He didn't say a word.\" sounded false right after Brody's four new lines "
+               "(\"Then I'll just leave.\" in B13, \"Bro. The sun's going down.\" in B14, \"I got it!\" and \"Catch!\" "
+               "in B15). The creator chose \"This time, he didn't say a word.\" to fix the contradiction: this time, "
+               "with it right behind him, Brody made no sound, and it found him anyway. NARRATOR, in his one voice, "
+               "speed and level, rendered and normalized like every other clip. It starts earlier in the hold after "
+               "the scare peak (0.50 s after it; was 0.95 s), so 'It found him anyway.' and every later line keep "
+               "their exact places and the runtime stays 86.67 s."),
+]
+
 # What the creator asked of Part 3 and of Part 2's first draft, and what Part 3 does (SCRIPT.md, "Your notes").
 NOTES_RESPONSE = [
     ("\"There is like no words in this half of the story just isnt explained I need more dialogue and explaining going "
      "on\" (the animated story v2, B13-B19)",
-     "Story v3 talks the second half through. B13-B18 go from 10 sentences and 46 words to 24 sentences and 90 words: "
+     "Story v3 talks the second half through. B13-B18 go from 10 sentences and 46 words to 24 sentences and 92 words: "
      "7 new narrator lines and 7 new Brody lines, and B15's wordless scramble now has five lines on its action. Each "
      "new line says out loud something v2 only showed or left out: why they don't run (Brody: \"Then I'll just "
      "leave.\" Milo: \"It can find him anywhere.\"); why it's safe to sleep next to it (\"All day, the light holds "
@@ -638,9 +655,12 @@ BEATS = [
          onscreen="The clock flips '5:58 PM' to '5:59 PM' on the click.",
          emphasis=["doors"]),
     dict(part="CLIFFHANGER: THE PEAK", dur=8.99, voice="NARRATOR",
-         narration="He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow "
-                   "hits its hand.",
-         lead=0.95, clips=[1.17, 1.12, 0.89, 0.90, 1.96], tail=0.4, hold=0.95, hold_in="lead", hold_min=0.75,
+         narration="This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, "
+                   "his shadow hits its hand.",
+         # story v3.1 (APPROVAL_LINE_CHANGES): the longer first sentence starts earlier in the hold after the peak, so
+         # 'It found him anyway.' and every later clip keep their exact places: lead 0.95 -> 0.50 s, the gap after it
+         # GAP as before, the beat 8.99 s as before. The hold is the house floor (0.5 s), not v3's 0.95 - 0.2.
+         lead=0.50, clips=[1.62, 1.12, 0.89, 0.90, 1.96], tail=0.4, hold=0.50, hold_in="lead", hold_min=0.5,
          peak_at=0.0, whisper=False,
          first="S19", cuts=[("Light", "S19", "the S19 close (fix 6's tighter lens) from the gap before 'Light'")],
          light="beam",
@@ -648,8 +668,9 @@ BEATS = [
                  "back on after the toss). He hasn't seen it",
          action="Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right "
                 "behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its "
-                "fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.95 s hold "
-                "before the line. 'He didn't say a word. It found him anyway.' over the wide. In the gap before "
+                "fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.5 s hold "
+                "before the line (story v3.1; v3's was 0.95 s). 'This time, he didn't say a word. It found him "
+                "anyway.' over the wide. In the gap before "
                 "'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top "
                 "edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' "
                 "over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow "
@@ -663,8 +684,8 @@ BEATS = [
          sfx="The scare peak on frame 1: a hard brass CLACK with sub-bass, the loudest sound in the episode. Then "
              "silence under the lines.",
          music="None.",
-         captions="HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. / IF HE TURNS, "
-                  "/ HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
+         captions="THIS TIME, / HE DIDN'T / SAY A WORD. / IT FOUND HIM / ANYWAY. / LIGHT HOLDS IT. / SHADOWS DON'T. "
+                  "/ IF HE TURNS, / HIS SHADOW / HITS ITS HAND. (white, red on 'hand')",
          onscreen="(none)",
          emphasis=["hand"]),
     dict(part="CLIFFHANGER: DON'T TURN AROUND", dur=4.51, voice="MILO", speakers=["MILO", "MILO", "BRODY", "BRODY"],
@@ -741,6 +762,13 @@ APPROVED_V3 = {
             ("NARRATOR", "Shadows don't."), ("NARRATOR", "If he turns, his shadow hits its hand.")],
     "B18": [("MILO", "Brody."), ("MILO", "Don't turn around."), ("BRODY", "Why?"), ("BRODY", "What's behind me?")],
 }
+# The lines as approved today: APPROVED_V3 with the creator's later line changes (APPROVAL_LINE_CHANGES) applied, each
+# checked against the sentence it replaces (build.py checks the beats against this).
+APPROVED_LINES = {bid: list(v) for bid, v in APPROVED_V3.items()}
+for _c in APPROVAL_LINE_CHANGES:
+    assert APPROVED_LINES[_c["beat"]][_c["sentence"] - 1] == (_c["speaker"], _c["was"]), _c
+    APPROVED_LINES[_c["beat"]][_c["sentence"] - 1] = (_c["speaker"], _c["now"])
+del _c
 
 # ---------------------------------------------------------------- MONSTER SHOTS ("keep the rule")
 # Every shot where any part of it is visible: (beat, setup, framing, light, what's visible, moves). light is one of
@@ -828,8 +856,8 @@ PLANTS = [
     ("Rule 3 strip", "B09-B10 -> B11-B12", "The strip's 'IT LOOKS BACK.' is what B12 says out loud: 'It looked back.'"),
     ("Peephole vs face", "B10 -> B11-B12", "The joke is exactly what the next scare uses."),
     ("Silence hides you", "Part 2 -> B13 -> B17",
-     "Part 2's trick, broken on screen: Brody's hands are over his mouth when it finds him (\"He didn't say a word. It "
-     "found him anyway.\")."),
+     "Part 2's trick, broken on screen: Brody's hands are over his mouth when it finds him (\"This time, he didn't say "
+     "a word. It found him anyway.\")."),
     ("It can find him anywhere", "B13 -> B17",
      "Brody's \"Then I'll just leave.\" is answered before he can try: running is no use, and it finds him at his own "
      "door."),
@@ -897,8 +925,8 @@ LOGIC_NOTES = [
     "'The flashlight has no batteries.' So they rip the batteries out of the TV remote: 'I got it!' 'Catch!' The last "
     "strip of sun slides off its fingers before the flashlight is loaded: 'Too late.' One second of black.",
     "(B16): In that second it moved. Milo's doorway is empty: 'In one second of dark, it switched doors.' (rule 4).",
-    "(B17): It went to the open door right behind Brody (a new peephole on his door shows it's been there). 'He "
-    "didn't say a word. It found him anyway.': it has his face (B12).",
+    "(B17): It went to the open door right behind Brody (a new peephole on his door shows it's been there). 'This "
+    "time, he didn't say a word. It found him anyway.': it has his face (B12).",
     "(B17): 'Light holds it. Shadows don't.' The beam holds it, but the edge of Brody's own shadow lies a hair from "
     "its fingers, and a shadow is dark (B04, B14): 'If he turns, his shadow hits its hand.'",
     "(B18): So Milo, out loud, while the beam holds it: 'Brody. Don't turn around.' Brody hasn't seen it: 'Why? "
@@ -915,7 +943,8 @@ CHAIN_SHORT = (
     "leaving won't help: it can find him anywhere -> all day the light holds it, so after a night up they sleep "
     "straight to sunset -> the sun's going down, and when the light goes, it moves -> still no power, no phones, a "
     "flashlight with no batteries -> TV-remote batteries -> too late: the sun goes one second too soon -> in the dark "
-    "it switches doors -> it's in Brody's open doorway, behind him: he didn't say a word, and it found him anyway -> "
+    "it switches doors -> it's in Brody's open doorway, behind him: this time he didn't say a word, and it found him "
+    "anyway -> "
     "light holds it, shadows don't: if he turns, his shadow hits its hand -> \"Brody. Don't turn around.\" -> \"Why? "
     "What's behind me?\" and he starts to turn"
 )
@@ -954,8 +983,8 @@ VIEWER_QUESTIONS = [
     ("How did it get out of the doorway?", "B15: \"Too late.\" as the last sun leaves its fingers; B16: \"In one "
                                            "second of dark, it switched doors.\""),
     ("Why is it at Brody's door?",
-     "B17: \"He didn't say a word. It found him anyway.\" It has his face (B12: \"Now it knows his face.\"). His door "
-     "was standing open (B14, B15), and a new peephole on it shows it's been there."),
+     "B17: \"This time, he didn't say a word. It found him anyway.\" It has his face (B12: \"Now it knows his "
+     "face.\"). His door was standing open (B14, B15), and a new peephole on it shows it's been there."),
     ("Why doesn't it take Brody right now?", "B17: \"Light holds it.\" The beam is on it."),
     ("Why 'Don't turn around'?",
      "B17: \"Light holds it. Shadows don't. If he turns, his shadow hits its hand.\" S19's close shows the edge of his "
@@ -986,8 +1015,8 @@ CANON_CHECKS = [
     "curl of the fingers; it's frozen in every lit shot and only blinks (B11, B13). It never lunges, runs or chases. "
     "Story v3 says the rule out loud: \"All day, the light holds it.\" and \"When the light goes, it moves.\" (B14), "
     "\"Light holds it. Shadows don't.\" (B17, the rule's shadow clause, before \"If he turns, his shadow hits its "
-    "hand.\"). The silent-person clause: \"Silence won't hide him.\" (B13) and \"He didn't say a word. It found him "
-    "anyway.\" (B17): it has his face.",
+    "hand.\"). The silent-person clause: \"Silence won't hide him.\" (B13) and \"This time, he didn't say a word. It "
+    "found him anyway.\" (B17): it has his face.",
     "Speaking near it (rules 2 and 6): Brody's \"Then I'll just leave.\" (B13) and \"Bro. The sun's going down.\" "
     "(B14) are said in daylight while it is held; in B18 Milo and Brody both speak while the beam holds it, and it "
     "already has Brody's face. What Milo's voice costs him is Part 4's.",
@@ -1023,7 +1052,7 @@ DEVIATIONS = [
     "(A7: about 69-72%). This follows the brief: 2-3 laughs before about 60%, nothing funny once the dread starts.",
     "A4 / bible section 4, Milo speaks in the scene (B18): the narrator's own render, placed where he stands, tagged "
     "'(OUT LOUD)', with no lip-sync (bible section 4 now allows it).",
-    "A1 numbers and setups: about 86.7 s, 19 beats, 170 words, 20 setups, 35 timeline segments before the freeze. "
+    "A1 numbers and setups: about 86.7 s, 19 beats, 172 words, 20 setups, 35 timeline segments before the freeze. "
     "The runtime, beats and words follow the creator's direction, not A1's 56-59 s; the 20 setups follow bible "
     "section 3's action-episode limit. The action cuts (about 1.6 s) are faster than A1's 'every 2-3 s'.",
     "Story v3, runtime: about 86.7 s, over VIDEO_RULES' ~75 s guide (v2: 74.48 s). The creator approved it for this "
@@ -1052,6 +1081,10 @@ DEVIATIONS = [
     "forty-nugget bet, 'Bro. Don't turn around.'); the bible's Ep 3 synopsis is replaced (applied).",
     "B16's tail takes the outline's 0.05 s at the head of B17 (the silence after 'doors' runs 1.15 s to the CLACK, as "
     "before), so B17 starts on its own cut: the hard cut to S19 is B17's first frame. No time moves.",
+    "Story v3.1, B17's hold after the peak: 0.50 s before 'This time, he didn't say a word.' (v3: 0.95 s before 'He "
+    "didn't say a word.'), more than the house rule's 0.2 s shrink, at the 0.5 s floor. The approved longer first "
+    "sentence starts earlier in the hold so that 'It found him anyway.', every later line, the cuts and the runtime "
+    "stay exactly where they were; the gap after it stays 0.40 s.",
     "Brody's 'eyes go wide' (the outline's B18 body cue) is dropped: his grin decal never changes (VIDEO_RULES A5). "
     "His head's quarter turn carries it.",
 ]
@@ -1086,4 +1119,6 @@ BIBLE_ADDITIONS = [
     "speak out loud in the narrator's exact render, tagged (OUT LOUD), no lip-sync.",
     "Story v3 (applied with the v3 voices): section 11's Ep 3 synopsis carries the second half's new lines, and notes "
     "the about 86 s runtime as a creator-approved exception for this episode.",
+    "Story v3.1 (applied with the re-voiced line): section 11's Ep 3 synopsis quotes B17's first sentence as the "
+    "creator approved it, \"This time, he didn't say a word.\"",
 ]

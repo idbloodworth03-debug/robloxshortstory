@@ -34,7 +34,7 @@
   "measure": "lufs = speech_lufs (BS.1770 integrated on the stereo bus, the clip repeated to fill its 400 ms blocks); lufs_padded = SD.line_lufs style (0.5 s silence pad)",
   "voice_track": {
    "I": -16.8,
-   "LRA": 3.7,
+   "LRA": 3.4,
    "TP": -5.0
   }
  },
@@ -852,9 +852,9 @@
     "NARRATOR",
     "NARRATOR"
    ],
-   "lead": 0.95,
+   "lead": 0.5,
    "tail": 0.4,
-   "hold": 0.95,
+   "hold": 0.5,
    "gap": 0.4,
    "gaps": [
     0.4,
@@ -862,24 +862,24 @@
     0.4,
     0.4
    ],
-   "clip": 6.051,
+   "clip": 6.497,
    "clip_lens": [
-    1.1703,
+    1.6168,
     1.124,
     0.892,
     0.9013,
     1.9631
    ],
-   "first_word_t": 69.22,
+   "first_word_t": 68.77,
    "tail_measured": 0.397,
    "clips": [
     {
      "file": "B17_NARRATOR_s1.wav",
      "sentence": 1,
-     "text": "He didn't say a word.",
+     "text": "This time, he didn't say a word.",
      "speaker": "NARRATOR",
-     "start": 69.22,
-     "end": 70.3903,
+     "start": 68.77,
+     "end": 70.3868,
      "pan": 0.0
     },
     {
@@ -923,7 +923,7 @@
    "approved_start": 68.27,
    "moved_start": 0.0,
    "moved_dur": 0.0,
-   "heard_beat": "HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND",
+   "heard_beat": "NO THIS TIME HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND",
    "heard_beat_ok": true
   },
   "B18": {

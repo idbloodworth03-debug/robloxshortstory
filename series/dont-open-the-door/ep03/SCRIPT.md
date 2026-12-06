@@ -1,6 +1,6 @@
 # Don't Open The Door, Part 3: "It Looks Back" (Script)
 
-Status: story v3, approved ("Approved"): B01-B12 as v2, new lines in B13-B18; step 2 done: every time below is measured from the rendered voices.
+Status: story v3, approved ("Approved"): B01-B12 as v2, new lines in B13-B18 (B17's first sentence since changed, approved: v3.1); step 2 done: every time below is measured from the rendered voices.
 
 Every time below is measured from the rendered voice lines. The story outline with the reasoning behind it is `ep03/OUTLINE.md`.
 
@@ -11,8 +11,8 @@ Every time below is measured from the rendered voice lines. The story outline wi
 | **Rule** | 3: "NEVER LOOK THROUGH THE PEEPHOLE. IT LOOKS BACK." (broken on screen in B10-B11; the stamp lands on 'back' in B12, 0:36.30, 42%; tally 2 -> 3) |
 | **Story clock** | 5:59 to 6:00 AM (the end of Night 1, straight on from Part 2's freeze), the day in one time-lapse, then sunset, 5:57 to 5:59 PM. Part 2 froze at 5:59 AM; Part 3 freezes at 5:59 PM. |
 | **Runtime** | 86.67 s (limit 90.0 s: the creator approved about 86 s for this episode (story v3), over the ~75 s house guide), one cut for YouTube Shorts and TikTok |
-| **Spoken words** | 170 (narrator 132, brody 34, milo 4). The monster never speaks |
-| **Narrator pace** | 2.56 words/s across his beats with the held silences out (2.54 without the CTA; 2.26 with them in); fastest beat over its own length 2.66 (B12) |
+| **Spoken words** | 172 (narrator 134, brody 34, milo 4). The monster never speaks |
+| **Narrator pace** | 2.58 words/s across his beats with the held silences out (2.56 without the CTA; 2.30 with them in); fastest beat over its own length 2.67 (B17) |
 | **Voices** | NARRATOR am_adam x1.09; BRODY am_puck x1.15; MILO am_adam x1.09 (the narrator's exact render). Brody's chain exactly highpass=f=120,treble=g=3. One speed and one level each, every line; no whispers, no pitch shifts |
 | **Beats / setups / segments** | 19 beats (18 spoken, 1 wordless action), 20 camera setups, 35 timeline segments before the freeze (one every 2.34 s) |
 | **The monster** | First whole reveal at 0:20.43 (24%); whole again in the beam at the peak (1:08.27) and the freeze. Never seen moving in light; in the dark only a slow finger creep or curl |
@@ -20,7 +20,7 @@ Every time below is measured from the rendered voice lines. The story outline wi
 | **Like goal** | 1,000 likes, end card **1K LIKES = PART 4** (set the real number from Part 2's first 48 hours) |
 | **Source of truth** | `ep03/src/data.py` (+ `voices.py` for the renders), built by `ep03/src/build.py` into this file, BEAT_SHEET.md, beats.json and narration.txt |
 
-**The episode in one breath:** 5:59 AM, straight on from Part 2. Brody turns the knob and opens Milo's bedroom door. It's standing right there, filling the doorway, three long fingers curling round the frame. "Milo?" It has been using Milo's voice all night, so in the dark Brody thinks it's him. "Bro. You got tall." It takes whoever opens its door, and it starts to reach, slowly. Light holds it: sunrise is at six, but the blinds are shut. Milo sprints for the window, the cord jams, and he rips the whole blind off the wall. Dawn floods in, and there it is, whole for the first time, frozen an inch from Brody's face. Brody ducks out: "Bro. Your jacket's too small." Rule 3: never look through the peephole. Brody argues that its peephole isn't a peephole, it's a face, climbs a chair and looks in. Pitch black inside. Then the black blinks. It looked back, and now it knows his face. "Silence won't hide him." Brody: "Then I'll just leave." "It can find him anywhere." "All day, the light holds it. Up all night. We sleep straight to sunset." Brody jolts awake: "Bro. The sun's going down." "When the light goes, it moves." The scramble: "Still no power." "The flashlight has no batteries." Milo cracks the TV remote open, a battery rolls under the couch, Brody dives for it ("I got it!") and tosses it ("Catch!"), and Milo jams it in. "Too late." The last strip of sun slides off its fingers: one second of black, a creak from Brody's side. Click: the beam finds Milo's doorway empty. "In one second of dark, it switched doors." It's in Brody's open doorway, right behind him. "He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand." Milo, out loud: "Brody. Don't turn around." Brody: "Why? What's behind me?" His head starts to turn. Freeze at 5:59 PM, then the CTA.
+**The episode in one breath:** 5:59 AM, straight on from Part 2. Brody turns the knob and opens Milo's bedroom door. It's standing right there, filling the doorway, three long fingers curling round the frame. "Milo?" It has been using Milo's voice all night, so in the dark Brody thinks it's him. "Bro. You got tall." It takes whoever opens its door, and it starts to reach, slowly. Light holds it: sunrise is at six, but the blinds are shut. Milo sprints for the window, the cord jams, and he rips the whole blind off the wall. Dawn floods in, and there it is, whole for the first time, frozen an inch from Brody's face. Brody ducks out: "Bro. Your jacket's too small." Rule 3: never look through the peephole. Brody argues that its peephole isn't a peephole, it's a face, climbs a chair and looks in. Pitch black inside. Then the black blinks. It looked back, and now it knows his face. "Silence won't hide him." Brody: "Then I'll just leave." "It can find him anywhere." "All day, the light holds it. Up all night. We sleep straight to sunset." Brody jolts awake: "Bro. The sun's going down." "When the light goes, it moves." The scramble: "Still no power." "The flashlight has no batteries." Milo cracks the TV remote open, a battery rolls under the couch, Brody dives for it ("I got it!") and tosses it ("Catch!"), and Milo jams it in. "Too late." The last strip of sun slides off its fingers: one second of black, a creak from Brody's side. Click: the beam finds Milo's doorway empty. "In one second of dark, it switched doors." It's in Brody's open doorway, right behind him. "This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand." Milo, out loud: "Brody. Don't turn around." Brody: "Why? What's behind me?" His head starts to turn. Freeze at 5:59 PM, then the CTA.
 
 ---
 
@@ -36,6 +36,12 @@ The creator's reply to story v3: "Approved".
 | B15, the scramble (story v3) | The same seven-part set piece, now with lines on the action: 'Still no power.' after the dead switch, 'The flashlight has no batteries.' over the click, the shake and the empty slot, Brody's 'I got it!' on the dive and 'Catch!' on the toss, 'Too late.' as the last strip of sun slides off its fingers, then the 1.0 s of black. |
 | The freeze (story v3) | Brody asks "Why? What's behind me?"; his head starts the quarter turn on 'behind' and the freeze comes right after 'me?'. The CTA is unchanged. |
 | What stays (story v3) | The rule and the monster rule, one voice per character, no comedy after B10, the 20 camera setups, the approved step-3 look and step-4 animation (B13-B19 re-timed, reusing approved setups: S05 at sunset, S10, S13, S14, S19 wide and close, S20). |
+
+Line changes the creator approved since (each replaces one approved sentence word for word):
+
+| Point | Was | Now | What it means |
+|---|---|---|---|
+| B17's first sentence (story v3.1, approved 2026-12-06) | B17 s1 NARRATOR: "He didn't say a word." | "This time, he didn't say a word." | A review found that "He didn't say a word." sounded false right after Brody's four new lines ("Then I'll just leave." in B13, "Bro. The sun's going down." in B14, "I got it!" and "Catch!" in B15). The creator chose "This time, he didn't say a word." to fix the contradiction: this time, with it right behind him, Brody made no sound, and it found him anyway. NARRATOR, in his one voice, speed and level, rendered and normalized like every other clip. It starts earlier in the hold after the scare peak (0.50 s after it; was 0.95 s), so 'It found him anyway.' and every later line keep their exact places and the runtime stays 86.67 s. |
 
 Still in force from the approval of story v2: "approved, keep the rule and add both lines".
 
@@ -56,7 +62,7 @@ Still in force from the approval of story v2: "approved, keep the rule and add b
 
 | Your note | What Part 3 does |
 |---|---|
-| "There is like no words in this half of the story just isnt explained I need more dialogue and explaining going on" (the animated story v2, B13-B19) | Story v3 talks the second half through. B13-B18 go from 10 sentences and 46 words to 24 sentences and 90 words: 7 new narrator lines and 7 new Brody lines, and B15's wordless scramble now has five lines on its action. Each new line says out loud something v2 only showed or left out: why they don't run (Brody: "Then I'll just leave." Milo: "It can find him anywhere."); why it's safe to sleep next to it ("All day, the light holds it."); why sunset is the danger (Brody: "Bro. The sun's going down." Milo: "When the light goes, it moves."); what the scramble is for ("Still no power." "The flashlight has no batteries." Brody: "I got it!" "Catch!" Milo: "Too late."); why the shadow is the cliffhanger ("Light holds it. Shadows don't." before "If he turns, his shadow hits its hand."); and why Brody turns (he asks: "Why? What's behind me?"). The first half (B01-B12, 0-38.77 s) is untouched. The runtime grows from 74.48 s to about 86.7 s (approved). |
+| "There is like no words in this half of the story just isnt explained I need more dialogue and explaining going on" (the animated story v2, B13-B19) | Story v3 talks the second half through. B13-B18 go from 10 sentences and 46 words to 24 sentences and 92 words: 7 new narrator lines and 7 new Brody lines, and B15's wordless scramble now has five lines on its action. Each new line says out loud something v2 only showed or left out: why they don't run (Brody: "Then I'll just leave." Milo: "It can find him anywhere."); why it's safe to sleep next to it ("All day, the light holds it."); why sunset is the danger (Brody: "Bro. The sun's going down." Milo: "When the light goes, it moves."); what the scramble is for ("Still no power." "The flashlight has no batteries." Brody: "I got it!" "Catch!" Milo: "Too late."); why the shadow is the cliffhanger ("Light holds it. Shadows don't." before "If he turns, his shadow hits its hand."); and why Brody turns (he asks: "Why? What's behind me?"). The first half (B01-B12, 0-38.77 s) is untouched. The runtime grows from 74.48 s to about 86.7 s (approved). |
 | "Some real action." (Part 3) | Two action set pieces. B06 (6.5 s, wordless): Milo sprints out of the hall past the monster, the blind cord jams, he rips the whole blind off the wall. B15 (about 11 s, story v3: short lines on the action): the dead switch, the empty flashlight, the TV remote cracked open, a battery rolling under the couch, Brody's dive, the catch, the last strip of sun. Each shot is one cause and one result. Brody's limbo out from under its arm (B08) and his fall off the chair (B12) are physical too. All of the fast action is the boys'. |
 | "Show the monster in this part." | On screen from 0.5 s and shown whole and clear three times: frozen in the dawn light (B07), in daylight with a close-up of its peephole face (B08-B14), and in the flashlight beam behind Brody at the peak and the freeze (B17-B19); its frozen fingers in the sunset strip in between (B14-B15). It is never seen moving in light, never touches anyone, and has no mouth or teeth. |
 | "The plot needs to thicken." | Three things change for good. Rule 3 breaks: Brody looks into its face, so it keeps his face. Part 2's survival trick stops working: silence doesn't hide Brody any more. Sunrise isn't the end: daylight only holds it, and sunset sets it free. Part 4's questions: how long do TV-remote batteries last, and will Brody turn around? |
@@ -136,8 +142,8 @@ Every line in order, with what we see. The full per-beat production columns are 
 **MILO (V.O.):** In one second of dark, it switched doors.  
 *Overlays:* The clock flips '5:58 PM' to '5:59 PM' on the click.
 
-**B17** `1:08.27` _Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.95 s hold before the line. 'He didn't say a word. It found him anyway.' over the wide. In the gap before 'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow hits its hand.' The staging those lines point at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand. Nothing moves: it is lit._  
-**MILO (V.O.):** He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.
+**B17** `1:08.27` _Frame 1, hard cut to S19 (wide) on the scare peak: the beam lands on Brody, front-on, and right behind him, stooped in his own open bedroom doorway, the monster, whole in the beam and frozen, its fingers an inch from the back of his head. High on Brody's door: a new brass peephole. A 0.5 s hold before the line (story v3.1; v3's was 0.95 s). 'This time, he didn't say a word. It found him anyway.' over the wide. In the gap before 'Light', the cut to S19's close (fix 6's tighter 3D lens, not a crop): its lit fingers and the top edge of Brody's shadow on the wall, the gap between them readable at phone size. 'Light holds it.' over its lit fingers, 'Shadows don't.' over the edge of his shadow, then 'If he turns, his shadow hits its hand.' The staging those lines point at: the warm beam comes from Milo, off frame left, past Brody's head, and lights its fingers; the edge of Brody's own shadow lies a hair from its fingertips, visibly not on them, so turning his body would swing the shadow onto its hand. Nothing moves: it is lit._  
+**MILO (V.O.):** This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.
 
 **B18** `1:17.26` _S20: Milo behind the flashlight, the beam toward camera (a soft flare), framed left of centre. He says it out loud (no lip-sync: his mouth decal never moves). Cut on 'Don't' to S19 (wide): Brody, front-on in the beam, stays still through 'Don't turn around.' and his flat 'Why?' (no lip-sync). On 'behind' his head and shoulders begin a quarter turn toward his door; the edge of his shadow edges toward its fingers but never reaches them. The freeze (B19) comes right after 'me?' (0.3 s)._  
 **MILO (OUT LOUD), behind the flashlight, off frame left of S19 (left of centre in S20):** Brody. Don't turn around.  
@@ -152,7 +158,7 @@ Every line in order, with what we see. The full per-beat production columns are 
 
 ## 2. How the dots connect
 
-**In one line:** Brody opens Milo's door and it's standing there -> it's been using Milo's voice, so in the dark Brody thinks it's Milo -> it takes whoever opens its door, so it reaches -> light holds it, but the blinds are shut -> Milo rips the blind off -> the sunrise freezes it an inch from Brody -> rule 3: never look through the peephole -> Brody says its peephole is a face, and looks -> it looks back and keeps his face -> now silence won't hide him, and leaving won't help: it can find him anywhere -> all day the light holds it, so after a night up they sleep straight to sunset -> the sun's going down, and when the light goes, it moves -> still no power, no phones, a flashlight with no batteries -> TV-remote batteries -> too late: the sun goes one second too soon -> in the dark it switches doors -> it's in Brody's open doorway, behind him: he didn't say a word, and it found him anyway -> light holds it, shadows don't: if he turns, his shadow hits its hand -> "Brody. Don't turn around." -> "Why? What's behind me?" and he starts to turn
+**In one line:** Brody opens Milo's door and it's standing there -> it's been using Milo's voice, so in the dark Brody thinks it's Milo -> it takes whoever opens its door, so it reaches -> light holds it, but the blinds are shut -> Milo rips the blind off -> the sunrise freezes it an inch from Brody -> rule 3: never look through the peephole -> Brody says its peephole is a face, and looks -> it looks back and keeps his face -> now silence won't hide him, and leaving won't help: it can find him anywhere -> all day the light holds it, so after a night up they sleep straight to sunset -> the sun's going down, and when the light goes, it moves -> still no power, no phones, a flashlight with no batteries -> TV-remote batteries -> too late: the sun goes one second too soon -> in the dark it switches doors -> it's in Brody's open doorway, behind him: this time he didn't say a word, and it found him anyway -> light holds it, shadows don't: if he turns, his shadow hits its hand -> "Brody. Don't turn around." -> "Why? What's behind me?" and he starts to turn
 
 Each link is said or shown on screen in the beat named:
 
@@ -170,7 +176,7 @@ Each link is said or shown on screen in the beat named:
 12. (B14): Brody wakes: 'Bro. The sun's going down.' That's the danger: 'When the light goes, it moves.' Its fingers sit in the last wide strip of sun.
 13. (B15): 'Still no power.' (the dead switch), both phones died in Part 2 (dead on the coffee table in B14), and 'The flashlight has no batteries.' So they rip the batteries out of the TV remote: 'I got it!' 'Catch!' The last strip of sun slides off its fingers before the flashlight is loaded: 'Too late.' One second of black.
 14. (B16): In that second it moved. Milo's doorway is empty: 'In one second of dark, it switched doors.' (rule 4).
-15. (B17): It went to the open door right behind Brody (a new peephole on his door shows it's been there). 'He didn't say a word. It found him anyway.': it has his face (B12).
+15. (B17): It went to the open door right behind Brody (a new peephole on his door shows it's been there). 'This time, he didn't say a word. It found him anyway.': it has his face (B12).
 16. (B17): 'Light holds it. Shadows don't.' The beam holds it, but the edge of Brody's own shadow lies a hair from its fingers, and a shadow is dark (B04, B14): 'If he turns, his shadow hits its hand.'
 17. (B18): So Milo, out loud, while the beam holds it: 'Brody. Don't turn around.' Brody hasn't seen it: 'Why? What's behind me?' On 'behind' his head starts to turn.
 18. (B19): Freeze right after 'me?', on Brody's head starting to turn, his shadow a hair from its hand.
@@ -199,7 +205,7 @@ Each link is said or shown on screen in the beat named:
 | Why not turn on the lights? | B15: "Still no power." over the dead switch. |
 | Why the TV remote? What's the scramble for? | B15: "The flashlight has no batteries." (and the phones are dead, B14), so they take the remote's: "I got it!" "Catch!" |
 | How did it get out of the doorway? | B15: "Too late." as the last sun leaves its fingers; B16: "In one second of dark, it switched doors." |
-| Why is it at Brody's door? | B17: "He didn't say a word. It found him anyway." It has his face (B12: "Now it knows his face."). His door was standing open (B14, B15), and a new peephole on it shows it's been there. |
+| Why is it at Brody's door? | B17: "This time, he didn't say a word. It found him anyway." It has his face (B12: "Now it knows his face."). His door was standing open (B14, B15), and a new peephole on it shows it's been there. |
 | Why doesn't it take Brody right now? | B17: "Light holds it." The beam is on it. |
 | Why 'Don't turn around'? | B17: "Light holds it. Shadows don't. If he turns, his shadow hits its hand." S19's close shows the edge of his shadow a hair from its fingers. |
 | Why does Brody start to turn? | B18: he hasn't seen it, so he asks: "Why? What's behind me?" His head starts to turn on 'behind'. |
@@ -214,7 +220,7 @@ Each link is said or shown on screen in the beat named:
 - Rule 3 (invited): since Part 1. Nothing new.
 - Rule 4 (any door; one at a time; changes doors only in the dark; may stand in an open doorway; never steps past the threshold): Milo's bedroom door (B01, from Part 2) -> Brody's bedroom door (B15-B17, in the one second of black). Never at two doors at once.
 - Rule 5 (its face is a peephole; looking lets it look back and keeps your face; a peephole appears where it has been): B11-B12, and the new peephole on Brody's door (B15, B17).
-- Rule 6 (moves only in the dark; light holds it; it can still blink; a silent person is hidden unless it has their face; a shadow is dark): it moves only in the dark (B01, B04, B06, the black in B15), and only as a slow creep or curl of the fingers; it's frozen in every lit shot and only blinks (B11, B13). It never lunges, runs or chases. Story v3 says the rule out loud: "All day, the light holds it." and "When the light goes, it moves." (B14), "Light holds it. Shadows don't." (B17, the rule's shadow clause, before "If he turns, his shadow hits its hand."). The silent-person clause: "Silence won't hide him." (B13) and "He didn't say a word. It found him anyway." (B17): it has his face.
+- Rule 6 (moves only in the dark; light holds it; it can still blink; a silent person is hidden unless it has their face; a shadow is dark): it moves only in the dark (B01, B04, B06, the black in B15), and only as a slow creep or curl of the fingers; it's frozen in every lit shot and only blinks (B11, B13). It never lunges, runs or chases. Story v3 says the rule out loud: "All day, the light holds it." and "When the light goes, it moves." (B14), "Light holds it. Shadows don't." (B17, the rule's shadow clause, before "If he turns, his shadow hits its hand."). The silent-person clause: "Silence won't hide him." (B13) and "This time, he didn't say a word. It found him anyway." (B17): it has his face.
 - Speaking near it (rules 2 and 6): Brody's "Then I'll just leave." (B13) and "Bro. The sun's going down." (B14) are said in daylight while it is held; in B18 Milo and Brody both speak while the beam holds it, and it already has Brody's face. What Milo's voice costs him is Part 4's.
 - 'It can find him anywhere' (B13): rule 5's reach, in the dark, at any door in the home (the bible's writers' note: the Part 4 outline settles whether it reaches past the apartment). Brody's 'Then I'll just leave.' is answered, not tried.
 - Rule 7 (takes whoever opens a door it is behind after 3 AM, unless light is on it; a take light interrupts isn't over): Brody opens Milo's door at 5:59 AM in the dark, so it reaches for him; the sunrise holds it before it can take him. Nobody is taken.
@@ -236,7 +242,7 @@ One voice, one speed and one level per character, for every line. No whispering,
 
 **Lines per voice:**
 
-**NARRATOR** (132 words, 13 lines)
+**NARRATOR** (134 words, 13 lines)
 
 - B02 @ 0:01.94 (3.33 s): That's not me. It's been using my voice.
 - B04 @ 0:07.64 (2.74 s): It takes whoever opens its door.
@@ -249,7 +255,7 @@ One voice, one speed and one level per character, for every line. No whispering,
 - B14 @ 0:43.83 (9.57 s): All day, the light holds it. Up all night. We sleep straight to sunset. When the light goes, it moves.
 - B15 @ 0:53.40 (11.05 s): Still no power. The flashlight has no batteries. Too late.
 - B16 @ 1:04.45 (3.82 s): In one second of dark, it switched doors.
-- B17 @ 1:08.27 (8.99 s): He didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.
+- B17 @ 1:08.27 (8.99 s): This time, he didn't say a word. It found him anyway. Light holds it. Shadows don't. If he turns, his shadow hits its hand.
 - B19 @ 1:21.77 (4.90 s): Hit one thousand likes for part four. Before Brody turns to his door.
 
 **BRODY** (34 words, 8 lines)
@@ -341,7 +347,7 @@ Every shot where any part of it is visible. It moves only in the dark (the faint
 | The too-small jacket | B08 -> Ep 7 | Brody's joke is the season's biggest clue (H.'s blazer). Never explained here. |
 | Rule 3 strip | B09-B10 -> B11-B12 | The strip's 'IT LOOKS BACK.' is what B12 says out loud: 'It looked back.' |
 | Peephole vs face | B10 -> B11-B12 | The joke is exactly what the next scare uses. |
-| Silence hides you | Part 2 -> B13 -> B17 | Part 2's trick, broken on screen: Brody's hands are over his mouth when it finds him ("He didn't say a word. It found him anyway."). |
+| Silence hides you | Part 2 -> B13 -> B17 | Part 2's trick, broken on screen: Brody's hands are over his mouth when it finds him ("This time, he didn't say a word. It found him anyway."). |
 | It can find him anywhere | B13 -> B17 | Brody's "Then I'll just leave." is answered before he can try: running is no use, and it finds him at his own door. |
 | Up all night | Parts 1-2 -> B14 | Why they slept next to it straight to sunset (and "All day, the light holds it.": why it was safe to). |
 | Brody's open bedroom door | B14 (in frame, never pointed at) -> B15 (Brody pops up beside it) -> B17 | The rewatch detail: the door it uses was open the whole time. |
@@ -373,7 +379,7 @@ Three laughs, all before the dread (none after B10): B03 "Bro. You got tall." (a
 2. A6, 'it moves only in the dark, between shots': its fingers move on screen in the dark (B01, B04, B06), under the faint render fill, as a slow creep or curl only. It is never seen moving in light, and never lunges, runs or chases (the creator: 'keep the rule').
 3. A7, jokes: the first joke lands at about 5 s (A7: none in the first 10 s or so) and the last ends at about 37% (A7: about 69-72%). This follows the brief: 2-3 laughs before about 60%, nothing funny once the dread starts.
 4. A4 / bible section 4, Milo speaks in the scene (B18): the narrator's own render, placed where he stands, tagged '(OUT LOUD)', with no lip-sync (bible section 4 now allows it).
-5. A1 numbers and setups: about 86.7 s, 19 beats, 170 words, 20 setups, 35 timeline segments before the freeze. The runtime, beats and words follow the creator's direction, not A1's 56-59 s; the 20 setups follow bible section 3's action-episode limit. The action cuts (about 1.6 s) are faster than A1's 'every 2-3 s'.
+5. A1 numbers and setups: about 86.7 s, 19 beats, 172 words, 20 setups, 35 timeline segments before the freeze. The runtime, beats and words follow the creator's direction, not A1's 56-59 s; the 20 setups follow bible section 3's action-episode limit. The action cuts (about 1.6 s) are faster than A1's 'every 2-3 s'.
 6. Story v3, runtime: about 86.7 s, over VIDEO_RULES' ~75 s guide (v2: 74.48 s). The creator approved it for this episode ("Approved", after asking for more dialogue and explaining in the second half). RUNTIME_MAX is 90 s.
 7. Story v3, B15: the scramble is no longer wordless (the bible's set pieces are 'wordless runs'): five short lines ride on its action, each placed on its part (B15's gaps), at the creator's request for explaining. B06 stays wordless. Every shot is still one cause and one result.
 8. Story v3, mixed speakers inside a beat (B13, B14, B15, B18): Brody answers inside the narrator's beats and after Milo's out-loud line. Each sentence is its own clip in its own speaker's one voice; the beat ids stay B01-B19.
@@ -386,7 +392,8 @@ Three laughs, all before the dread (none after B10): B03 "Bro. You got tall." (a
 15. Bible section 4, tense: 'It looked back.' and 'it switched doors' are past tense for things that just happened off screen; everything else is present tense.
 16. The bible's old Ep 3 lines aren't used ('Brody. You fell asleep during a monster.', '...Yeah. That's Milo.', the forty-nugget bet, 'Bro. Don't turn around.'); the bible's Ep 3 synopsis is replaced (applied).
 17. B16's tail takes the outline's 0.05 s at the head of B17 (the silence after 'doors' runs 1.15 s to the CLACK, as before), so B17 starts on its own cut: the hard cut to S19 is B17's first frame. No time moves.
-18. Brody's 'eyes go wide' (the outline's B18 body cue) is dropped: his grin decal never changes (VIDEO_RULES A5). His head's quarter turn carries it.
+18. Story v3.1, B17's hold after the peak: 0.50 s before 'This time, he didn't say a word.' (v3: 0.95 s before 'He didn't say a word.'), more than the house rule's 0.2 s shrink, at the 0.5 s floor. The approved longer first sentence starts earlier in the hold so that 'It found him anyway.', every later line, the cuts and the runtime stay exactly where they were; the gap after it stays 0.40 s.
+19. Brody's 'eyes go wide' (the outline's B18 body cue) is dropped: his grin decal never changes (VIDEO_RULES A5). His head's quarter turn carries it.
 
 ---
 
@@ -404,6 +411,7 @@ Three laughs, all before the dread (none after B10): B03 "Bro. You got tall." (a
 10. Section 11: the new Ep 3 synopsis, with both approved lines ("Up all night. We sleep straight to sunset." and "If he turns, his shadow hits its hand."); Ep 4 picks up at 5:59 PM on Day 1 and the later night numbers move one earlier; the stakes line.
 11. Sections 1, 3 and 4: Eps 1-3 share Night 1 and the day after; action set pieces and up to 20 setups; Milo may speak out loud in the narrator's exact render, tagged (OUT LOUD), no lip-sync.
 12. Story v3 (applied with the v3 voices): section 11's Ep 3 synopsis carries the second half's new lines, and notes the about 86 s runtime as a creator-approved exception for this episode.
+13. Story v3.1 (applied with the re-voiced line): section 11's Ep 3 synopsis quotes B17's first sentence as the creator approved it, "This time, he didn't say a word."
 
 ---
 
@@ -518,7 +526,7 @@ Runtime 86.67 s (outline 86.65 s; limit 90.0 s).
 | B15_BRODY_s4.wav | Catch! | I CATCH SAID | yes | -16.205 | -5.02 | -0.2 |
 | B15_NARRATOR_s5.wav | Too late. | IT IS TOO LATE | yes | -16.194 | -5.02 | +0.0 |
 | B16_NARRATOR_s1.wav | In one second of dark, it switched doors. | IN ONE SECOND OF DARK IT SWITCHED DOORS AND | yes | -16.203 | -5.02 | +0.0 |
-| B17_NARRATOR_s1.wav | He didn't say a word. | YES HE DIDN'T SAY A WORD BUT | yes | -16.208 | -5.02 | +0.0 |
+| B17_NARRATOR_s1.wav | This time, he didn't say a word. | YES THIS TIME HE DIDN'T SAY A WORD HE SAID | yes | -16.204 | -5.02 | +0.0 |
 | B17_NARRATOR_s2.wav | It found him anyway. | YES IT FOUND HIM ANYWAY | yes | -16.190 | -5.02 | +0.0 |
 | B17_NARRATOR_s3.wav | Light holds it. | LIGHT HOLDS IT AND | yes | -16.201 | -5.02 | +0.0 |
 | B17_NARRATOR_s4.wav | Shadows don't. | YES SHADOWS DON'T | yes | -16.195 | -5.02 | +0.0 |
@@ -566,7 +574,7 @@ Runtime 86.67 s (outline 86.65 s; limit 90.0 s).
 | B14 | WELL ALL DAY THE LIGHT HOLDS IT UP ALL NIGHT WE SLEEP STRAIGHT TO SUNSET GRO THE SUN'S GOING DOWN WHEN THE LIGHT GOES IT MOVES | NO |
 | B15 | NO STILL NO POWER THE FLASHLIGHT HAS NO BATTERIES I GOT IT CATCH TOO LATE | yes |
 | B16 | IN ONE SECOND OF DARK IT SWITCHED DOORS | yes |
-| B17 | HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND | yes |
+| B17 | NO THIS TIME HE DIDN'T SAY A WORD IT FOUND HIM ANYWAY LIGHT HOLDS IT SHADOWS DON'T IF HE TURNS HIS SHADOW HITS ITS HAND | yes |
 | B18 | BUT BRODIE DON'T TURN AROUND WHY WHAT'S BEHIND ME WHY | yes |
 | B19 | HE HIT ONE THOUSAND LIKES FOR PART FOUR BEFORE BRODIE TURNS TO HIS DOOR | yes |
 
@@ -580,13 +588,13 @@ Hard checks (the build fails on any):
 |---|---|---|
 | PASS | Runtime <= 90.0 s | 86.67 s |
 | PASS | 14-20 beats | 19 beats (18 spoken, 1 wordless action) |
-| PASS | No beat over 3.0 w/s over its own length (every speaker) | max 2.66 (B12, NARRATOR) |
-| PASS | Narrator average 2.5-2.9 w/s with the scripted holds out (leads over 0.3 s, tails over 0.5 s, gaps over 0.4 s; his own sentences) | 2.56 w/s (2.54 without the CTA; 2.26 with the holds in) |
+| PASS | No beat over 3.0 w/s over its own length (every speaker) | max 2.67 (B17, NARRATOR) |
+| PASS | Narrator average 2.5-2.9 w/s with the scripted holds out (leads over 0.3 s, tails over 0.5 s, gaps over 0.4 s; his own sentences) | 2.58 w/s (2.56 without the CTA; 2.30 with the holds in) |
 | PASS | Short sentences: every sentence <= 9 words | all 44 sentences, longest 8 words |
 | PASS | whisper=False on every beat (no whispered lines) | all 19 beats False |
 | PASS | Speakers' voices fixed: one voice, one speed, one level each (VOICE_CAST = voices.py = every rendered clip; no per-line settings; clip loudness within 0.1 dB) | NARRATOR am_adam x1.09, BRODY am_puck x1.15, MILO am_adam x1.09; 44 clips, loudness spread 0.018 dB |
 | PASS | Milo out loud = the narrator's exact render, placed where he stands, tagged (OUT LOUD), no lip-sync, only in B18; in-scene lines placed where the speaker stands; no copies (the monster never speaks) | B18 MILO at pan -0.3; BRODY at pan -0.2; NARRATOR centred |
-| PASS | The approved lines, exactly: story v3's second half (B13-B18, every sentence and its speaker) and v2's two locked lines (B14's 'Up all night. We sleep straight to sunset.'; B17's last sentence) | 24 v3 sentences in B13-B18; B14 'Up all night. We sleep straight to sunset.'; B17 s5 'If he turns, his shadow hits its hand.' |
+| PASS | The approved lines, exactly: story v3's second half (B13-B18, every sentence and its speaker, with the later approved line changes) and v2's two locked lines (B14's 'Up all night. We sleep straight to sunset.'; B17's last sentence) | 24 v3 sentences in B13-B18 (B17 s1 'This time, he didn't say a word.', approved since); B14 'Up all night. We sleep straight to sunset.'; B17 s1-s2 'This time, he didn't say a word. It found him anyway.', s5 'If he turns, his shadow hits its hand.' |
 | PASS | No laugh, gag or comedy sound after B10 (Brody's v3 lines read flat) | B11-B19: none |
 | PASS | No digits in the narration | none |
 | PASS | Hook: first word by 1.0 s, hook 2 done by 6.0 s (the outline's 3-6 s window) | first word at 0.95 s (BRODY), hook done at 5.27 s |
@@ -600,10 +608,10 @@ Hard checks (the build fails on any):
 | PASS | Beat lengths add up (lead + clips + gaps (0.4 s, or the beat's own) + tail; one clip per sentence) | all beats |
 | PASS | data.py's dur, clips and gaps are the measured ones (audio/timing.json) | all 19 beats |
 | PASS | Every clip heard in full by the offline recognizer, or listed as unresolved after 3+ TTS-text tries (one clip per sentence) | 39 of 44 clips heard in full; still missed after 3+ TTS-text tries (voices.py UNRESOLVED, reported in section 12): ['B01_s1', 'B03_s1', 'B08_s1', 'B14_s4', 'B17_s5']; whole beats missed: ['B01', 'B03', 'B05', 'B14'] |
-| PASS | Scripted holds kept (>= 0.5 s, shrunk by 0.2 s at most); the black at sunset and the silence after 'doors' >= 1.0 s | B04 0.90 s (tail), B07 0.90 s (lead), B15 1.00 s (black), B16 1.15 s (tail), B17 0.95 s (lead), B19 0.50 s (lead); black 1.00 s; 'doors' to the peak 1.15 s |
+| PASS | Scripted holds kept (>= 0.5 s, shrunk by 0.2 s at most); the black at sunset and the silence after 'doors' >= 1.0 s | B04 0.90 s (tail), B07 0.90 s (lead), B15 1.00 s (black), B16 1.15 s (tail), B17 0.50 s (lead), B19 0.50 s (lead); black 1.00 s; 'doors' to the peak 1.15 s |
 | PASS | Keep the rule: never seen moving while lit (a blink excepted); in the dark only a slow finger creep or curl; never a lunge, run or chase | moves only in: B01 S02 (finger curl, dark), B04 S05 (finger creep, dark), B06 S05 (finger creep, dark), B11 S12 (blink, daylight), B13 S10 (blink, daylight) |
 | PASS | No forbidden platform or brand words (A9) | none |
-| PASS | SCRIPT.md status line | Status: story v3, approved ("Approved"): B01-B12 as v2, new lines in B13-B18; step 2 done: every time below is measured from the rendered voices. |
+| PASS | SCRIPT.md status line | Status: story v3, approved ("Approved"): B01-B12 as v2, new lines in B13-B18 (B17's first sentence since changed, approved: v3.1); step 2 done: every time below is measured from the rendered voices. |
 
 Targets (reported, not fatal):
 
@@ -618,7 +626,7 @@ Targets (reported, not fatal):
 | PASS | Freeze at 92-95% | 81.77 s = 94.3% |
 | PASS | CTA 10-13 words over a 4.0-5.0 s freeze beat | 13 words, 4.90 s |
 | PASS | Rule strip on screen >= 4 s (B09-B10, pause-bait) | 5.80 s |
-| PASS | A hold or a silence after each scare | B04 0.90 s, B07 0.90 s, B15 1.00 s, B16 1.15 s, B17 0.95 s, B19 0.50 s |
+| PASS | A hold or a silence after each scare | B04 0.90 s, B07 0.90 s, B15 1.00 s, B16 1.15 s, B17 0.50 s, B19 0.50 s |
 | **CHECK** | Reveal word 'doors' at about 80-85% | 'doors' ends at 67.12 s = 77.4% |
 
 Numbers for reference:
@@ -626,13 +634,13 @@ Numbers for reference:
 | | Measure | Value |
 |---|---|---|
 | info | Timeline segments before the freeze (every beat start that is a cut, plus every listed cut) | 35, one every 2.34 s on average |
-| info | Pace per spoken beat (words / beat length; with the holds out) | B01 0.52 (0.78), B02 2.40, B03 1.69 (1.76), B04 2.19 (2.56), B05 2.54, B07 1.91 (2.94), B08 1.64 (1.82), B09 2.58, B10 2.27 (2.60), B11 1.87 (2.03), B12 2.66, B13 2.57 (2.67), B14 2.61 (2.70), B15 1.27 (2.03), B16 2.09 (2.79), B17 2.45 (2.64), B18 1.77, B19 2.65 (2.77) |
-| info | Words per voice | 170 in all: NARRATOR 132 (78%), BRODY 34 (20%), MILO 4 (2%) |
-| info | Held silence in the spoken beats (leads over 0.3 s, tails over 0.5 s, gaps over 0.4 s) | 9.69 s, plus 6.50 s of wordless action |
+| info | Pace per spoken beat (words / beat length; with the holds out) | B01 0.52 (0.78), B02 2.40, B03 1.69 (1.76), B04 2.19 (2.56), B05 2.54, B07 1.91 (2.94), B08 1.64 (1.82), B09 2.58, B10 2.27 (2.60), B11 1.87 (2.03), B12 2.66, B13 2.57 (2.67), B14 2.61 (2.70), B15 1.27 (2.03), B16 2.09 (2.79), B17 2.67 (2.73), B18 1.77, B19 2.65 (2.77) |
+| info | Words per voice | 172 in all: NARRATOR 134 (78%), BRODY 34 (20%), MILO 4 (2%) |
+| info | Held silence in the spoken beats (leads over 0.3 s, tails over 0.5 s, gaps over 0.4 s) | 9.24 s, plus 6.50 s of wordless action |
 | info | Laughs | 3: B03 0:05.27 (6%), B08 0:23.17 (27%), B10 0:28.92 (33%); the last ends at 0:32.01 (36.9%) |
 | info | The 'RULE 3: BROKEN' stamp on 'back' | 0:36.30 (41.9%) |
 | info | The first whole reveal (the cut to S08 in B07) | 0:20.43 (23.6%) |
 | info | Timing basis | times measured from the rendered lines (audio/timing.json) |
 | info | Beats whose start or length moved more than 0.3 s against the outline's targets | none |
 | info | Voice lines ending less than 0.1 s before the next cut (beat boundaries + in-beat cuts) | B08_BRODY_s2.wav 'Your jacket's too small.' runs through B08: snap punch-in on the blazer on 'small' (-> S09) (word start) by 0.309 s |
-| info | Clip loudness (D3) | -16.208 .. -16.190 LUFS (spread 0.018 dB); true peak max -5.02 dBTP, -5.02 as panned; voice track {'I': -16.8, 'LRA': 3.7, 'TP': -5.0} |
+| info | Clip loudness (D3) | -16.208 .. -16.190 LUFS (spread 0.018 dB); true peak max -5.02 dBTP, -5.02 as panned; voice track {'I': -16.8, 'LRA': 3.4, 'TP': -5.0} |
