@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Part 3 ("It Looks Back"): the episode's own sound effects and music beds, synthesized locally (numpy + the shared
-DSP in tools/animatic/sound_design.py; no samples, nothing downloaded, nothing copyrighted). src/sound.py places them.
+"""Part 3 ("It Looks Back", story v3): the episode's own sound effects and music beds, synthesized locally (numpy + the
+shared DSP in tools/animatic/sound_design.py; no samples, nothing downloaded, nothing copyrighted). src/sound.py places
+them. (Locally synthesized sound, not AI output.)
 
 The same physics as Part 2's src/sfx.py and the shared library: struck things are modal (a contact of some hardness
 exciting damped modes), creaks and squeaks are stick-slip friction, tears and rattles are band-limited crackle and
@@ -340,9 +341,10 @@ def room_night(dur, seed='ep03-night-room'):
     return sd.room_tone(dur, seed)
 
 
-def far_street(dur, seed='ep03-far-street'):
+def far_street(dur, seed='ep03-far-street', parts=False):
     """B07 on: morning room tone with a far street outside the bare window: the room's air, a distant traffic rumble
-    (low, slowly swelling as far cars pass) and a faint tyre hiss riding the swells. Left/right decorrelated."""
+    (low, slowly swelling as far cars pass) and a faint tyre hiss riding the swells. Left/right decorrelated.
+    parts=True returns (air, street) separately, so the street can thin out at dusk while the air stays."""
     rng = seeded(seed)
     n = n_(dur)
     air = sd.room_tone(dur, seed + '-air')
@@ -352,7 +354,10 @@ def far_street(dur, seed='ep03-far-street'):
         rumble = minphase(rng.standard_normal(n), chain(bp(45, 260, 2), tilt_down()))
         hiss = minphase(rng.standard_normal(n), bp(700, 3200, 1))
         out[:, ch] = norm(rumble) * swell + 0.18 * norm(hiss) * swell ** 2
-    return norm(air) + 0.9 * out / np.abs(out).max()
+    street = 0.9 * out / np.abs(out).max()
+    if parts:
+        return norm(air), street
+    return norm(air) + street
 
 
 def tilt_down():
@@ -591,12 +596,18 @@ def battery_catch(seed='battery-catch'):
 
 
 def battery_home(seed='battery-home'):
-    """B15 'battery-home': Milo's thumb shoving the cell home and the flashlight's battery door snapping shut on the
-    event: a crisp plastic click (the barrel's modes, a very hard contact), its latch's second tick 4 ms later and the
-    spring's small ring."""
+    """B15 'battery-home' (story v3: S16b L23.8-L24, the push): Milo's thumb shoving the cell home into the flashlight's
+    barrel: the steel can seating hard against the contact on the event (a crisp click through the barrel's modes, a very
+    hard contact), the contact spring's small bright ring and a little rattle of the hanging battery door. (The door is
+    NOT shut in v3: he only starts to lift it before the cut, so there is no door snap.)"""
     rng = seeded(seed)
-    return lay((0, norm(modal(TORCH, 0.06, tau=0.9e-4, rng=rng, jitter=(.02, .1, 1))), 1.0), (0.004, norm(modal(TORCH, 0.04, tau=1.2e-4, rng=rng)), 0.4),
-               (0, norm(modal([(3400, .03, 1.0), (5100, .02, .5)], 0.1, tau=1e-4, rng=rng)), 0.2))
+    seat = lay((0, norm(modal(TORCH, 0.06, tau=0.9e-4, rng=rng, jitter=(.02, .1, 1))), 1.0),
+               (0, norm(modal(AA_CELL, 0.05, tau=1.2e-4, rng=rng, jitter=(.03, .1, 1))), 0.35),
+               (0.0035, norm(modal(TORCH, 0.04, tau=1.2e-4, rng=rng)), 0.35))
+    spring = norm(modal([(3400, .03, 1.0), (5100, .02, .5)], 0.1, tau=1e-4, rng=rng))
+    door = lay(*[(dt, norm(modal(TORCH[1:], 0.04, tau=2e-4, rng=rng, jitter=(.05, .1, 1.5))), g)
+                 for dt, g in ((rng.uniform(0.03, 0.04), 0.22), (rng.uniform(0.07, 0.085), 0.12))])
+    return lay((0, seat, 1.0), (0, spring, 0.2), (0, norm(door), 0.25))
 
 
 def long_creak(dur, crack_at, seed='brody-door-creak'):
@@ -711,6 +722,27 @@ def low_tone(dur, seed='ep03-low-tone'):
         x = sum(a * np.sin(2 * np.pi * f * det * t + rng.uniform(0, 6.28)) for f, a in ((55, 1.0), (110, 0.55), (165, 0.16), (220, 0.07)))
         air = minphase(rng.standard_normal(n), bp(120, 600)) * (0.5 + 0.5 * smooth_rand(n, 0.25, rng))
         out[:, ch] = (norm(x) + 0.05 * norm(air)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.07 * t + rng.uniform(0, 6.28)))
+    return out / np.sqrt(np.mean(out ** 2))
+
+
+def cold_tone(dur, seed='ep03-cold-tone'):
+    """B14 after 'sunset' to the black (story v3: 'the room goes cold (low tone, no comedy)' under 'Bro. The sun's going
+    down.' and 'When the light goes, it moves.', on under B15): a low cold bed with no melody: A1 (55 Hz) and its
+    octave with a minor third (C2) and a flat sixth (F2) a hair sharp, as soft dark saws under a slowly closing low-pass,
+    each side detuned on its own so it beats slowly, and a little cold high air (a faint band near 5 kHz) breathing over
+    it. Unit RMS."""
+    rng = seeded(seed)
+    n = n_(dur)
+    t = t_(n)
+    out = np.zeros((n, 2))
+    for ch in range(2):
+        fc = 300 * (0.85 + 0.15 * np.sin(2 * np.pi * 0.05 * t + rng.uniform(0, 6.28)))
+        x = np.zeros(n)
+        for f0, lvl in ((55.0, 1.0), (110.0, 0.35), (65.41, 0.30), (87.31 * 1.004, 0.16)):
+            f = np.full(n, f0 * (1 + rng.normal(0, 0.002)))
+            x += lvl * additive(f, lambda k, fk: (1 / k) / np.sqrt(1 + (fk / fc) ** 4), 1400, rng)
+        air = minphase(rng.standard_normal(n), bp(3800, 6500, 2)) * (0.5 + 0.5 * smooth_rand(n, 0.2, rng))
+        out[:, ch] = (norm(x) + 0.03 * norm(air)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.13 * t + rng.uniform(0, 6.28)))
     return out / np.sqrt(np.mean(out ** 2))
 
 

@@ -1,6 +1,6 @@
 {
  "episode": "dont-open-the-door/ep03",
- "story_version": 2,
+ "story_version": 3,
  "written_by": "src/sound.py (derived from edit/timeline.json and the build)",
  "none_events": [
   "door-swing",
@@ -20,15 +20,17 @@
   "rule3-off",
   "land",
   "hands-mouth",
+  "hands-lower",
   "clock-spin",
+  "nod",
   "clock-558",
   "pop-up",
-  "toss",
   "battery-jam",
   "strip-slide",
   "strip-off",
   "clock-559",
   "close-cut",
+  "tag-off",
   "turned",
   "loop"
  ],
@@ -36,7 +38,7 @@
   "door-swing": "'(...)': a note on a sound already playing, no cue of its own",
   "cut-doorway": "'(...)': a note on a sound already playing, no cue of its own",
   "cut-milo": "'(...)': a note on a sound already playing, no cue of its own",
-  "land": "the body thud is placed on the contact frame measured from render/clips/S13.mp4 (land_contact), not on the timeline's f1088 (the landing before the step-4 fix phase re-timed S13)",
+  "land": "the body thud is placed on the contact frame measured from render/clips/S13.mp4 (land_contact), not on the timeline's f1088 (the brief: put the thud on the contact frame measured from the clip)",
   "loop": "the loop's hand-over: 'his door.' ends and the file ends on digital silence; on the loop the sound is frame 0's latch click (placed on 'latch')"
  },
  "moved_events": {
@@ -58,10 +60,26 @@
   "punch-small",
   "finger-up",
   "pitch-cut",
+  "leave",
   "cut-it",
+  "held-day",
   "drop",
   "asleep",
+  "stare",
+  "sun-down",
+  "cut-when",
+  "moves",
+  "no-power",
+  "empty-slot",
+  "got-it",
+  "toss",
+  "too-late",
+  "light-holds",
+  "shadows-dont",
+  "if-turns",
   "out-loud",
+  "cut-dont",
+  "why",
   "turn-start",
   "cta"
  ],
@@ -91,15 +109,15 @@
   },
   {
    "name": "B17-B18: after the CLACK, silence under the lines (fx and music exact zero to the freeze)",
-   "start": 62.1,
+   "start": 69.7667,
    "end": "freeze",
    "mix_silent_min_s": 0.0,
    "from": "start"
   },
   {
    "name": "B19: the CTA over silence after the freeze stinger (fx and music exact zero to the end)",
-   "start": 70.0667,
-   "end": 74.5,
+   "start": 82.2667,
+   "end": 86.7,
    "mix_silent_min_s": 0.0,
    "from": "start"
   }
@@ -124,13 +142,16 @@
   "rip",
   "blind",
   "latch",
-  "freeze"
+  "freeze",
+  "black",
+  "remote",
+  "dive"
  ],
  "biggest_scare": "scare-peak",
  "stinger": "freeze",
  "stinger_margin_db": 1.0,
  "events_png": {
-  "rows": 4,
+  "rows": 5,
   "cuts": true
  }
 }

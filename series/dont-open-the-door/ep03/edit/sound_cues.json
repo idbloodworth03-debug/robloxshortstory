@@ -7,11 +7,13 @@
  },
  "mix": "final/mix.wav",
  "master": {
-  "gain_db": 3.4,
-  "limiter_max_gr_db": 3.2,
+  "gain_db": 2.9,
+  "limiter_max_gr_db": 2.7,
   "ceiling_dbtp": -1.8,
+  "rest_ceiling_dbtp": -2.0,
+  "ceiling_curve": "-2.0 dBTP everywhere; -1.8 dBTP from 67.5170 s (inside the B16 silence) to 68.7067 s (the CLACK + 0.44 s), ramps 0.1 s up / 0.06 s down",
   "I": -14.0,
-  "LRA": 2.7,
+  "LRA": 2.4,
   "TP": -1.8,
   "how": "mix = true-peak limiter(10^(gain_db/20) * (voice + fx + music)), ceiling in dBTP"
  },
@@ -22,7 +24,7 @@
    "t": 0.0,
    "end": 20.7333,
    "event": null,
-   "anchor": "0.0 (0.4 s fade-in over the door swing) -> event reveal (0.3 s fade-out under the morning tone)",
+   "anchor": "0.0 (0.4 s fade-in under the latch and the door) -> event reveal (0.3 s fade-out under the morning tone)",
    "peak_dbfs": -41.0,
    "attack_ms": 183.0,
    "onset_ms": 77.4,
@@ -42,7 +44,7 @@
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "frame 0: the latch of Milo's bedroom door giving (the brass tongue out of the strike, the hollow slab coming free, the tongue's second tick); dry and at full level: the loop's hand-over from 'his door.'",
+   "note": "frame 0: the latch of Milo's bedroom door giving (the brass tongue out of the strike, the hollow slab coming free, the tongue's second tick); dry and at full level (under the CLACK): the loop's hand-over from 'his door.'",
    "audible_db": 90.2,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
@@ -54,12 +56,12 @@
    "end": 20.0333,
    "event": null,
    "anchor": "0.0 (frame 1, a 0.25 s fade-in) -> event dawn (stops dead, 8 ms)",
-   "peak_dbfs": -13.8,
-   "attack_ms": 685.2,
-   "onset_ms": 154.58,
+   "peak_dbfs": -13.3,
+   "attack_ms": 1927.2,
+   "onset_ms": 154.69,
    "hard_end": true,
    "duck_db": 10,
-   "note": "a very low dark drone (original: G1 root, fifth, minor tenth, octave, dark saws under a breathing low-pass) from frame 1 at -30 dBFS RMS; dips 6 dB under B03's lines; a little up under B06's action (-23.5); stops dead on the light (dawn, 8 ms); ducked 10 dB under the voices, then held 15-20 dB under every line"
+   "note": "a very low dark drone (original: G1 root, fifth, minor tenth, octave, dark saws under a breathing low-pass) from frame 1 at -29.5 dBFS RMS; under Brody's 'Milo?' its sub is thinned out (below 110 Hz, 4th order: 'no sub-bass under Brody's line') and it dips 5 dB, back over 1 s; dips 6 dB under B03's lines; a little up under B06's action (-23.0); stops dead on the light (dawn, 8 ms); ducked 10 dB under the voices, then held 15-20 dB under every line"
   },
   {
    "id": "door creak",
@@ -90,8 +92,8 @@
    "onset_ms": 0.08,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "a soft creak of plaster as three long fingers curl round the casing (f18-f27, 0.30 s): the fingertips' slow stick-slip on the paint and plaster grains; right of centre, where the casing is",
-   "audible_db": 29.7,
+   "note": "a soft creak of plaster as three long fingers curl round the casing (f18-f27, 0.30 s): the fingertips' slow stick-slip on the paint and plaster grains; right of centre, where the casing is; over before 'Milo?'",
+   "audible_db": 29.5,
    "audible_band_hz": 1000,
    "audible_at_s": 0.0
   },
@@ -220,12 +222,12 @@
    "end": 20.0333,
    "event": null,
    "anchor": "event door-hold (the hold after 'door.') -> event dawn (stops dead, 8 ms)",
-   "peak_dbfs": -9.7,
+   "peak_dbfs": -8.7,
    "attack_ms": 4083.7,
-   "onset_ms": 51.65,
+   "onset_ms": 769.67,
    "hard_end": true,
    "duck_db": 10,
-   "note": "a low pulse (Part 1's soft pulse: a muted low A) starting under the hold after 'door.', one beat every 0.75 s through B05 (-31 dBFS RMS), faster in B06 (0.5 -> 0.43 s, -22); stops dead on the light with the drone (dawn, 8 ms)",
+   "note": "a low pulse (Part 1's soft pulse: a muted low A) starting under the hold after 'door.', one beat every 0.75 s through B05 (-31 dBFS RMS), faster in B06 (0.5 -> 0.43 s, -20.5); stops dead on the light with the drone (dawn, 8 ms: music hard cut 1)",
    "audible_db": 27.3,
    "audible_band_hz": 400,
    "audible_at_s": 0.855
@@ -265,15 +267,38 @@
    "end": 19.4863,
    "event": "sprint",
    "anchor": "event sprint",
-   "peak_dbfs": -16.5,
+   "peak_dbfs": -14.5,
    "attack_ms": 0.3,
    "onset_ms": 0.17,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "fast footsteps from the first frame: Milo scrambling up off the hall floor (hands slapping the boards, a sock scuff), then socked feet on the boards on every S07 foot contact (lf4-lf46), running on off screen through S05b (-9 dB), the last running step at the window (S06b F499) and a half step back after the tugs (F538, F544)",
-   "audible_db": 35.2,
-   "audible_band_hz": 800,
-   "audible_at_s": 0.03
+   "hits_s": [
+    13.5333,
+    13.6666,
+    13.9,
+    14.0666,
+    14.2333,
+    14.4,
+    14.5666,
+    14.7333,
+    14.9,
+    15.0666,
+    15.2333,
+    15.4,
+    15.5666,
+    15.7333,
+    15.9,
+    16.0666,
+    16.2333,
+    16.4,
+    16.6333,
+    17.9333,
+    18.1333
+   ],
+   "audible_db": 36.9,
+   "audible_band_hz": 4000,
+   "audible_at_s": 0.035
   },
   {
    "id": "creep-closer",
@@ -282,13 +307,13 @@
    "end": 16.3633,
    "event": "creep-closer",
    "anchor": "event creep-closer",
-   "peak_dbfs": -23.0,
+   "peak_dbfs": -21.0,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "a finger-joint creak as the fingers creep closer (S05b), and two more on through the shot; in the dark",
-   "audible_db": 36.9,
+   "audible_db": 38.6,
    "audible_band_hz": 3150,
    "audible_at_s": 0.0
   },
@@ -299,13 +324,13 @@
    "end": 17.0667,
    "event": "cord-yank",
    "anchor": "event cord-yank",
-   "peak_dbfs": -16.5,
+   "peak_dbfs": -15.0,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the cord's ratchet: the lock's plastic teeth ticking as Milo hauls the cord (0.30 s, quickening), the cord hissing through the head rail; it runs into the jam",
-   "audible_db": 44.2,
+   "audible_db": 45.7,
    "audible_band_hz": 2500,
    "audible_at_s": 0.27
   },
@@ -316,13 +341,13 @@
    "end": 17.5954,
    "event": "cord-jam",
    "anchor": "event cord-jam",
-   "peak_dbfs": -10.5,
+   "peak_dbfs": -9.5,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the ratchet jamming: the cord lock catching hard (a hard plastic clack), the far end of the blind dropping to its tilt in two frames and the slats rattling out",
-   "audible_db": 47.9,
+   "audible_db": 49.0,
    "audible_band_hz": 1600,
    "audible_at_s": 0.0
   },
@@ -333,13 +358,13 @@
    "end": 17.7201,
    "event": null,
    "anchor": "S06b f22 (F521: a useless tug on the jammed cord)",
-   "peak_dbfs": -16.3,
+   "peak_dbfs": -14.8,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the jammed lock clicking against its catch, the crooked slats rattling",
-   "audible_db": 35.7,
+   "audible_db": 36.8,
    "audible_band_hz": 1600,
    "audible_at_s": 0.13
   },
@@ -350,13 +375,13 @@
    "end": 17.9836,
    "event": null,
    "anchor": "S06b f31 (F530: a useless tug on the jammed cord)",
-   "peak_dbfs": -17.0,
+   "peak_dbfs": -15.5,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the jammed lock clicking against its catch, the crooked slats rattling",
-   "audible_db": 42.3,
+   "audible_db": 43.6,
    "audible_band_hz": 2000,
    "audible_at_s": 0.05
   },
@@ -367,13 +392,13 @@
    "end": 19.1536,
    "event": "rip",
    "anchor": "event rip",
-   "peak_dbfs": -9.5,
+   "peak_dbfs": -8.0,
    "attack_ms": 2.3,
    "onset_ms": 1.46,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "a big plastic RRRIP: the blind tearing off its brackets (0.42 s, the rip to his letting go): a rolled 'rrr' of brittle plastic giving ~28 times a second, slats grinding, screws popping out of the plaster, parting with a crack",
-   "audible_db": 53.1,
+   "note": "a big plastic RRRIP (the red 'RRRIP.' caption is on it): the blind tearing off its brackets (0.42 s, the rip to his letting go): a rolled 'rrr' of brittle plastic giving ~28 times a second, slats grinding, screws popping out of the plaster, parting with a crack",
+   "audible_db": 53.4,
    "audible_band_hz": 1000,
    "audible_at_s": 0.385
   },
@@ -384,13 +409,13 @@
    "end": 19.7367,
    "event": "blind-down",
    "anchor": "event blind-down",
-   "peak_dbfs": -8.5,
+   "peak_dbfs": -7.5,
    "attack_ms": 0.1,
    "onset_ms": 0.06,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the clatter as the blind comes down: the bottom rail and a crash of slats on the boards (contact F574), the bounce, the slats settling (by F580)",
-   "audible_db": 52.9,
+   "audible_db": 53.8,
    "audible_band_hz": 2000,
    "audible_at_s": 0.01
   },
@@ -401,13 +426,13 @@
    "end": 20.15,
    "event": null,
    "anchor": "S06c f34/f39/f44 (F584-594: three steps forward to the bare window)",
-   "peak_dbfs": -21.5,
+   "peak_dbfs": -20.0,
    "attack_ms": 0.2,
    "onset_ms": 0.08,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "three socked steps forward to the bare window before the light lands",
-   "audible_db": 21.3,
+   "audible_db": 22.5,
    "audible_band_hz": 3150,
    "audible_at_s": 0.335
   },
@@ -424,23 +449,23 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "a warm whoosh as the light lands (0.40 s: an air flick on the frame, a warm swell sinking 1.4 kHz -> 350 Hz with a soft A/E glow under it), easing away by the reveal; the drone and the pulse stop dead on this frame",
-   "audible_db": 53.3,
-   "audible_band_hz": 800,
-   "audible_at_s": 0.135
+   "audible_db": 55.2,
+   "audible_band_hz": 160,
+   "audible_at_s": 0.0
   },
   {
    "id": "morning room tone, far street",
    "stem": "fx",
    "t": 20.4333,
-   "end": 59.447,
+   "end": 67.117,
    "event": null,
    "anchor": "event reveal (0.6 s fade-in after the sub hit) -> event drift (stops dead, 8 ms)",
-   "peak_dbfs": -37.6,
-   "attack_ms": 262.9,
-   "onset_ms": 109.79,
+   "peak_dbfs": -38.0,
+   "attack_ms": 311.5,
+   "onset_ms": 133.81,
    "hard_end": true,
    "duck_db": 1.5,
-   "note": "B07: morning room tone, a far street outside the bare window (a distant rumble swelling as far cars pass, a faint tyre hiss); 4 dB down at dusk (B15, a 1 s fade), 6 dB down in the dark (B16); B11's 'room tone only under the lines'; cut dead (8 ms) at the end of 'doors': every sound stops, total digital silence to the scare peak"
+   "note": "B07: morning room tone, a far street outside the bare window (a distant rumble swelling as far cars pass, a faint tyre hiss); B11's 'room tone only under the lines'; B14's daylight room tone under S10; under S05 (cut-when) the street thins to -7 dB over 1 s ('a thin evening room tone'), -10 dB in B15's dusk, -16 dB in the dark (B16), the air -4 dB; cut dead (8 ms) at the end of 'doors': every sound stops, total digital silence to the scare peak"
   },
   {
    "id": "reveal",
@@ -454,24 +479,24 @@
    "onset_ms": 1.81,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "a deep sub hit on the cut to the monster in the dawn light (a sub falling 58 -> 29 Hz ringing ~1.2 s, a soft low drum, a clean 182-276 Hz body for phone speakers); kept below the B17 CLACK (big_hits); then the morning room tone",
-   "audible_db": 48.4,
-   "audible_band_hz": 400,
-   "audible_at_s": 0.115
+   "note": "a deep sub hit on the cut to the monster in the dawn light (a sub falling 58 -> 29 Hz ringing ~1.2 s, a soft low drum, a clean 182-276 Hz body for phone speakers); kept below the B17 CLACK (big_hits, sound_listen); then the morning room tone",
+   "audible_db": 51.5,
+   "audible_band_hz": 63,
+   "audible_at_s": 0.0
   },
   {
    "id": "low tone",
    "stem": "music",
    "t": 20.4333,
-   "end": 43.3833,
+   "end": 44.88,
    "event": null,
-   "anchor": "event reveal (0.8 s fade-in) -> B14's cut (1 s crossfade out)",
-   "peak_dbfs": -24.2,
-   "attack_ms": 439.1,
-   "onset_ms": 155.81,
+   "anchor": "event reveal (0.8 s fade-in) -> B14's start (1 s crossfade out)",
+   "peak_dbfs": -24.4,
+   "attack_ms": 406.2,
+   "onset_ms": 143.62,
    "hard_end": false,
    "duck_db": 10,
-   "note": "one low sustained tone (A1 with its octave, a faint twelfth, breathing slowly) under the reveal: fades in over 0.8 s after the sub hit, -32 dBFS RMS; dips 8 dB under B08's bwomp and B10's squeak (the gags); thins 19 dB in B11 (almost nothing); back for B12-B13; a 1 s equal-power crossfade into the day tone on B14's cut; ducked 10 dB under the voices, then held 15-20 dB under every line"
+   "note": "one low sustained tone (A1 with its octave, a faint twelfth, breathing slowly) under the reveal: fades in over 0.8 s after the sub hit, -32 dBFS RMS; dips 8 dB under B08's bwomp and B10's squeak (the gags); thins 19 dB in B11 (almost nothing); back for B12-B13; a 1 s equal-power crossfade into the day tone at B14's start; ducked 10 dB under the voices, then held 15-20 dB under every line"
   },
   {
    "id": "B07 s1 NARRATOR",
@@ -528,9 +553,9 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "a small comic 'bwomp' just after 'small' (Part 1's bwomp file); the low tone dips under it",
-   "audible_db": 54.5,
+   "audible_db": 58.8,
    "audible_band_hz": 500,
-   "audible_at_s": 0.055
+   "audible_at_s": 0.095
   },
   {
    "id": "rule3-strip",
@@ -545,9 +570,9 @@
    "hard_end": false,
    "duck_db": 4,
    "note": "a paper rustle as the RULE 3 strip lands (Part 2's strip slide, 0.24 s)",
-   "audible_db": 37.8,
-   "audible_band_hz": 2500,
-   "audible_at_s": 0.075
+   "audible_db": 37.1,
+   "audible_band_hz": 1600,
+   "audible_at_s": 0.02
   },
   {
    "id": "B09 s1 NARRATOR",
@@ -576,9 +601,9 @@
    "hard_end": false,
    "duck_db": 12,
    "note": "a chair scrape: Brody hauling the kitchen chair into place (S11 f0-f8, 0.27 s, stopping dead); frame left with him; it starts clear before 'That's' and ducks 12 dB under it (fast duck)",
-   "audible_db": 42.7,
-   "audible_band_hz": 500,
-   "audible_at_s": 0.01
+   "audible_db": 46.1,
+   "audible_band_hz": 400,
+   "audible_at_s": 0.0
   },
   {
    "id": "B10 s1 BRODY",
@@ -620,8 +645,8 @@
    "onset_ms": 0.17,
    "hard_end": false,
    "duck_db": 10,
-   "note": "a small squeak as he steps up onto the chair on 'face' (the seat's joint loading, ~2.3 kHz, a light knock), low-passed at 3.5 kHz so the /f/ of 'face' keeps its frication; the first 20 ms clear, then 10 dB under the word (fast duck); the last comedy sound",
-   "audible_db": 10.9,
+   "note": "a small squeak as he steps up onto the chair on 'face' (the seat's joint loading, ~2.3 kHz, a light knock), low-passed at 3.5 kHz so the /f/ of 'face' keeps its frication; the first 20 ms clear, then 10 dB under the word (fast duck); the last comedy sound (none after B10)",
+   "audible_db": 10.8,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
@@ -632,15 +657,15 @@
    "end": 36.2135,
    "event": null,
    "anchor": "B11: the same tone in its thinned stretch (1 s crossfades in and out)",
-   "peak_dbfs": -39.7,
+   "peak_dbfs": -40.0,
    "attack_ms": 71.6,
-   "onset_ms": 17.71,
+   "onset_ms": 17.79,
    "hard_end": false,
    "duck_db": 0.0,
    "note": "B11: 'the tone thins almost to nothing': the low tone's faint stretch, not ducked and not let up (a faint bed: edit/sound_check_config.json faint_beds)",
-   "audible_db": 34.5,
+   "audible_db": 29.1,
    "audible_band_hz": 63,
-   "audible_at_s": 0.91
+   "audible_at_s": 0.94
   },
   {
    "id": "B11 s1 NARRATOR",
@@ -683,9 +708,9 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "a dry brass tick on the blink ('blinks.'; Part 1's file)",
-   "audible_db": 49.9,
+   "audible_db": 49.4,
    "audible_band_hz": 3150,
-   "audible_at_s": 0.01
+   "audible_at_s": 0.015
   },
   {
    "id": "fall",
@@ -700,9 +725,9 @@
    "hard_end": false,
    "duck_db": 8,
    "note": "a chair clatter on the cut: the kitchen chair going over off the left of frame (a leg, the back slamming down, two smaller knocks), no sub (it runs into 'It looked back'); its tail ducks 8 dB under the line",
-   "audible_db": 57.1,
+   "audible_db": 50.6,
    "audible_band_hz": 500,
-   "audible_at_s": 0.025
+   "audible_at_s": 0.005
   },
   {
    "id": "B12 s1 NARRATOR",
@@ -730,9 +755,9 @@
    "onset_ms": 0.31,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "B12's body thud: Brody landing on his back on the boards (the floor's low modes, cloth, his head); no sub (it lands inside 'looked'). Placed on the measured contact, f1085 = 36.1667 s, not on the timeline's 'land' (36.2667 s, f1088: the landing before the fix phase). Measurement: render/clips/S13.mp4: beanie centroid y (px) f8 627, f9 799, f10 923, f11 1007, f12 1000, f13 943; fastest fall f8->f9 (172 px/frame); stopped at f12 (-8 px/frame)",
-   "audible_db": 27.7,
-   "audible_band_hz": 1600,
+   "note": "B12's body thud: Brody landing on his back on the boards (the floor's low modes, cloth, his head); no sub (it lands inside 'looked'). Placed on the measured contact, f1085 = 36.1667 s, not on the timeline's 'land' (36.2667 s, f1088). Measurement: render/clips/S13.mp4: beanie centroid y (px) f8 627, f9 799, f10 923, f11 1007, f12 1000, f13 943; fastest fall f8->f9 (172 px/frame); stopped at f12 (-8 px/frame)",
+   "audible_db": 22.8,
+   "audible_band_hz": 1000,
    "audible_at_s": 0.0
   },
   {
@@ -742,15 +767,15 @@
    "end": 36.8,
    "event": "stamp",
    "anchor": "event stamp",
-   "peak_dbfs": -11.0,
+   "peak_dbfs": -13.0,
    "attack_ms": 0.4,
    "onset_ms": 0.21,
    "hard_end": false,
    "duck_db": 6,
-   "note": "the stamp's dry thud on 'back' (Part 1's stamp desk and paper, no sub: a hit on a spoken word); its tail ducks 6 dB",
-   "audible_db": 18.7,
-   "audible_band_hz": 160,
-   "audible_at_s": 0.03
+   "note": "the 'RULE 3: BROKEN' stamp's dry thud on 'back' (Part 1's stamp desk and paper, no sub: a hit on a spoken word), 2 dB under Part 2's -11 so its sum with 'back' leans less on the master limiter; its tail ducks 6 dB",
+   "audible_db": 14.5,
+   "audible_band_hz": 100,
+   "audible_at_s": 0.0
   },
   {
    "id": "B12 s2 NARRATOR",
@@ -781,12 +806,26 @@
    "note": "NARRATOR: 'Silence won't hide him.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
   },
   {
-   "id": "B13 s2 NARRATOR",
+   "id": "B13 s2 BRODY",
    "stem": "voice",
-   "t": 40.54,
-   "end": 41.8734,
+   "t": 40.74,
+   "end": 41.6482,
    "event": null,
-   "anchor": "manifest t0 40.54 (sample 1945920, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 40.74 (sample 1955520, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 26.3,
+   "onset_ms": 24.67,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "BRODY: 'Then I'll just leave.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
+  },
+  {
+   "id": "B13 s3 NARRATOR",
+   "stem": "voice",
+   "t": 42.05,
+   "end": 43.3834,
+   "event": null,
+   "anchor": "manifest t0 42.05 (sample 2018400, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 24.6,
    "onset_ms": 20.65,
@@ -797,8 +836,8 @@
   {
    "id": "blink-lens",
    "stem": "fx",
-   "t": 41.34,
-   "end": 41.94,
+   "t": 42.85,
+   "end": 43.45,
    "event": "blink-lens",
    "anchor": "event blink-lens",
    "peak_dbfs": -20.0,
@@ -806,52 +845,66 @@
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the same dry brass tick on the blink ('anywhere.')",
-   "audible_db": 31.1,
+   "note": "the same dry brass tick on the blink (S10b: 'It can find him anywhere.')",
+   "audible_db": 31.8,
    "audible_band_hz": 3150,
    "audible_at_s": 0.0
   },
   {
-   "id": "timelapse",
-   "stem": "fx",
-   "t": 42.3333,
-   "end": 45.0,
-   "event": "timelapse",
-   "anchor": "event timelapse",
-   "peak_dbfs": -24.5,
-   "attack_ms": 1.3,
-   "onset_ms": 0.5,
-   "hard_end": true,
-   "duck_db": 6,
-   "note": "a fast-forward whirr under the time-lapse (2.67 s: a small motor whine climbing 520 Hz -> 1.25 kHz with flutter, air over it, high-passed at 450 Hz), ducked 6 dB under the lines; it stops dead (8 ms) on 'sunset' (jolt)",
-   "audible_db": 53.1,
-   "audible_band_hz": 800,
-   "audible_at_s": 0.375
-  },
-  {
    "id": "day tone",
    "stem": "music",
-   "t": 42.3333,
-   "end": 55.7667,
+   "t": 43.83,
+   "end": 49.27,
    "event": null,
-   "anchor": "B14's cut (1 s crossfade in) -> event black (stops dead, 8 ms)",
-   "peak_dbfs": -17.2,
-   "attack_ms": 4408.9,
-   "onset_ms": 210.4,
-   "hard_end": true,
+   "anchor": "B14's start (43.83 s, 1 s crossfade in) -> event jolt + 0.3 s (the sour), 1 s crossfade out into the cold tone",
+   "peak_dbfs": -26.9,
+   "attack_ms": 647.5,
+   "onset_ms": 92.04,
+   "hard_end": false,
    "duck_db": 10,
-   "note": "a thin warm day tone (A3, C#4, E4: soft sines, slow vibrato, high-passed) under the time-lapse, -33 dBFS RMS; it sours on 'sunset' (jolt: the C# sags to C, the E to Eb, the sides drift 7 cents apart and beat); on under B15 (-26); cut dead on the black (8 ms)",
-   "audible_db": 43.5,
+   "note": "a thin warm day tone (A3, C#4, E4: soft sines, slow vibrato, high-passed) from B14's start ('All day, the light holds it.'), -33 dBFS RMS, under the time-lapse; it sours on 'sunset' (jolt: the C# sags to C, the E to Eb, the sides drift 7 cents apart and beat) and crossfades into the cold tone over the next second; ducked 10 dB under the voices, then held 15-20 dB under every line",
+   "audible_db": 41.8,
    "audible_band_hz": 400,
-   "audible_at_s": 1.735
+   "audible_at_s": 1.98
   },
   {
    "id": "B14 s1 NARRATOR",
    "stem": "voice",
-   "t": 42.92,
-   "end": 43.7643,
+   "t": 44.03,
+   "end": 45.44,
    "event": null,
-   "anchor": "manifest t0 42.92 (sample 2060160, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 44.03 (sample 2113440, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 20.8,
+   "onset_ms": 19.73,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'All day, the light holds it.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+  },
+  {
+   "id": "cut-up",
+   "stem": "fx",
+   "t": 45.8333,
+   "end": 47.92,
+   "event": "cut-up",
+   "anchor": "event cut-up",
+   "peak_dbfs": -24.8,
+   "attack_ms": 1.2,
+   "onset_ms": 0.79,
+   "hard_end": true,
+   "duck_db": 6,
+   "note": "a fast-forward whirr under the time-lapse from the cut on 'Up' (2.09 s: a small motor whine climbing 520 Hz -> 1.25 kHz with flutter, air over it, high-passed at 450 Hz), ducked 6 dB under the lines; it stops dead (8 ms) on 'sunset' (jolt)",
+   "audible_db": 41.4,
+   "audible_band_hz": 1000,
+   "audible_at_s": 1.075
+  },
+  {
+   "id": "B14 s2 NARRATOR",
+   "stem": "voice",
+   "t": 45.84,
+   "end": 46.6843,
+   "event": null,
+   "anchor": "manifest t0 45.84 (sample 2200320, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 22.5,
    "onset_ms": 19.56,
@@ -860,12 +913,12 @@
    "note": "NARRATOR: 'Up all night.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
   },
   {
-   "id": "B14 s2 NARRATOR",
+   "id": "B14 s3 NARRATOR",
    "stem": "voice",
-   "t": 44.16,
-   "end": 45.5846,
+   "t": 47.08,
+   "end": 48.5046,
    "event": null,
-   "anchor": "manifest t0 44.16 (sample 2119680, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 47.08 (sample 2259840, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 23.3,
    "onset_ms": 21.25,
@@ -874,27 +927,86 @@
    "note": "NARRATOR: 'We sleep straight to sunset.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
   },
   {
-   "id": "low pulse (returns)",
+   "id": "cold tone",
    "stem": "music",
-   "t": 46.5667,
-   "end": 55.7667,
+   "t": 48.22,
+   "end": 63.4667,
    "event": null,
-   "anchor": "B15's cut (clock-558) -> event black (stops dead, 8 ms)",
-   "peak_dbfs": -12.1,
-   "attack_ms": 19.8,
-   "onset_ms": 12.4,
+   "anchor": "event jolt + 0.3 s (1 s crossfade in from the soured day tone) -> event black (stops dead, 8 ms)",
+   "peak_dbfs": -12.3,
+   "attack_ms": 7369.2,
+   "onset_ms": 484.25,
    "hard_end": true,
    "duck_db": 10,
-   "note": "the pulse returns, faster (one beat every 0.42 s, -21.0 dBFS RMS), under the set piece; cut dead on the black with the day tone (8 ms)",
-   "audible_db": 64.8,
-   "audible_band_hz": 63,
+   "note": "the room goes cold (no comedy): a low cold bed (A1, its octave, a minor third and a flat sixth, dark saws under a closing low-pass, a faint cold air near 5 kHz) under 'Bro. The sun's going down.' and 'When the light goes, it moves.' (-31 dBFS RMS), up through B15 (-24 -> -22 by the black), ducked under every line; cut dead on the black (8 ms: music hard cut 2)",
+   "audible_db": 65.1,
+   "audible_band_hz": 160,
    "audible_at_s": 0.85
+  },
+  {
+   "id": "B14 s4 BRODY",
+   "stem": "voice",
+   "t": 49.2,
+   "end": 49.6651,
+   "event": null,
+   "anchor": "manifest t0 49.2 (sample 2361600, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 27.2,
+   "onset_ms": 20.88,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "BRODY: 'Bro.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
+  },
+  {
+   "id": "B14 s5 BRODY",
+   "stem": "voice",
+   "t": 50.07,
+   "end": 51.0838,
+   "event": null,
+   "anchor": "manifest t0 50.07 (sample 2403360, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 26.2,
+   "onset_ms": 24.71,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "BRODY: 'The sun's going down.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
+  },
+  {
+   "id": "B14 s6 NARRATOR",
+   "stem": "voice",
+   "t": 51.48,
+   "end": 52.8994,
+   "event": null,
+   "anchor": "manifest t0 51.48 (sample 2471040, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 25.8,
+   "onset_ms": 25.65,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'When the light goes, it moves.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+  },
+  {
+   "id": "low pulse (returns)",
+   "stem": "music",
+   "t": 51.5,
+   "end": 63.4667,
+   "event": null,
+   "anchor": "event cut-when (S05 at sunset: fades in over its first beats) -> event black (stops dead, 8 ms)",
+   "peak_dbfs": -9.2,
+   "attack_ms": 2282.2,
+   "onset_ms": 2262.94,
+   "hard_end": true,
+   "duck_db": 10,
+   "note": "the pulse comes back: it starts under S05 ('a low pulse starts under S05': one beat every 0.75 s, fading in over 1.6 s to -31 dBFS RMS), returns faster in B15 (0.5 -> 0.38 s, -22 -> -19.0), ducked under every line; cut dead on the black with the cold tone (8 ms)",
+   "audible_db": 21.9,
+   "audible_band_hz": 400,
+   "audible_at_s": 1.585
   },
   {
    "id": "switch-slap",
    "stem": "fx",
-   "t": 46.6333,
-   "end": 46.7533,
+   "t": 53.4667,
+   "end": 53.5867,
    "event": "switch-slap",
    "anchor": "event switch-slap",
    "peak_dbfs": -13.0,
@@ -902,84 +1014,112 @@
    "onset_ms": 0.1,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the slap of Milo's palm flat on the switch plate (skin on plastic, the plate, the wall)",
-   "audible_db": 39.8,
-   "audible_band_hz": 6300,
+   "note": "the slap of Milo's palm flat on the switch plate (S15 f2: skin on plastic, the plate, the wall)",
+   "audible_db": 39.4,
+   "audible_band_hz": 4000,
    "audible_at_s": 0.0
   },
   {
    "id": "switch-click",
    "stem": "fx",
-   "t": 47.1667,
-   "end": 48.2263,
+   "t": 54.0,
+   "end": 55.0595,
    "event": "switch-click",
    "anchor": "event switch-click",
    "peak_dbfs": -12.0,
    "attack_ms": 0.1,
    "onset_ms": 0.06,
    "hard_end": false,
-   "duck_db": 0.0,
-   "note": "a dead switch click (Part 2's wall switch): the toggle snapping down, and nothing: no hum comes back",
-   "audible_db": 44.7,
+   "duck_db": 6,
+   "note": "a dead switch click (Part 2's wall switch; S15 f18, 0.12 s before 'Still'): the toggle snapping up, and nothing: no hum comes back; its room tail ducks 6 dB under 'Still'",
+   "audible_db": 49.5,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
   {
+   "id": "B15 s1 NARRATOR",
+   "stem": "voice",
+   "t": 54.1,
+   "end": 55.1186,
+   "event": null,
+   "anchor": "manifest t0 54.1 (sample 2596800, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 45.9,
+   "onset_ms": 25.62,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'Still no power.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+  },
+  {
    "id": "flashlight-click",
    "stem": "fx",
-   "t": 48.4667,
-   "end": 49.5229,
+   "t": 55.3667,
+   "end": 56.4229,
    "event": "flashlight-click",
    "anchor": "event flashlight-click",
    "peak_dbfs": -11.0,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
-   "duck_db": 0.0,
-   "note": "a dead flashlight click (Part 1's flashlight file: the same old flashlight); no beam",
-   "audible_db": 51.5,
+   "duck_db": 6,
+   "note": "a dead flashlight click (Part 1's flashlight file: the same old flashlight; S16a f2, 0.25 s after 'power.', 0.28 s before 'The'); no beam",
+   "audible_db": 50.8,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
   {
+   "id": "B15 s2 NARRATOR",
+   "stem": "voice",
+   "t": 55.62,
+   "end": 57.3082,
+   "event": null,
+   "anchor": "manifest t0 55.62 (sample 2669760, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 28.8,
+   "onset_ms": 27.42,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'The flashlight has no batteries.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+  },
+  {
    "id": "shake-empty",
    "stem": "fx",
-   "t": 48.8333,
-   "end": 49.5304,
+   "t": 55.6667,
+   "end": 56.2212,
    "event": "shake-empty",
    "anchor": "event shake-empty",
-   "peak_dbfs": -14.0,
+   "peak_dbfs": -25.0,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the empty rattle: the battery door flopping open (S16a f23) and the empty barrel rattling as he shakes it (5 Hz, dying)",
-   "audible_db": 47.8,
-   "audible_band_hz": 1600,
-   "audible_at_s": 0.0
+   "note": "the empty rattle, kept LOW under 'The flashlight has' (the plan puts the line over the shake): the battery door flopping open on the event (S16a L11) and the bare spring knocking in the empty barrel at each turn of the 5 Hz shake (L13.5-L28.5, dying with the shake's envelope); peak -25 dBFS, short plastic ticks between the syllables",
+   "audible_db": 24.5,
+   "audible_band_hz": 800,
+   "audible_at_s": 0.32
   },
   {
    "id": "remote-crack",
    "stem": "fx",
-   "t": 50.0667,
-   "end": 50.4667,
+   "t": 57.5667,
+   "end": 57.9667,
    "event": "remote-crack",
    "anchor": "event remote-crack",
-   "peak_dbfs": -8.0,
+   "peak_dbfs": -7.0,
    "attack_ms": 0.2,
    "onset_ms": 0.12,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the remote's back snapping off under Milo's fist: the thump into the table, the cover cracking off its catch, flipping",
-   "audible_db": 55.0,
+   "note": "the remote's back snapping off under Milo's fist (S17 L3): the thump into the table, the cover cracking off its catch, flipping; clear of the words ('batteries.' ended 0.26 s before)",
+   "audible_db": 60.7,
    "audible_band_hz": 1600,
    "audible_at_s": 0.0
   },
   {
    "id": "batteries-pop",
    "stem": "fx",
-   "t": 50.2,
-   "end": 50.7533,
+   "t": 57.6667,
+   "end": 58.1734,
    "event": "batteries-pop",
    "anchor": "event batteries-pop",
    "peak_dbfs": -16.0,
@@ -987,16 +1127,16 @@
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "batteries pinging on the table: the springs flinging both cells out (on the event), one landing on the right-hand dead phone's corner (f25), hopping twice and skidding (f27, f29)",
-   "audible_db": 54.5,
+   "note": "batteries popping on the table: the springs flinging both cells out (S17 L6, b1's apex), b0 landing on the right-hand dead phone's corner (L12.7), hopping twice and lying still (L20)",
+   "audible_db": 46.9,
    "audible_band_hz": 4000,
    "audible_at_s": 0.0
   },
   {
    "id": "battery-roll",
    "stem": "fx",
-   "t": 50.2667,
-   "end": 51.3434,
+   "t": 57.7667,
+   "end": 59.0434,
    "event": "battery-roll",
    "anchor": "event battery-roll",
    "peak_dbfs": -18.0,
@@ -1004,33 +1144,61 @@
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the battery rolling: one cell landing on the left-hand dead phone (f18) and rolling along its glass, dropping off the table to the floor ON f33 and rolling on over the boards, slowing, under the couch (gone by ~f50)",
-   "audible_db": 48.9,
+   "note": "the battery rolling: b1 landing on the left-hand dead phone (L8.85-L9) and rolling along its glass, off its end (L18.1), dropping to the floor ON L24 and rolling on over the boards, slowing, under the couch's lip (L35, gone by L47)",
+   "audible_db": 49.2,
    "audible_band_hz": 3150,
-   "audible_at_s": 0.505
+   "audible_at_s": 0.5
   },
   {
    "id": "dive",
    "stem": "fx",
-   "t": 51.4667,
-   "end": 52.98,
+   "t": 59.1,
+   "end": 60.0467,
    "event": "dive",
    "anchor": "event dive",
-   "peak_dbfs": -7.0,
-   "attack_ms": 0.6,
-   "onset_ms": 0.17,
+   "peak_dbfs": -8.0,
+   "attack_ms": 0.5,
+   "onset_ms": 0.19,
+   "hard_end": false,
+   "duck_db": 10,
+   "note": "Brody's slide-sandal slap on the take-off (S18 L1), the dive thump on the floor contact (L5.4, 0.147 s in, 70 ms before 'I'): chest and chin on the boards, a small sub; his legs slapping down, a short slide in under the couch; from 35 ms after the thump the tail ducks 10 dB under 'I got it!' (fast duck)",
+   "audible_db": 44.5,
+   "audible_band_hz": 1600,
+   "audible_at_s": 0.145
+  },
+  {
+   "id": "B15 s3 BRODY",
+   "stem": "voice",
+   "t": 59.3,
+   "end": 59.9366,
+   "event": null,
+   "anchor": "manifest t0 59.3 (sample 2846400, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 20.4,
+   "onset_ms": 19.71,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "Brody's slide-sandal slap on the take-off (S18 f3), two hard strides (f8, f13), the dive thump where he lands (f24.4, the animator's contact: chest and chin on the boards, a small sub), his legs slapping down, the slide under the couch",
-   "audible_db": 49.3,
-   "audible_band_hz": 2000,
-   "audible_at_s": 0.745
+   "note": "BRODY: 'I got it!' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
+  },
+  {
+   "id": "B15 s4 BRODY",
+   "stem": "voice",
+   "t": 60.49,
+   "end": 60.9732,
+   "event": null,
+   "anchor": "manifest t0 60.49 (sample 2903520, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 16.7,
+   "onset_ms": 16.21,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "BRODY: 'Catch!' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
   },
   {
    "id": "catch",
    "stem": "fx",
-   "t": 53.7667,
-   "end": 53.8467,
+   "t": 61.1667,
+   "end": 61.2467,
    "event": "catch",
    "anchor": "event catch",
    "peak_dbfs": -13.0,
@@ -1038,16 +1206,16 @@
    "onset_ms": 0.08,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the catch: the battery smacking into his open palm (S16b f6)",
-   "audible_db": 44.9,
-   "audible_band_hz": 1600,
+   "note": "the catch: the battery smacking into Milo's open palm (S16b L2), after 'Catch!'",
+   "audible_db": 38.5,
+   "audible_band_hz": 3150,
    "audible_at_s": 0.0
   },
   {
    "id": "battery-home",
    "stem": "fx",
-   "t": 54.5333,
-   "end": 54.6333,
+   "t": 61.9,
+   "end": 62.0118,
    "event": "battery-home",
    "anchor": "event battery-home",
    "peak_dbfs": -11.0,
@@ -1055,16 +1223,30 @@
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the battery clicking home: the battery door snapping shut (S16b f29)",
-   "audible_db": 51.2,
+   "note": "the battery clicking home (S16b L24): the cell seating hard against the contact, the spring's ring, the hanging door rattling (it is not shut before the cut)",
+   "audible_db": 53.7,
    "audible_band_hz": 1600,
-   "audible_at_s": 0.005
+   "audible_at_s": 0.01
+  },
+  {
+   "id": "B15 s5 NARRATOR",
+   "stem": "voice",
+   "t": 62.55,
+   "end": 63.2318,
+   "event": null,
+   "anchor": "manifest t0 62.55 (sample 3002400, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 20.9,
+   "onset_ms": 19.62,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'Too late.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
   },
   {
    "id": "black",
    "stem": "fx",
-   "t": 55.7667,
-   "end": 56.6167,
+   "t": 63.4667,
+   "end": 64.3167,
    "event": "black",
    "anchor": "event black",
    "peak_dbfs": -10.0,
@@ -1072,16 +1254,16 @@
    "onset_ms": 0.08,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "in the one second of black: one long door creak from the right of frame (Brody's side: his bedroom door, as it switches doors; a slow groaning hinge, 0.85 s) and a small crack of wood at 0.62 s; dry, over before the beam's click",
-   "audible_db": 65.5,
+   "note": "in the one second of black (the red 'CREEEAK.' caption, frame right): one long door creak from the right of frame (Brody's side: his bedroom door, as it switches doors; a slow groaning hinge, 0.85 s) and a small crack of wood at 0.62 s; dry, over before the beam's click; the music cuts dead on this frame",
+   "audible_db": 60.8,
    "audible_band_hz": 500,
-   "audible_at_s": 0.365
+   "audible_at_s": 0.415
   },
   {
    "id": "click-beam",
    "stem": "fx",
-   "t": 56.7667,
-   "end": 57.8229,
+   "t": 64.4667,
+   "end": 65.5229,
    "event": "click-beam",
    "anchor": "event click-beam",
    "peak_dbfs": -12.0,
@@ -1089,18 +1271,18 @@
    "onset_ms": 0.04,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "the flashlight click on frame 1 (Part 1's file): the beam comes on",
-   "audible_db": 49.1,
+   "note": "the flashlight click on B16's frame 1 (Part 1's file): the beam comes on",
+   "audible_db": 51.7,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
   {
    "id": "B16 s1 NARRATOR",
    "stem": "voice",
-   "t": 57.38,
-   "end": 59.4471,
+   "t": 65.05,
+   "end": 67.1171,
    "event": null,
-   "anchor": "manifest t0 57.38 (sample 2754240, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 65.05 (sample 3122400, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 24.5,
    "onset_ms": 22.33,
@@ -1111,16 +1293,16 @@
   {
    "id": "scare-peak",
    "stem": "fx",
-   "t": 60.6,
-   "end": 62.1,
+   "t": 68.2667,
+   "end": 69.7667,
    "event": "scare-peak",
    "anchor": "event scare-peak",
    "peak_dbfs": -2.0,
    "attack_ms": 0.1,
    "onset_ms": 0.04,
    "hard_end": false,
-   "duck_db": 6,
-   "note": "THE SCARE PEAK: a hard brass CLACK (the new peephole's brass biting into Brody's door): a very hard contact on heavy brass hardware (0.4-7.8 kHz modes ringing 0.03-0.15 s), the door slab's knock (weight 0.8), the plate rattling in its seat (0.5), the 186/231/287 Hz ring for phone speakers (0.6), saturated together (tanh 4.5), plus a sub drop 64 -> 31 Hz ringing ~1 s (0.15); dry and close, -2.0 dBFS before the master; the loudest sound in the episode (checked: big_hits, check_sound); its tail ducks 6 dB under the next line from 0.45 s; after it, silence under the lines",
+   "duck_db": 10.0,
+   "note": "THE SCARE PEAK: a hard brass CLACK (the new peephole's brass biting into Brody's door): a very hard contact on heavy brass hardware (0.4-7.8 kHz modes ringing 0.03-0.15 s), the door slab's knock (weight 0.8), the plate rattling in its seat (0.5), the 186/231/287 Hz ring for phone speakers (0.6), saturated together (tanh 4.5), plus a sub drop 64 -> 31 Hz ringing ~1 s (0.15); dry and close, -2.0 dBFS before the master, on the peak-shake frame; the loudest sound in the episode (checked: big_hits, check_sound, sound_listen); its tail ducks 10 dB under 'This time,' from 0.4 s; after it, silence under the lines",
    "audible_db": 249.8,
    "audible_band_hz": 200,
    "audible_at_s": 0.02
@@ -1128,24 +1310,24 @@
   {
    "id": "B17 s1 NARRATOR",
    "stem": "voice",
-   "t": 61.55,
-   "end": 62.7203,
+   "t": 68.77,
+   "end": 70.3868,
    "event": null,
-   "anchor": "manifest t0 61.55 (sample 2954400, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 68.77 (sample 3300960, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
-   "attack_ms": 47.4,
-   "onset_ms": 45.48,
+   "attack_ms": 32.2,
+   "onset_ms": 23.29,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "NARRATOR: 'He didn't say a word.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+   "note": "NARRATOR: 'This time, he didn't say a word.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
   },
   {
    "id": "B17 s2 NARRATOR",
    "stem": "voice",
-   "t": 63.12,
-   "end": 64.244,
+   "t": 70.79,
+   "end": 71.914,
    "event": null,
-   "anchor": "manifest t0 63.12 (sample 3029760, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 70.79 (sample 3397920, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 21.5,
    "onset_ms": 20.71,
@@ -1156,10 +1338,38 @@
   {
    "id": "B17 s3 NARRATOR",
    "stem": "voice",
-   "t": 64.64,
-   "end": 66.6031,
+   "t": 72.31,
+   "end": 73.202,
    "event": null,
-   "anchor": "manifest t0 64.64 (sample 3102720, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 72.31 (sample 3470880, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 23.9,
+   "onset_ms": 23.35,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'Light holds it.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+  },
+  {
+   "id": "B17 s4 NARRATOR",
+   "stem": "voice",
+   "t": 73.6,
+   "end": 74.5013,
+   "event": null,
+   "anchor": "manifest t0 73.6 (sample 3532800, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 64.6,
+   "onset_ms": 26.98,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "NARRATOR: 'Shadows don't.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
+  },
+  {
+   "id": "B17 s5 NARRATOR",
+   "stem": "voice",
+   "t": 74.9,
+   "end": 76.8631,
+   "event": null,
+   "anchor": "manifest t0 74.9 (sample 3595200, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 25.5,
    "onset_ms": 20.08,
@@ -1170,36 +1380,64 @@
   {
    "id": "B18 s1 MILO",
    "stem": "voice",
-   "t": 67.2,
-   "end": 67.7733,
+   "t": 77.46,
+   "end": 78.0333,
    "event": null,
-   "anchor": "manifest t0 67.2 (sample 3225600, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 77.46 (sample 3718080, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 20.4,
    "onset_ms": 20.25,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "MILO: 'Brody.' as rendered at step 2 (one voice, one speed, one level: nothing added here), the narrator's exact render, pan -0.30 (frame left, where he stands)"
+   "note": "MILO: 'Brody.' as rendered at step 2 (one voice, one speed, one level: nothing added here), the narrator's exact render, pan -0.30 (off frame left, behind the flashlight)"
   },
   {
    "id": "B18 s2 MILO",
    "stem": "voice",
-   "t": 68.17,
-   "end": 69.1833,
+   "t": 78.43,
+   "end": 79.4433,
    "event": null,
-   "anchor": "manifest t0 68.17 (sample 3272160, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 78.43 (sample 3764640, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 18.9,
    "onset_ms": 17.9,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "MILO: 'Don't turn around.' as rendered at step 2 (one voice, one speed, one level: nothing added here), the narrator's exact render, pan -0.30 (frame left, where he stands)"
+   "note": "MILO: 'Don't turn around.' as rendered at step 2 (one voice, one speed, one level: nothing added here), the narrator's exact render, pan -0.30 (off frame left, behind the flashlight)"
+  },
+  {
+   "id": "B18 s3 BRODY",
+   "stem": "voice",
+   "t": 79.84,
+   "end": 80.2567,
+   "event": null,
+   "anchor": "manifest t0 79.84 (sample 3832320, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 24.9,
+   "onset_ms": 19.44,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "BRODY: 'Why?' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
+  },
+  {
+   "id": "B18 s4 BRODY",
+   "stem": "voice",
+   "t": 80.66,
+   "end": 81.4749,
+   "event": null,
+   "anchor": "manifest t0 80.66 (sample 3871680, as in audio/voice-track.wav)",
+   "peak_dbfs": -5.0,
+   "attack_ms": 24.9,
+   "onset_ms": 23.31,
+   "hard_end": false,
+   "duck_db": 0.0,
+   "note": "BRODY: 'What's behind me?' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan -0.20 (frame left, where he stands)"
   },
   {
    "id": "freeze",
    "stem": "fx",
-   "t": 69.5667,
-   "end": 70.0667,
+   "t": 81.7667,
+   "end": 82.2667,
    "event": "freeze",
    "anchor": "event freeze",
    "peak_dbfs": -8.5,
@@ -1207,7 +1445,7 @@
    "onset_ms": 0.31,
    "hard_end": false,
    "duck_db": 8,
-   "note": "the freeze stinger (Part 2's file, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, deep boom 72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab); then the CTA over silence, no music",
+   "note": "the freeze stinger (Part 2's file, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, deep boom 72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab) on the freeze frame; then the CTA over silence, no music",
    "audible_db": 242.0,
    "audible_band_hz": 63,
    "audible_at_s": 0.01
@@ -1215,10 +1453,10 @@
   {
    "id": "B19 s1 NARRATOR",
    "stem": "voice",
-   "t": 70.08,
-   "end": 72.0095,
+   "t": 82.27,
+   "end": 84.1995,
    "event": null,
-   "anchor": "manifest t0 70.08 (sample 3363840, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 82.27 (sample 3948960, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 39.7,
    "onset_ms": 35.19,
@@ -1229,10 +1467,10 @@
   {
    "id": "B19 s2 NARRATOR",
    "stem": "voice",
-   "t": 72.41,
-   "end": 74.0821,
+   "t": 84.6,
+   "end": 86.2721,
    "event": null,
-   "anchor": "manifest t0 72.41 (sample 3475680, as in audio/voice-track.wav)",
+   "anchor": "manifest t0 84.6 (sample 4060800, as in audio/voice-track.wav)",
    "peak_dbfs": -5.0,
    "attack_ms": 26.9,
    "onset_ms": 25.98,
@@ -1241,24 +1479,26 @@
    "note": "NARRATOR: 'Before Brody turns to his door.' as rendered at step 2 (one voice, one speed, one level: nothing added here), pan +0.00 (centred)"
   }
  ],
- "episode": "Don't Open The Door, Part 3 (\"It Looks Back\"), story v2",
- "story_version": 2,
+ "episode": "Don't Open The Door, Part 3 (\"It Looks Back\"), story v3",
+ "story_version": 3,
  "built_by": "series/dont-open-the-door/ep03/src/sound.py",
- "length_s": 74.5,
- "length_samples": 3576000,
+ "what": "locally synthesized sound, not AI output",
+ "length_s": 86.7,
+ "length_samples": 4161600,
  "faint_beds": [
   "B11"
  ],
  "cue_count": {
-  "fx_and_music": 48,
+  "fx_and_music": 49,
   "on_timeline_events": 34,
   "fx": 42,
-  "music": 6,
-  "voice_clips": 30
+  "music": 7,
+  "voice_clips": 44
  },
  "hard_cuts": [
   {
    "t": 20.0333,
+   "frame": 601.0,
    "event": "dawn",
    "stem": "music",
    "stops": [
@@ -1267,36 +1507,39 @@
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -37.7,
+   "rms_10ms_before_db": -37.2,
    "rms_10ms_after_db": -200.0
   },
   {
-   "t": 45.0,
+   "t": 47.92,
+   "frame": 1437.6,
    "event": "jolt",
    "stem": "fx",
    "stops": [
-    "timelapse"
+    "cut-up"
    ],
    "fade_ms": 8.0,
    "music": false,
-   "rms_10ms_before_db": -43.0,
-   "rms_10ms_after_db": -57.5
+   "rms_10ms_before_db": -42.9,
+   "rms_10ms_after_db": -57.0
   },
   {
-   "t": 55.7667,
+   "t": 63.4667,
+   "frame": 1904.0,
    "event": "black",
    "stem": "music",
    "stops": [
-    "day tone",
+    "cold tone",
     "low pulse (returns)"
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -28.5,
+   "rms_10ms_before_db": -27.9,
    "rms_10ms_after_db": -200.0
   },
   {
-   "t": 59.447,
+   "t": 67.117,
+   "frame": 2013.51,
    "event": "drift",
    "stem": "fx",
    "stops": [
@@ -1304,11 +1547,12 @@
    ],
    "fade_ms": 8.0,
    "music": false,
-   "rms_10ms_before_db": -64.2,
+   "rms_10ms_before_db": -61.4,
    "rms_10ms_after_db": -200.0
   },
   {
-   "t": 74.5,
+   "t": 86.7,
+   "frame": 2601.0,
    "event": "end of file",
    "stem": "voice",
    "stops": [
@@ -1320,7 +1564,8 @@
    "last_sample": 0.0
   },
   {
-   "t": 74.5,
+   "t": 86.7,
+   "frame": 2601.0,
    "event": "end of file",
    "stem": "fx",
    "stops": [
@@ -1332,7 +1577,8 @@
    "last_sample": 0.0
   },
   {
-   "t": 74.5,
+   "t": 86.7,
+   "frame": 2601.0,
    "event": "end of file",
    "stem": "music",
    "stops": [
@@ -1347,6 +1593,7 @@
  "music_hard_cuts": [
   {
    "t": 20.0333,
+   "frame": 601.0,
    "event": "dawn",
    "stem": "music",
    "stops": [
@@ -1355,48 +1602,52 @@
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -37.7,
+   "rms_10ms_before_db": -37.2,
    "rms_10ms_after_db": -200.0
   },
   {
-   "t": 55.7667,
+   "t": 63.4667,
+   "frame": 1904.0,
    "event": "black",
    "stem": "music",
    "stops": [
-    "day tone",
+    "cold tone",
     "low pulse (returns)"
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -28.5,
+   "rms_10ms_before_db": -27.9,
    "rms_10ms_after_db": -200.0
   }
  ],
  "per_line": [
   {
    "line": "B01 s1 BRODY",
+   "text": "Milo?",
    "t0": 0.95,
    "t1": 1.4413,
    "voice_rms_db": -18.6,
-   "music_bed_rms_db": -31.4,
+   "music_bed_rms_db": -35.8,
    "music_rms_db": -38.1,
-   "duck_depth_db": 6.7,
+   "duck_depth_db": 2.3,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 40.0
   },
   {
    "line": "B02 s1 NARRATOR",
+   "text": "That's not me.",
    "t0": 2.04,
    "t1": 2.96,
    "voice_rms_db": -19.1,
-   "music_bed_rms_db": -29.9,
+   "music_bed_rms_db": -30.7,
    "music_rms_db": -38.6,
-   "duck_depth_db": 8.6,
+   "duck_depth_db": 7.9,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 40.0
   },
   {
    "line": "B02 s2 NARRATOR",
+   "text": "It's been using my voice.",
    "t0": 3.36,
    "t1": 4.8165,
    "voice_rms_db": -18.9,
@@ -1408,6 +1659,7 @@
   },
   {
    "line": "B03 s1 BRODY",
+   "text": "Bro.",
    "t0": 5.47,
    "t1": 5.9351,
    "voice_rms_db": -18.5,
@@ -1419,6 +1671,7 @@
   },
   {
    "line": "B03 s2 BRODY",
+   "text": "You got tall.",
    "t0": 6.34,
    "t1": 7.0397,
    "voice_rms_db": -19.0,
@@ -1430,6 +1683,7 @@
   },
   {
    "line": "B04 s1 NARRATOR",
+   "text": "It takes whoever opens its door.",
    "t0": 7.74,
    "t1": 9.4838,
    "voice_rms_db": -19.0,
@@ -1441,6 +1695,7 @@
   },
   {
    "line": "B05 s1 NARRATOR",
+   "text": "Sunrise is at six.",
    "t0": 10.48,
    "t1": 11.7931,
    "voice_rms_db": -18.9,
@@ -1452,6 +1707,7 @@
   },
   {
    "line": "B05 s2 NARRATOR",
+   "text": "The blinds are shut.",
    "t0": 12.19,
    "t1": 13.2279,
    "voice_rms_db": -18.9,
@@ -1463,184 +1719,321 @@
   },
   {
    "line": "B07 s1 NARRATOR",
+   "text": "It can't move in the light.",
    "t0": 21.33,
    "t1": 22.5658,
    "voice_rms_db": -18.9,
-   "music_bed_rms_db": -32.8,
+   "music_bed_rms_db": -37.7,
    "music_rms_db": -38.4,
-   "duck_depth_db": 5.6,
+   "duck_depth_db": 0.7,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 12.4
   },
   {
    "line": "B08 s1 BRODY",
+   "text": "Bro.",
    "t0": 23.67,
    "t1": 24.1351,
    "voice_rms_db": -18.5,
-   "music_bed_rms_db": -33.2,
+   "music_bed_rms_db": -35.1,
    "music_rms_db": -38.0,
-   "duck_depth_db": 4.8,
+   "duck_depth_db": 2.9,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 37.0
+  },
+  {
+   "line": "B08 s2 BRODY",
+   "text": "Your jacket's too small.",
+   "t0": 24.54,
+   "t1": 25.6089,
+   "voice_rms_db": -19.2,
+   "music_bed_rms_db": -32.0,
+   "music_rms_db": -38.7,
+   "duck_depth_db": 6.7,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 36.6
+  },
+  {
+   "line": "B09 s1 NARRATOR",
+   "text": "Rule three: never look through the peephole.",
+   "t0": 26.51,
+   "t1": 28.417,
+   "voice_rms_db": -18.7,
+   "music_bed_rms_db": -36.6,
+   "music_rms_db": -38.2,
+   "duck_depth_db": 1.6,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 37.2
   },
   {
-   "line": "B08 s2 BRODY",
-   "t0": 24.54,
-   "t1": 25.6089,
-   "voice_rms_db": -19.2,
-   "music_bed_rms_db": -36.7,
-   "music_rms_db": -38.7,
-   "duck_depth_db": 2.0,
-   "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 36.4
-  },
-  {
-   "line": "B09 s1 NARRATOR",
-   "t0": 26.51,
-   "t1": 28.417,
-   "voice_rms_db": -18.7,
-   "music_bed_rms_db": -37.9,
-   "music_rms_db": -38.2,
-   "duck_depth_db": 0.3,
-   "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 36.9
-  },
-  {
    "line": "B10 s1 BRODY",
+   "text": "That's not a peephole.",
    "t0": 29.02,
    "t1": 30.0077,
    "voice_rms_db": -19.3,
-   "music_bed_rms_db": -35.3,
-   "music_rms_db": -38.8,
-   "duck_depth_db": 3.5,
-   "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 28.8
+   "music_bed_rms_db": -39.1,
+   "music_rms_db": -39.0,
+   "duck_depth_db": -0.1,
+   "music_under_voice_db": 19.7,
+   "fx_under_voice_db": 28.9
   },
   {
    "line": "B10 s2 BRODY",
+   "text": "That's a face.",
    "t0": 30.41,
    "t1": 31.1088,
    "voice_rms_db": -19.4,
-   "music_bed_rms_db": -36.1,
+   "music_bed_rms_db": -37.7,
    "music_rms_db": -38.9,
-   "duck_depth_db": 2.7,
+   "duck_depth_db": 1.2,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 28.0
   },
   {
    "line": "B11 s1 NARRATOR",
+   "text": "Pitch black inside.",
    "t0": 32.51,
    "t1": 33.717,
    "voice_rms_db": -19.0,
-   "music_bed_rms_db": -53.5,
-   "music_rms_db": -53.5,
+   "music_bed_rms_db": -54.5,
+   "music_rms_db": -54.5,
    "duck_depth_db": 0.0,
-   "music_under_voice_db": 34.5,
+   "music_under_voice_db": 35.4,
    "fx_under_voice_db": 36.6
   },
   {
    "line": "B11 s2 NARRATOR",
+   "text": "Then the black blinks.",
    "t0": 34.12,
    "t1": 35.1635,
    "voice_rms_db": -18.8,
-   "music_bed_rms_db": -57.5,
-   "music_rms_db": -57.5,
+   "music_bed_rms_db": -56.9,
+   "music_rms_db": -56.9,
    "duck_depth_db": 0.0,
-   "music_under_voice_db": 38.7,
+   "music_under_voice_db": 38.1,
    "fx_under_voice_db": 20.6
   },
   {
    "line": "B12 s1 NARRATOR",
+   "text": "It looked back.",
    "t0": 35.86,
    "t1": 36.667,
    "voice_rms_db": -18.8,
-   "music_bed_rms_db": -38.6,
+   "music_bed_rms_db": -37.3,
    "music_rms_db": -38.3,
-   "duck_depth_db": -0.4,
+   "duck_depth_db": 0.9,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 13.6
+   "fx_under_voice_db": 14.7
   },
   {
    "line": "B12 s2 NARRATOR",
+   "text": "Now it knows his face.",
    "t0": 37.07,
    "t1": 38.2657,
    "voice_rms_db": -18.9,
-   "music_bed_rms_db": -36.3,
+   "music_bed_rms_db": -31.9,
    "music_rms_db": -38.4,
-   "duck_depth_db": 2.1,
+   "duck_depth_db": 6.4,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 36.2
+   "fx_under_voice_db": 36.8
   },
   {
    "line": "B13 s1 NARRATOR",
+   "text": "Silence won't hide him.",
    "t0": 38.87,
    "t1": 40.1374,
    "voice_rms_db": -19.0,
-   "music_bed_rms_db": -32.8,
+   "music_bed_rms_db": -34.8,
    "music_rms_db": -38.5,
-   "duck_depth_db": 5.7,
+   "duck_depth_db": 3.7,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 36.6
+   "fx_under_voice_db": 36.9
   },
   {
-   "line": "B13 s2 NARRATOR",
-   "t0": 40.54,
-   "t1": 41.8734,
+   "line": "B13 s2 BRODY",
+   "text": "Then I'll just leave.",
+   "t0": 40.74,
+   "t1": 41.6482,
+   "voice_rms_db": -19.3,
+   "music_bed_rms_db": -38.1,
+   "music_rms_db": -38.8,
+   "duck_depth_db": 0.7,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 35.8
+  },
+  {
+   "line": "B13 s3 NARRATOR",
+   "text": "It can find him anywhere.",
+   "t0": 42.05,
+   "t1": 43.3834,
    "voice_rms_db": -18.8,
-   "music_bed_rms_db": -32.8,
+   "music_bed_rms_db": -36.6,
    "music_rms_db": -38.3,
-   "duck_depth_db": 5.5,
+   "duck_depth_db": 1.8,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 21.6
   },
   {
    "line": "B14 s1 NARRATOR",
-   "t0": 42.92,
-   "t1": 43.7643,
+   "text": "All day, the light holds it.",
+   "t0": 44.03,
+   "t1": 45.44,
    "voice_rms_db": -18.9,
-   "music_bed_rms_db": -33.9,
+   "music_bed_rms_db": -33.7,
    "music_rms_db": -38.4,
-   "duck_depth_db": 4.5,
+   "duck_depth_db": 4.7,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 36.2
+  },
+  {
+   "line": "B14 s2 NARRATOR",
+   "text": "Up all night.",
+   "t0": 45.84,
+   "t1": 46.6843,
+   "voice_rms_db": -18.9,
+   "music_bed_rms_db": -34.6,
+   "music_rms_db": -38.4,
+   "duck_depth_db": 3.8,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 21.9
   },
   {
-   "line": "B14 s2 NARRATOR",
-   "t0": 44.16,
-   "t1": 45.5846,
+   "line": "B14 s3 NARRATOR",
+   "text": "We sleep straight to sunset.",
+   "t0": 47.08,
+   "t1": 48.5046,
    "voice_rms_db": -18.9,
-   "music_bed_rms_db": -34.9,
+   "music_bed_rms_db": -37.8,
    "music_rms_db": -38.4,
-   "duck_depth_db": 3.5,
+   "duck_depth_db": 0.6,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 23.9
   },
   {
+   "line": "B14 s4 BRODY",
+   "text": "Bro.",
+   "t0": 49.2,
+   "t1": 49.6651,
+   "voice_rms_db": -18.5,
+   "music_bed_rms_db": -32.5,
+   "music_rms_db": -38.0,
+   "duck_depth_db": 5.5,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 36.7
+  },
+  {
+   "line": "B14 s5 BRODY",
+   "text": "The sun's going down.",
+   "t0": 50.07,
+   "t1": 51.0838,
+   "voice_rms_db": -19.3,
+   "music_bed_rms_db": -32.2,
+   "music_rms_db": -38.8,
+   "duck_depth_db": 6.6,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 36.3
+  },
+  {
+   "line": "B14 s6 NARRATOR",
+   "text": "When the light goes, it moves.",
+   "t0": 51.48,
+   "t1": 52.8994,
+   "voice_rms_db": -18.8,
+   "music_bed_rms_db": -33.7,
+   "music_rms_db": -38.3,
+   "duck_depth_db": 4.6,
+   "music_under_voice_db": 19.5,
+   "fx_under_voice_db": 37.7
+  },
+  {
+   "line": "B15 s1 NARRATOR",
+   "text": "Still no power.",
+   "t0": 54.1,
+   "t1": 55.1186,
+   "voice_rms_db": -18.8,
+   "music_bed_rms_db": -20.5,
+   "music_rms_db": -34.3,
+   "duck_depth_db": 13.9,
+   "music_under_voice_db": 15.5,
+   "fx_under_voice_db": 40.8
+  },
+  {
+   "line": "B15 s2 NARRATOR",
+   "text": "The flashlight has no batteries.",
+   "t0": 55.62,
+   "t1": 57.3082,
+   "voice_rms_db": -18.8,
+   "music_bed_rms_db": -19.4,
+   "music_rms_db": -34.3,
+   "duck_depth_db": 14.9,
+   "music_under_voice_db": 15.5,
+   "fx_under_voice_db": 34.0
+  },
+  {
+   "line": "B15 s3 BRODY",
+   "text": "I got it!",
+   "t0": 59.3,
+   "t1": 59.9366,
+   "voice_rms_db": -19.1,
+   "music_bed_rms_db": -17.8,
+   "music_rms_db": -34.6,
+   "duck_depth_db": 16.8,
+   "music_under_voice_db": 15.5,
+   "fx_under_voice_db": 16.5
+  },
+  {
+   "line": "B15 s4 BRODY",
+   "text": "Catch!",
+   "t0": 60.49,
+   "t1": 60.9732,
+   "voice_rms_db": -20.0,
+   "music_bed_rms_db": -14.8,
+   "music_rms_db": -35.5,
+   "duck_depth_db": 20.7,
+   "music_under_voice_db": 15.5,
+   "fx_under_voice_db": 39.8
+  },
+  {
+   "line": "B15 s5 NARRATOR",
+   "text": "Too late.",
+   "t0": 62.55,
+   "t1": 63.2318,
+   "voice_rms_db": -18.9,
+   "music_bed_rms_db": -17.3,
+   "music_rms_db": -34.4,
+   "duck_depth_db": 17.1,
+   "music_under_voice_db": 15.5,
+   "fx_under_voice_db": 41.0
+  },
+  {
    "line": "B16 s1 NARRATOR",
-   "t0": 57.38,
-   "t1": 59.4471,
+   "text": "In one second of dark, it switched doors.",
+   "t0": 65.05,
+   "t1": 67.1171,
    "voice_rms_db": -19.0,
    "music_bed_rms_db": null,
    "music_rms_db": null,
    "duck_depth_db": null,
    "music_under_voice_db": null,
-   "fx_under_voice_db": 42.9
+   "fx_under_voice_db": 42.5
   },
   {
    "line": "B17 s1 NARRATOR",
-   "t0": 61.55,
-   "t1": 62.7203,
-   "voice_rms_db": -19.2,
+   "text": "This time, he didn't say a word.",
+   "t0": 68.77,
+   "t1": 70.3868,
+   "voice_rms_db": -19.1,
    "music_bed_rms_db": null,
    "music_rms_db": null,
    "duck_depth_db": null,
    "music_under_voice_db": null,
-   "fx_under_voice_db": 28.7
+   "fx_under_voice_db": 24.6
   },
   {
    "line": "B17 s2 NARRATOR",
-   "t0": 63.12,
-   "t1": 64.244,
+   "text": "It found him anyway.",
+   "t0": 70.79,
+   "t1": 71.914,
    "voice_rms_db": -18.8,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1650,8 +2043,33 @@
   },
   {
    "line": "B17 s3 NARRATOR",
-   "t0": 64.64,
-   "t1": 66.6031,
+   "text": "Light holds it.",
+   "t0": 72.31,
+   "t1": 73.202,
+   "voice_rms_db": -19.0,
+   "music_bed_rms_db": null,
+   "music_rms_db": null,
+   "duck_depth_db": null,
+   "music_under_voice_db": null,
+   "fx_under_voice_db": null
+  },
+  {
+   "line": "B17 s4 NARRATOR",
+   "text": "Shadows don't.",
+   "t0": 73.6,
+   "t1": 74.5013,
+   "voice_rms_db": -19.1,
+   "music_bed_rms_db": null,
+   "music_rms_db": null,
+   "duck_depth_db": null,
+   "music_under_voice_db": null,
+   "fx_under_voice_db": null
+  },
+  {
+   "line": "B17 s5 NARRATOR",
+   "text": "If he turns, his shadow hits its hand.",
+   "t0": 74.9,
+   "t1": 76.8631,
    "voice_rms_db": -19.1,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1661,8 +2079,9 @@
   },
   {
    "line": "B18 s1 MILO",
-   "t0": 67.2,
-   "t1": 67.7733,
+   "text": "Brody.",
+   "t0": 77.46,
+   "t1": 78.0333,
    "voice_rms_db": -18.9,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1672,8 +2091,9 @@
   },
   {
    "line": "B18 s2 MILO",
-   "t0": 68.17,
-   "t1": 69.1833,
+   "text": "Don't turn around.",
+   "t0": 78.43,
+   "t1": 79.4433,
    "voice_rms_db": -19.2,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1682,9 +2102,34 @@
    "fx_under_voice_db": null
   },
   {
+   "line": "B18 s3 BRODY",
+   "text": "Why?",
+   "t0": 79.84,
+   "t1": 80.2567,
+   "voice_rms_db": -18.6,
+   "music_bed_rms_db": null,
+   "music_rms_db": null,
+   "duck_depth_db": null,
+   "music_under_voice_db": null,
+   "fx_under_voice_db": null
+  },
+  {
+   "line": "B18 s4 BRODY",
+   "text": "What's behind me?",
+   "t0": 80.66,
+   "t1": 81.4749,
+   "voice_rms_db": -19.0,
+   "music_bed_rms_db": null,
+   "music_rms_db": null,
+   "duck_depth_db": null,
+   "music_under_voice_db": null,
+   "fx_under_voice_db": null
+  },
+  {
    "line": "B19 s1 NARRATOR",
-   "t0": 70.08,
-   "t1": 72.0095,
+   "text": "Hit one thousand likes for part four.",
+   "t0": 82.27,
+   "t1": 84.1995,
    "voice_rms_db": -18.9,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1694,8 +2139,9 @@
   },
   {
    "line": "B19 s2 NARRATOR",
-   "t0": 72.41,
-   "t1": 74.0821,
+   "text": "Before Brody turns to his door.",
+   "t0": 84.6,
+   "t1": 86.2721,
    "voice_rms_db": -18.9,
    "music_bed_rms_db": null,
    "music_rms_db": null,
@@ -1705,24 +2151,34 @@
   }
  ],
  "music_adjusted_under_lines": [
-  "0.95:+3.0(ducked cues)",
-  "2.04:+1.3(ducked cues)",
+  "0.95:+7.4(ducked cues)",
+  "2.04:+2.0(ducked cues)",
   "3.36:+4.3(ducked cues)",
   "5.47:+7.4(ducked cues)",
   "6.34:+7.4(ducked cues)",
   "7.74:+9.3(ducked cues)",
-  "21.33:+4.3(ducked cues)",
-  "23.67:+4.8(ducked cues)",
-  "24.54:+7.8(ducked cues)",
-  "26.51:+9.6(ducked cues)",
-  "29.02:+6.4(ducked cues)",
-  "30.41:+7.0(ducked cues)",
-  "35.86:+10.0(ducked cues)",
-  "37.07:+7.8(ducked cues)",
-  "38.87:+4.2(ducked cues)",
-  "40.54:+4.4(ducked cues)",
-  "42.92:+5.4(ducked cues)",
-  "44.16:+6.4(ducked cues)"
+  "21.33:+9.1(ducked cues)",
+  "23.67:+6.7(ducked cues)",
+  "24.54:+3.2(ducked cues)",
+  "26.51:+8.3(ducked cues)",
+  "29.02:+10.0(ducked cues)",
+  "30.41:+8.6(ducked cues)",
+  "35.86:+8.5(ducked cues)",
+  "37.07:+3.5(ducked cues)",
+  "38.87:+6.2(ducked cues)",
+  "40.74:+8.9(ducked cues)",
+  "42.05:+8.2(ducked cues)",
+  "44.03:+5.2(ducked cues)",
+  "45.84:+6.1(ducked cues)",
+  "47.08:+9.2(ducked cues)",
+  "49.20:+4.2(ducked cues)",
+  "50.07:+3.3(ducked cues)",
+  "51.48:+5.3(ducked cues)",
+  "54.10:-3.9",
+  "55.62:-4.9",
+  "59.30:-6.8",
+  "60.49:-10.8",
+  "62.55:-7.3"
  ],
  "big_hits": {
   "rows": {
@@ -1736,27 +2192,27 @@
    },
    "cord-jam": {
     "t": 17.0667,
-    "peak_dbfs": -10.5,
-    "true_peak_dbtp": -10.11,
-    "momentary_max_lufs": -22.1,
-    "hp250_peak_dbfs": -8.6,
-    "hp250_momentary_max_lufs": -22.3
+    "peak_dbfs": -9.5,
+    "true_peak_dbtp": -9.11,
+    "momentary_max_lufs": -21.1,
+    "hp250_peak_dbfs": -7.6,
+    "hp250_momentary_max_lufs": -21.3
    },
    "rip": {
     "t": 18.4667,
-    "peak_dbfs": -9.5,
-    "true_peak_dbtp": -8.59,
-    "momentary_max_lufs": -17.3,
-    "hp250_peak_dbfs": -7.86,
-    "hp250_momentary_max_lufs": -17.4
+    "peak_dbfs": -8.0,
+    "true_peak_dbtp": -7.09,
+    "momentary_max_lufs": -15.8,
+    "hp250_peak_dbfs": -6.36,
+    "hp250_momentary_max_lufs": -15.9
    },
    "blind-down": {
     "t": 19.1333,
-    "peak_dbfs": -8.5,
-    "true_peak_dbtp": -8.5,
-    "momentary_max_lufs": -17.0,
-    "hp250_peak_dbfs": -7.39,
-    "hp250_momentary_max_lufs": -18.3
+    "peak_dbfs": -7.5,
+    "true_peak_dbtp": -7.5,
+    "momentary_max_lufs": -16.0,
+    "hp250_peak_dbfs": -6.39,
+    "hp250_momentary_max_lufs": -17.3
    },
    "reveal": {
     "t": 20.4333,
@@ -1792,14 +2248,22 @@
    },
    "stamp": {
     "t": 36.3,
-    "peak_dbfs": -11.0,
-    "true_peak_dbtp": -10.97,
-    "momentary_max_lufs": -30.2,
-    "hp250_peak_dbfs": -19.08,
-    "hp250_momentary_max_lufs": -39.0
+    "peak_dbfs": -13.0,
+    "true_peak_dbtp": -12.97,
+    "momentary_max_lufs": -32.2,
+    "hp250_peak_dbfs": -21.08,
+    "hp250_momentary_max_lufs": -41.0
+   },
+   "switch-slap": {
+    "t": 53.4667,
+    "peak_dbfs": -13.0,
+    "true_peak_dbtp": -12.72,
+    "momentary_max_lufs": -33.4,
+    "hp250_peak_dbfs": -11.78,
+    "hp250_momentary_max_lufs": -34.0
    },
    "switch-click": {
-    "t": 47.1667,
+    "t": 54.0,
     "peak_dbfs": -12.0,
     "true_peak_dbtp": -11.92,
     "momentary_max_lufs": -33.1,
@@ -1807,7 +2271,7 @@
     "hp250_momentary_max_lufs": -33.2
    },
    "flashlight-click": {
-    "t": 48.4667,
+    "t": 55.3667,
     "peak_dbfs": -11.0,
     "true_peak_dbtp": -11.0,
     "momentary_max_lufs": -33.8,
@@ -1815,31 +2279,39 @@
     "hp250_momentary_max_lufs": -33.9
    },
    "remote-crack": {
-    "t": 50.0667,
-    "peak_dbfs": -8.0,
-    "true_peak_dbtp": -7.94,
-    "momentary_max_lufs": -22.3,
-    "hp250_peak_dbfs": -6.12,
-    "hp250_momentary_max_lufs": -25.9
+    "t": 57.5667,
+    "peak_dbfs": -7.0,
+    "true_peak_dbtp": -6.94,
+    "momentary_max_lufs": -21.3,
+    "hp250_peak_dbfs": -5.12,
+    "hp250_momentary_max_lufs": -24.9
    },
    "dive": {
-    "t": 51.4667,
-    "peak_dbfs": -7.0,
-    "true_peak_dbtp": -6.98,
-    "momentary_max_lufs": -21.8,
-    "hp250_peak_dbfs": -15.15,
-    "hp250_momentary_max_lufs": -27.7
+    "t": 59.1,
+    "peak_dbfs": -8.0,
+    "true_peak_dbtp": -7.98,
+    "momentary_max_lufs": -24.4,
+    "hp250_peak_dbfs": -14.92,
+    "hp250_momentary_max_lufs": -29.8
+   },
+   "catch": {
+    "t": 61.1667,
+    "peak_dbfs": -13.0,
+    "true_peak_dbtp": -13.0,
+    "momentary_max_lufs": -37.0,
+    "hp250_peak_dbfs": -14.8,
+    "hp250_momentary_max_lufs": -37.7
    },
    "battery-home": {
-    "t": 54.5333,
+    "t": 61.9,
     "peak_dbfs": -11.0,
-    "true_peak_dbtp": -10.93,
-    "momentary_max_lufs": -30.8,
-    "hp250_peak_dbfs": -10.69,
-    "hp250_momentary_max_lufs": -30.8
+    "true_peak_dbtp": -10.87,
+    "momentary_max_lufs": -27.5,
+    "hp250_peak_dbfs": -9.98,
+    "hp250_momentary_max_lufs": -27.5
    },
    "black": {
-    "t": 55.7667,
+    "t": 63.4667,
     "peak_dbfs": -10.0,
     "true_peak_dbtp": -9.96,
     "momentary_max_lufs": -26.1,
@@ -1847,7 +2319,7 @@
     "hp250_momentary_max_lufs": -27.0
    },
    "click-beam": {
-    "t": 56.7667,
+    "t": 64.4667,
     "peak_dbfs": -12.0,
     "true_peak_dbtp": -12.0,
     "momentary_max_lufs": -34.8,
@@ -1855,7 +2327,7 @@
     "hp250_momentary_max_lufs": -34.9
    },
    "scare-peak": {
-    "t": 60.6,
+    "t": 68.2667,
     "peak_dbfs": -2.0,
     "true_peak_dbtp": -2.0,
     "momentary_max_lufs": -7.6,
@@ -1863,7 +2335,7 @@
     "hp250_momentary_max_lufs": -9.4
    },
    "freeze": {
-    "t": 69.5667,
+    "t": 81.7667,
     "peak_dbfs": -8.5,
     "true_peak_dbtp": -8.5,
     "momentary_max_lufs": -20.2,
@@ -1879,10 +2351,10 @@
   },
   "next_loudest": {
    "true_peak_dbtp": {
-    "hit": "latch",
-    "value": -6.98,
+    "hit": "remote-crack",
+    "value": -6.94,
     "clack": -2.0,
-    "margin_db": 4.98
+    "margin_db": 4.94
    },
    "momentary_max_lufs": {
     "hit": "reveal",
@@ -1891,16 +2363,16 @@
     "margin_db": 7.8
    },
    "hp250_peak_dbfs": {
-    "hit": "latch",
-    "value": -5.22,
+    "hit": "remote-crack",
+    "value": -5.12,
     "clack": 2.12,
-    "margin_db": 7.34
+    "margin_db": 7.24
    },
    "hp250_momentary_max_lufs": {
     "hit": "rip",
-    "value": -17.4,
+    "value": -15.9,
     "clack": -9.4,
-    "margin_db": 8.0
+    "margin_db": 6.5
    }
   },
   "note": "each cue as placed (dry + its room, ducked as mixed), before the master gain"
@@ -1908,58 +2380,58 @@
  "silences": [
   {
    "name": "B16: every sound cuts dead at the end of 'doors' (8 ms): total digital silence to the scare peak (the script: >= 1.0 s)",
-   "start_s": 59.447,
-   "end_s": 60.6,
-   "stems_silent_s": 1.153,
+   "start_s": 67.117,
+   "end_s": 68.2667,
+   "stems_silent_s": 1.15,
    "fx_music_max": 0.0,
    "mix_silent_span_s": [
-    59.4471,
-    60.6
+    67.1171,
+    68.2667
    ],
-   "mix_silent_s": 1.153,
+   "mix_silent_s": 1.15,
    "voice_max_in_mix_silent_span": 0.0,
    "mix_silent_min_s": 1.0,
    "master_exact_zero_run_s": [
-    59.44706,
-    60.60002,
-    1.153
+    67.11706,
+    68.26673,
+    1.1497
    ],
    "start_ref": "drift",
    "end_ref": "scare-peak"
   },
   {
    "name": "B17-B18: after the CLACK, silence under the lines (fx and music exact zero to the freeze)",
-   "start_s": 62.1,
-   "end_s": 69.5667,
-   "stems_silent_s": 7.467,
+   "start_s": 69.7667,
+   "end_s": 81.7667,
+   "stems_silent_s": 12.0,
    "fx_music_max": 0.0,
    "mix_silent_span_s": [
-    62.1,
-    63.12
+    69.7667,
+    70.79
    ],
-   "mix_silent_s": 1.02,
-   "voice_max_in_mix_silent_span": 0.559848427772522,
+   "mix_silent_s": 1.023,
+   "voice_max_in_mix_silent_span": 0.5609129667282104,
    "mix_silent_min_s": 0.0,
    "master_exact_zero_run_s": null,
-   "start_ref": 62.1,
+   "start_ref": 69.7667,
    "end_ref": "freeze"
   },
   {
    "name": "B19: the CTA over silence after the freeze stinger (fx and music exact zero to the end)",
-   "start_s": 70.0667,
-   "end_s": 74.5,
+   "start_s": 82.2667,
+   "end_s": 86.7,
    "stems_silent_s": 4.433,
    "fx_music_max": 0.0,
    "mix_silent_span_s": [
-    70.0667,
-    70.08
+    82.2667,
+    82.27
    ],
-   "mix_silent_s": 0.013,
+   "mix_silent_s": 0.003,
    "voice_max_in_mix_silent_span": 0.0,
    "mix_silent_min_s": 0.0,
    "master_exact_zero_run_s": null,
-   "start_ref": 70.0667,
-   "end_ref": 74.5
+   "start_ref": 82.2667,
+   "end_ref": 86.7
   }
  ],
  "moved_events": {
@@ -1970,13 +2442,13 @@
    "placed_t": 36.1667,
    "s13_local_frame": 12,
    "measured": "render/clips/S13.mp4: beanie centroid y (px) f8 627, f9 799, f10 923, f11 1007, f12 1000, f13 943; fastest fall f8->f9 (172 px/frame); stopped at f12 (-8 px/frame)",
-   "note": "step 4's fix phase re-timed S13's landing; the timeline (another step's file) still has the old frame: the thud follows the picture"
+   "note": "the brief: S13's landing contact is at episode f1085-1086 (the 'land' event may say a later frame): the thud is on the contact frame measured from the clip"
   }
  },
- "no_music_after_the_black": "B16-B18 music 'None', B19 'Stinger only': the music stem is exact digital silence from the black's hard cut to the end; the CTA is over silence.",
+ "no_music_after_the_black": "B16-B18 music 'None', B19 'Stinger only': the music stem is exact digital silence from the black's hard cut to the end (the stinger is on the fx stem); the CTA is over silence.",
  "voice_placement": {
   "voice_stem_vs_voice_track_max_abs": 1.4347273777359781e-07,
-  "voice_track_padded_samples": 960,
+  "voice_track_padded_samples": 1440,
   "lines": {
    "B01 s1 BRODY": {
     "sample": 45600,
@@ -2054,48 +2526,104 @@
     "sample": 1865760,
     "residual_vs_voice_track_db": -299.9
    },
-   "B13 s2 NARRATOR": {
-    "sample": 1945920,
+   "B13 s2 BRODY": {
+    "sample": 1955520,
+    "residual_vs_voice_track_db": -126.9
+   },
+   "B13 s3 NARRATOR": {
+    "sample": 2018400,
     "residual_vs_voice_track_db": -299.9
    },
    "B14 s1 NARRATOR": {
-    "sample": 2060160,
+    "sample": 2113440,
     "residual_vs_voice_track_db": -299.9
    },
    "B14 s2 NARRATOR": {
-    "sample": 2119680,
+    "sample": 2200320,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B14 s3 NARRATOR": {
+    "sample": 2259840,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B14 s4 BRODY": {
+    "sample": 2361600,
+    "residual_vs_voice_track_db": -127.7
+   },
+   "B14 s5 BRODY": {
+    "sample": 2403360,
+    "residual_vs_voice_track_db": -126.9
+   },
+   "B14 s6 NARRATOR": {
+    "sample": 2471040,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B15 s1 NARRATOR": {
+    "sample": 2596800,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B15 s2 NARRATOR": {
+    "sample": 2669760,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B15 s3 BRODY": {
+    "sample": 2846400,
+    "residual_vs_voice_track_db": -127.1
+   },
+   "B15 s4 BRODY": {
+    "sample": 2903520,
+    "residual_vs_voice_track_db": -126.2
+   },
+   "B15 s5 NARRATOR": {
+    "sample": 3002400,
     "residual_vs_voice_track_db": -299.9
    },
    "B16 s1 NARRATOR": {
-    "sample": 2754240,
+    "sample": 3122400,
     "residual_vs_voice_track_db": -299.9
    },
    "B17 s1 NARRATOR": {
-    "sample": 2954400,
+    "sample": 3300960,
     "residual_vs_voice_track_db": -299.9
    },
    "B17 s2 NARRATOR": {
-    "sample": 3029760,
+    "sample": 3397920,
     "residual_vs_voice_track_db": -299.9
    },
    "B17 s3 NARRATOR": {
-    "sample": 3102720,
+    "sample": 3470880,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B17 s4 NARRATOR": {
+    "sample": 3532800,
+    "residual_vs_voice_track_db": -299.9
+   },
+   "B17 s5 NARRATOR": {
+    "sample": 3595200,
     "residual_vs_voice_track_db": -299.9
    },
    "B18 s1 MILO": {
-    "sample": 3225600,
+    "sample": 3718080,
     "residual_vs_voice_track_db": -127.3
    },
    "B18 s2 MILO": {
-    "sample": 3272160,
+    "sample": 3764640,
     "residual_vs_voice_track_db": -127.0
    },
+   "B18 s3 BRODY": {
+    "sample": 3832320,
+    "residual_vs_voice_track_db": -127.6
+   },
+   "B18 s4 BRODY": {
+    "sample": 3871680,
+    "residual_vs_voice_track_db": -127.2
+   },
    "B19 s1 NARRATOR": {
-    "sample": 3363840,
+    "sample": 3948960,
     "residual_vs_voice_track_db": -299.9
    },
    "B19 s2 NARRATOR": {
-    "sample": 3475680,
+    "sample": 4060800,
     "residual_vs_voice_track_db": -299.9
    }
   }

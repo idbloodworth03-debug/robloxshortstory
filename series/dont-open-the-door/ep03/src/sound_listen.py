@@ -1,26 +1,34 @@
 #!/usr/bin/env python3
-"""Part 3 (story v2, "It Looks Back"): 'listen by measurement' after the H1 sound checks pass. Local measurements of the
+"""Part 3 (story v3, "It Looks Back"): 'listen by measurement' after the H1 sound checks pass. Local measurements of the
 finished WAVs (locally synthesized sound, not AI output):
 
   final/sound-stops.png    every scripted dead stop, zoomed: the two music hard cuts (dawn: the drone and the pulse;
-                           the black: the soured day tone and the pulse), the whirr on 'sunset', the room tone at the end
-                           of 'doors' (drift), then the whole B16 silence (drift -> the CLACK, exact digital zero marked)
+                           the black: the cold tone and the returning pulse), the fast-forward whirr ('cut-up')
+                           stopping on 'sunset' (jolt), the room tone at the end of 'doors' (drift), then the whole B16 silence (drift -> the CLACK, exact digital zero marked)
                            and the loop seam (the file's end butted against its start). Each stop: a spectrogram of the
                            stopped stem and of the mix, 120 ms before to 60 ms after, the level above 5 kHz across it (a
                            click is a jump there) and the fade as measured (below).
   final/sound_listen.json  the numbers: the measured fades, the stops, the B16 silence (exact-zero run in mix.wav), the
                            music stem after the black, the click scan at every picture cut, the loop seam, the CLACK
                            against every other hit and every voice line ON THE MASTER (true peak, momentary 400 ms and
-                           short-term 3 s loudness, full range and through a 250 Hz high-pass), the master limiter's
-                           gain reduction on each voice line, and a test AAC 320k encode's true peak.
+                           short-term 3 s loudness, full range and through a 250 Hz high-pass), the loudest 3 s of the
+                           film against the 3 s windows holding the CLACK, the master limiter's gain reduction on each
+                           voice line, and a test AAC 320k encode's true peak.
 
 The fades are measured, not read from the code: src/sound.py's build is run twice, as it is and with every hard cut's
 fade switched off, and each hard-cut cue's gain curve is its placed audio divided by the unfaded one, sample by sample
 (the cue alone, ducked as mixed). The fade length is the span from the first sample under unity gain to the cut. The
 click scan at the picture cuts reads every stem and the mix around each cut of edit/timeline.json: the level above
 5 kHz (check_sound's click detector, 1 ms RMS) in the 0.5 ms before to 2 ms after the cut against the 4-20 ms before it,
-and the largest sample step there against the stem's 99th-percentile step; a cue or a voice line starting on the cut is
-named (its onset is meant to be there) and is not counted as a click.
+and the largest sample step there against the stem's 99th-percentile step; a cue, a scripted hit inside a cue (its
+'hits_s', e.g. the sprint's last running step on the cut to S06b) or a voice line starting on the cut is named (its
+onset is meant to be there) and is not counted as a click.
+
+Short-term loudness (3 s) of a hit that follows 1.15 s of digital silence is mostly that silence in the windows ending
+just after it, so the CLACK's short-term loudness is the max over every 3 s window holding its first 0.45 s (windows
+ending 0.1-3.0 s after it: the CLACK and whatever plays with it, as a listener hears that moment), and every other
+hit's and line's windows leave out any window holding the CLACK's first 0.45 s. The film-wide form of the same test:
+the loudest 3 s window of the whole film must hold the CLACK.
 
     OMP_NUM_THREADS=2 tools/animatic/.venv/bin/python series/dont-open-the-door/ep03/src/sound_listen.py
 
@@ -203,8 +211,9 @@ def stops_png(st, mixm, mix2, cues, chk, total, EV, out, fades_, b16, seam):
     nrows = len(groups) + 2
     im = Image.new('RGB', (LBL + 2 * W + GAP + 60, 150 + ROW * nrows + 30), SURF)
     d = ImageDraw.Draw(im)
-    d.text((24, 22), "Part 3 ('It Looks Back'): every music hard cut, the B16 silence and the loop seam, measured (local measurement of "
-           'final/stems and final/mix.wav; locally synthesized sound, not AI)', font=font(21, True), fill=INK)
+    d.text((24, 22), "Part 3 ('It Looks Back'): every music hard cut, the B16 silence and the loop seam, measured", font=font(21, True), fill=INK)
+    d.text((24 + d.textlength("Part 3 ('It Looks Back'): every music hard cut, the B16 silence and the loop seam, measured", font=font(21, True)) + 12, 27),
+           '(a local measurement of final/stems and final/mix.wav; locally synthesized sound, not AI)', font=font(14), fill=INK2)
     d.text((24, 56), 'Top of each panel: spectrogram 40 Hz-20 kHz (log), white = below -120 dBFS, darkest blue = -30 dBFS and up. Strip under it: '
            'level above 5 kHz (1 ms RMS, dBFS), the click detector. Dashed line: the stop.', font=font(14), fill=INK2)
     d.text((24, 78), 'A click would show as a vertical dark stripe and an orange spike on the dashed line; an 8 ms fade shows as a clean '
@@ -239,7 +248,8 @@ def stops_png(st, mixm, mix2, cues, chk, total, EV, out, fades_, b16, seam):
         lines = [f"stem {'+'.join(stems)}: {r['stem_rms_10ms_before_db']:.0f} -> {max(-240, r['stem_rms_10ms_after_db']):.0f} dBFS",
                  f"mix: {r['mix_rms_10ms_before_db']:.0f} -> {max(-240, r['mix_rms_10ms_after_db']):.0f} dBFS (10 ms each side)",
                  f"HF jump at the stop: {max(jumps):+.1f} dB (click > +12)" if jumps else 'HF jump: not scanned (a new cue starts here)']
-        lines += [f"{f['cue']}: fade {f['fade_ms_measured']:.2f} ms measured, gain {f['gain_halfway']:.2f} halfway" for f in fm]
+        for f in fm:  # (two lines each: the cue's name can be long)
+            lines += [f"{f['cue']}:", f"   fade {f['fade_ms_measured']:.2f} ms measured, gain {f['gain_halfway']:.2f} halfway"]
         if r['starts_here']:
             lines.append(f"starts on this frame: {', '.join(r['starts_here'])}")
         for ln in lines:
@@ -336,6 +346,8 @@ def cut_scan(st, mixm, tl, cues, man):
             step_cut = float(steps[i - a - 24:i - a + 24].max())
             step_typ = float(np.percentile(steps, 99)) + 1e-12
             on = [c['id'] for c in cues if (c['stem'] == name or name == 'mix') and c['stem'] != 'voice' and -0.02 <= c['t'] - t <= 0.002]
+            on += [f"{c['id']} (its hit at {h:.4f})" for c in cues if (c['stem'] == name or name == 'mix') and c['stem'] != 'voice'
+                   for h in c.get('hits_s', []) if -0.02 <= h - t <= 0.002 and abs(h - c['t']) > 0.002]
             on += [f"line {m['beat']} s{m['sentence']} (t0 {m['t0']:.3f})" for m in man
                    if name in ('voice', 'mix') and -0.05 <= m['t0'] - t <= 0.025]  # (a line starting on the cut: its first word)
             r['stems'][name] = {'hf_before_db': round(ref, 1), 'hf_at_cut_db': round(hit, 1), 'hf_jump_db': round(hit - ref, 1),
@@ -354,8 +366,8 @@ def loudness_series(x, hpf=None):
         x = sd.minphase(x, sd.hp(hpf, 4))
     p = subprocess.run(['ffmpeg', '-nostats', '-hide_banner', '-threads', '2', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af',
                         'ebur128=framelog=info', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
-    rows = re.findall(r't:\s*([\d.]+)\s+TARGET.*?M:\s*(-?[\d.]+|-inf)\s+S:\s*(-?[\d.]+|-inf)', p.stderr.decode())
-    v = lambda s: float(s) if s != '-inf' else -120.0
+    rows = re.findall(r't:\s*([\d.]+)\s+TARGET.*?M:\s*(-?[\d.]+|-?inf|nan)\s+S:\s*(-?[\d.]+|-?inf|nan)', p.stderr.decode())
+    v = lambda s: max(float(s), -120.0) if s not in ('-inf', 'inf', 'nan') else -120.0  # (silence: -inf or nan -> -120)
     return np.array([float(a) for a, _, _ in rows]), np.array([v(b) for _, b, _ in rows]), np.array([v(c) for _, _, c in rows])
 
 
@@ -372,28 +384,53 @@ def clack_vs_everything(mix2, cues, man, clack_t):
     hits = sorted([c for c in cues if c['stem'] == 'fx' and (c['event'] or c['id'].startswith('body thud'))
                    and (c.get('attack_ms') or 99) <= 8], key=lambda c: c['t'])
     rows = []
+    clear = lambda tt, span: (tt - span >= clack_t + 0.45) | (tt <= clack_t)  # a window (ending tt) clear of the CLACK's first 0.45 s
     for k, c in enumerate(hits):
         t0 = c['t']
         nxt = min([h['t'] for h in hits[k + 1:] if h['t'] > t0 + 0.02] + [t0 + 0.5])
         a, b = int(t0 * SR), int(min(nxt, t0 + 0.5) * SR)
         w, wh = (t >= t0 + 0.1) & (t <= t0 + 0.45), (th >= t0 + 0.1) & (th <= t0 + 0.45)
+        if c['id'] == 'scare-peak':  # its short-term windows: every 3 s window holding its first 0.45 s
+            ws, whs = (t >= t0 + 0.1) & (t <= t0 + 3.0), (th >= t0 + 0.1) & (th <= t0 + 3.0)
+        else:
+            ws, whs = (t >= t0 + 0.1) & (t <= t0 + 3.0) & clear(t, 3.0), (th >= t0 + 0.1) & (th <= t0 + 3.0) & clear(th, 3.0)
+            w, wh = w & clear(t, 0.4), wh & clear(th, 0.4)
+        if not w.any():
+            continue
         rows.append({'what': c['id'], 'kind': 'hit', 't': c['t'], 'true_peak_dbtp': round(float(20 * np.log10(tp[a:b].max() + 1e-12)), 2),
-                     'M_max': round(float(M[w].max()), 2), 'S_max': round(float(S[w].max()), 2),
-                     'hp250_M_max': round(float(Mh[wh].max()), 2), 'hp250_S_max': round(float(Sh[wh].max()), 2)})
+                     'M_max': round(float(M[w].max()), 2), 'S_max': round(float(S[ws].max()), 2) if ws.any() else -120.0,
+                     'hp250_M_max': round(float(Mh[wh].max()), 2), 'hp250_S_max': round(float(Sh[whs].max()), 2) if whs.any() else -120.0})
     for m in man:
         a, b = int(m['t0'] * SR), int(m['t1'] * SR)
-        clear = lambda tt: (tt - 0.4 >= clack_t + 0.45) | (tt <= clack_t)
-        w = (t >= m['t0'] + 0.1) & (t <= m['t1'] + 0.1) & clear(t)
-        wh = (th >= m['t0'] + 0.1) & (th <= m['t1'] + 0.1) & clear(th)
+        w = (t >= m['t0'] + 0.1) & (t <= m['t1'] + 0.1) & clear(t, 0.4)
+        wh = (th >= m['t0'] + 0.1) & (th <= m['t1'] + 0.1) & clear(th, 0.4)
+        ws = (t >= m['t0'] + 0.1) & (t <= max(m['t1'] + 0.1, m['t0'] + 3.0)) & clear(t, 3.0)
+        whs = (th >= m['t0'] + 0.1) & (th <= max(m['t1'] + 0.1, m['t0'] + 3.0)) & clear(th, 3.0)
         if not w.any():
             continue
         rows.append({'what': f"line {m['beat']} s{m['sentence']} {m['speaker']}", 'kind': 'voice', 't': m['t0'],
                      'true_peak_dbtp': round(float(20 * np.log10(tp[a:b].max() + 1e-12)), 2),
-                     'M_max': round(float(M[w].max()), 2), 'S_max': round(float(S[w].max()), 2),
-                     'hp250_M_max': round(float(Mh[wh].max()), 2), 'hp250_S_max': round(float(Sh[wh].max()), 2)})
+                     'M_max': round(float(M[w].max()), 2), 'S_max': round(float(S[ws].max()), 2) if ws.any() else -120.0,
+                     'hp250_M_max': round(float(Mh[wh].max()), 2), 'hp250_S_max': round(float(Sh[whs].max()), 2) if whs.any() else -120.0})
     cl = next(r for r in rows if r['what'] == 'scare-peak')
     others = [r for r in rows if r is not cl]
     out = {'clack': cl, 'rows': rows}
+    # the film-wide form: the loudest 3 s window of the film against the windows holding the CLACK's first 0.45 s
+    film = {}
+    for tag, tt, SS, tpk in (('S_full', t, S, None), ('S_hp250', th, Sh, None)):
+        hold = (tt > clack_t) & (tt - 3.0 < clack_t + 0.45)
+        i_c, i_o = np.argmax(np.where(hold, SS, -999)), np.argmax(np.where(~hold, SS, -999))
+        film[tag] = {'clack_window_max': round(float(SS[i_c]), 2), 'clack_window_end_s': round(float(tt[i_c]), 2),
+                     'loudest_other_window': round(float(SS[i_o]), 2), 'its_end_s': round(float(tt[i_o]), 2),
+                     'margin_db': round(float(SS[i_c] - SS[i_o]), 2), 'loudest_3s_holds_the_clack': bool(SS[i_c] > SS[i_o])}
+    ic = int(round(clack_t * SR))
+    hold = np.zeros(len(tp), bool)
+    hold[ic:ic + int(0.5 * SR)] = True
+    film['true_peak'] = {'clack_dbtp': round(float(20 * np.log10(tp[hold].max())), 2), 'loudest_elsewhere_dbtp': round(float(20 * np.log10(tp[~hold].max())), 2),
+                         'its_t_s': round(float(np.argmax(np.where(hold, 0, tp)) / SR), 3)}
+    film['true_peak']['margin_db'] = round(film['true_peak']['clack_dbtp'] - film['true_peak']['loudest_elsewhere_dbtp'], 2)
+    film['true_peak']['clack_is_loudest'] = film['true_peak']['margin_db'] > 0
+    out['film'] = film
     for col in ('true_peak_dbtp', 'M_max', 'S_max', 'hp250_M_max', 'hp250_S_max'):
         nx = max(others, key=lambda r: r[col])
         nh = max((r for r in others if r['kind'] == 'hit'), key=lambda r: r[col])
@@ -406,7 +443,8 @@ def clack_vs_everything(mix2, cues, man, clack_t):
 def limiter_on_voices(st, mix2, gain_db, man):
     """The master's true-peak limiter on each voice line: pre = (voice + fx + music) * the master gain, against
     final/mix.wav; the gain reduction (dB) as 2 ms RMS blocks (max over the line, and the share of the line's samples
-    under more than 0.5 dB of it), and the line's loudness change (its clip span, ffmpeg ebur128 integrated)."""
+    under more than 0.5 dB of it), and the line's level change: RMS over its clip span (the robust one) and ffmpeg ebur128
+    integrated (its gating makes this jumpy on a short line: a 0.5 s line is one or two 400 ms blocks)."""
     pre = (st['voice'] + st['fx'] + st['music']) * 10 ** (gain_db / 20)
     blk = int(0.002 * SR)
     rows = []
@@ -422,7 +460,8 @@ def limiter_on_voices(st, mix2, gain_db, man):
         lo = sd.ebur128(np.concatenate([np.zeros((SR // 2, 2)), q, np.zeros((SR // 2, 2))]))['I']
         rows.append({'line': f"{m['beat']} s{m['sentence']} {m['speaker']}", 'max_gr_db': round(float(gr.max()), 2),
                      'share_over_0p5db': round(float(np.mean(gr > 0.5)), 3), 'lufs_before_limiter': li, 'lufs_after': lo,
-                     'loudness_change_lu': round(lo - li, 2)})
+                     'loudness_change_lu': round(lo - li, 2),
+                     'rms_change_db': round(float(10 * np.log10(np.mean(q ** 2) / max(np.mean(p ** 2), 1e-20))), 2)})
     return rows
 
 
@@ -503,9 +542,13 @@ def main():
     cv = out['clack_vs_everything']
     for col in ('true_peak_dbtp', 'M_max', 'S_max', 'hp250_M_max', 'hp250_S_max'):
         print(f"CLACK {col}: {cv[col]}")
+    for k, v in cv['film'].items():
+        print(f"film {k}: {v}")
     lv = out['limiter_on_voices']
     print(f"limiter on the voices: max GR {max(r['max_gr_db'] for r in lv):.2f} dB, loudness change {min(r['loudness_change_lu'] for r in lv):+.2f}.."
-          f"{max(r['loudness_change_lu'] for r in lv):+.2f} LU, share over 0.5 dB up to {max(r['share_over_0p5db'] for r in lv):.3f}")
+          f"{max(r['loudness_change_lu'] for r in lv):+.2f} LU, share over 0.5 dB up to {max(r['share_over_0p5db'] for r in lv):.3f}, "
+          f"RMS change worst {sorted((r['rms_change_db'], r['line']) for r in lv)[:4]}, lines moved > 0.1 dB RMS: "
+          f"{sum(1 for r in lv if r['rms_change_db'] < -0.1)} of {len(lv)}")
     print('AAC 320k test:', out['aac_320k_test'])
 
 

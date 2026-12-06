@@ -1,0 +1,3304 @@
+{
+ "events": [
+  {
+   "event": "latch",
+   "t": 0.0,
+   "sound": "a dry latch click at full level on frame 0 (the loop's hand-over from 'his door.'), then the door's slow creak",
+   "cues": [
+    "latch"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": -0.009,
+   "err_ms": -9.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 61.8,
+   "ok": true
+  },
+  {
+   "event": "door-swing",
+   "t": 0.0667,
+   "sound": "(the slow creak, under it)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "cut-doorway",
+   "t": 0.5,
+   "sound": "(the creak carries over the cut)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "curl-start",
+   "t": 0.6,
+   "sound": "a soft creak of plaster as the fingers curl (f18-f27)",
+   "cues": [
+    "curl-start"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 0.599,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.08,
+   "rise_db": 19.3,
+   "ok": true
+  },
+  {
+   "event": "curl-done",
+   "t": 0.9,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "milo-call",
+   "t": 0.967,
+   "sound": "(voice) BRODY dry and close at frame left; no sub-bass under it",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 0.967,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "cut-milo",
+   "t": 1.9333,
+   "sound": "(faint room tone)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "labels-in",
+   "t": 1.9333,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "cut-its",
+   "t": 3.3667,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 3.3696875,
+   "err_ms": 3.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "look-up",
+   "t": 5.49,
+   "sound": "(voice) BRODY under the doorway, frame left; his slides shuffle",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 5.49,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "hug",
+   "t": 6.62,
+   "sound": "(voice); his slides shuffle as he opens up; no comic sound (the shape is in frame)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 6.62,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "creep-start",
+   "t": 7.6333,
+   "sound": "a dry plastic creak per finger joint, slow (the peel, f229-f254, turns the joints most)",
+   "cues": [
+    "creep-start"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 7.632291666666666,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.06,
+   "rise_db": 17.9,
+   "ok": true
+  },
+  {
+   "event": "door-hold",
+   "t": 9.484,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "hands-down",
+   "t": 10.6667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "six-pulse",
+   "t": 11.4,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "cut-the",
+   "t": 12.2,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 12.195,
+   "err_ms": -5.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "sprint",
+   "t": 13.5333,
+   "sound": "fast footsteps from the first frame (the animator lists the foot-contact frames)",
+   "cues": [
+    "sprint"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 13.526291666666667,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.17,
+   "rise_db": 10.4,
+   "ok": true
+  },
+  {
+   "event": "creep-closer",
+   "t": 15.1333,
+   "sound": "a finger-joint creak",
+   "cues": [
+    "creep-closer"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 15.132291666666667,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 23.4,
+   "ok": true
+  },
+  {
+   "event": "cord-yank",
+   "t": 16.7667,
+   "sound": "the cord's ratchet",
+   "cues": [
+    "cord-yank"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 16.7656875,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 28.6,
+   "ok": true
+  },
+  {
+   "event": "cord-jam",
+   "t": 17.0667,
+   "sound": "the ratchet jamming (a hard plastic clack)",
+   "cues": [
+    "cord-jam"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 17.0596875,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 12.3,
+   "ok": true
+  },
+  {
+   "event": "grab",
+   "t": 18.3333,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "rip",
+   "t": 18.4667,
+   "sound": "a big plastic RRRIP",
+   "cues": [
+    "rip"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 18.4666875,
+   "err_ms": -0.0,
+   "own_onset_ms": 1.46,
+   "rise_db": 19.8,
+   "ok": true
+  },
+  {
+   "event": "rrrip-caption",
+   "t": 18.4667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "blind-down",
+   "t": 19.1333,
+   "sound": "the clatter as the blind comes down",
+   "cues": [
+    "blind-down"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 19.125291666666666,
+   "err_ms": -8.0,
+   "own_onset_ms": 0.06,
+   "rise_db": 13.7,
+   "ok": true
+  },
+  {
+   "event": "dawn",
+   "t": 20.0333,
+   "sound": "a warm whoosh as the light lands",
+   "cues": [
+    "dawn"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 20.033291666666667,
+   "err_ms": -0.0,
+   "own_onset_ms": 0.88,
+   "rise_db": 20.2,
+   "ok": true
+  },
+  {
+   "event": "clock-600",
+   "t": 20.0333,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "reveal",
+   "t": 20.4333,
+   "sound": "a deep sub hit on the cut (kept below the B17 peak), then morning room tone (a far street)",
+   "cues": [
+    "reveal"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 20.428291666666667,
+   "err_ms": -5.0,
+   "own_onset_ms": 1.81,
+   "rise_db": 13.6,
+   "ok": true
+  },
+  {
+   "event": "limbo",
+   "t": 23.1667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "squint",
+   "t": 23.69,
+   "sound": "(voice) BRODY a step out from under its arm, frame left",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 23.69,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "punch-small",
+   "t": 25.3,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 25.3,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "bwomp",
+   "t": 25.639,
+   "sound": "a small comic 'bwomp' just after 'small'",
+   "cues": [
+    "bwomp"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 25.638,
+   "err_ms": -1.0,
+   "own_onset_ms": 1.1,
+   "rise_db": 11.1,
+   "ok": true
+  },
+  {
+   "event": "rule3-strip",
+   "t": 26.2,
+   "sound": "a paper rustle as the strip lands",
+   "cues": [
+    "rule3-strip"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 26.201,
+   "err_ms": 1.0,
+   "own_onset_ms": 1.5,
+   "rise_db": 17.5,
+   "ok": true
+  },
+  {
+   "event": "chair-scrape",
+   "t": 28.9333,
+   "sound": "a chair scrape",
+   "cues": [
+    "chair-scrape"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 28.926291666666668,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.06,
+   "rise_db": 9.9,
+   "ok": true
+  },
+  {
+   "event": "finger-up",
+   "t": 29.557,
+   "sound": "(voice) BRODY beside it, frame left",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 29.557,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "name-tag",
+   "t": 29.557,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "step-up",
+   "t": 30.69,
+   "sound": "a small squeak as he steps up",
+   "cues": [
+    "step-up"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 30.69,
+   "err_ms": 0.0,
+   "own_onset_ms": 0.17,
+   "rise_db": 13.6,
+   "ok": true
+  },
+  {
+   "event": "eye-at-lens",
+   "t": 30.9667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "rule3-off",
+   "t": 32.0,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "pitch-cut",
+   "t": 32.5,
+   "sound": "(voice) room tone only under the lines",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 32.512,
+   "err_ms": 12.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "blink-pov",
+   "t": 34.6,
+   "sound": "a dry brass tick on the blink",
+   "cues": [
+    "blink-pov"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 34.599,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 25.5,
+   "ok": true
+  },
+  {
+   "event": "fall",
+   "t": 35.7667,
+   "sound": "a chair clatter on the cut",
+   "cues": [
+    "fall"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 35.7596875,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.1,
+   "rise_db": 14.3,
+   "ok": true
+  },
+  {
+   "event": "land",
+   "t": 36.2667,
+   "sound": "a body thud",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "stamp",
+   "t": 36.3,
+   "sound": "the stamp's dry thud",
+   "cues": [
+    "stamp"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 36.297979166666664,
+   "err_ms": -2.0,
+   "own_onset_ms": 0.21,
+   "rise_db": 9.9,
+   "ok": true
+  },
+  {
+   "event": "hands-mouth",
+   "t": 39.3667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "hands-lower",
+   "t": 40.761,
+   "sound": "(none: under his own line)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "leave",
+   "t": 40.761,
+   "sound": "(voice) BRODY on the floor under it (S13), pan -0.2, dry and close, read flat: no comic sound",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 40.761,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "cut-it",
+   "t": 42.0667,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 42.0516875,
+   "err_ms": -15.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "blink-lens",
+   "t": 42.85,
+   "sound": "a dry brass tick on the blink",
+   "cues": [
+    "blink-lens"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 42.849,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 26.5,
+   "ok": true
+  },
+  {
+   "event": "held-day",
+   "t": 44.046,
+   "sound": "(voice) daylight room tone under S10",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 44.046,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "cut-up",
+   "t": 45.8333,
+   "sound": "a fast-forward whirr starts on the cut",
+   "cues": [
+    "cut-up"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 45.83329166666667,
+   "err_ms": -0.0,
+   "own_onset_ms": 0.79,
+   "rise_db": 20.7,
+   "ok": true
+  },
+  {
+   "event": "clock-spin",
+   "t": 45.8333,
+   "sound": "(none: under the whirr)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "drop",
+   "t": 45.857,
+   "sound": "(voice, under the whirr)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 45.857,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "asleep",
+   "t": 47.212,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 47.212,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "jolt",
+   "t": 47.92,
+   "sound": "the whirr stops dead",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "offset",
+   "detected": 47.92,
+   "err_ms": 0.0,
+   "drop_db": 23.1,
+   "ok": true
+  },
+  {
+   "event": "stare",
+   "t": 49.22,
+   "sound": "(voice) BRODY on the couch beside Milo, pan -0.2, dry and close, read flat: no comic sound",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 49.22,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "nod",
+   "t": 49.22,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "sun-down",
+   "t": 50.091,
+   "sound": "(voice) BRODY, flat",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 50.091,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "cut-when",
+   "t": 51.5,
+   "sound": "(voice) a thin evening room tone under S05 (no sting)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 51.501,
+   "err_ms": 1.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "moves",
+   "t": 52.44,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 52.44,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "clock-558",
+   "t": 53.4,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "switch-slap",
+   "t": 53.4667,
+   "sound": "the slap of his palm on the plate",
+   "cues": [
+    "switch-slap"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 53.4596875,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.1,
+   "rise_db": 13.9,
+   "ok": true
+  },
+  {
+   "event": "switch-click",
+   "t": 54.0,
+   "sound": "a dead switch click (0.12 s before 'Still')",
+   "cues": [
+    "switch-click"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 53.993,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.06,
+   "rise_db": 11.7,
+   "ok": true
+  },
+  {
+   "event": "no-power",
+   "t": 54.125,
+   "sound": "(voice) NARRATOR",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 54.125,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "flashlight-click",
+   "t": 55.3667,
+   "sound": "a dead flashlight click (0.25 s after 'power.', 0.28 s before 'The')",
+   "cues": [
+    "flashlight-click"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 55.3616875,
+   "err_ms": -5.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 10.5,
+   "ok": true
+  },
+  {
+   "event": "shake-empty",
+   "t": 55.6667,
+   "sound": "the hollow rattle, kept LOW under 'The flashlight has' (the plan puts the line over the shake)",
+   "cues": [
+    "shake-empty"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 55.6656875,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 21.3,
+   "ok": true
+  },
+  {
+   "event": "empty-slot",
+   "t": 56.7,
+   "sound": "(voice) NARRATOR",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 56.7,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "remote-crack",
+   "t": 57.5667,
+   "sound": "the remote's back snapping off",
+   "cues": [
+    "remote-crack"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 57.5586875,
+   "err_ms": -8.0,
+   "own_onset_ms": 0.12,
+   "rise_db": 15.7,
+   "ok": true
+  },
+  {
+   "event": "batteries-pop",
+   "t": 57.6667,
+   "sound": "batteries pinging on the table",
+   "cues": [
+    "batteries-pop"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 57.6646875,
+   "err_ms": -2.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 10.7,
+   "ok": true
+  },
+  {
+   "event": "battery-roll",
+   "t": 57.7667,
+   "sound": "the battery rolling",
+   "cues": [
+    "battery-roll"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 57.7656875,
+   "err_ms": -1.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 14.8,
+   "ok": true
+  },
+  {
+   "event": "dive",
+   "t": 59.1,
+   "sound": "Brody's slide-sandal slap on the take-off; the dive thump on the floor contact (by 5.88 s: off 'I got it!')",
+   "cues": [
+    "dive"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 59.108,
+   "err_ms": 8.0,
+   "own_onset_ms": 0.19,
+   "rise_db": 9.5,
+   "ok": true
+  },
+  {
+   "event": "got-it",
+   "t": 59.316,
+   "sound": "(voice) BRODY diving under the couch, pan -0.2, dry and close, read flat: no comic sound",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 59.316,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "pop-up",
+   "t": 60.0667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "toss",
+   "t": 60.503,
+   "sound": "(voice) BRODY up beside his door, flat (no whoosh)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 60.503,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "catch",
+   "t": 61.1667,
+   "sound": "the catch (the battery smacks into his palm)",
+   "cues": [
+    "catch"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 61.1596875,
+   "err_ms": -7.0,
+   "own_onset_ms": 0.08,
+   "rise_db": 9.2,
+   "ok": true
+  },
+  {
+   "event": "battery-jam",
+   "t": 61.4,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "battery-home",
+   "t": 61.9,
+   "sound": "the battery clicking home",
+   "cues": [
+    "battery-home"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 61.896,
+   "err_ms": -4.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 9.2,
+   "ok": true
+  },
+  {
+   "event": "strip-slide",
+   "t": 62.3667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "too-late",
+   "t": 62.568,
+   "sound": "(voice) NARRATOR",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 62.568,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "strip-off",
+   "t": 63.3667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "black",
+   "t": 63.4667,
+   "sound": "one long door creak from the right of frame (Brody's side) and a small crack of wood",
+   "cues": [
+    "black"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 63.4586875,
+   "err_ms": -8.0,
+   "own_onset_ms": 0.08,
+   "rise_db": 11.8,
+   "ok": true
+  },
+  {
+   "event": "click-beam",
+   "t": 64.4667,
+   "sound": "the flashlight click on frame 1",
+   "cues": [
+    "click-beam"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 64.4626875,
+   "err_ms": -4.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 9.5,
+   "ok": true
+  },
+  {
+   "event": "clock-559",
+   "t": 64.4667,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "drift",
+   "t": 67.117,
+   "sound": "every sound cuts dead at the end of 'doors' (a 5-10 ms fade-out): 1.15 s of total digital silence to the peak",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "offset",
+   "detected": 67.117,
+   "err_ms": 0.0,
+   "drop_db": 74.3,
+   "ok": true
+  },
+  {
+   "event": "scare-peak",
+   "t": 68.2667,
+   "sound": "the scare peak on this frame: a hard brass CLACK with sub-bass, the loudest sound in the episode; then silence under the lines",
+   "cues": [
+    "scare-peak"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 68.2566875,
+   "err_ms": -10.0,
+   "own_onset_ms": 0.04,
+   "rise_db": 59.2,
+   "ok": true
+  },
+  {
+   "event": "close-cut",
+   "t": 72.1333,
+   "sound": "(none: silence, then 'Light holds it.')",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "light-holds",
+   "t": 72.329,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 72.329,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "shadows-dont",
+   "t": 73.63,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 73.63,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "if-turns",
+   "t": 74.918,
+   "sound": "(voice)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 74.918,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "out-loud",
+   "t": 77.48,
+   "sound": "(voice) MILO out loud, the narrator's exact render, placed behind the flashlight off frame left (pan -0.3), dry, over silence",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 77.48,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "cut-dont",
+   "t": 78.446,
+   "sound": "(voice) MILO, off frame left",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 78.446,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "tag-off",
+   "t": 79.86,
+   "sound": "(none)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "why",
+   "t": 79.86,
+   "sound": "(voice) BRODY front-on in the beam, his back to his own doorway, pan -0.2, dry, read flat, over silence",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 79.86,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "turn-start",
+   "t": 80.97,
+   "sound": "(voice) BRODY",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 80.97,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "turned",
+   "t": 81.6333,
+   "sound": "(none: 'me?' ended at local f91)",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  },
+  {
+   "event": "freeze",
+   "t": 81.7667,
+   "sound": "the 0.5 s freeze stinger (a dry hit with a short tail) on this frame, then the CTA over silence",
+   "cues": [
+    "freeze"
+   ],
+   "placed_err_ms": 0.0,
+   "kind": "onset",
+   "detected": 81.7586875,
+   "err_ms": -8.0,
+   "own_onset_ms": 0.31,
+   "rise_db": 59.2,
+   "ok": true
+  },
+  {
+   "event": "cta",
+   "t": 82.302,
+   "sound": "(voice) the CTA",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "voice",
+   "detected": 82.302,
+   "err_ms": 0.0,
+   "ok": true,
+   "detail": "voice word (the line itself)"
+  },
+  {
+   "event": "loop",
+   "t": 86.272,
+   "sound": "'his door.' ends; on the loop it hands over to B01's latch click on frame 0",
+   "cues": [],
+   "placed_err_ms": 0,
+   "kind": "none",
+   "ok": true,
+   "detail": "no sound by spec"
+  }
+ ],
+ "cues": [
+  {
+   "cue": "night room tone",
+   "stem": "fx",
+   "t": 0.0,
+   "end": 20.7333,
+   "anchor": "0.0 (0.4 s fade-in under the latch and the door) -> event reveal (0.3 s fade-out under the morning tone)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "night drone",
+   "stem": "music",
+   "t": 0.0,
+   "end": 20.0333,
+   "anchor": "0.0 (frame 1, a 0.25 s fade-in) -> event dawn (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 20.031291666666668,
+   "stop_err_ms": -2.0,
+   "stop_drop_db": 105.5,
+   "stop_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "door creak",
+   "stem": "fx",
+   "t": 0.0667,
+   "end": 1.57,
+   "anchor": "event door-swing (the door starts to move: S01 miloDoorSwing 0.05-0.5 s, EASE.out)",
+   "onset": 0.06570833333333333,
+   "onset_err_ms": -1.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "Brody's slides shuffle",
+   "stem": "fx",
+   "t": 5.7267,
+   "end": 6.8633,
+   "anchor": "S02b step landings (S02b.js: 0.46-1.08 s local) + the hug (f41)",
+   "onset": 5.7206875,
+   "onset_err_ms": -6.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "low pulse",
+   "stem": "music",
+   "t": 9.484,
+   "end": 20.0333,
+   "anchor": "event door-hold (the hold after 'door.') -> event dawn (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 20.031291666666668,
+   "stop_err_ms": -2.0,
+   "stop_drop_db": 105.5,
+   "stop_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "tug 1",
+   "stem": "fx",
+   "t": 17.3667,
+   "end": 17.7201,
+   "anchor": "S06b f22 (F521: a useless tug on the jammed cord)",
+   "onset": 17.3656875,
+   "onset_err_ms": -1.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "tug 2",
+   "stem": "fx",
+   "t": 17.6667,
+   "end": 17.9836,
+   "anchor": "S06b f31 (F530: a useless tug on the jammed cord)",
+   "onset": 17.6656875,
+   "onset_err_ms": -1.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "steps to the window",
+   "stem": "fx",
+   "t": 19.4667,
+   "end": 20.15,
+   "anchor": "S06c f34/f39/f44 (F584-594: three steps forward to the bare window)",
+   "onset": 19.4636875,
+   "onset_err_ms": -3.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "morning room tone, far street",
+   "stem": "fx",
+   "t": 20.4333,
+   "end": 67.117,
+   "anchor": "event reveal (0.6 s fade-in after the sub hit) -> event drift (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 67.117,
+   "stop_err_ms": 0.0,
+   "stop_drop_db": 74.3,
+   "stop_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "low tone",
+   "stem": "music",
+   "t": 20.4333,
+   "end": 44.88,
+   "anchor": "event reveal (0.8 s fade-in) -> B14's start (1 s crossfade out)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "low tone (B11, thinned)",
+   "stem": "music",
+   "t": 31.46,
+   "end": 36.2135,
+   "anchor": "B11: the same tone in its thinned stretch (1 s crossfades in and out)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "body thud (land)",
+   "stem": "fx",
+   "t": 36.1667,
+   "end": 36.7667,
+   "anchor": "S13 f12 (episode f1085): the contact measured from render/clips/S13.mp4 (timeline land f1088)",
+   "onset": 36.1606875,
+   "onset_err_ms": -6.0,
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "day tone",
+   "stem": "music",
+   "t": 43.83,
+   "end": 49.27,
+   "anchor": "B14's start (43.83 s, 1 s crossfade in) -> event jolt + 0.3 s (the sour), 1 s crossfade out into the cold tone",
+   "onset": "fades in",
+   "onset_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "cold tone",
+   "stem": "music",
+   "t": 48.22,
+   "end": 63.4667,
+   "anchor": "event jolt + 0.3 s (1 s crossfade in from the soured day tone) -> event black (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 63.4646875,
+   "stop_err_ms": -2.0,
+   "stop_drop_db": 114.9,
+   "stop_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "low pulse (returns)",
+   "stem": "music",
+   "t": 51.5,
+   "end": 63.4667,
+   "anchor": "event cut-when (S05 at sunset: fades in over its first beats) -> event black (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 63.4646875,
+   "stop_err_ms": -2.0,
+   "stop_drop_db": 114.9,
+   "stop_ok": true,
+   "ok": true
+  }
+ ],
+ "silence": [
+  {
+   "name": "B16: every sound cuts dead at the end of 'doors' (8 ms): total digital silence to the scare peak (the script: >= 1.0 s)",
+   "mix_silent_min_s": 1.0,
+   "window": [
+    67.117,
+    68.2667
+   ],
+   "fx_max": 0.0,
+   "music_max": 0.0,
+   "voice_ends": 67.117,
+   "mix_silent_from": 67.117,
+   "mix_silent_s": 1.15,
+   "mix_max_dbfs": -240.0,
+   "knock_onset_in_mix": 68.2566875,
+   "ok": true,
+   "longest_voice_free_s": 1.15,
+   "longest_voice_free_span": [
+    67.1171,
+    68.2667
+   ],
+   "its_mix_max_dbfs": -240.0
+  },
+  {
+   "name": "B17-B18: after the CLACK, silence under the lines (fx and music exact zero to the freeze)",
+   "mix_silent_min_s": 0.0,
+   "window": [
+    69.7667,
+    81.7667
+   ],
+   "fx_max": 0.0,
+   "music_max": 0.0,
+   "voice_ends": 81.475,
+   "mix_silent_from": 81.475,
+   "mix_silent_s": 0.292,
+   "mix_max_dbfs": -240.0,
+   "knock_onset_in_mix": 81.7586875,
+   "ok": true,
+   "longest_voice_free_s": 0.597,
+   "longest_voice_free_span": [
+    76.8631,
+    77.46
+   ],
+   "its_mix_max_dbfs": -240.0
+  },
+  {
+   "name": "B19: the CTA over silence after the freeze stinger (fx and music exact zero to the end)",
+   "mix_silent_min_s": 0.0,
+   "window": [
+    82.2667,
+    86.7
+   ],
+   "fx_max": 0.0,
+   "music_max": 0.0,
+   "voice_ends": 86.272,
+   "mix_silent_from": 86.272,
+   "mix_silent_s": 0.428,
+   "mix_max_dbfs": -240.0,
+   "knock_onset_in_mix": null,
+   "ok": true,
+   "longest_voice_free_s": 0.428,
+   "longest_voice_free_span": [
+    86.2721,
+    86.7
+   ],
+   "its_mix_max_dbfs": -240.0
+  }
+ ],
+ "end": {
+  "rms_last_100ms_dbfs": -200.0,
+  "last_sample_dbfs": -240.0,
+  "length_s": 86.7
+ },
+ "loudness": {
+  "mix.wav": {
+   "I_LUFS": -14.0,
+   "LRA_LU": 2.4,
+   "TP_dBTP": -1.8,
+   "loudnorm": {
+    "input_i": -14.07,
+    "input_tp": -1.8,
+    "input_lra": 2.3,
+    "input_thresh": -24.85
+   }
+  }
+ },
+ "voices": [
+  {
+   "beat": "B01",
+   "speaker": "BRODY",
+   "speech_band_db_median": 31.5,
+   "speech_band_db_worst100ms": 10.3,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.999,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.001,
+   "sii_ok": true,
+   "heard_voice": "MY LORD",
+   "match_voice": 0.0,
+   "heard_mix": "MY LORD",
+   "match_mix": 0.0,
+   "dry_match": 0.0,
+   "masked": false
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 33.1,
+   "speech_band_db_worst100ms": 12.8,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "NO THAT'S NOT ME",
+   "match_voice": 1.0,
+   "heard_mix": "YES THAT'S NOT ME",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 36.3,
+   "speech_band_db_worst100ms": 24.2,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "NO IT'S BEEN USING MY VOICE I",
+   "match_voice": 1.0,
+   "heard_mix": "YES IT'S BEEN USING MY VOICE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B03",
+   "speaker": "BRODY",
+   "speech_band_db_median": 39.4,
+   "speech_band_db_worst100ms": 21.6,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.997,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.003,
+   "sii_ok": true,
+   "heard_voice": "AND BROTHER",
+   "match_voice": 0.0,
+   "heard_mix": "BROTHER BROTHER",
+   "match_mix": 0.0,
+   "dry_match": 0.0,
+   "masked": false
+  },
+  {
+   "beat": "B03",
+   "speaker": "BRODY",
+   "speech_band_db_median": 33.8,
+   "speech_band_db_worst100ms": 26.3,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "YOU SEE YOU GOT TALL",
+   "match_voice": 1.0,
+   "heard_mix": "YOU GOT TALL",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 30.4,
+   "speech_band_db_worst100ms": 14.5,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "YES IT TAKES WHOEVER OPENS ITS DOOR",
+   "match_voice": 1.0,
+   "heard_mix": "YES IT TAKES WHOEVER OPENS ITS DOOR",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 35.4,
+   "speech_band_db_worst100ms": 21.3,
+   "music_under_voice_db": 18.9,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "ONE SUNRISES AT SIX SUN",
+   "match_voice": 0.5,
+   "heard_mix": "THREE SUNRISES AT SIX SUN",
+   "match_mix": 0.5,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 33.3,
+   "speech_band_db_worst100ms": 25.2,
+   "music_under_voice_db": 19.6,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "WELL THE BLINDS ARE SHUT AND",
+   "match_voice": 1.0,
+   "heard_mix": "WELL THE BLINDS ARE SHUT SAID",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 39.8,
+   "speech_band_db_worst100ms": 25.0,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "YES IT CAN'T MOVE IN THE LIGHT",
+   "match_voice": 1.0,
+   "heard_mix": "YES IT CAN'T MOVE IN THE LIGHT",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B08",
+   "speaker": "BRODY",
+   "speech_band_db_median": 41.2,
+   "speech_band_db_worst100ms": 26.7,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "AND BROTHER",
+   "match_voice": 0.0,
+   "heard_mix": "BROTHER BROAD",
+   "match_mix": 0.0,
+   "dry_match": 0.0,
+   "masked": false
+  },
+  {
+   "beat": "B08",
+   "speaker": "BRODY",
+   "speech_band_db_median": 39.6,
+   "speech_band_db_worst100ms": 23.9,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "NO YOUR JACKET'S TOO SMALL",
+   "match_voice": 1.0,
+   "heard_mix": "WELL YOUR JACKET'S TOO SMALL",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 38.9,
+   "speech_band_db_worst100ms": 25.7,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "THREE RULE THREE NEVER LOOK THROUGH THE PEEP HOLE THREE",
+   "match_voice": 0.86,
+   "heard_mix": "THREE RULE THREE NEVER LOOK THROUGH THE PEEP HOLE",
+   "match_mix": 0.86,
+   "dry_match": 0.86,
+   "masked": false
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "speech_band_db_median": 37.8,
+   "speech_band_db_worst100ms": 7.0,
+   "music_under_voice_db": 19.7,
+   "sii_mix": 0.999,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.001,
+   "sii_ok": true,
+   "heard_voice": "NO THAT'S NOT A PEEP HOLE SAID",
+   "match_voice": 0.75,
+   "heard_mix": "YES THAT'S NOT A PEEP HOLE SAID",
+   "match_mix": 0.75,
+   "dry_match": 0.75,
+   "masked": false
+  },
+  {
+   "beat": "B10",
+   "speaker": "BRODY",
+   "speech_band_db_median": 31.4,
+   "speech_band_db_worst100ms": 14.0,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.991,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.009,
+   "sii_ok": true,
+   "heard_voice": "YES THAT'S A FACE",
+   "match_voice": 1.0,
+   "heard_mix": "HE SAID THAT'S A FACE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 39.4,
+   "speech_band_db_worst100ms": 27.2,
+   "music_under_voice_db": 35.4,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "AND PITCH BLACK INSIDE",
+   "match_voice": 1.0,
+   "heard_mix": "PINK PITCH BLACK INSIDE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B11",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 31.3,
+   "speech_band_db_worst100ms": -1.3,
+   "music_under_voice_db": 38.1,
+   "sii_mix": 0.986,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.014,
+   "sii_ok": true,
+   "heard_voice": "THEN THE BLACK BLINKS AND",
+   "match_voice": 1.0,
+   "heard_mix": "THEN THE BLACK BLINKS",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B12",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 33.3,
+   "speech_band_db_worst100ms": 10.9,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.995,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.005,
+   "sii_ok": true,
+   "heard_voice": "IT LOOKED BACK IT WAS",
+   "match_voice": 1.0,
+   "heard_mix": "IT LOOKED BACK",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B12",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 40.7,
+   "speech_band_db_worst100ms": 25.3,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "NOW IT KNOWS HIS FACE",
+   "match_voice": 1.0,
+   "heard_mix": "NOW IT KNOWS HIS FACE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B13",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 40.2,
+   "speech_band_db_worst100ms": 24.8,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "SILENCE SILENCE WON'T HIDE HIM",
+   "match_voice": 1.0,
+   "heard_mix": "SILENCE SILENCE WON'T HIDE HIM",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B13",
+   "speaker": "BRODY",
+   "speech_band_db_median": 39.5,
+   "speech_band_db_worst100ms": 26.8,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "WELL THEN I'LL JUST LEAVE I",
+   "match_voice": 1.0,
+   "heard_mix": "WELL THEN I'LL JUST LEAVE I",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B13",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 31.5,
+   "speech_band_db_worst100ms": 6.0,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.982,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.018,
+   "sii_ok": true,
+   "heard_voice": "BUT IT CAN FIND HIM ANYWHERE",
+   "match_voice": 1.0,
+   "heard_mix": "YES IT CAN FIND HIM ANYWHERE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 24.6,
+   "speech_band_db_worst100ms": 5.1,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.999,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.001,
+   "sii_ok": true,
+   "heard_voice": "BUT ALL DAY THE LIGHT HOLDS IT AND",
+   "match_voice": 1.0,
+   "heard_mix": "YES ALL DAY THE LIGHT HOLDS IT",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 18.5,
+   "speech_band_db_worst100ms": 6.6,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.966,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.034,
+   "sii_ok": true,
+   "heard_voice": "AND UP ALL NIGHT",
+   "match_voice": 1.0,
+   "heard_mix": "BUT UP ALL NIGHT",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 16.9,
+   "speech_band_db_worst100ms": 4.6,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.982,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.018,
+   "sii_ok": true,
+   "heard_voice": "THEN WE SLEEP STRAIGHT TO SUNSET AND",
+   "match_voice": 1.0,
+   "heard_mix": "WELL WE SLEEP STRAIGHT TO SUNSET AND",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B14",
+   "speaker": "BRODY",
+   "speech_band_db_median": 37.7,
+   "speech_band_db_worst100ms": 18.1,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 0.999,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.001,
+   "sii_ok": true,
+   "heard_voice": "AND BROTHER",
+   "match_voice": 0.0,
+   "heard_mix": "BROTHER BROTHER",
+   "match_mix": 0.0,
+   "dry_match": 0.0,
+   "masked": false
+  },
+  {
+   "beat": "B14",
+   "speaker": "BRODY",
+   "speech_band_db_median": 33.7,
+   "speech_band_db_worst100ms": 19.3,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "WELL THE SUN'S GOING DOWN",
+   "match_voice": 1.0,
+   "heard_mix": "YES THE SUN'S GOING DOWN",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B14",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 33.5,
+   "speech_band_db_worst100ms": 17.1,
+   "music_under_voice_db": 19.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "BUT WHEN THE LIGHT GOES IT MOVES",
+   "match_voice": 1.0,
+   "heard_mix": "THEN WHEN THE LIGHT GOES IT MOVES",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B15",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 34.9,
+   "speech_band_db_worst100ms": 23.0,
+   "music_under_voice_db": 15.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "STILL NO POWER BUT",
+   "match_voice": 1.0,
+   "heard_mix": "STILL NO POWER",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B15",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 33.1,
+   "speech_band_db_worst100ms": 16.1,
+   "music_under_voice_db": 15.5,
+   "sii_mix": 0.999,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.001,
+   "sii_ok": true,
+   "heard_voice": "YES THE FLASHLIGHT HAS NO BATTERIES",
+   "match_voice": 1.0,
+   "heard_mix": "YES THE FLASHLIGHT HAS NO BATTERIES",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B15",
+   "speaker": "BRODY",
+   "speech_band_db_median": 31.4,
+   "speech_band_db_worst100ms": 15.7,
+   "music_under_voice_db": 15.5,
+   "sii_mix": 0.992,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.008,
+   "sii_ok": true,
+   "heard_voice": "I GOT IT AND",
+   "match_voice": 1.0,
+   "heard_mix": "I ASKED I GOT IT ISN'T",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B15",
+   "speaker": "BRODY",
+   "speech_band_db_median": 37.7,
+   "speech_band_db_worst100ms": 27.9,
+   "music_under_voice_db": 15.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "I CATCH SAID",
+   "match_voice": 1.0,
+   "heard_mix": "CALL CATCH SAID HE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B15",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 36.1,
+   "speech_band_db_worst100ms": 21.3,
+   "music_under_voice_db": 15.5,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "IT IS TOO LATE",
+   "match_voice": 1.0,
+   "heard_mix": "TOO TOO LATE TOO LATE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B16",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 44.9,
+   "speech_band_db_worst100ms": 29.6,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "THEN IN ONE SECOND OF DARK IT SWITCHED DOORS AND",
+   "match_voice": 1.0,
+   "heard_mix": "THEN IN ONE SECOND OF DARK IT SWITCHED DOORS",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 83.5,
+   "speech_band_db_worst100ms": 25.7,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "YES THIS TIME HE DIDN'T SAY A WORD HE SAID",
+   "match_voice": 1.0,
+   "heard_mix": "YES THIS TIME HE DIDN'T SAY A WORD HE SAID",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 171.1,
+   "speech_band_db_worst100ms": 164.2,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "BUT IT FOUND HIM ANYWAY",
+   "match_voice": 1.0,
+   "heard_mix": "BUT IT FOUND HIM ANYWAY",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 173.8,
+   "speech_band_db_worst100ms": 165.7,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "LIGHT HOLDS IT AND",
+   "match_voice": 1.0,
+   "heard_mix": "LIGHT HOLDS IT AND",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 171.6,
+   "speech_band_db_worst100ms": 164.3,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "YES SHADOWS DON'T",
+   "match_voice": 1.0,
+   "heard_mix": "YES SHADOWS DON'T",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B17",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 170.3,
+   "speech_band_db_worst100ms": 163.8,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "THEN IF HE TURNS HIS SHADOW HITS ITS HAND",
+   "match_voice": 1.0,
+   "heard_mix": "BUT IF HE TURNS HIS SHADOW HITS ITS HAND",
+   "match_mix": 1.0,
+   "dry_match": 0.88,
+   "masked": false
+  },
+  {
+   "beat": "B18",
+   "speaker": "MILO",
+   "speech_band_db_median": 171.5,
+   "speech_band_db_worst100ms": 163.2,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "AND BRODIE",
+   "match_voice": 1.0,
+   "heard_mix": "AND BRODIE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B18",
+   "speaker": "MILO",
+   "speech_band_db_median": 171.0,
+   "speech_band_db_worst100ms": 165.5,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "NO DON'T TURN AROUND",
+   "match_voice": 1.0,
+   "heard_mix": "NO DON'T TURN AROUND",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B18",
+   "speaker": "BRODY",
+   "speech_band_db_median": 172.5,
+   "speech_band_db_worst100ms": 164.4,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "WHY HE",
+   "match_voice": 1.0,
+   "heard_mix": "WHY HE",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B18",
+   "speaker": "BRODY",
+   "speech_band_db_median": 170.7,
+   "speech_band_db_worst100ms": 169.8,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "WELL WHAT'S BEHIND ME",
+   "match_voice": 1.0,
+   "heard_mix": "WELL WHAT'S BEHIND ME",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 172.3,
+   "speech_band_db_worst100ms": 163.1,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "BUT HIT ONE THOUSAND LIKES FOR PART FOUR AND",
+   "match_voice": 1.0,
+   "heard_mix": "YES HIT ONE THOUSAND LIKES FOR PART FOUR AND",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  },
+  {
+   "beat": "B19",
+   "speaker": "NARRATOR",
+   "speech_band_db_median": 170.4,
+   "speech_band_db_worst100ms": 164.9,
+   "music_under_voice_db": null,
+   "sii_mix": 1.0,
+   "sii_voice_alone": 1.0,
+   "sii_loss": 0.0,
+   "sii_ok": true,
+   "heard_voice": "THEN BEFORE BRODIE TURNS TO HIS DOOR HE SAYS",
+   "match_voice": 1.0,
+   "heard_mix": "THEN BEFORE BRODIE TURNS TO HIS DOOR OPEN",
+   "match_mix": 1.0,
+   "dry_match": 1.0,
+   "masked": false
+  }
+ ],
+ "all_events_ok": true,
+ "all_cues_ok": true,
+ "audibility": {
+  "min_db": 6.0,
+  "measured": 45,
+  "weak": [],
+  "weakest": [
+   {
+    "cue": "step-up",
+    "t": 30.69,
+    "audible_db": 10.8,
+    "band_hz": 2000,
+    "at_s": 0.0
+   },
+   {
+    "cue": "stamp",
+    "t": 36.3,
+    "audible_db": 14.5,
+    "band_hz": 100,
+    "at_s": 0.0
+   },
+   {
+    "cue": "low pulse (returns)",
+    "t": 51.5,
+    "audible_db": 21.9,
+    "band_hz": 400,
+    "at_s": 1.585
+   },
+   {
+    "cue": "steps to the window",
+    "t": 19.4667,
+    "audible_db": 22.5,
+    "band_hz": 3150,
+    "at_s": 0.335
+   },
+   {
+    "cue": "Brody's slides shuffle",
+    "t": 5.7267,
+    "audible_db": 22.6,
+    "band_hz": 500,
+    "at_s": 0.125
+   },
+   {
+    "cue": "body thud (land)",
+    "t": 36.1667,
+    "audible_db": 22.8,
+    "band_hz": 1000,
+    "at_s": 0.0
+   },
+   {
+    "cue": "shake-empty",
+    "t": 55.6667,
+    "audible_db": 24.5,
+    "band_hz": 800,
+    "at_s": 0.32
+   },
+   {
+    "cue": "low pulse",
+    "t": 9.484,
+    "audible_db": 27.3,
+    "band_hz": 400,
+    "at_s": 0.855
+   }
+  ]
+ },
+ "all_voices_sii_ok": true,
+ "mp4": null,
+ "music_under_voice_db_median": 19.5,
+ "clicks": [
+  {
+   "stem": "fx",
+   "t": 1.2536,
+   "edge": "latch",
+   "hf_db": -68.4,
+   "hf_before_db": -69.7,
+   "jump_db": 1.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 1.4413,
+   "edge": "B01 s1 BRODY",
+   "hf_db": -103.5,
+   "hf_before_db": -79.0,
+   "jump_db": -24.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 1.57,
+   "edge": "door creak",
+   "hf_db": -68.3,
+   "hf_before_db": -68.0,
+   "jump_db": -0.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 1.933,
+   "edge": "curl-start",
+   "hf_db": -69.2,
+   "hf_before_db": -68.6,
+   "jump_db": -0.6,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 2.96,
+   "edge": "B02 s1 NARRATOR",
+   "hf_db": -123.0,
+   "hf_before_db": -92.6,
+   "jump_db": -30.4,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 4.8165,
+   "edge": "B02 s2 NARRATOR",
+   "hf_db": -126.6,
+   "hf_before_db": -94.8,
+   "jump_db": -31.7,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 5.9351,
+   "edge": "B03 s1 BRODY",
+   "hf_db": -110.4,
+   "hf_before_db": -71.1,
+   "jump_db": -39.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 6.8633,
+   "edge": "Brody's slides shuffle",
+   "hf_db": -68.7,
+   "hf_before_db": -70.2,
+   "jump_db": 1.5,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 7.0397,
+   "edge": "B03 s2 BRODY",
+   "hf_db": -120.0,
+   "hf_before_db": -72.0,
+   "jump_db": -48.0,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 9.4838,
+   "edge": "B04 s1 NARRATOR",
+   "hf_db": -129.9,
+   "hf_before_db": -99.7,
+   "jump_db": -30.2,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 10.1833,
+   "edge": "creep-start",
+   "hf_db": -69.3,
+   "hf_before_db": -61.9,
+   "jump_db": -7.4,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 11.7931,
+   "edge": "B05 s1 NARRATOR",
+   "hf_db": -124.8,
+   "hf_before_db": -93.9,
+   "jump_db": -30.9,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 13.2279,
+   "edge": "B05 s2 NARRATOR",
+   "hf_db": -128.9,
+   "hf_before_db": -96.1,
+   "jump_db": -32.8,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 16.3633,
+   "edge": "creep-closer",
+   "hf_db": -67.0,
+   "hf_before_db": -57.1,
+   "jump_db": -9.9,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 17.5954,
+   "edge": "cord-jam",
+   "hf_db": -65.8,
+   "hf_before_db": -59.2,
+   "jump_db": -6.6,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 17.7201,
+   "edge": "tug 1",
+   "hf_db": -44.0,
+   "hf_before_db": -41.4,
+   "jump_db": -2.6,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 17.9836,
+   "edge": "tug 2",
+   "hf_db": -70.6,
+   "hf_before_db": -67.1,
+   "jump_db": -3.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 19.1536,
+   "edge": "rip",
+   "hf_db": -31.3,
+   "hf_before_db": -31.4,
+   "jump_db": 0.1,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 19.4863,
+   "edge": "sprint",
+   "hf_db": -55.1,
+   "hf_before_db": -49.3,
+   "jump_db": -5.8,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 19.7367,
+   "edge": "blind-down",
+   "hf_db": -68.6,
+   "hf_before_db": -67.9,
+   "jump_db": -0.7,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 20.0333,
+   "edge": "night drone",
+   "hf_db": -87.2,
+   "hf_before_db": -74.8,
+   "jump_db": -12.4,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 20.0333,
+   "edge": "low pulse",
+   "hf_db": -87.2,
+   "hf_before_db": -74.8,
+   "jump_db": -12.4,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 20.15,
+   "edge": "steps to the window",
+   "hf_db": -55.1,
+   "hf_before_db": -51.3,
+   "jump_db": -3.8,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 20.7333,
+   "edge": "night room tone",
+   "hf_db": -72.6,
+   "hf_before_db": -71.1,
+   "jump_db": -1.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 22.0333,
+   "edge": "reveal",
+   "hf_db": -68.9,
+   "hf_before_db": -68.4,
+   "jump_db": -0.5,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 22.5658,
+   "edge": "B07 s1 NARRATOR",
+   "hf_db": -119.4,
+   "hf_before_db": -94.2,
+   "jump_db": -25.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 24.1351,
+   "edge": "B08 s1 BRODY",
+   "hf_db": -110.4,
+   "hf_before_db": -71.1,
+   "jump_db": -39.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 25.6089,
+   "edge": "B08 s2 BRODY",
+   "hf_db": -123.5,
+   "hf_before_db": -80.9,
+   "jump_db": -42.6,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 25.999,
+   "edge": "bwomp",
+   "hf_db": -68.1,
+   "hf_before_db": -65.7,
+   "jump_db": -2.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 27.443,
+   "edge": "rule3-strip",
+   "hf_db": -68.8,
+   "hf_before_db": -68.5,
+   "jump_db": -0.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 28.417,
+   "edge": "B09 s1 NARRATOR",
+   "hf_db": -125.4,
+   "hf_before_db": -97.0,
+   "jump_db": -28.4,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 29.32,
+   "edge": "chair-scrape",
+   "hf_db": -67.8,
+   "hf_before_db": -67.4,
+   "jump_db": -0.5,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 30.0077,
+   "edge": "B10 s1 BRODY",
+   "hf_db": -101.0,
+   "hf_before_db": -74.7,
+   "jump_db": -26.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 30.83,
+   "edge": "step-up",
+   "hf_db": -70.1,
+   "hf_before_db": -68.6,
+   "jump_db": -1.5,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 31.1088,
+   "edge": "B10 s2 BRODY",
+   "hf_db": -113.2,
+   "hf_before_db": -70.7,
+   "jump_db": -42.6,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 33.717,
+   "edge": "B11 s1 NARRATOR",
+   "hf_db": -123.6,
+   "hf_before_db": -95.4,
+   "jump_db": -28.2,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 35.1635,
+   "edge": "B11 s2 NARRATOR",
+   "hf_db": -133.7,
+   "hf_before_db": -97.4,
+   "jump_db": -36.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 35.2,
+   "edge": "blink-pov",
+   "hf_db": -67.5,
+   "hf_before_db": -67.6,
+   "jump_db": 0.2,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 36.2135,
+   "edge": "low tone (B11, thinned)",
+   "hf_db": -106.3,
+   "hf_before_db": -104.4,
+   "jump_db": -1.8,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 36.3923,
+   "edge": "fall",
+   "hf_db": -68.0,
+   "hf_before_db": -67.5,
+   "jump_db": -0.5,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 36.667,
+   "edge": "B12 s1 NARRATOR",
+   "hf_db": -121.9,
+   "hf_before_db": -93.7,
+   "jump_db": -28.2,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 36.7667,
+   "edge": "body thud (land)",
+   "hf_db": -67.1,
+   "hf_before_db": -67.6,
+   "jump_db": 0.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 36.8,
+   "edge": "stamp",
+   "hf_db": -68.3,
+   "hf_before_db": -67.1,
+   "jump_db": -1.2,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 38.2657,
+   "edge": "B12 s2 NARRATOR",
+   "hf_db": -120.6,
+   "hf_before_db": -95.9,
+   "jump_db": -24.6,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 40.1374,
+   "edge": "B13 s1 NARRATOR",
+   "hf_db": -121.1,
+   "hf_before_db": -96.3,
+   "jump_db": -24.8,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 41.6482,
+   "edge": "B13 s2 BRODY",
+   "hf_db": -110.0,
+   "hf_before_db": -81.4,
+   "jump_db": -28.7,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 43.3834,
+   "edge": "B13 s3 NARRATOR",
+   "hf_db": -128.4,
+   "hf_before_db": -97.5,
+   "jump_db": -31.0,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 43.45,
+   "edge": "blink-lens",
+   "hf_db": -67.2,
+   "hf_before_db": -67.6,
+   "jump_db": 0.4,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 44.88,
+   "edge": "low tone",
+   "hf_db": -131.4,
+   "hf_before_db": -131.1,
+   "jump_db": -0.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 45.44,
+   "edge": "B14 s1 NARRATOR",
+   "hf_db": -132.6,
+   "hf_before_db": -96.5,
+   "jump_db": -36.1,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 46.6843,
+   "edge": "B14 s2 NARRATOR",
+   "hf_db": -118.4,
+   "hf_before_db": -92.7,
+   "jump_db": -25.7,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 47.92,
+   "edge": "cut-up",
+   "hf_db": -61.2,
+   "hf_before_db": -49.2,
+   "jump_db": -12.1,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 48.5046,
+   "edge": "B14 s3 NARRATOR",
+   "hf_db": -131.4,
+   "hf_before_db": -98.3,
+   "jump_db": -33.1,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 49.27,
+   "edge": "day tone",
+   "hf_db": -81.5,
+   "hf_before_db": -79.8,
+   "jump_db": -1.7,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 49.6651,
+   "edge": "B14 s4 BRODY",
+   "hf_db": -110.4,
+   "hf_before_db": -71.1,
+   "jump_db": -39.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 51.0838,
+   "edge": "B14 s5 BRODY",
+   "hf_db": -109.8,
+   "hf_before_db": -84.5,
+   "jump_db": -25.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 52.8994,
+   "edge": "B14 s6 NARRATOR",
+   "hf_db": -114.8,
+   "hf_before_db": -92.5,
+   "jump_db": -22.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 53.5867,
+   "edge": "switch-slap",
+   "hf_db": -69.0,
+   "hf_before_db": -67.9,
+   "jump_db": -1.2,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 55.0595,
+   "edge": "switch-click",
+   "hf_db": -72.5,
+   "hf_before_db": -70.7,
+   "jump_db": -1.8,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 55.1186,
+   "edge": "B15 s1 NARRATOR",
+   "hf_db": -117.1,
+   "hf_before_db": -92.6,
+   "jump_db": -24.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 56.2212,
+   "edge": "shake-empty",
+   "hf_db": -70.2,
+   "hf_before_db": -71.2,
+   "jump_db": 1.0,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 56.4229,
+   "edge": "flashlight-click",
+   "hf_db": -72.4,
+   "hf_before_db": -70.7,
+   "jump_db": -1.6,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 57.3082,
+   "edge": "B15 s2 NARRATOR",
+   "hf_db": -120.1,
+   "hf_before_db": -95.5,
+   "jump_db": -24.6,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 57.9667,
+   "edge": "remote-crack",
+   "hf_db": -47.3,
+   "hf_before_db": -45.9,
+   "jump_db": -1.4,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 58.1734,
+   "edge": "batteries-pop",
+   "hf_db": -70.3,
+   "hf_before_db": -66.7,
+   "jump_db": -3.6,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 59.0434,
+   "edge": "battery-roll",
+   "hf_db": -69.9,
+   "hf_before_db": -68.6,
+   "jump_db": -1.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 59.9366,
+   "edge": "B15 s3 BRODY",
+   "hf_db": -108.6,
+   "hf_before_db": -76.3,
+   "jump_db": -32.3,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 60.0467,
+   "edge": "dive",
+   "hf_db": -70.8,
+   "hf_before_db": -70.6,
+   "jump_db": -0.2,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 60.9732,
+   "edge": "B15 s4 BRODY",
+   "hf_db": -113.8,
+   "hf_before_db": -72.0,
+   "jump_db": -41.7,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 61.2467,
+   "edge": "catch",
+   "hf_db": -70.4,
+   "hf_before_db": -69.3,
+   "jump_db": -1.0,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 62.0118,
+   "edge": "battery-home",
+   "hf_db": -69.7,
+   "hf_before_db": -66.6,
+   "jump_db": -3.2,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 63.2318,
+   "edge": "B15 s5 NARRATOR",
+   "hf_db": -134.5,
+   "hf_before_db": -98.9,
+   "jump_db": -35.6,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 63.4667,
+   "edge": "low pulse (returns)",
+   "hf_db": -85.6,
+   "hf_before_db": -71.1,
+   "jump_db": -14.5,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 63.4667,
+   "edge": "cold tone",
+   "hf_db": -85.6,
+   "hf_before_db": -71.1,
+   "jump_db": -14.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 64.3167,
+   "edge": "black",
+   "hf_db": -70.6,
+   "hf_before_db": -69.8,
+   "jump_db": -0.8,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 65.5229,
+   "edge": "click-beam",
+   "hf_db": -73.5,
+   "hf_before_db": -71.7,
+   "jump_db": -1.8,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 67.117,
+   "edge": "morning room tone, far street",
+   "hf_db": -85.9,
+   "hf_before_db": -71.8,
+   "jump_db": -14.1,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 67.1171,
+   "edge": "B16 s1 NARRATOR",
+   "hf_db": -132.8,
+   "hf_before_db": -96.8,
+   "jump_db": -36.0,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 69.7667,
+   "edge": "scare-peak",
+   "hf_db": -200.0,
+   "hf_before_db": -152.3,
+   "jump_db": -47.7,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 70.3868,
+   "edge": "B17 s1 NARRATOR",
+   "hf_db": -116.3,
+   "hf_before_db": -94.2,
+   "jump_db": -22.0,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 71.914,
+   "edge": "B17 s2 NARRATOR",
+   "hf_db": -112.9,
+   "hf_before_db": -91.0,
+   "jump_db": -21.9,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 73.202,
+   "edge": "B17 s3 NARRATOR",
+   "hf_db": -117.9,
+   "hf_before_db": -94.2,
+   "jump_db": -23.7,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 74.5013,
+   "edge": "B17 s4 NARRATOR",
+   "hf_db": -121.8,
+   "hf_before_db": -97.7,
+   "jump_db": -24.2,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 76.8631,
+   "edge": "B17 s5 NARRATOR",
+   "hf_db": -133.2,
+   "hf_before_db": -100.8,
+   "jump_db": -32.4,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 78.0333,
+   "edge": "B18 s1 MILO",
+   "hf_db": -127.0,
+   "hf_before_db": -88.2,
+   "jump_db": -38.8,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 79.4433,
+   "edge": "B18 s2 MILO",
+   "hf_db": -113.2,
+   "hf_before_db": -88.5,
+   "jump_db": -24.7,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 80.2567,
+   "edge": "B18 s3 BRODY",
+   "hf_db": -96.0,
+   "hf_before_db": -70.1,
+   "jump_db": -25.8,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 81.4749,
+   "edge": "B18 s4 BRODY",
+   "hf_db": -118.0,
+   "hf_before_db": -78.1,
+   "jump_db": -39.9,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 82.2667,
+   "edge": "freeze",
+   "hf_db": -119.2,
+   "hf_before_db": -89.9,
+   "jump_db": -29.3,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 84.1995,
+   "edge": "B19 s1 NARRATOR",
+   "hf_db": -118.9,
+   "hf_before_db": -95.5,
+   "jump_db": -23.5,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 86.2721,
+   "edge": "B19 s2 NARRATOR",
+   "hf_db": -116.5,
+   "hf_before_db": -94.9,
+   "jump_db": -21.5,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 86.7,
+   "edge": "end of file",
+   "hf_db": -200.0,
+   "hf_before_db": -200.0,
+   "jump_db": 0.0,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 86.7,
+   "edge": "end of file",
+   "hf_db": -200.0,
+   "hf_before_db": -200.0,
+   "jump_db": 0.0,
+   "click": false
+  },
+  {
+   "stem": "voice",
+   "t": 86.7,
+   "edge": "end of file",
+   "hf_db": -200.0,
+   "hf_before_db": -200.0,
+   "jump_db": 0.0,
+   "click": false
+  }
+ ],
+ "biggest_scare": {
+  "scare": "scare-peak",
+  "t": 68.2667,
+  "full": {
+   "scare_M_max": -6.8,
+   "loudest_voice_line": "B09 NARRATOR",
+   "its_M_max": -10.7,
+   "margin_db": 3.9,
+   "per_line": {
+    "B01 BRODY": -12.5,
+    "B02 NARRATOR": -11.5,
+    "B03 BRODY": -12.3,
+    "B04 NARRATOR": -11.3,
+    "B05 NARRATOR": -11.5,
+    "B07 NARRATOR": -11.6,
+    "B08 BRODY": -12.0,
+    "B09 NARRATOR": -10.7,
+    "B10 BRODY": -12.6,
+    "B11 NARRATOR": -11.0,
+    "B12 NARRATOR": -11.0,
+    "B13 NARRATOR": -12.2,
+    "B13 BRODY": -11.8,
+    "B14 NARRATOR": -11.7,
+    "B14 BRODY": -11.4,
+    "B15 NARRATOR": -11.3,
+    "B15 BRODY": -12.5,
+    "B16 NARRATOR": -10.8,
+    "B17 NARRATOR": -11.3,
+    "B18 MILO": -11.9,
+    "B18 BRODY": -12.2,
+    "B19 NARRATOR": -11.5
+   }
+  },
+  "hp250": {
+   "scare_M_max": -8.6,
+   "loudest_voice_line": "B09 NARRATOR",
+   "its_M_max": -11.5,
+   "margin_db": 2.9,
+   "per_line": {
+    "B01 BRODY": -13.9,
+    "B02 NARRATOR": -13.1,
+    "B03 BRODY": -13.4,
+    "B04 NARRATOR": -12.1,
+    "B05 NARRATOR": -12.6,
+    "B07 NARRATOR": -13.4,
+    "B08 BRODY": -13.3,
+    "B09 NARRATOR": -11.5,
+    "B10 BRODY": -13.7,
+    "B11 NARRATOR": -11.9,
+    "B12 NARRATOR": -12.0,
+    "B13 NARRATOR": -13.6,
+    "B13 BRODY": -13.1,
+    "B14 NARRATOR": -12.6,
+    "B14 BRODY": -12.4,
+    "B15 NARRATOR": -12.6,
+    "B15 BRODY": -13.4,
+    "B16 NARRATOR": -12.3,
+    "B17 NARRATOR": -12.0,
+    "B18 MILO": -13.2,
+    "B18 BRODY": -13.5,
+    "B19 NARRATOR": -12.0
+   }
+  },
+  "loudest_ok": true,
+  "stinger": {
+   "event": "freeze",
+   "margin_db": 1.0,
+   "mix.wav": {
+    "scare_window_s": [
+     68.267,
+     68.767
+    ],
+    "stinger_window_s": [
+     81.767,
+     82.267
+    ],
+    "scare_tp_dbtp": -1.8,
+    "stinger_tp_dbtp": -5.6,
+    "tp_margin_db": 3.8,
+    "scare_M_max": -6.8,
+    "stinger_M_max": -17.4,
+    "ok": true
+   },
+   "ok": true
+  }
+ },
+ "checks": [
+  {
+   "name": "sync: every event cue on its event (<= 0.5 ms) and its onset detected in the fx stem within +-1 frame",
+   "pass": true,
+   "measured": "97 events (34 onsets, worst placement 0.0 ms, worst onset 10.0 ms); failed: none"
+  },
+  {
+   "name": "cues without an event: onsets within +-1 frame, scripted stops dropping >= 6 dB within +-1 frame",
+   "pass": true,
+   "measured": "15 cues; failed: none"
+  },
+  {
+   "name": "silence window 'B16: every sound cuts dead at the end of 'doors' (8 ms): total digital silence to the scare peak (the script: >= 1.0 s)': fx and music exactly 0; the mix < -90 dBFS for >= 1 s before its end",
+   "pass": true,
+   "measured": "fx max 0.0, music max 0.0 over 67.117-68.267 s; mix -240.0 dBFS for 1.150 s from 67.117 s (longest voice-free span 1.150 s, [67.1171, 68.2667], mix max -240.0 dBFS)"
+  },
+  {
+   "name": "silence window 'B17-B18: after the CLACK, silence under the lines (fx and music exact zero to the freeze)': fx and music exactly 0; the mix < -90 dBFS for >= 0 s before its end",
+   "pass": true,
+   "measured": "fx max 0.0, music max 0.0 over 69.767-81.767 s; mix -240.0 dBFS for 0.292 s from 81.475 s (longest voice-free span 0.597 s, [76.8631, 77.46], mix max -240.0 dBFS)"
+  },
+  {
+   "name": "silence window 'B19: the CTA over silence after the freeze stinger (fx and music exact zero to the end)': fx and music exactly 0; the mix < -90 dBFS for >= 0 s before its end",
+   "pass": true,
+   "measured": "fx max 0.0, music max 0.0 over 82.267-86.700 s; mix -240.0 dBFS for 0.428 s from 86.272 s (longest voice-free span 0.428 s, [86.2721, 86.7], mix max -240.0 dBFS)"
+  },
+  {
+   "name": "the file ends on digital silence (last sample of the mix and every stem)",
+   "pass": true,
+   "measured": "mix last sample -240.0 dBFS, stems {'voice': 0.0, 'fx': 0.0, 'music': 0.0}, last 100 ms -200.0 dBFS RMS"
+  },
+  {
+   "name": "loudness -14.0 LUFS +-0.05 (mix.wav)",
+   "pass": true,
+   "measured": "-14.0 LUFS (loudnorm -14.07), LRA 2.4 LU"
+  },
+  {
+   "name": "true peak <= -1.5 dBTP (mix.wav)",
+   "pass": true,
+   "measured": "-1.8 dBTP (loudnorm -1.8)"
+  },
+  {
+   "name": "intelligibility: extended SII >= 0.8 on every line (target 0.90)",
+   "pass": true,
+   "measured": "min 0.966 (B14), lines under 0.90: none"
+  },
+  {
+   "name": "music 15-20 dB under the voice on every line (faint beds ['B11'] excepted)",
+   "pass": true,
+   "measured": "32 lines with music: [('B01', 19.5), ('B02', 19.5), ('B02', 19.5), ('B03', 19.5), ('B03', 19.5), ('B04', 19.5), ('B05', 18.9), ('B05', 19.6), ('B07', 19.5), ('B08', 19.5), ('B08', 19.5), ('B09', 19.5), ('B10', 19.7), ('B10', 19.5), ('B11', 35.4), ('B11', 38.1), ('B12', 19.5), ('B12', 19.5), ('B13', 19.5), ('B13', 19.5), ('B13', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B15', 15.5), ('B15', 15.5), ('B15', 15.5), ('B15', 15.5), ('B15', 15.5)]; out of the band: none"
+  },
+  {
+   "name": "audibility: every cue >= +6 dB over the rest of the mix in some third-octave band",
+   "pass": true,
+   "measured": "45 cues measured, weakest [('step-up', 10.8), ('stamp', 14.5), ('low pulse (returns)', 21.9)]; weak: none"
+  },
+  {
+   "name": "no clicks at any cue end, hard cut or the file ends (level above 5 kHz never jumps > 12 dB as a sound stops)",
+   "pass": true,
+   "measured": "94 edges checked, largest jump +1.5 dB; clicks: none"
+  },
+  {
+   "name": "no stem clipping (every stem < 0 dBFS)",
+   "pass": true,
+   "measured": "stem peaks {'voice': -5.02, 'fx': -2.0, 'music': -6.35} dBFS"
+  },
+  {
+   "name": "the biggest scare (scare-peak) is the loudest moment on full range AND on a phone (250 Hz high-pass), every voice line included (max momentary loudness, mix.wav)",
+   "pass": true,
+   "measured": "full: -6.8 LUFS M against -10.7 (B09 NARRATOR), margin +3.90 dB; hp250: -8.6 LUFS M against -11.5 (B09 NARRATOR), margin +2.90 dB"
+  },
+  {
+   "name": "the stinger (freeze) stays under the biggest scare: true peak >= 1 dB under it, loudness under it",
+   "pass": true,
+   "measured": "mix.wav: true peak -5.6 against -1.8 dBTP (margin +3.80 dB), M -17.4 against -6.8 LUFS"
+  }
+ ],
+ "all_checks_pass": true
+}
