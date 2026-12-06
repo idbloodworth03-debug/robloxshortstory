@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Part 3 ("It Looks Back") step 5: measure the tracked overlay anchors and keep-clear areas from the 3D scene cameras
+// Part 3 ("It Looks Back", story v3) step 5: measure the tracked overlay anchors and keep-clear areas from the 3D scene cameras
 // (local three.js maths, not AI output). Adapted from Part 2's src/track.js.
 //
 //   node series/dont-open-the-door/ep03/src/track.js [SEG ...]     -> render/track/<SEG>.json (raw per-frame rows)
@@ -8,7 +8,8 @@
 // in headless Chromium exactly as render_timeline.py does (params { segment, seg, dur, fps }), steps it frame by frame
 // with the module's own update(t) (a tiny 108x192 render, so the state is the module's own), and projects world points
 // with the module's own camera (src/track_page.js): the boys' heads, printed faces, arms and bodies; the monster's head,
-// brass peephole, hands and fingertips; on S19c's last frame (the freeze frame) the edge of Brody's head shadow nearest
+// brass peephole, hands (whole, and one box per mesh: the palm, each finger segment) and fingertips; the old flashlight's
+// open tail (S16); on S19c's last frame (the freeze frame) the edge of Brody's head shadow nearest
 // its fingers. src/edit.py --tracks turns these rows into edit/tracks.json. Frames are the segment's local frames.
 const http = require('http');
 const fs = require('fs');

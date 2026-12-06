@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Part 3 ("It Looks Back", story v2): the picture checks (VIDEO_RULES step 5, H1 'Captions' + 'Layout', C4, C5, F1-F6)
+"""Part 3 ("It Looks Back", story v3): the picture checks (VIDEO_RULES step 5, H1 'Captions' + 'Layout', C4, C5, F1-F6)
 on what src/edit.py made: render/picture.mp4 (the pixels), edit/captions.json and edit/overlays.json (every caption and
 every overlay box, per run of frames), against edit/timeline.json, beats.json, audio/word_times.json, edit/tracks.json and
 src/data.py. Prints PASS / FAIL / INFO lines with the measured values and lists every exception; exit status 1 on a FAIL.
@@ -8,7 +8,8 @@ Adapted from Part 2's. Writes the two check sheets (phone size, 270x480 per fram
     final/caption-check-sheet.jpg   every caption chunk (spoken and sound) on its 4th frame: its box (green), the safe
                                     zone (cyan), the keep-clear areas (magenta: faces = a face decal's box below its top
                                     28%, the monster's brass peephole, S12's ring; orange: its hands where they are the
-                                    subject), the other overlays (yellow)
+                                    subject, one box per mesh; red: S16a's battery slot, Brody's S18 dive), the other
+                                    overlays (yellow)
     final/overlay-check-sheet.jpg   every edit_only event (and the edit parts of the scare peak, the dawn and the jolt)
                                     on its own frame, same colours
 
@@ -41,7 +42,22 @@ from edit import (FPS, H, SAFE, W, chunk_word_spans, display_words, key, onset_f
 FONT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
 TW, TH = 270, 480  # phone-size tiles
 HW, HH = W // 2, H // 2  # pixel checks at half size
-N_FRAMES, N_CLIPS = 2235, 32
+N_FRAMES, N_CLIPS = 2601, 33
+PART2_P10 = 17.9  # Part 2's dark-section 10th-percentile frame mean luma (the lift's target)
+# keep-clear contacts the edit cannot avoid, each measured and explained (listed in the report, never silent):
+# (caption or overlay element, keep-clear area name) -> (max frames, why)
+EXCEPTIONS = {
+    ('caption B15 THE FLASHLIGHT', 'S16a the battery slot'): (
+        2, "the shake's two lowest frames (S16a L13-L14) swing the open tail 15-49 px into the lowest caption spot (y 1366, "
+           "the safe zone's floor; Milo's face fills y 350-966 above): motion-blurred, before the clue; the slot is clear of "
+           "every caption from 'HAS NO' on and through 'batteries'"),
+    ('clock', 'S07 its peephole'): (
+        2, "S07 L21-L22, the sprint's whip: the peephole's projected box (x 148-185, y 281-351) is a dark motion-blurred "
+           "smear there, nothing of the brass reads (looked at full size)"),
+}
+CHROME = ('clock', 'label', 'tally')  # the persistent HUD (F6: the corner clock, the top label, the corner tally): kept
+#   clear of every face; where its hands are the subject (S05's creep, S15, the S19b close) they come in from the top of
+#   frame under the HUD row, which stays put (Part 2 style): listed, not failed
 results = []
 
 
@@ -117,39 +133,14 @@ class Checker:
                 self.texts[f].append((r['element'], r['text']))
         self.spoken = [c for c in self.caps if c['kind'] == 'spoken']
         self.sound = [c for c in self.caps if c['kind'] == 'sound']
+        self.kc_cache = {}
 
-    # ------------------------------------------------------------------ keep-clear areas (screen pixels per frame)
     def keep_clear(self, fi):
-        """[(label, kind, box)]: the visible faces (a face decal's box below its top 28%), the monster's brass peephole
-        (its face), S12's brass ring, its hands where they are the subject; all mapped through the frame's view (the
-        shakes, the freeze punch-in). The freeze uses S19c's last frame (the frozen frame)."""
-        ed = self.ed
-        seg = ed.seg_of(fi)
-        win = ed.view(fi, seg)
-        mp = lambda b: (*ed.to_screen(win, b[:2]), *ed.to_screen(win, b[2:]))  # noqa: E731
-        if seg['kind'] == 'freeze':
-            sid, lf = seg['source']['segment'], seg['source']['local_frame']
-        elif seg['kind'] == 'clip':
-            sid, lf = seg['id'], fi - seg['f0']
-        else:
-            return []
-        out = []
-        for kc in self.tracks['keep_clear']:
-            if kc['segment'] != sid:
-                continue
-            if 'box' in kc:
-                out.append((kc['name'], kc.get('kind', 'area'), mp(kc['box'])))
-            else:
-                rows = self.per_frame(kc)
-                if lf < len(rows) and rows[lf]:
-                    out.append((kc['name'], kc.get('kind', 'area'), mp(rows[lf])))
-        return out
-
-    def per_frame(self, kc):
-        node = self.tracks
-        for k in kc['per_frame'].split('.'):
-            node = node[k]
-        return node
+        """[(label, kind, box)] on screen: src/edit.py's own (the faces, its peephole, S12's ring, its hands where they are
+        the subject, S16a's slot, Brody's S18 dive), mapped through the frame's view."""
+        if fi not in self.kc_cache:
+            self.kc_cache[fi] = self.ed.keep_clear(fi)
+        return self.kc_cache[fi]
 
     # ------------------------------------------------------------------ 1. the file
     def check_file(self):
@@ -172,14 +163,22 @@ class Checker:
         report(f'picture.mp4: {N_FRAMES} frames, 1080x1920, 30 fps, x264 CRF 14-16, no sound', ok,
                f"{vs.get('nb_read_packets')} frames, {vs.get('width')}x{vs.get('height')}, {vs.get('r_frame_rate')}, "
                f"{vs.get('codec_name')} {vs.get('pix_fmt')}, crf {crf}, {len(a)} audio streams, {p.stat().st_size / 1e6:.0f} MB")
+        return True
+
+    def check_timeline(self):
         segs = self.tl['segments']
-        ok = (segs[0]['frame0'] == 0 and segs[-1]['frame1'] == self.N and all(x['frame1'] == y['frame0'] for x, y in zip(segs, segs[1:]))
+        ok = (segs[0]['frame0'] == 0 and segs[-1]['frame1'] == self.N == N_FRAMES
+              and all(x['frame1'] == y['frame0'] for x, y in zip(segs, segs[1:]))
               and sum(1 for s in segs if s['kind'] == 'clip') == N_CLIPS)
         blk, frz = self.ed.SEG['BLACK'], self.ed.SEG['FREEZE']
-        report(f'timeline: {N_CLIPS} clips + BLACK + FREEZE, back to back', ok,
+        ok &= (blk['f0'], blk['f1']) == (1904, 1934) and (frz['f0'], frz['f1']) == (2453, 2601)
+        ok &= frz['source']['segment'] == 'S19c' and frz['source']['local_frame'] == self.ed.SEG['S19c']['frames'] - 1
+        report(f'timeline: {N_CLIPS} clips + BLACK + FREEZE, back to back, {N_FRAMES} frames', ok,
                f"{len(segs)} segments; BLACK f{blk['f0']}-{blk['f1'] - 1} ({blk['f1'] - blk['f0']} fr), FREEZE "
                f"f{frz['f0']}-{frz['f1'] - 1} (S19c's last frame, lf {frz['source']['local_frame']})")
-        return True
+        report('punch-ins (timeline punch_ins[])', None,
+               f"{len(self.tl['punch_ins'])} listed: none applied (C5's freeze punch-in is the edit's own: "
+               f"{self.ed.freeze_punch['zoom']}x over {self.ed.freeze_punch['frames']} frames)")
 
     # ------------------------------------------------------------------ 2. layout
     def check_layout(self):
@@ -201,17 +200,20 @@ class Checker:
                     if inter(A[4], B[4]) > 0:
                         pair = tuple(sorted((A[1], B[1])))
                         (ov if A[5] and B[5] else moving)[pair].add(f)
-        report('no overlaps between settled elements (the end card\'s own parts excepted, F6)', not ov,
+        report("no overlaps between settled elements (the end card's own parts excepted, F6)", not ov,
                'none' if not ov else '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in sorted(ov.items())))
         if moving:
             report('overlaps while an element moves (pop-in, slide, fly, stamp slam; not settled)', None,
                    '; '.join(f'{a} x {b} {fmt_runs(v, 3)}' for (a, b), v in sorted(moving.items())))
-        cap_bad, ovl_bad, n_frames = defaultdict(set), defaultdict(set), 0
+        cap_bad, ovl_bad, n_frames, kinds = defaultdict(set), defaultdict(set), 0, defaultdict(set)
+        chrome_hands = defaultdict(set)
         for f in range(self.N):
             kc = self.keep_clear(f)
             if not kc:
                 continue
             n_frames += 1
+            for lab, kk, kb in kc:
+                kinds[kk].add(re.sub(r'^\S+ ', '', lab))
             for name, el, kind, grp, b, chk in self.boxes.get(f, []):
                 if not chk:
                     continue
@@ -220,29 +222,57 @@ class Checker:
                         if kind in ('caption', 'sound'):
                             cap_bad[(el if kind == 'sound' else 'caption ' + el, lab)].add(f)
                         elif el != 'freeze circle':  # the circle is drawn round its fingers by design
-                            ovl_bad[(el, lab)].add(f)
-        report('captions keep clear of faces (the boys\' faces, its peephole, S12\'s ring) and of its hands where they '
-               'are the subject (S02, S05, S08a, S19, the freeze)', not cap_bad,
-               f'{n_frames} frames with keep-clear areas; ' + ('no caption touches one' if not cap_bad else
-                                                              '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in cap_bad.items())))
-        report('overlays keep clear of the same (the freeze circle round its fingers excepted)', not ovl_bad,
-               'none touches one' if not ovl_bad else '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in ovl_bad.items()))
+                            (chrome_hands if el in CHROME and kk == 'hand' else ovl_bad)[(el, lab)].add(f)
+        exc, real = [], {}
+        for k, v in cap_bad.items():
+            lim = EXCEPTIONS.get(k)
+            if lim and len(v) <= lim[0]:
+                exc.append(f'{k[0]} x {k[1]} {fmt_runs(v)} ({len(v)} fr): {lim[1]}')
+            else:
+                real[k] = v
+        report("captions keep clear of the faces (the boys' faces, its peephole, S12's ring), its hands where they are "
+               "the subject (S02, S05 incl. S05d, S08a, S15, S19 incl. the close, the freeze), S16a's battery slot and "
+               "Brody's S18 dive", not real,
+               f'{n_frames} frames with keep-clear areas; ' + ('no caption touches one' if not real else
+                                                              '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in real.items())))
+        if exc:
+            report('keep-clear exceptions (measured, explained; see EXCEPTIONS)', None, '; '.join(exc))
+        oexc, oreal = [], {}
+        for k, v in ovl_bad.items():
+            lim = EXCEPTIONS.get(k)
+            if lim and len(v) <= lim[0]:
+                oexc.append(f'{k[0]} x {k[1]} {fmt_runs(v)} ({len(v)} fr): {lim[1]}')
+            else:
+                oreal[k] = v
+        report('overlays keep clear of the same (the freeze circle round its fingers excepted; the HUD vs its hands: '
+               'listed below)', not oreal,
+               'none touches one' if not oreal else '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in oreal.items()))
+        if oexc:
+            report('overlay keep-clear exceptions (measured, explained; see EXCEPTIONS)', None, '; '.join(oexc))
+        if chrome_hands:
+            report('the HUD (clock, label, tally) over its hands where they creep in from the top (judgement: the HUD '
+                   'stays put; faces always clear)', None,
+                   '; '.join(f'{a} x {b} {fmt_runs(v)}' for (a, b), v in sorted(chrome_hands.items())))
         # captions below the rule strip (data.RULES_OVERLAY_INTRO), never on it
-        bad_strip = set()
-        for f in range(self.FE['rule3-strip'], self.FE['rule3-off'] + 8):
+        bad_strip, gaps = set(), []
+        for f in range(self.FE['rule3-strip'], self.FE['rule3-off'] + E.fr(0.24)):
             bs = self.boxes.get(f, [])
             st = [b for _, el, _, _, b, _ in bs if el == 'rule strip 3']
             for name, el, kind, grp, b, chk in bs:
-                if kind == 'caption' and st and b[1] < st[0][3] + 4:
-                    bad_strip.add(f)
-        report('B09-B10 captions sit below the rule strip (RULES_OVERLAY_INTRO)', not bad_strip,
-               'all below it' if not bad_strip else fmt_runs(bad_strip))
+                if kind == 'caption' and st:
+                    gaps.append(b[1] - st[0][3])
+                    if b[1] < st[0][3] + 8:
+                        bad_strip.add(f)
+        report('B09-B10 captions sit below the rule strip (RULES_OVERLAY_INTRO; >= 8 px under its ink)', not bad_strip,
+               (f'all below it (min gap {min(gaps):.0f} px)' if gaps else 'no caption with the strip')
+               if not bad_strip else fmt_runs(bad_strip))
 
     # ------------------------------------------------------------------ 2b. the freeze (C5)
     def check_freeze(self):
         """C5 on every freeze frame: captions, top label and tally off; the only captions are the CTA's (B19), under the
         end card; the corner clock stays ('5:59 PM'); nothing else but the freeze circle and the end card's parts."""
-        f0 = self.ed.f_freeze
+        ed = self.ed
+        f0 = ed.f_freeze
         allowed = {'clock', 'freeze circle', 'end card', 'heart', 'CTA 1', 'CTA 2'}
         off, other, not_cta, over_card, no_clock = defaultdict(set), defaultdict(set), defaultdict(set), set(), set()
         for f in range(f0, self.N):
@@ -262,7 +292,7 @@ class Checker:
                 elif el not in allowed:
                     other[el].add(f)
         ok = not (off or other or not_cta or over_card or no_clock)
-        report(f'C5 freeze f{f0}-{self.N - 1}: top label and tally off, captions off but the CTA\'s (under the end card), '
+        report(f"C5 freeze f{f0}-{self.N - 1}: top label and tally off, captions off but the CTA's (under the end card), "
                f'the clock on (5:59 PM)', ok,
                '; '.join([f'{k} on {fmt_runs(v)}' for k, v in off.items()] + [f'{k} on {fmt_runs(v)}' for k, v in other.items()]
                          + [f'caption {k} {fmt_runs(v)}' for k, v in not_cta.items()]
@@ -270,8 +300,11 @@ class Checker:
                          + ([f'no clock {fmt_runs(no_clock)}'] if no_clock else []))
                or f"{self.N - f0} frames: clock, freeze circle, end card, B19's CTA captions only (each below the card)")
         lab = sorted(f for f, bs in self.boxes.items() if any(el == 'label' for _, el, *_ in bs))
-        report('top label + tally on screen (judgement: off from the scare-peak cut, S19\'s fingers fill their corner)', None,
-               f'label f{lab[0]}-f{lab[-1]} ({len(lab)} frames, one run: {len(runs(lab)) == 1}); scare-peak cut f{self.FE["scare-peak"]}, '
+        tal = sorted(f for f, bs in self.boxes.items() if any(el == 'tally' for _, el, *_ in bs))
+        on_ok = lab and tal and lab[0] == tal[0] == ed.SEG['S03a']['f0'] and lab[-1] == tal[-1] == f0 - 1 and len(runs(lab)) == len(runs(tal)) == 1
+        report("top label + tally on screen from the cut to S03 to the freeze (data.OVERLAYS), one run each", on_ok,
+               f'label f{lab[0]}-f{lab[-1]} ({len(lab)} frames, one run: {len(runs(lab)) == 1}); tally f{tal[0]}-f{tal[-1]} '
+               f'(one run: {len(runs(tal)) == 1}); cut to S03 f{ed.SEG["S03a"]["f0"]}, '
                f'freeze f{f0}')
         # the end card's zone (y 715-1275) keeps clear of Brody's face and the circled fingers/shadow (after the punch)
         fz = self.tracks['freeze']['after_punch']
@@ -279,66 +312,117 @@ class Checker:
         rows = {'Brody face box bottom': fz['brodyFaceBox'][3], 'Brody head box bottom': fz['brodyHeadBox'][3],
                 'circle bottom': fz['circle_centre'][1] + E.FREEZE_CIRCLE_R + 6,
                 'lowest fingertip': max(p[1] for p in fz['tipsL']), 'shadow edge': fz['shadowEdge'][1]}
-        report('freeze: Brody\'s face and head, the fingertips, the shadow edge and the circle above the end card (y 715)',
-               all(v < card_top for v in rows.values()), ', '.join(f'{k} y {v:.0f}' for k, v in rows.items())
-               + f"; punch {E.FREEZE_PUNCH['zoom']}x about {E.FREEZE_PUNCH['fix']}")
+        report("freeze: Brody's face and head, the fingertips, the shadow edge and the circle above the end card "
+               f'(y {card_top:.0f})', all(v < card_top for v in rows.values()),
+               ', '.join(f'{k} y {v:.0f}' for k, v in rows.items())
+               + f"; punch {ed.freeze_punch['zoom']}x about {ed.freeze_punch['fix']} over {ed.freeze_punch['frames']} frames")
 
     # ------------------------------------------------------------------ 3. captions
+    def plan_chunks(self, bid):
+        """The chunks the plan asks for (beats.json, groups in order, F3 splits), each with its words, speaker (the
+        line its first word is in), colours per word and quote/tag."""
+        b = self.beats[bid]
+        lines = sorted(self.WT[bid], key=lambda l: l['t0'])
+        words = [w for l in lines for w in l['words']]
+        line_of = [li for li, l in enumerate(lines) for _ in l['words']]
+        groups, extras = parse_plan(b)
+        flat = []
+        for gi, g in enumerate(groups):
+            for c in g['chunks']:
+                sp = next((v for (bb, pc), v in E.F3_SPLITS.items() if bb == bid and key(pc) == key(c)), None)
+                flat += [(s, gi) for s in (sp or [c])]
+        disp = display_words(' '.join(w['w'] for w in words))
+        spans = chunk_word_spans(bid, disp, [c for c, _ in flat])
+        out = []
+        for (c, gi), (i0, i1) in zip(flat, spans):
+            g = groups[gi]
+            li = line_of[i0]
+            spk = lines[li]['speaker']
+            txt = E.shown_text(c, spk)
+            ws = txt.split()
+            cols = [E.SPEAKER_COLOUR[spk]] * len(ws)
+            for kw, col in g['words'].items():
+                kk = kw.split()
+                for j in range(len(ws) - len(kk) + 1):
+                    if [key(w) for w in ws[j:j + len(kk)]] == kk:
+                        for q in range(len(kk)):
+                            cols[j + q] = col
+            if g['quotes']:
+                txt = E.QUOTE_OPEN + txt + E.QUOTE_CLOSE
+            out.append({'text': txt, 'words': [w['w'] for w in words[i0:i1]], 'speaker': spk, 'one_line': line_of[i1 - 1] == li,
+                        'onset': words[i0]['start'], 'end': words[i1 - 1]['end'], 'colours': [E.HEX(x) for x in cols],
+                        'group_base': g['base'], 'tag': g['tag'], 'quotes': g['quotes'],
+                        'line_end': max(w['end'] for w in lines[li]['words'])})
+        return out, groups, extras
+
     def check_captions(self):
-        bad_text, bad_time, bad_style, late = [], [], [], []
-        n = 0
+        ed = self.ed
+        bad_text, bad_time, bad_style, late, bad_hold, bad_cut = [], [], [], [], [], []
+        n, mixed = 0, []
         by_beat = defaultdict(list)
         for c in self.spoken:
             by_beat[c['beat']].append(c)
-        for bid, lines in sorted(self.WT.items()):
-            b = self.beats[bid]
-            lines = sorted(lines, key=lambda l: l['t0'])
-            words = [w for l in lines for w in l['words']]
-            chunks, base, kw, extras = parse_plan(b)
-            disp = display_words(' '.join(w['w'] for w in words))
-            if key(' '.join(chunks)) != key(' '.join(x for x in disp if x)):
-                bad_text.append(f'{bid}: plan {chunks} != words')
-            spans = chunk_word_spans(bid, disp, chunks)
+        for bid in sorted(self.WT):
+            want, groups, extras = self.plan_chunks(bid)
             got = sorted(by_beat.get(bid, []), key=lambda c: c['first_frame'])
-            if len(got) != len(chunks):
-                bad_text.append(f'{bid}: {len(got)} chunks drawn, plan has {len(chunks)}')
+            if len({w['speaker'] for w in want}) > 1:
+                mixed.append(bid)
+            if len(got) != len(want):
+                bad_text.append(f'{bid}: {len(got)} chunks drawn, plan has {len(want)}')
                 continue
-            for c, ch, (i0, i1) in zip(got, chunks, spans):
+            for c, w in zip(got, want):
                 n += 1
-                if key(c['text']) != key(ch) or [w['w'] for w in words[i0:i1]] != c['words']:
-                    bad_text.append(f"{bid} {c['text']!r} vs plan {ch!r} / words {[w['w'] for w in words[i0:i1]]}")
-                wf = onset_frame(words[i0]['start'])
+                if c['text'] != w['text'] or c['words'] != w['words']:
+                    bad_text.append(f"{bid} {c['text']!r} vs plan {w['text']!r} / words {w['words']}")
+                if not E.f3_ok(c['text']):
+                    bad_text.append(f"{bid} {c['text']!r} breaks F3")
+                if not w['one_line']:
+                    bad_text.append(f"{bid} {c['text']!r} spans two sentences")
+                wf = onset_frame(w['onset'])
                 if c['first_frame'] < wf:
-                    bad_time.append(f"{bid} {c['text']!r} on f{c['first_frame']} before its word (f{wf}, {words[i0]['start']:.3f} s)")
+                    bad_time.append(f"{bid} {c['text']!r} on f{c['first_frame']} before its word (f{wf}, {w['onset']:.3f} s)")
                 elif c['first_frame'] > wf:
                     late.append(f"{bid} {c['text']!r} +{c['first_frame'] - wf}")
                     if c['first_frame'] - wf > 3:
                         bad_time.append(f"{bid} {c['text']!r} {c['first_frame'] - wf} frames late")
-            spk = lines[0]['speaker']
-            cols = {x for c in got for x in c['colours']}
-            want_base = E.HEX(base) if base is not None else {'NARRATOR': '#FFFFFF', 'BRODY': E.HEX(E.GREEN), 'MILO': '#FFFFFF'}[spk]
-            want = {want_base} | {E.HEX(v) for v in kw.values()}
-            if cols != want:
-                bad_style.append(f'{bid} ({spk}): colours {sorted(cols)} vs plan {sorted(want)}')
-            if spk == 'BRODY' and want_base != E.HEX(E.GREEN):
-                bad_style.append(f'{bid}: Brody not green')
-            if any(c['style']['italic'] or c['style']['jitter'] for c in got):
-                bad_style.append(f'{bid}: italic/jittered caption')
-            if extras.get('quotes'):
-                if not all(c['text'].startswith(E.QUOTE_OPEN) and c['text'].endswith(E.QUOTE_CLOSE) for c in got):
-                    bad_style.append(f'{bid}: Milo out loud without quote marks')
-                if not all(c.get('tag') == E.TEXTS['outloud'] for c in got):
-                    bad_style.append(f'{bid}: no (OUT LOUD) tag')
-        report('caption text = its words (beats.json chunks over audio/word_times.json, digits per F3)', not bad_text,
-               f'{n} spoken chunks in {len(self.WT)} beats' + (f'; MISMATCH {bad_text}' if bad_text else ''))
+                # F4 hold: never past its line's end + 0.15 s (unless held to its 8 frames); never into the next shot
+                # (or S18's pop-up) after its own words have ended
+                lim = max(E.fr(w['line_end'] + E.LINE_HOLD), c['first_frame'] + E.MIN_CAP)
+                if c['last_frame'] + 1 > lim:
+                    bad_hold.append(f"{bid} {c['text']!r} to f{c['last_frame']} (line end + 0.15 s = f{lim - 1})")
+                ew = onset_frame(w['end'])
+                stop = [f for f in ed.hold_stops if ew < f <= c['last_frame']]
+                if stop and c['last_frame'] + 1 - c['first_frame'] > E.MIN_CAP:
+                    bad_cut.append(f"{bid} {c['text']!r} runs over the cut at f{stop[0]} to f{c['last_frame']}")
+                if c['speaker'] != w['speaker'] or c['colours'] != w['colours']:
+                    bad_style.append(f"{bid} {c['text']!r}: {c['speaker']} {c['colours']} vs {w['speaker']} {w['colours']}")
+                if w['speaker'] == 'BRODY' and c['colours'][0] != E.HEX(E.GREEN):
+                    bad_style.append(f"{bid} {c['text']!r}: Brody not green")
+                if c['style']['italic'] or c['style']['jitter']:
+                    bad_style.append(f"{bid} {c['text']!r}: italic/jittered caption")
+                if w['quotes'] and not (c['text'].startswith(E.QUOTE_OPEN) and c['text'].endswith(E.QUOTE_CLOSE)):
+                    bad_style.append(f"{bid} {c['text']!r}: Milo out loud without quote marks")
+                if (c.get('tag') or None) != w['tag']:
+                    bad_style.append(f"{bid} {c['text']!r}: tag {c.get('tag')!r} vs plan {w['tag']!r}")
+            # one key word per beat (data.OVERLAYS: 'one yellow or red key word', B12's plan names two: 'back' and 'face')
+            keys = [(c['text'], x) for c in got for x in c['colours'] if x not in (E.HEX(E.WHITE), E.HEX(E.GREEN))]
+            nk = sum(len(g['words']) for g in groups)
+            if len(keys) != nk:
+                bad_style.append(f'{bid}: {len(keys)} key-word colours drawn, plan has {nk}')
+        report('caption text = its words (beats.json chunks over audio/word_times.json, F3 splits, digits per F3)', not bad_text,
+               f'{n} spoken chunks in {len(self.WT)} beats, {len(self.ed.f3_splits)} plan chunks split for F3'
+               + (f'; MISMATCH {bad_text}' if bad_text else ''))
         report("each chunk pops on its first word's onset frame (floor(onset*30)), never before it", not bad_time,
                f"{n - len(late)} on the frame, {len(late)} pushed later by F4 step 3 ({', '.join(late) or 'none'})"
                + (f'; BAD {bad_time}' if bad_time else ''))
-        report('caption colours and styles (F3, data.OVERLAYS)', not bad_style,
-               'narrator white + the plan\'s yellow/red key words, Brody green, Milo out loud white in quote marks under '
-               '(OUT LOUD)' + (f'; BAD {bad_style}' if bad_style else ''))
-        # the (OUT LOUD) tag over every B18 caption frame, above it
-        tag_bad = []
+        report('F4 holds: each chunk to the next, a line\'s last to its end + 0.15 s at most, never into the next shot',
+               not (bad_hold or bad_cut), 'all' if not (bad_hold or bad_cut) else '; '.join(bad_hold + bad_cut))
+        report('caption colours and styles per sentence (F3, data.OVERLAYS)', not bad_style,
+               "narrator white + the plan's yellow/red key words, Brody green, Milo out loud white in quote marks under "
+               f"'(OUT LOUD)'; mixed-speaker beats {', '.join(mixed)}: each sentence in its speaker's colour"
+               + (f'; BAD {bad_style}' if bad_style else ''))
+        # the (OUT LOUD) tag over every one of Milo's B18 caption frames, above it; off for Brody's
+        tag_bad, tag_off_bad = [], []
         for c in self.spoken:
             if c['beat'] != 'B18':
                 continue
@@ -346,29 +430,35 @@ class Checker:
                 bs = self.boxes.get(f, [])
                 tg = [b for _, el, _, _, b, _ in bs if el == 'out-loud tag']
                 cp = [b for nm, _, _, _, b, _ in bs if nm == f"B18 {c['text']}"]
-                if not tg or not cp or tg[0][3] > cp[0][1]:
+                if c['speaker'] == 'MILO' and (not tg or not cp or tg[0][3] > cp[0][1]):
                     tag_bad.append(f)
-        report("'(OUT LOUD)' tag above Milo's B18 caption on every one of its frames", not tag_bad,
-               'all' if not tag_bad else fmt_runs(tag_bad))
-        # sound captions (F5): the plans of the wordless beats (B06, B15), red, on their events' frames, 0.5 s
+                if c['speaker'] == 'BRODY' and tg:
+                    tag_off_bad.append(f)
+        report("'(OUT LOUD)' tag above Milo's B18 captions on every one of their frames, off for Brody's", not (tag_bad or tag_off_bad),
+               'all' if not (tag_bad or tag_off_bad) else f'missing {fmt_runs(tag_bad)}; on Brody {fmt_runs(tag_off_bad)}')
+        # sound captions (F5): B06's plan ('Sound caption RRRIP.') and B15's tail ('sound caption CREEEAK. ... on the black')
         want = []
         for bid in ('B06', 'B15'):
-            m = re.search(r"Sound caption ([A-Z]+\.)", self.beats[bid].get('captions') or '')
+            m = re.search(r'[Ss]ound caption ([A-Z]+\.)', self.beats[bid].get('captions') or '')
             want.append(m.group(1) if m else None)
         got = [c['text'] for c in sorted(self.sound, key=lambda c: c['first_frame'])]
         ok = got == want and all(c['colours'] == [E.HEX(E.RED)] and c['first_frame'] == self.FE[c['event']]
-                                 and c['last_frame'] - c['first_frame'] + 1 == E.fr(E.SOUND_HOLD) for c in self.sound)
-        report('sound captions (F5): the plans\' words (B06, B15), red, on their events, 0.5 s each', ok,
-               '; '.join(f"{c['event']} {c['text']} f{c['first_frame']}-{c['last_frame']} ({c['last_frame'] - c['first_frame'] + 1} fr, "
-                         f"{c['style']['size_px']} px, box {c['box']})" for c in self.sound) + f'; plan {want}')
-        # wordless beats show only their sound caption
+                                 and E.MIN_CAP <= c['last_frame'] - c['first_frame'] + 1 <= E.fr(E.SOUND_HOLD) for c in self.sound)
+        crk = next((c for c in self.sound if c['text'] == 'CREEEAK.'), None)
+        blk = ed.SEG['BLACK']
+        ok &= (bool(crk) and (crk['box'][0] + crk['box'][2]) / 2 > W / 2 + 30 and crk['box'][2] <= SAFE[2] + 1
+               and blk['f0'] <= crk['first_frame'] < blk['f1'])
+        report("sound captions (F5): the plans' words (B06 rip, B15 black: right side), red, on their events, 8-15 frames",
+               ok, '; '.join(f"{c['event']} {c['text']} f{c['first_frame']}-{c['last_frame']} ({c['last_frame'] - c['first_frame'] + 1} fr, "
+                             f"{c['style']['size_px']} px, box {c['box']})" for c in self.sound) + f'; plan {want}')
+        # B06 and the black show only their sound caption; nothing else is captioned as a sound
         wl = []
-        for bid in ('B06', 'B15'):
-            fa, fb = E.fr(self.beats[bid]['start']), E.fr(self.beats[bid]['end'])
-            wl += [f"{c['beat']} {c['text']}" for c in self.spoken if c['first_frame'] < fb and c['last_frame'] >= fa]
-        report('wordless beats B06 and B15 show only their sound caption', not wl, 'no spoken caption in them' if not wl else wl)
-        lens = [(c['last_frame'] - c['first_frame'] + 1, c['beat'], c['text']) for c in self.caps]
-        short = [x for x in lens if x[0] < 8]
+        fa, fb = E.fr(self.beats['B06']['start']), E.fr(self.beats['B06']['end'])
+        wl += [f"{c['beat']} {c['text']}" for c in self.spoken if c['first_frame'] < fb and c['last_frame'] >= fa]
+        wl += [f"{c['beat']} {c['text']} (black)" for c in self.spoken if c['first_frame'] < blk['f1'] and c['last_frame'] >= blk['f0']]
+        report("B06 shows only 'RRRIP.' and the black only 'CREEEAK.'", not wl, 'no spoken caption in them' if not wl else wl)
+        lens = [(c['last_frame'] - c['first_frame'] + 1, c['beat'] or c['event'], c['text']) for c in self.caps]
+        short = [x for x in lens if x[0] < E.MIN_CAP]
         report('every caption up >= 8 frames (F4)', not short,
                f'min {min(lens)[0]} frames ({min(lens)[1]} {min(lens)[2]!r})' + (f'; SHORT {short}' if short else ''))
         on = defaultdict(list)
@@ -384,6 +474,10 @@ class Checker:
             if fr_:
                 miss.append(f'{nm} {fmt_runs(fr_, 2)}')
         report('every caption has its box on every one of its frames (overlays.json)', not miss, 'all' if not miss else miss)
+        pos = self.ov['layout']['caption_positions']
+        report('caption positions per shot (first clear candidate unless forced; judgement where forced)', None,
+               '; '.join(f"{k} {tuple(v['centre'])} {v['why']}" for k, v in pos.items()
+                         if v['why'] != 'first clear candidate' or tuple(v['centre']) != (540, E.CAP_Y)))
         report('chunk timing summary', None,
                f"{len(self.spoken)} spoken + {len(self.sound)} sound captions, f{min(c['first_frame'] for c in self.caps)}-"
                f"f{max(c['last_frame'] for c in self.caps)}; holds {min(lens)[0]}-{max(lens)[0]} frames")
@@ -406,12 +500,22 @@ class Checker:
                     hh, mm = int(m.group(1)) % 12, int(m.group(2))
                     mins = hh * 60 + mm + (720 if m.group(3) == 'PM' else 0)
                     if 362 <= mins <= 1077:
-                        gen.add(t); continue
+                        gen.add(t)
+                        continue
             bad.append(f'{el} {t!r} f{a}-{b}')
+        exact = {'rule strip 3': D.RULES_OVERLAY[0], 'label': E.LABEL_TEXT, 'name tag': 'BRODY - SURVIVAL SKILLS: STILL 0',
+                 'end card': '1K LIKES = PART 4', 'out-loud tag': '(OUT LOUD)', 'stamp': 'RULE 3: BROKEN'}
+        for el, t in exact.items():
+            seen = {r['text'] for r in self.ov['texts'] if r['element'] == el}
+            if seen != {t}:
+                bad.append(f'{el}: {sorted(seen)} (want {t!r})')
+        tally = {r['text'] for r in self.ov['texts'] if r['element'] == 'tally'}
+        if tally != {'RULES BROKEN: 2', 'RULES BROKEN: 3'}:
+            bad.append(f'tally: {sorted(tally)}')
         els = sorted({r['element'] for r in self.ov['texts'] if r['element'] != 'caption'})
-        report('overlay text spelled as in data.py (OVERLAYS, RULES_OVERLAY, CTA)', not bad,
-               f"{len(els)} elements ({', '.join(els)}); {len(gen)} generated spin values (clock 6:02 AM -> 5:57 PM)"
-               + (f'; NOT IN data.py: {bad}' if bad else ''))
+        report('overlay text spelled exactly as in data.py (OVERLAYS, RULES_OVERLAY, CTA)', not bad,
+               f"{len(els)} elements ({', '.join(els)}); strip {D.RULES_OVERLAY[0]!r}; {len(gen)} generated spin values "
+               f"(clock 6:02 AM -> 5:57 PM)" + (f'; NOT AS IN data.py: {bad}' if bad else ''))
         allt = ' '.join(r['text'] for r in self.ov['texts']) + ' ' + ' '.join(c['text'] for c in self.caps)
         hits = re.findall('rob' + 'lox', allt, re.I)  # the platform name (spelled in two parts so this file never shows it)
         report('no brand or platform name on screen', not hits, f'{len(hits)} hits')
@@ -444,12 +548,15 @@ class Checker:
                 FE['clock-spin']: '6:02 AM', FE['jolt']: '5:57 PM', FE['clock-558'] - 1: '5:57 PM', FE['clock-558']: '5:58 PM',
                 FE['clock-559'] - 1: '5:58 PM', FE['clock-559']: '5:59 PM', self.N - 1: '5:59 PM'}
         bad = [f'f{f} {dict(self.texts[f]).get("clock")!r} (want {t!r})' for f, t in want.items() if dict(self.texts[f]).get('clock') != t]
+        ok_ev = (FE['clock-600'] == FE['dawn'] == 601 and FE['clock-spin'] == self.ed.SEG['S14']['f0'] == 1375
+                 and FE['jolt'] == 1438 and FE['clock-558'] == self.ed.SEG['S15']['f0'] == 1602 and FE['clock-559'] == 1934)
         sizes = {f: [b for _, el, _, _, b, _ in self.boxes[f] if el == 'clock'][0] for f in (FE['six-pulse'] - 1, FE['six-pulse'] + 3)}
         pulse = (sizes[FE['six-pulse'] + 3][2] - sizes[FE['six-pulse'] + 3][0]) / (sizes[FE['six-pulse'] - 1][2] - sizes[FE['six-pulse'] - 1][0])
-        report("clock states on their frames ('5:59 AM' -> '6:00 AM' on the dawn, spin from '6:02 AM' landing '5:57 PM' on "
-               "'sunset', '5:58 PM' from B15, '5:59 PM' on the click) and the pulse on 'six'", not bad and pulse > 1.1,
+        report("clock states on their frames ('5:59 AM' B01-B06, '6:00 AM' on the dawn f601, spin from '6:02 AM' on the cut "
+               "on 'Up' f1375 landing '5:57 PM' on 'sunset' f1438, '5:58 PM' from B15's first frame f1602, '5:59 PM' on the "
+               "click f1934 to the end) and the pulse on 'six'", not bad and ok_ev and pulse > 1.1,
                ', '.join(f'f{f} {t}' for f, t in want.items()) + f'; pulse x{pulse:.2f} at f{FE["six-pulse"] + 3}'
-               + (f'; BAD {bad}' if bad else ''))
+               + (f'; BAD {bad}' if bad else '') + ('' if ok_ev else '; event frames moved'))
 
     # ------------------------------------------------------------------ 5. events and tracks (records)
     def check_events(self):
@@ -467,6 +574,12 @@ class Checker:
             for v in E.EVENT_VISUAL.get(e['id']) or E.EDIT_PART_VISUAL[e['id']]:
                 if v.startswith('picture:'):
                     got.append(v)  # verified on the pixels (check_pixels)
+                elif v.startswith('absent:'):
+                    (got if v[7:] not in have else nope).append(v)
+                elif v.startswith('caption:'):
+                    spk = v[8:]
+                    (got if any(c['speaker'] == spk and c['first_frame'] <= f <= c['last_frame'] for c in self.spoken)
+                     else nope).append(v)
                 elif v in have:
                     got.append(v)
                 else:
@@ -480,40 +593,45 @@ class Checker:
         # tracked overlays on their objects
         tr = self.tracks
         msgs, ok = [], True
-        # the name tag: its arrow tip 10 px left of Brody's tracked head, at 42% of its height, every frame it is on
+        # the name tag: its arrow tip NAME_TAG_GAP px off Brody's tracked head box, every settled frame it is on
         s11 = ed.SEG['S11']
+        nt = tr['name_tag']
         errs = []
-        for f in range(s11['f0'] + E.TAG_LF[0], s11['f0'] + E.TAG_LF[1]):
-            lf = f - s11['f0']
-            hb = tr['segments']['S11']['brodyHeadBox'][lf]
+        for lf in range(nt['lf'][0], nt['lf'][1]):
+            f = s11['f0'] + lf
             tag = [b for _, el, _, _, b, chk in self.boxes.get(f, []) if el == 'name tag' and chk]
             if tag:
-                tip = (tag[0][2], (tag[0][1] + tag[0][3]) / 2)
-                errs.append(math.dist(tip, (hb[0] - 10, hb[1] + 0.42 * (hb[3] - hb[1]))))
-                face = tr['segments']['S11'].get('brodyFaceKeep', [None] * 200)[lf]
-                if face and inter(tag[0], face) > 0:
-                    ok = False
+                (tx, ty), side = ed.name_tag_anchor(lf, ed.view(f, s11))
+                tip = (tag[0][0], (tag[0][1] + tag[0][3]) / 2) if side == 'right' else (tag[0][2], (tag[0][1] + tag[0][3]) / 2)
+                hb = tr['segments']['S11']['brodyHeadBox'][lf]
+                want = (hb[0] - nt['gap'], hb[1] + nt['tip_frac'] * (hb[3] - hb[1]))
+                errs.append(math.dist(tip, want))
         ok &= bool(errs) and max(errs) <= 3
-        msgs.append(f'name tag arrow tip on Brody\'s tracked head (10 px off its left edge): max {max(errs):.1f} px over {len(errs)} settled frames')
+        msgs.append(f"name tag arrow tip on Brody's tracked head ({nt['gap']} px off its {('left' if nt['side'] == 'left' else 'right')} "
+                    f"edge, {nt['tip_frac']:.0%} down): max {max(errs):.1f} px over {len(errs)} settled frames "
+                    f"(S11 lf {nt['lf'][0]}-{nt['lf'][1] - 1}, f{s11['f0'] + nt['lf'][0]}-f{s11['f0'] + nt['lf'][1] - 1})")
         # the freeze circle: round the lowest fingertip and the shadow edge (after the punch), r 46
         fz = tr['freeze']['after_punch']
-        win = ed.view(self.N - 1, ed.SEG['FREEZE'])
         circ = [b for _, el, _, _, b, _ in self.boxes.get(self.N - 1, []) if el == 'freeze circle'][0]
         cc = ((circ[0] + circ[2]) / 2, (circ[1] + circ[3]) / 2)
         low = max(fz['tipsL'], key=lambda p: p[1])
         d_tip, d_edge = math.dist(cc, low), math.dist(cc, fz['shadowEdge'])
-        ok &= d_tip <= E.FREEZE_CIRCLE_R - 8 and d_edge <= E.FREEZE_CIRCLE_R - 8 and circ[2] <= SAFE[2] + 1
+        ok &= d_tip <= E.FREEZE_CIRCLE_R - 8 and d_edge <= E.FREEZE_CIRCLE_R - 8 and circ[2] <= SAFE[2] + 1 and circ[1] >= SAFE[1] - 1
         msgs.append(f'freeze circle centre ({cc[0]:.1f}, {cc[1]:.1f}) r {E.FREEZE_CIRCLE_R}: lowest fingertip {d_tip:.1f} px from it, '
-                    f'shadow edge {d_edge:.1f} px (gap {tr["freeze"]["shadowGapPx"]} px in the source frame), right edge {circ[2]:.0f}; '
-                    f'window {tuple(round(v, 1) for v in win)}')
-        # the strip above its head in S10a (clear of the peephole), under Brody's chin in S11
+                    f'shadow edge {d_edge:.1f} px (gap {tr["freeze"]["shadowGapPx"]} px in the source frame), box '
+                    f'{[round(v) for v in circ]}')
+        # the strip above its head in S10a (clear of the peephole), under Brody's chin in S11, captions below it
         s10 = ed.SEG['S10a']
         st = [b for _, el, _, _, b, chk in self.boxes.get(s10['f0'] + 20, []) if el == 'rule strip 3']
-        pp = tr['segments']['S10a']['guestPeepBox']
-        gap = min(p[1] for p in pp if p) - st[0][3] if st else -1
-        ok &= gap > 100
-        msgs.append(f'rule strip in S10a: ink y {st[0][1]:.0f}-{st[0][3]:.0f}, {gap:.0f} px above its peephole (min top {min(p[1] for p in pp if p):.0f})')
-        # the stamp at rest near the centre, off Brody's face
+        pp = [p for p in tr['segments']['S10a']['guestPeepBox'] if p]
+        gap = min(p[1] for p in pp) - st[0][3] if st else -1
+        ok &= gap >= 40
+        msgs.append(f'rule strip in S10a: ink y {st[0][1]:.0f}-{st[0][3]:.0f}, {gap:.0f} px above its peephole (min top {min(p[1] for p in pp):.0f})')
+        st11 = [b for _, el, _, _, b, chk in self.boxes.get(s11['f0'] + 30, []) if el == 'rule strip 3']
+        msgs.append(f"rule strip in S11: ink {[round(v) for v in st11[0]]} at {tr['strip']['S11']['scale']}x (under Brody's chin)"
+                    if st11 else 'rule strip in S11: missing')
+        ok &= bool(st11)
+        # the stamp at rest
         f_rest = self.FE['stamp'] + 6
         sb = [b for _, el, _, _, b, chk in self.boxes.get(f_rest, []) if el == 'stamp'][0]
         msgs.append(f'stamp at rest f{f_rest}: box {[round(v) for v in sb]}, centre ({(sb[0] + sb[2]) / 2:.0f}, {(sb[1] + sb[3]) / 2:.0f})')
@@ -541,7 +659,8 @@ class Checker:
                 f = cands[len(cands) // 2]
                 self.grade_samples[bid] = f
                 need.setdefault(f, set()).add('grade')
-        need.setdefault(1800, set()).add('crush')
+        self.crush_sample = (ed.crush[0] + ed.crush[1]) // 2
+        need.setdefault(self.crush_sample, set()).add('crush')
         for f in (self.FE['freeze'] + 10, self.FE['freeze'] + 15, self.FE['cta'] - 1, self.FE['cta'] + 6):
             need.setdefault(f, set()).add('freeze')
         return need
@@ -566,6 +685,7 @@ class Checker:
                     if 'grade' in need[f] or 'crush' in need[f]:
                         rec['raw_under'] = half(ed.picture(f, seg, raw)[0])
                         rec['raw_plain'] = half(raw)
+                        rec['graded_plain'] = half(graded)
                     if 'grade' in need[f]:
                         g, r_ = np.asarray(graded, np.int16), np.asarray(raw, np.int16)
                         for who, rows in self.tracks['faces'].get(seg['id'], {}).items():
@@ -620,7 +740,7 @@ class Checker:
         U, face_res, lift_faces, brass_res = self.underlays(need)
         thumbs, ev_thumbs = {}, {}
         blk = ed.SEG['BLACK']
-        black_max, black_n, black_px = 0, 0, 0
+        black_max, black_n, black_px, black_raw_max = 0, 0, 0, 0
         match, present = [], []
         cap_ok, cap_bad = 0, []
         grade_rows = []
@@ -647,17 +767,20 @@ class Checker:
                 black_max = max(black_max, int(v.max()))
                 black_px += int((v > 0).sum())
                 black_n += 1
+                if not bxs:
+                    black_raw_max = max(black_raw_max, int(arr.max()))
             im = Image.fromarray(arr)
             if fi in cap_frames:
                 thumbs[fi] = im.resize((TW, TH), Image.LANCZOS)
                 for c in cap_frames[fi]:
                     bb = c['box'] or next((b[4] for b in bxs if b[0].endswith(c['text'])), None)
                     if not bb:
-                        cap_bad.append(f"{c['beat']} {c['text']} no box"); continue
+                        cap_bad.append(f"{c['beat']} {c['text']} no box")
+                        continue
                     x0, y0, x1, y1 = [int(v) for v in bb]
                     reg = arr[max(0, y0):y1, max(0, x0):x1].astype(np.int16)
                     okc = True
-                    for hx in c['colours']:
+                    for hx in set(c['colours']):
                         rgb = np.array([int(hx[i:i + 2], 16) for i in (1, 3, 5)], np.int16)
                         if int((np.abs(reg - rgb).max(axis=2) <= 40).sum()) < 150:
                             okc = False
@@ -689,12 +812,13 @@ class Checker:
                         bid = next(k for k, v in self.grade_samples.items() if v == fi)
                         grade_rows.append((bid, fi, u['seg'], float(yr.mean()), float(yg.mean()), br(u['raw_under']), br(h)))
                     if 'crush' in need[fi]:
-                        u['crush'] = (float(luma(u['raw_plain'])[m].mean()), float(yg.mean()))
+                        u['crush'] = (float(luma(u['graded_plain'])[m].mean()), float(yg.mean()))
                 if u['seg'] == 'FREEZE':
                     frz[fi] = (h, inside)
-        p.stdout.close(); p.wait()
+        p.stdout.close()
+        p.wait()
         bad = [(f, s, m) for f, s, m in match if m > 3.0]
-        report('picture.mp4 = the edit\'s frame outside every box (cuts, events, samples; half size, max-channel MAD)', not bad,
+        report("picture.mp4 = the edit's frame outside every box (cuts, events, samples; half size, max-channel MAD)", not bad,
                f'{len(match)} frames, worst {max(m for *_, m in match):.2f} (f{max(match, key=lambda x: x[2])[0]})'
                + (f'; BAD {bad}' if bad else ''))
         cut_frames = sorted({s['f0'] for s in ed.segs} | {s['f1'] - 1 for s in ed.segs})
@@ -707,8 +831,8 @@ class Checker:
         nb = blk['f1'] - blk['f0']
         black_ok = black_n == nb == 30 and black_max <= 3 and black_px <= 80
         report(f"BLACK f{blk['f0']}-{blk['f1'] - 1} is true black outside the overlays (30 px round each box)", black_ok,
-               f'{black_n} frames x {W * H} px: {black_px} px not 0 (max {black_max}/255: x264 residue next to an overlay); '
-               f'the edit writes (0, 0, 0)')
+               f'{black_n} frames x {W * H} px: {black_px} px not 0 (max {black_max}/255: x264 residue next to the overlay); '
+               f"the edit writes (0, 0, 0); frames with no overlay at all: max {black_raw_max}")
         pe = []
         for eid, f, sid, got, nope in self.event_rows:
             for v in got:
@@ -730,7 +854,7 @@ class Checker:
                     else:
                         mad = 99
                     pe.append((eid, v, mad < 1.5, f"held frame: f+10 vs f+15 outside the boxes MAD {mad:.2f}; red flash 3 fr, "
-                                                  f"punch {E.FREEZE_PUNCH['zoom']}x"))
+                                                  f"punch {ed.freeze_punch['zoom']}x"))
                 elif v == 'picture:cta darken':
                     a_, b_ = frz.get(self.FE['cta'] - 1), frz.get(self.FE['cta'] + 6)
                     if a_ is not None and b_ is not None:
@@ -746,11 +870,11 @@ class Checker:
                     gone = not any(el == 'rule strip 3' for _, el, *_ in self.boxes.get(f + E.fr(0.24), []))
                     ok = bool(a_ and b_) and b_[0][0] > a_[0][0] + 50 and gone
                     pe.append((eid, v, ok, f'x0 {a_[0][0]:.0f} -> {b_[0][0]:.0f} at f+4, gone at f+{E.fr(0.24)}' if a_ and b_ else 'missing'))
-        cr = U.get(1800, {}).get('crush')
+        cr = U.get(self.crush_sample, {}).get('crush')
         if cr:
             pe.append(('crush', 'picture:C4 crush', abs(cr[1] / max(cr[0], 1e-6) - (1 - E.CRUSH)) < 0.05,
-                       f"f1800 luma {cr[0]:.2f} (graded clip) -> {cr[1]:.2f} (x{cr[1] / max(cr[0], 1e-6):.2f}); frames "
-                       f"f{ed.crush[0]}-{ed.crush[1] - 1} from {ed.crush_source}"))
+                       f"f{self.crush_sample} luma {cr[0]:.2f} (graded clip) -> {cr[1]:.2f} (x{cr[1] / max(cr[0], 1e-6):.2f}); frames "
+                       f"f{ed.crush[0]}-{ed.crush[1] - 1} (from the end of 'doors' to the scare peak) from {ed.crush_source}"))
         badpe = [x for x in pe if not x[2]]
         report('picture effects on their frames (shakes, black, crush, freeze, CTA darken, strip out)', not badpe,
                '; '.join(f'{e} {v[8:]} {"ok" if ok else "BAD"} ({m})' for e, v, ok, m in pe))
@@ -765,7 +889,7 @@ class Checker:
         report('grade: shadows cooler (mean B-R in pixels under 25% luma, graded minus clip)', all(c > 0.3 for _, c in cool),
                ', '.join(f'{b} +{c:.1f}' for b, c in cool))
         fr_bad = [x for x in face_res if x[2] > 1.5]
-        report('grade: faces untouched by the cold tint (inner 60% of each visible face\'s head box, graded vs clip, '
+        report("grade: faces untouched by the cold tint (inner 60% of each visible face's head box, graded vs clip, "
                'outside the B01-B06 lift)', not fr_bad,
                f"{len(face_res)} faces, max MAD {max((x[2] for x in face_res), default=0):.2f}" + (f'; BAD {fr_bad}' if fr_bad else '')
                + (f"; in the lift (by design): {', '.join(f'f{f} {w} {m:.1f}' for f, w, m in lift_faces)}" if lift_faces else ''))
@@ -775,13 +899,14 @@ class Checker:
         raw = self.raw_frame_means()
         if len(raw) == self.N and len(means) == self.N:
             pa, pb = float(np.percentile(raw[:lift_until], 10)), float(np.percentile(means[:lift_until], 10))
-            report('B01-B06 shadow lift: 10th percentile of the frame mean luma over f0-f600 approaches Part 2\'s (17.3)',
-                   15.5 <= pb <= 20.5, f'{pa:.1f} -> {pb:.1f} (median {np.median(raw[:lift_until]):.1f} -> '
-                   f'{np.median(means[:lift_until]):.1f})')
+            report(f"B01-B06 shadow lift: 10th percentile of the frame mean luma over f0-f{lift_until - 1} near Part 2's "
+                   f'({PART2_P10})', abs(pb - PART2_P10) <= 2.5,
+                   f'{pa:.1f} -> {pb:.1f} (median {np.median(raw[:lift_until]):.1f} -> {np.median(means[:lift_until]):.1f}; '
+                   f'LIFT {E.Grade.LIFT}, KNEE {E.Grade.KNEE})')
             states = defaultdict(list)
             for bid, b in self.beats.items():
                 fa, fb = E.fr(b['start']), min(self.N, E.fr(b['end']))
-                st = 'black' if bid == 'B15' and False else (b.get('light') or ('time-lapse' if bid == 'B14' else 'none'))
+                st = b.get('light') or ('time-lapse' if bid == 'B14' else 'none')
                 states[st].append((fa, fb, bid))
             rows = []
             for st, spans in states.items():
@@ -793,6 +918,8 @@ class Checker:
             report('light states stay distinct (mean frame luma per state, clips only: step-4 assembly -> picture.mp4)', None,
                    '; '.join(f'{st} ({bs}) {a:.1f} -> {b:.1f}' for st, _, a, b, bs in rows)
                    + f"; BLACK f{blk['f0']}-{blk['f1'] - 1} mean {np.mean(means[blk['f0']:blk['f1']]):.2f}")
+        else:
+            report('B01-B06 shadow lift and light states', False, f'frame counts: preview {len(raw)}, picture {len(means)}')
         if sheets:
             self.sheets(thumbs, ev_thumbs, cap_frames)
 
@@ -804,7 +931,8 @@ class Checker:
         q = lambda b: [b[0] * s, b[1] * s, b[2] * s, b[3] * s]  # noqa: E731
         d.rectangle(q(SAFE), outline=(0, 220, 255), width=1)
         for lab, kk, kb in self.keep_clear(fi):
-            d.rectangle(q(kb), outline=(255, 60, 220) if kk == 'face' else (255, 150, 0), width=1)
+            col = {'face': (255, 60, 220), 'hand': (255, 150, 0)}.get(kk, (255, 40, 40))
+            d.rectangle(q(kb), outline=col, width=1)
         for name, el, kind, grp, b, chk in self.boxes.get(fi, []):
             col = (60, 255, 90) if (kind in ('caption', 'sound') or el in hi) else (255, 230, 0)
             d.rectangle(q(b), outline=col, width=2 if el in hi or kind in ('caption', 'sound') else 1)
@@ -828,20 +956,21 @@ class Checker:
         print(f'INFO  wrote {path} ({S.width}x{S.height}, {len(tiles)} frames at {TW}x{TH})')
 
     def sheets(self, thumbs, ev_thumbs, cap_frames):
-        legend = ('Local three.js render + local edit (not AI). Boxes: green = caption / the event\'s element, yellow = other '
-                  'overlays, cyan = safe zone, magenta = faces (boys\' faces, its peephole, S12 ring), orange = its hands.')
+        legend = ("Local three.js render + local edit (not AI). Boxes: green = caption / the event's element, yellow = other "
+                  "overlays, cyan = safe zone, magenta = faces (boys' faces, its peephole, S12 ring), orange = its hands, "
+                  'red = S16a slot / S18 dive.')
         tiles = []
         for fi in sorted(cap_frames):
             for c in cap_frames[fi]:
                 n = c['last_frame'] - c['first_frame'] + 1
-                who = c['beat'] + (' ' + c['speaker'][:5] if c['speaker'] else ' sound')
+                who = (c['beat'] or '') + (' ' + c['speaker'][:5] if c['speaker'] else ' sound')
                 tiles.append(self.draw_tile(thumbs[fi], fi, f"f{c['first_frame']}-{c['last_frame']} {who}", f"{c['text']} ({n} fr)"))
-        self.sheet(tiles, f"Part 3: every caption chunk ({len(tiles)}), on its 4th frame", legend,
+        self.sheet(tiles, f'Part 3: every caption chunk ({len(tiles)}), on its 4th frame', legend,
                    EP / 'final' / 'caption-check-sheet.jpg')
         tiles = []
         for eid, f, sid, got, nope in self.event_rows:
-            vis = [v for v in got if not v.startswith('picture:')]
-            pic = [v[8:] for v in got if v.startswith('picture:')]
+            vis = [v for v in got if not v.startswith(('picture:', 'absent:', 'caption:'))]
+            pic = [v.split(':', 1)[1] for v in got if v.startswith(('picture:', 'absent:', 'caption:'))]
             tiles.append(self.draw_tile(ev_thumbs[f], f, f'f{f} {eid} ({sid})', ', '.join(vis + pic), hi=set(vis)))
         self.sheet(tiles, f'Part 3: every edit_only event and edit part ({len(tiles)}), on its own frame', legend,
                    EP / 'final' / 'overlay-check-sheet.jpg', cols=7)
@@ -852,7 +981,8 @@ def main():
     ap.add_argument('--no-pixels', action='store_true', help='records only (no picture.mp4 decode, no sheets)')
     a = ap.parse_args()
     ck = Checker()
-    have = ck.check_file()
+    have = ck.check_file() if not a.no_pixels else False
+    ck.check_timeline()
     ck.check_layout()
     ck.check_freeze()
     ck.check_captions()

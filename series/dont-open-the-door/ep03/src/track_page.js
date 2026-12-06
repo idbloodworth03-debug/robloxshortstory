@@ -37,6 +37,16 @@ function meshPx(camera, obj, maxPts = 4000, skip = null) { // tight screen box: 
   });
   return x0 === Infinity ? null : [x0, y0, x1, y1].map((q) => Math.round(q));
 }
+function partsPx(camera, obj, maxPts = 600) { // one tight screen box per visible mesh under obj (on screen ones only)
+  const out = [];
+  obj.updateMatrixWorld(true);
+  obj.traverse((m) => {
+    if (!m.isMesh || !shown(m)) return;
+    const b = meshPx(camera, m, maxPts, (q) => q !== m);
+    if (b && b[2] > 0 && b[0] < OW && b[3] > 0 && b[1] < OH) out.push(b);
+  });
+  return out;
+}
 function allByName(scene, name) { const out = []; scene.traverse((c) => { if (c.name === name) out.push(c); }); return out; }
 function first(scene, name) { return allByName(scene, name).find(shown) || null; }
 
@@ -75,11 +85,27 @@ function measure(scene, camera, spec, f) {
     out.guestPeepBox = meshPx(camera, r.peephole);
     out.guestHandLBox = meshPx(camera, r.wristL);
     out.guestHandRBox = meshPx(camera, r.wristR);
+    // the same hands as one tight box per mesh (the palm, each finger segment): a long diagonal finger's bounding box
+    // covers empty wall, so the keep-clear for its hands (where they are the subject) is the union of these
+    out.guestHandLParts = partsPx(camera, r.wristL);
+    out.guestHandRParts = partsPx(camera, r.wristR);
     out.guestTipsL = [0, 1, 2].map((k) => px(camera, guestFingertip(g, 'L', k)).slice(0, 2));
     out.guestTipsR = [0, 1, 2].map((k) => px(camera, guestFingertip(g, 'R', k)).slice(0, 2));
     out.guestBox = meshPx(camera, g, 1500);
     const top = r.head.localToWorld(V(0, 0, 0));
     out.guestHeadBase = px(camera, top).slice(0, 2);
+  }
+  // the old flashlight (S16a/S16b): its whole box and its tail (the battery door, the slot and the cell: every mesh of
+  // FLASHLIGHT_P3 whose centre sits in the last 0.4 units of the barrel, local z < -0.4), the keep-clear for the empty slot
+  const fl = first(scene, 'FLASHLIGHT_P3');
+  if (fl) {
+    fl.updateMatrixWorld(true);
+    out.flashBox = meshPx(camera, fl, 1500);
+    const inv = new THREE.Matrix4().copy(fl.matrixWorld).invert();
+    out.flashTailBox = meshPx(camera, fl, 1500, (m) => m.getWorldPosition(V(0, 0, 0)).applyMatrix4(inv).z > -0.4); // incl. the door
+    // the open tail itself (the ribbed end and the slot hole: FLASHLIGHT_P3's own meshes at local z < -0.55, not the
+    // hanging battery door): the plot clue in S16a ('has no batteries')
+    out.flashSlotBox = meshPx(camera, fl, 1500, (m) => m.parent !== fl || m.position.z >= -0.55);
   }
   // S19: the edge of Brody's head shadow on the set nearest its fingers (ep03-set.js screenShadowGap at 1 px steps, the
   // scene's own beam position S19.js BULB), on the frames asked for (slow: thousands of ray casts)
