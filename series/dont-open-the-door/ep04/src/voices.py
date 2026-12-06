@@ -1,5 +1,6 @@
 # Part 4 voice config for tools/animatic/voice_lines.py (step 2: audio first), story v2 "Never Dark" as approved
-# ("Approved", 2026-12-06), produced as written.
+# ("Approved", 2026-12-06), produced with the decided open choices ("Just do what you think is best", 2026-12-06):
+# question 13's two rewordings are in the track.
 #
 # The creator's direction from Part 2 on (production/VIDEO_RULES.md, "MY DIRECTION FROM PART 2 ON"): every character
 # has ONE Kokoro voice, ONE speed and ONE level for every line. No whisper, no pitch shift, no per-line speed, no
@@ -14,6 +15,10 @@
 #       --update-data
 #   OMP_NUM_THREADS=2 tools/animatic/.venv/bin/python series/dont-open-the-door/ep04/src/alternates.py   (Q13)
 #   then: python3 series/dont-open-the-door/ep04/src/build.py
+# Question 13 was decided after step 2: src/q13_swap.py put the two measured rewordings into the track in place of the
+# as-written renders (byte copies, no clip rendered again), then voice_lines.py --place-only --update-data re-placed
+# every clip as it was. A full re-render (the first command) renders the reworded lines directly (no TTS fix needed).
+# The as-written renders are now the alternates (audio/alternates/<beat>_NARRATOR_s1_as_written.wav).
 
 import sys
 from pathlib import Path
@@ -136,6 +141,8 @@ CHART_STORY = "story v2 'Never Dark', the outline's targets"  # voice_lines.py's
 # word_times.json). B07's punch-in on 'laundry' is a mark, not a cut.
 CUTS = [(bid, anchor, f"{what} (-> {setup})") for bid, b in zip(BEAT_IDS, D.BEATS) for anchor, setup, what in b["cuts"]]
 
-# Q13 (open): the two rewordings, rendered, cleaned, checked and measured by src/alternates.py into audio/alternates/
-# and never placed in the track. Their TTS fixes (if any) are keyed '<beat>_s<n>_alt' in TTS_FIX.
-ALTERNATES = [(q["key"] + "_alt", q["beat"], q["sentence"], q["speaker"], q["alternate"]) for q in D.Q13_ALTERNATES]
+# Q13 (decided: both rewordings in the track): the as-written lines are the alternates now, kept aside in
+# audio/alternates/ (step 2's own renders, moved there by src/q13_swap.py) and measured by src/alternates.py, never placed
+# in the track. A re-render (if one is ever needed) takes TTS fixes keyed '<beat>_s<n>_alt' in TTS_FIX (none: both were
+# heard in full as rendered).
+ALTERNATES = [(q["key"] + "_alt", q["beat"], q["sentence"], q["speaker"], q["as_written"]) for q in D.Q13_REWORDED]

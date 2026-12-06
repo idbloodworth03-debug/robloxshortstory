@@ -13,11 +13,13 @@ Exit code 1 if any hard check fails.
 
 The checks follow the creator's direction from Part 2 on (production/VIDEO_RULES.md, "MY DIRECTION FROM PART 2 ON"):
 one story line, every cause visible or said, short sentences, no beat over 3.0 words per second, and one voice, one
-speed and one level per character with no whispers. Part 4 adds: the story as approved on 2026-12-06 produced as
-written (every sentence and speaker exactly; narration.txt unchanged); the runtime within 1.0 s of the outline's
-80.65 s and never over 86.0 s; GUEST-DRIVER = DRIVER's exact chain + only the light wall muffle (Part 2's copy rule);
-the monster frozen in every shot it is in and off screen after B08's cut on 'One'; the scripted holds moved by at most
-0.2 s; the open items (Q13 rewordings, Q14 dryer stop, Q15 delivery stamp) kept as switches with both versions ready.
+speed and one level per character with no whispers. Part 4 adds: the story as approved on 2026-12-06 produced with
+the decided open choices ("Just do what you think is best", 2026-12-06: every sentence and speaker exactly, question
+13's two rewordings in; narration.txt that text byte for byte); the runtime within 1.0 s of the outline's 80.72 s and
+never over 86.0 s; GUEST-DRIVER = DRIVER's exact chain + only the light wall muffle (Part 2's copy rule); the monster
+frozen in every shot it is in and off screen after B08's cut on 'One'; the scripted holds moved by at most 0.2 s; the
+decided items applied (Q13 rewordings in the track, the as-written renders kept aside; Q14 the dryer keeps tumbling;
+Q15 the 5:21 AM stamp).
 """
 import json
 import re
@@ -32,7 +34,8 @@ import voices as V  # noqa: E402
 EP = HERE.parent
 REPO = EP.parent.parent.parent
 APPROVED_TXT = (f"story v{D.STORY_VERSION} \"{D.TITLE}\", approved by the creator on {D.APPROVAL_DATE} "
-                f"(\"{D.APPROVAL_REPLY}\"); production follows OUTLINE.md as written")
+                f"(\"{D.APPROVAL_REPLY}\"); production follows OUTLINE.md with the decided open choices "
+                f"(\"{D.DECIDED_REPLY}\", {D.DECIDED_DATE}: every question its default)")
 STATUS_LINE_DRAFT = f"Status: {APPROVED_TXT}; times pre-measured (step 2 not run)."
 STATUS_LINE_MEASURED = f"Status: {APPROVED_TXT}; step 2 done: every time below is measured from the rendered voices."
 
@@ -297,9 +300,9 @@ if NARR != D.APPROVED_NARRATION:
     lock_bad.append("the generated narration is not the approved narration")
 if on_disk is not None and on_disk != D.APPROVED_NARRATION:
     lock_bad.append("narration.txt on disk is not the approved narration")
-check(hard, not lock_bad, "The approved story, exactly: every sentence and its speaker as OUTLINE.md section 4; "
-      "narration.txt unchanged (byte for byte)", "; ".join(lock_bad)
-      or f"{n_sent} sentences in {len(beats)} beats; narration.txt {len(NARR.encode())} bytes, as approved")
+check(hard, not lock_bad, "The approved story, exactly: every sentence and its speaker as OUTLINE.md section 4 (with "
+      "question 13's two rewordings); narration.txt that text, byte for byte", "; ".join(lock_bad)
+      or f"{n_sent} sentences in {len(beats)} beats; narration.txt {len(NARR.encode())} bytes, as approved and decided")
 
 # one voice, one speed, one level per speaker: VOICE_CAST, voices.py and (once rendered) every clip agree
 cast_bad = []
@@ -587,38 +590,7 @@ gone_t = anchor_t(lb, lw)
 check(hard, not rule_bad, "The monster: frozen and lit in every shot it is in (never seen moving), in Part 3's freeze "
       "pose; nothing of it on screen after B08's cut on 'One'; the take never shown",
       "; ".join(rule_bad) or f"{len(D.MONSTER_SHOTS)} shots in {', '.join(sorted(mon_beats))}; off screen from "
-                             f"{gone_t:.2f} s (outline 30.67 s)")
-
-# the open items: built so either answer is cheap (switches, the stamp parameter, both rewordings ready)
-open_bad = []
-if not isinstance(D.DRYER_STOPS, bool):
-    open_bad.append("DRYER_STOPS is not a switch")
-if D.DELIVERY_STAMP not in D.DELIVERY_STAMP_CHOICES or D.DELIVERY_STAMP_CHOICES != ("3:47 AM", "5:21 AM"):
-    open_bad.append(f"DELIVERY_STAMP {D.DELIVERY_STAMP} not one of {D.DELIVERY_STAMP_CHOICES}")
-if D.DELIVERY_STAMP not in BY_ID["B10"]["onscreen"]:
-    open_bad.append("B10's overlay does not carry DELIVERY_STAMP")
-for q in D.Q13_ALTERNATES:
-    if q["alternate"] in BY_ID[q["beat"]]["sentences"] or q["as_written"] not in BY_ID[q["beat"]]["sentences"]:
-        open_bad.append(f"{q['key']}: the as-written line is not the one in the track")
-    if len(words_of(q["alternate"])) > SENTENCE_MAX_WORDS or re.search(r"\d", q["alternate"]):
-        open_bad.append(f"{q['key']}: the alternate breaks the sentence rules")
-if any("alt" in m["file"] for m in MANIFEST):
-    open_bad.append("an alternate is placed in the voice track")
-if MEASURED and ALT is None:
-    open_bad.append("audio/alternates/alternates.json is missing (run src/alternates.py)")
-if ALT is not None:
-    got = {a["key"]: a for a in ALT["alternates"]}
-    for q in D.Q13_ALTERNATES:
-        a = got.get(q["key"])
-        if not a or a["text"] != q["alternate"] or a["as_written"] != q["as_written"]:
-            open_bad.append(f"{q['key']}: alternates.json does not match data.py")
-    if MEASURED and abs(ALT.get("runtime_as_written", TOTAL) - TOTAL) > 0.005:
-        open_bad.append(f"alternates.json was measured on a {ALT.get('runtime_as_written')} s track, not {TOTAL:.2f} s")
-check(hard, not open_bad, "Open items kept ready both ways: Q13's as-written lines in the track and the alternates "
-      "rendered aside; Q14 DRYER_STOPS a switch; Q15 DELIVERY_STAMP a parameter of the B10 overlay",
-      "; ".join(open_bad) or f"DRYER_STOPS={D.DRYER_STOPS} (as written), DELIVERY_STAMP='{D.DELIVERY_STAMP}' (as "
-      f"written), Q13 alternates {'measured' if ALT else 'not rendered yet'}")
-
+                             f"{gone_t:.2f} s (outline {D.MONSTER_OFF_OUTLINE:.2f} s)")
 
 def all_strings(x):
     if isinstance(x, str):
@@ -629,6 +601,52 @@ def all_strings(x):
     elif isinstance(x, (list, tuple)):
         for v in x:
             yield from all_strings(v)
+
+
+# the decided items (the creator: "Just do what you think is best"): every question its default
+open_bad = []
+if D.DRYER_STOPS is not False:
+    open_bad.append(f"DRYER_STOPS is {D.DRYER_STOPS!r} (question 14 decided: False, it keeps tumbling)")
+if re.search(r"dryer (stops|stopped|stopping)|stops dead", " ".join(
+        BY_ID["B15"][k] for k in ("action", "sfx", "music", "onscreen")) + " ".join(m[1] for m in BY_ID["B15"]["marks"])):
+    open_bad.append("B15 still stops the dryer")
+if D.DELIVERY_STAMP != "5:21 AM" or D.DELIVERY_STAMP not in BY_ID["B10"]["onscreen"]:
+    open_bad.append(f"the B10 overlay's stamp is not '5:21 AM' ({D.DELIVERY_STAMP})")
+old_stamp = D.DELIVERY_STAMP_AS_WRITTEN.split()[0]
+stale = sorted({name for name in dir(D) if name.isupper() and name != "DELIVERY_STAMP_AS_WRITTEN"
+                for s_ in all_strings(getattr(D, name)) if old_stamp in s_})
+if stale:
+    open_bad.append(f"'{old_stamp}' still in {stale}")
+if "knees up" not in BY_ID["B08"]["action"] or "knees up" not in dict(D.SHOT_PLAN)["S07"]:
+    open_bad.append("S07 is not framed from the knees up (the doormat out of frame)")
+for q in D.Q13_REWORDED:
+    if q["line"] not in BY_ID[q["beat"]]["sentences"] or q["as_written"] in BY_ID[q["beat"]]["sentences"]:
+        open_bad.append(f"{q['key']}: the reworded line is not the one in the track")
+    if q["caption"] not in BY_ID[q["beat"]]["captions"]:
+        open_bad.append(f"{q['key']}: the beat's captions are not the reworded line's")
+    if len(words_of(q["line"])) > SENTENCE_MAX_WORDS or re.search(r"\d", q["line"]):
+        open_bad.append(f"{q['key']}: the reworded line breaks the sentence rules")
+    mt = next((m for m in MANIFEST if m["beat"] == q["beat"] and m["sentence"] == q["sentence"]), None)
+    if MEASURED and (not mt or mt["text"] != q["line"] or not mt["heard_ok"]):
+        open_bad.append(f"{q['key']}: the track's clip is not the reworded line, heard in full")
+if any("alt" in m["file"] or "as_written" in m["file"] for m in MANIFEST):
+    open_bad.append("an alternate is placed in the voice track")
+if MEASURED and ALT is None:
+    open_bad.append("audio/alternates/alternates.json is missing (run src/alternates.py)")
+if ALT is not None:
+    got = {a["key"]: a for a in ALT["alternates"]}
+    for q in D.Q13_REWORDED:
+        a = got.get(q["key"])
+        if not a or a["text"] != q["as_written"] or a["in_track"] != q["line"] or a["placed"]:
+            open_bad.append(f"{q['key']}: alternates.json does not match data.py")
+        elif not (EP / "audio" / a["file"]).exists():
+            open_bad.append(f"{q['key']}: {a['file']} is missing")
+    if MEASURED and abs(ALT.get("runtime_track", -1.0) - TOTAL) > 0.005:
+        open_bad.append(f"alternates.json was measured on a {ALT.get('runtime_track')} s track, not {TOTAL:.2f} s")
+check(hard, not open_bad, "Decided items applied (every question its default): Q13's two rewordings in the track and "
+      "captions, the as-written renders kept aside; Q14 no dryer stop; Q15 the '5:21 AM' stamp, S07 knees-up, no "
+      "'3:47' anywhere", "; ".join(open_bad) or f"DRYER_STOPS={D.DRYER_STOPS}, DELIVERY_STAMP='{D.DELIVERY_STAMP}', "
+      f"Q13 reworded in the track, as-written kept aside ({'measured' if ALT else 'not measured yet'})")
 
 
 hits = sorted({w for name in dir(D) if name.isupper() for s in all_strings(getattr(D, name))
@@ -643,9 +661,9 @@ check(soft, NARR_AVG_RANGE[0] <= narr_avg_talk <= NARR_AVG_RANGE[1],
       f"outline's measure (12 narrator-only beats, gaps as talk): {narr_outline:.2f}")
 odd = [f"{b['id']} {b['dur']:.2f} s" for b in spoken if b["part"] not in ("HOOK", "HOOK 2") and not b["freeze"]
        and not (3.0 <= b["dur"] <= 6.0)]
-DEPARTURE_9 = ("B04", "B10")  # OUTLINE.md departure 9: the quick laugh and the plant with the clock spin
+DEPARTURE_9 = ("B04", "B10", "B14")  # OUTLINE.md departure 9: the quick laugh, the plant with the clock spin, the plan
 odd_new = [o for o in odd if o.split()[0] not in DEPARTURE_9]
-check(soft, not odd_new, "Spoken beats about 3-6 s (hook and freeze excepted; departure 9 lists B04 and B10)",
+check(soft, not odd_new, "Spoken beats about 3-6 s (hook and freeze excepted; departure 9 lists B04, B10 and B14)",
       (", ".join(odd) + (" (as departure 9)" if not odd_new else "")) if odd else "all in range")
 brody = [b for b in spoken if "BRODY" in b["speakers"]]
 
@@ -707,7 +725,8 @@ again_t = word_t("B13", "again", "end")
 check(info, True, "The way to beat it ('never moves again' ends)", f"{tc(again_t)} ({pct(again_t, TOTAL):.1f}%)")
 voice_t = BY_ID["B15"]["first_word_t"]
 check(info, True, "The voice from the dark (B15's first clip)", f"{tc(voice_t)} ({pct(voice_t, TOTAL):.1f}%)")
-check(info, True, "The monster leaves the screen (B08's cut on 'One')", f"{tc(gone_t)} (outline 0:30.67)")
+check(info, True, "The monster leaves the screen (B08's cut on 'One')", f"{tc(gone_t)} (outline "
+      f"{tc(D.MONSTER_OFF_OUTLINE)})")
 check(info, True, "Timing basis", timing_note)
 
 # ---- step 2: moves against the outline's targets (with why), lines < 0.1 s before a cut, the alternates
@@ -753,10 +772,10 @@ if MEASURED:
     check(info, True, "Clip loudness (D3)", f"{Lz['clip_lufs_min']:.3f} .. {Lz['clip_lufs_max']:.3f} LUFS (spread "
           f"{Lz['clip_lufs_max'] - Lz['clip_lufs_min']:.3f} dB); true peak max {Lz['clip_true_peak_max']:.2f} dBTP, "
           f"{Lz['clip_true_peak_max_as_panned']:.2f} as panned; voice track {Lz['voice_track']}")
-if ALT is not None:
-    check(info, True, "Q13 alternates (rendered and measured, not placed)", "; ".join(
-        f"{a['key']} '{a['text']}' {a['clip']:.2f} s vs {a['as_written_clip']:.2f} s ({a['delta']:+.2f} s): "
-        f"{a['beat']} {a['beat_dur_as_written']:.2f} -> {a['beat_dur']:.2f} s, {a['beat_wps']:.2f} w/s; runtime "
+if ALT is not None and "runtime_track" in ALT:
+    check(info, True, "Q13 alternates (the as-written lines, kept aside and measured, not placed)", "; ".join(
+        f"{a['key']} '{a['text']}' {a['clip']:.2f} s vs the track's {a['track_clip']:.2f} s ({a['delta']:+.2f} s): "
+        f"{a['beat']} {a['beat_dur_track']:.2f} -> {a['beat_dur']:.2f} s, {a['beat_wps']:.2f} w/s; runtime "
         f"{a['runtime']:.2f} s; heard {'in full' if a['heard_ok'] else 'NOT in full'}" for a in ALT["alternates"])
         + f"; both: runtime {ALT['runtime_both']:.2f} s")
 
@@ -808,8 +827,8 @@ out = {
     "runtime_note": D.RUNTIME_NOTE,
     "gap_between_sentences": D.GAP,
     "runtime": TOTAL, "runtime_target": D.RUNTIME_TARGET,
-    "open_items": {"Q13_alternates": D.Q13_ALTERNATES, "Q14_dryer_stops": D.DRYER_STOPS,
-                   "Q15_delivery_stamp": D.DELIVERY_STAMP, "Q15_choices": list(D.DELIVERY_STAMP_CHOICES)},
+    "decided_items": {"reply": D.DECIDED_REPLY, "date": D.DECIDED_DATE, "Q13_reworded": D.Q13_REWORDED,
+                      "Q14_dryer_stops": D.DRYER_STOPS, "Q15_delivery_stamp": D.DELIVERY_STAMP},
     "story_clock": [{"beat": b_, "anchor": a, "shown": s, "t": round(anchor_t(b_, a), 3)} for b_, a, s in D.STORY_CLOCK],
     "tally": D.TALLY, "rules_overlay": D.RULES_OVERLAY,
     "voices": {v["voice"]: {"kokoro": v["kokoro"], "speed": v["speed"], "fx": v["fx"], "copies": v["copies"],
@@ -846,9 +865,9 @@ bs = [
     f"\"{D.RULE_TEXT}\" Story clock: {D.CLOCK}",
     "",
     ("Times are measured from the rendered, cleaned voice lines (audio/timing.json). V.O. = heard, not on screen. One "
-     "voice, one speed and one level per character; no whispers. Open items: Q13 (B08/B14 rewordings: the as-written "
-     f"lines are below), Q14 (the dryer: DRYER_STOPS = {D.DRYER_STOPS}, as written), Q15 (the notification stamp: "
-     f"'{D.DELIVERY_STAMP}', as written)." if MEASURED else
+     "voice, one speed and one level per character; no whispers. Decided items (every question its default): Q13 (the "
+     f"B08 and B14 rewordings are below), Q14 (the dryer keeps tumbling: DRYER_STOPS = {D.DRYER_STOPS}), Q15 (the "
+     f"notification stamp '{D.DELIVERY_STAMP}'; S07 from the knees up)." if MEASURED else
      f"Times are pre-measured (each sentence its own clip, {D.GAP} s between sentences, plus the scripted lead, tail "
      f"and holds). Step 2 renders the real lines and re-measures."),
     "",
@@ -931,8 +950,8 @@ shot_rows = "\n".join(f"| {s} | {', '.join(x['beats'])} | {esc(d)} |" for (s, d)
 mon_rows = "\n".join(f"| {a} | {s} | {esc(f)} | {li} | {esc(v)} | {m or 'no: frozen'} |"
                      for a, s, f, li, v, m in D.MONSTER_SHOTS)
 nar_bar = ", ".join(f"{v['voice'].lower()} {by_voice.get(v['voice'], 0)}" for v in D.VOICE_CAST if by_voice.get(v["voice"]))
-q13_rows = "\n".join(f"| {q['key']} | \"{esc(q['as_written'])}\" (in the voice track) | \"{esc(q['alternate'])}\" | "
-                     f"{esc(q['caption_alternate'])} | {esc(q['why'])} |" for q in D.Q13_ALTERNATES)
+q13_rows = "\n".join(f"| {q['key']} | \"{esc(q['line'])}\" (in the voice track) | \"{esc(q['as_written'])}\" (kept "
+                     f"aside) | {esc(q['caption'])} | {esc(q['why'])} |" for q in D.Q13_REWORDED)
 
 step2 = []
 if MEASURED:
@@ -953,19 +972,21 @@ if MEASURED:
              or "- none: every clip was heard in full as rendered")
     unres = "\n".join(f"- `{k}`: {esc(v[0])} (tried: {', '.join(v[1])})" for k, v in V.UNRESOLVED.items()) or "- none"
     alt_block = []
-    if ALT is not None:
+    if ALT is not None and "runtime_track" in ALT:
         alt_rows = "\n".join(
-            f"| {a['key']} | \"{esc(a['text'])}\" | {a['clip']:.2f} | {a['as_written_clip']:.2f} | {a['delta']:+.2f} | "
-            f"{a['beat_dur_as_written']:.2f} -> {a['beat_dur']:.2f} | {a['beat_wps_as_written']:.2f} -> "
+            f"| {a['key']} | \"{esc(a['text'])}\" | {a['clip']:.2f} | {a['track_clip']:.2f} | {a['delta']:+.2f} | "
+            f"{a['beat_dur_track']:.2f} -> {a['beat_dur']:.2f} | {a['beat_wps_track']:.2f} -> "
             f"{a['beat_wps']:.2f} | {esc(a['cut_moves'])} | {a['runtime']:.2f} | {esc(a['heard'])} "
             f"({'yes' if a['heard_ok'] else 'NO'}) | {a['lufs']:.3f} |" for a in ALT["alternates"])
         alt_block = [
-            "**Question 13's two rewordings** (open; rendered at the narrator's one speed, cleaned with the same chain, "
-            "checked and measured into `ep04/audio/alternates/`, never placed in the track; `alternates.json`):", "",
-            "| Clip | Alternate | Clip (s) | As written (s) | Change | Beat (s) | Beat w/s | Cuts after it | Runtime "
-            "(s) | Heard | LUFS |", "|---|---|---|---|---|---|---|---|---|---|---|", alt_rows, "",
-            f"With both alternates the runtime would be {ALT['runtime_both']:.2f} s ({ALT['runtime_both'] - TOTAL:+.2f} "
-            f"s); every later beat moves by the change, and nothing else in the layout changes (the silences stay).", ""]
+            "**Question 13's as-written lines** (decided: both rewordings are in the track; step 2's renders of the "
+            "as-written lines are kept aside unchanged in `ep04/audio/alternates/`, measured against the track as it is, "
+            "never placed; `alternates.json`):", "",
+            "| Clip | As written (kept aside) | Clip (s) | In the track (s) | Change | Beat (s) | Beat w/s | Cuts after it "
+            "| Runtime (s) | Heard | LUFS |", "|---|---|---|---|---|---|---|---|---|---|---|", alt_rows, "",
+            f"Putting both back would make the runtime {ALT['runtime_both']:.2f} s ({ALT['runtime_both'] - TOTAL:+.2f} "
+            f"s); every later beat would move by the change, and nothing else in the layout would change (the silences "
+            f"stay).", ""]
     step2 = [
         "## 12. Step 2: the voices as measured", "",
         f"Every sentence rendered once at its speaker's one speed (`tools/animatic/voice_lines.py`, fixed-sentence mode, "
@@ -1026,26 +1047,29 @@ S += [f"# Don't Open The Door, Part {D.EPISODE}: \"{D.TITLE}\" (Script)", "",
       f"{tc(fr['start'])} ({pct(fr['start'], TOTAL):.1f}%), held {fr['dur']:.2f} s |",
       f"| **Like goal** | {D.LIKE_GOAL:,} likes, end card **{D.CTA_ALTERNATES[0][2]}** (set the real number from "
       f"Part 3's first 48 hours) |",
-      f"| **Open items** | Q13 (B08/B14 rewordings: as written in the track, alternates measured aside), Q14 "
-      f"(DRYER_STOPS = {D.DRYER_STOPS}), Q15 (stamp '{D.DELIVERY_STAMP}'): asked again at the look stop; Q4 for the "
-      f"Part 8 outline |",
+      f"| **Decided items** | \"{D.DECIDED_REPLY}\" ({D.DECIDED_DATE}): every question its default. Q13 the B08 and "
+      f"B14 rewordings in the track (the as-written renders kept aside); Q14 the dryer keeps tumbling (DRYER_STOPS = "
+      f"{D.DRYER_STOPS}); Q15 the stamp '{D.DELIVERY_STAMP}', S07 from the knees up; Q2 the runtime kept; Q4 the trap "
+      f"freezes it for good (a goodnight: the Part 8 outline) |",
       "| **Source of truth** | `ep04/src/data.py` (+ `voices.py` for the renders), built by `ep04/src/build.py` into "
       "this file, BEAT_SHEET.md, beats.json and narration.txt |", "",
       "**The episode in one breath:** " + D.SUMMARY, "", "---", "",
       "## What the approval settles", "",
-      f"The creator's reply to story v{D.STORY_VERSION} on {D.APPROVAL_DATE}: \"{D.APPROVAL_REPLY}\". He answered the "
-      "story question only; a skipped question is not a yes, so each follows the outline as written.", "",
+      f"The creator's reply to story v{D.STORY_VERSION} on {D.APPROVAL_DATE}: \"{D.APPROVAL_REPLY}\" (the story "
+      f"question). The other questions were put to him again, and on {D.DECIDED_DATE} he replied \"{D.DECIDED_REPLY}\": "
+      "every question takes the outline's default.", "",
       "| Point | What it means |", "|---|---|", appr_rows, "",
       "**The outline's 16 questions:**", "",
       "| # | Question | Where it stands |", "|---|---|---|", q_rows, "",
-      "**Question 13's two rewordings** (both versions kept ready; the as-written lines are in the voice track):", "",
-      "| Sentence | As written | Alternate | Alternate captions | Why it was asked |", "|---|---|---|---|---|",
+      "**Question 13's two rewordings** (decided: both in the voice track; the as-written renders are kept aside):", "",
+      "| Sentence | In the track | As written | Captions | Why it was asked |", "|---|---|---|---|---|",
       q13_rows, "",
-      f"**Question 14** (the dryer): `DRYER_STOPS = {D.DRYER_STOPS}` in data.py (as written: it stops dead in B15's "
-      f"0.5 s lead, before the voice; False: it keeps tumbling under the voice). No time changes either way; the sound "
-      f"plan, the plant and the comment bait follow the switch.", "",
-      f"**Question 15** (last night's delivery stamp): `DELIVERY_STAMP = '{D.DELIVERY_STAMP}'` (as written; the "
-      f"alternative is '5:21 AM'). It is an overlay drawn in step 5, never baked into a storyboard frame.", "",
+      f"**Question 14** (the dryer): `DRYER_STOPS = {D.DRYER_STOPS}` in data.py (decided: the default). The one running "
+      f"dryer keeps tumbling under the voice to the end; B15's 0.5 s lead is a still beat on the empty sidewalk. No time "
+      f"changes; the sound plan, the plant and the comment bait follow.", "",
+      f"**Question 15** (last night's delivery): `DELIVERY_STAMP = '{D.DELIVERY_STAMP}'` (decided: the default; Brody "
+      f"was asleep by then). It is an overlay drawn in step 5, never baked into a storyboard frame. S07 frames the boys "
+      f"from the knees up, so the doormat is never seen; the Part 6 outline says where those nuggets went.", "",
       "---", "",
       "## Your notes, and what Part 4 does", "",
       "| Your note | What Part 4 does |", "|---|---|", notes_rows, "", "---", "",

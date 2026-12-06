@@ -804,69 +804,69 @@
    "speaker": "NARRATOR",
    "file": "B08_NARRATOR_s1.wav",
    "t0": 26.64,
-   "t1": 28.6557,
-   "text": "Light holds it, even with nobody here.",
+   "t1": 28.3917,
+   "text": "Light holds it, even when we're gone.",
    "gain_db": 0.0,
    "pan": 0.0,
    "kokoro": "am_adam",
    "speed": 1.09,
    "fx": "none",
    "copies": null,
-   "tts_text": "Light holds it, even with nobody here.",
+   "tts_text": "Light holds it, even when we're gone.",
    "tts_lead": null,
    "tts_phonemes": null,
-   "limiter_db": 3.84,
-   "heard": "YES LIGHT HOLDS IT EVEN WITH NOBODY HERE",
+   "limiter_db": 3.58,
+   "heard": "LIGHT HOLDS IT EVEN WHEN WE'RE GONE",
    "heard_ok": true,
-   "lufs": -16.196,
-   "lufs_padded": -16.3,
+   "lufs": -16.193,
+   "lufs_padded": -16.047,
    "true_peak_dbtp": -5.02,
    "true_peak_panned_dbtp": -5.02,
-   "dur": 2.0157,
+   "dur": 1.7517,
    "match": 1.0,
    "words": [
     {
      "w": "Light",
      "start": 26.661,
-     "end": 26.95,
+     "end": 26.93,
      "heard": "LIGHT"
     },
     {
      "w": "holds",
-     "start": 26.95,
-     "end": 27.24,
+     "start": 26.93,
+     "end": 27.2,
      "heard": "HOLDS"
     },
     {
      "w": "it,",
-     "start": 27.24,
-     "end": 27.525,
+     "start": 27.2,
+     "end": 27.465,
      "heard": "IT"
     },
     {
      "w": "even",
-     "start": 27.525,
-     "end": 27.68,
+     "start": 27.465,
+     "end": 27.64,
      "heard": "EVEN",
-     "stamp": 27.44
+     "stamp": 27.4
     },
     {
-     "w": "with",
-     "start": 27.68,
+     "w": "when",
+     "start": 27.64,
      "end": 27.84,
-     "heard": "WITH"
+     "heard": "WHEN"
     },
     {
-     "w": "nobody",
+     "w": "we're",
      "start": 27.84,
-     "end": 28.44,
-     "heard": "NOBODY"
+     "end": 28.08,
+     "heard": "WE'RE"
     },
     {
-     "w": "here.",
-     "start": 28.44,
-     "end": 28.656,
-     "heard": "HERE"
+     "w": "gone.",
+     "start": 28.08,
+     "end": 28.392,
+     "heard": "GONE"
     }
    ]
   },
@@ -875,8 +875,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B08_NARRATOR_s2.wav",
-   "t0": 29.16,
-   "t1": 30.2825,
+   "t0": 28.89,
+   "t1": 30.0125,
    "text": "Twenty minutes of light.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -899,26 +899,26 @@
    "words": [
     {
      "w": "Twenty",
-     "start": 29.178,
-     "end": 29.4,
+     "start": 28.908,
+     "end": 29.13,
      "heard": "TWENTY"
     },
     {
      "w": "minutes",
-     "start": 29.4,
-     "end": 29.76,
+     "start": 29.13,
+     "end": 29.49,
      "heard": "MINUTES"
     },
     {
      "w": "of",
-     "start": 29.76,
-     "end": 29.96,
+     "start": 29.49,
+     "end": 29.69,
      "heard": "OF"
     },
     {
      "w": "light.",
-     "start": 29.96,
-     "end": 30.282,
+     "start": 29.69,
+     "end": 30.012,
      "heard": "LIGHT"
     }
    ]
@@ -928,8 +928,8 @@
    "sentence": 3,
    "speaker": "NARRATOR",
    "file": "B08_NARRATOR_s3.wav",
-   "t0": 30.68,
-   "t1": 31.6388,
+   "t0": 30.41,
+   "t1": 31.3688,
    "text": "One minute away.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -952,20 +952,20 @@
    "words": [
     {
      "w": "One",
-     "start": 30.699,
-     "end": 30.91,
+     "start": 30.429,
+     "end": 30.64,
      "heard": "ONE"
     },
     {
      "w": "minute",
-     "start": 30.91,
-     "end": 31.28,
+     "start": 30.64,
+     "end": 31.01,
      "heard": "MINUTE"
     },
     {
      "w": "away.",
-     "start": 31.28,
-     "end": 31.639,
+     "start": 31.01,
+     "end": 31.369,
      "heard": "AWAY"
     }
    ]
@@ -975,8 +975,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B09_NARRATOR_s1.wav",
-   "t0": 32.84,
-   "t1": 34.0485,
+   "t0": 32.57,
+   "t1": 33.7785,
    "text": "Not one dark corner.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -999,26 +999,26 @@
    "words": [
     {
      "w": "Not",
-     "start": 32.86,
-     "end": 33.03,
+     "start": 32.59,
+     "end": 32.76,
      "heard": "NOT"
     },
     {
      "w": "one",
-     "start": 33.03,
-     "end": 33.2,
+     "start": 32.76,
+     "end": 32.93,
      "heard": "ONE"
     },
     {
      "w": "dark",
-     "start": 33.2,
-     "end": 33.52,
+     "start": 32.93,
+     "end": 33.25,
      "heard": "DARK"
     },
     {
      "w": "corner.",
-     "start": 33.52,
-     "end": 34.048,
+     "start": 33.25,
+     "end": 33.779,
      "heard": "CORNER"
     }
    ]
@@ -1028,8 +1028,8 @@
    "sentence": 2,
    "speaker": "BRODY",
    "file": "B09_BRODY_s2.wav",
-   "t0": 34.55,
-   "t1": 35.0151,
+   "t0": 34.28,
+   "t1": 34.7451,
    "text": "Bro.",
    "gain_db": 0.0,
    "pan": -0.2,
@@ -1052,8 +1052,8 @@
    "words": [
     {
      "w": "Bro.",
-     "start": 34.57,
-     "end": 35.015,
+     "start": 34.3,
+     "end": 34.745,
      "heard": null
     }
    ]
@@ -1063,8 +1063,8 @@
    "sentence": 3,
    "speaker": "BRODY",
    "file": "B09_BRODY_s3.wav",
-   "t0": 35.42,
-   "t1": 36.2968,
+   "t0": 35.15,
+   "t1": 36.0268,
    "text": "Where's my shadow?",
    "gain_db": 0.0,
    "pan": -0.2,
@@ -1087,20 +1087,20 @@
    "words": [
     {
      "w": "Where's",
-     "start": 35.44,
-     "end": 35.745,
+     "start": 35.17,
+     "end": 35.475,
      "heard": "WHERE'S"
     },
     {
      "w": "my",
-     "start": 35.745,
-     "end": 35.86,
+     "start": 35.475,
+     "end": 35.59,
      "heard": "MY"
     },
     {
      "w": "shadow?",
-     "start": 35.86,
-     "end": 36.297,
+     "start": 35.59,
+     "end": 36.027,
      "heard": "SHADOW"
     }
    ]
@@ -1110,8 +1110,8 @@
    "sentence": 1,
    "speaker": "BRODY",
    "file": "B10_BRODY_s1.wav",
-   "t0": 37.2,
-   "t1": 38.3029,
+   "t0": 36.93,
+   "t1": 38.0329,
    "text": "Your nuggets were delivered.",
    "gain_db": 0.0,
    "pan": -0.2,
@@ -1134,26 +1134,26 @@
    "words": [
     {
      "w": "Your",
-     "start": 37.221,
-     "end": 37.382,
+     "start": 36.951,
+     "end": 37.112,
      "heard": "YOUR"
     },
     {
      "w": "nuggets",
-     "start": 37.382,
-     "end": 37.64,
+     "start": 37.112,
+     "end": 37.37,
      "heard": "NUGGETS"
     },
     {
      "w": "were",
-     "start": 37.64,
-     "end": 37.8,
+     "start": 37.37,
+     "end": 37.53,
      "heard": "WERE"
     },
     {
      "w": "delivered.",
-     "start": 37.8,
-     "end": 38.303,
+     "start": 37.53,
+     "end": 38.033,
      "heard": "DELIVERED"
     }
    ]
@@ -1163,8 +1163,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B10_NARRATOR_s2.wav",
-   "t0": 38.8,
-   "t1": 40.2028,
+   "t0": 38.53,
+   "t1": 39.9327,
    "text": "Last night, to our front door.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1187,39 +1187,39 @@
    "words": [
     {
      "w": "Last",
-     "start": 38.817,
-     "end": 39.0,
+     "start": 38.547,
+     "end": 38.73,
      "heard": "LAST"
     },
     {
      "w": "night,",
-     "start": 39.0,
-     "end": 39.35,
+     "start": 38.73,
+     "end": 39.08,
      "heard": "NIGHT"
     },
     {
      "w": "to",
-     "start": 39.35,
-     "end": 39.43,
+     "start": 39.08,
+     "end": 39.16,
      "heard": "TO",
-     "stamp": 39.24
+     "stamp": 38.97
     },
     {
      "w": "our",
-     "start": 39.4,
-     "end": 39.56,
+     "start": 39.13,
+     "end": 39.29,
      "heard": "OUR"
     },
     {
      "w": "front",
-     "start": 39.56,
-     "end": 39.88,
+     "start": 39.29,
+     "end": 39.61,
      "heard": "FRONT"
     },
     {
      "w": "door.",
-     "start": 39.88,
-     "end": 40.203,
+     "start": 39.61,
+     "end": 39.933,
      "heard": "DOOR"
     }
    ]
@@ -1229,8 +1229,8 @@
    "sentence": 3,
    "speaker": "BRODY",
    "file": "B10_BRODY_s3.wav",
-   "t0": 40.7,
-   "t1": 41.3493,
+   "t0": 40.43,
+   "t1": 41.0793,
    "text": "Forty more.",
    "gain_db": 0.0,
    "pan": -0.2,
@@ -1253,14 +1253,14 @@
    "words": [
     {
      "w": "Forty",
-     "start": 40.728,
-     "end": 40.98,
+     "start": 40.458,
+     "end": 40.71,
      "heard": "FORTY"
     },
     {
      "w": "more.",
-     "start": 40.98,
-     "end": 41.349,
+     "start": 40.71,
+     "end": 41.079,
      "heard": "MORE"
     }
    ]
@@ -1270,8 +1270,8 @@
    "sentence": 4,
    "speaker": "BRODY",
    "file": "B10_BRODY_s4.wav",
-   "t0": 41.75,
-   "t1": 42.2433,
+   "t0": 41.48,
+   "t1": 41.9733,
    "text": "To here.",
    "gain_db": 0.0,
    "pan": -0.2,
@@ -1294,14 +1294,14 @@
    "words": [
     {
      "w": "To",
-     "start": 41.77,
-     "end": 41.911,
+     "start": 41.5,
+     "end": 41.641,
      "heard": "TO"
     },
     {
      "w": "here.",
-     "start": 41.911,
-     "end": 42.243,
+     "start": 41.641,
+     "end": 41.973,
      "heard": null
     }
    ]
@@ -1311,8 +1311,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B11_NARRATOR_s1.wav",
-   "t0": 43.04,
-   "t1": 45.1336,
+   "t0": 42.77,
+   "t1": 44.8636,
    "text": "Across the street, our window goes dark.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1335,45 +1335,45 @@
    "words": [
     {
      "w": "Across",
-     "start": 43.059,
-     "end": 43.28,
+     "start": 42.789,
+     "end": 43.01,
      "heard": "ACROSS"
     },
     {
      "w": "the",
-     "start": 43.28,
-     "end": 43.44,
+     "start": 43.01,
+     "end": 43.17,
      "heard": "THE"
     },
     {
      "w": "street,",
-     "start": 43.44,
-     "end": 43.925,
+     "start": 43.17,
+     "end": 43.655,
      "heard": "STREET"
     },
     {
      "w": "our",
-     "start": 43.925,
-     "end": 44.005,
+     "start": 43.655,
+     "end": 43.735,
      "heard": "OUR",
-     "stamp": 43.8
+     "stamp": 43.53
     },
     {
      "w": "window",
-     "start": 44.0,
-     "end": 44.4,
+     "start": 43.73,
+     "end": 44.13,
      "heard": "WINDOW"
     },
     {
      "w": "goes",
-     "start": 44.4,
-     "end": 44.8,
+     "start": 44.13,
+     "end": 44.53,
      "heard": "GOES"
     },
     {
      "w": "dark.",
-     "start": 44.8,
-     "end": 45.134,
+     "start": 44.53,
+     "end": 44.864,
      "heard": "DARK"
     }
    ]
@@ -1383,8 +1383,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B11_NARRATOR_s2.wav",
-   "t0": 46.13,
-   "t1": 46.8516,
+   "t0": 45.86,
+   "t1": 46.5816,
    "text": "It's free.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1407,14 +1407,14 @@
    "words": [
     {
      "w": "It's",
-     "start": 46.149,
-     "end": 46.33,
+     "start": 45.879,
+     "end": 46.06,
      "heard": "IT'S"
     },
     {
      "w": "free.",
-     "start": 46.33,
-     "end": 46.852,
+     "start": 46.06,
+     "end": 46.582,
      "heard": "FREE"
     }
    ]
@@ -1424,8 +1424,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B12_NARRATOR_s1.wav",
-   "t0": 48.25,
-   "t1": 49.1018,
+   "t0": 47.98,
+   "t1": 48.8318,
    "text": "Nothing comes.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1448,14 +1448,14 @@
    "words": [
     {
      "w": "Nothing",
-     "start": 48.269,
-     "end": 48.61,
+     "start": 47.999,
+     "end": 48.34,
      "heard": "NOTHING"
     },
     {
      "w": "comes.",
-     "start": 48.61,
-     "end": 49.102,
+     "start": 48.34,
+     "end": 48.832,
      "heard": "COMES"
     }
    ]
@@ -1465,8 +1465,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B12_NARRATOR_s2.wav",
-   "t0": 49.5,
-   "t1": 50.9363,
+   "t0": 49.23,
+   "t1": 50.6663,
    "text": "In here, there is no dark.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1489,38 +1489,38 @@
    "words": [
     {
      "w": "In",
-     "start": 49.52,
-     "end": 49.633,
+     "start": 49.25,
+     "end": 49.363,
      "heard": "IN"
     },
     {
      "w": "here,",
-     "start": 49.633,
-     "end": 49.86,
+     "start": 49.363,
+     "end": 49.59,
      "heard": "HERE"
     },
     {
      "w": "there",
-     "start": 49.86,
-     "end": 50.1,
+     "start": 49.59,
+     "end": 49.83,
      "heard": "THERE"
     },
     {
      "w": "is",
-     "start": 50.1,
-     "end": 50.26,
+     "start": 49.83,
+     "end": 49.99,
      "heard": "IS"
     },
     {
      "w": "no",
-     "start": 50.26,
-     "end": 50.54,
+     "start": 49.99,
+     "end": 50.27,
      "heard": "NO"
     },
     {
      "w": "dark.",
-     "start": 50.54,
-     "end": 50.936,
+     "start": 50.27,
+     "end": 50.666,
      "heard": "DARK"
     }
    ]
@@ -1530,8 +1530,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B13_NARRATOR_s1.wav",
-   "t0": 51.74,
-   "t1": 52.7685,
+   "t0": 51.47,
+   "t1": 52.4985,
    "text": "Not even a shadow.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1554,26 +1554,26 @@
    "words": [
     {
      "w": "Not",
-     "start": 51.758,
-     "end": 51.892,
+     "start": 51.488,
+     "end": 51.622,
      "heard": "NOT"
     },
     {
      "w": "even",
-     "start": 51.892,
-     "end": 52.06,
+     "start": 51.622,
+     "end": 51.79,
      "heard": "EVEN"
     },
     {
      "w": "a",
-     "start": 52.06,
-     "end": 52.26,
+     "start": 51.79,
+     "end": 51.99,
      "heard": "A"
     },
     {
      "w": "shadow.",
-     "start": 52.26,
-     "end": 52.769,
+     "start": 51.99,
+     "end": 52.498,
      "heard": "SHADOW"
     }
    ]
@@ -1583,8 +1583,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B13_NARRATOR_s2.wav",
-   "t0": 53.27,
-   "t1": 55.4247,
+   "t0": 53.0,
+   "t1": 55.1547,
    "text": "If it's ever in here, it never moves again.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1607,57 +1607,57 @@
    "words": [
     {
      "w": "If",
-     "start": 53.29,
-     "end": 53.37,
+     "start": 53.02,
+     "end": 53.1,
      "heard": "IF"
     },
     {
      "w": "it's",
-     "start": 53.357,
-     "end": 53.47,
+     "start": 53.087,
+     "end": 53.2,
      "heard": "IT'S"
     },
     {
      "w": "ever",
-     "start": 53.47,
-     "end": 53.71,
+     "start": 53.2,
+     "end": 53.44,
      "heard": "EVER"
     },
     {
      "w": "in",
-     "start": 53.71,
-     "end": 53.87,
+     "start": 53.44,
+     "end": 53.6,
      "heard": "IN"
     },
     {
      "w": "here,",
-     "start": 53.87,
-     "end": 54.275,
+     "start": 53.6,
+     "end": 54.005,
      "heard": "HERE"
     },
     {
      "w": "it",
-     "start": 54.275,
-     "end": 54.43,
+     "start": 54.005,
+     "end": 54.16,
      "heard": "IT",
-     "stamp": 54.19
+     "stamp": 53.92
     },
     {
      "w": "never",
-     "start": 54.43,
-     "end": 54.67,
+     "start": 54.16,
+     "end": 54.4,
      "heard": "NEVER"
     },
     {
      "w": "moves",
-     "start": 54.67,
-     "end": 55.15,
+     "start": 54.4,
+     "end": 54.88,
      "heard": "MOVES"
     },
     {
      "w": "again.",
-     "start": 55.15,
-     "end": 55.425,
+     "start": 54.88,
+     "end": 55.155,
      "heard": "AGAIN"
     }
    ]
@@ -1667,75 +1667,81 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B14_NARRATOR_s1.wav",
-   "t0": 56.22,
-   "t1": 58.3755,
-   "text": "One second of dark, with Brody as bait.",
+   "t0": 55.95,
+   "t1": 58.4501,
+   "text": "The plan: one second of dark, Brody as bait.",
    "gain_db": 0.0,
    "pan": 0.0,
    "kokoro": "am_adam",
    "speed": 1.09,
    "fx": "none",
    "copies": null,
-   "tts_text": "One second of dark, with Brody as bait.",
+   "tts_text": "The plan: one second of dark, Brody as bait.",
    "tts_lead": null,
    "tts_phonemes": null,
-   "limiter_db": 2.74,
-   "heard": "ONE SECOND OF DARK WITH BRODIE AS BAIT AND",
+   "limiter_db": 3.18,
+   "heard": "YES THE PLAN ONE SECOND OF DARK BRODIE AS BAIT AND",
    "heard_ok": true,
-   "lufs": -16.203,
-   "lufs_padded": -16.345,
+   "lufs": -16.205,
+   "lufs_padded": -16.151,
    "true_peak_dbtp": -5.02,
    "true_peak_panned_dbtp": -5.02,
-   "dur": 2.1555,
+   "dur": 2.5001,
    "match": 1.0,
    "words": [
     {
-     "w": "One",
-     "start": 56.243,
-     "end": 56.424,
+     "w": "The",
+     "start": 55.976,
+     "end": 56.141,
+     "heard": "THE"
+    },
+    {
+     "w": "plan:",
+     "start": 56.141,
+     "end": 56.39,
+     "heard": "PLAN"
+    },
+    {
+     "w": "one",
+     "start": 56.39,
+     "end": 56.55,
      "heard": "ONE"
     },
     {
      "w": "second",
-     "start": 56.424,
-     "end": 56.74,
+     "start": 56.55,
+     "end": 56.99,
      "heard": "SECOND"
     },
     {
      "w": "of",
-     "start": 56.74,
-     "end": 56.86,
+     "start": 56.99,
+     "end": 57.11,
      "heard": "OF"
     },
     {
      "w": "dark,",
-     "start": 56.86,
-     "end": 57.215,
+     "start": 57.11,
+     "end": 57.545,
      "heard": "DARK"
     },
     {
-     "w": "with",
-     "start": 57.215,
-     "end": 57.38,
-     "heard": "WITH",
-     "stamp": 57.18
-    },
-    {
      "w": "Brody",
-     "start": 57.38,
-     "end": 57.86,
-     "heard": "BRODIE"
+     "start": 57.545,
+     "end": 57.95,
+     "heard": "BRODIE",
+     "stamp": 57.47
     },
     {
      "w": "as",
-     "start": 57.86,
-     "end": 58.06,
+     "start": 57.95,
+     "end": 58.15,
      "heard": "AS"
     },
     {
      "w": "bait.",
-     "start": 58.06,
-     "end": 58.376,
+     "start": 58.15,
+     "end": 58.45,
      "heard": "BAIT"
     }
    ]
@@ -1745,8 +1751,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B14_NARRATOR_s2.wav",
-   "t0": 58.78,
-   "t1": 59.6975,
+   "t0": 58.85,
+   "t1": 59.7675,
    "text": "It gets close.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1769,20 +1775,20 @@
    "words": [
     {
      "w": "It",
-     "start": 58.799,
-     "end": 58.957,
+     "start": 58.869,
+     "end": 59.027,
      "heard": "IT"
     },
     {
      "w": "gets",
-     "start": 58.957,
-     "end": 59.22,
+     "start": 59.027,
+     "end": 59.29,
      "heard": "GETS"
     },
     {
      "w": "close.",
-     "start": 59.22,
-     "end": 59.697,
+     "start": 59.29,
+     "end": 59.767,
      "heard": "CLOSE"
     }
    ]
@@ -1792,8 +1798,8 @@
    "sentence": 3,
    "speaker": "NARRATOR",
    "file": "B14_NARRATOR_s3.wav",
-   "t0": 60.1,
-   "t1": 61.2088,
+   "t0": 60.17,
+   "t1": 61.2788,
    "text": "The lights come back.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1816,26 +1822,26 @@
    "words": [
     {
      "w": "The",
-     "start": 60.127,
-     "end": 60.292,
+     "start": 60.197,
+     "end": 60.362,
      "heard": "THE"
     },
     {
      "w": "lights",
-     "start": 60.292,
-     "end": 60.58,
+     "start": 60.362,
+     "end": 60.65,
      "heard": "LIGHTS"
     },
     {
      "w": "come",
-     "start": 60.58,
-     "end": 60.9,
+     "start": 60.65,
+     "end": 60.97,
      "heard": "COME"
     },
     {
      "w": "back.",
-     "start": 60.9,
-     "end": 61.209,
+     "start": 60.97,
+     "end": 61.279,
      "heard": "BACK"
     }
    ]
@@ -1845,8 +1851,8 @@
    "sentence": 1,
    "speaker": "GUEST-DRIVER",
    "file": "B15_GUEST-DRIVER_s1.wav",
-   "t0": 62.11,
-   "t1": 63.1574,
+   "t0": 62.18,
+   "t1": 63.2274,
    "text": "SnackSprint.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1869,8 +1875,8 @@
    "words": [
     {
      "w": "SnackSprint.",
-     "start": 62.167,
-     "end": 63.157,
+     "start": 62.237,
+     "end": 63.227,
      "heard": "SNACKSPRINT"
     }
    ]
@@ -1880,8 +1886,8 @@
    "sentence": 2,
    "speaker": "GUEST-DRIVER",
    "file": "B15_GUEST-DRIVER_s2.wav",
-   "t0": 63.56,
-   "t1": 65.2191,
+   "t0": 63.63,
+   "t1": 65.2891,
    "text": "Forty nuggets for Brody.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -1904,26 +1910,26 @@
    "words": [
     {
      "w": "Forty",
-     "start": 63.657,
-     "end": 64.0,
+     "start": 63.727,
+     "end": 64.07,
      "heard": "FORTY"
     },
     {
      "w": "nuggets",
-     "start": 64.0,
-     "end": 64.56,
+     "start": 64.07,
+     "end": 64.63,
      "heard": "NUGGETS"
     },
     {
      "w": "for",
-     "start": 64.56,
-     "end": 64.76,
+     "start": 64.63,
+     "end": 64.83,
      "heard": "FOR"
     },
     {
      "w": "Brody.",
-     "start": 64.76,
-     "end": 65.219,
+     "start": 64.83,
+     "end": 65.289,
      "heard": "BRODIE"
     }
    ]
@@ -1933,8 +1939,8 @@
    "sentence": 3,
    "speaker": "BRODY",
    "file": "B15_BRODY_s3.wav",
-   "t0": 65.72,
-   "t1": 66.5518,
+   "t0": 65.79,
+   "t1": 66.6218,
    "text": "That's my nuggets!",
    "gain_db": 0.0,
    "pan": -0.2,
@@ -1957,20 +1963,20 @@
    "words": [
     {
      "w": "That's",
-     "start": 65.739,
-     "end": 65.922,
+     "start": 65.809,
+     "end": 65.992,
      "heard": "THAT'S"
     },
     {
      "w": "my",
-     "start": 65.922,
-     "end": 66.002,
+     "start": 65.992,
+     "end": 66.072,
      "heard": "MY"
     },
     {
      "w": "nuggets!",
-     "start": 66.0,
-     "end": 66.552,
+     "start": 66.07,
+     "end": 66.622,
      "heard": "NUGGETS"
     }
    ]
@@ -1980,8 +1986,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B16_NARRATOR_s1.wav",
-   "t0": 67.05,
-   "t1": 68.5534,
+   "t0": 67.12,
+   "t1": 68.6234,
    "text": "It heard last night's driver.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -2004,32 +2010,32 @@
    "words": [
     {
      "w": "It",
-     "start": 67.067,
-     "end": 67.168,
+     "start": 67.137,
+     "end": 67.238,
      "heard": "IT"
     },
     {
      "w": "heard",
-     "start": 67.168,
-     "end": 67.37,
+     "start": 67.238,
+     "end": 67.44,
      "heard": "HEARD"
     },
     {
      "w": "last",
-     "start": 67.37,
-     "end": 67.65,
+     "start": 67.44,
+     "end": 67.72,
      "heard": "LAST"
     },
     {
      "w": "night's",
-     "start": 67.65,
-     "end": 68.13,
+     "start": 67.72,
+     "end": 68.2,
      "heard": "NIGHT'S"
     },
     {
      "w": "driver.",
-     "start": 68.13,
-     "end": 68.553,
+     "start": 68.2,
+     "end": 68.623,
      "heard": "DRIVER"
     }
    ]
@@ -2039,8 +2045,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B16_NARRATOR_s2.wav",
-   "t0": 68.95,
-   "t1": 70.332,
+   "t0": 69.02,
+   "t1": 70.402,
    "text": "Real drivers walk in.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -2063,26 +2069,26 @@
    "words": [
     {
      "w": "Real",
-     "start": 68.971,
-     "end": 69.19,
+     "start": 69.041,
+     "end": 69.26,
      "heard": "REAL"
     },
     {
      "w": "drivers",
-     "start": 69.19,
-     "end": 69.79,
+     "start": 69.26,
+     "end": 69.86,
      "heard": "DRIVERS"
     },
     {
      "w": "walk",
-     "start": 69.79,
-     "end": 70.07,
+     "start": 69.86,
+     "end": 70.14,
      "heard": "WALK"
     },
     {
      "w": "in.",
-     "start": 70.07,
-     "end": 70.332,
+     "start": 70.14,
+     "end": 70.402,
      "heard": "IN"
     }
    ]
@@ -2092,8 +2098,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B17_NARRATOR_s1.wav",
-   "t0": 72.73,
-   "t1": 74.0683,
+   "t0": 72.8,
+   "t1": 74.1382,
    "text": "One step past the light.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -2116,32 +2122,32 @@
    "words": [
     {
      "w": "One",
-     "start": 72.752,
-     "end": 72.973,
+     "start": 72.822,
+     "end": 73.043,
      "heard": "ONE"
     },
     {
      "w": "step",
-     "start": 72.973,
-     "end": 73.25,
+     "start": 73.043,
+     "end": 73.32,
      "heard": "STEP"
     },
     {
      "w": "past",
-     "start": 73.25,
-     "end": 73.57,
+     "start": 73.32,
+     "end": 73.64,
      "heard": "PAST"
     },
     {
      "w": "the",
-     "start": 73.57,
-     "end": 73.73,
+     "start": 73.64,
+     "end": 73.8,
      "heard": "THE"
     },
     {
      "w": "light.",
-     "start": 73.73,
-     "end": 74.068,
+     "start": 73.8,
+     "end": 74.138,
      "heard": "LIGHT"
     }
    ]
@@ -2151,8 +2157,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B17_NARRATOR_s2.wav",
-   "t0": 74.57,
-   "t1": 75.5538,
+   "t0": 74.64,
+   "t1": 75.6238,
    "text": "Brody is gone.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -2175,20 +2181,20 @@
    "words": [
     {
      "w": "Brody",
-     "start": 74.592,
-     "end": 74.97,
+     "start": 74.662,
+     "end": 75.04,
      "heard": "BRODIE"
     },
     {
      "w": "is",
-     "start": 74.97,
-     "end": 75.21,
+     "start": 75.04,
+     "end": 75.28,
      "heard": "IS"
     },
     {
      "w": "gone.",
-     "start": 75.21,
-     "end": 75.554,
+     "start": 75.28,
+     "end": 75.624,
      "heard": "GONE"
     }
    ]
@@ -2198,8 +2204,8 @@
    "sentence": 1,
    "speaker": "NARRATOR",
    "file": "B18_NARRATOR_s1.wav",
-   "t0": 76.55,
-   "t1": 78.5559,
+   "t0": 76.62,
+   "t1": 78.6259,
    "text": "Hit one thousand likes for part five.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -2222,44 +2228,44 @@
    "words": [
     {
      "w": "Hit",
-     "start": 76.58,
-     "end": 76.725,
+     "start": 76.65,
+     "end": 76.795,
      "heard": "HIT"
     },
     {
      "w": "one",
-     "start": 76.725,
-     "end": 76.87,
+     "start": 76.795,
+     "end": 76.94,
      "heard": "ONE"
     },
     {
      "w": "thousand",
-     "start": 76.87,
-     "end": 77.35,
+     "start": 76.94,
+     "end": 77.42,
      "heard": "THOUSAND"
     },
     {
      "w": "likes",
-     "start": 77.35,
-     "end": 77.67,
+     "start": 77.42,
+     "end": 77.74,
      "heard": "LIKES"
     },
     {
      "w": "for",
-     "start": 77.67,
-     "end": 77.87,
+     "start": 77.74,
+     "end": 77.94,
      "heard": "FOR"
     },
     {
      "w": "part",
-     "start": 77.87,
-     "end": 78.15,
+     "start": 77.94,
+     "end": 78.22,
      "heard": "PART"
     },
     {
      "w": "five.",
-     "start": 78.15,
-     "end": 78.556,
+     "start": 78.22,
+     "end": 78.626,
      "heard": "FIVE"
     }
    ]
@@ -2269,8 +2275,8 @@
    "sentence": 2,
    "speaker": "NARRATOR",
    "file": "B18_NARRATOR_s2.wav",
-   "t0": 78.96,
-   "t1": 80.2154,
+   "t0": 79.03,
+   "t1": 80.2854,
    "text": "Before it keeps Brody.",
    "gain_db": 0.0,
    "pan": 0.0,
@@ -2293,26 +2299,26 @@
    "words": [
     {
      "w": "Before",
-     "start": 78.984,
-     "end": 79.219,
+     "start": 79.054,
+     "end": 79.289,
      "heard": "BEFORE"
     },
     {
      "w": "it",
-     "start": 79.219,
-     "end": 79.32,
+     "start": 79.289,
+     "end": 79.39,
      "heard": "IT"
     },
     {
      "w": "keeps",
-     "start": 79.32,
-     "end": 79.64,
+     "start": 79.39,
+     "end": 79.71,
      "heard": "KEEPS"
     },
     {
      "w": "Brody.",
-     "start": 79.64,
-     "end": 80.215,
+     "start": 79.71,
+     "end": 80.285,
      "heard": "BRODIE"
     }
    ]

@@ -9,40 +9,40 @@
     2.5,
     2.9
   ],
-  "status": "story v2 \"Never Dark\", approved by the creator on 2026-12-06 (\"Approved\"); production follows OUTLINE.md as written; times measured from the rendered voice lines",
-  "runtime_note": "80.65 s as written (question 2, a cut to about 77 s, not answered): the journey (B05-B09) and the figuring-out (B11-B14) on top of an episode that opens on Part 3's freeze and ends on a take; the creator's limit is about 75 s, up to about 86 s with a reason",
+  "status": "story v2 \"Never Dark\", approved by the creator on 2026-12-06 (\"Approved\"); production follows OUTLINE.md with the decided open choices (\"Just do what you think is best\", 2026-12-06: every question its default); times measured from the rendered voice lines",
+  "runtime_note": "80.72 s (question 2 decided: keep the runtime, about 80.7 s; the outline's 80.65 s plus question 13's two rewordings, +0.07 s): the journey (B05-B09) and the figuring-out (B11-B14) on top of an episode that opens on Part 3's freeze and ends on a take; the creator's limit is about 75 s, up to about 86 s with a reason",
   "gap_between_sentences": 0.4,
-  "runtime": 80.65,
-  "runtime_target": 80.65,
-  "open_items": {
-    "Q13_alternates": [
+  "runtime": 80.72,
+  "runtime_target": 80.72,
+  "decided_items": {
+    "reply": "Just do what you think is best",
+    "date": "2026-12-06",
+    "Q13_reworded": [
       {
         "key": "B08_s1",
         "beat": "B08",
         "sentence": 1,
         "speaker": "NARRATOR",
+        "line": "Light holds it, even when we're gone.",
         "as_written": "Light holds it, even with nobody here.",
-        "alternate": "Light holds it, even when we're gone.",
-        "caption_alternate": "LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone')",
-        "why": "'even with nobody here' is said while both boys are still in the room (the outline's question 13b)"
+        "caption": "LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone')",
+        "caption_as_written": "LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here')",
+        "why": "'even with nobody here' was said while both boys are still in the room (the outline's question 13b)"
       },
       {
         "key": "B14_s1",
         "beat": "B14",
         "sentence": 1,
         "speaker": "NARRATOR",
+        "line": "The plan: one second of dark, Brody as bait.",
         "as_written": "One second of dark, with Brody as bait.",
-        "alternate": "The plan: one second of dark, Brody as bait.",
-        "caption_alternate": "THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait')",
-        "why": "told in the present tense like every event, 'It gets close. The lights come back.' can sound as if it is happening while nothing changes on screen (question 13a)"
+        "caption": "THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait')",
+        "caption_as_written": "ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait')",
+        "why": "told in the present tense like every event, 'It gets close. The lights come back.' could sound as if it were happening while nothing changes on screen; 'The plan:' marks it as a plan (question 13a)"
       }
     ],
-    "Q14_dryer_stops": true,
-    "Q15_delivery_stamp": "3:47 AM",
-    "Q15_choices": [
-      "3:47 AM",
-      "5:21 AM"
-    ]
+    "Q14_dryer_stops": false,
+    "Q15_delivery_stamp": "5:21 AM"
   },
   "story_clock": [
     {
@@ -55,37 +55,37 @@
       "beat": "B08",
       "anchor": "One",
       "shown": "6:02 PM",
-      "t": 30.699
+      "t": 30.429
     },
     {
       "beat": "B09",
       "anchor": 0.0,
       "shown": "6:03 PM",
-      "t": 32.24
+      "t": 31.97
     },
     {
       "beat": "B10",
       "anchor": 0.0,
       "shown": "6:03 PM -> 6:19 PM",
-      "t": 36.7
+      "t": 36.43
     },
     {
       "beat": "B11",
       "anchor": 0.0,
       "shown": "6:21 PM",
-      "t": 42.74
+      "t": 42.47
     },
     {
       "beat": "B15",
       "anchor": 0.0,
       "shown": "6:22 PM",
-      "t": 61.61
+      "t": 61.68
     },
     {
       "beat": "B17",
       "anchor": 0.0,
       "shown": "6:23 PM",
-      "t": 71.93
+      "t": 72.0
     }
   ],
   "tally": {
@@ -998,8 +998,8 @@
     {
       "id": "B08",
       "start": 26.34,
-      "end": 32.24,
-      "narration": "Light holds it, even with nobody here. Twenty minutes of light. One minute away.",
+      "end": 31.97,
+      "narration": "Light holds it, even when we're gone. Twenty minutes of light. One minute away.",
       "shots": [
         "S05",
         "S07"
@@ -1021,14 +1021,14 @@
         {
           "at": "One",
           "what": "clock '5:59 PM' -> '6:02 PM' on the cut; nothing of it on screen from here on",
-          "t": 30.699
+          "t": 30.429
         }
       ],
       "sfx": "VOICE: NARRATOR (am_adam x1.09). The flashlight's base clicks down on the TV; off frame, phones and cables clatter into the basket; the front door's latch, then a soft, careful shut.",
       "music": "The low pulse, rising.",
-      "onscreen_text": "The clock flips '5:59 PM' to '6:02 PM' on the cut to S07. Captions: LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
+      "onscreen_text": "The clock flips '5:59 PM' to '6:02 PM' on the cut to S07. Captions: LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
       "emphasis": [
-        "nobody here",
+        "we're gone",
         "light"
       ],
       "voice": "NARRATOR",
@@ -1043,16 +1043,16 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Milo sets the flashlight down slowly with both hands, never letting the beam leave it, then backs away one step at a time",
-      "action": "S05: Milo stands the flashlight on top of the TV, aimed down across the room at Brody's doorway; the beam covers it from head to feet, and nothing stands between them (a shadow is dark). Far right, it stays frozen in the beam. Brody is out of frame by the hall mouth (two characters in shot: Milo and it). Cut on 'One' to S07: the front door from the dark building corridor (Part 1's corridor; its light died in Part 1): the door opens inward and the boys back out into the black, Brody with the basket, Milo last, eyes on the apartment; down the entry hallway behind them the living room glows from the propped beam (its doorway is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls the door shut.",
+      "action": "S05: Milo stands the flashlight on top of the TV, aimed down across the room at Brody's doorway; the beam covers it from head to feet, and nothing stands between them (a shadow is dark). Far right, it stays frozen in the beam. Brody is out of frame by the hall mouth (two characters in shot: Milo and it). Cut on 'One' to S07: the front door from the dark building corridor (Part 1's corridor; its light died in Part 1), the boys framed from the knees up (the doormat is never in frame: question 15): the door opens inward and the boys back out into the black, Brody with the basket, Milo last, eyes on the apartment; down the entry hallway behind them the living room glows from the propped beam (its doorway is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls the door shut.",
       "location": "The living room; the building corridor (6:02 PM)",
-      "camera": "S05; cut on 'One' to S07",
-      "captions": "LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
-      "target_dur": 5.9,
+      "camera": "S05; cut on 'One' to S07 (the boys from the knees up)",
+      "captions": "LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
+      "target_dur": 5.63,
       "target_start": 26.33,
       "audio": {
-        "dur": 5.9,
+        "dur": 5.63,
         "start": 26.34,
-        "end": 32.24,
+        "end": 31.97,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -1067,9 +1067,9 @@
           0.5,
           0.4
         ],
-        "clip": 4.097,
+        "clip": 3.833,
         "clip_lens": [
-          2.0157,
+          1.7517,
           1.1225,
           0.9588
         ],
@@ -1079,10 +1079,10 @@
           {
             "file": "B08_NARRATOR_s1.wav",
             "sentence": 1,
-            "text": "Light holds it, even with nobody here.",
+            "text": "Light holds it, even when we're gone.",
             "speaker": "NARRATOR",
             "start": 26.64,
-            "end": 28.6557,
+            "end": 28.3917,
             "pan": 0.0
           },
           {
@@ -1090,8 +1090,8 @@
             "sentence": 2,
             "text": "Twenty minutes of light.",
             "speaker": "NARRATOR",
-            "start": 29.16,
-            "end": 30.2825,
+            "start": 28.89,
+            "end": 30.0125,
             "pan": 0.0
           },
           {
@@ -1099,16 +1099,16 @@
             "sentence": 3,
             "text": "One minute away.",
             "speaker": "NARRATOR",
-            "start": 30.68,
-            "end": 31.6388,
+            "start": 30.41,
+            "end": 31.3688,
             "pan": 0.0
           }
         ],
-        "approved_dur": 5.9,
+        "approved_dur": 5.63,
         "approved_start": 26.33,
         "moved_start": 0.01,
-        "moved_dur": 0.0,
-        "heard_beat": "LIGHT HOLDS IT EVEN WITH NOBODY HERE TWENTY MINUTES OF LIGHT ONE MINUTE AWAY",
+        "moved_dur": -0.0,
+        "heard_beat": "LIGHT HOLDS IT EVEN WHEN WE'RE GONE TWENTY MINUTES OF LIGHT ONE MINUTE AWAY",
         "heard_beat_ok": true
       },
       "source": null,
@@ -1122,30 +1122,30 @@
         0.4
       ],
       "clips": [
-        2.02,
+        1.75,
         1.12,
         0.96
       ],
       "sentences": [
-        "Light holds it, even with nobody here.",
+        "Light holds it, even when we're gone.",
         "Twenty minutes of light.",
         "One minute away."
       ],
       "sentence_starts": [
         26.64,
-        29.16,
-        30.68
+        28.89,
+        30.41
       ],
       "words": 14,
-      "wps": 2.37,
+      "wps": 2.49,
       "laugh": false,
       "peak_at": null,
       "light": "propped beam"
     },
     {
       "id": "B09",
-      "start": 32.24,
-      "end": 36.7,
+      "start": 31.97,
+      "end": 36.43,
       "narration": "Not one dark corner. Bro. Where's my shadow?",
       "shots": [
         "S08",
@@ -1168,10 +1168,10 @@
         {
           "at": 0.0,
           "what": "the door swings in on the bell; clock '6:03 PM'",
-          "t": 32.24
+          "t": 31.97
         }
       ],
-      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentence 1); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, at the white floor, close (S09; his one placement, pan -0.2), pan -0.2; sentences 2, 3). The door bell; the panels' even hum; one dryer tumbling somewhere, steady (so its stop in B15 is heard); a small comic 'bloop' just after 'shadow'.",
+      "sfx": "VOICES: NARRATOR (am_adam x1.09; sentence 1); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, at the white floor, close (S09; his one placement, pan -0.2), pan -0.2; sentences 2, 3). The door bell; the panels' even hum; one dryer tumbling somewhere, steady; a small comic 'bloop' just after 'shadow'.",
       "music": "The pulse stops on the bell; a thin bright room tone.",
       "onscreen_text": "The clock flips to '6:03 PM' on the bell. Captions: NOT ONE / DARK CORNER. (white, yellow on 'corner'); BRO. / WHERE'S MY SHADOW? (green)",
       "emphasis": [
@@ -1196,11 +1196,11 @@
       "camera": "S08; cut on 'Bro.' to S09",
       "captions": "NOT ONE / DARK CORNER. (white, yellow on 'corner'); BRO. / WHERE'S MY SHADOW? (green)",
       "target_dur": 4.46,
-      "target_start": 32.23,
+      "target_start": 31.96,
       "audio": {
         "dur": 4.46,
-        "start": 32.24,
-        "end": 36.7,
+        "start": 31.97,
+        "end": 36.43,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -1221,7 +1221,7 @@
           0.4651,
           0.8768
         ],
-        "first_word_t": 32.84,
+        "first_word_t": 32.57,
         "tail_measured": 0.403,
         "clips": [
           {
@@ -1229,8 +1229,8 @@
             "sentence": 1,
             "text": "Not one dark corner.",
             "speaker": "NARRATOR",
-            "start": 32.84,
-            "end": 34.0485,
+            "start": 32.57,
+            "end": 33.7785,
             "pan": 0.0
           },
           {
@@ -1238,8 +1238,8 @@
             "sentence": 2,
             "text": "Bro.",
             "speaker": "BRODY",
-            "start": 34.55,
-            "end": 35.0151,
+            "start": 34.28,
+            "end": 34.7451,
             "pan": -0.2
           },
           {
@@ -1247,13 +1247,13 @@
             "sentence": 3,
             "text": "Where's my shadow?",
             "speaker": "BRODY",
-            "start": 35.42,
-            "end": 36.2968,
+            "start": 35.15,
+            "end": 36.0268,
             "pan": -0.2
           }
         ],
         "approved_dur": 4.46,
-        "approved_start": 32.23,
+        "approved_start": 31.96,
         "moved_start": 0.01,
         "moved_dur": 0.0,
         "heard_beat": "NOT ONE DARK CORNER GROW WHERE'S MY SHADOW",
@@ -1280,9 +1280,9 @@
         "Where's my shadow?"
       ],
       "sentence_starts": [
-        32.84,
-        34.55,
-        35.42
+        32.57,
+        34.28,
+        35.15
       ],
       "words": 8,
       "wps": 1.79,
@@ -1292,8 +1292,8 @@
     },
     {
       "id": "B10",
-      "start": 36.7,
-      "end": 42.74,
+      "start": 36.43,
+      "end": 42.47,
       "narration": "Your nuggets were delivered. Last night, to our front door. Forty more. To here.",
       "shots": [
         "S10",
@@ -1316,22 +1316,22 @@
         {
           "at": 0.0,
           "what": "the clock spins '6:03 PM' to '6:19 PM' in the lead; both screens light up",
-          "t": 36.7
+          "t": 36.43
         },
         {
           "at": "Forty",
           "what": "Brody thumbs the screen hard twice",
-          "t": 40.728
+          "t": 40.458
         },
         {
           "at": "here",
           "what": "Brody points straight down at the table",
-          "t": 41.911
+          "t": 41.641
         }
       ],
       "sfx": "VOICES: BRODY (am_puck x1.15, highpass=f=120,treble=g=3, cross-legged on the folding table (S10's hand, S11 frame left; his one placement, pan -0.2), pan -0.2; sentences 1, 3, 4); NARRATOR (am_adam x1.09; sentence 2). A clock-spin whirr in the lead, stopping dead; two phone buzzes; a soft notification 'ding' after 'delivered'; two thumb taps; a tiny 'order placed' chime just after 'here'. No punch-in (the last laugh).",
       "music": "The thin bright room tone.",
-      "onscreen_text": "The clock spins '6:03 PM' to '6:19 PM' in the lead. The notification 'Your nuggets were delivered.', stamped '3:47 AM' (question 15, open), drawn in step 5. Captions: Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
+      "onscreen_text": "The clock spins '6:03 PM' to '6:19 PM' in the lead. The notification 'Your nuggets were delivered.', stamped '5:21 AM' (question 15, open), drawn in step 5. Captions: Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
       "emphasis": [
         "front door"
       ],
@@ -1350,16 +1350,16 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Brody, cross-legged on the folding table, holds his phone up to his face, delighted; on 'Forty more.' he thumbs the screen hard twice; on 'To here.' he points straight down at the table. Milo, in a plastic chair, just looks at him",
-      "action": "S10 (close on the wall outlet on the back wall at the folding table's end, at table height, never under the table: the two phones plugged in, screens dark): in the 0.5 s lead the clock spins '6:03 PM' to '6:19 PM' and both screens light up and buzz, battery icons filling. Brody's hand takes his phone; the notification builds word by word over its screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '3:47 AM' (plain, no app name or logo). Cut on 'Last' to S11 (two-shot at the folding table from the front, the lit open drums behind them): Milo's look; Brody's two hard taps, then the point.",
+      "action": "S10 (close on the wall outlet on the back wall at the folding table's end, at table height, never under the table: the two phones plugged in, screens dark): in the 0.5 s lead the clock spins '6:03 PM' to '6:19 PM' and both screens light up and buzz, battery icons filling. Brody's hand takes his phone; the notification builds word by word over its screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '5:21 AM' (plain, no app name or logo). Cut on 'Last' to S11 (two-shot at the folding table from the front, the lit open drums behind them): Milo's look; Brody's two hard taps, then the point.",
       "location": "The laundromat (6:03 to 6:19 PM)",
       "camera": "S10; cut on 'Last' to S11",
       "captions": "Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
       "target_dur": 6.05,
-      "target_start": 36.69,
+      "target_start": 36.42,
       "audio": {
         "dur": 6.04,
-        "start": 36.7,
-        "end": 42.74,
+        "start": 36.43,
+        "end": 42.47,
         "speaker": "BRODY",
         "speakers": [
           "BRODY",
@@ -1383,7 +1383,7 @@
           0.6493,
           0.4933
         ],
-        "first_word_t": 37.2,
+        "first_word_t": 36.93,
         "tail_measured": 0.497,
         "clips": [
           {
@@ -1391,8 +1391,8 @@
             "sentence": 1,
             "text": "Your nuggets were delivered.",
             "speaker": "BRODY",
-            "start": 37.2,
-            "end": 38.3029,
+            "start": 36.93,
+            "end": 38.0329,
             "pan": -0.2
           },
           {
@@ -1400,8 +1400,8 @@
             "sentence": 2,
             "text": "Last night, to our front door.",
             "speaker": "NARRATOR",
-            "start": 38.8,
-            "end": 40.2028,
+            "start": 38.53,
+            "end": 39.9327,
             "pan": 0.0
           },
           {
@@ -1409,8 +1409,8 @@
             "sentence": 3,
             "text": "Forty more.",
             "speaker": "BRODY",
-            "start": 40.7,
-            "end": 41.3493,
+            "start": 40.43,
+            "end": 41.0793,
             "pan": -0.2
           },
           {
@@ -1418,13 +1418,13 @@
             "sentence": 4,
             "text": "To here.",
             "speaker": "BRODY",
-            "start": 41.75,
-            "end": 42.2433,
+            "start": 41.48,
+            "end": 41.9733,
             "pan": -0.2
           }
         ],
         "approved_dur": 6.05,
-        "approved_start": 36.69,
+        "approved_start": 36.42,
         "moved_start": 0.01,
         "moved_dur": -0.01,
         "heard_beat": "WELL YOUR NUGGETS WERE DELIVERED LAST NIGHT TO OUR FRONT DOOR FORTY MORE TO HEAR WHAT",
@@ -1454,10 +1454,10 @@
         "To here."
       ],
       "sentence_starts": [
-        37.2,
-        38.8,
-        40.7,
-        41.75
+        36.93,
+        38.53,
+        40.43,
+        41.48
       ],
       "words": 14,
       "wps": 2.32,
@@ -1467,8 +1467,8 @@
     },
     {
       "id": "B11",
-      "start": 42.74,
-      "end": 47.25,
+      "start": 42.47,
+      "end": 46.98,
       "narration": "Across the street, our window goes dark. It's free.",
       "shots": [
         "S12"
@@ -1485,7 +1485,7 @@
         {
           "at": "dark",
           "what": "the window's glow goes out: one change, no flicker (not a camera cut)",
-          "t": 44.8
+          "t": 44.53
         }
       ],
       "sfx": "VOICE: NARRATOR (am_adam x1.09). Only the panels' hum and the dryer behind him; no sound at all from across the street.",
@@ -1511,11 +1511,11 @@
       "camera": "S12: through the front window, locked off",
       "captions": "ACROSS THE STREET, / OUR WINDOW / GOES DARK. (red on 'dark'); IT'S FREE. (red)",
       "target_dur": 4.52,
-      "target_start": 42.74,
+      "target_start": 42.47,
       "audio": {
         "dur": 4.51,
-        "start": 42.74,
-        "end": 47.25,
+        "start": 42.47,
+        "end": 46.98,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -1533,7 +1533,7 @@
           2.0936,
           0.7216
         ],
-        "first_word_t": 43.04,
+        "first_word_t": 42.77,
         "tail_measured": 0.398,
         "clips": [
           {
@@ -1541,8 +1541,8 @@
             "sentence": 1,
             "text": "Across the street, our window goes dark.",
             "speaker": "NARRATOR",
-            "start": 43.04,
-            "end": 45.1336,
+            "start": 42.77,
+            "end": 44.8636,
             "pan": 0.0
           },
           {
@@ -1550,13 +1550,13 @@
             "sentence": 2,
             "text": "It's free.",
             "speaker": "NARRATOR",
-            "start": 46.13,
-            "end": 46.8516,
+            "start": 45.86,
+            "end": 46.5816,
             "pan": 0.0
           }
         ],
         "approved_dur": 4.52,
-        "approved_start": 42.74,
+        "approved_start": 42.47,
         "moved_start": 0.0,
         "moved_dur": -0.01,
         "heard_beat": "THEN ACROSS THE STREET OUR WINDOW GOES DARK IT'S FREE",
@@ -1580,8 +1580,8 @@
         "It's free."
       ],
       "sentence_starts": [
-        43.04,
-        46.13
+        42.77,
+        45.86
       ],
       "words": 9,
       "wps": 2.0,
@@ -1591,8 +1591,8 @@
     },
     {
       "id": "B12",
-      "start": 47.25,
-      "end": 51.44,
+      "start": 46.98,
+      "end": 51.17,
       "narration": "Nothing comes. In here, there is no dark.",
       "shots": [
         "S13"
@@ -1628,11 +1628,11 @@
       "camera": "S13: high wide, a slow push-in",
       "captions": "NOTHING COMES. (white); IN HERE, / THERE IS / NO DARK. (yellow on 'no dark')",
       "target_dur": 4.19,
-      "target_start": 47.25,
+      "target_start": 46.98,
       "audio": {
         "dur": 4.19,
-        "start": 47.25,
-        "end": 51.44,
+        "start": 46.98,
+        "end": 51.17,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -1650,7 +1650,7 @@
           0.8518,
           1.4363
         ],
-        "first_word_t": 48.25,
+        "first_word_t": 47.98,
         "tail_measured": 0.504,
         "clips": [
           {
@@ -1658,8 +1658,8 @@
             "sentence": 1,
             "text": "Nothing comes.",
             "speaker": "NARRATOR",
-            "start": 48.25,
-            "end": 49.1018,
+            "start": 47.98,
+            "end": 48.8318,
             "pan": 0.0
           },
           {
@@ -1667,15 +1667,15 @@
             "sentence": 2,
             "text": "In here, there is no dark.",
             "speaker": "NARRATOR",
-            "start": 49.5,
-            "end": 50.9363,
+            "start": 49.23,
+            "end": 50.6663,
             "pan": 0.0
           }
         ],
         "approved_dur": 4.19,
-        "approved_start": 47.26,
+        "approved_start": 46.99,
         "moved_start": -0.01,
-        "moved_dur": -0.0,
+        "moved_dur": 0.0,
         "heard_beat": "NOTHING COMES AND HERE THERE IS NO DARK NOTHING",
         "heard_beat_ok": false
       },
@@ -1697,8 +1697,8 @@
         "In here, there is no dark."
       ],
       "sentence_starts": [
-        48.25,
-        49.5
+        47.98,
+        49.23
       ],
       "words": 8,
       "wps": 1.91,
@@ -1708,8 +1708,8 @@
     },
     {
       "id": "B13",
-      "start": 51.44,
-      "end": 55.92,
+      "start": 51.17,
+      "end": 55.65,
       "narration": "Not even a shadow. If it's ever in here, it never moves again.",
       "shots": [
         "S09",
@@ -1751,11 +1751,11 @@
       "camera": "S09; cut on 'If' to S14",
       "captions": "NOT EVEN / A SHADOW. (white); IF IT'S EVER / IN HERE, / IT NEVER / MOVES AGAIN. (yellow on 'never moves again')",
       "target_dur": 4.48,
-      "target_start": 51.44,
+      "target_start": 51.17,
       "audio": {
         "dur": 4.48,
-        "start": 51.44,
-        "end": 55.92,
+        "start": 51.17,
+        "end": 55.65,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -1773,7 +1773,7 @@
           1.0285,
           2.1547
         ],
-        "first_word_t": 51.74,
+        "first_word_t": 51.47,
         "tail_measured": 0.495,
         "clips": [
           {
@@ -1781,8 +1781,8 @@
             "sentence": 1,
             "text": "Not even a shadow.",
             "speaker": "NARRATOR",
-            "start": 51.74,
-            "end": 52.7685,
+            "start": 51.47,
+            "end": 52.4985,
             "pan": 0.0
           },
           {
@@ -1790,15 +1790,15 @@
             "sentence": 2,
             "text": "If it's ever in here, it never moves again.",
             "speaker": "NARRATOR",
-            "start": 53.27,
-            "end": 55.4247,
+            "start": 53.0,
+            "end": 55.1547,
             "pan": 0.0
           }
         ],
         "approved_dur": 4.48,
-        "approved_start": 51.45,
+        "approved_start": 51.18,
         "moved_start": -0.01,
-        "moved_dur": 0.0,
+        "moved_dur": -0.0,
         "heard_beat": "NO NOT EVEN A SHADOW IF IT'S EVER IN HERE IT NEVER MOVES AGAIN",
         "heard_beat_ok": true
       },
@@ -1820,8 +1820,8 @@
         "If it's ever in here, it never moves again."
       ],
       "sentence_starts": [
-        51.74,
-        53.27
+        51.47,
+        53.0
       ],
       "words": 13,
       "wps": 2.9,
@@ -1831,9 +1831,9 @@
     },
     {
       "id": "B14",
-      "start": 55.92,
-      "end": 61.61,
-      "narration": "One second of dark, with Brody as bait. It gets close. The lights come back.",
+      "start": 55.65,
+      "end": 61.68,
+      "narration": "The plan: one second of dark, Brody as bait. It gets close. The lights come back.",
       "shots": [
         "S11",
         "S14"
@@ -1855,12 +1855,12 @@
         {
           "at": "Brody",
           "what": "Milo's head turns slowly to Brody",
-          "t": 57.38
+          "t": 57.545
         }
       ],
       "sfx": "VOICE: NARRATOR (am_adam x1.09). The hum.",
       "music": "The pulse; the rising note resolves on 'back'.",
-      "onscreen_text": "(none) Captions: ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
+      "onscreen_text": "(none) Captions: THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
       "emphasis": [
         "bait",
         "close",
@@ -1881,13 +1881,13 @@
       "action": "S11: the folding-table two-shot; Milo's slow head turn; Brody happily thumbing his phone. On the back wall behind them, beside the outlet, a small plain gray box (the laundromat's breaker), never pointed at. Cut on 'It' to S14: Milo close, eyes on the panels. Nothing in the room changes: it's a plan, in his head.",
       "location": "The laundromat",
       "camera": "S11; cut on 'It' to S14",
-      "captions": "ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
-      "target_dur": 5.68,
-      "target_start": 55.93,
+      "captions": "THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
+      "target_dur": 6.02,
+      "target_start": 55.66,
       "audio": {
-        "dur": 5.69,
-        "start": 55.92,
-        "end": 61.61,
+        "dur": 6.03,
+        "start": 55.65,
+        "end": 61.68,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -1902,22 +1902,22 @@
           0.4,
           0.4
         ],
-        "clip": 4.182,
+        "clip": 4.526,
         "clip_lens": [
-          2.1555,
+          2.5001,
           0.9175,
           1.1088
         ],
-        "first_word_t": 56.22,
+        "first_word_t": 55.95,
         "tail_measured": 0.401,
         "clips": [
           {
             "file": "B14_NARRATOR_s1.wav",
             "sentence": 1,
-            "text": "One second of dark, with Brody as bait.",
+            "text": "The plan: one second of dark, Brody as bait.",
             "speaker": "NARRATOR",
-            "start": 56.22,
-            "end": 58.3755,
+            "start": 55.95,
+            "end": 58.4501,
             "pan": 0.0
           },
           {
@@ -1925,8 +1925,8 @@
             "sentence": 2,
             "text": "It gets close.",
             "speaker": "NARRATOR",
-            "start": 58.78,
-            "end": 59.6975,
+            "start": 58.85,
+            "end": 59.7675,
             "pan": 0.0
           },
           {
@@ -1934,16 +1934,16 @@
             "sentence": 3,
             "text": "The lights come back.",
             "speaker": "NARRATOR",
-            "start": 60.1,
-            "end": 61.2088,
+            "start": 60.17,
+            "end": 61.2788,
             "pan": 0.0
           }
         ],
-        "approved_dur": 5.68,
-        "approved_start": 55.93,
+        "approved_dur": 6.02,
+        "approved_start": 55.66,
         "moved_start": -0.01,
         "moved_dur": 0.01,
-        "heard_beat": "ONE SECOND OF DARK WITH BRODIE IS BAIT IT GETS CLOSE THE LIGHTS COME BACK",
+        "heard_beat": "YES THE PLAN ONE SECOND OF DARK BRODIE IS BATE IT GETS CLOSE THE LIGHTS COME BACK",
         "heard_beat_ok": false
       },
       "source": null,
@@ -1957,30 +1957,30 @@
         0.4
       ],
       "clips": [
-        2.16,
+        2.5,
         0.92,
         1.11
       ],
       "sentences": [
-        "One second of dark, with Brody as bait.",
+        "The plan: one second of dark, Brody as bait.",
         "It gets close.",
         "The lights come back."
       ],
       "sentence_starts": [
-        56.22,
-        58.78,
-        60.1
+        55.95,
+        58.85,
+        60.17
       ],
-      "words": 15,
-      "wps": 2.64,
+      "words": 16,
+      "wps": 2.65,
       "laugh": false,
       "peak_at": null,
       "light": null
     },
     {
       "id": "B15",
-      "start": 61.61,
-      "end": 66.75,
+      "start": 61.68,
+      "end": 66.82,
       "narration": "SnackSprint. Forty nuggets for Brody. That's my nuggets!",
       "shots": [
         "S08",
@@ -2002,12 +2002,12 @@
       "marks": [
         {
           "at": 0.0,
-          "what": "the clock flips to '6:22 PM'; the dryer stops dead (sound only)",
-          "t": 61.61
+          "what": "the clock flips to '6:22 PM'; the dryer keeps tumbling (question 14)",
+          "t": 61.68
         }
       ],
-      "sfx": "VOICES: GUEST-DRIVER (am_michael x1.00, DRIVER's exact render + the light wall muffle, from the dark beyond the laundromat's glass door (S08), pan +0.0; sentences 1, 2); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, springing up from the folding table (S11; his one placement, pan -0.2), pan -0.2; sentence 3). The dryer stops dead (bible 10.8: its presence kills appliance hum); the panels' hum stays. The voice comes through the glass door with the light wall muffle, panned to the door. Brody's chair scrapes. Nothing played for a laugh.",
-      "music": "The pulse cuts with the dryer; nothing under the voice.",
+      "sfx": "VOICES: GUEST-DRIVER (am_michael x1.00, DRIVER's exact render + the light wall muffle, from the dark beyond the laundromat's glass door (S08), pan +0.0; sentences 1, 2); BRODY (am_puck x1.15, highpass=f=120,treble=g=3, springing up from the folding table (S11; his one placement, pan -0.2), pan -0.2; sentence 3). The dryer keeps tumbling under the voice; the panels' hum stays. The voice comes through the glass door with the light wall muffle, panned to the door. Brody's chair scrapes. Nothing played for a laugh.",
+      "music": "The pulse cuts at the beat's start; nothing under the voice.",
       "onscreen_text": "The clock flips to '6:22 PM' at the beat's start. The copy's captions are purple from its first word (bible section 4). Captions: GUEST-DRIVER: SNACKSPRINT. / FORTY NUGGETS / FOR BRODY. (purple #B58CFF italic, 2-frame jitter); THAT'S MY NUGGETS! (green)",
       "emphasis": [
         "Brody"
@@ -2027,16 +2027,16 @@
       "whisper": false,
       "freeze": false,
       "emotion": "Brody jolts upright, both arms up in triumph, and is off the table before the line ends. Milo's head snaps toward the door",
-      "action": "In the 0.5 s lead the running dryer's tumble stops dead (sound only, never pointed at). S08: through the glass door, the lit strip of sidewalk and, past its edge, the black street. Nobody is there. From the dark beyond the glass, the voice. Cut on 'That's' to S11: Brody springs up from the folding table, arms up, and his phone drops onto the table, still plugged in (no light goes out of the door with him: phone light would hold it); Milo's head turns to the door.",
+      "action": "The 0.5 s lead is a still beat on the empty sidewalk; the dryer keeps tumbling under the voice (sound only, question 14). S08: through the glass door, the lit strip of sidewalk and, past its edge, the black street. Nobody is there. From the dark beyond the glass, the voice. Cut on 'That's' to S11: Brody springs up from the folding table, arms up, and his phone drops onto the table, still plugged in (no light goes out of the door with him: phone light would hold it); Milo's head turns to the door.",
       "location": "The laundromat's glass door; the folding table (6:22 PM)",
       "camera": "S08; cut on 'That's' to S11",
       "captions": "GUEST-DRIVER: SNACKSPRINT. / FORTY NUGGETS / FOR BRODY. (purple #B58CFF italic, 2-frame jitter); THAT'S MY NUGGETS! (green)",
       "target_dur": 5.14,
-      "target_start": 61.61,
+      "target_start": 61.68,
       "audio": {
         "dur": 5.14,
-        "start": 61.61,
-        "end": 66.75,
+        "start": 61.68,
+        "end": 66.82,
         "speaker": "GUEST-DRIVER",
         "speakers": [
           "GUEST-DRIVER",
@@ -2057,7 +2057,7 @@
           1.6591,
           0.8318
         ],
-        "first_word_t": 62.11,
+        "first_word_t": 62.18,
         "tail_measured": 0.198,
         "clips": [
           {
@@ -2065,8 +2065,8 @@
             "sentence": 1,
             "text": "SnackSprint.",
             "speaker": "GUEST-DRIVER",
-            "start": 62.11,
-            "end": 63.1574,
+            "start": 62.18,
+            "end": 63.2274,
             "pan": 0.0
           },
           {
@@ -2074,8 +2074,8 @@
             "sentence": 2,
             "text": "Forty nuggets for Brody.",
             "speaker": "GUEST-DRIVER",
-            "start": 63.56,
-            "end": 65.2191,
+            "start": 63.63,
+            "end": 65.2891,
             "pan": 0.0
           },
           {
@@ -2083,15 +2083,15 @@
             "sentence": 3,
             "text": "That's my nuggets!",
             "speaker": "BRODY",
-            "start": 65.72,
-            "end": 66.5518,
+            "start": 65.79,
+            "end": 66.6218,
             "pan": -0.2
           }
         ],
         "approved_dur": 5.14,
-        "approved_start": 61.61,
+        "approved_start": 61.68,
         "moved_start": 0.0,
-        "moved_dur": 0.0,
+        "moved_dur": -0.0,
         "heard_beat": "SNA SNACK SPRINT FORTY NUGGETS FOR BRODIE THAT'S MY NUGGETS",
         "heard_beat_ok": true
       },
@@ -2116,9 +2116,9 @@
         "That's my nuggets!"
       ],
       "sentence_starts": [
-        62.11,
-        63.56,
-        65.72
+        62.18,
+        63.63,
+        65.79
       ],
       "words": 8,
       "wps": 1.56,
@@ -2128,8 +2128,8 @@
     },
     {
       "id": "B16",
-      "start": 66.75,
-      "end": 71.93,
+      "start": 66.82,
+      "end": 72.0,
       "narration": "It heard last night's driver. Real drivers walk in.",
       "shots": [
         "S08"
@@ -2151,12 +2151,12 @@
         {
           "at": 0.0,
           "what": "the rule 6 strip slides in as Brody hits the push bar",
-          "t": 66.75
+          "t": 66.82
         },
         {
           "at": "walk",
           "what": "Milo's arm and sleeve shoot into frame for the door, one second late",
-          "t": 69.79
+          "t": 69.86
         }
       ],
       "sfx": "VOICE: NARRATOR (am_adam x1.09). The push bar's clack and the bell; Brody's slides slapping the sidewalk. On the black every sound is cut dead, even the panels' hum: 1.0 s of total silence.",
@@ -2182,11 +2182,11 @@
       "camera": "S08, then black",
       "captions": "Below the strip: IT HEARD / LAST NIGHT'S DRIVER. (red on 'driver'); REAL DRIVERS / WALK IN. (red on 'walk in'); no captions in the black",
       "target_dur": 5.19,
-      "target_start": 66.75,
+      "target_start": 66.82,
       "audio": {
         "dur": 5.18,
-        "start": 66.75,
-        "end": 71.93,
+        "start": 66.82,
+        "end": 72.0,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -2204,7 +2204,7 @@
           1.5034,
           1.382
         ],
-        "first_word_t": 67.05,
+        "first_word_t": 67.12,
         "tail_measured": 1.598,
         "clips": [
           {
@@ -2212,8 +2212,8 @@
             "sentence": 1,
             "text": "It heard last night's driver.",
             "speaker": "NARRATOR",
-            "start": 67.05,
-            "end": 68.5534,
+            "start": 67.12,
+            "end": 68.6234,
             "pan": 0.0
           },
           {
@@ -2221,13 +2221,13 @@
             "sentence": 2,
             "text": "Real drivers walk in.",
             "speaker": "NARRATOR",
-            "start": 68.95,
-            "end": 70.332,
+            "start": 69.02,
+            "end": 70.402,
             "pan": 0.0
           }
         ],
         "approved_dur": 5.19,
-        "approved_start": 66.75,
+        "approved_start": 66.82,
         "moved_start": 0.0,
         "moved_dur": -0.01,
         "heard_beat": "IT HEARD LAST NIGHT'S DRIVER REAL DRIVER'S WALK IN",
@@ -2251,8 +2251,8 @@
         "Real drivers walk in."
       ],
       "sentence_starts": [
-        67.05,
-        68.95
+        67.12,
+        69.02
       ],
       "words": 9,
       "wps": 1.74,
@@ -2262,8 +2262,8 @@
     },
     {
       "id": "B17",
-      "start": 71.93,
-      "end": 75.95,
+      "start": 72.0,
+      "end": 76.02,
       "narration": "One step past the light. Brody is gone.",
       "shots": [
         "S15"
@@ -2280,12 +2280,12 @@
         {
           "at": 0.0,
           "what": "the scare peak; the clock flips to '6:23 PM'",
-          "t": 71.93
+          "t": 72.0
         },
         {
           "at": "gone",
           "what": "the tally ticks 'RULES BROKEN: 3' to '4' in red: no stamp, no sound",
-          "t": 75.21
+          "t": 75.28
         }
       ],
       "sfx": "VOICE: NARRATOR (am_adam x1.09). Frame 1: the scare peak, a hard hit with sub-bass, the loudest sound in the episode. Then the door's slow creak as it settles shut, and silence under the lines.",
@@ -2311,11 +2311,11 @@
       "camera": "S15: low on the sidewalk along the light's edge",
       "captions": "ONE STEP / PAST THE LIGHT. (red on 'light'); BRODY / IS GONE. (red on 'gone')",
       "target_dur": 4.02,
-      "target_start": 71.93,
+      "target_start": 72.0,
       "audio": {
         "dur": 4.02,
-        "start": 71.93,
-        "end": 75.95,
+        "start": 72.0,
+        "end": 76.02,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -2333,7 +2333,7 @@
           1.3382,
           0.9838
         ],
-        "first_word_t": 72.73,
+        "first_word_t": 72.8,
         "tail_measured": 0.396,
         "clips": [
           {
@@ -2341,8 +2341,8 @@
             "sentence": 1,
             "text": "One step past the light.",
             "speaker": "NARRATOR",
-            "start": 72.73,
-            "end": 74.0683,
+            "start": 72.8,
+            "end": 74.1382,
             "pan": 0.0
           },
           {
@@ -2350,13 +2350,13 @@
             "sentence": 2,
             "text": "Brody is gone.",
             "speaker": "NARRATOR",
-            "start": 74.57,
-            "end": 75.5538,
+            "start": 74.64,
+            "end": 75.6238,
             "pan": 0.0
           }
         ],
         "approved_dur": 4.02,
-        "approved_start": 71.94,
+        "approved_start": 72.01,
         "moved_start": -0.01,
         "moved_dur": -0.0,
         "heard_beat": "HERE ONE STEP PAST THE LIGHT BRODIE IS GONE THEN",
@@ -2380,8 +2380,8 @@
         "Brody is gone."
       ],
       "sentence_starts": [
-        72.73,
-        74.57
+        72.8,
+        74.64
       ],
       "words": 8,
       "wps": 1.99,
@@ -2391,8 +2391,8 @@
     },
     {
       "id": "B18",
-      "start": 75.95,
-      "end": 80.65,
+      "start": 76.02,
+      "end": 80.72,
       "narration": "Hit one thousand likes for part five. Before it keeps Brody.",
       "shots": [
         "S15"
@@ -2409,7 +2409,7 @@
         {
           "at": 0.0,
           "what": "the freeze, the red flash and the end card",
-          "t": 75.95
+          "t": 76.02
         }
       ],
       "sfx": "VOICE: NARRATOR (am_adam x1.09). A 0.5 s freeze stinger (a dry hit, short tail, under the peak), then the CTA over silence. On the loop, 'Brody.' hands over to frame 1's bulb buzz and 'Brody is turning around.'",
@@ -2434,11 +2434,11 @@
       "camera": "S15, frozen (the freeze frame)",
       "captions": "HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY. (red on 'Brody')",
       "target_dur": 4.7,
-      "target_start": 75.96,
+      "target_start": 76.03,
       "audio": {
         "dur": 4.7,
-        "start": 75.95,
-        "end": 80.65,
+        "start": 76.02,
+        "end": 80.72,
         "speaker": "NARRATOR",
         "speakers": [
           "NARRATOR",
@@ -2456,7 +2456,7 @@
           2.0059,
           1.2554
         ],
-        "first_word_t": 76.55,
+        "first_word_t": 76.62,
         "tail_measured": 0.435,
         "clips": [
           {
@@ -2464,8 +2464,8 @@
             "sentence": 1,
             "text": "Hit one thousand likes for part five.",
             "speaker": "NARRATOR",
-            "start": 76.55,
-            "end": 78.5559,
+            "start": 76.62,
+            "end": 78.6259,
             "pan": 0.0
           },
           {
@@ -2473,13 +2473,13 @@
             "sentence": 2,
             "text": "Before it keeps Brody.",
             "speaker": "NARRATOR",
-            "start": 78.96,
-            "end": 80.2154,
+            "start": 79.03,
+            "end": 80.2854,
             "pan": 0.0
           }
         ],
         "approved_dur": 4.7,
-        "approved_start": 75.96,
+        "approved_start": 76.03,
         "moved_start": -0.01,
         "moved_dur": 0.0,
         "heard_beat": "BUT HIT ONE THOUSAND LIKES FOR PART FIVE BEFORE IT KEEPS BRODIE",
@@ -2503,8 +2503,8 @@
         "Before it keeps Brody."
       ],
       "sentence_starts": [
-        76.55,
-        78.96
+        76.62,
+        79.03
       ],
       "words": 11,
       "wps": 2.34,
@@ -2563,7 +2563,7 @@
     },
     {
       "id": "S07",
-      "setup": "The front door from the dark building corridor: the door opens inward, the boys back out into the black, the living room glowing at the far end of the entry hallway (its doorway out of frame); Milo pulls the door shut. Part 1's CORRIDOR group (set.js), light off; re-lit by the spill from inside.",
+      "setup": "The front door from the dark building corridor, the boys framed from the knees up (the doormat is never in frame: question 15): the door opens inward, the boys back out into the black, the living room glowing at the far end of the entry hallway (its doorway out of frame); Milo pulls the door shut. Part 1's CORRIDOR group (set.js), light off; re-lit by the spill from inside.",
       "beats": [
         "B08"
       ]
@@ -2690,6 +2690,6 @@
       "moves": null
     }
   ],
-  "monster_off_screen_from": 30.699,
+  "monster_off_screen_from": 30.429,
   "references": []
 }

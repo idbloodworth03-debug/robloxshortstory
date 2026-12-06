@@ -3,14 +3,17 @@
 # creator's direction (production/VIDEO_RULES.md, "MY DIRECTION FROM PART 2 ON") plus the house checks that still
 # apply. Never hand-edit those files: edit this one and rerun build.py.
 #
-# Story v2 ("Never Dark", ep04/OUTLINE.md), approved by the creator on 2026-12-06 with one word: "Approved". He answered
-# only the story question (question 1) and skipped the others. A skip is not a yes, so production follows the outline
-# AS WRITTEN: the 18 beats and every spoken line exactly as in narration.txt and OUTLINE.md section 4, the 80.65 s
-# target, the 15 camera setups and the set in section 9, "Monster shots", and for questions 2, 3, 5-12 and 16 the
-# as-written choice (each one's default too). Three items stay open for the look stop and are built so either answer is
-# cheap: Q13 (two rewordings: the as-written lines are in the voice track, the alternates are rendered and measured in
-# audio/alternates/), Q14 (DRYER_STOPS below) and Q15 (DELIVERY_STAMP below, an overlay drawn in step 5). Q4 (a
-# goodnight finisher after the trap) is open for the Part 8 outline and changes nothing here.
+# Story v2 ("Never Dark", ep04/OUTLINE.md), approved by the creator on 2026-12-06 with one word: "Approved" (question 1).
+# The open choices were then put to him again, and he replied "Just do what you think is best" (2026-12-06), so every
+# question takes the outline's default (DECIDED below): Q13 both rewordings are in the voice track (B08 "Light holds it,
+# even when we're gone.", B14 "The plan: one second of dark, Brody as bait."; step 2's as-written renders are kept aside
+# in audio/alternates/), Q14 the dryer keeps tumbling under the voice (DRYER_STOPS = False), Q15 last night's delivery is
+# stamped 5:21 AM (DELIVERY_STAMP; S07 frames the boys from the knees up, so the doormat is never seen), Q2 the runtime
+# is kept (about 80.7 s: the outline's 80.65 s plus the two rewordings), Q4 the trap freezes it for good in Part 8
+# (whether a goodnight also finishes it is decided in the Part 8 outline; nothing here depends on it), and questions 3,
+# 5-12 and 16 their defaults (each one the outline as written). Production follows the outline with those decisions:
+# the 18 beats and every spoken line exactly as in narration.txt and OUTLINE.md section 4, the 15 camera setups and the
+# set in section 9, and "Monster shots".
 #
 # Step 2 (audio first): every sentence is rendered at its voice's one fixed speed, cleaned (VIDEO_RULES D3) and
 # measured by tools/animatic/voice_lines.py with src/voices.py. The dur and clips below are those measured clips
@@ -27,39 +30,50 @@ CLOCK = ("5:59 PM on Day 1 (straight on from Part 3's freeze) -> 6:02 PM, they l
          "time-lapse to 6:19 PM -> 6:21 PM, their window goes dark -> 6:22 PM, the voice -> freeze at 6:23 PM. All of it "
          "happens in 24 minutes, on the flashlight's twenty.")
 GAP = 0.4  # seconds of silence between two sentences of the same beat (each sentence is its own clip)
-# The runtime as written (question 2 not answered: keep 80.65 s). The creator's guide is about 75 s, up to about 86 s
-# with a reason; Part 3's approved 86.67 s is the precedent.
-RUNTIME_TARGET = 80.65
+# The runtime (question 2 decided: keep it, about 80.7 s): the outline's 80.65 s plus question 13's two rewordings as
+# step 2 measured them (B08 -0.27 s, B14 +0.34 s). The creator's guide is about 75 s, up to about 86 s with a reason;
+# Part 3's approved 86.67 s is the precedent.
+RUNTIME_TARGET = 80.72
 RUNTIME_TOL = 1.0
 RUNTIME_MAX = 86.0
-RUNTIME_NOTE = ("80.65 s as written (question 2, a cut to about 77 s, not answered): the journey (B05-B09) and the "
-                "figuring-out (B11-B14) on top of an episode that opens on Part 3's freeze and ends on a take; the "
-                "creator's limit is about 75 s, up to about 86 s with a reason")
+RUNTIME_NOTE = ("80.72 s (question 2 decided: keep the runtime, about 80.7 s; the outline's 80.65 s plus question 13's "
+                "two rewordings, +0.07 s): the journey (B05-B09) and the figuring-out (B11-B14) on top of an episode "
+                "that opens on Part 3's freeze and ends on a take; the creator's limit is about 75 s, up to about 86 s "
+                "with a reason")
 RUNTIME_REASON = ""  # set only if the measured runtime ends up more than RUNTIME_TOL from RUNTIME_TARGET
 
-# ---------------------------------------------------------------- THE OPEN ITEMS (built so either answer is cheap)
-# Q14, the dryer stop in B15. True = as written: the one running dryer stops dead in B15's 0.5 s lead, before the
-# voice. False = the alternative: it keeps tumbling under the voice, and the 0.5 s lead is a still beat on the empty
-# sidewalk. No time changes either way; only the sound plan, the plant and the comment bait follow (step 5 reads this).
-DRYER_STOPS = True
-# Q15, last night's delivery stamp on Brody's notification (B10). As written '3:47 AM'; the alternative '5:21 AM'
-# (Brody asleep by then in Part 2's time-lapse). It is an overlay drawn in step 5: never bake a readable time into a
-# storyboard frame. Changing it changes no time and no spoken word.
-DELIVERY_STAMP = "3:47 AM"
-DELIVERY_STAMP_CHOICES = ("3:47 AM", "5:21 AM")
-# Q13, two rewordings. The as-written lines are in the voice track; the alternates are rendered, cleaned, checked by
-# the recognizer and measured into audio/alternates/ (src/alternates.py writes alternates.json), never placed.
-Q13_ALTERNATES = [
+# ---------------------------------------------------------------- THE DECIDED ITEMS (the outline's defaults)
+# The creator's reply when the open choices were put to him again: every question takes the outline's default.
+DECIDED_REPLY = "Just do what you think is best"
+DECIDED_DATE = "2026-12-06"
+# Q14, the dryer (decided: the default). False: the one running dryer keeps tumbling under the voice to the end, and
+# B15's 0.5 s lead is a still beat on the empty sidewalk (no stop: a stop would make a viewer ask why it can stop a
+# machine but not a light). True would bring back the as-written stop (sound only, in B15's lead). No time changes
+# either way; the sound plan, the plant and the comment bait follow (step 5 reads this).
+DRYER_STOPS = False
+# Q15, last night's delivery stamp on Brody's notification (B10) (decided: the default). '5:21 AM': Brody was asleep
+# on the couch by then in Part 2's time-lapse (his eyes-closed decal from about 4:49 by its clock), and Milo, awake on
+# the hall floor, kept silent, so nobody answered the driver. The bag is never seen: S07 frames the boys from the knees
+# up in the black corridor, so the doormat is out of frame, and nobody mentions it in Part 4 (the Part 6 outline says
+# where those nuggets went). It is an overlay drawn in step 5: never bake a readable time into a storyboard frame.
+DELIVERY_STAMP = "5:21 AM"
+DELIVERY_STAMP_AS_WRITTEN = "3:47 AM"  # the outline's first draft; must not appear anywhere any more (build.py checks)
+# Q13, two rewordings (decided: both go in). The reworded lines are in the voice track (step 2 rendered, cleaned (D3),
+# checked and measured them exactly like the track's lines; src/q13_swap.py put them in); step 2's as-written renders
+# are kept aside in audio/alternates/ as the alternates now (src/alternates.py measures them into alternates.json),
+# never placed.
+Q13_REWORDED = [
     dict(key="B08_s1", beat="B08", sentence=1, speaker="NARRATOR",
-         as_written="Light holds it, even with nobody here.", alternate="Light holds it, even when we're gone.",
-         caption_alternate="LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone')",
-         why="'even with nobody here' is said while both boys are still in the room (the outline's question 13b)"),
+         line="Light holds it, even when we're gone.", as_written="Light holds it, even with nobody here.",
+         caption="LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone')",
+         caption_as_written="LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here')",
+         why="'even with nobody here' was said while both boys are still in the room (the outline's question 13b)"),
     dict(key="B14_s1", beat="B14", sentence=1, speaker="NARRATOR",
-         as_written="One second of dark, with Brody as bait.",
-         alternate="The plan: one second of dark, Brody as bait.",
-         caption_alternate="THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait')",
-         why="told in the present tense like every event, 'It gets close. The lights come back.' can sound as if it is "
-             "happening while nothing changes on screen (question 13a)"),
+         line="The plan: one second of dark, Brody as bait.", as_written="One second of dark, with Brody as bait.",
+         caption="THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait')",
+         caption_as_written="ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait')",
+         why="told in the present tense like every event, 'It gets close. The lights come back.' could sound as if it "
+             "were happening while nothing changes on screen; 'The plan:' marks it as a plan (question 13a)"),
 ]
 
 SUMMARY = (
@@ -74,10 +88,10 @@ SUMMARY = (
     "can't find his shadow. The phones charge at the outlet, and Brody's wakes up with last night's news: \"Your nuggets "
     f"were delivered.\" Last night, at {DELIVERY_STAMP}, to their front door. Brody orders forty more, to here. 6:21 PM: "
     "across the street, their window goes dark. It's free. They wait. Nothing comes, because in here there is no dark, "
-    "not even a shadow, and Milo sees it: if it's ever in here, it never moves again. One second of dark, with Brody as "
-    "bait; it gets close; the lights come back. "
+    "not even a shadow, and Milo sees it: if it's ever in here, it never moves again. The plan: one second of dark, "
+    "Brody as bait; it gets close; the lights come back. "
     + ("Then the dryer stops, and from the black beyond the glass door comes a voice: "
-       if DRYER_STOPS else "Then, from the black beyond the glass door, comes a voice: ")
+       if DRYER_STOPS else "Then, with the dryer still tumbling, from the black beyond the glass door comes a voice: ")
     + "\"SnackSprint. Forty nuggets for Brody.\" \"That's my nuggets!\" Brody is out the door before Milo gets it: it "
     "heard last night's driver, and real drivers walk in. Brody takes one step past the light. Black. Silence. The "
     "sidewalk at the edge of the light: one green slide. Brody is gone. Freeze at 6:23 PM, then the CTA."
@@ -89,56 +103,65 @@ APPROVAL_DATE = "2026-12-06"
 APPROVAL = [
     ("The story (question 1: approved)",
      "Story v2, \"Never Dark\", as OUTLINE.md writes it: the 18 beats, every spoken line exactly as in narration.txt "
-     "and OUTLINE.md section 4 (42 sentences, 182 words, each in its speaker's one voice), the 15 camera setups and "
-     "the laundromat set in section 9, and \"Monster shots\"."),
-    ("What a skipped question means",
-     "The creator answered only question 1. A skip is not a yes: every other question follows the outline as written "
-     "(for 2, 3, 5-12 and 16 that is also the default), and the three open ones (13, 14, 15) are asked again at the "
-     "look stop with both versions kept ready."),
-    ("Runtime (question 2, not answered: as written)",
-     "80.65 s target, kept by moving silence only (leads and tails), never by speed or words."),
-    ("Rule 6 in Part 4 (question 3, not answered: as written)",
+     "and OUTLINE.md section 4 (42 sentences, 183 words with question 13's two rewordings, each in its speaker's one "
+     "voice), the 15 camera setups and the laundromat set in section 9, and \"Monster shots\"."),
+    (f"The open choices (the creator: \"{DECIDED_REPLY}\", {DECIDED_DATE})",
+     "Every question takes the outline's default. For 3, 5-12 and 16 the default is the outline as written; for 13, "
+     "14 and 15 it is the change each question proposed; question 2 keeps the runtime; question 4 is the trap that "
+     "freezes it for good."),
+    ("Runtime (question 2: keep)",
+     "About 80.7 s: the outline's 80.65 s plus question 13's two rewordings as measured (+0.07 s) = 80.72 s, kept by "
+     "moving silence only (leads and tails), never by speed or words."),
+    ("Rule 6 in Part 4 (question 3: the default)",
      "Rule 6, \"No deliveries after midnight. It learns the driver's voice.\", is Part 4's rule; rule 5 moves to Part 5."),
-    ("GUEST-DRIVER (question 5, not answered: as written)",
+    ("GUEST-DRIVER (question 5: the default)",
      "Kokoro am_michael at a fixed 1.00, unused in the series so far: DRIVER's exact render plus only the light wall "
      "muffle through the glass door, with purple jitter captions."),
-    ("The freeze, the tally and the power (questions 6, 7, 8, not answered: as written)",
+    ("The freeze, the tally and the power (questions 6, 7, 8: the defaults)",
      "Only black beyond the light's edge, the green slide on the line; a silent 3 -> 4 tally tick on 'gone', no stamp; "
      "the apartment's power stays out, unexplained (no breaker, no lamps)."),
-    ("Lines kept as written (questions 9, 10, 16, not answered)",
+    ("Lines kept (questions 9, 10, 16: the defaults)",
      "\"It gets close.\" stays; the CTA's stakes line is \"Before it keeps Brody.\"; Milo stays silent at the end (no "
      "\"Brody. Stop.\")."),
-    ("The look and the open question (questions 11, 12, not answered: as written)",
+    ("The look and the open question (questions 11, 12: the defaults)",
      "Step 3 makes the shadowless laundromat look test first, before any other still; \"why not at noon\" is left "
-     "unanswered in Part 4."),
-    ("Open for the look stop (questions 13, 14, 15)",
-     "Q13: the as-written B08 and B14 lines are in the voice track; the two rewordings are rendered and measured in "
-     "audio/alternates/ and kept aside. Q14: DRYER_STOPS (as written: True). Q15: DELIVERY_STAMP (as written: "
-     "'3:47 AM'; alternative '5:21 AM'), an overlay drawn in step 5."),
-    ("Open for the Part 8 outline (question 4)",
-     "Whether Part 8 adds a goodnight finisher after the trap. Nothing in Part 4 depends on it."),
+     "unanswered in Part 4 (Part 7 answers it)."),
+    ("Two rewordings (question 13: the default, both)",
+     "B08 \"Light holds it, even when we're gone.\" and B14 \"The plan: one second of dark, Brody as bait.\" are in "
+     "the voice track (step 2's measured renders, same voice, speed and cleaning); the as-written renders are kept "
+     "aside in audio/alternates/."),
+    ("The dryer (question 14: the default)",
+     "It keeps tumbling under the voice (DRYER_STOPS = False); B15's 0.5 s lead is a still beat on the empty "
+     "sidewalk. No time changes."),
+    ("Last night's delivery (question 15: the default)",
+     "The notification is stamped '5:21 AM' (Brody asleep by then, Milo silent), an overlay drawn in step 5; S07 "
+     "frames the boys from the knees up, so the doormat is never seen; the Part 6 outline says where those nuggets "
+     "went."),
+    ("A hold, not a kill (question 4: the default)",
+     "The trap freezes it for good in Part 8; whether a goodnight also finishes it is decided in the Part 8 outline. "
+     "Nothing in Part 4 depends on it."),
 ]
 
 # The outline's 16 questions and how each stands (OUTLINE.md "Questions for you" carries the same marks).
 QUESTIONS = [
     (1, "The concept: \"Never Dark\"", "approved"),
-    (2, "The runtime: 80.65 s", "not answered: as written"),
-    (3, "The rule swap (rule 6 in Part 4, rule 5 in Part 5)", "not answered: as written"),
-    (4, "A hold, not a kill (a goodnight finisher in Part 8?)", "not answered: open for the Part 8 outline"),
-    (5, "GUEST-DRIVER's voice (am_michael at 1.00)", "not answered: as written"),
-    (6, "The freeze (only black beyond the light's edge)", "not answered: as written"),
-    (7, "The tally (a silent 3 -> 4 tick on 'gone', no stamp)", "not answered: as written"),
-    (8, "The power (stays out, unexplained)", "not answered: as written"),
-    (9, "\"It gets close.\" (kept)", "not answered: as written"),
-    (10, "The CTA's stakes line (\"Before it keeps Brody.\")", "not answered: as written"),
-    (11, "The shadowless look (a look test first)", "not answered: as written"),
-    (12, "\"Why not at noon?\" (left unanswered)", "not answered: as written"),
-    (13, "Two lines that can be misheard (B08, B14 rewordings)",
-     "not answered: open, asked again at the look stop (both versions kept ready)"),
-    (14, "The dryer stopping (B15)", "not answered: open, asked again at the look stop (both versions kept ready)"),
-    (15, "Last night's delivery stamp (3:47 AM or 5:21 AM)",
-     "not answered: open, asked again at the look stop (both versions kept ready)"),
-    (16, "Milo's last second (B16: silent)", "not answered: as written"),
+    (2, "The runtime (about 80.7 s)", "decided: keep it (80.72 s with question 13's rewordings)"),
+    (3, "The rule swap (rule 6 in Part 4, rule 5 in Part 5)", "decided: the default"),
+    (4, "A hold, not a kill (a goodnight finisher in Part 8?)",
+     "decided: the trap freezes it for good in Part 8 (whether a goodnight also finishes it: the Part 8 outline)"),
+    (5, "GUEST-DRIVER's voice (am_michael at 1.00)", "decided: the default"),
+    (6, "The freeze (only black beyond the light's edge)", "decided: the default"),
+    (7, "The tally (a silent 3 -> 4 tick on 'gone', no stamp)", "decided: the default"),
+    (8, "The power (stays out, unexplained)", "decided: the default"),
+    (9, "\"It gets close.\" (kept)", "decided: the default"),
+    (10, "The CTA's stakes line (\"Before it keeps Brody.\")", "decided: the default"),
+    (11, "The shadowless look (a look test first)", "decided: the default"),
+    (12, "\"Why not at noon?\" (left unanswered)", "decided: the default"),
+    (13, "Two lines that can be misheard (B08, B14 rewordings)", "decided: the default (both rewordings, in the track)"),
+    (14, "The dryer stopping (B15)", "decided: the default (no stop: it keeps tumbling under the voice)"),
+    (15, "Last night's delivery (the stamp, the bag)",
+     "decided: the default (5:21 AM; S07 knees-up, no doormat; the Part 6 outline places the nuggets)"),
+    (16, "Milo's last second (B16: silent)", "decided: the default"),
 ]
 
 # What the creator asked for Part 4 and in earlier parts, and what Part 4 does (SCRIPT.md, "Your notes").
@@ -171,7 +194,7 @@ NOTES_RESPONSE = [
      "wall muffle. No whispers, no '...', no pitch shifts, no per-line speeds, no emotion processing."),
     ("Part 3: \"real action\", \"show the monster\", \"speed up\"",
      "The action is physical and quick: the raised light, the escape, the propped flashlight, the crossing, Brody out "
-     "the door. It's shown whole and frozen in light for the first 31 s, then never again. About 26 timeline segments "
+     "the door. It's shown whole and frozen in light for the first 30 s, then never again. About 26 timeline segments "
      "before the freeze, one every 2.9 s."),
 ]
 
@@ -256,9 +279,9 @@ OVERLAYS = [
     "The tally ticks 'RULES BROKEN: 3' to '4' in red on 'gone' (B17), with no stamp and no sound (question 7 as "
     "written). No 'RULE 6: BROKEN' stamp anywhere.",
     f"B10: Brody's notification builds word by word over his phone screen in sync with his voice (A8: it is his "
-    f"caption): 'Your nuggets were delivered.', stamped '{DELIVERY_STAMP}' (question 15, open: as written '3:47 AM', "
-    f"alternative '5:21 AM'). Plain: no app name, no logo, no real interface (the PHONE lock). Drawn in step 5; never "
-    f"baked into a storyboard frame.",
+    f"caption): 'Your nuggets were delivered.', stamped '{DELIVERY_STAMP}' (question 15, decided: Brody was asleep "
+    f"by then). Plain: no app name, no logo, no real interface (the PHONE lock). Drawn in step 5; never baked into a "
+    f"storyboard frame.",
     "B16: the rule 6 strip (above), from the beat's start to the cut to black, with the red circle round the '6'.",
     "The laundromat's back-wall sign 'OPEN 24 HOURS' is a plain 2D overlay (no name, no logo), when the back wall is in "
     "frame (S11, S13).",
@@ -309,9 +332,10 @@ SHOT_PLAN = [
     ("S06", "The bare living-room window from inside, at night: the black street, no streetlight, and across it the "
             "laundromat's wide white glow at street level; Brody steps in with the laundry basket (B07, punch-in). "
             "New: the window from inside plus a new street backdrop (the laundromat's lit front, small and far)."),
-    ("S07", "The front door from the dark building corridor: the door opens inward, the boys back out into the black, "
-            "the living room glowing at the far end of the entry hallway (its doorway out of frame); Milo pulls the "
-            "door shut. Part 1's CORRIDOR group (set.js), light off; re-lit by the spill from inside."),
+    ("S07", "The front door from the dark building corridor, the boys framed from the knees up (the doormat is never "
+            "in frame: question 15): the door opens inward, the boys back out into the black, the living room glowing "
+            "at the far end of the entry hallway (its doorway out of frame); Milo pulls the door shut. Part 1's "
+            "CORRIDOR group (set.js), light off; re-lit by the spill from inside."),
     ("S08", "The laundromat's glass door from inside, low three-quarter: the door, its push bar and bell, the lit strip "
             "of sidewalk outside and the black street beyond. The arrival (B09), the empty sidewalk under the voice "
             "(B15), Brody out the door and Milo's arm (B16). New set."),
@@ -341,7 +365,7 @@ LAUNDROMAT_SET = (
     "as written). Six front-loading washers along one wall and six dryers stacked along the other, with blank fronts "
     "(no brand, no logo) and every round glass door propped open, the drums lit inside by the panels. One dryer is "
     "running at first (a steady tumble"
-    + ("; it stops in B15)." if DRYER_STOPS else "; it keeps tumbling to the end, question 14).")
+    + ("; it stops in B15)." if DRYER_STOPS else "; it keeps tumbling to the end, under the voice too: question 14).")
     + " A long folding table down the middle with two molded plastic chairs. A wall outlet on the back wall at the "
     "table's end, at table height (never staged under the table), and beside it on the back wall a small plain gray "
     "breaker box (never pointed at). A plain sign on the back wall, 'OPEN 24 HOURS' (a 2D overlay, no name, no logo). A "
@@ -516,9 +540,9 @@ BEATS = [
                   "(green)",
          onscreen="(none)",
          emphasis=["dark"]),
-    dict(part="THE ESCAPE", dur=5.90, voice="NARRATOR",
-         narration="Light holds it, even with nobody here. Twenty minutes of light. One minute away.",
-         lead=0.3, clips=[2.02, 1.12, 0.96], gaps=[0.5, 0.4], tail=0.6, hold=0.6, hold_in="tail", hold_min=0.5,
+    dict(part="THE ESCAPE", dur=5.63, voice="NARRATOR",
+         narration="Light holds it, even when we're gone. Twenty minutes of light. One minute away.",
+         lead=0.3, clips=[1.75, 1.12, 0.96], gaps=[0.5, 0.4], tail=0.6, hold=0.6, hold_in="tail", hold_min=0.5,
          whisper=False,
          first="S05", cuts=[("One", "S07", "cut on 'One' to S07: the corridor")],
          marks=[("One", "clock '5:59 PM' -> '6:02 PM' on the cut; nothing of it on screen from here on")],
@@ -529,20 +553,20 @@ BEATS = [
                 "beam covers it from head to feet, and nothing stands between them (a shadow is dark). Far right, it "
                 "stays frozen in the beam. Brody is out of frame by the hall mouth (two characters in shot: Milo and "
                 "it). Cut on 'One' to S07: the front door from the dark building corridor (Part 1's corridor; its light "
-                "died in Part 1): the door opens inward and the boys back out into the black, Brody with the basket, "
-                "Milo last, eyes on the apartment; down the entry hallway behind them the living room glows from the "
-                "propped beam (its doorway is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls "
-                "the door shut.",
+                "died in Part 1), the boys framed from the knees up (the doormat is never in frame: question 15): the "
+                "door opens inward and the boys back out into the black, Brody with the basket, Milo last, eyes on the "
+                "apartment; down the entry hallway behind them the living room glows from the propped beam (its doorway "
+                "is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls the door shut.",
          location="The living room; the building corridor (6:02 PM)",
-         camera="S05; cut on 'One' to S07",
+         camera="S05; cut on 'One' to S07 (the boys from the knees up)",
          shots=["S05", "S07"],
          sfx="The flashlight's base clicks down on the TV; off frame, phones and cables clatter into the basket; the "
              "front door's latch, then a soft, careful shut.",
          music="The low pulse, rising.",
-         captions="LIGHT HOLDS IT, / EVEN WITH / NOBODY HERE. (yellow on 'nobody here'); TWENTY MINUTES / OF LIGHT. "
+         captions="LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone'); TWENTY MINUTES / OF LIGHT. "
                   "(white, red on 'light'); ONE MINUTE / AWAY. (white)",
          onscreen="The clock flips '5:59 PM' to '6:02 PM' on the cut to S07.",
-         emphasis=["nobody here", "light"]),
+         emphasis=["we're gone", "light"]),
     dict(part="ARRIVAL", dur=4.46, voice="NARRATOR", laugh=True, speakers=["NARRATOR", "BRODY", "BRODY"],
          sources={"BRODY": "at the white floor, close (S09; his one placement, pan -0.2)"},
          narration="Not one dark corner. Bro. Where's my shadow?",
@@ -649,9 +673,9 @@ BEATS = [
                   "moves again')",
          onscreen="(none)",
          emphasis=["never moves again"]),
-    dict(part="THE TRAP", dur=5.69, voice="NARRATOR",
-         narration="One second of dark, with Brody as bait. It gets close. The lights come back.",
-         lead=0.3, clips=[2.16, 0.92, 1.11], gaps=[0.4, 0.4], tail=0.4, hold=0.0, whisper=False,
+    dict(part="THE TRAP", dur=6.03, voice="NARRATOR",
+         narration="The plan: one second of dark, Brody as bait. It gets close. The lights come back.",
+         lead=0.3, clips=[2.50, 0.92, 1.11], gaps=[0.4, 0.4], tail=0.4, hold=0.0, whisper=False,
          first="S11", cuts=[("It", "S14", "cut on 'It' to S14: Milo's eyes on the panels")],
          marks=[("Brody", "Milo's head turns slowly to Brody")], light=None,
          emotion="Milo's head turns slowly to Brody on 'Brody'; Brody doesn't look up. Then Milo's eyes go back to the "
@@ -665,8 +689,8 @@ BEATS = [
          shots=["S11", "S14"],
          sfx="The hum.",
          music="The pulse; the rising note resolves on 'back'.",
-         captions="ONE SECOND / OF DARK, / WITH BRODY / AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); "
-                  "THE LIGHTS / COME BACK. (yellow on 'back')",
+         captions="THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on "
+                  "'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
          onscreen="(none)",
          emphasis=["bait", "close", "back"]),
     dict(part="THE VOICE", dur=5.14, voice="GUEST-DRIVER", speakers=["GUEST-DRIVER", "GUEST-DRIVER", "BRODY"],
@@ -779,17 +803,21 @@ for _b in BEATS:
                                                                  "cut to black (1.0 s of total silence)")]
 del _b
 
-# The outline's target beat lengths (OUTLINE.md sections 5-6, from a scratch render of each sentence): the reference
-# for the step 2 "moved more than 0.3 s" report. Not used to place anything (rounded to 0.01 s each: they add up to
-# 80.66 s; the outline's runtime is 80.65 s).
+# The outline's target beat lengths (OUTLINE.md sections 5-6, from a scratch render of each sentence; B08 and B14 moved
+# by question 13's two rewordings as step 2 measured them, -0.27 s and +0.34 s): the reference for the step 2 "moved
+# more than 0.3 s" report. Not used to place anything (rounded to 0.01 s each: they add up to 80.73 s; the outline's
+# runtime is 80.72 s).
 OUTLINE_TARGETS = {"B01": 1.73, "B02": 2.83, "B03": 4.90, "B04": 2.58, "B05": 4.41, "B06": 5.15, "B07": 4.73,
-                   "B08": 5.90, "B09": 4.46, "B10": 6.05, "B11": 4.52, "B12": 4.19, "B13": 4.48, "B14": 5.68,
+                   "B08": 5.63, "B09": 4.46, "B10": 6.05, "B11": 4.52, "B12": 4.19, "B13": 4.48, "B14": 6.02,
                    "B15": 5.14, "B16": 5.19, "B17": 4.02, "B18": 4.70}
 # The outline's target starts (OUTLINE.md section 5's Start-End column; the outline added unrounded lengths, so these
-# can differ from a running sum of OUTLINE_TARGETS by 0.01 s). Runtime 80.65 s.
+# can differ from a running sum of OUTLINE_TARGETS by 0.01 s). Runtime 80.72 s.
 OUTLINE_STARTS = {"B01": 0.00, "B02": 1.73, "B03": 4.56, "B04": 9.45, "B05": 12.03, "B06": 16.44, "B07": 21.60,
-                  "B08": 26.33, "B09": 32.23, "B10": 36.69, "B11": 42.74, "B12": 47.25, "B13": 51.44, "B14": 55.93,
-                  "B15": 61.61, "B16": 66.75, "B17": 71.93, "B18": 75.96}
+                  "B08": 26.33, "B09": 31.96, "B10": 36.42, "B11": 42.47, "B12": 46.98, "B13": 51.17, "B14": 55.66,
+                  "B15": 61.68, "B16": 66.82, "B17": 72.00, "B18": 76.03}
+# Where the last of it leaves the screen in the outline's targets (B08's cut on 'One'; 0:30.67 before question 13's B08
+# rewording took 0.27 s out of the sentence before it).
+MONSTER_OFF_OUTLINE = 30.40
 # The outline's silences per beat (lead, gaps, tail), so step 2 can say which silence moved and by how much; and its
 # scripted holds (section 6's "Holds in it": any lead part over 0.3 s, any tail part over 0.5 s, the black).
 OUTLINE_LAYOUT = {
@@ -808,7 +836,8 @@ SILENCE_MIN = 1.0     # B12's wait before "Nothing comes." and B16's black after
 MOVE_REASONS = {}
 # Step 5: why a silence moved from the outline's. Only tails moved (no lead, gap or scripted hold, no speed, no word):
 # each brings its beat back to the outline's length after its measured clips came out longer or shorter than the
-# outline's scratch render, so the runtime stays at 80.65 s and no beat after it moves.
+# outline's scratch render, so the runtime stays at the outline's (80.65 s, 80.72 s with question 13's rewordings) and
+# no beat after it moves.
 SILENCE_REASONS = {
     "B02": "its clip is 0.02 s longer (the 'his' TTS fix)",
     "B05": "its clips are 0.05 s longer (Brody's 'Then' TTS fix)",
@@ -820,8 +849,9 @@ SILENCE_REASONS = {
            "4.70 s",
 }
 
-# The approved lines, exactly (OUTLINE.md section 4 and narration.txt as approved on 2026-12-06): every sentence with
-# its speaker. build.py checks the beats against this, and narration.txt against APPROVED_NARRATION.
+# The approved lines, exactly (OUTLINE.md section 4 and narration.txt as approved on 2026-12-06, with question 13's two
+# rewordings as decided): every sentence with its speaker. build.py checks the beats against this, and narration.txt
+# against APPROVED_NARRATION.
 APPROVED_LINES = {
     "B01": [("NARRATOR", "Brody is turning around.")],
     "B02": [("NARRATOR", "If his shadow hits its hand, it moves.")],
@@ -831,7 +861,7 @@ APPROVED_LINES = {
     "B06": [("NARRATOR", "In the dark, it comes for him."), ("NARRATOR", "Anywhere."),
             ("NARRATOR", "So we go where it's never dark.")],
     "B07": [("NARRATOR", "The laundromat across the street never goes dark."), ("BRODY", "I'll bring my laundry.")],
-    "B08": [("NARRATOR", "Light holds it, even with nobody here."), ("NARRATOR", "Twenty minutes of light."),
+    "B08": [("NARRATOR", "Light holds it, even when we're gone."), ("NARRATOR", "Twenty minutes of light."),
             ("NARRATOR", "One minute away.")],
     "B09": [("NARRATOR", "Not one dark corner."), ("BRODY", "Bro."), ("BRODY", "Where's my shadow?")],
     "B10": [("BRODY", "Your nuggets were delivered."), ("NARRATOR", "Last night, to our front door."),
@@ -839,7 +869,7 @@ APPROVED_LINES = {
     "B11": [("NARRATOR", "Across the street, our window goes dark."), ("NARRATOR", "It's free.")],
     "B12": [("NARRATOR", "Nothing comes."), ("NARRATOR", "In here, there is no dark.")],
     "B13": [("NARRATOR", "Not even a shadow."), ("NARRATOR", "If it's ever in here, it never moves again.")],
-    "B14": [("NARRATOR", "One second of dark, with Brody as bait."), ("NARRATOR", "It gets close."),
+    "B14": [("NARRATOR", "The plan: one second of dark, Brody as bait."), ("NARRATOR", "It gets close."),
             ("NARRATOR", "The lights come back.")],
     "B15": [("GUEST-DRIVER", "SnackSprint."), ("GUEST-DRIVER", "Forty nuggets for Brody."),
             ("BRODY", "That's my nuggets!")],
@@ -848,15 +878,16 @@ APPROVED_LINES = {
     "B18": [("NARRATOR", "Hit one thousand likes for part five."), ("NARRATOR", "Before it keeps Brody.")],
 }
 APPROVED_NARRATION = "\n".join(" ".join(s for _, s in v) for v in APPROVED_LINES.values()) + "\n"
-for _q in Q13_ALTERNATES:  # each open rewording replaces exactly one approved sentence (kept aside, not in the track)
-    assert APPROVED_LINES[_q["beat"]][_q["sentence"] - 1] == (_q["speaker"], _q["as_written"]), _q
+for _q in Q13_REWORDED:  # each decided rewording replaces exactly one as-written sentence (that one kept aside)
+    assert APPROVED_LINES[_q["beat"]][_q["sentence"] - 1] == (_q["speaker"], _q["line"]), _q
+    assert all(_q["as_written"] != t_ for v_ in APPROVED_LINES.values() for _, t_ in v_), _q
 del _q
 
 # ---------------------------------------------------------------- MONSTER SHOTS
 # Every shot where any part of it is visible: (beat, setup, framing, light, what's visible, moves). light is 'beam'
 # (the warm old flashlight in Milo's hands) or 'propped beam' (the same flashlight standing on top of the TV, nobody
 # holding it). moves is always None: it is frozen in every shot of Part 4 (never seen moving in light), and nothing of
-# it is on screen after B08's cut on 'One' (the outline's 0:30.67).
+# it is on screen after B08's cut on 'One' (the outline's 0:30.40).
 MONSTER_SHOTS = [
     ("B01", "S01", "Wide, front-on: Brody in the beam, it in his doorway behind him", "beam",
      "The whole figure, fingers an inch from Brody's head (Part 3's freeze pose, unchanged)", None),
@@ -872,7 +903,7 @@ MONSTER_SHOTS = [
     ("B08", "S05", "Wide, it small at frame right (to the cut on 'One')", "propped beam",
      "The whole figure, small, in the beam from the flashlight on the TV", None),
 ]
-MONSTER_LAST_SHOT = ("B08", "One")  # the cut that takes the last of it off screen (the outline's 0:30.67)
+MONSTER_LAST_SHOT = ("B08", "One")  # the cut that takes the last of it off screen (the outline's 0:30.40)
 MONSTER_NOTES = [
     "It is frozen in every shot it is in (bible rule 6: light holds it; 'What we're allowed to show', Eps 4-8: the whole "
     "figure only when it's frozen in light). It is never seen moving in Part 4, and it never lunges, runs or chases.",
@@ -887,7 +918,7 @@ MONSTER_NOTES = [
     "In every lit shot the light visibly falls on it, not only on Brody: whatever holds it has to be on it. The propped "
     "beam (S05 in B08) covers it from head to feet with nothing between them (a shadow is dark): checked in the "
     "storyboard, as Part 3's beam was.",
-    "After B08's cut on 'One' (the outline's 0:30.67) nothing of it is on screen: it is free from 6:21 PM, in the dark, "
+    "After B08's cut on 'One' (the outline's 0:30.40) nothing of it is on screen: it is free from 6:21 PM, in the dark, "
     "unseen, and the take one step past the light is in the black and never shown (rule 7; A6: never a grab, cut to "
     "black or to the aftermath). The take is past a threshold, outdoors: the exception rule 4 already has for a face "
     "it keeps, in the dark, unseen.",
@@ -916,16 +947,19 @@ PLANTS = [
     ("The dead building-corridor light", "Part 1 -> B08 (the boys back out into the black) -> Part 7",
      "Part 7 replaces the bulb, so Part 8's hallway is lit."),
     ("Brody's nuggets", "Part 1 (forty nuggets at 2:59) and Part 2 -> B10 -> B15 -> Part 6",
-     f"The order did come, at {DELIVERY_STAMP}, after midnight, to their door, and the driver spoke there. Where are "
-     f"those nuggets? Part 6."),
+     f"The order did come, at {DELIVERY_STAMP}, after midnight, to their door (Brody asleep, Milo silent), and the driver "
+     f"spoke there. Where are those nuggets? Never seen in Part 4 (S07 frames the boys from the knees up, so the doormat "
+     f"is out of frame); the Part 6 outline says where they went (the forty cold nuggets Brody clutches there can be "
+     f"these, which would make Part 1's \"It left with my nuggets.\" come true)."),
     ("\"Forty more. To here.\"", "B10 -> B15", "The last laugh is the lure (A7: the next scare uses exactly what the "
                                               "last joke was about)."),
     ("\"That's my nuggets!\"", "Part 1 B09 (his catchphrase) -> B15", "The catchphrase sends him out the door."),
     ("Rule 6 on the fridge", "Part 1 (the full rule list) -> B16", "The strip names what the viewer just heard."),
     ("The running dryer", "B09-B14 (a steady tumble, never pointed at) -> B15",
-     "Bible 10.8: its presence kills appliance hum. The rewatch tell (question 14, open: as written it stops dead "
-     "before the voice)." if DRYER_STOPS else
-     "A steady tumble all the way through (question 14's alternative: it doesn't stop; no signature stop)."),
+     "Bible 10.8: its presence kills appliance hum. The rewatch tell (it stops dead before the voice)." if DRYER_STOPS
+     else "A steady tumble all the way through, under the voice too, never pointed at (question 14, decided: no stop, "
+          "so nothing in the room tells Brody; the purple captions tell the viewer). Not a plant any more: the room "
+          "tone of the one lit place."),
     ("Purple captions", "Bible section 4 (every copy) -> B15", "The viewer knows the voice is it before Brody does."),
     ("Every machine door open", "B09, B12 (never pointed at)", "A room full of doors, all open, all lit: comment bait."),
     ("The laundromat's breaker box", "B14 (on the back wall behind the two-shot, never pointed at) -> Parts 7-8",
@@ -943,7 +977,7 @@ LAUGHS_NOTE = ("Four laughs, all before the dread (none after B10): B04 \"Bro. T
                "scare uses it). From the turn (B11) to the end, nothing is played for a laugh.")
 COMMENT_BAIT = [
     ("The dryer stopped right before the voice. Did you hear it?" if DRYER_STOPS
-     else "The dryer kept tumbling the whole time. Was it ever close?"),
+     else "The dryer kept tumbling the whole time. So was it ever close?"),
     "The captions went purple on \"SnackSprint.\" You knew before Brody did.",
     "A laundromat is a room full of doors. Can it use the machines?",
     "Is that gray box on the wall how they'll do it?",
@@ -982,12 +1016,13 @@ LOGIC_NOTES = [
     f"(B10): Their dead phones (brought in the laundry basket) charge at the wall outlet. Brody's wakes up with a "
     f"notification from Night 1, stamped {DELIVERY_STAMP}, which he reads out loud: \"Your nuggets were delivered.\" "
     f"Milo: last night, to their front door. The order Brody placed at 2:59 AM in Part 1 came after midnight, and the "
-    f"driver spoke at their door. Brody orders forty more, to the laundromat.",
+    f"driver spoke at their door (in Part 2's time-lapse Brody was asleep on the couch by then, and Milo, awake on the "
+    f"hall floor, kept silent, so nobody answered). Brody orders forty more, to the laundromat.",
     "(B11): 6:21 PM. Across the street, their window goes dark: the batteries are done. No light is on it. It's free.",
     "(B12): They wait. Nothing comes. It can only come through the dark, and in here there is no dark.",
     "(B13): Not even a shadow (a shadow is dark, B02). So Milo sees the way to beat it: light holds it, and in here the "
     "light is on everything, always. If it's ever in here, it never moves again.",
-    "(B14): How to get it in: one second of dark, with Brody as bait. It comes for Brody's face in the dark, and in one "
+    "(B14): The plan, to get it in: one second of dark, Brody as bait. It comes for Brody's face in the dark, and in one "
     "second it gets close, as Part 3's one second of dark at sunset got it one door closer to him, but not to him. The "
     "lights come back, and it's in here for good. (Part 4 says the plan; it doesn't try it.)",
     ("(B15): 6:22 PM. The one running dryer stops dead (its presence kills appliance hum, bible 10.8). From the black "
@@ -1029,8 +1064,8 @@ VIEWER_QUESTIONS = [
     ("Last time, leaving wouldn't help. Why leave now?", "B06: in the dark it comes for him anywhere, so they don't go "
                                                          "into the dark: they go where it's never dark."),
     ("Why a laundromat?", "B07: it never goes dark (and it's across the street, B08: one minute away)."),
-    ("Why doesn't it follow them out?", "B08: light holds it even with nobody there; the flashlight stays on it for "
-                                        "twenty minutes."),
+    ("Why doesn't it follow them out?", "B08: \"Light holds it, even when we're gone.\" The flashlight stays on it "
+                                        "for twenty minutes."),
     ("Isn't the dark street dangerous?", "B08: it's held by the propped light the whole crossing (\"One minute "
                                          "away.\")."),
     ("Where are the shadows?", "B09 (\"Where's my shadow?\") and B13: light from everywhere. Shown in S09."),
@@ -1061,11 +1096,12 @@ VIEWER_QUESTIONS = [
     ("Why doesn't Milo shout, or shine his charged phone into the dark?",
      "He works it out one second too late (bible section 4): his arm only reaches the door on 'walk', and 0.6 s later "
      "Brody's foot is past the edge (B16). Question 16 as written: Milo stays silent."),
-    ("If it can stop the dryer from out there, why can't it put the lights out?",
-     "Not answered in Part 4 (question 14, open)." if DRYER_STOPS else
-     "Doesn't arise: the dryer doesn't stop (question 14's alternative)."),
+    *([("If it can stop the dryer from out there, why can't it put the lights out?", "Not answered in Part 4.")]
+      if DRYER_STOPS else []),  # question 14 decided: the dryer never stops, so the question never arises
     ("Last night's driver spoke at the door during Part 2. Why didn't Brody answer, and where's the bag?",
-     "Not answered in Part 4 (question 15, open)."),
+     f"Not said in Part 4. At {DELIVERY_STAMP} Brody was asleep on the couch (Part 2's time-lapse) and Milo kept silent; "
+     f"the bag is never seen (S07 frames the boys from the knees up, so the doormat is out of frame), and the Part 6 "
+     f"outline says where those nuggets went (question 15)."),
     ("Will Milo get him back?", "The CTA: \"Before it keeps Brody.\""),
 ]
 
@@ -1101,7 +1137,7 @@ CANON_CHECKS = [
     "unexplained: no breaker, no lamps (question 8 as written).",
     "Running gags: 10.2 \"That's my nuggets!\" and always forty (B10, B15); 10.3 the tally (3 -> 4, silent); 10.5 one "
     "green slide is all that's left of him; 10.8 the hum cut ("
-    + ("the dryer, sound only" if DRYER_STOPS else "not used: the dryer keeps tumbling, question 14's alternative")
+    + ("the dryer, sound only" if DRYER_STOPS else "not used in Part 4: the dryer keeps tumbling, question 14")
     + "). 10.1 'count the knocks' rests for one episode (no knock).",
     "Do not copy: Lights Out (one single cut to black, no flicker; it is never seen in the dark); FNAF (the battery "
     "deadline is only said, no power meter, cameras or office); A Quiet Place (nobody hides from sound); DOORS (no "
@@ -1130,12 +1166,13 @@ DEVIATIONS = [
     "A6, the reveal: the whole figure in light, frozen, as the bible allows from Ep 3. Its one line is the driver's 5 "
     "words in his constant voice with the wall muffle (no whispers).",
     "A7, comedy: B04's gag gets no comic sound (it's in frame). The last laugh (B10) gets no punch-in.",
-    "A1 numbers: about 80.7 s, 18 beats, 182 words, 15 setups, about 26 segments, following bible section 3 (from Part "
+    "A1 numbers: about 80.7 s, 18 beats, 183 words, 15 setups, about 26 segments, following bible section 3 (from Part "
     "2 on), not A1's 56-59 s.",
-    "The creator's 'up to about 75 s': about 80.7 s, about 5.7 s over, for the reason in RUNTIME_NOTE (question 2, not "
-    "answered: as written).",
-    "The creator's 'spoken beats about 3-6 s': four beats fall outside it. Shorter: B01 and B02, the hook pair, and "
-    "B04, a quick laugh. Longer: B10, the plant and the last laugh, with the clock spin in its lead.",
+    "The creator's 'up to about 75 s': about 80.7 s, about 5.7 s over, for the reason in RUNTIME_NOTE (question 2, "
+    "decided: keep).",
+    "The creator's 'spoken beats about 3-6 s': five beats fall outside it. Shorter: B01 and B02, the hook pair, and "
+    "B04, a quick laugh. Longer: B10, the plant and the last laugh, with the clock spin in its lead; and B14, the plan, "
+    "6.03 s, 0.03 s over because question 13's decided rewording (with 'The plan:' in front) is 0.34 s longer than as written.",
     "A4, whispers: none, and no '...'.",
     "The bible's Ep 4 plan: rule 5 and the 'One Extra' synopsis are replaced by the creator's new direction (rule 6 "
     "here, rule 5 in Part 5).",
@@ -1146,8 +1183,10 @@ DEVIATIONS = [
 ]
 
 # ---------------------------------------------------------------- BIBLE CHANGES (OUTLINE.md "Bible changes this
-# needs": proposed with the outline; not applied by step 2, which owns no bible text)
+# needs": approved with the outline, applied to SERIES_BIBLE.md in commit 5e271ef)
 BIBLE_CHANGES_NOTE = ("OUTLINE.md, \"Bible changes this needs\", items 1-15 (revert or rewrite v1's applied changes; add "
                       "the laundromat set lock, the DRIVER / GUEST-DRIVER cast row, rule 6's 'only where it's dark' "
-                      "sentence, the season notes and the do-not-copy additions). They are not applied by step 2; "
-                      "SERIES_BIBLE.md still carries v1's changes (commit 1353b5f) until they are.")
+                      "sentence, the season notes and the do-not-copy additions), applied to SERIES_BIBLE.md (and its "
+                      "source, ep01/src/bible_template.md) in commit 5e271ef. With the decided open choices the bible "
+                      "is specific where it had been kept neutral: the Ep 4 synopsis quotes the final B08 and B14 "
+                      "lines, last night's delivery came at 5:21 AM, and the laundromat's dryer keeps running.")

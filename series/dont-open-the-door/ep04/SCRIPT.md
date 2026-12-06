@@ -1,6 +1,6 @@
 # Don't Open The Door, Part 4: "Never Dark" (Script)
 
-Status: story v2 "Never Dark", approved by the creator on 2026-12-06 ("Approved"); production follows OUTLINE.md as written; step 2 done: every time below is measured from the rendered voices.
+Status: story v2 "Never Dark", approved by the creator on 2026-12-06 ("Approved"); production follows OUTLINE.md with the decided open choices ("Just do what you think is best", 2026-12-06: every question its default); step 2 done: every time below is measured from the rendered voices.
 
 Every time below is measured from the rendered voice lines. The story outline with the reasoning behind it is `ep04/OUTLINE.md`.
 
@@ -10,69 +10,71 @@ Every time below is measured from the rendered voice lines. The story outline wi
 | **Episode** | Part 4, "Never Dark" (story v2, approved 2026-12-06: "Approved") |
 | **Rule** | 6: "NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE." (planted in B10, the strip in B16 for 4.18 s; tally 3 -> 4, a silent tick on 'gone') |
 | **Story clock** | 5:59 PM on Day 1 (straight on from Part 3's freeze) -> 6:02 PM, they leave -> 6:03 PM, the laundromat -> a time-lapse to 6:19 PM -> 6:21 PM, their window goes dark -> 6:22 PM, the voice -> freeze at 6:23 PM. All of it happens in 24 minutes, on the flashlight's twenty. |
-| **Runtime** | 80.65 s (outline 80.65 s, limit 86.0 s: 80.65 s as written (question 2, a cut to about 77 s, not answered): the journey (B05-B09) and the figuring-out (B11-B14) on top of an episode that opens on Part 3's freeze and ends on a take; the creator's limit is about 75 s, up to about 86 s with a reason), one cut for YouTube Shorts and TikTok |
-| **Spoken words** | 182 in 42 sentences (narrator 151, brody 26, guest-driver 5). Milo never speaks out loud |
-| **Narrator pace** | 2.54 words/s over his sentences with the held silences out (2.54 without the CTA; 2.35 with them in; the outline's measure 2.53); fastest beat over its own length 2.91 (B06) |
+| **Runtime** | 80.72 s (outline 80.72 s, limit 86.0 s: 80.72 s (question 2 decided: keep the runtime, about 80.7 s; the outline's 80.65 s plus question 13's two rewordings, +0.07 s): the journey (B05-B09) and the figuring-out (B11-B14) on top of an episode that opens on Part 3's freeze and ends on a take; the creator's limit is about 75 s, up to about 86 s with a reason), one cut for YouTube Shorts and TikTok |
+| **Spoken words** | 183 in 42 sentences (narrator 152, brody 26, guest-driver 5). Milo never speaks out loud |
+| **Narrator pace** | 2.55 words/s over his sentences with the held silences out (2.55 without the CTA; 2.37 with them in; the outline's measure 2.55); fastest beat over its own length 2.91 (B06) |
 | **Voices** | NARRATOR (am_adam x1.09); BRODY (am_puck x1.15, highpass=f=120,treble=g=3); DRIVER (am_michael x1.00); GUEST-DRIVER (am_michael x1.00, DRIVER's exact render + the light wall muffle). One speed and one level each, every line; no whispers, no pitch shifts |
 | **Beats / setups / segments** | 18 beats (all spoken), 15 camera setups, 26 timeline segments before the freeze (one every 2.92 s) |
-| **The monster** | Frozen and lit in 7 shots (S01, S02, S04, S05), off screen from 0:30.70; never seen moving; the take is never shown |
-| **Cliffhanger** | "Someone missing": one green slide on the edge of the light; the freeze at 1:15.95 (94.2%), held 4.70 s |
+| **The monster** | Frozen and lit in 7 shots (S01, S02, S04, S05), off screen from 0:30.43; never seen moving; the take is never shown |
+| **Cliffhanger** | "Someone missing": one green slide on the edge of the light; the freeze at 1:16.02 (94.2%), held 4.70 s |
 | **Like goal** | 1,000 likes, end card **1K LIKES = PART 5** (set the real number from Part 3's first 48 hours) |
-| **Open items** | Q13 (B08/B14 rewordings: as written in the track, alternates measured aside), Q14 (DRYER_STOPS = True), Q15 (stamp '3:47 AM'): asked again at the look stop; Q4 for the Part 8 outline |
+| **Decided items** | "Just do what you think is best" (2026-12-06): every question its default. Q13 the B08 and B14 rewordings in the track (the as-written renders kept aside); Q14 the dryer keeps tumbling (DRYER_STOPS = False); Q15 the stamp '5:21 AM', S07 from the knees up; Q2 the runtime kept; Q4 the trap freezes it for good (a goodnight: the Part 8 outline) |
 | **Source of truth** | `ep04/src/data.py` (+ `voices.py` for the renders), built by `ep04/src/build.py` into this file, BEAT_SHEET.md, beats.json and narration.txt |
 
-**The episode in one breath:** 5:59 PM, straight on from Part 3. Brody is turning around, and the edge of his shadow is creeping toward its lit hand: if his shadow hits its hand, it moves. So Milo lifts the flashlight over his head, and Brody's shadow drops below its hand. Brody turns, looks way up at it, and is offended: "Bro. That's my room." But the flashlight runs on TV-remote batteries: twenty minutes, maybe. Brody: "Then we leave." And for once Brody is right: in the dark, it comes for him, anywhere, so they go where it's never dark: the laundromat across the street, lit white all night. Brody brings his laundry. Light holds it even with nobody holding the light, so Milo stands the flashlight on top of the TV, aimed at it: twenty minutes of light, and the laundromat is one minute away. 6:03 PM: not one dark corner. The ceiling glows edge to edge, every machine door hangs open with its drum lit, and Brody can't find his shadow. The phones charge at the outlet, and Brody's wakes up with last night's news: "Your nuggets were delivered." Last night, at 3:47 AM, to their front door. Brody orders forty more, to here. 6:21 PM: across the street, their window goes dark. It's free. They wait. Nothing comes, because in here there is no dark, not even a shadow, and Milo sees it: if it's ever in here, it never moves again. One second of dark, with Brody as bait; it gets close; the lights come back. Then the dryer stops, and from the black beyond the glass door comes a voice: "SnackSprint. Forty nuggets for Brody." "That's my nuggets!" Brody is out the door before Milo gets it: it heard last night's driver, and real drivers walk in. Brody takes one step past the light. Black. Silence. The sidewalk at the edge of the light: one green slide. Brody is gone. Freeze at 6:23 PM, then the CTA.
+**The episode in one breath:** 5:59 PM, straight on from Part 3. Brody is turning around, and the edge of his shadow is creeping toward its lit hand: if his shadow hits its hand, it moves. So Milo lifts the flashlight over his head, and Brody's shadow drops below its hand. Brody turns, looks way up at it, and is offended: "Bro. That's my room." But the flashlight runs on TV-remote batteries: twenty minutes, maybe. Brody: "Then we leave." And for once Brody is right: in the dark, it comes for him, anywhere, so they go where it's never dark: the laundromat across the street, lit white all night. Brody brings his laundry. Light holds it even with nobody holding the light, so Milo stands the flashlight on top of the TV, aimed at it: twenty minutes of light, and the laundromat is one minute away. 6:03 PM: not one dark corner. The ceiling glows edge to edge, every machine door hangs open with its drum lit, and Brody can't find his shadow. The phones charge at the outlet, and Brody's wakes up with last night's news: "Your nuggets were delivered." Last night, at 5:21 AM, to their front door. Brody orders forty more, to here. 6:21 PM: across the street, their window goes dark. It's free. They wait. Nothing comes, because in here there is no dark, not even a shadow, and Milo sees it: if it's ever in here, it never moves again. The plan: one second of dark, Brody as bait; it gets close; the lights come back. Then, with the dryer still tumbling, from the black beyond the glass door comes a voice: "SnackSprint. Forty nuggets for Brody." "That's my nuggets!" Brody is out the door before Milo gets it: it heard last night's driver, and real drivers walk in. Brody takes one step past the light. Black. Silence. The sidewalk at the edge of the light: one green slide. Brody is gone. Freeze at 6:23 PM, then the CTA.
 
 ---
 
 ## What the approval settles
 
-The creator's reply to story v2 on 2026-12-06: "Approved". He answered the story question only; a skipped question is not a yes, so each follows the outline as written.
+The creator's reply to story v2 on 2026-12-06: "Approved" (the story question). The other questions were put to him again, and on 2026-12-06 he replied "Just do what you think is best": every question takes the outline's default.
 
 | Point | What it means |
 |---|---|
-| The story (question 1: approved) | Story v2, "Never Dark", as OUTLINE.md writes it: the 18 beats, every spoken line exactly as in narration.txt and OUTLINE.md section 4 (42 sentences, 182 words, each in its speaker's one voice), the 15 camera setups and the laundromat set in section 9, and "Monster shots". |
-| What a skipped question means | The creator answered only question 1. A skip is not a yes: every other question follows the outline as written (for 2, 3, 5-12 and 16 that is also the default), and the three open ones (13, 14, 15) are asked again at the look stop with both versions kept ready. |
-| Runtime (question 2, not answered: as written) | 80.65 s target, kept by moving silence only (leads and tails), never by speed or words. |
-| Rule 6 in Part 4 (question 3, not answered: as written) | Rule 6, "No deliveries after midnight. It learns the driver's voice.", is Part 4's rule; rule 5 moves to Part 5. |
-| GUEST-DRIVER (question 5, not answered: as written) | Kokoro am_michael at a fixed 1.00, unused in the series so far: DRIVER's exact render plus only the light wall muffle through the glass door, with purple jitter captions. |
-| The freeze, the tally and the power (questions 6, 7, 8, not answered: as written) | Only black beyond the light's edge, the green slide on the line; a silent 3 -> 4 tally tick on 'gone', no stamp; the apartment's power stays out, unexplained (no breaker, no lamps). |
-| Lines kept as written (questions 9, 10, 16, not answered) | "It gets close." stays; the CTA's stakes line is "Before it keeps Brody."; Milo stays silent at the end (no "Brody. Stop."). |
-| The look and the open question (questions 11, 12, not answered: as written) | Step 3 makes the shadowless laundromat look test first, before any other still; "why not at noon" is left unanswered in Part 4. |
-| Open for the look stop (questions 13, 14, 15) | Q13: the as-written B08 and B14 lines are in the voice track; the two rewordings are rendered and measured in audio/alternates/ and kept aside. Q14: DRYER_STOPS (as written: True). Q15: DELIVERY_STAMP (as written: '3:47 AM'; alternative '5:21 AM'), an overlay drawn in step 5. |
-| Open for the Part 8 outline (question 4) | Whether Part 8 adds a goodnight finisher after the trap. Nothing in Part 4 depends on it. |
+| The story (question 1: approved) | Story v2, "Never Dark", as OUTLINE.md writes it: the 18 beats, every spoken line exactly as in narration.txt and OUTLINE.md section 4 (42 sentences, 183 words with question 13's two rewordings, each in its speaker's one voice), the 15 camera setups and the laundromat set in section 9, and "Monster shots". |
+| The open choices (the creator: "Just do what you think is best", 2026-12-06) | Every question takes the outline's default. For 3, 5-12 and 16 the default is the outline as written; for 13, 14 and 15 it is the change each question proposed; question 2 keeps the runtime; question 4 is the trap that freezes it for good. |
+| Runtime (question 2: keep) | About 80.7 s: the outline's 80.65 s plus question 13's two rewordings as measured (+0.07 s) = 80.72 s, kept by moving silence only (leads and tails), never by speed or words. |
+| Rule 6 in Part 4 (question 3: the default) | Rule 6, "No deliveries after midnight. It learns the driver's voice.", is Part 4's rule; rule 5 moves to Part 5. |
+| GUEST-DRIVER (question 5: the default) | Kokoro am_michael at a fixed 1.00, unused in the series so far: DRIVER's exact render plus only the light wall muffle through the glass door, with purple jitter captions. |
+| The freeze, the tally and the power (questions 6, 7, 8: the defaults) | Only black beyond the light's edge, the green slide on the line; a silent 3 -> 4 tally tick on 'gone', no stamp; the apartment's power stays out, unexplained (no breaker, no lamps). |
+| Lines kept (questions 9, 10, 16: the defaults) | "It gets close." stays; the CTA's stakes line is "Before it keeps Brody."; Milo stays silent at the end (no "Brody. Stop."). |
+| The look and the open question (questions 11, 12: the defaults) | Step 3 makes the shadowless laundromat look test first, before any other still; "why not at noon" is left unanswered in Part 4 (Part 7 answers it). |
+| Two rewordings (question 13: the default, both) | B08 "Light holds it, even when we're gone." and B14 "The plan: one second of dark, Brody as bait." are in the voice track (step 2's measured renders, same voice, speed and cleaning); the as-written renders are kept aside in audio/alternates/. |
+| The dryer (question 14: the default) | It keeps tumbling under the voice (DRYER_STOPS = False); B15's 0.5 s lead is a still beat on the empty sidewalk. No time changes. |
+| Last night's delivery (question 15: the default) | The notification is stamped '5:21 AM' (Brody asleep by then, Milo silent), an overlay drawn in step 5; S07 frames the boys from the knees up, so the doormat is never seen; the Part 6 outline says where those nuggets went. |
+| A hold, not a kill (question 4: the default) | The trap freezes it for good in Part 8; whether a goodnight also finishes it is decided in the Part 8 outline. Nothing in Part 4 depends on it. |
 
 **The outline's 16 questions:**
 
 | # | Question | Where it stands |
 |---|---|---|
 | 1 | The concept: "Never Dark" | approved |
-| 2 | The runtime: 80.65 s | not answered: as written |
-| 3 | The rule swap (rule 6 in Part 4, rule 5 in Part 5) | not answered: as written |
-| 4 | A hold, not a kill (a goodnight finisher in Part 8?) | not answered: open for the Part 8 outline |
-| 5 | GUEST-DRIVER's voice (am_michael at 1.00) | not answered: as written |
-| 6 | The freeze (only black beyond the light's edge) | not answered: as written |
-| 7 | The tally (a silent 3 -> 4 tick on 'gone', no stamp) | not answered: as written |
-| 8 | The power (stays out, unexplained) | not answered: as written |
-| 9 | "It gets close." (kept) | not answered: as written |
-| 10 | The CTA's stakes line ("Before it keeps Brody.") | not answered: as written |
-| 11 | The shadowless look (a look test first) | not answered: as written |
-| 12 | "Why not at noon?" (left unanswered) | not answered: as written |
-| 13 | Two lines that can be misheard (B08, B14 rewordings) | not answered: open, asked again at the look stop (both versions kept ready) |
-| 14 | The dryer stopping (B15) | not answered: open, asked again at the look stop (both versions kept ready) |
-| 15 | Last night's delivery stamp (3:47 AM or 5:21 AM) | not answered: open, asked again at the look stop (both versions kept ready) |
-| 16 | Milo's last second (B16: silent) | not answered: as written |
+| 2 | The runtime (about 80.7 s) | decided: keep it (80.72 s with question 13's rewordings) |
+| 3 | The rule swap (rule 6 in Part 4, rule 5 in Part 5) | decided: the default |
+| 4 | A hold, not a kill (a goodnight finisher in Part 8?) | decided: the trap freezes it for good in Part 8 (whether a goodnight also finishes it: the Part 8 outline) |
+| 5 | GUEST-DRIVER's voice (am_michael at 1.00) | decided: the default |
+| 6 | The freeze (only black beyond the light's edge) | decided: the default |
+| 7 | The tally (a silent 3 -> 4 tick on 'gone', no stamp) | decided: the default |
+| 8 | The power (stays out, unexplained) | decided: the default |
+| 9 | "It gets close." (kept) | decided: the default |
+| 10 | The CTA's stakes line ("Before it keeps Brody.") | decided: the default |
+| 11 | The shadowless look (a look test first) | decided: the default |
+| 12 | "Why not at noon?" (left unanswered) | decided: the default |
+| 13 | Two lines that can be misheard (B08, B14 rewordings) | decided: the default (both rewordings, in the track) |
+| 14 | The dryer stopping (B15) | decided: the default (no stop: it keeps tumbling under the voice) |
+| 15 | Last night's delivery (the stamp, the bag) | decided: the default (5:21 AM; S07 knees-up, no doormat; the Part 6 outline places the nuggets) |
+| 16 | Milo's last second (B16: silent) | decided: the default |
 
-**Question 13's two rewordings** (both versions kept ready; the as-written lines are in the voice track):
+**Question 13's two rewordings** (decided: both in the voice track; the as-written renders are kept aside):
 
-| Sentence | As written | Alternate | Alternate captions | Why it was asked |
+| Sentence | In the track | As written | Captions | Why it was asked |
 |---|---|---|---|---|
-| B08_s1 | "Light holds it, even with nobody here." (in the voice track) | "Light holds it, even when we're gone." | LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone') | 'even with nobody here' is said while both boys are still in the room (the outline's question 13b) |
-| B14_s1 | "One second of dark, with Brody as bait." (in the voice track) | "The plan: one second of dark, Brody as bait." | THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait') | told in the present tense like every event, 'It gets close. The lights come back.' can sound as if it is happening while nothing changes on screen (question 13a) |
+| B08_s1 | "Light holds it, even when we're gone." (in the voice track) | "Light holds it, even with nobody here." (kept aside) | LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone') | 'even with nobody here' was said while both boys are still in the room (the outline's question 13b) |
+| B14_s1 | "The plan: one second of dark, Brody as bait." (in the voice track) | "One second of dark, with Brody as bait." (kept aside) | THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait') | told in the present tense like every event, 'It gets close. The lights come back.' could sound as if it were happening while nothing changes on screen; 'The plan:' marks it as a plan (question 13a) |
 
-**Question 14** (the dryer): `DRYER_STOPS = True` in data.py (as written: it stops dead in B15's 0.5 s lead, before the voice; False: it keeps tumbling under the voice). No time changes either way; the sound plan, the plant and the comment bait follow the switch.
+**Question 14** (the dryer): `DRYER_STOPS = False` in data.py (decided: the default). The one running dryer keeps tumbling under the voice to the end; B15's 0.5 s lead is a still beat on the empty sidewalk. No time changes; the sound plan, the plant and the comment bait follow.
 
-**Question 15** (last night's delivery stamp): `DELIVERY_STAMP = '3:47 AM'` (as written; the alternative is '5:21 AM'). It is an overlay drawn in step 5, never baked into a storyboard frame.
+**Question 15** (last night's delivery): `DELIVERY_STAMP = '5:21 AM'` (decided: the default; Brody was asleep by then). It is an overlay drawn in step 5, never baked into a storyboard frame. S07 frames the boys from the knees up, so the doormat is never seen; the Part 6 outline says where those nuggets went.
 
 ---
 
@@ -86,7 +88,7 @@ The creator's reply to story v2 on 2026-12-06: "Approved". He answered the story
 | Enough dialogue that nothing is a wordless mystery | Brody has seven lines (26 words), each doing a job; the monster speaks once, in the driver's voice. |
 | Real pauses, not too fast (Part 2: "moving too quickly") | 0.4 s after every sentence, longer where it matters: 0.7 s as the shadow slides (B03), 0.6 s as the front door shuts (B08), 1.0 s on the black window (B11), the 1.0 s wait before "Nothing comes." (B12), 1.0 s of total silence after Brody's last step (B16), 0.8 s on the slide before anyone speaks (B17). |
 | The voices stay the same the whole time | One Kokoro voice, one speed and one level per speaker: NARRATOR am_adam 1.09, BRODY am_puck 1.15 with exactly highpass=f=120,treble=g=3, DRIVER am_michael 1.00 dry. The copy is the driver's own render with only the light wall muffle. No whispers, no '...', no pitch shifts, no per-line speeds, no emotion processing. |
-| Part 3: "real action", "show the monster", "speed up" | The action is physical and quick: the raised light, the escape, the propped flashlight, the crossing, Brody out the door. It's shown whole and frozen in light for the first 31 s, then never again. About 26 timeline segments before the freeze, one every 2.9 s. |
+| Part 3: "real action", "show the monster", "speed up" | The action is physical and quick: the raised light, the escape, the propped flashlight, the crossing, Brody out the door. It's shown whole and frozen in light for the first 30 s, then never again. About 26 timeline segments before the freeze, one every 2.9 s. |
 
 ---
 
@@ -119,48 +121,48 @@ Every line in order, with what we see. The full per-beat production columns are 
 **MILO (V.O.):** The laundromat across the street never goes dark.  
 **BRODY, stepping in at frame left of S06 (his one placement, pan -0.2):** I'll bring my laundry.
 
-**B08** `0:26.34` _S05: Milo stands the flashlight on top of the TV, aimed down across the room at Brody's doorway; the beam covers it from head to feet, and nothing stands between them (a shadow is dark). Far right, it stays frozen in the beam. Brody is out of frame by the hall mouth (two characters in shot: Milo and it). Cut on 'One' to S07: the front door from the dark building corridor (Part 1's corridor; its light died in Part 1): the door opens inward and the boys back out into the black, Brody with the basket, Milo last, eyes on the apartment; down the entry hallway behind them the living room glows from the propped beam (its doorway is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls the door shut._  
-**MILO (V.O.):** Light holds it, even with nobody here. Twenty minutes of light. One minute away.  
+**B08** `0:26.34` _S05: Milo stands the flashlight on top of the TV, aimed down across the room at Brody's doorway; the beam covers it from head to feet, and nothing stands between them (a shadow is dark). Far right, it stays frozen in the beam. Brody is out of frame by the hall mouth (two characters in shot: Milo and it). Cut on 'One' to S07: the front door from the dark building corridor (Part 1's corridor; its light died in Part 1), the boys framed from the knees up (the doormat is never in frame: question 15): the door opens inward and the boys back out into the black, Brody with the basket, Milo last, eyes on the apartment; down the entry hallway behind them the living room glows from the propped beam (its doorway is round the corner, out of frame). In the tail (the 0.6 s hold), Milo pulls the door shut._  
+**MILO (V.O.):** Light holds it, even when we're gone. Twenty minutes of light. One minute away.  
 *Overlays:* The clock flips '5:59 PM' to '6:02 PM' on the cut to S07.
 
-**B09** `0:32.24` _S08 (the laundromat's glass door from inside, low three-quarter): the black street beyond the glass. In the 0.6 s lead the door swings in (bell) and the boys step into flat white light from every side: a ceiling of glowing panels, white walls and floor, six washers and six dryers with every round glass door propped open and the drums lit inside. Cut on 'Bro.' to S09: close on the white floor: Brody's hand waves over it, then his slide sandal lifts: no shadow under either._  
+**B09** `0:31.97` _S08 (the laundromat's glass door from inside, low three-quarter): the black street beyond the glass. In the 0.6 s lead the door swings in (bell) and the boys step into flat white light from every side: a ceiling of glowing panels, white walls and floor, six washers and six dryers with every round glass door propped open and the drums lit inside. Cut on 'Bro.' to S09: close on the white floor: Brody's hand waves over it, then his slide sandal lifts: no shadow under either._  
 **MILO (V.O.):** Not one dark corner.  
 **BRODY, at the white floor, close (S09; his one placement, pan -0.2):** Bro. Where's my shadow?  
 *Overlays:* The clock flips to '6:03 PM' on the bell.
 
-**B10** `0:36.70` _S10 (close on the wall outlet on the back wall at the folding table's end, at table height, never under the table: the two phones plugged in, screens dark): in the 0.5 s lead the clock spins '6:03 PM' to '6:19 PM' and both screens light up and buzz, battery icons filling. Brody's hand takes his phone; the notification builds word by word over its screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '3:47 AM' (plain, no app name or logo). Cut on 'Last' to S11 (two-shot at the folding table from the front, the lit open drums behind them): Milo's look; Brody's two hard taps, then the point._  
+**B10** `0:36.43` _S10 (close on the wall outlet on the back wall at the folding table's end, at table height, never under the table: the two phones plugged in, screens dark): in the 0.5 s lead the clock spins '6:03 PM' to '6:19 PM' and both screens light up and buzz, battery icons filling. Brody's hand takes his phone; the notification builds word by word over its screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '5:21 AM' (plain, no app name or logo). Cut on 'Last' to S11 (two-shot at the folding table from the front, the lit open drums behind them): Milo's look; Brody's two hard taps, then the point._  
 **BRODY, cross-legged on the folding table (S10's hand, S11 frame left; his one placement, pan -0.2):** Your nuggets were delivered.  
 **MILO (V.O.):** Last night, to our front door.  
 **BRODY, cross-legged on the folding table (S10's hand, S11 frame left; his one placement, pan -0.2):** Forty more. To here.  
-*Overlays:* The clock spins '6:03 PM' to '6:19 PM' in the lead. The notification 'Your nuggets were delivered.', stamped '3:47 AM' (question 15, open), drawn in step 5.
+*Overlays:* The clock spins '6:03 PM' to '6:19 PM' in the lead. The notification 'Your nuggets were delivered.', stamped '5:21 AM' (question 15, open), drawn in step 5.
 
-**B11** `0:42.74` _S12 (through the laundromat's front window): across the black street, the apartment building's dark front, and one window glowing faintly yellow: theirs, the propped flashlight. On 'dark' the glow goes out: one change, no flicker. The 1.0 s pause between the sentences is the black window. 'It's free.' over the dark building._  
+**B11** `0:42.47` _S12 (through the laundromat's front window): across the black street, the apartment building's dark front, and one window glowing faintly yellow: theirs, the propped flashlight. On 'dark' the glow goes out: one change, no flicker. The 1.0 s pause between the sentences is the black window. 'It's free.' over the dark building._  
 **MILO (V.O.):** Across the street, our window goes dark. It's free.  
 *Overlays:* The clock flips '6:19 PM' to '6:21 PM' at the beat's start.
 
-**B12** `0:47.25` _S13 (high wide from a top corner: the white floor, the twelve lit open drums, the folding table, Milo in the middle, Brody at the table, the glass door and the black street at frame top). The 1.0 s lead is the wait: nothing happens anywhere. A slow push-in._  
+**B12** `0:46.98` _S13 (high wide from a top corner: the white floor, the twelve lit open drums, the folding table, Milo in the middle, Brody at the table, the glass door and the black street at frame top). The 1.0 s lead is the wait: nothing happens anywhere. A slow push-in._  
 **MILO (V.O.):** Nothing comes. In here, there is no dark.
 
-**B13** `0:51.44` _S09: Milo's sneakers on the white floor, no shadow under them. Cut on 'If' to S14 (Milo close, low angle, looking up at the glowing ceiling panels, lit flat from everywhere; a slow push-in)._  
+**B13** `0:51.17` _S09: Milo's sneakers on the white floor, no shadow under them. Cut on 'If' to S14 (Milo close, low angle, looking up at the glowing ceiling panels, lit flat from everywhere; a slow push-in)._  
 **MILO (V.O.):** Not even a shadow. If it's ever in here, it never moves again.
 
-**B14** `0:55.92` _S11: the folding-table two-shot; Milo's slow head turn; Brody happily thumbing his phone. On the back wall behind them, beside the outlet, a small plain gray box (the laundromat's breaker), never pointed at. Cut on 'It' to S14: Milo close, eyes on the panels. Nothing in the room changes: it's a plan, in his head._  
-**MILO (V.O.):** One second of dark, with Brody as bait. It gets close. The lights come back.
+**B14** `0:55.65` _S11: the folding-table two-shot; Milo's slow head turn; Brody happily thumbing his phone. On the back wall behind them, beside the outlet, a small plain gray box (the laundromat's breaker), never pointed at. Cut on 'It' to S14: Milo close, eyes on the panels. Nothing in the room changes: it's a plan, in his head._  
+**MILO (V.O.):** The plan: one second of dark, Brody as bait. It gets close. The lights come back.
 
-**B15** `1:01.61` _In the 0.5 s lead the running dryer's tumble stops dead (sound only, never pointed at). S08: through the glass door, the lit strip of sidewalk and, past its edge, the black street. Nobody is there. From the dark beyond the glass, the voice. Cut on 'That's' to S11: Brody springs up from the folding table, arms up, and his phone drops onto the table, still plugged in (no light goes out of the door with him: phone light would hold it); Milo's head turns to the door._  
+**B15** `1:01.68` _The 0.5 s lead is a still beat on the empty sidewalk; the dryer keeps tumbling under the voice (sound only, question 14). S08: through the glass door, the lit strip of sidewalk and, past its edge, the black street. Nobody is there. From the dark beyond the glass, the voice. Cut on 'That's' to S11: Brody springs up from the folding table, arms up, and his phone drops onto the table, still plugged in (no light goes out of the door with him: phone light would hold it); Milo's head turns to the door._  
 **GUEST-DRIVER (it, in last night's driver's voice), from the dark beyond the laundromat's glass door (S08):** SnackSprint. Forty nuggets for Brody.  
 **BRODY, springing up from the folding table (S11; his one placement, pan -0.2):** That's my nuggets!  
 *Overlays:* The clock flips to '6:22 PM' at the beat's start. The copy's captions are purple from its first word (bible section 4).
 
-**B16** `1:06.75` _S08: the door bangs open (bell) and Brody is out on the lit strip of sidewalk, walking toward its edge and the black street. The rule 6 strip slides in at the beat's start, as Brody hits the push bar, and stays to the black; a red marker circle draws round the '6' over 0.4 s from the strip's arrival. On 'walk', Milo's arm and sleeve shoot in for the door as it swings shut. In the tail (0.6 s) Brody's front foot crosses the light's edge into the black, and on that frame: hard cut to black. 1.0 s of black. The take is never shown._  
+**B16** `1:06.82` _S08: the door bangs open (bell) and Brody is out on the lit strip of sidewalk, walking toward its edge and the black street. The rule 6 strip slides in at the beat's start, as Brody hits the push bar, and stays to the black; a red marker circle draws round the '6' over 0.4 s from the strip's arrival. On 'walk', Milo's arm and sleeve shoot in for the door as it swings shut. In the tail (0.6 s) Brody's front foot crosses the light's edge into the black, and on that frame: hard cut to black. 1.0 s of black. The take is never shown._  
 **MILO (V.O.):** It heard last night's driver. Real drivers walk in.  
 *Overlays:* '6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.' (the rule 6 strip, from the beat's start to the cut to black), a red circle round the '6'.
 
-**B17** `1:11.93` _Frame 1, the scare peak: S15, low on the sidewalk outside the laundromat, looking along the light's edge: the white light pooled on the concrete from the glass door at frame left (the door still swinging, slowing), and beyond it the black street. Exactly on the line where the light ends, one green slide sandal on its side, half in the light. Nothing in the dark. A 0.8 s hold before the line._  
+**B17** `1:12.00` _Frame 1, the scare peak: S15, low on the sidewalk outside the laundromat, looking along the light's edge: the white light pooled on the concrete from the glass door at frame left (the door still swinging, slowing), and beyond it the black street. Exactly on the line where the light ends, one green slide sandal on its side, half in the light. Nothing in the dark. A 0.8 s hold before the line._  
 **MILO (V.O.):** One step past the light. Brody is gone.  
 *Overlays:* The clock flips to '6:23 PM' on frame 1; the corner tally ticks 'RULES BROKEN: 3' to '4' in red on 'gone', with no stamp and no sound (question 7 as written).
 
-**B18** `1:15.95` _Freeze on S15's last frame with a red flash. A red marker circle round the green slide; the end card pops on the freeze and stays to the end._  
+**B18** `1:16.02` _Freeze on S15's last frame with a red flash. A red marker circle round the green slide; the end card pops on the freeze and stays to the end._  
 **MILO (V.O.):** Hit one thousand likes for part five. Before it keeps Brody.  
 *Overlays:* End card '1K LIKES = PART 5' pops on the freeze and stays to the end. A red marker circle round the green slide. Clock '6:23 PM'. The tally, the top label and the spoken captions go off on the freeze (C5), leaving only the CTA captions under the card.
 
@@ -181,12 +183,12 @@ Each link is said or shown on screen in the beat named:
 7. (B07): The laundromat across the street never goes dark: its white glow is in their window. Brody brings his laundry.
 8. (B08): Light holds it even with nobody holding the light (Part 2: the propped phone held it until it died). Milo stands the flashlight on top of the TV, aimed at its doorway, with nothing between them. That's twenty minutes of light, and the laundromat is one minute away. They back out the front door into the dark building corridor at 6:02 PM. It stays frozen in the beam.
 9. (B09): 6:03 PM, the laundromat: flat white light from every side and from the ceiling, every machine door propped open with its drum lit. Not one dark corner. Brody waves his hand over the white floor: no shadow.
-10. (B10): Their dead phones (brought in the laundry basket) charge at the wall outlet. Brody's wakes up with a notification from Night 1, stamped 3:47 AM, which he reads out loud: "Your nuggets were delivered." Milo: last night, to their front door. The order Brody placed at 2:59 AM in Part 1 came after midnight, and the driver spoke at their door. Brody orders forty more, to the laundromat.
+10. (B10): Their dead phones (brought in the laundry basket) charge at the wall outlet. Brody's wakes up with a notification from Night 1, stamped 5:21 AM, which he reads out loud: "Your nuggets were delivered." Milo: last night, to their front door. The order Brody placed at 2:59 AM in Part 1 came after midnight, and the driver spoke at their door (in Part 2's time-lapse Brody was asleep on the couch by then, and Milo, awake on the hall floor, kept silent, so nobody answered). Brody orders forty more, to the laundromat.
 11. (B11): 6:21 PM. Across the street, their window goes dark: the batteries are done. No light is on it. It's free.
 12. (B12): They wait. Nothing comes. It can only come through the dark, and in here there is no dark.
 13. (B13): Not even a shadow (a shadow is dark, B02). So Milo sees the way to beat it: light holds it, and in here the light is on everything, always. If it's ever in here, it never moves again.
-14. (B14): How to get it in: one second of dark, with Brody as bait. It comes for Brody's face in the dark, and in one second it gets close, as Part 3's one second of dark at sunset got it one door closer to him, but not to him. The lights come back, and it's in here for good. (Part 4 says the plan; it doesn't try it.)
-15. (B15): 6:22 PM. The one running dryer stops dead (its presence kills appliance hum, bible 10.8). From the black beyond the glass door, a voice: "SnackSprint. Forty nuggets for Brody." Nobody is on the lit sidewalk. Brody hears his order: "That's my nuggets!"
+14. (B14): The plan, to get it in: one second of dark, Brody as bait. It comes for Brody's face in the dark, and in one second it gets close, as Part 3's one second of dark at sunset got it one door closer to him, but not to him. The lights come back, and it's in here for good. (Part 4 says the plan; it doesn't try it.)
+15. (B15): 6:22 PM. From the black beyond the glass door, a voice: "SnackSprint. Forty nuggets for Brody." Nobody is on the lit sidewalk. Brody hears his order: "That's my nuggets!"
 16. (B16): Brody is out the door. The rule 6 strip: no deliveries after midnight; it learns the driver's voice. It kept the voice it heard at their front door last night (rule 2) and says the driver's own words. Milo gets it a second too late (A5): real drivers walk in. This one stays out in the dark, because it can't come into the light.
 17. (B17): Brody walks the lit strip of sidewalk to its edge and takes one step past the light. In the dark, the take that Part 3's sunrise interrupted goes on (bible rule 7: a take light interrupts goes on the moment the light leaves). Black, silence. The grab is never shown.
 18. (B17-B18): One green slide on the edge of the light is all that's left (bible 10.5). Brody is gone. Freeze at 6:23 PM.
@@ -204,11 +206,11 @@ Each link is said or shown on screen in the beat named:
 | Why not just stay put? | B05: the flashlight runs on remote batteries, twenty minutes, maybe; B06: in the dark, it comes for him. |
 | Last time, leaving wouldn't help. Why leave now? | B06: in the dark it comes for him anywhere, so they don't go into the dark: they go where it's never dark. |
 | Why a laundromat? | B07: it never goes dark (and it's across the street, B08: one minute away). |
-| Why doesn't it follow them out? | B08: light holds it even with nobody there; the flashlight stays on it for twenty minutes. |
+| Why doesn't it follow them out? | B08: "Light holds it, even when we're gone." The flashlight stays on it for twenty minutes. |
 | Isn't the dark street dangerous? | B08: it's held by the propped light the whole crossing ("One minute away."). |
 | Where are the shadows? | B09 ("Where's my shadow?") and B13: light from everywhere. Shown in S09. |
 | Where did the phones come from, and why charge them there? | They were dead on the coffee table since Part 3, and the apartment has no power; Brody packs them in B08 (heard), and they charge at the outlet in B10 (shown). |
-| When were the nuggets delivered? | B10: last night (stamped 3:47 AM), to their front door. |
+| When were the nuggets delivered? | B10: last night (stamped 5:21 AM), to their front door. |
 | What happens when the flashlight dies? | B11: "Our window goes dark. It's free." |
 | Why doesn't it come in? | B12: "In here, there is no dark." It can only come through the dark (B06). |
 | So how do you beat it? | B13-B14: get it in here; it never moves again. One second of dark, Brody as bait, the lights come back. |
@@ -223,14 +225,13 @@ Each link is said or shown on screen in the beat named:
 | Why not spring the trap right now, or in daylight? | Not answered in Part 4 (question 12 as written): Brody is taken before Milo can try it. |
 | Doesn't Brody's phone light hold it when he walks out? | He drops his phone on the table when he springs up (B15) and goes out empty-handed. |
 | Why doesn't Milo shout, or shine his charged phone into the dark? | He works it out one second too late (bible section 4): his arm only reaches the door on 'walk', and 0.6 s later Brody's foot is past the edge (B16). Question 16 as written: Milo stays silent. |
-| If it can stop the dryer from out there, why can't it put the lights out? | Not answered in Part 4 (question 14, open). |
-| Last night's driver spoke at the door during Part 2. Why didn't Brody answer, and where's the bag? | Not answered in Part 4 (question 15, open). |
+| Last night's driver spoke at the door during Part 2. Why didn't Brody answer, and where's the bag? | Not said in Part 4. At 5:21 AM Brody was asleep on the couch (Part 2's time-lapse) and Milo kept silent; the bag is never seen (S07 frames the boys from the knees up, so the doormat is out of frame), and the Part 6 outline says where those nuggets went (question 15). |
 | Will Milo get him back? | The CTA: "Before it keeps Brody." |
 
 **Checked against the bible:**
 
 - Rule 1 (3:00 AM, knocks in threes): untouched. No knock in Part 4 (6 PM). It leaves the home in Part 4, so Part 5 opens on the 3:00 AM knock.
-- Rule 2 (keeps voices heard near a door): the driver spoke at their front door at 3:47 AM on Night 1 (set up in B10: the notification and "Last night, to our front door."), and the copy is paid off on screen in the same episode (B16: "It heard last night's driver."). It plays back the driver's own words. Copy treatment: the driver's exact chain, the light wall muffle through the glass door, purple jitter captions.
+- Rule 2 (keeps voices heard near a door): the driver spoke at their front door at 5:21 AM on Night 1 (set up in B10: the notification and "Last night, to our front door."), and the copy is paid off on screen in the same episode (B16: "It heard last night's driver."). It plays back the driver's own words. Copy treatment: the driver's exact chain, the light wall muffle through the glass door, purple jitter captions.
 - Rule 3 (invited): the home since Ep 1. Rule 5's reach lets it come to a face it keeps in the dark anywhere, so the laundromat keeps it out by having no dark, not by not inviting it.
 - Rule 4 (any door; changes doors only in the dark; never past the threshold except, in the dark, unseen, to a face it keeps): it stays on Brody's threshold while lit, and leaves it only after 6:21 PM in the dark, unseen. The take outdoors is the existing exception.
 - Rule 5 (it keeps a face; in the dark it can come to you anywhere): used as written: "In the dark, it comes for him. Anywhere." The limit 'only through the dark' is said on screen (B12).
@@ -240,7 +241,7 @@ Each link is said or shown on screen in the beat named:
 - What we're allowed to show (Eps 4-8): the whole figure only frozen in light, a few shots (S01, S02, S04, S05, all before B08's cut on 'One'). In the dark: nothing. Never: a mouth or teeth, gore, it touching anyone, it moving while lit, it lunging, running or chasing. None appear.
 - The fridge rules: rule 6's exact overlay text in B16. Rule 5 moves to Part 5 (question 3 as written).
 - The setting: the apartment as Part 3 left it at 5:59 PM (the window with no blind, Brody's door open with its high peephole, the TV beside the hall mouth, the dead phones on the coffee table). The building corridor's light died in Part 1. New: the laundromat (one new set) and the street backdrops. The apartment's power stays out, unexplained: no breaker, no lamps (question 8 as written).
-- Running gags: 10.2 "That's my nuggets!" and always forty (B10, B15); 10.3 the tally (3 -> 4, silent); 10.5 one green slide is all that's left of him; 10.8 the hum cut (the dryer, sound only). 10.1 'count the knocks' rests for one episode (no knock).
+- Running gags: 10.2 "That's my nuggets!" and always forty (B10, B15); 10.3 the tally (3 -> 4, silent); 10.5 one green slide is all that's left of him; 10.8 the hum cut (not used in Part 4: the dryer keeps tumbling, question 14). 10.1 'count the knocks' rests for one episode (no knock).
 - Do not copy: Lights Out (one single cut to black, no flicker; it is never seen in the dark); FNAF (the battery deadline is only said, no power meter, cameras or office); A Quiet Place (nobody hides from sound); DOORS (no guiding light, no numbered rooms, no hiding spot; the open machine doors are never hidden in). Checked anyway: Vanishing on 7th Street (one figure with written rules, not shadow people; one slide sandal, not piles of clothes), Darkness Falls (light holds ours, never burns it), Alan Wake (no burning enemies with a flashlight), Weeping Angels / SCP-173 (held by light, not by eyes). No brand, logo or platform name; 'SnackSprint' is the bible's made-up app (search the name before posting).
 
 ---
@@ -258,7 +259,7 @@ One voice, one speed and one level per character, for every line. No whispering,
 
 **Lines per voice:**
 
-**NARRATOR** (151 words, 16 beats)
+**NARRATOR** (152 words, 16 beats)
 
 - B01 @ 0:00.00 (1.73 s): Brody is turning around.
 - B02 @ 0:01.73 (2.83 s): If his shadow hits its hand, it moves.
@@ -266,25 +267,25 @@ One voice, one speed and one level per character, for every line. No whispering,
 - B05 @ 0:12.04 (4.41 s): Remote batteries. Twenty minutes, maybe.
 - B06 @ 0:16.45 (5.16 s): In the dark, it comes for him. Anywhere. So we go where it's never dark.
 - B07 @ 0:21.61 (4.73 s): The laundromat across the street never goes dark.
-- B08 @ 0:26.34 (5.90 s): Light holds it, even with nobody here. Twenty minutes of light. One minute away.
-- B09 @ 0:32.24 (4.46 s): Not one dark corner.
-- B10 @ 0:36.70 (6.04 s): Last night, to our front door.
-- B11 @ 0:42.74 (4.51 s): Across the street, our window goes dark. It's free.
-- B12 @ 0:47.25 (4.19 s): Nothing comes. In here, there is no dark.
-- B13 @ 0:51.44 (4.48 s): Not even a shadow. If it's ever in here, it never moves again.
-- B14 @ 0:55.92 (5.69 s): One second of dark, with Brody as bait. It gets close. The lights come back.
-- B16 @ 1:06.75 (5.18 s): It heard last night's driver. Real drivers walk in.
-- B17 @ 1:11.93 (4.02 s): One step past the light. Brody is gone.
-- B18 @ 1:15.95 (4.70 s): Hit one thousand likes for part five. Before it keeps Brody.
+- B08 @ 0:26.34 (5.63 s): Light holds it, even when we're gone. Twenty minutes of light. One minute away.
+- B09 @ 0:31.97 (4.46 s): Not one dark corner.
+- B10 @ 0:36.43 (6.04 s): Last night, to our front door.
+- B11 @ 0:42.47 (4.51 s): Across the street, our window goes dark. It's free.
+- B12 @ 0:46.98 (4.19 s): Nothing comes. In here, there is no dark.
+- B13 @ 0:51.17 (4.48 s): Not even a shadow. If it's ever in here, it never moves again.
+- B14 @ 0:55.65 (6.03 s): The plan: one second of dark, Brody as bait. It gets close. The lights come back.
+- B16 @ 1:06.82 (5.18 s): It heard last night's driver. Real drivers walk in.
+- B17 @ 1:12.00 (4.02 s): One step past the light. Brody is gone.
+- B18 @ 1:16.02 (4.70 s): Hit one thousand likes for part five. Before it keeps Brody.
 
 **BRODY** (26 words, 6 beats)
 
 - B04 @ 0:09.46 (2.58 s): Bro. That's my room.
 - B05 @ 0:12.04 (4.41 s): Then we leave.
 - B07 @ 0:21.61 (4.73 s): I'll bring my laundry.
-- B09 @ 0:32.24 (4.46 s): Bro. Where's my shadow?
-- B10 @ 0:36.70 (6.04 s): Your nuggets were delivered. Forty more. To here.
-- B15 @ 1:01.61 (5.14 s): That's my nuggets!
+- B09 @ 0:31.97 (4.46 s): Bro. Where's my shadow?
+- B10 @ 0:36.43 (6.04 s): Your nuggets were delivered. Forty more. To here.
+- B15 @ 1:01.68 (5.14 s): That's my nuggets!
 
 **DRIVER** (0 words, 0 beats)
 
@@ -292,7 +293,7 @@ One voice, one speed and one level per character, for every line. No whispering,
 
 **GUEST-DRIVER** (5 words, 1 beat)
 
-- B15 @ 1:01.61 (5.14 s): SnackSprint. Forty nuggets for Brody.
+- B15 @ 1:01.68 (5.14 s): SnackSprint. Forty nuggets for Brody.
 
 ---
 
@@ -307,7 +308,7 @@ One rule strip, never the whole note: H.'s marker handwriting on a torn strip of
 - Corner clock, small, red, top-left: '5:59 PM' from frame 1; flips to '6:02 PM' on the cut to S07 in B08; '6:03 PM' on the door bell in B09's lead; spins '6:03 PM' to '6:19 PM' in B10's 0.5 s lead (the time-lapse), stopping dead; '6:21 PM' at B11's start; '6:22 PM' at B15's start; '6:23 PM' on B17's frame 1, held through the freeze.
 - Top label 'DON'T OPEN THE DOOR - PART 4' (small, white, top safe zone) and the corner tally 'RULES BROKEN: 3' fade in on the cut to S02 (B02's first frame) and go off on the freeze (C5). Nothing covers Brody or its fingers in the first 1.5 s.
 - The tally ticks 'RULES BROKEN: 3' to '4' in red on 'gone' (B17), with no stamp and no sound (question 7 as written). No 'RULE 6: BROKEN' stamp anywhere.
-- B10: Brody's notification builds word by word over his phone screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '3:47 AM' (question 15, open: as written '3:47 AM', alternative '5:21 AM'). Plain: no app name, no logo, no real interface (the PHONE lock). Drawn in step 5; never baked into a storyboard frame.
+- B10: Brody's notification builds word by word over his phone screen in sync with his voice (A8: it is his caption): 'Your nuggets were delivered.', stamped '5:21 AM' (question 15, decided: Brody was asleep by then). Plain: no app name, no logo, no real interface (the PHONE lock). Drawn in step 5; never baked into a storyboard frame.
 - B16: the rule 6 strip (above), from the beat's start to the cut to black, with the red circle round the '6'.
 - The laundromat's back-wall sign 'OPEN 24 HOURS' is a plain 2D overlay (no name, no logo), when the back wall is in frame (S11, S13).
 - Sound captions: none. The outline captions no sound in Part 4: the dryer, the bell and the voice's arrival are heard, not captioned, and the purple captions are the only on-screen tell.
@@ -326,7 +327,7 @@ One rule strip, never the whole note: H.'s marker handwriting on a torn strip of
 
 ## 6. Monster shots
 
-Every shot where any part of it is visible. It is frozen and lit in every one, and nothing of it is on screen after B08's cut on 'One' (0:30.70).
+Every shot where any part of it is visible. It is frozen and lit in every one, and nothing of it is on screen after B08's cut on 'One' (0:30.43).
 
 | Beat | Setup | Framing | Light | What's visible | Moves on screen? |
 |---|---|---|---|---|---|
@@ -343,7 +344,7 @@ Every shot where any part of it is visible. It is frozen and lit in every one, a
 - Its feet stay on Brody's threshold in every doorway shot (S01, S04, S05), and each gets the threshold check.
 - Every lit shot of the whole figure imports Part 3's freeze pose from tools/storyboard/lib/ep03-guest-pose.js unchanged (that file is never edited).
 - In every lit shot the light visibly falls on it, not only on Brody: whatever holds it has to be on it. The propped beam (S05 in B08) covers it from head to feet with nothing between them (a shadow is dark): checked in the storyboard, as Part 3's beam was.
-- After B08's cut on 'One' (the outline's 0:30.67) nothing of it is on screen: it is free from 6:21 PM, in the dark, unseen, and the take one step past the light is in the black and never shown (rule 7; A6: never a grab, cut to black or to the aftermath). The take is past a threshold, outdoors: the exception rule 4 already has for a face it keeps, in the dark, unseen.
+- After B08's cut on 'One' (the outline's 0:30.40) nothing of it is on screen: it is free from 6:21 PM, in the dark, unseen, and the take one step past the light is in the black and never shown (rule 7; A6: never a grab, cut to black or to the aftermath). The take is past a threshold, outdoors: the exception rule 4 already has for a face it keeps, in the dark, unseen.
 - Not shown, ever: the grab, a mouth or teeth, a hand reaching out of the dark, any shape at the laundromat's glass, or it crossing the street. In B11 its release is shown only as their window going dark across the street.
 - Its head is always the putty-gray toy cylinder with a small brass door peephole (dark glass, a small catchlight), never white, never a box with a lens. No mouth or teeth.
 
@@ -361,11 +362,11 @@ Every shot where any part of it is visible. It is frozen and lit in every one, a
 | A light nobody holds still holds it | Part 2 (the propped phone, dead at 5:58) -> B08 | Why it doesn't follow them across the street. |
 | The TV | B05 (in frame under the beam, never pointed at) -> B08 | Where the flashlight stands. |
 | The dead building-corridor light | Part 1 -> B08 (the boys back out into the black) -> Part 7 | Part 7 replaces the bulb, so Part 8's hallway is lit. |
-| Brody's nuggets | Part 1 (forty nuggets at 2:59) and Part 2 -> B10 -> B15 -> Part 6 | The order did come, at 3:47 AM, after midnight, to their door, and the driver spoke there. Where are those nuggets? Part 6. |
+| Brody's nuggets | Part 1 (forty nuggets at 2:59) and Part 2 -> B10 -> B15 -> Part 6 | The order did come, at 5:21 AM, after midnight, to their door (Brody asleep, Milo silent), and the driver spoke there. Where are those nuggets? Never seen in Part 4 (S07 frames the boys from the knees up, so the doormat is out of frame); the Part 6 outline says where they went (the forty cold nuggets Brody clutches there can be these, which would make Part 1's "It left with my nuggets." come true). |
 | "Forty more. To here." | B10 -> B15 | The last laugh is the lure (A7: the next scare uses exactly what the last joke was about). |
 | "That's my nuggets!" | Part 1 B09 (his catchphrase) -> B15 | The catchphrase sends him out the door. |
 | Rule 6 on the fridge | Part 1 (the full rule list) -> B16 | The strip names what the viewer just heard. |
-| The running dryer | B09-B14 (a steady tumble, never pointed at) -> B15 | Bible 10.8: its presence kills appliance hum. The rewatch tell (question 14, open: as written it stops dead before the voice). |
+| The running dryer | B09-B14 (a steady tumble, never pointed at) -> B15 | A steady tumble all the way through, under the voice too, never pointed at (question 14, decided: no stop, so nothing in the room tells Brody; the purple captions tell the viewer). Not a plant any more: the room tone of the one lit place. |
 | Purple captions | Bible section 4 (every copy) -> B15 | The viewer knows the voice is it before Brody does. |
 | Every machine door open | B09, B12 (never pointed at) | A room full of doors, all open, all lit: comment bait. |
 | The laundromat's breaker box | B14 (on the back wall behind the two-shot, never pointed at) -> Parts 7-8 | Where the trap's one second of dark will come from. |
@@ -376,7 +377,7 @@ Four laughs, all before the dread (none after B10): B04 "Bro. That's my room." (
 
 **What the comments will argue about:**
 
-- The dryer stopped right before the voice. Did you hear it?
+- The dryer kept tumbling the whole time. So was it ever close?
 - The captions went purple on "SnackSprint." You knew before Brody did.
 - A laundromat is a room full of doors. Can it use the machines?
 - Is that gray box on the wall how they'll do it?
@@ -395,9 +396,9 @@ Four laughs, all before the dread (none after B10): B04 "Bro. That's my room." (
 4. A5, the friend's lines: Brody has seven lines (A5: 3-4), 26 words averaging about 3.7 (A5: 5-6), because the creator asked for enough dialogue.
 5. A6, the reveal: the whole figure in light, frozen, as the bible allows from Ep 3. Its one line is the driver's 5 words in his constant voice with the wall muffle (no whispers).
 6. A7, comedy: B04's gag gets no comic sound (it's in frame). The last laugh (B10) gets no punch-in.
-7. A1 numbers: about 80.7 s, 18 beats, 182 words, 15 setups, about 26 segments, following bible section 3 (from Part 2 on), not A1's 56-59 s.
-8. The creator's 'up to about 75 s': about 80.7 s, about 5.7 s over, for the reason in RUNTIME_NOTE (question 2, not answered: as written).
-9. The creator's 'spoken beats about 3-6 s': four beats fall outside it. Shorter: B01 and B02, the hook pair, and B04, a quick laugh. Longer: B10, the plant and the last laugh, with the clock spin in its lead.
+7. A1 numbers: about 80.7 s, 18 beats, 183 words, 15 setups, about 26 segments, following bible section 3 (from Part 2 on), not A1's 56-59 s.
+8. The creator's 'up to about 75 s': about 80.7 s, about 5.7 s over, for the reason in RUNTIME_NOTE (question 2, decided: keep).
+9. The creator's 'spoken beats about 3-6 s': five beats fall outside it. Shorter: B01 and B02, the hook pair, and B04, a quick laugh. Longer: B10, the plant and the last laugh, with the clock spin in its lead; and B14, the plan, 6.03 s, 0.03 s over because question 13's decided rewording (with 'The plan:' in front) is 0.34 s longer than as written.
 10. A4, whispers: none, and no '...'.
 11. The bible's Ep 4 plan: rule 5 and the 'One Extra' synopsis are replaced by the creator's new direction (rule 6 here, rule 5 in Part 5).
 12. Bible section 6, 'Power': back to never explained (v1's breaker dropped); the laundromat's power is not explained either.
@@ -407,7 +408,7 @@ Four laughs, all before the dread (none after B10): B04 "Bro. That's my room." (
 
 ## 9. Bible changes
 
-OUTLINE.md, "Bible changes this needs", items 1-15 (revert or rewrite v1's applied changes; add the laundromat set lock, the DRIVER / GUEST-DRIVER cast row, rule 6's 'only where it's dark' sentence, the season notes and the do-not-copy additions). They are not applied by step 2; SERIES_BIBLE.md still carries v1's changes (commit 1353b5f) until they are.
+OUTLINE.md, "Bible changes this needs", items 1-15 (revert or rewrite v1's applied changes; add the laundromat set lock, the DRIVER / GUEST-DRIVER cast row, rule 6's 'only where it's dark' sentence, the season notes and the do-not-copy additions), applied to SERIES_BIBLE.md (and its source, ep01/src/bible_template.md) in commit 5e271ef. With the decided open choices the bible is specific where it had been kept neutral: the Ep 4 synopsis quotes the final B08 and B14 lines, last night's delivery came at 5:21 AM, and the laundromat's dryer keeps running.
 
 ---
 
@@ -432,7 +433,7 @@ OUTLINE.md, "Bible changes this needs", items 1-15 (revert or rewrite v1's appli
 | S04 | B04 | Side-on in the raised beam: Brody turned to face it under its frozen hand (a gap of at least 20 px at phone size), his shadow low on the door; the thumb jab; he ducks out. New. |
 | S05 | B05, B08 | Wide across the living room from the kitchen side: Brody by the couch with his thumb toward the front door, it far right in Brody's doorway in the beam (B05); Milo standing the flashlight on top of the TV, aimed at it, the beam covering it head to feet with nothing between them (B08; Brody out of frame). New angle on the built set. |
 | S06 | B06, B07 | The bare living-room window from inside, at night: the black street, no streetlight, and across it the laundromat's wide white glow at street level; Brody steps in with the laundry basket (B07, punch-in). New: the window from inside plus a new street backdrop (the laundromat's lit front, small and far). |
-| S07 | B08 | The front door from the dark building corridor: the door opens inward, the boys back out into the black, the living room glowing at the far end of the entry hallway (its doorway out of frame); Milo pulls the door shut. Part 1's CORRIDOR group (set.js), light off; re-lit by the spill from inside. |
+| S07 | B08 | The front door from the dark building corridor, the boys framed from the knees up (the doormat is never in frame: question 15): the door opens inward, the boys back out into the black, the living room glowing at the far end of the entry hallway (its doorway out of frame); Milo pulls the door shut. Part 1's CORRIDOR group (set.js), light off; re-lit by the spill from inside. |
 | S08 | B09, B15, B16 | The laundromat's glass door from inside, low three-quarter: the door, its push bar and bell, the lit strip of sidewalk outside and the black street beyond. The arrival (B09), the empty sidewalk under the voice (B15), Brody out the door and Milo's arm (B16). New set. |
 | S09 | B09, B13 | Close on the white floor: Brody's hand and lifted slide with no shadow (B09); Milo's sneakers with no shadow (B13). New set. |
 | S10 | B10 | Close on the wall outlet on the back wall at the folding table's end, at table height (never under the table, the one spot a viewer would read as dark): the two plain black phones charging, the clock spin, the notification. New set; PHONE lock. |
@@ -442,7 +443,7 @@ OUTLINE.md, "Bible changes this needs", items 1-15 (revert or rewrite v1's appli
 | S14 | B13, B14 | Milo close, low angle, looking up at the ceiling panels, lit flat from everywhere; a slow push-in. New set. |
 | S15 | B17, B18 | Low on the sidewalk outside the laundromat, along the light's edge: the glass door swinging at frame left, the white pool of light on the concrete, the black street beyond, one green slide on its side on the line where the light ends. Becomes the freeze. New; Brody's slide mesh from figures.js. |
 
-**The new set:** THE LAUNDROMAT (Ep 4 on). A small corner laundromat across the street from the apartment building, at street level, open all night. A white tiled floor and white walls. A ceiling of square glowing panels edge to edge, the only light, flat from everywhere, so that nothing casts a shadow (step 3 makes this look test first, question 11 as written). Six front-loading washers along one wall and six dryers stacked along the other, with blank fronts (no brand, no logo) and every round glass door propped open, the drums lit inside by the panels. One dryer is running at first (a steady tumble; it stops in B15). A long folding table down the middle with two molded plastic chairs. A wall outlet on the back wall at the table's end, at table height (never staged under the table), and beside it on the back wall a small plain gray breaker box (never pointed at). A plain sign on the back wall, 'OPEN 24 HOURS' (a 2D overlay, no name, no logo). A glass front door with a push bar and a small bell, and a wide front window beside it looking across the black street at the apartment building's front (a backdrop: the dark facade and one window that is theirs). Outside the door, a strip of sidewalk lit white by the doorway, ending in a clean edge, and beyond it black (no streetlight on this block, no moon: any light would hold it). No back door, no back room, no dark corner. Nobody else is in it. Props: a plain plastic laundry basket heaped with clothes (Brody's). Its front wall (glass door, window, the lit strip of sidewalk) is built to be shot from both sides: S08 looks out through the door and S15 looks back along it from the sidewalk. The two street views (S06: the laundromat's lit front, small and far; S12: the apartment building's dark front) are flat far backdrops, black but for that one lit front and that one window. Blocking: in the apartment, as Part 3: Brody's door on the living room's right wall, the TV on its stand beside the hall mouth (the flashlight on top of it has a clear line to Brody's doorway, over the open floor, past nothing), the kitchen corner on the left. At the laundromat: the glass door and the front window face the apartment building across the street; the folding table runs from the door toward the back wall, with the washers on its left and the dryers on its right as you walk in.
+**The new set:** THE LAUNDROMAT (Ep 4 on). A small corner laundromat across the street from the apartment building, at street level, open all night. A white tiled floor and white walls. A ceiling of square glowing panels edge to edge, the only light, flat from everywhere, so that nothing casts a shadow (step 3 makes this look test first, question 11 as written). Six front-loading washers along one wall and six dryers stacked along the other, with blank fronts (no brand, no logo) and every round glass door propped open, the drums lit inside by the panels. One dryer is running at first (a steady tumble; it keeps tumbling to the end, under the voice too: question 14). A long folding table down the middle with two molded plastic chairs. A wall outlet on the back wall at the table's end, at table height (never staged under the table), and beside it on the back wall a small plain gray breaker box (never pointed at). A plain sign on the back wall, 'OPEN 24 HOURS' (a 2D overlay, no name, no logo). A glass front door with a push bar and a small bell, and a wide front window beside it looking across the black street at the apartment building's front (a backdrop: the dark facade and one window that is theirs). Outside the door, a strip of sidewalk lit white by the doorway, ending in a clean edge, and beyond it black (no streetlight on this block, no moon: any light would hold it). No back door, no back room, no dark corner. Nobody else is in it. Props: a plain plastic laundry basket heaped with clothes (Brody's). Its front wall (glass door, window, the lit strip of sidewalk) is built to be shot from both sides: S08 looks out through the door and S15 looks back along it from the sidewalk. The two street views (S06: the laundromat's lit front, small and far; S12: the apartment building's dark front) are flat far backdrops, black but for that one lit front and that one window. Blocking: in the apartment, as Part 3: Brody's door on the living room's right wall, the TV on its stand beside the hall mouth (the flashlight on top of it has a clear line to Brody's doorway, over the open floor, past nothing), the kitchen corner on the left. At the laundromat: the glass door and the front window face the apartment building across the street; the folding table runs from the door toward the back wall, with the washers on its left and the dryers on its right as you walk in.
 
 ---
 
@@ -461,19 +462,19 @@ Every sentence rendered once at its speaker's one speed (`tools/animatic/voice_l
 | B05 | NARRATOR+BRODY | 4.41 | 4.41 | 0:12.03 | 0:12.04 | +0.01 | +0.00 |
 | B06 | NARRATOR | 5.15 | 5.16 | 0:16.44 | 0:16.45 | +0.01 | +0.01 |
 | B07 | NARRATOR+BRODY | 4.73 | 4.73 | 0:21.60 | 0:21.61 | +0.01 | +0.00 |
-| B08 | NARRATOR | 5.90 | 5.90 | 0:26.33 | 0:26.34 | +0.01 | +0.00 |
-| B09 | NARRATOR+BRODY | 4.46 | 4.46 | 0:32.23 | 0:32.24 | +0.01 | +0.00 |
-| B10 | BRODY+NARRATOR | 6.05 | 6.04 | 0:36.69 | 0:36.70 | +0.01 | -0.01 |
-| B11 | NARRATOR | 4.52 | 4.51 | 0:42.74 | 0:42.74 | +0.00 | -0.01 |
-| B12 | NARRATOR | 4.19 | 4.19 | 0:47.25 | 0:47.25 | +0.00 | +0.00 |
-| B13 | NARRATOR | 4.48 | 4.48 | 0:51.44 | 0:51.44 | +0.00 | +0.00 |
-| B14 | NARRATOR | 5.68 | 5.69 | 0:55.93 | 0:55.92 | -0.01 | +0.01 |
-| B15 | GUEST-DRIVER+BRODY | 5.14 | 5.14 | 1:01.61 | 1:01.61 | +0.00 | +0.00 |
-| B16 | NARRATOR | 5.19 | 5.18 | 1:06.75 | 1:06.75 | +0.00 | -0.01 |
-| B17 | NARRATOR | 4.02 | 4.02 | 1:11.93 | 1:11.93 | +0.00 | +0.00 |
-| B18 | NARRATOR | 4.70 | 4.70 | 1:15.96 | 1:15.95 | -0.01 | +0.00 |
+| B08 | NARRATOR | 5.63 | 5.63 | 0:26.33 | 0:26.34 | +0.01 | +0.00 |
+| B09 | NARRATOR+BRODY | 4.46 | 4.46 | 0:31.96 | 0:31.97 | +0.01 | +0.00 |
+| B10 | BRODY+NARRATOR | 6.05 | 6.04 | 0:36.42 | 0:36.43 | +0.01 | -0.01 |
+| B11 | NARRATOR | 4.52 | 4.51 | 0:42.47 | 0:42.47 | +0.00 | -0.01 |
+| B12 | NARRATOR | 4.19 | 4.19 | 0:46.98 | 0:46.98 | +0.00 | +0.00 |
+| B13 | NARRATOR | 4.48 | 4.48 | 0:51.17 | 0:51.17 | +0.00 | +0.00 |
+| B14 | NARRATOR | 6.02 | 6.03 | 0:55.66 | 0:55.65 | -0.01 | +0.01 |
+| B15 | GUEST-DRIVER+BRODY | 5.14 | 5.14 | 1:01.68 | 1:01.68 | +0.00 | +0.00 |
+| B16 | NARRATOR | 5.19 | 5.18 | 1:06.82 | 1:06.82 | +0.00 | -0.01 |
+| B17 | NARRATOR | 4.02 | 4.02 | 1:12.00 | 1:12.00 | +0.00 | +0.00 |
+| B18 | NARRATOR | 4.70 | 4.70 | 1:16.03 | 1:16.02 | -0.01 | +0.00 |
 
-Runtime 80.65 s (outline 80.65 s, +0.00 s; limit 86.0 s).
+Runtime 80.72 s (outline 80.72 s, +0.00 s; limit 86.0 s).
 
 **Beats that moved more than 0.3 s, and why:**
 
@@ -505,7 +506,7 @@ Runtime 80.65 s (outline 80.65 s, +0.00 s; limit 86.0 s).
 | B06_NARRATOR_s3.wav | So we go where it's never dark. | WELL SO WE GO WHERE IT'S NEVER DARK SAID | yes | -16.196 | -5.02 | +0.0 |
 | B07_NARRATOR_s1.wav | The laundromat across the street never goes dark. | YES THE LAUNDRAMAT ACROSS THE STREET NEVER GOES DARK | NO | -16.196 | -5.02 | +0.0 |
 | B07_BRODY_s2.wav | I'll bring my laundry. | THEN I'LL BRING MY LAUNDRY | yes | -16.199 | -5.02 | -0.2 |
-| B08_NARRATOR_s1.wav | Light holds it, even with nobody here. | YES LIGHT HOLDS IT EVEN WITH NOBODY HERE | yes | -16.196 | -5.02 | +0.0 |
+| B08_NARRATOR_s1.wav | Light holds it, even when we're gone. | YES LIGHT HOLDS IT EVEN WHEN WE'RE GONE | yes | -16.193 | -5.02 | +0.0 |
 | B08_NARRATOR_s2.wav | Twenty minutes of light. | AFTER TWENTY MINUTES OF LIGHT | yes | -16.199 | -5.02 | +0.0 |
 | B08_NARRATOR_s3.wav | One minute away. | ONE MINUTE AWAY | yes | -16.209 | -5.02 | +0.0 |
 | B09_NARRATOR_s1.wav | Not one dark corner. | NOT ONE DARK CORNER NOTHING | yes | -16.201 | -5.02 | +0.0 |
@@ -521,7 +522,7 @@ Runtime 80.65 s (outline 80.65 s, +0.00 s; limit 86.0 s).
 | B12_NARRATOR_s2.wav | In here, there is no dark. | BUT IN HERE THERE IS NO DARK | yes | -16.179 | -5.02 | +0.0 |
 | B13_NARRATOR_s1.wav | Not even a shadow. | NOT EVEN A SHADOW | yes | -16.193 | -5.02 | +0.0 |
 | B13_NARRATOR_s2.wav | If it's ever in here, it never moves again. | YES IF IT'S EVER IN HERE IT NEVER MOVES AGAIN | yes | -16.207 | -5.02 | +0.0 |
-| B14_NARRATOR_s1.wav | One second of dark, with Brody as bait. | ONE SECOND OF DARK WITH BRODIE AS BAIT AND | yes | -16.203 | -5.02 | +0.0 |
+| B14_NARRATOR_s1.wav | The plan: one second of dark, Brody as bait. | YES THE PLAN ONE SECOND OF DARK BRODIE AS BAIT AND | yes | -16.205 | -5.02 | +0.0 |
 | B14_NARRATOR_s2.wav | It gets close. | YES IT GETS CLOSE SAID | yes | -16.197 | -5.02 | +0.0 |
 | B14_NARRATOR_s3.wav | The lights come back. | WELL THE LIGHTS COME BACK AND | yes | -16.203 | -5.02 | +0.0 |
 | B15_GUEST-DRIVER_s1.wav | SnackSprint. | SNA SNACKSPRINT | yes | -16.197 | -5.02 | +0.0 |
@@ -562,26 +563,26 @@ Runtime 80.65 s (outline 80.65 s, +0.00 s; limit 86.0 s).
 | B05 | TWO REMOTE BATTERIES TWENTY MINUTES MAYBE THEN WE LEAVE | yes |
 | B06 | WELL IN THE DARK IT COMES FOR HIM ANYWHERE SO WE GO WHERE IT'S NEVER DARK WELL | yes |
 | B07 | WELL THE LAUNDRAMAT ACROSS THE STREET NEVER GOES DARK I'LL BRING MY LAUNDRY | NO |
-| B08 | LIGHT HOLDS IT EVEN WITH NOBODY HERE TWENTY MINUTES OF LIGHT ONE MINUTE AWAY | yes |
+| B08 | LIGHT HOLDS IT EVEN WHEN WE'RE GONE TWENTY MINUTES OF LIGHT ONE MINUTE AWAY | yes |
 | B09 | NOT ONE DARK CORNER GROW WHERE'S MY SHADOW | NO |
 | B10 | WELL YOUR NUGGETS WERE DELIVERED LAST NIGHT TO OUR FRONT DOOR FORTY MORE TO HEAR WHAT | NO |
 | B11 | THEN ACROSS THE STREET OUR WINDOW GOES DARK IT'S FREE | yes |
 | B12 | NOTHING COMES AND HERE THERE IS NO DARK NOTHING | NO |
 | B13 | NO NOT EVEN A SHADOW IF IT'S EVER IN HERE IT NEVER MOVES AGAIN | yes |
-| B14 | ONE SECOND OF DARK WITH BRODIE IS BAIT IT GETS CLOSE THE LIGHTS COME BACK | NO |
+| B14 | YES THE PLAN ONE SECOND OF DARK BRODIE IS BATE IT GETS CLOSE THE LIGHTS COME BACK | NO |
 | B15 | SNA SNACK SPRINT FORTY NUGGETS FOR BRODIE THAT'S MY NUGGETS | yes |
 | B16 | IT HEARD LAST NIGHT'S DRIVER REAL DRIVER'S WALK IN | yes |
 | B17 | HERE ONE STEP PAST THE LIGHT BRODIE IS GONE THEN | yes |
 | B18 | BUT HIT ONE THOUSAND LIKES FOR PART FIVE BEFORE IT KEEPS BRODIE | yes |
 
-**Question 13's two rewordings** (open; rendered at the narrator's one speed, cleaned with the same chain, checked and measured into `ep04/audio/alternates/`, never placed in the track; `alternates.json`):
+**Question 13's as-written lines** (decided: both rewordings are in the track; step 2's renders of the as-written lines are kept aside unchanged in `ep04/audio/alternates/`, measured against the track as it is, never placed; `alternates.json`):
 
-| Clip | Alternate | Clip (s) | As written (s) | Change | Beat (s) | Beat w/s | Cuts after it | Runtime (s) | Heard | LUFS |
+| Clip | As written (kept aside) | Clip (s) | In the track (s) | Change | Beat (s) | Beat w/s | Cuts after it | Runtime (s) | Heard | LUFS |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B08_s1 | "Light holds it, even when we're gone." | 1.75 | 2.02 | -0.27 | 5.90 -> 5.63 | 2.37 -> 2.49 | B08: cut on 'One' to S07: the corridor (-> S07) (word start): 30.70 -> 30.43 s; B09-B18 and every cut in them -0.27 s (B09 starts 32.24 -> 31.97 s) | 80.38 | YES LIGHT HOLDS IT EVEN WHEN WE'RE GONE (yes) | -16.193 |
-| B14_s1 | "The plan: one second of dark, Brody as bait." | 2.50 | 2.16 | +0.34 | 5.69 -> 6.03 | 2.64 -> 2.65 | B14: cut on 'It' to S14: Milo's eyes on the panels (-> S14) (word start): 58.80 -> 59.14 s; B15-B18 and every cut in them +0.34 s (B15 starts 61.61 -> 61.95 s) | 80.99 | YES THE PLAN ONE SECOND OF DARK BRODIE AS BAIT AND (yes) | -16.205 |
+| B08_s1 | "Light holds it, even with nobody here." | 2.02 | 1.75 | +0.27 | 5.63 -> 5.90 | 2.49 -> 2.37 | B08: cut on 'One' to S07: the corridor (-> S07) (word start): 30.43 -> 30.70 s; B09-B18 and every cut in them +0.27 s (B09 starts 31.97 -> 32.24 s) | 80.99 | YES LIGHT HOLDS IT EVEN WITH NOBODY HERE (yes) | -16.196 |
+| B14_s1 | "One second of dark, with Brody as bait." | 2.16 | 2.50 | -0.34 | 6.03 -> 5.69 | 2.65 -> 2.64 | B14: cut on 'It' to S14: Milo's eyes on the panels (-> S14) (word start): 58.87 -> 58.53 s; B15-B18 and every cut in them -0.34 s (B15 starts 61.68 -> 61.34 s) | 80.38 | ONE SECOND OF DARK WITH BRODIE AS BAIT AND (yes) | -16.203 |
 
-With both alternates the runtime would be 80.72 s (+0.07 s); every later beat moves by the change, and nothing else in the layout changes (the silences stay).
+Putting both back would make the runtime 80.65 s (-0.07 s); every later beat would move by the change, and nothing else in the layout would change (the silences stay).
 
 ---
 
@@ -591,15 +592,15 @@ Hard checks (the build fails on any):
 
 | Result | Check | Value |
 |---|---|---|
-| PASS | Runtime <= 86.0 s and within 1.0 s of the outline's 80.65 s | 80.65 s (+0.00 s) |
+| PASS | Runtime <= 86.0 s and within 1.0 s of the outline's 80.72 s | 80.72 s (+0.00 s) |
 | PASS | 18 beats, all spoken (14-20) | 18 beats (18 spoken) |
 | PASS | No beat over 3.0 w/s over its own length (every speaker) | max 2.91 (B06, NARRATOR) |
 | PASS | Short sentences: every sentence <= 9 words | all 42 sentences, longest 9 words |
 | PASS | narration.txt: no digits, no '...', no whispers (whisper=False on every beat) | none; all 18 beats whisper=False |
-| PASS | The approved story, exactly: every sentence and its speaker as OUTLINE.md section 4; narration.txt unchanged (byte for byte) | 42 sentences in 18 beats; narration.txt 1005 bytes, as approved |
+| PASS | The approved story, exactly: every sentence and its speaker as OUTLINE.md section 4 (with question 13's two rewordings); narration.txt that text, byte for byte | 42 sentences in 18 beats; narration.txt 1009 bytes, as approved and decided |
 | PASS | Speakers' voices fixed: one voice, one speed, one level each (VOICE_CAST = voices.py = every rendered clip; no per-line settings; each speaker in its one place; clip loudness within 0.1 dB) | NARRATOR am_adam x1.09, BRODY am_puck x1.15, DRIVER am_michael x1.00, GUEST-DRIVER am_michael x1.00; 42 clips, loudness spread 0.030 dB |
 | PASS | GUEST-DRIVER = DRIVER's exact render (am_michael x1.00, dry) + only the light wall muffle (exactly Part 2's), from the dark beyond the glass door, purple #B58CFF jitter captions; DRIVER himself silent | B15 only, muffle 'lowpass=f=3000:poles=2', pan +0.0; clips B15_GUEST-DRIVER_s1.wav, B15_GUEST-DRIVER_s2.wav |
-| PASS | Who speaks: the narrator, Brody (in the scene, placed where he stands) and the copy (B15); Milo never out loud, silent at the end (question 16 as written) | NARRATOR 151 words; BRODY 26 words; GUEST-DRIVER 5 words |
+| PASS | Who speaks: the narrator, Brody (in the scene, placed where he stands) and the copy (B15); Milo never out loud, silent at the end (question 16 as written) | NARRATOR 152 words; BRODY 26 words; GUEST-DRIVER 5 words |
 | PASS | No laugh, gag or comic sound after B10 (the last laugh) | B11-B18: none |
 | PASS | Hook: first word by 1.0 s, hook 2 done by 6.0 s (the outline's 3-6 s window) | first word at 0.10 s, hook 2 done at 4.56 s |
 | PASS | The last beat is the freeze and names the like goal (1000) and the next part | Hit one thousand likes for part five. Before it keeps Brody. |
@@ -609,48 +610,48 @@ Hard checks (the build fails on any):
 | PASS | Each beat's shots match its first setup and cuts (beats.json orders the contact sheet); the segments are OUTLINE.md section 9's cut list | all beats; 26 segments before the freeze, as section 9 |
 | PASS | Every cause -> effect link names the beat(s) that show or say it, and they exist | 18 links, 18 beats referenced |
 | PASS | The tally goes 'RULES BROKEN: 3' -> 4 as a silent tick on 'gone' (no stamp anywhere); the rule 6 strip's exact text in B16 (question 7 as written) | RULES BROKEN: 3 from B02, '4' on 'gone' in B17; '6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.' |
-| PASS | Story clock 5:59 PM -> 6:02 -> 6:03 -> time-lapse to 6:19 -> 6:21 -> 6:22 -> freeze 6:23 PM, each on its beat | 5:59 PM at 0:00.00, 6:02 PM at 0:30.70, 6:03 PM at 0:32.24, 6:03 PM -> 6:19 PM at 0:36.70, 6:21 PM at 0:42.74, 6:22 PM at 1:01.61, 6:23 PM at 1:11.93 |
+| PASS | Story clock 5:59 PM -> 6:02 -> 6:03 -> time-lapse to 6:19 -> 6:21 -> 6:22 -> freeze 6:23 PM, each on its beat | 5:59 PM at 0:00.00, 6:02 PM at 0:30.43, 6:03 PM at 0:31.97, 6:03 PM -> 6:19 PM at 0:36.43, 6:21 PM at 0:42.47, 6:22 PM at 1:01.68, 6:23 PM at 1:12.00 |
 | PASS | Beat lengths add up (lead + clips + gaps (0.4 s, or the beat's own) + tail; one clip per sentence) | all beats |
 | PASS | data.py's dur, clips, leads, gaps and tails are the measured layout (audio/timing.json) | all 18 beats |
 | PASS | Every clip heard in full by the offline recognizer, or listed as unresolved after 3+ TTS-text tries (one clip per sentence) | 37 of 42 clips heard in full; still missed after 3+ TTS-text tries (voices.py UNRESOLVED, reported in section 12): ['B03_s2', 'B04_s1', 'B07_s1', 'B09_s2', 'B10_s4']; whole beats missed: ['B07', 'B09', 'B10', 'B12', 'B14'] |
 | PASS | Scripted holds kept (moved by at most 0.2 s, >= 0.5 s); the 1.0 s wait before "Nothing comes." and the 1.0 s black after Brody's last step >= 1.0 s | B04 0.50 s (lead), B08 0.60 s (tail), B09 0.60 s (lead), B10 0.50 s (lead), B12 1.00 s (lead), B15 0.50 s (lead), B16 1.60 s (tail), B17 0.80 s (lead), B18 0.60 s (lead); B12 wait 1.00 s; B16: 'in' to the light's edge 0.60 s, then black 1.00 s |
-| PASS | The monster: frozen and lit in every shot it is in (never seen moving), in Part 3's freeze pose; nothing of it on screen after B08's cut on 'One'; the take never shown | 7 shots in B01, B02, B03, B04, B05, B06, B08; off screen from 30.70 s (outline 30.67 s) |
-| PASS | Open items kept ready both ways: Q13's as-written lines in the track and the alternates rendered aside; Q14 DRYER_STOPS a switch; Q15 DELIVERY_STAMP a parameter of the B10 overlay | DRYER_STOPS=True (as written), DELIVERY_STAMP='3:47 AM' (as written), Q13 alternates measured |
+| PASS | The monster: frozen and lit in every shot it is in (never seen moving), in Part 3's freeze pose; nothing of it on screen after B08's cut on 'One'; the take never shown | 7 shots in B01, B02, B03, B04, B05, B06, B08; off screen from 30.43 s (outline 30.40 s) |
+| PASS | Decided items applied (every question its default): Q13's two rewordings in the track and captions, the as-written renders kept aside; Q14 no dryer stop; Q15 the '5:21 AM' stamp, S07 knees-up, no '3:47' anywhere | DRYER_STOPS=False, DELIVERY_STAMP='5:21 AM', Q13 reworded in the track, as-written kept aside (measured) |
 | PASS | No brand or platform words (A9) in data.py or narration.txt | none |
-| PASS | SCRIPT.md status line | Status: story v2 "Never Dark", approved by the creator on 2026-12-06 ("Approved"); production follows OUTLINE.md as written; step 2 done: every time below is measured from the rendered voices. |
+| PASS | SCRIPT.md status line | Status: story v2 "Never Dark", approved by the creator on 2026-12-06 ("Approved"); production follows OUTLINE.md with the decided open choices ("Just do what you think is best", 2026-12-06: every question its default); step 2 done: every time below is measured from the rendered voices. |
 
 Targets (reported, not fatal):
 
 | Result | Check | Value |
 |---|---|---|
-| PASS | Narrator average 2.5-2.9 w/s with the scripted holds out (house measure: leads over 0.3 s, tails over 0.5 s, gaps over 0.4 s; his own sentences) | 2.54 w/s (2.54 without the CTA; 2.35 with the holds in); the outline's measure (12 narrator-only beats, gaps as talk): 2.53 |
-| PASS | Spoken beats about 3-6 s (hook and freeze excepted; departure 9 lists B04 and B10) | B04 2.58 s, B10 6.04 s (as departure 9) |
+| PASS | Narrator average 2.5-2.9 w/s with the scripted holds out (house measure: leads over 0.3 s, tails over 0.5 s, gaps over 0.4 s; his own sentences) | 2.55 w/s (2.55 without the CTA; 2.37 with the holds in); the outline's measure (12 narrator-only beats, gaps as talk): 2.55 |
+| PASS | Spoken beats about 3-6 s (hook and freeze excepted; departure 9 lists B04, B10 and B14) | B04 2.58 s, B10 6.04 s, B14 6.03 s (as departure 9) |
 | PASS | Brody: at most one 'bro' a line (seven lines in Part 4: departure 4) | B04 4 w, B05 3 w, B07 4 w, B09 4 w, B10 8 w, B15 3 w |
 | PASS | No '...' pauses | 0 |
 | PASS | No two sentences within about 3 s start with the same word | none |
-| PASS | 2-4 laughs, the first by 30 s, the last ending before about 60% | B04 0:09.46, B07 0:21.61, B09 0:32.24, B10 0:36.70; the last ends at 53.0% |
-| PASS | Scare peak (the loudest hit) at 80-90% | B17 frame 1 at 71.93 s = 89.2% |
-| PASS | Freeze at 92-95% | 75.95 s = 94.2% |
+| PASS | 2-4 laughs, the first by 30 s, the last ending before about 60% | B04 0:09.46, B07 0:21.61, B09 0:31.97, B10 0:36.43; the last ends at 52.6% |
+| PASS | Scare peak (the loudest hit) at 80-90% | B17 frame 1 at 72.00 s = 89.2% |
+| PASS | Freeze at 92-95% | 76.02 s = 94.2% |
 | PASS | CTA 10-13 words over a 4.0-5.0 s freeze beat | 11 words, 4.70 s |
 | PASS | Rule 6 strip on screen >= 4 s (B16's start to the cut to black; A8) | 4.18 s |
-| PASS | The reveal word 'in' ('Real drivers walk in.') at about 80-90% | ends at 70.33 s = 87.2% |
+| PASS | The reveal word 'in' ('Real drivers walk in.') at about 80-90% | ends at 70.40 s = 87.2% |
 
 Numbers for reference:
 
 | | Measure | Value |
 |---|---|---|
 | info | Timeline segments before the freeze (every beat start that is a cut, plus every listed cut, the black included) | 26, one every 2.92 s on average |
-| info | Pace per spoken beat (words / beat length; with the holds out) | B01 2.31, B02 2.83, B03 2.86 (3.04), B04 1.55 (1.68), B05 1.81 (1.86), B06 2.91, B07 2.54 (2.59), B08 2.37 (2.46), B09 1.79 (1.97), B10 2.32 (2.48), B11 2.00 (2.30), B12 1.91 (2.29), B13 2.90 (2.97), B14 2.64, B15 1.56 (1.65), B16 1.74 (2.21), B17 1.99 (2.34), B18 2.34 (2.50) |
-| info | Words per voice | 182 in all: NARRATOR 151 (83%), BRODY 26 (14%), DRIVER 0 (0%), GUEST-DRIVER 5 (3%) |
+| info | Pace per spoken beat (words / beat length; with the holds out) | B01 2.31, B02 2.83, B03 2.86 (3.04), B04 1.55 (1.68), B05 1.81 (1.86), B06 2.91, B07 2.54 (2.59), B08 2.49 (2.58), B09 1.79 (1.97), B10 2.32 (2.48), B11 2.00 (2.30), B12 1.91 (2.29), B13 2.90 (2.97), B14 2.65, B15 1.56 (1.65), B16 1.74 (2.21), B17 1.99 (2.34), B18 2.34 (2.50) |
+| info | Words per voice | 183 in all: NARRATOR 152 (83%), BRODY 26 (14%), DRIVER 0 (0%), GUEST-DRIVER 5 (3%) |
 | info | Held silence in the spoken beats (the outline's measure: leads over 0.3 s, tails over 0.5 s) | 3.60 s, plus the scripted pauses B03 0.70 s and B11 1.00 s |
-| info | Laughs | 4: B04 0:09.46 (12%), B07 0:21.61 (27%), B09 0:32.24 (40%), B10 0:36.70 (46%); the last ends at 0:42.74 (53.0%) |
-| info | The turn (B11) and the window going black on 'dark' | 0:42.74 (53.0%); 'dark' ends 0:45.13 (56.0%) |
-| info | The way to beat it ('never moves again' ends) | 0:55.42 (68.7%) |
-| info | The voice from the dark (B15's first clip) | 1:02.11 (77.0%) |
-| info | The monster leaves the screen (B08's cut on 'One') | 0:30.70 (outline 0:30.67) |
+| info | Laughs | 4: B04 0:09.46 (12%), B07 0:21.61 (27%), B09 0:31.97 (40%), B10 0:36.43 (45%); the last ends at 0:42.47 (52.6%) |
+| info | The turn (B11) and the window going black on 'dark' | 0:42.47 (52.6%); 'dark' ends 0:44.86 (55.6%) |
+| info | The way to beat it ('never moves again' ends) | 0:55.16 (68.3%) |
+| info | The voice from the dark (B15's first clip) | 1:02.18 (77.0%) |
+| info | The monster leaves the screen (B08's cut on 'One') | 0:30.43 (outline 0:30.40) |
 | info | Timing basis | times measured from the rendered lines (audio/timing.json) |
 | info | Beats whose start or length moved more than 0.3 s against the outline's targets | none |
 | info | Silences changed from the outline's (leads, gaps, tails) | B02 tail 0.50 -> 0.48 (its clip is 0.02 s longer (the 'his' TTS fix)); B05 tail 0.40 -> 0.35 (its clips are 0.05 s longer (Brody's 'Then' TTS fix)); B09 tail 0.50 -> 0.40 (its clips are 0.10 s longer (Brody's 'Where's' TTS fix)); B12 tail 0.40 -> 0.50 (its clips are 0.10 s shorter ('In here, there is no dark.' measured 1.44 s, the outline's scratch 1.54 s)); B15 tail 0.30 -> 0.20 (its clips are 0.10 s longer (the copy's 'SnackSprint' TTS fix); the lead is the scripted 0.5 s hold, at its minimum, so the tail gives it back (Brody's line still ends 0.5 s before the narrator's next word)); B18 tail 0.50 -> 0.43 (its clips are 0.07 s longer (the CTA's 'likes' and 'Brody' TTS fixes); the freeze stays the outline's 4.70 s) |
 | info | Voice lines ending less than 0.1 s before the next cut (beat boundaries + section 9's in-beat cuts) | none |
 | info | Clip loudness (D3) | -16.209 .. -16.179 LUFS (spread 0.030 dB); true peak max -5.02 dBTP, -5.02 as panned; voice track {'I': -16.6, 'LRA': 2.6, 'TP': -5.0} |
-| info | Q13 alternates (rendered and measured, not placed) | B08_s1 'Light holds it, even when we're gone.' 1.75 s vs 2.02 s (-0.27 s): B08 5.90 -> 5.63 s, 2.49 w/s; runtime 80.38 s; heard in full; B14_s1 'The plan: one second of dark, Brody as bait.' 2.50 s vs 2.16 s (+0.34 s): B14 5.69 -> 6.03 s, 2.65 w/s; runtime 80.99 s; heard in full; both: runtime 80.72 s |
+| info | Q13 alternates (the as-written lines, kept aside and measured, not placed) | B08_s1 'Light holds it, even with nobody here.' 2.02 s vs the track's 1.75 s (+0.27 s): B08 5.63 -> 5.90 s, 2.37 w/s; runtime 80.99 s; heard in full; B14_s1 'One second of dark, with Brody as bait.' 2.16 s vs the track's 2.50 s (-0.34 s): B14 6.03 -> 5.69 s, 2.64 w/s; runtime 80.38 s; heard in full; both: runtime 80.65 s |

@@ -13,9 +13,10 @@
 //
 // ============================================================================================ API
 // STATE (one table, keyed by beat; usable per setup)
-//   BEATS_P4: [{ id, t0, t1, shots, segments }] (times mirror ep04/beats.json at this build: the outline's pre-measured
-//     targets; setBeatTimesP4(beatsJson.beats) re-syncs from the real file, setWordsP4(wordTimes) re-syncs the word
-//     anchors from step 2's audio/word_times.json shape { B03: { His: 2.71, hand: 4.3 }, ... } (local seconds)).
+//   BEATS_P4: [{ id, t0, t1, shots, segments }] (times mirror ep04/beats.json at this build: step 2's measured times,
+//     with question 13's rewordings; setBeatTimesP4(beatsJson.beats) re-syncs from the real file, setWordsP4(wordTimes)
+//     re-syncs the word anchors, shape { B03: { His: 2.694, hand: 4.061 }, ... } (local seconds; the defaults are the
+//     measured word starts in step 2's audio/word_times.json)).
 //   SETUPS_P4[Sxx] -> { beats, place, light, what }.
 //   EP04_STATE[Bxx] -> the beat's state (frozen) at the beat's START plus its timed events (local seconds or word anchors).
 //   p4State(id, t, { q14 }) -> a plain copy with every TIME-RESOLVED field filled in (FIELDS below).
@@ -31,15 +32,17 @@
 // FIELDS (time-resolved): clock, place ('apartment' | 'corridor' | 'laundromat' | 'sidewalk' | 'black'), light (the
 //   light-state name below), raiseK (0 the held beam at Milo's chest .. 1 raised over his head), dimK (0 .. 1: yellowed
 //   and dimmer), propK (B08: 0 in his hands above the TV .. 1 standing on the TV), frozen (it is lit: it may not move),
-//   guest ('frozen' | 'free-unseen'), guestOnScreenOK (false from 0:30.67: nothing of it on screen), turnK (Brody's
+//   guest ('frozen' | 'free-unseen'), guestOnScreenOK (false from 0:30.43, the cut on 'One': nothing of it on screen), turnK (Brody's
 //   continued turn, 0 = Part 3's freeze .. 1 = the edge of what the held beam allows), brody / milo (pose labels),
 //   flashlight ('hand' | 'raised' | 'propping' | 'tv' | 'tv-dead'), flashlightOn, phones ('table' | 'gone' | 'outlet'),
 //   basket ('none' | 'hip' | 'chair'), frontDoorOpen (rad, inward), laundromatDoorOpen (rad, outward), bell (0..1 swing),
 //   dryer ('tumble' | 'stopped'), dryerAngle (rad: dryerAngleAt), aptWindow ('lit' | 'dark': S12's far window), slide
 //   ('none' | 'edge'), black (B16's 1.0 s of black), segment (the setup on screen at t), words, note.
-//   OPEN CHOICES (the creator's look stop; defaults = as written): OPEN_P4.q13 ('as-written' | 'alt': only the lines in
-//   LINES_P4 change, no picture), OPEN_P4.q14 ('stop' as written | 'tumble'), OPEN_P4.q15 ('3:47 AM' as written |
-//   '5:21 AM': the step-5 overlay only; NEVER baked into a frame). setOpenP4({ q14: 'tumble' }) flips them.
+//   OPEN CHOICES, DECIDED (the creator, 2026-12-06: "Just do what you think is best": every question its default):
+//   OPEN_P4.q13 'reworded' (the voiced lines in LINES_P4; 'as-written' kept for reference; no picture change),
+//   OPEN_P4.q14 'tumble' (the dryer keeps tumbling under the voice; 'stop' was the as-written side), OPEN_P4.q15
+//   '5:21 AM' (the step-5 overlay only; NEVER baked into a frame; '3:47 AM' was the as-written side).
+//   setOpenP4({ q14: 'stop' }) still flips them for a comparison render.
 //
 // THE APARTMENT (Part 3's end state carried on)
 //   makeApartmentP4(stateOrBeat = 'B01', extra) -> THREE.Group: makeApartmentP3 in Part 3's freeze state (B19: the blind
@@ -163,13 +166,15 @@ const v3 = (a) => (Array.isArray(a) ? V(...a) : a.clone());
 const clamp = THREE.MathUtils.clamp;
 
 // ============================================================================================ open choices
-// The creator's look stop: the as-written side is the default and the only one in the voice track and the frames.
-export const OPEN_P4 = { q13: 'as-written', q14: 'stop', q15: '3:47 AM' };
+// Decided (the creator, 2026-12-06: "Just do what you think is best"): every question takes its default, and these are
+// the only sides in the voice track and the frames.
+export const OPEN_P4 = { q13: 'reworded', q14: 'tumble', q15: '5:21 AM' };
 export function setOpenP4(o = {}) { Object.assign(OPEN_P4, o); return { ...OPEN_P4 }; }
-// Q13 (two rewordings): the as-written lines are voiced; the alternates are rendered and measured aside (step 2).
+// Q13 (two rewordings, decided): the reworded lines are voiced; the as-written renders are kept aside, unused
+// (ep04/audio/alternates/). 'alt' is the reworded line under its old key.
 export const LINES_P4 = {
-  B08: { 'as-written': 'Light holds it, even with nobody here.', alt: "Light holds it, even when we're gone." },
-  B14: { 'as-written': 'One second of dark, with Brody as bait.', alt: 'The plan: one second of dark, Brody as bait.' },
+  B08: { reworded: "Light holds it, even when we're gone.", 'as-written': 'Light holds it, even with nobody here.', alt: "Light holds it, even when we're gone." },
+  B14: { reworded: 'The plan: one second of dark, Brody as bait.', 'as-written': 'One second of dark, with Brody as bait.', alt: 'The plan: one second of dark, Brody as bait.' },
 };
 
 // ============================================================================================ apartment coordinates
@@ -219,26 +224,28 @@ export const COORDS_P4 = {
 };
 
 // ============================================================================================ beats + state
-// Times: ep04/beats.json at this build (the outline's pre-measured targets, runtime 80.66 s); setBeatTimesP4 re-syncs.
-const TIMES = [[0, 1.73], [1.73, 4.56], [4.56, 9.46], [9.46, 12.04], [12.04, 16.45], [16.45, 21.6], [21.6, 26.33], [26.33, 32.23],
-  [32.23, 36.69], [36.69, 42.74], [42.74, 47.26], [47.26, 51.45], [51.45, 55.93], [55.93, 61.61], [61.61, 66.75], [66.75, 71.94],
-  [71.94, 75.96], [75.96, 80.66]];
+// Times: ep04/beats.json at this build (step 2's measured times with question 13's rewordings, runtime 80.72 s); setBeatTimesP4 re-syncs.
+const TIMES = [[0, 1.73], [1.73, 4.56], [4.56, 9.46], [9.46, 12.04], [12.04, 16.45], [16.45, 21.61], [21.61, 26.34], [26.34, 31.97],
+  [31.97, 36.43], [36.43, 42.47], [42.47, 46.98], [46.98, 51.17], [51.17, 55.65], [55.65, 61.68], [61.68, 66.82], [66.82, 72],
+  [72, 76.02], [76.02, 80.72]];
 // segments: [at, setup] where `at` is local seconds or a word anchor (resolved through WORDS_P4)
 const SEGS = [[[0, 'S01']], [[0, 'S02']], [[0, 'S03'], ['His', 'S02']], [[0, 'S04']], [[0, 'S03'], ['Then', 'S05']], [[0, 'S01'], ['So', 'S06']],
   [[0, 'S06']], [[0, 'S05'], ['One', 'S07']], [[0, 'S08'], ['Bro', 'S09']], [[0, 'S10'], ['Last', 'S11']], [[0, 'S12']], [[0, 'S13']],
-  [[0, 'S09'], ['If', 'S14']], [[0, 'S11'], ['It', 'S14']], [[0, 'S08'], ['Thats', 'S11']], [[0, 'S08'], [4.19, 'BLACK']], [[0, 'S15']], [[0, 'S15']]];
-// WORDS_P4: local word times (s). TARGETS from the outline's talk/lead/gap numbers until step 2's measured
-// audio/word_times.json is loaded with setWordsP4; every timed event below is anchored to one of these.
+  [[0, 'S09'], ['If', 'S14']], [[0, 'S11'], ['It', 'S14']], [[0, 'S08'], ['Thats', 'S11']], [[0, 'S08'], [4.18, 'BLACK']], [[0, 'S15']], [[0, 'S15']]];
+// WORDS_P4: local word times (s): step 2's measured word starts (audio/word_times.json, the start of each anchor
+// word minus its beat's start), as the cuts in audio/timing.json; setWordsP4 re-syncs them. Every timed event below
+// is anchored to one of these.
 export const WORDS_P4 = {
-  B03: { His: 2.75, hand: 4.35 }, B04: { room: 1.75 }, B05: { maybe: 2.55, Then: 3.45 }, B06: { So: 2.75 },
-  B07: { Ill: 2.95, laundry: 3.95 }, B08: { One: 4.25 }, B09: { Bro: 1.95 }, B10: { delivered: 1.85, Last: 2.35, Forty: 4.25, here: 5.15 },
-  B11: { dark: 2.35, free: 3.6 }, B13: { If: 1.95 }, B14: { Brody: 1.75, It: 2.95, back: 5.0 }, B15: { Thats: 3.65 },
-  B16: { walk: 3.1 }, B17: { gone: 3.3 },
+  B03: { His: 2.694, hand: 4.061 }, B04: { room: 1.77 }, B05: { maybe: 2.44, Then: 3.401 }, B06: { So: 3.14 },
+  B07: { Ill: 3.298, laundry: 3.68 }, B08: { One: 4.089 }, B09: { Bro: 2.33 },
+  B10: { delivered: 1.1, Last: 2.117, Forty: 4.028, here: 5.211 }, B11: { dark: 2.06, free: 3.59 },
+  B13: { If: 1.85 }, B14: { Brody: 1.895, It: 3.219, back: 5.32 }, B15: { Thats: 4.129 }, B16: { walk: 3.04 },
+  B17: { gone: 3.28 },
 };
 export function setWordsP4(words = {}) { for (const [b, w] of Object.entries(words)) WORDS_P4[b] = { ...(WORDS_P4[b] || {}), ...w }; rebuildTable(); }
 const ID = (i) => `B${String(i + 1).padStart(2, '0')}`;
 export const BEATS_P4 = TIMES.map(([t0, t1], i) => ({ id: ID(i), t0, t1, shots: [...new Set(SEGS[i].map((s) => s[1]).filter((s) => s !== 'BLACK'))], segments: SEGS[i] }));
-export const ON_SCREEN_LIMIT_P4 = 30.67;   // "After 0:30.67 nothing of it is on screen" (Monster shots)
+export const ON_SCREEN_LIMIT_P4 = 30.429;  // the cut on 'One' (measured; the outline's 0:30.40): nothing of it on screen after it
 
 export const SETUPS_P4 = {
   S01: { beats: ['B01', 'B06'], place: 'apartment', light: 'beam-held', what: "Brody's doorway, wide and front-on (Part 3's S19 wide): Brody turning in the beam, it stooped in his doorway behind him (B01); it alone, reaching into the empty air (B06, beam-dim)" },
@@ -289,8 +296,8 @@ const PER = {
   B14: { ...LAU, clock: '6:21 PM', aptWindow: 'dark', flashlight: 'tv-dead', milo: 'chair', brody: 'table', note: "S11: Milo's slow head turn to Brody; cut on 'It' to S14: eyes on the panels. Nothing in the room changes" },
   B15: { ...LAU, clock: '6:22 PM', aptWindow: 'dark', flashlight: 'tv-dead', milo: 'chair', brody: 'table', dryerStop: [0, 0.5], springUp: 'Thats',
     note: "S08: (q14 'stop') the running dryer stops dead in the lead, sound only; the empty lit strip, the voice from the dark; cut on 'That's' to S11: Brody springs up, the phone drops on the table still plugged in" },
-  B16: { ...LAU, clock: '6:22 PM', aptWindow: 'dark', flashlight: 'tv-dead', milo: 'door', brody: 'walkOut', laundromatDoor: [0, 0.35], bellAt: 0.05, black: 4.19,
-    note: "S08: the door bangs open (bell), Brody out on the lit strip walking to the edge, his back to us; on 'walk' Milo's arm shoots in for the door; his front foot crosses the edge: hard cut to black (4.19), 1.0 s of black" },
+  B16: { ...LAU, clock: '6:22 PM', aptWindow: 'dark', flashlight: 'tv-dead', milo: 'door', brody: 'walkOut', laundromatDoor: [0, 0.35], bellAt: 0.05, black: 4.18,
+    note: "S08: the door bangs open (bell), Brody out on the lit strip walking to the edge, his back to us; on 'walk' Milo's arm shoots in for the door; his front foot crosses the edge: hard cut to black (4.18), 1.0 s of black" },
   B17: { ...LAU, place: 'sidewalk', light: 'street-night', clock: '6:23 PM', aptWindow: 'dark', flashlight: 'tv-dead', milo: 'offscreen', brody: 'gone', slide: 'edge',
     laundromatDoor: 'settle', note: 'S15: the scare peak; the white pool, the clean edge, one green slide on its side on the line, the door at frame left settling shut; nothing in the dark' },
   B18: { ...LAU, place: 'sidewalk', light: 'street-night', clock: '6:23 PM', aptWindow: 'dark', flashlight: 'tv-dead', milo: 'offscreen', brody: 'gone', slide: 'edge',
