@@ -1,0 +1,1027 @@
+{
+ "what": "Part 3 step 6: the monster rule measured on the scenes that rendered the final clips (local three.js scene modules built in node, no rendering; not AI). Probes: src/qa_probes/*.mjs.",
+ "units": "screen px at 1080x1920 (the 2D silhouette probe: negative = the projected silhouettes overlap); 3D in world units (a standard figure is 5.25 units tall)",
+ "per_segment": {
+  "S02a": {
+   "BRODY": {
+    "screen_gap_min_px": -16.7,
+    "at_f": 15,
+    "parts": "armR/armR",
+    "frames_under_20px": [
+     15,
+     57,
+     43
+    ],
+    "hand_gap_min_px": -7.1,
+    "hand_pair": "wristR/armR",
+    "hand_at_f": 15,
+    "obb_sep_min_units": 0.75,
+    "obb_at_f": 15,
+    "obb_parts": "armR/armR",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S04": {
+   "BRODY": {
+    "screen_gap_min_px": 226,
+    "at_f": 101,
+    "parts": "wristR/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 1.768,
+    "obb_at_f": 154,
+    "obb_parts": "armR/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S02b": {
+   "BRODY": {
+    "screen_gap_min_px": -268,
+    "at_f": 214,
+    "parts": "wristR/armR",
+    "frames_under_20px": [
+     174,
+     228,
+     49
+    ],
+    "hand_gap_min_px": -268,
+    "hand_pair": "wristR/armR",
+    "hand_at_f": 214,
+    "obb_sep_min_units": 1.727,
+    "obb_at_f": 162,
+    "obb_parts": "armR/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S05a": {
+   "BRODY": {
+    "screen_gap_min_px": 24352.4,
+    "at_f": 229,
+    "parts": "wristR/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 4.116,
+    "obb_at_f": 238,
+    "obb_parts": "armL/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S07": {
+   "BRODY": {
+    "screen_gap_min_px": 558.6,
+    "at_f": 432,
+    "parts": "armR/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 4.198,
+    "obb_at_f": 453,
+    "obb_parts": "armR/armL",
+    "touching_3d": [],
+    "penetration": null
+   },
+   "MILO": {
+    "screen_gap_min_px": -290.9,
+    "at_f": 422,
+    "parts": "legL/head",
+    "frames_under_20px": [
+     406,
+     441,
+     36
+    ],
+    "hand_gap_min_px": -190.3,
+    "hand_pair": "wristR/torso",
+    "hand_at_f": 430,
+    "obb_sep_min_units": 0.156,
+    "obb_at_f": 415,
+    "obb_parts": "fingersL0/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S05b": {
+   "BRODY": {
+    "screen_gap_min_px": 132.5,
+    "at_f": 498,
+    "parts": "fingersL0/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 4.192,
+    "obb_at_f": 468,
+    "obb_parts": "armR/armL",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S08a": {
+   "BRODY": {
+    "screen_gap_min_px": 109.7,
+    "at_f": 670,
+    "parts": "fingersL1/head",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 0.433,
+    "obb_at_f": 688,
+    "obb_parts": "fingersL2/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S09a": {
+   "BRODY": {
+    "screen_gap_min_px": 81.5,
+    "at_f": 710,
+    "parts": "fingersL2/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 0.894,
+    "obb_at_f": 711,
+    "obb_parts": "fingersL2/armL",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S09b": {
+   "BRODY": {
+    "screen_gap_min_px": 719.9,
+    "at_f": 759,
+    "parts": "fingersL2/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 0.965,
+    "obb_at_f": 759,
+    "obb_parts": "fingersL2/armL",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S11": {
+   "BRODY": {
+    "screen_gap_min_px": -392.1,
+    "at_f": 918,
+    "parts": "fingersL2/torso",
+    "frames_under_20px": [
+     868,
+     974,
+     107
+    ],
+    "hand_gap_min_px": -392.1,
+    "hand_pair": "fingersL2/torso",
+    "hand_at_f": 918,
+    "obb_sep_min_units": -0.153,
+    "obb_at_f": 922,
+    "obb_parts": "skull/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S13": {
+   "BRODY": {
+    "screen_gap_min_px": -154.1,
+    "at_f": 1082,
+    "parts": "wristL/armR",
+    "frames_under_20px": [
+     1081,
+     1261,
+     98
+    ],
+    "hand_gap_min_px": -154.1,
+    "hand_pair": "wristL/armR",
+    "hand_at_f": 1082,
+    "obb_sep_min_units": 0.528,
+    "obb_at_f": 1080,
+    "obb_parts": "fingersL2/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S14": {
+   "BRODY": {
+    "screen_gap_min_px": 410.3,
+    "at_f": 1379,
+    "parts": "fingersL2/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 5.037,
+    "obb_at_f": 1381,
+    "obb_parts": "armL/armL",
+    "touching_3d": [],
+    "penetration": null
+   },
+   "MILO": {
+    "screen_gap_min_px": 219.2,
+    "at_f": 1440,
+    "parts": "fingersL2/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 2.795,
+    "obb_at_f": 1433,
+    "obb_parts": "armL/armL",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S15": {
+   "MILO": {
+    "screen_gap_min_px": 26.4,
+    "at_f": 1620,
+    "parts": "blazer/armR",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 0.442,
+    "obb_at_f": 1658,
+    "obb_parts": "blazer/armR",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S16a": {
+   "MILO": {
+    "screen_gap_min_px": -472.1,
+    "at_f": 1700,
+    "parts": "legR/armL",
+    "frames_under_20px": [
+     1659,
+     1723,
+     65
+    ],
+    "hand_gap_min_px": -301.4,
+    "hand_pair": "fingersR2/armL",
+    "hand_at_f": 1700,
+    "obb_sep_min_units": 0.986,
+    "obb_at_f": 1668,
+    "obb_parts": "armR/head",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S17": {
+   "BRODY": {
+    "screen_gap_min_px": 121.8,
+    "at_f": 1724,
+    "parts": "fingersR0/armL",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 2.443,
+    "obb_at_f": 1724,
+    "obb_parts": "wristL/armL",
+    "touching_3d": [],
+    "penetration": null
+   },
+   "MILO": {
+    "screen_gap_min_px": 491.2,
+    "at_f": 1730,
+    "parts": "legL/armR",
+    "frames_under_20px": [],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": 4.53,
+    "obb_at_f": 1729,
+    "obb_parts": "legL/armR",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S18": {
+   "BRODY": {
+    "screen_gap_min_px": 55.4,
+    "at_f": 1773,
+    "parts": "fingersR2/armR",
+    "frames_under_20px": [],
+    "hand_gap_min_px": 55.4,
+    "hand_pair": "fingersR2/armR",
+    "hand_at_f": 1773,
+    "obb_sep_min_units": 0.507,
+    "obb_at_f": 1772,
+    "obb_parts": "blazer/armR",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S16b": {
+   "MILO": {
+    "screen_gap_min_px": -494.4,
+    "at_f": 1858,
+    "parts": "legR/armL",
+    "frames_under_20px": [
+     1833,
+     1868,
+     36
+    ],
+    "hand_gap_min_px": -492,
+    "hand_pair": "wristR/armL",
+    "hand_at_f": 1861,
+    "obb_sep_min_units": 0.736,
+    "obb_at_f": 1839,
+    "obb_parts": "fingersL0/armL",
+    "touching_3d": [],
+    "penetration": null
+   }
+  },
+  "S19a": {
+   "BRODY": {
+    "screen_gap_min_px": -122.5,
+    "at_f": 2131,
+    "parts": "torso/armR",
+    "frames_under_20px": [
+     2048,
+     2163,
+     116
+    ],
+    "hand_gap_min_px": 52.7,
+    "hand_pair": "fingersL2/head",
+    "hand_at_f": 2089,
+    "obb_sep_min_units": -0.505,
+    "obb_at_f": 2083,
+    "obb_parts": "blazer/armR",
+    "touching_3d": [
+     2048,
+     2163,
+     116
+    ],
+    "penetration": {
+     "depth": 0.3522,
+     "verts": 304,
+     "at_f": 2109,
+     "g": "blazer",
+     "b": "armR",
+     "how": "box"
+    }
+   }
+  },
+  "S19b": {
+   "BRODY": {
+    "screen_gap_min_px": -389.1,
+    "at_f": 2310,
+    "parts": "torso/armR",
+    "frames_under_20px": [
+     2164,
+     2317,
+     154
+    ],
+    "hand_gap_min_px": null,
+    "hand_pair": null,
+    "hand_at_f": null,
+    "obb_sep_min_units": -0.505,
+    "obb_at_f": 2166,
+    "obb_parts": "blazer/armR",
+    "touching_3d": [
+     2164,
+     2317,
+     154
+    ],
+    "penetration": {
+     "depth": 0.3522,
+     "verts": 304,
+     "at_f": 2193,
+     "g": "blazer",
+     "b": "armR",
+     "how": "box"
+    }
+   }
+  },
+  "S19c": {
+   "BRODY": {
+    "screen_gap_min_px": -120.1,
+    "at_f": 2379,
+    "parts": "torso/armR",
+    "frames_under_20px": [
+     2353,
+     2452,
+     100
+    ],
+    "hand_gap_min_px": 33.2,
+    "hand_pair": "fingersL2/head",
+    "hand_at_f": 2449,
+    "obb_sep_min_units": -0.587,
+    "obb_at_f": 2444,
+    "obb_parts": "blazer/armR",
+    "touching_3d": [
+     2353,
+     2452,
+     100
+    ],
+    "penetration": {
+     "depth": 0.3522,
+     "verts": 304,
+     "at_f": 2361,
+     "g": "blazer",
+     "b": "armR",
+     "how": "box"
+    }
+   }
+  }
+ },
+ "s11_skull_head_exact": {
+  "frames": "f908-f930, every render call",
+  "vertices_inside": 0,
+  "nearest_vertex_pair_units": 0.28,
+  "at_f": 929,
+  "note": "the OBB boxes overlap by 0.153 (box corners), no vertex of either inside the other (ray parity, every vertex)"
+ },
+ "frozen": {
+  "per_segment": {
+   "S06c": {
+    "frames": 63,
+    "calls_with_monster": 0,
+    "lid_shown_frames": []
+   },
+   "S08a": {
+    "frames": 82,
+    "calls_with_monster": 88,
+    "lid_shown_frames": []
+   },
+   "S09a": {
+    "frames": 64,
+    "calls_with_monster": 135,
+    "lid_shown_frames": []
+   },
+   "S09b": {
+    "frames": 27,
+    "calls_with_monster": 27,
+    "lid_shown_frames": []
+   },
+   "S10a": {
+    "frames": 82,
+    "calls_with_monster": 82,
+    "lid_shown_frames": []
+   },
+   "S11": {
+    "frames": 107,
+    "calls_with_monster": 277,
+    "lid_shown_frames": []
+   },
+   "S12": {
+    "frames": 98,
+    "calls_with_monster": 0,
+    "lid_shown_frames": []
+   },
+   "S13": {
+    "frames": 189,
+    "calls_with_monster": 452,
+    "lid_shown_frames": []
+   },
+   "S10b": {
+    "frames": 113,
+    "calls_with_monster": 159,
+    "lid_shown_frames": [
+     1286,
+     1287,
+     1288,
+     1289,
+     1290,
+     1291
+    ]
+   },
+   "S14": {
+    "frames": 170,
+    "calls_with_monster": 502,
+    "lid_shown_frames": []
+   },
+   "S05d": {
+    "frames": 57,
+    "calls_with_monster": 57,
+    "lid_shown_frames": []
+   },
+   "S15": {
+    "frames": 57,
+    "calls_with_monster": 132,
+    "lid_shown_frames": []
+   },
+   "S16a": {
+    "frames": 65,
+    "calls_with_monster": 181,
+    "lid_shown_frames": []
+   },
+   "S17": {
+    "frames": 48,
+    "calls_with_monster": 416,
+    "lid_shown_frames": []
+   },
+   "S18": {
+    "frames": 61,
+    "calls_with_monster": 418,
+    "lid_shown_frames": []
+   },
+   "S16b": {
+    "frames": 36,
+    "calls_with_monster": 173,
+    "lid_shown_frames": []
+   },
+   "S05c": {
+    "frames": 35,
+    "calls_with_monster": 35,
+    "lid_shown_frames": []
+   },
+   "S08b": {
+    "frames": 114,
+    "calls_with_monster": 148,
+    "lid_shown_frames": []
+   },
+   "S19a": {
+    "frames": 116,
+    "calls_with_monster": 116,
+    "lid_shown_frames": []
+   },
+   "S19b": {
+    "frames": 154,
+    "calls_with_monster": 154,
+    "lid_shown_frames": []
+   },
+   "S20": {
+    "frames": 35,
+    "calls_with_monster": 0,
+    "lid_shown_frames": []
+   },
+   "S19c": {
+    "frames": 100,
+    "calls_with_monster": 138,
+    "lid_shown_frames": []
+   }
+  },
+  "meshes_moved_on_lit_frames": 0,
+  "visibility_switches": {
+   "milo:78": {
+    "path": "Mesh<Group<BODY",
+    "shown": [
+     "S08a",
+     "S09a",
+     "S09b",
+     "S10a",
+     "S11",
+     "S13",
+     "S10b",
+     "S14",
+     "S05d",
+     "S15",
+     "S16a",
+     "S17",
+     "S18",
+     "S16b",
+     "S05c"
+    ],
+    "hidden": [
+     "S11"
+    ]
+   },
+   "milo:126": {
+    "path": "Mesh<PEEPHOLE_HEAD<HEAD<NECK<BODY",
+    "shown": [
+     "S08a",
+     "S09a",
+     "S09b",
+     "S10a",
+     "S11",
+     "S13",
+     "S10b",
+     "S14"
+    ],
+    "hidden": [
+     "S10b",
+     "S05d",
+     "S15",
+     "S16a",
+     "S17",
+     "S18",
+     "S16b",
+     "S05c"
+    ]
+   },
+   "milo:128": {
+    "path": "PEEPHOLE_LID<PEEPHOLE_HEAD<HEAD<NECK<BODY",
+    "shown": [
+     "S10b"
+    ],
+    "hidden": [
+     "S08a",
+     "S09a",
+     "S09b",
+     "S10a",
+     "S11",
+     "S13",
+     "S10b",
+     "S14",
+     "S05d",
+     "S15",
+     "S16a",
+     "S17",
+     "S18",
+     "S16b",
+     "S05c"
+    ]
+   }
+  },
+  "note": "f601-f1903 (Milo's door) and f1934-f2600 (Brody's door): every monster mesh keeps the same world matrix (rounded to 1e-5) on every frame and sub-frame of every clip it is in. Visibility switches only: the peephole lid (the S10b blink f1286-f1291; the S12 blink f1038 is S12's own 2D POV lid), a peephole mesh hidden from S05d on (the dusk look), the S11 cuff band (hidden before local f49, behind Brody mid-hop)."
+ },
+ "feet": {
+  "soles_w_units": {
+   "milo": [
+    -0.538,
+    0.249
+   ],
+   "brody": [
+    -0.503,
+    0.242
+   ]
+  },
+  "root_w": -0.175,
+  "wall_w": [
+   -0.35,
+   0.0
+  ],
+  "casing_front_w": 0.29,
+  "foot_boxes_change_within_a_door": 0,
+  "note": "w along the door normal into the living room. The root sits on the threshold centre; the toes reach 0.249 / 0.242 past the wall face, 0.04 behind the casing front (0.29); the feet never move"
+ },
+ "s19_contact": {
+  "screen_px_of_brody_armR_vertices_inside_its_blazer": {
+   "2131": {
+    "seg": "S19a",
+    "lf": 83,
+    "inside_n": 304,
+    "inside_bbox": [
+     539,
+     688,
+     595,
+     707
+    ],
+    "armR_bbox": [
+     528,
+     685,
+     897,
+     901
+    ]
+   },
+   "2310": {
+    "seg": "S19b",
+    "lf": 146,
+    "inside_n": 304,
+    "inside_bbox": [
+     -478,
+     1557,
+     -307,
+     1617
+    ],
+    "armR_bbox": [
+     -511,
+     1551,
+     606,
+     2214
+    ]
+   },
+   "2444": {
+    "seg": "S19c",
+    "lf": 91,
+    "inside_n": 644,
+    "inside_bbox": [
+     538,
+     677,
+     604,
+     836
+    ],
+    "armR_bbox": [
+     538,
+     673,
+     824,
+     886
+    ]
+   },
+   "2452": {
+    "seg": "S19c",
+    "lf": 99,
+    "inside_n": 602,
+    "inside_bbox": [
+     541,
+     674,
+     603,
+     835
+    ],
+    "armR_bbox": [
+     541,
+     669,
+     819,
+     883
+    ]
+   }
+  },
+  "brody_move_to_clear_3d_by_0p05": {
+   "S19a@30": {
+    "now": -0.504,
+    "brodyPos": [
+     5.6,
+     0,
+     8.62
+    ],
+    "dirs": [
+     [
+      0,
+      null
+     ],
+     [
+      30,
+      1.08
+     ],
+     [
+      60,
+      0.66
+     ],
+     [
+      90,
+      0.56
+     ],
+     [
+      120,
+      0.64
+     ],
+     [
+      150,
+      1.08
+     ],
+     [
+      180,
+      null
+     ],
+     [
+      210,
+      null
+     ],
+     [
+      240,
+      null
+     ],
+     [
+      270,
+      null
+     ],
+     [
+      300,
+      null
+     ],
+     [
+      330,
+      null
+     ]
+    ]
+   },
+   "S19a@83": {
+    "now": -0.505,
+    "brodyPos": [
+     5.6,
+     0,
+     8.62
+    ],
+    "dirs": [
+     [
+      0,
+      null
+     ],
+     [
+      30,
+      1.08
+     ],
+     [
+      60,
+      0.66
+     ],
+     [
+      90,
+      0.56
+     ],
+     [
+      120,
+      0.64
+     ],
+     [
+      150,
+      1.08
+     ],
+     [
+      180,
+      null
+     ],
+     [
+      210,
+      null
+     ],
+     [
+      240,
+      null
+     ],
+     [
+      270,
+      null
+     ],
+     [
+      300,
+      null
+     ],
+     [
+      330,
+      null
+     ]
+    ]
+   },
+   "S19b@146": {
+    "now": -0.504,
+    "brodyPos": [
+     5.6,
+     0,
+     8.62
+    ],
+    "dirs": [
+     [
+      0,
+      null
+     ],
+     [
+      30,
+      1.08
+     ],
+     [
+      60,
+      0.66
+     ],
+     [
+      90,
+      0.56
+     ],
+     [
+      120,
+      0.64
+     ],
+     [
+      150,
+      1.08
+     ],
+     [
+      180,
+      null
+     ],
+     [
+      210,
+      null
+     ],
+     [
+      240,
+      null
+     ],
+     [
+      270,
+      null
+     ],
+     [
+      300,
+      null
+     ],
+     [
+      330,
+      null
+     ]
+    ]
+   },
+   "S19c@26": {
+    "now": -0.505,
+    "brodyPos": [
+     5.6,
+     0,
+     8.62
+    ],
+    "dirs": [
+     [
+      0,
+      null
+     ],
+     [
+      30,
+      1.08
+     ],
+     [
+      60,
+      0.66
+     ],
+     [
+      90,
+      0.56
+     ],
+     [
+      120,
+      0.64
+     ],
+     [
+      150,
+      1.08
+     ],
+     [
+      180,
+      null
+     ],
+     [
+      210,
+      null
+     ],
+     [
+      240,
+      null
+     ],
+     [
+      270,
+      null
+     ],
+     [
+      300,
+      null
+     ],
+     [
+      330,
+      null
+     ]
+    ]
+   },
+   "S19c@99": {
+    "now": -0.568,
+    "brodyPos": [
+     5.6,
+     0,
+     8.62
+    ],
+    "dirs": [
+     [
+      0,
+      null
+     ],
+     [
+      30,
+      1.12
+     ],
+     [
+      60,
+      0.66
+     ],
+     [
+      90,
+      0.64
+     ],
+     [
+      120,
+      0.74
+     ],
+     [
+      150,
+      1.2
+     ],
+     [
+      180,
+      null
+     ],
+     [
+      210,
+      null
+     ],
+     [
+      240,
+      null
+     ],
+     [
+      270,
+      null
+     ],
+     [
+      300,
+      null
+     ],
+     [
+      330,
+      null
+     ]
+    ]
+   }
+  },
+  "note": "move = the distance Brody must move along a horizontal direction (deg: 0 = +x, 90 = +z) for every monster/Brody OBB pair to separate by >= 0.05; null = not within 1.5 units. S19b's contact is off frame (x < 0)."
+ }
+}
