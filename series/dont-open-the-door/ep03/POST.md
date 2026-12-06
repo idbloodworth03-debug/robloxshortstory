@@ -1,6 +1,6 @@
 # Don't Open The Door, Part 3 ("It Looks Back"): Upload Kit
 
-**File:** `final/dont-open-the-door-ep03.mp4`, the master export: 1080x1920, 30 fps, H.264 with AAC 48 kHz stereo, 86.7 s (the approved story v3.1 cut, about 86 s by the creator's approval). Use the copy that passed the step 6 QA in `STEP6_CHECKLIST.md`: the final pass was still re-exporting it when this kit was written. Upload this same file to TikTok and to YouTube. Never upload a TikTok download anywhere: it carries a watermark.
+**File:** `final/dont-open-the-door-ep03.mp4`, the master export: 1080x1920, 30 fps, H.264 with AAC 48 kHz stereo, 86.7 s (the approved story v3.1 cut, about 86 s by the creator's approval). This is the copy that passed the step 6 QA in `STEP6_CHECKLIST.md` (2601 frames, 93.22 MB, md5 625c684d…). It includes the three changes approved at the rough cut. Upload this same file to TikTok and to YouTube. Never upload a TikTok download anywhere: it carries a watermark.
 
 **Like goal:** 1,000 likes for Part 4, with a deadline. The video says it out loud ("Hit one thousand likes for part four. Before Brody turns to his door.") and its end card says **1K LIKES = PART 4**. Replace **[DAY]** below (lowercase **[day]** in the TikTok captions) with the deadline, about 72 hours after you post: post Tuesday evening, deadline Friday. Likes on either platform count.
 
@@ -15,7 +15,8 @@
   - If the check gives a different goal, the spoken CTA and the end card have to change before posting. `src/data.py` (CTA_ALTERNATES) has the matching lines for 500, 250 and 2.5K at the same timing (the 500 line keeps "Before Brody turns to his door."; the 250 and 2.5K lines end "Before Brody turns around." to keep the timing); re-voice that one line and re-export. Never post a video whose card disagrees with the caption, and never move the goal after posting.
 - [ ] **You know Part 2's result** (did it reach its goal by its deadline?) and you picked the matching status line, **A** or **B**, in the TikTok caption and the YouTube description below. (If Part 2 went out with a goal other than 1K, put its real number in the status line.)
 - [ ] The deadline **[DAY]** is filled in everywhere: the TikTok caption, the YouTube description and the pinned comment.
-- [ ] The cover still matches the video. It was rendered from the freeze shot's scene files as they were at the end of the final pass (section 4). If the freeze shot changed after that, re-render the cover first (the command is at the top of `thumbnail/make_thumbnail.py`).
+- [ ] You have decided the picture items in `STEP6_CHECKLIST.md` that are still open: item 1 (in S19 and the freeze, Brody's elbow sits inside the monster's blazer, which breaks "never touches anyone") and item 14 (the top label and the tally over its hand in S05, S07, S13 and S15). Post this file only if you accept them as they are. Any fix means a new export, and a fix to item 1 also means a new cover.
+- [ ] The cover still matches the video. It was rendered from the final `S19.js` (git blob 451417a2, which carries the lit fingertip, change 3) with a working copy of `lib/ep03-anim-g6.js` from while that change was being made (section 4). The fingertip reads lit on the cover as in the video: its brightest 40% measures luma 108 on the cover's raw render and 92 on the final video's freeze frame. So it matches as it is. If the freeze shot changes again (for example to fix the S19 contact, `STEP6_CHECKLIST.md` item 1), re-render the cover first (the command is at the top of `thumbnail/make_thumbnail.py`).
 
 ---
 
@@ -112,7 +113,7 @@ In one second of dark, it switched doors... to Brody's. He didn't make a sound t
 - **"Then I'll just leave."** (0:41), answered before he can try: "It can find him anywhere."
 - **"Up all night. We sleep straight to sunset."** (0:46): they nap next to it all day, because "All day, the light holds it."
 - **The TV-remote batteries** (0:53-1:03): "Still no power." "The flashlight has no batteries." "I got it!" "Catch!" "Too late." How long do remote batteries last?
-- **"Light holds it. Shadows don't."** (from 1:08): the edge of Brody's own shadow, a hair from its fingers. "If he turns, his shadow hits its hand."
+- **"Light holds it. Shadows don't."** (1:12; the shadow is on screen from 1:08): the edge of Brody's own shadow, a hair from its fingers. "If he turns, his shadow hits its hand."
 - **Milo says it out loud** (1:17): in Part 2 he kept his mouth shut; this time he talks: "Brody. Don't turn around."
 - **5:59, twice:** Part 2 froze at 5:59 AM; Part 3 freezes at 5:59 PM, twelve hours later.
 - Quotable lines: "Bro. You got tall.", "Bro. Your jacket's too small.", "That's not a peephole. That's a face.", "Pitch black inside. Then the black blinks.", "Light holds it. Shadows don't.", "If he turns, his shadow hits its hand.", "What's behind me?"
@@ -136,7 +137,7 @@ In one second of dark, it switched doors... to Brody's. He didn't make a sound t
 - The four concepts that were scored are in `thumbnail/candidates-sheet.jpg`. Rebuild with `thumbnail/make_thumbnail.py`.
 
 **If you can only pick a frame:**
-- **YouTube Shorts frame picker:** **1:21.7**, the last frame before the freeze's red flash: Brody with his hands over his mouth, its claw over his head, the brass peephole on its head, with no caption and no end card yet (only the small overlays at the top). From 1:21.77 on, the red flash and the "1K LIKES = PART 4" card cover the middle of the frame.
+- **YouTube Shorts frame picker:** **1:21.7**, the last frame before the freeze's red flash: Brody with his hands over his mouth, its claw over his head, the brass peephole on its head, with no caption and no end card yet (only the small 5:59 PM clock at the top left; the top label and the tally go off at 1:08). From 1:21.77 on, the red flash and the "1K LIKES = PART 4" card cover the middle of the frame.
 - **TikTok cover editor:** the same 1:21.7 frame, with cover text inside the middle of the frame: **DON'T TURN AROUND** (white with a black stroke, "DON'T TURN" in red), and **PART 3** (yellow) under it.
 
 **Cover rules:** no platform logos, no fake "live" or "breaking" badges, and nothing that doesn't happen in the video.

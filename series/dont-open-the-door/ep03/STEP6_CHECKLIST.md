@@ -2,7 +2,7 @@
 
 Video: `final/dont-open-the-door-ep03.mp4`, 86.70 s, 1080x1920, 30 fps, 2601 frames, H.264 High yuv420p bt709 (CRF 22, maxrate 9M), AAC LC 48 kHz stereo asked at 320 kb/s (326 kb/s over the continuous bed, 210 kb/s after 'doors', 297 kb/s file average), 93.22 MB.
 Picture: local three.js 3D animation and a local edit (not AI video). Voices: Kokoro TTS (local). QA sheet: `final/qa-sheet.jpg`.
-Checks on the final files: `src/export.py` 37 PASS, 0 FAIL, 0 MISS, 6 INFO; `check_picture.py` 40 PASS, 0 FAIL, 7 INFO; `check_sound.py` 15/15 PASS on the mix (with speech recognition) and 17/17 PASS on the MP4; `src/sound_listen.py` (every scripted stop 8.00 ms, no clicks at the 34 cuts); `src/qa_review.py` (0 one-frame glitches). The step-6 monster probes (`src/qa_probes/`) find one failure that is not fixed: item 1.
+Checks on the final files: `src/export.py` 37 PASS, 0 FAIL, 0 MISS, 6 INFO; `check_picture.py` 40 PASS, 0 FAIL, 7 INFO; `check_sound.py` 15/15 PASS on the mix (with speech recognition) and 17/17 PASS on the MP4; `src/sound_listen.py` (every scripted stop 8.00 ms, no clicks at the 34 cuts); `src/qa_review.py` (0 one-frame glitches). The step-6 monster probes (`src/qa_probes/`) find one failure that is not fixed: item 1. The independent final check added item 14 (the HUD over its hand outside S19), which was missing from this document.
 The final MP4, the preview, mix.wav and the picture master are byte-identical to the build that went in (md5 625c684d…, e7ce2201…, 1cfbd58c…, 178d6fa7…). Nothing was re-rendered or re-exported in this step.
 
 Key: ✅ pass · ✅F failed the first check, fixed and re-checked in this build · ⚠️ judgement call or conflict (see the end) · ❌ fails and is not fixed (it needs the creator's decision; see the end) · — not applicable (no line, or nobody on screen)
@@ -12,18 +12,18 @@ Key: ✅ pass · ✅F failed the first check, fixed and re-checked in this build
 | 1 | ✅ | ✅ Brody (his hand in S01, his shoulder in S02a) | ✅ | ✅ | ✅ | ✅ | ✅ | the latch is in the first 10 ms (peak -4.0 dBFS); the curl f18-f27 is in the dark; ⚠️ 'Milo?' heard as MY LORD (item 9); ⚠️ S02a's on-screen depth overlap (item 2) |
 | 2 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the top label and the tally start on the cut to S03 (f58); the cut on 'It's' sits 12 ms before the word (item 12) |
 | 3 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ 'Bro.' heard as AND BROWN (item 9); ⚠️ S02b's depth overlap (item 2); ⚠️ a 2.37 s friend beat |
-| 4 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ a 2.74 s narrator beat (item 5); the creep in the dark |
+| 4 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ a 2.74 s narrator beat (item 5); the creep in the dark; ⚠️ the HUD over its creeping hand f260-310 (item 14) |
 | 5 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the clock pulses on 'six'; ⚠️ 'Sunrise' heard as SUNRISES in the mix only (the clean clip 1.00; item 9) |
-| 6 | — | — (no words) | ✅ | ✅ | ✅ | ✅ | ✅ | RRRIP. sound caption f554-568; ⚠️ S07's depth overlap, Milo past its fingers (3D 0.156 apart; item 2) |
+| 6 | — | — (no words) | ✅ | ✅ | ✅ | ✅ | ✅ | RRRIP. sound caption f554-568; ⚠️ S07's depth overlap, Milo past its fingers (3D 0.156 apart; item 2); ⚠️ the HUD over its hand in S07 and S05b (item 14) |
 | 7 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the dawn cut f601: the drone and pulse stop with 8.00 ms fades; the monster is frozen from this frame |
 | 8 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | the 120% snap punch-in on 'small' (f759); ⚠️ 'Your jacket's too small.' runs 309 ms past that cut (item 7); ⚠️ 'Bro.' heard as AND BROWN |
 | 9 | ✅ | ✅ V.O. | ✅ | — | ✅ | ✅ | ✅ | rule strip 3 from the beat's start to B10's end; ⚠️ a 2.71 s narrator beat (item 5); ⚠️ 'peephole' heard as PEEP HOLE |
 | 10 | ✅ | ✅ Brody | ✅ | ✅ | ✅ | ✅ | ✅ | name tag on his tracked head (0.5 px max drift); ⚠️ PEEP HOLE (0.75); ⚠️ S11's depth overlap (item 2) |
 | 11 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the blink f1038 (S12's POV lid, 6 frames); ⚠️ the faint bed: music 35.4 and 38.1 dB under (item 11) |
-| 12 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the stamp on 'back' (f1089), 'land' on its measured contact frame (-6 ms); ⚠️ S13 is 6.30 s (item 6); ⚠️ S13's depth overlap, kept by the creator (item 2) |
-| 13 | ✅ | ✅ V.O. + Brody (on his back, S13) | ✅ | ✅ | ✅ | ✅ | ✅ | hands clamp on 'Silence', down on 'Then'; the blink f1286 on 'anywhere'; 'FIND HIM' pops 1 frame late (item 10) |
-| 14 | ✅ | ✅ V.O. + Brody (on the couch, S14) | ✅ | ✅ | ✅ | ✅ | ✅ | the scripted asleep decals (Brody's grin unchanged), the jolt on 'sunset' (the whirr stops in 8.00 ms); ⚠️ a 9.57 s beat (item 5); ⚠️ S14 is 5.67 s (item 6); ⚠️ 'Bro.' AND BROWN |
-| 15 | ✅ | ✅ V.O. + Brody (the dive, S18) | ✅ | ✅ | ✅ | ✅ | ✅ | the music stops dead at the black f1904 (8.00 ms); CREEEAK. f1904-1918; ⚠️ an 11.05 s beat (item 5); ⚠️ S16a/S16b depth overlaps (item 2); 'Catch!' ends 127 ms before f1833 (the closest) |
+| 12 | ✅ | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | the stamp on 'back' (f1089), 'land' on its measured contact frame (-6 ms); ⚠️ S13 is 6.30 s (item 6); ⚠️ S13's depth overlap, kept by the creator (item 2); ⚠️ the top label over its raised hand through S13 (item 14) |
+| 13 | ✅ | ✅ V.O. + Brody (on his back, S13) | ✅ | ✅ | ✅ | ✅ | ✅ | hands clamp on 'Silence', down on 'Then'; the blink f1286 on 'anywhere'; 'FIND HIM' pops 1 frame late (item 10); ⚠️ the top label over its raised hand (S13, item 14) |
+| 14 | ✅ | ✅ V.O. + Brody (on the couch, S14) | ✅ | ✅ | ✅ | ✅ | ✅ | the scripted asleep decals (Brody's grin unchanged), the jolt on 'sunset' (the whirr stops in 8.00 ms); ⚠️ a 9.57 s beat (item 5); ⚠️ S14 is 5.67 s (item 6); ⚠️ 'Bro.' AND BROWN; ⚠️ the HUD over its hand in S05d (item 14) |
+| 15 | ✅ | ✅ V.O. + Brody (the dive, S18) | ✅ | ✅ | ✅ | ✅ | ✅ | the music stops dead at the black f1904 (8.00 ms); CREEEAK. f1904-1918; ⚠️ an 11.05 s beat (item 5); ⚠️ S16a/S16b depth overlaps (item 2); 'Catch!' ends 127 ms before f1833 (the closest); ⚠️ the HUD over its hand in S15 and S05c (item 14) |
 | 16 | ✅ | ✅ V.O. | ✅ | — | ✅ (scripted silence) | ✅ | — | 1.150 s of digital silence from 'doors' to the CLACK in the mix (1.132 s in the MP4); the clock flips to 5:59 PM on the click |
 | 17 | ✅ | ✅ V.O. | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ Brody's right arm is inside its blazer in 3D on every frame of S19a/S19b (item 1); ⚠️ the peak at 78.7% (item 3); ⚠️ a 0.523 s hold after the peak (item 4); ⚠️ an 8.99 s beat (item 5); ⚠️ S19b is 5.13 s (item 6); ⚠️ 'hand' heard as HANDS on the clean clip (the mix hears it) |
 | 18 | ✅ | ✅ Milo out loud (S20, then off frame left of S19) + Brody (S19c) | ❌ | ✅ | ✅ | ✅ | ✅ | ❌ item 1 (S19c); '(OUT LOUD)' tag on Milo's lines; ⚠️ Brody's lines are not muffled by his hands (item 7) |
@@ -201,6 +201,16 @@ How each column was checked:
     - The soles span w -0.538 to +0.249 at Milo's door and -0.503 to +0.242 at Brody's: the 0.79-long feet are longer than the wall is deep.
     - So the toes reach 0.25 past the wall face, but stay 0.04 behind the door casing's front (+0.29). If "past the threshold" means past the wall face rather than past the casing, this is a miss of 0.25 units; changing it means re-solving the approved frozen pose in `lib/ep03-guest-pose.js`.
 
+14. **The HUD (top label, corner tally, clock) sits over the monster's hand outside S19. Added by the independent final check; it needs the creator's decision.**
+   - The creator's rough-cut change 1 took the HUD off its fingers in S19 and the freeze only. The same overlap is in seven other shots, and this document did not list it.
+   - Measured from the tracked hand box (`edit/tracks.json`) against each HUD box (`edit/overlays.json`), at 1080x1920:
+     - **S13, f1073-1261 (189 frames, 6.3 s, B12-B13):** the top label lies across its raised left hand, a box overlap of up to 230 x 38 px. At full size on f1150, the label's 'PART 3' sits on its palm. The label also grazes the top of its head, by 9 px. Its peephole stays clear.
+     - **S07, f406-453 (B06, the sprint):** the label (22 frames), the tally (43) and the clock (18) are over its hand at the top of frame during Milo's sprint. The camera whips there, so part of it is motion-blurred.
+     - **S05a f260-310 (B04), S05b f454-498 (B06), S05d f1545-1601 (B14), S15 f1602-1658 (B15), S05c f1869-1903 (B15):** the label, the tally or the clock over the hand as it creeps in from the top.
+   - `check_picture.py` lists the S05 and S15 shots as an INFO judgement ("the HUD stays put"). It never tests S07 or S13: its keep-clear list has its hands only in S02, S05, S08a, S15 and S19.
+   - Faces stay clear. Its peephole is never covered, except S07's two blurred frames f427-428 under the clock (`check_picture.py` lists these as an exception).
+   - Fixing it is an edit-layer change only, like change 1: move or drop the label and tally in these shots (`src/edit.py`), then rebuild the picture, re-export and re-run `check_picture.py` and `export.py`. No 3D re-render is needed.
+
 ### Deviations from VIDEO_RULES and who approved them
 
 | Deviation | Measured | Why | Approved by |
@@ -220,4 +230,5 @@ How each column was checked:
 | LRA (E3 ~1.5 LU) | 3.0 LU | untouched voices, silences | the creator's no-processing rule |
 | Freeze punch-in (C5 120%) | 1.13x | the framing above the card | the creator (rough cut, the freeze circle) |
 | CTA over silence (E2 heartbeat) | the music stem is exact zero after f1904 | the approved sheet, as in Part 2 | the creator (Part 2's decision; the v3 sheet) |
+| HUD over its hand outside S19 (F6: no overlays over hands) | S13 label over its raised hand for 189 frames (230 x 38 px); S05a-d, S07, S15 shorter | the edit's judgement that the HUD stays put | not yet: the creator approved it off its fingers in S19 only (item 14) |
 | **Monster touching Brody in S19 and the freeze** | **0.352 units inside its blazer, 364 frames on screen** | **a staging side effect, found in this step** | **nobody: NOT approved; it needs the creator's decision (item 1)** |
