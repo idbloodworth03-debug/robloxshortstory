@@ -27,6 +27,15 @@ import { makeBattery } from '../../lib/ep03-set.js';
 export const MILO_S16 = [-8.6, 0, 3.0];
 export const CAMERA = { pos: [-7.2, 5.6, 7.9], target: [-8.06, 4.34, 3.9], fov: 38, label: 'S16' }; // target: solved each render (rep.camera)
 const TAGS = { '': { t: 2.6 }, end: { t: 7.9 } };
+// v3 FIX (VIDEO_RULES F1/C1): the lens pitched down LENS_PITCH degrees about its own right axis (C1's caption-clearing
+// pitch, 1.5-3.5): the flashlight's tail and the empty slot ride up out of the caption band (y 1150-1270), his face stays
+// in frame. The same pitch in both lenses (S16a, S16b) and in the stills.
+export const LENS_PITCH = 3.5;
+function pitchLook(pos, look, deg) {
+  if (!deg) return look;
+  const d = look.clone().sub(pos), right = new THREE.Vector3().crossVectors(d, V(0, 1, 0)).normalize();
+  return pos.clone().add(d.applyQuaternion(new THREE.Quaternion().setFromAxisAngle(right, -deg * Math.PI / 180)));
+}
 
 function aimArm(fig, arm, at) {
   const sh = arm.getWorldPosition(V(0, 0, 0));
@@ -99,7 +108,7 @@ export default async function ({ W, H, params, renderer }) {
   faceDir(milo, tail.clone().sub(mh.clone().add(V(0, 0.55, 0))));
   setFace(milo, FACE_VARIANTS.miloScared);
   milo.updateMatrixWorld(true);
-  const camLook = params.look ? v3(params.look) : tail.clone().lerp(mh.clone().add(V(0, 0.55, 0)), P(params, 'lookToFace', 0.3));
+  const camLook = params.look ? v3(params.look) : pitchLook(camPos, tail.clone().lerp(mh.clone().add(V(0, 0.55, 0)), P(params, 'lookToFace', 0.3)), P(params, 'pitch', LENS_PITCH));
   const camera = mkCam(W, H, camPos, camLook, P(params, 'fov', CAMERA.fov));
   // checks: Milo and the flashlight clear of it; Milo out of the strip's path (he never shades its fingers)
   const g = minGap([...meshObbs(milo, (o) => o.name !== 'FACE'), ...meshObbs(fl)], meshObbs(guest));
@@ -215,7 +224,7 @@ async function animated({ W, H, params, renderer }) {
   const HEAD = { tail: lookAt(tail0), bulb: lookAt(fl.userData.bulbPos().clone().lerp(tail0, 0.5)), sw: lookAt(fl.localToWorld(V(0, 0.17, 0.25)).lerp(tail0, 0.65)), toss: lookAt(eye.clone().add(V(4, 0.9, 1.2))) };
   setFace(milo, FACE_VARIANTS.miloScared);
   milo.updateMatrixWorld(true);
-  const camLook = tail0.clone().lerp(mh.clone().add(V(0, 0.55, 0)), 0.3);
+  const camLook = pitchLook(camPos, tail0.clone().lerp(mh.clone().add(V(0, 0.55, 0)), 0.3), P(params, 'pitch', LENS_PITCH));   // v3 FIX: LENS_PITCH
   const camera = mkCam(W, H, camPos, camLook, CAMERA.fov);
   // ---- the moves: Qs = a turn about the shoulder (lift axis), Qw = a turn about the grip (wrist)
   const liftAxis = new THREE.Vector3().crossVectors(grip0.clone().sub(sh0), V(0, 1, 0)).normalize();
@@ -246,20 +255,25 @@ async function animated({ W, H, params, renderer }) {
   // on f11, the rattle 0 on f21 = S16.png), dead still f30-f35, the tip of the empty slot to the lens f35-f42 (on
   // 'batteries', f42), held to the cut
   const A = { click: 2, still: 21, door: 11, shake0: 8, shakeEnd: 30, tip0: 35, tip: 42 };
-  const TIP = 0.34;   // how far the tail turns onto the lens (1 = end on): the slot faces us, the red barrel still reads
+  const TIP = P(params, 'tip', 0.22);   // how far the tail turns onto the lens (1 = end on): the slot faces us, the red barrel still reads
+  // (v3 FIX: 0.34 -> 0.22 so the lifted slot ends right of his mouth, not over it: box x 441-641, y 876-1121 over L42-L64)
   const shakeA = (t) => {   // the rattle: 5 Hz, 0 on f21; envelope up f8-f11, decaying to 0 by f30
     const f = t * FPS; if (f < A.shake0 || f > A.shakeEnd) return 0;
     const env = f < A.door ? remap(f, A.shake0, A.door) : Math.max(0, 1 - remap(f, A.door, A.shakeEnd)) ** 1.3;
     return 0.12 * env * Math.sin(2 * Math.PI * 5 * (t - F(A.still)));
   };
-  const liftA = [[0, -0.05], [2, 0.012, 'out'], [5, 0, 'inOut'], [A.tip0, 0], [A.tip - 1, 0.07, 'inOut'], [A.tip + 3, 0.06, 'inOut']];   // (v3: a lift toward the lens with the tip)
+  // v3 FIX (F1): with LENS_PITCH the tail rides up out of the caption band; HOLD_LIFT raises it a hair more for the
+  // rattle (with the tail-up anticipation, L5-L8: the side-on open slot clears the band) and TIP_LIFT lifts the tip
+  // toward the lens on 'batteries' further (was 0.07 / 0.06), so the empty slot sits under his chin, above the band
+  const HOLD_LIFT = P(params, 'holdLift', 0.022), TIP_LIFT = P(params, 'tipLift', [0.092, 0.082]);
+  const liftA = [[0, -0.05], [2, 0.012, 'out'], [5, 0, 'inOut'], [8, HOLD_LIFT, 'inOut'], [A.tip0, HOLD_LIFT], [A.tip - 1, TIP_LIFT[0], 'inOut'], [A.tip + 3, TIP_LIFT[1], 'inOut']];   // (v3: a lift toward the lens with the tip)
   const wristA = [[0, -0.03], [2, 0, 'out'], [5, 0], [8, 0.14, 'inOut'], [11, -0.06, 'in'], [12, 0]];
   const tipA = [[A.tip0, 0], [A.tip - 1, TIP * 1.06, 'inOut'], [A.tip + 2, TIP, 'inOut']];
   // eyes on the switch (his face stays in the lens), a quick dip toward the dead bulb after the click, then to the tail
   const headA = [[0, HEAD.sw], [2, HEAD.sw], [4, HEAD.bulb, 'out'], [6, HEAD.bulb], [10, HEAD.tail, 'inOut'], [65, HEAD.tail]];
   // ---- S16b keys
   const flyBat = makeBattery(); flyBat.visible = false; scene.add(flyBat);
-  const catchAim = hlOf(tail0, true).clone().add(   // up beside his face, in frame (the toss streaks in from frame right)
+  const catchAim = hlOf(tail0, true).clone().add(   // up beside his face, in frame (the toss streaks in from the top, moving right)
     V(...(params.catchOff || [-0.3, 1.0, 1.4])));      // where he holds his left hand out for the catch
   // story v3: the catch on f2 (the battery flies in f0-f2), to the slot f2-f8, the jam f9-f14, the thumb on the tail by
   // f22 (S16-end.png), the push: flush ON f24 (battery-home, the click); the door is NOT snapped shut before the cut:
@@ -319,7 +333,9 @@ async function animated({ W, H, params, renderer }) {
         // on L0-L2. (S18 flies the lib TOSS out of its own lens; the two never share a frame.)
         camera.updateMatrixWorld(true);
         const cR = V(1, 0, 0).transformDirection(camera.matrixWorld), cU = V(0, 1, 0).transformDirection(camera.matrixWorld), cF = V(0, 0, -1).transformDirection(camera.matrixWorld);
-        const ARC = params.arc || [0.12, 1.6, 0.25];
+        // (v3 FIX, screen direction: S18 throws it toward frame right, so it enters here moving right too: from just
+        //  over the top edge, left of his hand (was [0.12, 1.6, 0.25]: in from the top-right corner, drifting left))
+        const ARC = params.arc || [-0.45, 1.6, 0.25];
         const pIn = catchPt.clone().addScaledVector(cR, ARC[0]).addScaledVector(cU, ARC[1]).addScaledVector(cF, ARC[2]);
         toss = ballistic(pIn, epTime('S16b', F(Bk.catch - 3)), catchPt, epTime('S16b', F(Bk.catch)), TOSS.g);
         if (catchPt.distanceTo(V(...TOSS.B)) > 0.01) console.error('WARN S16b: catch point ' + catchPt.toArray().map((x) => x.toFixed(3)) + ' != TOSS.B (update lib TOSS.B: S18 flies the same path)');
@@ -375,7 +391,9 @@ async function animated({ W, H, params, renderer }) {
           }
         }
       }
-      const hk = f < Bk.catch ? 0 : EASE.inOut(clamp01(remap(f, Bk.catch + 1, Bk.catch + 7)));
+      // (v3 FIX: the look from the catch down to the tail was a 6-frame cubic ease, about 60 deg in 2 frames at its peak,
+      //  stepped copies of his eyes on L6: now a smoothstep over L2-L13, at most about 8 deg a frame, following the cell down)
+      const hk = f < Bk.catch ? 0 : EASE.smooth(clamp01(remap(f, Bk.catch, Bk.catch + 11)));
       mr.head.rotation.set(lerp(HEAD.toss[0], HEAD.tail[0], hk), lerp(HEAD.toss[1], HEAD.tail[1], hk), 0, 'YXZ');
     }
     milo.updateMatrixWorld(true);

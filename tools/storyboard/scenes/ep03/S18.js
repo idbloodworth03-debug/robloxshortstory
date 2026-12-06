@@ -147,6 +147,16 @@ export default async function ({ W, H, params, renderer }) {
 // LIGHT: the stills' (the strip on its fingers off frame, the dusk spill, the bounce from the lens side), the spill and
 //   bounce carried with the crane; levels on duskLevel(); exposure DUSK_EXPOSURE S18 -> S18-end on a log line along the
 //   crane.
+// v3 FIX: the dive lens's pitch (degrees down, C1 allows 1.5-3.5 to clear the caption band) and the dive's light lift:
+// the raised v3 start lens put the bounce (it rides 2.2 above the lens) further from him, so the dive went ~30% darker
+// than v2's (mean luma 13.7 vs 19.7 at 360x640): DIVE_LIGHT scales the spill and the bounce on the start lens, easing
+// back to 1 with the crane (craneK), so the pop-up end (and its L50-L54 hand-flare fix) is unchanged.
+const DIVE_PITCH = 3.5, DIVE_LIGHT = 1.5;
+function pitchDown(pos, look, deg) {
+  if (!deg) return look;
+  const d = look.clone().sub(pos), right = new THREE.Vector3().crossVectors(d, V(0, 1, 0)).normalize();
+  return pos.clone().add(d.applyQuaternion(new THREE.Quaternion().setFromAxisAngle(right, -deg * Math.PI / 180)));
+}
 async function animated({ W, H, params, renderer }) {
   const sg = segOf(params, 'S18'), ID = 'S18';
   const scene = new THREE.Scene();
@@ -214,7 +224,11 @@ async function animated({ W, H, params, renderer }) {
   // ---- the lens
   // (v3: the start lens 1.4 higher and 0.5 further back than the still's START_CAMERA, so his take-off, now closer to the
   // lens, does not fill the frame)
-  const camS = { pos: v3(P(params, 'startPos', [-1.4, 8.4, -4.0])), look: v3(P(params, 'startLook', START_CAMERA.target)), fov: P(params, 'startFov', START_CAMERA.fov) }, camE = { pos: v3(CAMERA.pos), look: v3(CAMERA.target), fov: CAMERA.fov };
+  // (v3 FIX, VIDEO_RULES F1/C1: the start lens pitched DIVE_PITCH degrees down about its own right axis, C1's caption-
+  // clearing pitch, so his beanie and reaching hands ride up out of the caption band (y 1150-1270) under 'I got it!')
+  const startPos = v3(P(params, 'startPos', [-1.4, 8.4, -4.0]));
+  const startLook = params.startLook ? v3(params.startLook) : pitchDown(startPos, v3(START_CAMERA.target), P(params, 'divePitch', DIVE_PITCH));
+  const camS = { pos: startPos, look: startLook, fov: P(params, 'startFov', START_CAMERA.fov) }, camE = { pos: v3(CAMERA.pos), look: v3(CAMERA.target), fov: CAMERA.fov };
   const camera = mkCam(W, H, camS.pos, camS.look, camS.fov);
   const craneK = (f) => EASE.inOut(clamp01(remap(f, 16, 28)));
   const look = V(), focus = V();
@@ -371,7 +385,8 @@ async function animated({ W, H, params, renderer }) {
   setState(0);
   function perFrame(t, rnd) {
     const f = t * FPS, lv = duskLevel(beatTime(ID, t)), lk = lv / 0.55, k = craneK(f);
-    light.fill.intensity = 0.3 * lv; spill.intensity = lerp(45, 40, k) * lk; bounce.intensity = 14 * lk;
+    const lift = lerp(P(params, 'diveLight', DIVE_LIGHT), 1, k);   // v3 FIX: DIVE_LIGHT on the start lens, 1 by the crane's end
+    light.fill.intensity = 0.3 * lv; spill.intensity = lerp(45, 40, k) * lk * lift; bounce.intensity = 14 * lk * lift;
     rnd.toneMappingExposure = logLerp(DUSK_EXPOSURE.S18, DUSK_EXPOSURE['S18-end'], k);
   }
   const subs = subsF([[0, 0, 6], [1, 5, 8], [6, 9, 6], [10, 15, 3], [16, 28, 10], [29, 33, 12], [34, 36, 6], [37, 46, 8], [47, 60, 3]], 2);   // 10 on the crane, 12 on the pop-up: no stepped ghosts

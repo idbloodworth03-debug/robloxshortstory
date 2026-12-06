@@ -31,6 +31,12 @@ import { segOf, FPS, F, beatTime, epTime, eased, qtrack, breathZ, impactRing, bu
 // REVIEW: lower and closer (was pos [-10.5, 5.0, 9.5], target [-3.0, 4.0, -1.8], fov 52)
 export const CAMERA = { pos: [-9.8, 4.2, 8.2], target: [-3.2, 4.3, -2.2], fov: 50, label: 'S15' };
 export const MILO_AT_SWITCH = [-2.6, 0, -2.75]; // the start; slid so the straight arm lands on the plate
+// v3 FIX (the monster gap): where the end of his straight right arm lands, from the switch centre. Was [0.04, -0.45, 0.12]
+// (his fist over the whole plate): its top-left corner then crossed the diagonal lower edge of the monster's near-foreground
+// blazer on screen (silhouette gap -8 px over the 'Still no power.' hold). Landed 0.2 further along the wall (away from the
+// doorway) and 0.17 lower, the fist sits on the plate's lower right corner: the camera stays the approved one, the gap is
+// >= 26 px at 1080 wide on every frame, and the plate and its toggle now show beside his fist (the dead switch reads).
+export const HAND_ON_PLATE = [0.24, -0.62, 0.12];
 const TAGS = { '': { t: 0.05, up: false }, end: { t: 1.45, up: true, drop: [0.15, -0.75, 0.35] } }; // strip width from the B15 state (1.0 -> 0.6)
 
 export default async function ({ W, H, params, renderer }) {
@@ -51,7 +57,7 @@ export default async function ({ W, H, params, renderer }) {
   milo.position.copy(v3(P(params, 'milo', MILO_AT_SWITCH))); milo.rotation.set(0, P(params, 'myaw', 0.35), 0); milo.updateMatrixWorld(true);
   // aim his right arm (pivot at the shoulder) at the switch plate
   // the heel of his hand on the plate's lower half, so the toggle (down at the start, flipped up at the end) still shows
-  const sw = SWITCH_P3.clone().add(v3(P(params, 'swOff', [0.04, -0.45, 0.12]))); // REVIEW: the hand's top on the toggle, the plate's upper half clear
+  const sw = SWITCH_P3.clone().add(v3(P(params, 'swOff', HAND_ON_PLATE))); // v3 FIX: the fist on the plate's lower right, the toggle beside it
   // the arm is straight (no elbow), so slide him along the floor until the arm's length lands the hand flat on the plate
   const len = 2.0 * milo.scale.y;
   for (let it = 0; it < 4; it++) {
@@ -162,11 +168,11 @@ async function animated({ W, H, params, renderer }) {
   const sw0 = apt.userData.switchP3;
   const guest = makeGuest(scene, epTime(ID, 0));
   const gp = guestPointsP3(guest);
-  const camera = mkCam(W, H, v3(CAMERA.pos), v3(CAMERA.target), CAMERA.fov);
+  const camera = mkCam(W, H, v3(P(params, 'cam', CAMERA.pos)), v3(P(params, 'look', CAMERA.target)), P(params, 'fov', CAMERA.fov));
   // Milo: the stills' solve (slid along the floor until the straight right arm lands flat on the plate)
   const milo = makeMilo(); scene.add(milo); const mr = milo.userData.rig;
   milo.position.copy(v3(MILO_AT_SWITCH)); milo.rotation.set(0, 0.35, 0); milo.updateMatrixWorld(true);
-  const sw = SWITCH_P3.clone().add(V(0.04, -0.45, 0.12));
+  const sw = SWITCH_P3.clone().add(v3(P(params, 'swOff', HAND_ON_PLATE)));   // v3 FIX: see HAND_ON_PLATE
   const len = 2.0 * milo.scale.y;
   for (let it = 0; it < 4; it++) {
     milo.updateMatrixWorld(true);

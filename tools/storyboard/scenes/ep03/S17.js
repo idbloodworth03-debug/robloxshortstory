@@ -344,7 +344,7 @@ async function animated({ W, H, params, renderer }) {
       glintMat.color.setHex(0xffc890).multiplyScalar(P(params, 'glint', 1.4) * lk * glintK(f) * (0.8 + 0.2 * Math.cos(2 * phi))); }
     rnd.toneMappingExposure = logLerp(DUSK_EXPOSURE.S17, DUSK_EXPOSURE['S17-end'], EASE.inOut(clamp01(remap(t * FPS, A.still, A.end))));
   }
-  const subs = subsF([[0, 0, 4], [1, 3, 14], [4, 4, 8], [5, 9, 4], [10, 12, 8], [13, 18, 16], [19, 25, 8], [26, 47, 4]], 2);   // 14 on the slam, 16 on the fastest tilt frames: no stepped ghosts
+  const subs = subsF([[0, 0, 4], [1, 4, 32], [5, 9, 4], [10, 12, 8], [13, 18, 16], [19, 25, 8], [26, 47, 4]], 2);   // v3 FIX: 32 on the strike (f1-f4, was 14/8: the fist read as stepped copies), 16 on the fastest tilt frames: no stepped ghosts
   if (params.report) {
     const rows = [];
     const ray = new THREE.Raycaster(); ray.camera = camera;

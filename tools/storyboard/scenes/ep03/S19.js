@@ -101,6 +101,12 @@ export const PUSH = 0.34;
 // S19b (story v3: 5.13 s on the close, three lines): a very slow push-in of PUSH_CLOSE units along the close lens's
 // axis, eased over the segment, anchored so the camera is exactly the still's at S19-close.png's frame (local f6).
 export const PUSH_CLOSE = 0.46;
+// v3 FIX (VIDEO_RULES C1/C2: a shot over 4 s gets a visible change about 60% of the way through; tension push-ins 6-15%):
+// on top of the slow push, a second push of PUSH_IF.units along the same axis, smoothstep from local f PUSH_IF.f0 (just
+// before 'If', f84, 55% of the shot) to PUSH_IF.f1, so the lens closes in on the fingers and his head shadow under the
+// locked line 'If he turns, his shadow hits its hand.' (3.5% -> about 11% in all). 0 before f80: S19-close.png (f6) is
+// unchanged.
+export const PUSH_IF = { units: 0.85, f0: 80, f1: 150 };
 const CLOSE_STILL_LF = 6;
 // FIX 5/6: the Brody-only cold fill (lib/ep03-anim-g6.js brodyOnlyFill): intensity, colour, cone
 export const FILL = { intensity: 10, color: 0x6c80b8, angle: 0.3, penumbra: 0.7 };
@@ -203,7 +209,8 @@ export default async function ({ W, H, params, renderer }) {
     if (!seg.anim) return 0;
     const ease = (x) => EASE.inOut(remap(x, 0, (seg.frames - 1) / FPS));
     if (seg.seg === 'a') return PUSH * (EASE.inOut(remap(t, 0, seg.frames / FPS)) - EASE.inOut(remap(1.0, 0, seg.frames / FPS)));
-    if (seg.seg === 'b') return PUSH_CLOSE * (ease(t) - ease(CLOSE_STILL_LF / FPS));
+    if (seg.seg === 'b') return PUSH_CLOSE * (ease(t) - ease(CLOSE_STILL_LF / FPS))
+      + P(params, 'pushIf', PUSH_IF.units) * EASE.smooth(remap(t * FPS, PUSH_IF.f0, PUSH_IF.f1));   // v3 FIX: PUSH_IF
     return 0;
   };
   const setState = (t) => {
