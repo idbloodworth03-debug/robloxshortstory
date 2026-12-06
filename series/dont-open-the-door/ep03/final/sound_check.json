@@ -331,8 +331,8 @@
    "kind": "onset",
    "detected": 20.428291666666667,
    "err_ms": -5.0,
-   "own_onset_ms": 1.81,
-   "rise_db": 13.6,
+   "own_onset_ms": 0.17,
+   "rise_db": 13.7,
    "ok": true
   },
   {
@@ -378,10 +378,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 25.638,
-   "err_ms": -1.0,
+   "detected": 25.636,
+   "err_ms": -3.0,
    "own_onset_ms": 1.1,
-   "rise_db": 11.1,
+   "rise_db": 11.0,
    "ok": true
   },
   {
@@ -534,8 +534,8 @@
    "kind": "onset",
    "detected": 36.297979166666664,
    "err_ms": -2.0,
-   "own_onset_ms": 0.21,
-   "rise_db": 9.9,
+   "own_onset_ms": 0.25,
+   "rise_db": 9.2,
    "ok": true
   },
   {
@@ -1181,7 +1181,7 @@
    "detected": 81.7586875,
    "err_ms": -8.0,
    "own_onset_ms": 0.31,
-   "rise_db": 59.2,
+   "rise_db": 60.7,
    "ok": true
   },
   {
@@ -1366,7 +1366,7 @@
    "onset_ok": true,
    "stop": 63.4646875,
    "stop_err_ms": -2.0,
-   "stop_drop_db": 114.9,
+   "stop_drop_db": 112.5,
    "stop_ok": true,
    "ok": true
   },
@@ -1380,7 +1380,35 @@
    "onset_ok": true,
    "stop": 63.4646875,
    "stop_err_ms": -2.0,
-   "stop_drop_db": 114.9,
+   "stop_drop_db": 112.5,
+   "stop_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "pulse knock (phone band)",
+   "stem": "music",
+   "t": 53.75,
+   "end": 63.4667,
+   "anchor": "the B15 pulse's beats from the 5:58 clock (53.75 s) -> event black (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 63.4646875,
+   "stop_err_ms": -2.0,
+   "stop_drop_db": 112.5,
+   "stop_ok": true,
+   "ok": true
+  },
+  {
+   "cue": "panic riser",
+   "stem": "music",
+   "t": 61.4667,
+   "end": 63.4667,
+   "anchor": "event black - 2.0 s -> event black (stops dead, 8 ms)",
+   "onset": "fades in",
+   "onset_ok": true,
+   "stop": 63.4646875,
+   "stop_err_ms": -2.0,
+   "stop_drop_db": 112.5,
    "stop_ok": true,
    "ok": true
   }
@@ -1461,13 +1489,13 @@
  "loudness": {
   "mix.wav": {
    "I_LUFS": -14.0,
-   "LRA_LU": 2.4,
+   "LRA_LU": 3.0,
    "TP_dBTP": -1.8,
    "loudnorm": {
-    "input_i": -14.07,
+    "input_i": -14.06,
     "input_tp": -1.8,
-    "input_lra": 2.3,
-    "input_thresh": -24.85
+    "input_lra": 2.7,
+    "input_thresh": -24.84
    }
   }
  },
@@ -1586,7 +1614,7 @@
    "sii_ok": true,
    "heard_voice": "ONE SUNRISES AT SIX SUN",
    "match_voice": 0.5,
-   "heard_mix": "THREE SUNRISES AT SIX SUN",
+   "heard_mix": "SEVEN SUNRISES AT SIX SUN",
    "match_mix": 0.5,
    "dry_match": 1.0,
    "masked": false
@@ -1603,7 +1631,7 @@
    "sii_ok": true,
    "heard_voice": "WELL THE BLINDS ARE SHUT AND",
    "match_voice": 1.0,
-   "heard_mix": "WELL THE BLINDS ARE SHUT SAID",
+   "heard_mix": "WELL THE BLINDS ARE SHUT AND",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1637,7 +1665,7 @@
    "sii_ok": true,
    "heard_voice": "AND BROTHER",
    "match_voice": 0.0,
-   "heard_mix": "BROTHER BROAD",
+   "heard_mix": "BROTHER BROTHER",
    "match_mix": 0.0,
    "dry_match": 0.0,
    "masked": false
@@ -1875,7 +1903,7 @@
    "sii_ok": true,
    "heard_voice": "THEN WE SLEEP STRAIGHT TO SUNSET AND",
    "match_voice": 1.0,
-   "heard_mix": "WELL WE SLEEP STRAIGHT TO SUNSET AND",
+   "heard_mix": "BUT WE SLEEP STRAIGHT TO SUNSET AND",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1909,7 +1937,7 @@
    "sii_ok": true,
    "heard_voice": "WELL THE SUN'S GOING DOWN",
    "match_voice": 1.0,
-   "heard_mix": "YES THE SUN'S GOING DOWN",
+   "heard_mix": "WELL THE SUN'S GOING DOWN",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1934,12 +1962,12 @@
   {
    "beat": "B15",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 34.9,
-   "speech_band_db_worst100ms": 23.0,
-   "music_under_voice_db": 15.5,
-   "sii_mix": 1.0,
+   "speech_band_db_median": 24.3,
+   "speech_band_db_worst100ms": 16.1,
+   "music_under_voice_db": 17.9,
+   "sii_mix": 0.993,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.0,
+   "sii_loss": 0.007,
    "sii_ok": true,
    "heard_voice": "STILL NO POWER BUT",
    "match_voice": 1.0,
@@ -1951,12 +1979,12 @@
   {
    "beat": "B15",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 33.1,
-   "speech_band_db_worst100ms": 16.1,
-   "music_under_voice_db": 15.5,
-   "sii_mix": 0.999,
+   "speech_band_db_median": 29.6,
+   "speech_band_db_worst100ms": 2.8,
+   "music_under_voice_db": 17.4,
+   "sii_mix": 0.994,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.001,
+   "sii_loss": 0.006,
    "sii_ok": true,
    "heard_voice": "YES THE FLASHLIGHT HAS NO BATTERIES",
    "match_voice": 1.0,
@@ -1968,16 +1996,16 @@
   {
    "beat": "B15",
    "speaker": "BRODY",
-   "speech_band_db_median": 31.4,
-   "speech_band_db_worst100ms": 15.7,
-   "music_under_voice_db": 15.5,
-   "sii_mix": 0.992,
+   "speech_band_db_median": 27.3,
+   "speech_band_db_worst100ms": 6.5,
+   "music_under_voice_db": 15.7,
+   "sii_mix": 0.983,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.008,
+   "sii_loss": 0.017,
    "sii_ok": true,
    "heard_voice": "I GOT IT AND",
    "match_voice": 1.0,
-   "heard_mix": "I ASKED I GOT IT ISN'T",
+   "heard_mix": "I HOPED I GOT IT I",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1985,12 +2013,12 @@
   {
    "beat": "B15",
    "speaker": "BRODY",
-   "speech_band_db_median": 37.7,
-   "speech_band_db_worst100ms": 27.9,
+   "speech_band_db_median": 27.4,
+   "speech_band_db_worst100ms": 18.2,
    "music_under_voice_db": 15.5,
-   "sii_mix": 1.0,
+   "sii_mix": 0.996,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.0,
+   "sii_loss": 0.004,
    "sii_ok": true,
    "heard_voice": "I CATCH SAID",
    "match_voice": 1.0,
@@ -2002,16 +2030,16 @@
   {
    "beat": "B15",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 36.1,
-   "speech_band_db_worst100ms": 21.3,
-   "music_under_voice_db": 15.5,
-   "sii_mix": 1.0,
+   "speech_band_db_median": 26.6,
+   "speech_band_db_worst100ms": 3.1,
+   "music_under_voice_db": 16.0,
+   "sii_mix": 0.989,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.0,
+   "sii_loss": 0.011,
    "sii_ok": true,
    "heard_voice": "IT IS TOO LATE",
    "match_voice": 1.0,
-   "heard_mix": "TOO TOO LATE TOO LATE",
+   "heard_mix": "TOO TOO LATE",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2215,7 +2243,7 @@
    "sii_ok": true,
    "heard_voice": "THEN BEFORE BRODIE TURNS TO HIS DOOR HE SAYS",
    "match_voice": 1.0,
-   "heard_mix": "THEN BEFORE BRODIE TURNS TO HIS DOOR OPEN",
+   "heard_mix": "THEN BEFORE BRODIE TURNS TO HIS DOOR HE IS",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2225,7 +2253,7 @@
  "all_cues_ok": true,
  "audibility": {
   "min_db": 6.0,
-  "measured": 45,
+  "measured": 47,
   "weak": [],
   "weakest": [
    {
@@ -2238,9 +2266,16 @@
    {
     "cue": "stamp",
     "t": 36.3,
-    "audible_db": 14.5,
+    "audible_db": 13.7,
     "band_hz": 100,
     "at_s": 0.0
+   },
+   {
+    "cue": "shake-empty",
+    "t": 55.6667,
+    "audible_db": 20.5,
+    "band_hz": 800,
+    "at_s": 0.32
    },
    {
     "cue": "low pulse (returns)",
@@ -2269,13 +2304,6 @@
     "audible_db": 22.8,
     "band_hz": 1000,
     "at_s": 0.0
-   },
-   {
-    "cue": "shake-empty",
-    "t": 55.6667,
-    "audible_db": 24.5,
-    "band_hz": 800,
-    "at_s": 0.32
    },
    {
     "cue": "low pulse",
@@ -2473,7 +2501,7 @@
   {
    "stem": "music",
    "t": 20.0333,
-   "edge": "night drone",
+   "edge": "low pulse",
    "hf_db": -87.2,
    "hf_before_db": -74.8,
    "jump_db": -12.4,
@@ -2482,7 +2510,7 @@
   {
    "stem": "music",
    "t": 20.0333,
-   "edge": "low pulse",
+   "edge": "night drone",
    "hf_db": -87.2,
    "hf_before_db": -74.8,
    "jump_db": -12.4,
@@ -2501,9 +2529,9 @@
    "stem": "fx",
    "t": 20.7333,
    "edge": "night room tone",
-   "hf_db": -72.6,
-   "hf_before_db": -71.1,
-   "jump_db": -1.5,
+   "hf_db": -72.1,
+   "hf_before_db": -71.3,
+   "jump_db": -0.9,
    "click": false
   },
   {
@@ -2547,7 +2575,7 @@
    "t": 25.999,
    "edge": "bwomp",
    "hf_db": -68.1,
-   "hf_before_db": -65.7,
+   "hf_before_db": -65.8,
    "jump_db": -2.3,
    "click": false
   },
@@ -2941,19 +2969,37 @@
   {
    "stem": "music",
    "t": 63.4667,
-   "edge": "low pulse (returns)",
-   "hf_db": -85.6,
-   "hf_before_db": -71.1,
-   "jump_db": -14.5,
+   "edge": "panic riser",
+   "hf_db": -54.4,
+   "hf_before_db": -35.8,
+   "jump_db": -18.6,
    "click": false
   },
   {
    "stem": "music",
    "t": 63.4667,
    "edge": "cold tone",
-   "hf_db": -85.6,
-   "hf_before_db": -71.1,
-   "jump_db": -14.5,
+   "hf_db": -54.4,
+   "hf_before_db": -35.8,
+   "jump_db": -18.6,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 63.4667,
+   "edge": "low pulse (returns)",
+   "hf_db": -54.4,
+   "hf_before_db": -35.8,
+   "jump_db": -18.6,
+   "click": false
+  },
+  {
+   "stem": "music",
+   "t": 63.4667,
+   "edge": "pulse knock (phone band)",
+   "hf_db": -54.4,
+   "hf_before_db": -35.8,
+   "jump_db": -18.6,
    "click": false
   },
   {
@@ -3086,8 +3132,8 @@
    "stem": "fx",
    "t": 82.2667,
    "edge": "freeze",
-   "hf_db": -119.2,
-   "hf_before_db": -89.9,
+   "hf_db": -117.7,
+   "hf_before_db": -88.4,
    "jump_db": -29.3,
    "click": false
   },
@@ -3141,63 +3187,63 @@
   "scare": "scare-peak",
   "t": 68.2667,
   "full": {
-   "scare_M_max": -6.8,
+   "scare_M_max": -6.7,
    "loudest_voice_line": "B09 NARRATOR",
    "its_M_max": -10.7,
-   "margin_db": 3.9,
+   "margin_db": 4.0,
    "per_line": {
-    "B01 BRODY": -12.5,
-    "B02 NARRATOR": -11.5,
-    "B03 BRODY": -12.3,
-    "B04 NARRATOR": -11.3,
-    "B05 NARRATOR": -11.5,
-    "B07 NARRATOR": -11.6,
-    "B08 BRODY": -12.0,
+    "B01 BRODY": -12.4,
+    "B02 NARRATOR": -11.4,
+    "B03 BRODY": -12.2,
+    "B04 NARRATOR": -11.2,
+    "B05 NARRATOR": -11.4,
+    "B07 NARRATOR": -11.4,
+    "B08 BRODY": -11.9,
     "B09 NARRATOR": -10.7,
-    "B10 BRODY": -12.6,
-    "B11 NARRATOR": -11.0,
-    "B12 NARRATOR": -11.0,
-    "B13 NARRATOR": -12.2,
-    "B13 BRODY": -11.8,
-    "B14 NARRATOR": -11.7,
-    "B14 BRODY": -11.4,
-    "B15 NARRATOR": -11.3,
-    "B15 BRODY": -12.5,
-    "B16 NARRATOR": -10.8,
-    "B17 NARRATOR": -11.3,
-    "B18 MILO": -11.9,
-    "B18 BRODY": -12.2,
-    "B19 NARRATOR": -11.5
+    "B10 BRODY": -12.5,
+    "B11 NARRATOR": -10.9,
+    "B12 NARRATOR": -10.9,
+    "B13 NARRATOR": -12.1,
+    "B13 BRODY": -11.7,
+    "B14 NARRATOR": -11.6,
+    "B14 BRODY": -11.3,
+    "B15 NARRATOR": -11.2,
+    "B15 BRODY": -12.4,
+    "B16 NARRATOR": -10.7,
+    "B17 NARRATOR": -11.1,
+    "B18 MILO": -11.8,
+    "B18 BRODY": -12.0,
+    "B19 NARRATOR": -11.3
    }
   },
   "hp250": {
    "scare_M_max": -8.6,
    "loudest_voice_line": "B09 NARRATOR",
-   "its_M_max": -11.5,
-   "margin_db": 2.9,
+   "its_M_max": -11.4,
+   "margin_db": 2.8,
    "per_line": {
     "B01 BRODY": -13.9,
-    "B02 NARRATOR": -13.1,
-    "B03 BRODY": -13.4,
-    "B04 NARRATOR": -12.1,
-    "B05 NARRATOR": -12.6,
-    "B07 NARRATOR": -13.4,
-    "B08 BRODY": -13.3,
-    "B09 NARRATOR": -11.5,
-    "B10 BRODY": -13.7,
-    "B11 NARRATOR": -11.9,
+    "B02 NARRATOR": -12.9,
+    "B03 BRODY": -13.3,
+    "B04 NARRATOR": -12.0,
+    "B05 NARRATOR": -12.5,
+    "B07 NARRATOR": -13.3,
+    "B08 BRODY": -13.2,
+    "B09 NARRATOR": -11.4,
+    "B10 BRODY": -13.6,
+    "B11 NARRATOR": -11.7,
     "B12 NARRATOR": -12.0,
     "B13 NARRATOR": -13.6,
-    "B13 BRODY": -13.1,
-    "B14 NARRATOR": -12.6,
-    "B14 BRODY": -12.4,
-    "B15 NARRATOR": -12.6,
-    "B15 BRODY": -13.4,
-    "B16 NARRATOR": -12.3,
-    "B17 NARRATOR": -12.0,
-    "B18 MILO": -13.2,
-    "B18 BRODY": -13.5,
-    "B19 NARRATOR": -12.0
+    "B13 BRODY": -13.0,
+    "B14 NARRATOR": -12.4,
+    "B14 BRODY": -12.3,
+    "B15 NARRATOR": -12.5,
+    "B15 BRODY": -13.3,
+    "B16 NARRATOR": -12.1,
+    "B17 NARRATOR": -11.9,
+    "B18 MILO": -13.0,
+    "B18 BRODY": -13.4,
+    "B19 NARRATOR": -11.9
    }
   },
   "loudest_ok": true,
@@ -3214,10 +3260,10 @@
      82.267
     ],
     "scare_tp_dbtp": -1.8,
-    "stinger_tp_dbtp": -5.6,
-    "tp_margin_db": 3.8,
-    "scare_M_max": -6.8,
-    "stinger_M_max": -17.4,
+    "stinger_tp_dbtp": -3.9,
+    "tp_margin_db": 2.1,
+    "scare_M_max": -6.7,
+    "stinger_M_max": -15.7,
     "ok": true
    },
    "ok": true
@@ -3232,7 +3278,7 @@
   {
    "name": "cues without an event: onsets within +-1 frame, scripted stops dropping >= 6 dB within +-1 frame",
    "pass": true,
-   "measured": "15 cues; failed: none"
+   "measured": "17 cues; failed: none"
   },
   {
    "name": "silence window 'B16: every sound cuts dead at the end of 'doors' (8 ms): total digital silence to the scare peak (the script: >= 1.0 s)': fx and music exactly 0; the mix < -90 dBFS for >= 1 s before its end",
@@ -3257,7 +3303,7 @@
   {
    "name": "loudness -14.0 LUFS +-0.05 (mix.wav)",
    "pass": true,
-   "measured": "-14.0 LUFS (loudnorm -14.07), LRA 2.4 LU"
+   "measured": "-14.0 LUFS (loudnorm -14.06), LRA 3.0 LU"
   },
   {
    "name": "true peak <= -1.5 dBTP (mix.wav)",
@@ -3272,17 +3318,17 @@
   {
    "name": "music 15-20 dB under the voice on every line (faint beds ['B11'] excepted)",
    "pass": true,
-   "measured": "32 lines with music: [('B01', 19.5), ('B02', 19.5), ('B02', 19.5), ('B03', 19.5), ('B03', 19.5), ('B04', 19.5), ('B05', 18.9), ('B05', 19.6), ('B07', 19.5), ('B08', 19.5), ('B08', 19.5), ('B09', 19.5), ('B10', 19.7), ('B10', 19.5), ('B11', 35.4), ('B11', 38.1), ('B12', 19.5), ('B12', 19.5), ('B13', 19.5), ('B13', 19.5), ('B13', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B15', 15.5), ('B15', 15.5), ('B15', 15.5), ('B15', 15.5), ('B15', 15.5)]; out of the band: none"
+   "measured": "32 lines with music: [('B01', 19.5), ('B02', 19.5), ('B02', 19.5), ('B03', 19.5), ('B03', 19.5), ('B04', 19.5), ('B05', 18.9), ('B05', 19.6), ('B07', 19.5), ('B08', 19.5), ('B08', 19.5), ('B09', 19.5), ('B10', 19.7), ('B10', 19.5), ('B11', 35.4), ('B11', 38.1), ('B12', 19.5), ('B12', 19.5), ('B13', 19.5), ('B13', 19.5), ('B13', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B14', 19.5), ('B15', 17.9), ('B15', 17.4), ('B15', 15.7), ('B15', 15.5), ('B15', 16.0)]; out of the band: none"
   },
   {
    "name": "audibility: every cue >= +6 dB over the rest of the mix in some third-octave band",
    "pass": true,
-   "measured": "45 cues measured, weakest [('step-up', 10.8), ('stamp', 14.5), ('low pulse (returns)', 21.9)]; weak: none"
+   "measured": "47 cues measured, weakest [('step-up', 10.8), ('stamp', 13.7), ('shake-empty', 20.5)]; weak: none"
   },
   {
    "name": "no clicks at any cue end, hard cut or the file ends (level above 5 kHz never jumps > 12 dB as a sound stops)",
    "pass": true,
-   "measured": "94 edges checked, largest jump +1.5 dB; clicks: none"
+   "measured": "96 edges checked, largest jump +1.5 dB; clicks: none"
   },
   {
    "name": "no stem clipping (every stem < 0 dBFS)",
@@ -3292,12 +3338,12 @@
   {
    "name": "the biggest scare (scare-peak) is the loudest moment on full range AND on a phone (250 Hz high-pass), every voice line included (max momentary loudness, mix.wav)",
    "pass": true,
-   "measured": "full: -6.8 LUFS M against -10.7 (B09 NARRATOR), margin +3.90 dB; hp250: -8.6 LUFS M against -11.5 (B09 NARRATOR), margin +2.90 dB"
+   "measured": "full: -6.7 LUFS M against -10.7 (B09 NARRATOR), margin +4.00 dB; hp250: -8.6 LUFS M against -11.4 (B09 NARRATOR), margin +2.80 dB"
   },
   {
    "name": "the stinger (freeze) stays under the biggest scare: true peak >= 1 dB under it, loudness under it",
    "pass": true,
-   "measured": "mix.wav: true peak -5.6 against -1.8 dBTP (margin +3.80 dB), M -17.4 against -6.8 LUFS"
+   "measured": "mix.wav: true peak -3.9 against -1.8 dBTP (margin +2.10 dB), M -15.7 against -6.7 LUFS"
   }
  ],
  "all_checks_pass": true

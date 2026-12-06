@@ -58,6 +58,7 @@ EXCEPTIONS = {
 CHROME = ('clock', 'label', 'tally')  # the persistent HUD (F6: the corner clock, the top label, the corner tally): kept
 #   clear of every face; where its hands are the subject (S05's creep, S15, the S19b close) they come in from the top of
 #   frame under the HUD row, which stays put (Part 2 style): listed, not failed
+STAMP_MARGIN = 10  # px: F6, the stamp's ink box stays this far from Brody's head and face (and its peephole) on every frame
 results = []
 
 
@@ -436,6 +437,20 @@ class Checker:
                     tag_off_bad.append(f)
         report("'(OUT LOUD)' tag above Milo's B18 captions on every one of their frames, off for Brody's", not (tag_bad or tag_off_bad),
                'all' if not (tag_bad or tag_off_bad) else f'missing {fmt_runs(tag_bad)}; on Brody {fmt_runs(tag_off_bad)}')
+        # ...and it holds still across one line's chunks in one shot: one pop, then one box (no re-pop, no jump between words)
+        groups = defaultdict(list)
+        for c in self.spoken:
+            if c['beat'] == 'B18' and c['speaker'] == 'MILO':
+                groups[(c['line'], c['segment'])].append(c)
+        steady, msgs = True, []
+        for (ln, sg), cs in sorted(groups.items()):
+            fa, fb = min(c['first_frame'] for c in cs), max(c['last_frame'] for c in cs)
+            tb = {tuple(b) for f in range(fa + 3, fb + 1) for _, el, _, _, b, _ in self.boxes.get(f, []) if el == 'out-loud tag'}
+            steady &= len(tb) == 1
+            msgs.append(f"line {ln} in {sg} (f{fa}-f{fb}, {len(cs)} chunk{'s' if len(cs) > 1 else ''}): "
+                        + (f'one box {[round(v) for v in next(iter(tb))]}' if len(tb) == 1 else f'{len(tb)} boxes'))
+        report("'(OUT LOUD)' tag holds still across a line's chunks in one shot (one pop, one box from its 4th frame)", steady,
+               '; '.join(msgs))
         # sound captions (F5): B06's plan ('Sound caption RRRIP.') and B15's tail ('sound caption CREEEAK. ... on the black')
         want = []
         for bid in ('B06', 'B15'):
@@ -636,6 +651,44 @@ class Checker:
         sb = [b for _, el, _, _, b, chk in self.boxes.get(f_rest, []) if el == 'stamp'][0]
         msgs.append(f'stamp at rest f{f_rest}: box {[round(v) for v in sb]}, centre ({(sb[0] + sb[2]) / 2:.0f}, {(sb[1] + sb[3]) / 2:.0f})')
         report('tracked overlays sit on their objects (within a few px)', ok, '; '.join(msgs))
+        self.check_stamp_clear(tr)
+
+    def check_stamp_clear(self, tr, margin=STAMP_MARGIN):
+        """F6: a stamp is never over a head or a face. EVERY stamp frame (the 170% slam, the rest and the flight into the
+        tally; the keep-clear test above only sees it at rest) against S13's tracked boxes, mapped through the frame's
+        view (the stamp shake): Brody's head and face boxes >= `margin` px clear; its peephole (its face) and its head
+        block reported too (and the peephole held to the same margin)."""
+        ed = self.ed
+        s13 = ed.SEG['S13']
+        T = tr['segments']['S13']
+
+        def gap(a, b):  # > 0: clear by that many px (the larger axis gap); < 0: overlapping
+            return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
+
+        rows, worst = [], {}
+        for f in range(ed.f_stamp, ed.f_land):
+            st = [b for _, el, _, _, b, _ in self.boxes.get(f, []) if el == 'stamp']
+            if not st:
+                rows.append((f, None))
+                continue
+            win = ed.view(f, ed.seg_of(f))
+            lf = f - s13['f0']
+            g = {}
+            for k in ('brodyHeadBox', 'brodyFaceBox', 'guestPeepBox', 'guestHeadBox'):
+                b = T[k][lf] if 0 <= lf < len(T[k]) else None
+                if b:
+                    g[k] = gap(st[0], ed.map_box(win, b))
+                    worst[k] = min(worst.get(k, (1e9, f)), (g[k], f))
+            rows.append((f, g))
+        missing = [f for f, g in rows if g is None]
+        need = ('brodyHeadBox', 'brodyFaceBox', 'guestPeepBox')
+        ok = (not missing and len(rows) == ed.f_land - ed.f_stamp
+              and all(worst.get(k, (-1, 0))[0] >= margin for k in need))
+        report(f"F6 stamp never over a head or a face: every stamp frame f{ed.f_stamp}-f{ed.f_land - 1} (slam, rest, flight) "
+               f">= {margin} px clear of Brody's head and face (S13 tracks, through the shake) and of its peephole", ok,
+               f"{len(rows) - len(missing)} frames; closest: " + ', '.join(f'{k} {v:.1f} px (f{f})' for k, (v, f) in worst.items())
+               + (f'; frames without a stamp box: {missing}' if missing else '')
+               + f"; its head block is listed for the record (the tally itself sits 1 px from it); rest centre {E.STAMP_REST}")
 
     # ------------------------------------------------------------------ 6. pixels
     def needed_frames(self):

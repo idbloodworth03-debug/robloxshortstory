@@ -7,13 +7,13 @@
  },
  "mix": "final/mix.wav",
  "master": {
-  "gain_db": 2.9,
-  "limiter_max_gr_db": 2.7,
+  "gain_db": 3.1,
+  "limiter_max_gr_db": 2.9,
   "ceiling_dbtp": -1.8,
   "rest_ceiling_dbtp": -2.0,
   "ceiling_curve": "-2.0 dBTP everywhere; -1.8 dBTP from 67.5170 s (inside the B16 silence) to 68.7067 s (the CLACK + 0.44 s), ramps 0.1 s up / 0.06 s down",
   "I": -14.0,
-  "LRA": 2.4,
+  "LRA": 3.0,
   "TP": -1.8,
   "how": "mix = true-peak limiter(10^(gain_db/20) * (voice + fx + music)), ceiling in dBTP"
  },
@@ -475,14 +475,14 @@
    "event": "reveal",
    "anchor": "event reveal",
    "peak_dbfs": -7.0,
-   "attack_ms": 3.5,
-   "onset_ms": 1.81,
+   "attack_ms": 0.3,
+   "onset_ms": 0.17,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "a deep sub hit on the cut to the monster in the dawn light (a sub falling 58 -> 29 Hz ringing ~1.2 s, a soft low drum, a clean 182-276 Hz body for phone speakers); kept below the B17 CLACK (big_hits, sound_listen); then the morning room tone",
-   "audible_db": 51.5,
-   "audible_band_hz": 63,
-   "audible_at_s": 0.0
+   "note": "a deep sub hit on the cut to the monster in the dawn light (a sub falling 58 -> 29 Hz ringing ~1.2 s, a soft low drum, a 300-750 Hz body saturated with the drum into a punch and a short 0.8-5 kHz contact, so it lands as a hit on a phone speaker too); kept below the B17 CLACK (big_hits, sound_listen); then the morning room tone",
+   "audible_db": 65.4,
+   "audible_band_hz": 800,
+   "audible_at_s": 0.115
   },
   {
    "id": "low tone",
@@ -547,13 +547,13 @@
    "end": 25.999,
    "event": "bwomp",
    "anchor": "event bwomp",
-   "peak_dbfs": -18.0,
+   "peak_dbfs": -13.0,
    "attack_ms": 5.6,
    "onset_ms": 1.1,
    "hard_end": false,
    "duck_db": 0.0,
-   "note": "a small comic 'bwomp' just after 'small' (Part 1's bwomp file); the low tone dips under it",
-   "audible_db": 58.8,
+   "note": "a small comic 'bwomp' just after 'small' (Part 1's bwomp file) at -13 dBFS (-18 barely registered on a phone); the low tone dips under it",
+   "audible_db": 63.8,
    "audible_band_hz": 500,
    "audible_at_s": 0.095
   },
@@ -768,12 +768,12 @@
    "event": "stamp",
    "anchor": "event stamp",
    "peak_dbfs": -13.0,
-   "attack_ms": 0.4,
-   "onset_ms": 0.21,
+   "attack_ms": 0.5,
+   "onset_ms": 0.25,
    "hard_end": false,
    "duck_db": 6,
-   "note": "the 'RULE 3: BROKEN' stamp's dry thud on 'back' (Part 1's stamp desk and paper, no sub: a hit on a spoken word), 2 dB under Part 2's -11 so its sum with 'back' leans less on the master limiter; its tail ducks 6 dB",
-   "audible_db": 14.5,
+   "note": "the 'RULE 3: BROKEN' stamp's dry thud on 'back' (Part 1's stamp desk and paper, no sub: a hit on a spoken word), 2 dB under Part 2's -11 so its sum with 'back' leans less on the master limiter, with a short 3-6 kHz rubber-on-paper contact (~-24 dBFS, above the narrator's formants) so the slam reads on a phone; its tail ducks 6 dB",
+   "audible_db": 13.7,
    "audible_band_hz": 100,
    "audible_at_s": 0.0
   },
@@ -933,12 +933,12 @@
    "end": 63.4667,
    "event": null,
    "anchor": "event jolt + 0.3 s (1 s crossfade in from the soured day tone) -> event black (stops dead, 8 ms)",
-   "peak_dbfs": -12.3,
-   "attack_ms": 7369.2,
-   "onset_ms": 484.25,
+   "peak_dbfs": -20.3,
+   "attack_ms": 575.5,
+   "onset_ms": 309.17,
    "hard_end": true,
    "duck_db": 10,
-   "note": "the room goes cold (no comedy): a low cold bed (A1, its octave, a minor third and a flat sixth, dark saws under a closing low-pass, a faint cold air near 5 kHz) under 'Bro. The sun's going down.' and 'When the light goes, it moves.' (-31 dBFS RMS), up through B15 (-24 -> -22 by the black), ducked under every line; cut dead on the black (8 ms: music hard cut 2)",
+   "note": "the room goes cold (no comedy): a low cold bed (A1, its octave, a minor third and a flat sixth, dark saws under a closing low-pass, a faint cold air near 5 kHz) under 'Bro. The sun's going down.' and 'When the light goes, it moves.' (-31 dBFS RMS), up through B15 (-30 -> -30 by the black), ducked under every line; cut dead on the black (8 ms: music hard cut 2)",
    "audible_db": 65.1,
    "audible_band_hz": 160,
    "audible_at_s": 0.85
@@ -992,12 +992,12 @@
    "end": 63.4667,
    "event": null,
    "anchor": "event cut-when (S05 at sunset: fades in over its first beats) -> event black (stops dead, 8 ms)",
-   "peak_dbfs": -9.2,
-   "attack_ms": 2282.2,
-   "onset_ms": 2262.94,
+   "peak_dbfs": -19.7,
+   "attack_ms": 1556.2,
+   "onset_ms": 801.65,
    "hard_end": true,
    "duck_db": 10,
-   "note": "the pulse comes back: it starts under S05 ('a low pulse starts under S05': one beat every 0.75 s, fading in over 1.6 s to -31 dBFS RMS), returns faster in B15 (0.5 -> 0.38 s, -22 -> -19.0), ducked under every line; cut dead on the black with the cold tone (8 ms)",
+   "note": "the pulse comes back: it starts under S05 ('a low pulse starts under S05': one beat every 0.75 s, fading in over 1.6 s to -31 dBFS RMS), returns faster in B15 (0.5 -> 0.38 s, -29.5 -> -29.5), ducked under every line; cut dead on the black with the cold tone (8 ms)",
    "audible_db": 21.9,
    "audible_band_hz": 400,
    "audible_at_s": 1.585
@@ -1015,9 +1015,26 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the slap of Milo's palm flat on the switch plate (S15 f2: skin on plastic, the plate, the wall)",
-   "audible_db": 39.4,
+   "audible_db": 39.5,
    "audible_band_hz": 4000,
    "audible_at_s": 0.0
+  },
+  {
+   "id": "pulse knock (phone band)",
+   "stem": "music",
+   "t": 53.75,
+   "end": 63.4667,
+   "event": null,
+   "anchor": "the B15 pulse's beats from the 5:58 clock (53.75 s) -> event black (stops dead, 8 ms)",
+   "peak_dbfs": -13.0,
+   "attack_ms": 15.6,
+   "onset_ms": 12.21,
+   "hard_end": true,
+   "duck_db": 10,
+   "note": "the B15 pulse's phone-band layer (E2: its sub beat is lost on a phone speaker): on every beat of the returning pulse in B15, 12 ms into it, a damped wooden knock (modes 520/700/910 Hz, 7 ms raised-cosine attack) with a small 2-4 kHz tick, -31 dBFS RMS; ducked 10 dB under the lines on a quicker voice key (attack/release/hold/look (0.01, 0.12, 0.06, 0.02) s, so it is back in the short gaps between B15's lines), then held under every line with the rest of the music; cut dead on the black with the pulse (8 ms). B04-B06's pulse has no knock (Part 1's as it was)",
+   "audible_db": 50.9,
+   "audible_band_hz": 500,
+   "audible_at_s": 0.115
   },
   {
    "id": "switch-click",
@@ -1032,7 +1049,7 @@
    "hard_end": false,
    "duck_db": 6,
    "note": "a dead switch click (Part 2's wall switch; S15 f18, 0.12 s before 'Still'): the toggle snapping up, and nothing: no hum comes back; its room tail ducks 6 dB under 'Still'",
-   "audible_db": 49.5,
+   "audible_db": 49.7,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
@@ -1063,7 +1080,7 @@
    "hard_end": false,
    "duck_db": 6,
    "note": "a dead flashlight click (Part 1's flashlight file: the same old flashlight; S16a f2, 0.25 s after 'power.', 0.28 s before 'The'); no beam",
-   "audible_db": 50.8,
+   "audible_db": 50.4,
    "audible_band_hz": 2000,
    "audible_at_s": 0.0
   },
@@ -1094,7 +1111,7 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the empty rattle, kept LOW under 'The flashlight has' (the plan puts the line over the shake): the battery door flopping open on the event (S16a L11) and the bare spring knocking in the empty barrel at each turn of the 5 Hz shake (L13.5-L28.5, dying with the shake's envelope); peak -25 dBFS, short plastic ticks between the syllables",
-   "audible_db": 24.5,
+   "audible_db": 20.5,
    "audible_band_hz": 800,
    "audible_at_s": 0.32
   },
@@ -1111,9 +1128,9 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the remote's back snapping off under Milo's fist (S17 L3): the thump into the table, the cover cracking off its catch, flipping; clear of the words ('batteries.' ended 0.26 s before)",
-   "audible_db": 60.7,
+   "audible_db": 48.5,
    "audible_band_hz": 1600,
-   "audible_at_s": 0.0
+   "audible_at_s": 0.155
   },
   {
    "id": "batteries-pop",
@@ -1128,7 +1145,7 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "batteries popping on the table: the springs flinging both cells out (S17 L6, b1's apex), b0 landing on the right-hand dead phone's corner (L12.7), hopping twice and lying still (L20)",
-   "audible_db": 46.9,
+   "audible_db": 49.4,
    "audible_band_hz": 4000,
    "audible_at_s": 0.0
   },
@@ -1145,9 +1162,9 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the battery rolling: b1 landing on the left-hand dead phone (L8.85-L9) and rolling along its glass, off its end (L18.1), dropping to the floor ON L24 and rolling on over the boards, slowing, under the couch's lip (L35, gone by L47)",
-   "audible_db": 49.2,
-   "audible_band_hz": 3150,
-   "audible_at_s": 0.5
+   "audible_db": 48.8,
+   "audible_band_hz": 2500,
+   "audible_at_s": 0.015
   },
   {
    "id": "dive",
@@ -1162,9 +1179,9 @@
    "hard_end": false,
    "duck_db": 10,
    "note": "Brody's slide-sandal slap on the take-off (S18 L1), the dive thump on the floor contact (L5.4, 0.147 s in, 70 ms before 'I'): chest and chin on the boards, a small sub; his legs slapping down, a short slide in under the couch; from 35 ms after the thump the tail ducks 10 dB under 'I got it!' (fast duck)",
-   "audible_db": 44.5,
-   "audible_band_hz": 1600,
-   "audible_at_s": 0.145
+   "audible_db": 62.2,
+   "audible_band_hz": 500,
+   "audible_at_s": 0.19
   },
   {
    "id": "B15 s3 BRODY",
@@ -1207,9 +1224,26 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the catch: the battery smacking into Milo's open palm (S16b L2), after 'Catch!'",
-   "audible_db": 38.5,
-   "audible_band_hz": 3150,
+   "audible_db": 39.9,
+   "audible_band_hz": 2500,
    "audible_at_s": 0.0
+  },
+  {
+   "id": "panic riser",
+   "stem": "music",
+   "t": 61.4667,
+   "end": 63.4667,
+   "event": null,
+   "anchor": "event black - 2.0 s -> event black (stops dead, 8 ms)",
+   "peak_dbfs": -27.6,
+   "attack_ms": 1722.2,
+   "onset_ms": 741.33,
+   "hard_end": true,
+   "duck_db": 10,
+   "note": "E1's panic riser into the black: a noise band climbing 600 Hz -> 7 kHz over 2.0 s with a sine gliding up under it, swelling (p^2) to -24 dBFS peak; ducked under 'Too late.'; cut dead on the black with the cold tone and the pulse (8 ms: music hard cut 2). Phone-band tension for the last of the scramble",
+   "audible_db": 37.2,
+   "audible_band_hz": 8000,
+   "audible_at_s": 1.95
   },
   {
    "id": "battery-home",
@@ -1224,9 +1258,9 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "the battery clicking home (S16b L24): the cell seating hard against the contact, the spring's ring, the hanging door rattling (it is not shut before the cut)",
-   "audible_db": 53.7,
-   "audible_band_hz": 1600,
-   "audible_at_s": 0.01
+   "audible_db": 52.0,
+   "audible_band_hz": 3150,
+   "audible_at_s": 0.005
   },
   {
    "id": "B15 s5 NARRATOR",
@@ -1440,13 +1474,13 @@
    "end": 82.2667,
    "event": "freeze",
    "anchor": "event freeze",
-   "peak_dbfs": -8.5,
+   "peak_dbfs": -7.0,
    "attack_ms": 3.1,
    "onset_ms": 0.31,
    "hard_end": false,
    "duck_db": 8,
    "note": "the freeze stinger (Part 2's file, the series' freeze sound): a 0.5 s dry hit with a short tail (crack, deep boom 72 -> 34 Hz, a clean 186-287 Hz body, a short high string stab) on the freeze frame; then the CTA over silence, no music",
-   "audible_db": 242.0,
+   "audible_db": 243.5,
    "audible_band_hz": 63,
    "audible_at_s": 0.01
   },
@@ -1489,10 +1523,10 @@
   "B11"
  ],
  "cue_count": {
-  "fx_and_music": 49,
+  "fx_and_music": 51,
   "on_timeline_events": 34,
   "fx": 42,
-  "music": 7,
+  "music": 9,
   "voice_clips": 44
  },
  "hard_cuts": [
@@ -1530,11 +1564,13 @@
    "stem": "music",
    "stops": [
     "cold tone",
-    "low pulse (returns)"
+    "low pulse (returns)",
+    "pulse knock (phone band)",
+    "panic riser"
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -27.9,
+   "rms_10ms_before_db": -29.3,
    "rms_10ms_after_db": -200.0
   },
   {
@@ -1612,11 +1648,13 @@
    "stem": "music",
    "stops": [
     "cold tone",
-    "low pulse (returns)"
+    "low pulse (returns)",
+    "pulse knock (phone band)",
+    "panic riser"
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -27.9,
+   "rms_10ms_before_db": -29.3,
    "rms_10ms_after_db": -200.0
   }
  ],
@@ -1727,7 +1765,7 @@
    "music_rms_db": -38.4,
    "duck_depth_db": 0.7,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 12.4
+   "fx_under_voice_db": 18.7
   },
   {
    "line": "B08 s1 BRODY",
@@ -1823,7 +1861,7 @@
    "music_rms_db": -38.3,
    "duck_depth_db": 0.9,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 14.7
+   "fx_under_voice_db": 15.0
   },
   {
    "line": "B12 s2 NARRATOR",
@@ -1951,10 +1989,10 @@
    "t0": 54.1,
    "t1": 55.1186,
    "voice_rms_db": -18.8,
-   "music_bed_rms_db": -20.5,
-   "music_rms_db": -34.3,
-   "duck_depth_db": 13.9,
-   "music_under_voice_db": 15.5,
+   "music_bed_rms_db": -26.8,
+   "music_rms_db": -36.8,
+   "duck_depth_db": 9.9,
+   "music_under_voice_db": 17.9,
    "fx_under_voice_db": 40.8
   },
   {
@@ -1963,10 +2001,10 @@
    "t0": 55.62,
    "t1": 57.3082,
    "voice_rms_db": -18.8,
-   "music_bed_rms_db": -19.4,
-   "music_rms_db": -34.3,
-   "duck_depth_db": 14.9,
-   "music_under_voice_db": 15.5,
+   "music_bed_rms_db": -26.2,
+   "music_rms_db": -36.2,
+   "duck_depth_db": 10.0,
+   "music_under_voice_db": 17.4,
    "fx_under_voice_db": 34.0
   },
   {
@@ -1975,10 +2013,10 @@
    "t0": 59.3,
    "t1": 59.9366,
    "voice_rms_db": -19.1,
-   "music_bed_rms_db": -17.8,
-   "music_rms_db": -34.6,
-   "duck_depth_db": 16.8,
-   "music_under_voice_db": 15.5,
+   "music_bed_rms_db": -24.8,
+   "music_rms_db": -34.7,
+   "duck_depth_db": 10.0,
+   "music_under_voice_db": 15.7,
    "fx_under_voice_db": 16.5
   },
   {
@@ -1987,9 +2025,9 @@
    "t0": 60.49,
    "t1": 60.9732,
    "voice_rms_db": -20.0,
-   "music_bed_rms_db": -14.8,
+   "music_bed_rms_db": -23.4,
    "music_rms_db": -35.5,
-   "duck_depth_db": 20.7,
+   "duck_depth_db": 12.0,
    "music_under_voice_db": 15.5,
    "fx_under_voice_db": 39.8
   },
@@ -1999,10 +2037,10 @@
    "t0": 62.55,
    "t1": 63.2318,
    "voice_rms_db": -18.9,
-   "music_bed_rms_db": -17.3,
-   "music_rms_db": -34.4,
-   "duck_depth_db": 17.1,
-   "music_under_voice_db": 15.5,
+   "music_bed_rms_db": -25.1,
+   "music_rms_db": -34.9,
+   "duck_depth_db": 9.8,
+   "music_under_voice_db": 16.0,
    "fx_under_voice_db": 41.0
   },
   {
@@ -2174,11 +2212,7 @@
   "49.20:+4.2(ducked cues)",
   "50.07:+3.3(ducked cues)",
   "51.48:+5.3(ducked cues)",
-  "54.10:-3.9",
-  "55.62:-4.9",
-  "59.30:-6.8",
-  "60.49:-10.8",
-  "62.55:-7.3"
+  "60.49:-2.1"
  ],
  "big_hits": {
   "rows": {
@@ -2218,9 +2252,9 @@
     "t": 20.4333,
     "peak_dbfs": -7.0,
     "true_peak_dbtp": -7.0,
-    "momentary_max_lufs": -15.4,
-    "hp250_peak_dbfs": -22.06,
-    "hp250_momentary_max_lufs": -34.1
+    "momentary_max_lufs": -18.3,
+    "hp250_peak_dbfs": -9.9,
+    "hp250_momentary_max_lufs": -21.3
    },
    "chair-scrape": {
     "t": 28.9333,
@@ -2249,10 +2283,10 @@
    "stamp": {
     "t": 36.3,
     "peak_dbfs": -13.0,
-    "true_peak_dbtp": -12.97,
-    "momentary_max_lufs": -32.2,
-    "hp250_peak_dbfs": -21.08,
-    "hp250_momentary_max_lufs": -41.0
+    "true_peak_dbtp": -12.89,
+    "momentary_max_lufs": -32.9,
+    "hp250_peak_dbfs": -20.03,
+    "hp250_momentary_max_lufs": -41.3
    },
    "switch-slap": {
     "t": 53.4667,
@@ -2336,11 +2370,11 @@
    },
    "freeze": {
     "t": 81.7667,
-    "peak_dbfs": -8.5,
-    "true_peak_dbtp": -8.5,
-    "momentary_max_lufs": -20.2,
-    "hp250_peak_dbfs": -15.77,
-    "hp250_momentary_max_lufs": -29.9
+    "peak_dbfs": -7.0,
+    "true_peak_dbtp": -7.0,
+    "momentary_max_lufs": -18.7,
+    "hp250_peak_dbfs": -14.27,
+    "hp250_momentary_max_lufs": -28.4
    }
   },
   "clack_tops_every_other_hit": {
@@ -2357,10 +2391,10 @@
     "margin_db": 4.94
    },
    "momentary_max_lufs": {
-    "hit": "reveal",
-    "value": -15.4,
+    "hit": "rip",
+    "value": -15.8,
     "clack": -7.6,
-    "margin_db": 7.8
+    "margin_db": 8.2
    },
    "hp250_peak_dbfs": {
     "hit": "remote-crack",

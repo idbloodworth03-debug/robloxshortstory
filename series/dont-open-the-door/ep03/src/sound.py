@@ -37,8 +37,10 @@ the ANIMATION PLAN of tools/storyboard/scenes/ep03/<shot>.js, added to the segme
     dips under B08's and B10's gags, thins almost to nothing in B11 (a faint bed: not ducked, not let up), is back for
     B12-B13; a 1 s crossfade into a thin warm day tone at B14's start, which sours on 'sunset' (jolt) and crossfades
     into a cold low tone ('the room goes cold') under 'Bro. The sun's going down.' and 'When the light goes, it moves.';
-    a low pulse starts under S05 (cut-when) and comes back faster in B15; the cold tone and the pulse cut dead on the
-    black (music hard cut 2). No music from the black on. Voice-keyed ducking (10 dB), then the music is held 15-20 dB
+    a low pulse starts under S05 (cut-when) and comes back faster in B15, with a phone-band knock on each of its B15
+    beats (its sub is lost on a phone speaker: E2) and E1's panic riser over the last 2 s; the cold tone, the pulse, the
+    knock and the riser cut dead on the black (music hard cut 2). B15's sub bed sits 8-9 dB under the first mix's (it
+    sat over the voice between the lines and pumped 14-21 dB under them). No music from the black on. Voice-keyed ducking (10 dB), then the music is held 15-20 dB
     under every line (sound_design.duck_music_to_target).
   * Hard cuts: every effect and music buffer ends through an 8 ms fade (Mixer below), and every scripted dead stop is
     an 8 ms fade (sound_design.HARD_CUT_FADE; the creator: 5-10 ms). They are listed in edit/sound_cues.json
@@ -88,7 +90,11 @@ BRODY_PAN = -0.2  # Brody's foley sits where his lines are (frame left: beats.js
 CLACK_PEAK = -2.0  # B17's scare peak (E2: the loudest sound, dry and close, a sub drop ringing about 1 s)
 CLACK_DUCK, CLACK_DUCK_AFTER = 10.0, 0.40  # its tail (the sub ring) ducks 10 dB under 'This time,' (0.52 s after it)
 REVEAL_PEAK = -7.0  # B07's deep sub hit: 'kept below the B17 peak' (checked: big_hits, sound_listen)
-FREEZE_PEAK = -8.5  # the stinger: under the scare by true peak and loudness (E1), checked by check_sound
+KNOCK_RMS, KNOCK_DUCK_ENV = -31.0, (0.01, 0.12, 0.06, 0.02)  # B15's phone-band knock: RMS (dBFS); its voice key
+RISER_DUR, RISER_PEAK = 2.0, -24.0  # B15's panic riser into the black (E1): length (s), peak (dBFS)
+BWOMP_PEAK = -13.0  # B08's laugh sting (the last gags' level; -18 barely registered on a phone)
+FREEZE_PEAK = -7.0  # the stinger, as Part 2 placed it (-8.5 left it the quietest thing in the last 5 s on a phone): under
+#   the scare by true peak and loudness (E1), checked by check_sound
 WAV_CEILING = -1.8  # dBTP, the WAV master's ceiling (Part 2's: ffmpeg's AAC at 320k overshoots the WAV by ~0.2 dB)
 REST_CEILING = -2.0  # dBTP, the ceiling everywhere but the CLACK: the CLACK is the one loudest peak (0.2 dB over all else;
 #   lower costs the voice lines: the master gain puts their own peaks near -2.0 dBTP, and the limiter must leave them be)
@@ -96,10 +102,13 @@ CLACK_CEIL_HOLD = 0.44  # s: the ceiling steps back down from here after the CLA
 TP_MAX_MP4 = -1.5  # dBTP the exported MP4 must meet (Part 2's brief); check_sound.py tests it (tp_max_mp4)
 B16_SILENCE_MIN = 1.0  # s: B16's total digital silence after 'doors', to the scare peak (the script: at least 1.0 s)
 DRONE = {'bed': -29.5, 'b06': -23.0, 'dip': -6.0, 'milo': -5.0}  # the night drone (RMS dBFS) / its dips (dB)
-PULSE = {'b04': -31.0, 'b06': -20.5, 'b14': -31.0, 'b15': -21.5, 'b15end': -19.0}  # the pulse runs (RMS dBFS)
+PULSE = {'b04': -31.0, 'b06': -20.5, 'b14': -31.0, 'b15': -29.5, 'b15end': -29.5}  # the pulse runs (RMS dBFS); B15's
+#   8-10.5 dB under the first mix's -21.5 -> -19.0 (its sub bed sat over the voice between lines and pumped 14-21 dB under
+#   them; now <= 12 dB): the build into the black is the tempo, the knock and the riser, not a louder sub
 TONE = {'bed': -32.0, 'dip': -8.0, 'thin': -19.0}  # the low tone (RMS) / its gag dips / B11's thinning (dB)
 DAY = -33.0  # the day tone (RMS)
-COLD = {'b14': -31.0, 'b15': -24.5, 'black': -21.5}  # the cold tone (RMS): after the sour, in B15, at the black
+COLD = {'b14': -31.0, 'b15': -30.5, 'black': -29.5}  # the cold tone (RMS): after the sour, in B15, at the black (B15 and
+#   the black 6-8 dB under the first mix's -24.5 / -21.5, with the pulse)
 STREET = {'morning': 0.0, 'evening': -7.0, 'dusk': -10.0, 'dark': -16.0}  # the far street's gain (dB) under the air
 AIR = {'morning': 0.0, 'evening': -1.5, 'dusk': -2.5, 'dark': -4.0}  # the room air's gain (dB)
 
@@ -345,12 +354,15 @@ def build():
             '350 Hz with a soft A/E glow under it), easing away by the reveal; the drone and the pulse stop dead on this frame')
     ev('reveal', sfx.reveal_hit(), peak=REVEAL_PEAK,
        note='a deep sub hit on the cut to the monster in the dawn light (a sub falling 58 -> 29 Hz ringing ~1.2 s, a soft low drum, '
-            'a clean 182-276 Hz body for phone speakers); kept below the B17 CLACK (big_hits, sound_listen); then the morning room tone')
+            'a 300-750 Hz body saturated with the drum into a punch and a short 0.8-5 kHz contact, so it lands as a hit on a phone '
+            'speaker too); '
+            'kept below the B17 CLACK (big_hits, sound_listen); then the morning room tone')
 
     # ------------------------------------------------ B08-B10: the gags (the last comedy sounds)
     bw = sd.bwomp()
     assert EV['bwomp'] + len(bw) / SR < next_word(EV['bwomp']), 'the bwomp must be over before the next line'
-    ev('bwomp', bw, peak=-18, note="a small comic 'bwomp' just after 'small' (Part 1's bwomp file); the low tone dips under it")
+    ev('bwomp', bw, peak=BWOMP_PEAK, note=f"a small comic 'bwomp' just after 'small' (Part 1's bwomp file) at {BWOMP_PEAK:.0f} dBFS "
+                                          "(-18 barely registered on a phone); the low tone dips under it")
     d_strip = min(0.24, next_word(EV['rule3-strip']) - EV['rule3-strip'] - 0.01)
     ev('rule3-strip', sfx.strip_slide('rule-strip-3', d_strip), peak=lvl('rule-strip-3', -22), room=('room', -20), duck=4, duck_after=0.03,
        note=f"a paper rustle as the RULE 3 strip lands (Part 2's strip slide, {d_strip:.2f} s)")
@@ -379,7 +391,8 @@ def build():
                   f"({EV['land']:.4f} s, f{round(EV['land'] * FPS)}). Measurement: {land_how}")
     ev('stamp', sfx.stamp_thud(), peak=-13, duck=6, duck_after=0.035,
        note="the 'RULE 3: BROKEN' stamp's dry thud on 'back' (Part 1's stamp desk and paper, no sub: a hit on a spoken word), 2 dB "
-            "under Part 2's -11 so its sum with 'back' leans less on the master limiter; its tail ducks 6 dB")
+            "under Part 2's -11 so its sum with 'back' leans less on the master limiter, with a short 3-6 kHz rubber-on-paper "
+            "contact (~-24 dBFS, above the narrator's formants) so the slam reads on a phone; its tail ducks 6 dB")
     ev('blink-lens', tick, peak=-20, note="the same dry brass tick on the blink (S10b: 'It can find him anywhere.')")
 
     # ------------------------------------------------ B14: the time-lapse
@@ -553,8 +566,27 @@ def build():
     mx.place('music', cut_when, pr, 'low pulse (returns)', duck=10, end=black,
              anchor="event cut-when (S05 at sunset: fades in over its first beats) -> event black (stops dead, 8 ms)",
              note=f"the pulse comes back: it starts under S05 ('a low pulse starts under S05': one beat every 0.75 s, fading in over 1.6 s "
-                  f"to {PULSE['b14']:.0f} dBFS RMS), returns faster in B15 (0.5 -> 0.38 s, {PULSE['b15']:.0f} -> {PULSE['b15end']:.1f}), "
+                  f"to {PULSE['b14']:.0f} dBFS RMS), returns faster in B15 (0.5 -> 0.38 s, {PULSE['b15']:.1f} -> {PULSE['b15end']:.1f}), "
                   f"ducked under every line; cut dead on the black with the cold tone (8 ms)")
+    kb = [tb for tb in p if cut_when + tb >= c15 - 0.05]  # B15's beats: the phone-band knock rides on each of them
+    k0 = cut_when + kb[0]
+    kr = sfx.knock_run([tb - kb[0] for tb in kb], black - k0 + PAST, 'ep03-knock-b15')
+    venv = mx.voice_activity(*KNOCK_DUCK_ENV)
+    mx.place('music', k0, kr, 'pulse knock (phone band)', rms=KNOCK_RMS, duck=10, duck_env=venv, end=black,
+             anchor=f"the B15 pulse's beats from the 5:58 clock ({k0:.2f} s) -> event black (stops dead, 8 ms)",
+             note=f"the B15 pulse's phone-band layer (E2: its sub beat is lost on a phone speaker): on every beat of the returning "
+                  f"pulse in B15, {sfx.KNOCK_AT * 1000:.0f} ms into it, a damped wooden knock (modes "
+                  f"{'/'.join(str(m[0]) for m in sfx.KNOCK_MODES)} Hz, 7 ms raised-cosine attack) with a small 2-4 kHz tick, "
+                  f"{KNOCK_RMS:.0f} dBFS RMS; ducked 10 dB under the lines on a quicker voice key (attack/release/hold/look "
+                  f"{KNOCK_DUCK_ENV} s, so it is back in the short gaps between B15's lines), then held under every line with the "
+                  f"rest of the music; cut dead on the black with the pulse (8 ms). B04-B06's pulse has no knock (Part 1's as it was)")
+
+    rz = sd.riser(RISER_DUR, 'ep03-b15-riser', hold=PAST)  # (held past the black, so it is cut dead there)
+    mx.place('music', black - RISER_DUR, rz, 'panic riser', peak=RISER_PEAK, duck=10, end=black,
+             anchor=f'event black - {RISER_DUR} s -> event black (stops dead, 8 ms)',
+             note=f"E1's panic riser into the black: a noise band climbing 600 Hz -> 7 kHz over {RISER_DUR} s with a sine gliding up "
+                  f"under it, swelling (p^2) to {RISER_PEAK:.0f} dBFS peak; ducked under 'Too late.'; cut dead on the black with the cold "
+                  f"tone and the pulse (8 ms: music hard cut 2). Phone-band tension for the last of the scramble")
 
     spans = [(Lx['t'], Lx['t1']) for Lx in lines]
     duck_report = sd.duck_music_to_target(mx, None, spans=spans, exact=True)

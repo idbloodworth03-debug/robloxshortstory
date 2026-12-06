@@ -12,7 +12,7 @@ Reused as they are, not rebuilt: Part 1's brass tick (sound_design.brass_tick: e
 bwomp (sound_design.bwomp: B08's gag), Part 1's flashlight click (sound_design.flashlight_click: the same old
 flashlight, dead in B15 and on in B16), Part 2's rule-strip slide, wall switch, stamp thud and freeze stinger (copied
 from series/dont-open-the-door/ep02/src/sfx.py with the same seeds, so the series' strip, switch, stamp and freeze
-sound the same in every part).
+sound the same in every part; the stamp adds one small 3-6 kHz contact on top, seeded on its own, so the phone hears it).
 """
 import sys
 from pathlib import Path
@@ -322,7 +322,10 @@ def warm_whoosh(dur=0.42, seed='dawn-whoosh'):
 def reveal_hit(seed='reveal-sub'):
     """B07 'reveal': the deep sub hit on the cut to the monster in the dawn light (VIDEO_RULES E1's slow bass drop, kept
     under the B17 CLACK): a sub falling 58 -> 29 Hz that rings about 1.2 s (gently driven, low-passed), a soft low
-    drum under it, and a clean low-mid body for phone speakers (damped sines 180-290 Hz, 7 ms raised-cosine attack)."""
+    drum under it, and the layers a phone speaker plays (E2: every important hit tested through a 250 Hz high-pass): a
+    low-mid body (REVEAL_BODY: damped sines 300-750 Hz, 7 ms raised-cosine attack), the body and the drum saturated
+    together into a punch (tanh, REVEAL_LAYERS['drive']: harmonics up into the phone band, as the CLACK's mids), and a
+    short 0.8-5 kHz contact on the cut."""
     rng = seeded(seed)
     dur = 1.6
     n = n_(dur)
@@ -330,9 +333,21 @@ def reveal_hit(seed='reveal-sub'):
     sub = minphase(sub_thump(58, 29, 0.35, 0.5, dur, drive=1.4, attack=0.005), lp(150, 2))[:n]
     m = n_(0.5)
     drum = minphase(rng.standard_normal(m) * env_ad(m, 0.003, 0.09), lp(300))
-    body = sum(a * np.exp(-t / d) * np.sin(2 * np.pi * f * t + 0.6 * i) for i, (f, d, a) in enumerate(((182, .16, 1.0), (229, .13, .8), (276, .10, .6))))
+    body = sum(a * np.exp(-t / d) * np.sin(2 * np.pi * f * t + 0.6 * i) for i, (f, d, a) in enumerate(REVEAL_BODY))
     body = body * raised(t, 0.007)
-    return lay((0, norm(sub), 1.0), (0, norm(drum), 0.3), (0, norm(body), 0.32))
+    contact = click(rng, 0.02, (800, 5000))
+    w = REVEAL_LAYERS
+    punch = np.tanh(w['drive'] * norm(lay((0, norm(body), 1.0), (0, norm(drum), 0.6))))
+    return lay((0, norm(sub), w['sub']), (0, norm(drum), w['drum']), (0, norm(body), w['body']), (0, norm(contact), w['contact']),
+               (0, norm(punch), w['punch']))
+
+
+REVEAL_BODY = ((300, .18, .7), (420, .14, 1.0), (560, .10, .8), (750, .07, .5))  # the reveal's low-mid body (Hz, decay s,
+#   amp); the first mix's 182/229/276 Hz body at 0.32 measured -30 M through a 250 Hz high-pass and fell into silence
+#   at the cut on a phone; 240/310/400 Hz at 1.0 still measured -22 (high-passed) and -37 (500 Hz-8 kHz)
+REVEAL_LAYERS = {'sub': 0.85, 'drum': 0.3, 'body': 0.5, 'contact': 1.0, 'punch': 0.6, 'drive': 4.0}  # (against the sub;
+#   placed at REVEAL_PEAK -7 dBFS: isolated, after the master gain, ~-15 M full range, ~-18 M through the 250 Hz high-pass,
+#   ~-24.5 M in the 500 Hz-8 kHz phone band, over the dawn whoosh's -26 and under B07's line and the CLACK)
 
 
 # ============================================================================ the room
@@ -444,12 +459,19 @@ def body_land(seed='body-land'):
     return lay((0, norm(floor), 1.0), (0, norm(cloth), 0.3), (rng.uniform(0.018, 0.028), head, 0.35))
 
 
+STAMP_CONTACT = 0.28  # the stamp's 3-6 kHz contact layer against the thud's peak (placed at -13 dBFS: ~-24 dBFS)
+
+
 def stamp_thud():
     """The 'RULE 3: BROKEN' stamp's dry thud on 'back' (B12): Part 1's stamp slam (sound_design.stamp_slam, the same
-    seed, so the same desk and paper) without its sub thump, as Part 2's: a hit under a spoken word gets no sub."""
+    seed, so the same desk and paper) without its sub thump, as Part 2's: a hit under a spoken word gets no sub. Plus a
+    short 3-6 kHz rubber-on-paper contact (seeded on its own, so the desk and paper are unchanged) at STAMP_CONTACT:
+    above the narrator's formants, it lets the slam read on a phone speaker (the desk is all below ~800 Hz)."""
     rng = seeded('stamp')
     desk = [(85, .08, .8), (130, .07, 1.0), (190, .05, .8), (270, .04, .6), (390, .03, .4), (560, .02, .25), (800, .014, .15)]
-    return lay((0, norm(modal(desk, 0.5, tau=2.2e-3, rng=rng)), 1.0), (0, norm(click(rng, 0.010, (400, 3200))), 0.4))
+    contact = click(seeded('stamp-contact'), 0.006, (3000, 6000))
+    return lay((0, norm(modal(desk, 0.5, tau=2.2e-3, rng=rng)), 1.0), (0, norm(click(rng, 0.010, (400, 3200))), 0.4),
+               (0, norm(contact), STAMP_CONTACT))
 
 
 # ============================================================================ B14: the time-lapse
@@ -707,6 +729,30 @@ def pulse_run(times, dur, seed):
     rng = seeded(seed)
     beat = sd.soft_pulse()
     x = lay((0, np.zeros(n_(dur)), 0.0), *[(t, beat, undb(rng.normal(0, 0.5))) for t in times])[:n_(dur)]
+    return np.stack([x, x], 1) / (np.abs(x).max() + 1e-12)
+
+
+KNOCK_MODES = ((520, .08, 1.0), (700, .055, .7), (910, .04, .45))  # the phone-band knock's modes (Hz, decay s, amp)
+KNOCK_TICK, KNOCK_AT = 0.25, 0.012  # its 2-4 kHz tick against the knock (peak), and its offset into the beat (s)
+
+
+def pulse_knock(rng):
+    """One knock of the B15 pulse's phone-band layer (VIDEO_RULES E2: what plays below 250 Hz is lost on a phone
+    speaker): a damped low-mid knock, three inharmonic modes 520-910 Hz (a muted wooden knock, not a note) with a 7 ms
+    raised-cosine attack, and a small 2-4 kHz tick on its contact (KNOCK_TICK)."""
+    t = t_(n_(0.3))
+    knock = sum(a * np.exp(-t / d) * np.sin(2 * np.pi * f * (1 + rng.normal(0, 0.01)) * t + 0.7 * i)
+                for i, (f, d, a) in enumerate(KNOCK_MODES))
+    knock = norm(knock * raised(t, 0.007))
+    return lay((0, knock, 1.0), (0, norm(click(rng, 0.0025, (2000, 4000))), KNOCK_TICK))
+
+
+def knock_run(times, dur, seed):
+    """B15's phone-band layer of the pulse: a knock (pulse_knock) KNOCK_AT s into each beat of `times` (the pulse's own
+    beat times), each a little varied in level (seeded, SD 0.7 dB), in `dur` s; stereo, peak 1. The pulse itself stays
+    Part 1's soft pulse; this rides on it so the scramble's pulse is heard on a phone speaker."""
+    rng = seeded(seed)
+    x = lay((0, np.zeros(n_(dur)), 0.0), *[(t + KNOCK_AT, pulse_knock(rng), undb(rng.normal(0, 0.7))) for t in times])[:n_(dur)]
     return np.stack([x, x], 1) / (np.abs(x).max() + 1e-12)
 
 

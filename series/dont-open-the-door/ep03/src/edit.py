@@ -117,9 +117,11 @@ CRUSH, CRUSH_RAMP = 0.25, 6  # C4: B16's scripted dead silence ('total digital s
 # ----------------------------------------------------------------------------- overlays (F6)
 LABEL_TEXT = "DON'T OPEN THE DOOR - PART 3"
 LABEL_Y = 200
-LABEL_SEG = {'S05d': (920, 'right', 36), 'S05c': (920, 'right', 36)}  # (x, align, size): in the two dusk strip shots
-#   its brass peephole (its face) sits top left at x 158-303, y 74-218, under the label's left end: the label moves
-#   right (right edge on the safe zone's) at 36 px, 26 px clear of it
+LABEL_SEG = {'S05d': (920, 'right', 36), 'S05c': (920, 'right', 36),  # (x, align, size): in the two dusk strip shots
+             #   its brass peephole (its face) sits top left at x 158-303, y 74-218, under the label's left end: the
+             #   label moves right (right edge on the safe zone's) at 36 px, 26 px clear of it
+             'S04': (84, 'left', 34)}  # S04: its head (x 669-994, y 67-434) fills the top right; the centred label ran
+#   'PART 3' across it: left-aligned at 34 px the ink ends ~28 px short of the head
 CLOCK_XY = (84, 300)
 CLOCK_XY_SEG = {
     'S01': (670, 370),  # S01 is Part 2's last shot continued (its S12 composition): the corner spot sits on the side of
@@ -131,15 +133,24 @@ CLOCK_XY_SEG = {
     #                    clock drops under it (19 px clear) for the shot
 }
 TALLY_XY = (920, 284)
-TALLY_XY_SEG = {'S04': (920, 380)}  # S04: its brass peephole sits at x 688-726, y 262-340, under the tally's corner
-#   spot: the tally drops under it for the shot (20 px clear; the monster's peephole is its face), clear of the clock
+TALLY_XY_SEG = {'S04': (600, 380)}  # S04: its head (x 669-994, y 67-434; its brass peephole, its face, x 688-726,
+#   y 262-340) fills the corner spot: the tally drops under the clock for the shot (right edge x 600: ~69 px left of
+#   its head, ~30 px under the clock, far above Brody's head at y 706)
 LABEL_TALLY_OFF_SEGS = set()  # data.OVERLAYS: the label and the tally stay 'to the freeze', where they go off with the
 #   spoken captions (C5). Shots listed here would take them off early (from the first listed shot's first frame): the
 #   option for S19 ({'S19a', 'S19b', 'S20', 'S19c'}), where its left hand comes in under the HUD row as it does in S05's
 #   creep (the HUD stays put there too; every face stays clear)
-STAMP_REST = (640, 1040)  # centre at rest in S13: on the floor right of its low hand (x <= 395), under Brody's head
-#   (y <= 913 while it rests) and over the B12 caption (y >= 1168)
+STAMP_REST = (640, 1100)  # centre at rest in S13: on the floor right of its low hand (x <= 395), under Brody's head
+#   and over the B12 caption (top y 1208). F6: a stamp is never over a head or a face, on ANY of its frames: the 170%
+#   slam grows up from the resting bottom edge, so its first frame reaches y ~926, >= 10 px under Brody's head box
+#   (bottom y ~905 on f1089 through the stamp shake); at rest it is y ~1029-1171 (src/check_picture.py tests every frame)
 STAMP_SCALE, STAMP_HOLD, STAMP_FLY = 0.66, 0.5, 0.27
+STAMP_PATH = [(330, 900), (300, 600), (420, 458), (720, 458)]  # the flight's waypoints (the stamp's centre, screen px),
+#   from rest to the tally: out to the left of Brody's head, up past it, then right through the gap between its head
+#   block (bottom y 419; its peephole, its face, y 270-328) and Brody's head (top y ~498), then up into the tally. A
+#   Catmull-Rom curve through them, travelled at even speed (arc length) on the eased fly clock
+STAMP_FLY_W, STAMP_SHRINK = 0.45, 0.3  # in flight the stamp is 45% of its resting width (flat, ~40 px tall: it fits the
+#   gap) from m 0.3 until it has passed the last waypoint, then grows into the tally's width
 TAG = (200, 140, 36)  # name tag box w, h, arrow (F6)
 CTA_XY, CTA_CARD, CTA_SIZE = (500, 995), (830, 560), 174
 CTA_LINES = D.CTA_ALTERNATES[0][2]  # '1K LIKES = PART 4'
@@ -788,6 +799,18 @@ class Edit:
                 c['pos'] = pos
             self.cap_choice[f'{sid}' + (f'/{bk}' if bk else '')] = {'centre': list(pos), 'why': why,
                                                                     'chunks': [c['text'] for c in cs]}
+        # the '(OUT LOUD)' tag holds still across one line's chunks in one shot: it pops once (with the line's first
+        # chunk there) and sits at one height, above the tallest of those chunks (a smaller chunk, e.g. a shrunk 'DON'T
+        # TURN', no longer drops it 8-10 px between words)
+        tag_groups = {}
+        for c in self.caps:
+            if c.get('tag'):
+                tag_groups.setdefault((c['beat'], c['line'], c['seg']), []).append(c)
+        for cs in tag_groups.values():
+            f0 = min(c['f0'] for c in cs)
+            top = min(self.cap_box(c, c['pos'])[0][1] for c in cs)
+            for c in cs:
+                c['tag_f0'], c['tag_cap_top'] = f0, top
 
     def strip_bottom(self, sid):
         sp = self.strip_pos.get(sid)
@@ -959,12 +982,13 @@ class Edit:
                 text_at(text(c['parts'], c['size'] * pop), c['pos'][0], c['pos'][1], 'center',
                         f"{c['beat']} {c['text']}", 'caption', check=age >= 3)
                 texts.append(('caption', c['text']))
-                if c.get('tag'):  # B18: '(OUT LOUD)', small white italic, above Milo's caption
-                    tc = text(c['parts'], c['size'])
-                    tg = text([(TEXTS['outloud'], WHITE)], 50 * pop, True, stroke=6, shadow=3)
-                    cap_top = c['pos'][1] - (tc.ay - tc.ink[1])
-                    text_at(tg, c['pos'][0], cap_top - 18 - (tg.ink[3] - tg.ay), 'center', 'out-loud tag', 'overlay',
-                            check=age >= 3)
+                if c.get('tag'):  # B18: '(OUT LOUD)', small white italic, above Milo's caption (one pop and one
+                    #   height per line per shot: tag_f0, tag_cap_top from place_captions)
+                    t_age = fi - c['tag_f0']
+                    t_pop = POP[t_age] if t_age < len(POP) else 1.0
+                    tg = text([(TEXTS['outloud'], WHITE)], 50 * t_pop, True, stroke=6, shadow=3)
+                    text_at(tg, c['pos'][0], c['tag_cap_top'] - 18 - (tg.ink[3] - tg.ay), 'center', 'out-loud tag', 'overlay',
+                            check=t_age >= 3)
                     texts.append(('out-loud tag', TEXTS['outloud']))
         return ov, boxes, texts
 
@@ -1036,9 +1060,30 @@ class Edit:
             self._tag[side] = tag.resize((bw + arrow, bh), Image.LANCZOS)
         return self._tag[side]
 
+    def stamp_path(self, tally_c):
+        """The flight's curve: a Catmull-Rom spline through the rest centre, STAMP_PATH and the tally's centre, sampled
+        densely, with its cumulative arc length (so the stamp travels it at even speed on the eased fly clock).
+        Returns (points (k, 2), the arc-length fraction at each point, the fraction at the last waypoint)."""
+        P = [np.array(p, float) for p in [STAMP_REST, *STAMP_PATH, tally_c]]
+        P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]
+        pts, knot = [], []
+        for i in range(1, len(P) - 2):
+            p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+            for u in np.linspace(0, 1, 200, endpoint=False):
+                pts.append(0.5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3))
+            knot.append(len(pts))
+        pts.append(P[-2])
+        pts = np.array(pts)
+        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+        s = s / s[-1]
+        return pts, s, s[knot[-2]]
+
     def draw_stamp(self, ov, fi, boxes, texts):
         """F6 stamp: slams in 170% -> 100% in 0.13 s, tilted -8 deg, at 66%, growing up from its resting bottom edge;
-        rests 0.5 s; flies into the corner tally in 0.27 s (the tally then ticks to 3 with a pop)."""
+        rests 0.5 s; flies into the corner tally in 0.27 s (the tally then ticks to 3 with a pop): along stamp_path()
+        (left of Brody's head, up past it, right through the gap over it, up into the tally), shrinking to STAMP_FLY_W
+        of its width and levelling out by m STAMP_SHRINK, growing into the tally's width after the last waypoint. F6:
+        never over a head or a face on any frame (src/check_picture.py)."""
         stamp = Image.new('RGBA', (712, 136), (0, 0, 0, 0))
         sd = ImageDraw.Draw(stamp)
         sd.rounded_rectangle((7, 7, 705, 129), 18, outline=RED + (240,), width=12)
@@ -1049,13 +1094,22 @@ class Edit:
         s = 1.7 - 0.7 * ease_out((fi - self.f_stamp) / FPS / 0.13)
         m = ease((fi - self.f_fly0) / (self.f_land - self.f_fly0)) if fi >= self.f_fly0 else 0.0
         tally = text([(TEXTS['tally2'], RED)], 38, stroke=5, shadow=3)
-        s = s * (1 - m) + tally.w / STAMP_SCALE / 700 * m
-        im = stamp.rotate(-8 * (1 - m), expand=True, resample=Image.BICUBIC)
-        im = im.resize((max(1, int(im.width * s * STAMP_SCALE)), max(1, int(im.height * s * STAMP_SCALE))), Image.BICUBIC)
+        s_tally = tally.w / STAMP_SCALE / 700
         rest_h = stamp.rotate(-8, expand=True).height * STAMP_SCALE
         bx, by = STAMP_REST[0], STAMP_REST[1] + rest_h / 2
-        cx = bx * (1 - m) + (TALLY_XY[0] - tally.w / 2) * m
-        cy = (by - im.height / 2) * (1 - m) + TALLY_XY[1] * m
+        if m == 0.0:
+            im = stamp.rotate(-8, expand=True, resample=Image.BICUBIC)
+            im = im.resize((max(1, int(im.width * s * STAMP_SCALE)), max(1, int(im.height * s * STAMP_SCALE))), Image.BICUBIC)
+            cx, cy = bx, by - im.height / 2
+        else:
+            pts, arc, m_last = self.stamp_path((TALLY_XY[0] - tally.w / 2, TALLY_XY[1]))
+            k = ease(m / STAMP_SHRINK)
+            g = ease((m - m_last) / (1 - m_last))
+            s = (1 - k) + k * STAMP_FLY_W
+            s = s * (1 - g) + s_tally * g
+            im = stamp.rotate(-8 * (1 - k), expand=True, resample=Image.BICUBIC)
+            im = im.resize((max(1, int(im.width * s * STAMP_SCALE)), max(1, int(im.height * s * STAMP_SCALE))), Image.BICUBIC)
+            cx, cy = np.interp(m, arc, pts[:, 0]), np.interp(m, arc, pts[:, 1])
         put(ov, im, cx - im.width / 2, cy - im.height / 2)
         bb = ink_box(im, cx - im.width / 2, cy - im.height / 2)
         boxes.append(('stamp', 'overlay', None) + tuple(float(v) for v in bb) + (fi - self.f_stamp >= 4 and m == 0,))
