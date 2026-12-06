@@ -102,8 +102,12 @@ export default async function ({ W, H, params, renderer }) {
 // the v2 creep toward Milo's doorway is gone: L74-L94 both heads turn to the window (off frame right; Milo L74-L90 all
 // the way, Brody L78-L94 a 3/4 turn so his grin still reads while he speaks), chins up a touch, the flung arms part way
 // down; then held (a small breath only) through Brody's [stare L102] 'Bro.' and [sun-down L128] 'The sun's going down.'
-// to the cut (S14-sundown.png = L138). The light holds the dusk, the orange sinking a hair L70-L169 (key -6%, sky -4%):
+// to the cut. The light holds the dusk, the orange sinking a hair L70-L169 (key -6%, sky -4%):
 // mean luma (270x480) 42.0 at L70 -> 40.1 at L169, monotone, no step over 0.2.
+// STORY V3.1, Brody's tell (no lip-sync): [nod L102] on 'Bro.' (onset 49.220 s = L101.6) one small chin nod, his head
+// dipping toward the window: from rest after L101.2 (every frame to L101 unchanged), the dip's peak at L104.6 (3 frames
+// after the onset), back up and settled by L117, well before 'The' (L127.7); Brody only, Milo holds. On 'going' (onset
+// L140.3) a tiny second tilt, peak L143.2, settled by L154. S14-sundown.png = L105, the nod's peak (v3 had it at L138).
 // v2: edit/timeline.json S14: episode f1270-f1396 (127 frames), B14 0.0133-4.2467. Local three.js toy-figure animation
 // (not AI output). Still mode above is untouched; its lens, set, poses and light are rebuilt here as tracks through the
 // three approved stills: S14.png ON f39, S14-mid.png ON f60, S14-end.png ON f87.
@@ -137,6 +141,11 @@ async function animated({ W, H, params, renderer }) {
   // (Brody turns less than Milo: the window lies on the far side from this lens, so a full turn would hide his grin while
   // he speaks; his 3/4 grin still reads, looking off frame right with Milo)
   const WIN = { milo: P(params, 'winMilo', 1.0), brody: P(params, 'winBrody', 0.45), pitch: P(params, 'winPitch', -0.06), arms: P(params, 'winArms', 0.6) };
+  // story v3.1, Brody's tell: the nod on 'Bro.' and the tiny tilt on 'going' (v3 local frames; head-local radians added
+  // to his window look: + pitch = chin down, + yaw = further round toward the window, roll = the head tipping over).
+  // Each curve is exactly 0 up to its first key (the frames before it render as before) and flat at both ends (PCHIP).
+  const NOD = { keys: [[101.2, 0], [104.6, 1], [109.5, 0.38], [117, 0]], pitch: P(params, 'nodPitch', 0.26), yaw: P(params, 'nodYaw', 0.08), roll: 0 };
+  const TILT = { keys: [[140, 0], [143.2, 1], [148, 0.35], [154, 0]], pitch: P(params, 'tiltPitch', 0.07), yaw: 0, roll: P(params, 'tiltRoll', 0.08) };
   const scene = new THREE.Scene();
   const s0 = setupStateP3('S14', { beat: 'B14', t: 1.3 });
   const apt = makeApartmentP3(s0); scene.add(apt);
@@ -242,6 +251,12 @@ async function animated({ W, H, params, renderer }) {
         const ga = WIN.arms * g, lap = ASLEEP[who](1);
         Pz.armR = lerpA(Pz.armR, lap.armR, ga); Pz.armL = lerpA(Pz.armL, lap.armL, ga);
         Pz.lean += breathZ(F(f), [F(87)], { amp: 0.006, period: 2.2 });
+        // v3.1 [nod L102] Brody's chin nod toward the window on 'Bro.', and the tiny tilt on 'going' (Brody only)
+        if (who === 'brody') for (const C of [NOD, TILT]) {
+          if (L <= C.keys[0][0]) continue;
+          const k = spline(C.keys, L / FPS);
+          Pz.head = [Pz.head[0] + C.pitch * k, Pz.head[1] + C.yaw * k, Pz.head[2] + C.roll * k];
+        }
       }
     }
     return { kSit, Pz, hip, sway };
@@ -286,7 +301,7 @@ async function animated({ W, H, params, renderer }) {
   const focus = V();
   const focusF = () => focus.copy(mr.head.getWorldPosition(V())).lerp(br.head.getWorldPosition(V()), 0.5);
   // (v3 local frames: v2's ranges - 17, so the stills' frames keep their sub-frame counts; 3 on the heads' turn, 1 on the hold)
-  const subs = subsF([[0, 1, 6], [2, 6, 12], [7, 16, 6], [17, 62, 2], [63, 73, 6], [74, 98, 3]], 1);   // 12 on the flop: no stepped ghosts
+  const subs = subsF([[0, 1, 6], [2, 6, 12], [7, 16, 6], [17, 62, 2], [63, 73, 6], [74, 98, 3], [102, 118, 3], [140, 155, 3]], 1);   // 12 on the flop: no stepped ghosts; v3.1: 3 on the nod and the tilt
   if (params.report) {
     const px = (p) => { const q = pixels(camera, W, H, { p }).p; return [Math.round(q[0] * 1080 / W), Math.round(q[1] * 1080 / W)]; };
     const meshes = (fig) => { const o = []; fig.traverse((m) => { if (m.isMesh && !isRib(m) && m.name !== 'FACE') o.push(m); }); return o; };

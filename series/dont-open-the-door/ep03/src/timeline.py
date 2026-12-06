@@ -119,6 +119,11 @@ SEG_FIXES = {'S04': [2], 'S05b': [2], 'S05d': [3], 'S05c': [3], 'S08a': [4], 'S0
 
 # The peephole lid per frame of a blink (1 = open), as lib/ep03-guest-pose.js LID (the self-test checks it).
 BLINK_LID = [0.45, 0.1, 0, 0, 0.1, 0.45]
+# v3.1, Brody's tells (no lip-sync, creator-approved): the segment-local frames the shot modules key them on, asserted
+# against the words below. S13.js A13.lower0 / lower1: the hands leave his mouth on 'Then' and are down on 'leave'.
+# S14.js NOD: the chin nod on 'Bro.' (from rest after from_local, the peak, settled before 'The').
+BRODY_CUES = {'hands-lower': {'segment': 'S13', 'from_local': 150, 'done_local': 166},
+              'nod': {'segment': 'S14', 'from_local': 101.2, 'peak_local': 104.6, 'settled_local': 117}}
 
 EVENTS = [
     # ---------------------------------------------------------------- B01 (S01, then S02a at 0.50 s)
@@ -303,13 +308,17 @@ EVENTS = [
      "rolled onto his side, both hands clamp over his mouth (hands 0.0-0.6, EASE.inOut), then held through 'Silence "
      "won't hide him.': a held breath only (S13-end at 1.2)",
      '(none)'),
-    ('hands-lower', ('B13', 'him.', 'end', 0.0),
-     "NEW (v3): in the 0.62 s gap after 'him' he lowers both hands from his mouth to his chest, where he lies (EASE.inOut, "
-     "from this frame, done ~0.1 s before 'Then'); its head high above, frozen",
-     "(none: the gap after the narrator's line)"),
+    ('hands-lower', ('B13', 'Then'),
+     "v3.1 (Brody's tell, no lip-sync): his hands stay clamped over his mouth through the gap after 'him.'; on 'Then' "
+     "he lowers both hands from his mouth to his chest, where he lies (the script's '(lowering his hands from his "
+     "mouth)': EASE.inOut from this frame, S13 local f150, done on 'leave', local f166), and on 'leave' his head lifts "
+     "a little off the boards (a small head tip, the grin still to the lens), then he holds, breathing only, to the cut; "
+     "its head high above, frozen",
+     "(none: under his own line)"),
     ('leave', ('B13', 'Then'),
-     "NEW (v3): 'Then I'll just leave.': he lies still, hands at his chest, staring up at it (no lip-sync: the mouth decal "
-     "never moves); nothing else moves (new still S13-leave); held to the cut on 'It'",
+     "NEW (v3): 'Then I'll just leave.' (no lip-sync: the mouth decal never moves): his hands come down from his mouth "
+     "over 'Then I'll just' and his head lifts on 'leave' (hands-lower, v3.1), staring up at it; nothing else moves "
+     "(S13-leave: the head up, the hands down); held, breathing only, to the cut on 'It'",
      "(voice) BRODY on the floor under it (S13), pan -0.2, dry and close, read flat: no comic sound"),
     ('cut-it', ('@', 'S10b', 0),
      "the cut on 'It' (1 frame boundary before the onset, 0.42 s after 'leave.') to S10 again: its peephole in daylight "
@@ -346,11 +355,17 @@ EVENTS = [
      'the whirr stops dead'),
     ('stare', ('B14', 'Bro.'),
      "NEW (v3): both boys upright on the couch, staring at the window (their heads turned to it after the jolt); Brody "
-     "says it flat (no lip-sync); nothing else moves",
+     "says it flat (no lip-sync; his tell is the nod, v3.1); nothing else moves",
      "(voice) BRODY on the couch beside Milo, pan -0.2, dry and close, read flat: no comic sound"),
+    ('nod', ('B14', 'Bro.'),
+     "v3.1 (Brody's tell, no lip-sync): Brody only, one small chin nod, his head dipping toward the window on 'Bro.': "
+     "from rest after S14 local f101.2, the dip's peak at local f104.6 (3 frames after the onset; S14-sundown at local "
+     "f105), back up and settled by local f117, before 'The sun's going down.'; Milo holds; a tiny second tilt on "
+     "'going' (peak local f143.2, settled by f154)",
+     '(none)'),
     ('sun-down', ('B14', 'The'),
-     "NEW (v3): 'The sun's going down.': both still staring at the window (new still S14-sundown); held 0.42 s after "
-     "'down.' to the cut on 'When'",
+     "NEW (v3): 'The sun's going down.': both still staring at the window (Brody's tiny tilt on 'going', v3.1); held "
+     "0.42 s after 'down.' to the cut on 'When'",
      '(voice) BRODY, flat'),
     ('cut-when', ('@', 'S05d', 0),
      "NEW (v3, segment S05d): the cut on 'When' (1 ms before the onset) to S05 at sunset (the S05c lens): its frozen "
@@ -575,7 +590,8 @@ def fr(t):
     return int(math.floor(t * FPS + 0.5 + 1e-7))
 
 
-def main():
+def main(out=None):
+    out = Path(out) if out else EP / 'edit' / 'timeline.json'
     timing = json.loads((EP / 'audio' / 'timing.json').read_text())
     bj = json.loads((EP / 'beats.json').read_text())
     lines = json.loads((EP / 'audio' / 'word_times.json').read_text())['lines']
@@ -904,7 +920,20 @@ def main():
                                 ('B17', 1, 'S19a'), ('B17', 2, 'S19a'), ('B17', 3, 'S19b'), ('B17', 4, 'S19b'), ('B17', 5, 'S19b'),
                                 ('B18', 1, 'S20'), ('B18', 2, 'S19c'), ('B18', 3, 'S19c'), ('B18', 4, 'S19c')):
         under(beat, sentence, sid)
-    assert E['switch-click']['frame'] < E['no-power']['frame'] and E['hands-lower']['frame'] < E['leave']['frame']
+    assert E['switch-click']['frame'] < E['no-power']['frame']
+    # v3.1, Brody's tells (S13.js A13.lower0/lower1, S14.js NOD): the hands come down from 'Then' to 'leave' and the nod
+    # peaks 2-4 frames after the onset of 'Bro.', settled before 'The'
+    c13, c14 = BRODY_CUES['hands-lower'], BRODY_CUES['nod']
+    assert E['hands-lower']['segment'] == E['leave']['segment'] == c13['segment'] == 'S13'
+    assert E['hands-lower']['frame'] == E['leave']['frame'] == fr(word('B13', 'Then')['start']), 'the hands start down on Then'
+    assert E['hands-lower']['local_frame'] == c13['from_local'], (E['hands-lower']['local_frame'], c13)
+    assert byid['S13']['frame0'] + c13['done_local'] == fr(word('B13', 'leave.')['start']), 'the hands are down on leave'
+    assert E['nod']['segment'] == c14['segment'] == 'S14' and E['nod']['frame'] == fr(word('B14', 'Bro.')['start'])
+    assert E['stare']['frame'] <= E['nod']['frame'] < E['sun-down']['frame']
+    nod_on = word('B14', 'Bro.')['start'] * FPS - byid['S14']['frame0']   # the onset in S14 local frames (101.6)
+    assert E['nod']['local_frame'] - 1 < c14['from_local'] < E['nod']['local_frame'], 'the event frame is the first that moves'
+    assert c14['from_local'] >= nod_on - 1 and 2 <= c14['peak_local'] - nod_on <= 4, (nod_on, c14)
+    assert byid['S14']['frame0'] + c14['settled_local'] < word('B14', 'The')['start'] * FPS, 'settled before The'
     assert E['dive']['frame'] < E['got-it']['frame'] < E['pop-up']['frame'] < E['toss']['frame']
     assert E['strip-slide']['frame'] < E['too-late']['frame'] and fr(word('B15', 'late.')['end']) < E['strip-off']['frame']
     assert E['jolt']['frame'] < E['stare']['frame'] < E['sun-down']['frame']
@@ -1085,9 +1114,9 @@ def main():
                            'closest': [{'gap_ms': g, 'beat': b, 'sentence': n, 'text': t} for g, b, n, t in gaps_all[:6]]},
         'segments': segs, 'cuts': cuts, 'events': events, 'disagreements': disagreements,
     }
-    (EP / 'edit').mkdir(exist_ok=True)
-    (EP / 'edit' / 'timeline.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
-    print(f"wrote {EP / 'edit' / 'timeline.json'}: {len(segs)} segments, {total} frames ({rendered} rendered), "
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    print(f"wrote {out}: {len(segs)} segments, {total} frames ({rendered} rendered), "
           f"{len(cuts)} cuts, {len(events)} events; all asserts passed")
     st_of = {r['id']: r['status'] for r in v3['segments']}
     for s in segs:
@@ -1110,4 +1139,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    _ap = argparse.ArgumentParser()
+    _ap.add_argument('--out', default=None, help='write the timeline here instead of edit/timeline.json (a check copy)')
+    main(_ap.parse_args().out)

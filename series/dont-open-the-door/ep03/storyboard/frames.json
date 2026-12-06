@@ -31,12 +31,12 @@
   { "file": "S13.png", "setup": "S13", "beat": "B12", "t": 0.3, "what": "low from the floor: Brody falls back off the chair ('It looked back.')" },
   { "file": "S13-back.png", "setup": "S13", "beat": "B12", "t": 0.54, "what": "flat on his back, head lifted to stare up at it" },
   { "file": "S13-end.png", "setup": "S13", "beat": "B13", "t": 1.2, "what": "rolled onto his side, hands clamped over his mouth: 'Silence won't hide him.'" },
-  { "file": "S13-leave.png", "setup": "S13", "beat": "B13", "t": 2.2, "what": "story v3: his hands down off his mouth onto his chest, lying still, staring up at it: 'Then I'll just leave.' (rendered from the S13 animation, local f156)" },
+  { "file": "S13-leave.png", "setup": "S13", "beat": "B13", "t": 2.6633, "what": "story v3.1: his hands down off his mouth onto his chest (lowered over 'Then I'll just'), his head lifted off the boards on 'leave', staring up at it: 'Then I'll just leave.' (rendered from the S13 animation, local f170)", "rerender": "moved (v3.1, Brody's tell): v3 had it at t 2.2 (local f156, hands already down before the line); the hands now come down on 'Then' (f150-f166) and the head lifts on 'leave', so it is re-rendered at local f170" },
   { "file": "S10-blink.png", "setup": "S10", "beat": "B13", "t": 4.1967, "what": "S10 again from 'It': the lens blinks once on 'anywhere' (the 4th, shut, frame of the blink)" },
   { "file": "S14.png", "setup": "S14", "beat": "B14", "t": 2.7367, "what": "time-lapse: both boys asleep sitting up on the couch, flat gray 6 AM light ('Up all night.')", "rerender": "moved (v3: S14 now opens on 'Up'): the same moment, 'Up' + 21 frames; re-render only if S14's drop changes; V3A re-rendered it (story v3): byte-identical, S14's drop unchanged (v3 local f22 = v2 f39)" },
   { "file": "S14-mid.png", "setup": "S14", "beat": "B14", "t": 3.4367, "what": "midday: the sun patch swept across the room, still asleep, the phones dead", "rerender": "moved: the same moment, 'Up' + 42 frames; V3A re-rendered it (story v3): byte-identical, S14's drop unchanged (v3 local f43 = v2 f60)" },
   { "file": "S14-end.png", "setup": "S14", "beat": "B14", "t": 4.3367, "what": "'...to sunset.': the room gone dim orange, both jolt upright", "rerender": "moved: the same moment, 'sunset' + 7 frames (the jolt); V3A re-rendered it (story v3): byte-identical, S14's drop unchanged (v3 local f70 = v2 f87)" },
-  { "file": "S14-sundown.png", "setup": "S14", "beat": "B14", "t": 6.6, "what": "story v3: both boys upright on the couch in the dim orange, turned to the window off frame: 'The sun's going down.' (rendered from the S14 animation, local f138)" },
+  { "file": "S14-sundown.png", "setup": "S14", "beat": "B14", "t": 5.5033, "what": "story v3.1: both boys upright on the couch in the dim orange, turned to the window off frame, Brody's chin dipped toward it at the peak of his nod on 'Bro.' (his tell before 'The sun's going down.'; rendered from the S14 animation, local f105)", "rerender": "moved (v3.1, Brody's tell): v3 had it at t 6.6 (local f138, both still); re-rendered at the nod's peak, local f105" },
   { "file": "S05-b14.png", "setup": "S05", "beat": "B14", "t": 8.6, "what": "story v3 (S05d, new): its frozen fingers by the casing in a WIDE orange strip of sun, one dusk step before S05-b15: 'it moves.' (rendered from the S05d animation, local f28)" },
   { "file": "S15.png", "setup": "S15", "beat": "B15", "t": 0.05, "what": "ACTION: Milo slaps the dead switch; the orange strip lies across its frozen fingers, the casing and the wall", "rerender": "v3 Fix re-rendered it (the S15 animation, local f2): his fist now lands on the plate's lower right, the toggle showing beside it, so it keeps a >= 20 px on-screen gap to the monster's blazer (min 26.4 px over all 57 frames; v3 had an 8 px overlap); same camera" },
   { "file": "S15-end.png", "setup": "S15", "beat": "B15", "t": 1.45, "what": "his hand still on the toggle, up, nothing; the strip narrower", "rerender": "v3 Fix re-rendered it (the S15 animation, local f44): the fist's new spot on the plate (see S15.png)" },
@@ -156,7 +156,7 @@
     { "file": "S13-end.png", "from": 0.0, "to": 3.2967 },
     { "file": "S10-blink.png", "from": 3.2967 }
    ],
-   "how": "S13 carries on (hands over his mouth on 'Silence won't hide him.', then down for Brody's 'Then I'll just leave.'); cut on 'It' to S10, the blink on 'anywhere'"
+   "how": "S13 carries on (hands over his mouth on 'Silence won't hide him.' and the gap after it; v3.1: they come down on 'Then' as Brody says 'Then I'll just leave.', his head lifting on 'leave': S13-leave); cut on 'It' to S10, the blink on 'anywhere'"
   },
   {
    "beat": "B14",
@@ -165,7 +165,7 @@
     { "file": "S14-mid.png", "from": 2.0033, "to": 7.67 },
     { "file": "S05-b14.png", "from": 7.67, "note": "S05d (NEW in v3): S05 at sunset, its frozen fingers in a wide orange strip of sun (its own still since V3A)" }
    ],
-   "how": "S10 holds (the light holds it); cut on 'Up' to S14's time-lapse (S14 asleep, S14-mid, the jolt S14-end on 'sunset'), Brody's 'Bro. The sun's going down.' staring at the window; cut on 'When' to S05 at sunset (S05d, new)"
+   "how": "S10 holds (the light holds it); cut on 'Up' to S14's time-lapse (S14 asleep, S14-mid, the jolt S14-end on 'sunset'), Brody's 'Bro. The sun's going down.' staring at the window (v3.1: his chin nod toward it on 'Bro.', S14-sundown; a tiny tilt on 'going'); cut on 'When' to S05 at sunset (S05d, new)"
   },
   {
    "beat": "B15",

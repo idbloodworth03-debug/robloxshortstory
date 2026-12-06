@@ -17,8 +17,8 @@
 //   'end'   S13-end.png    B13 t 0.6-1.79: REVIEW: rolled onto his side toward the lens (roll -1.2 about his long axis),
 //                          knees drawn up, both block hands clamped over his mouth (Milo's move from Part 2, the hands
 //                          set a little low so his eyes stay clear), face about y 690-990 of 1920. Cut on 'It'.
-//   (story v3: S13-leave.png, B13 t 2.2, the hands down on his chest for 'Then I'll just leave.', is rendered from the
-//    animation below (animate.js --stills, local f156), not by this still mode)
+//   (story v3.1: S13-leave.png, B13 t 2.6633, the hands down on his chest and his head lifted on 'leave', is rendered
+//    from the animation below (animate.js --stills, local f170); v3 had it at t 2.2 / f156; not by this still mode)
 // CAMERA: locked off, low (1.1) near the back wall by the window, looking up the room at its head (see CAMERA). The
 // couch-side plant stands at the lens and is hidden (an off-camera cheat).
 // LIGHT: 'day' (k 0.35), the bare window key on both of them.
@@ -139,14 +139,25 @@ export default async function ({ W, H, params, renderer }) {
 //   f16-f88  winded: a small fast pant (exactly 0 at f16, gone by f88), otherwise still
 //   f90-f108 [hands-mouth f108] B13 0.0-0.6: he rolls onto his side toward the lens, knees drawn up, and clamps both
 //            hands over his mouth (miloHandsOverMouth, EASE.inOut over local 3.0-3.6 s, the timeline's numbers)
-//   f108-f130 DEAD STILL (S13-end.png at f126 exactly), hands clamped over his mouth on 'Silence won't hide him.'
-//   f131-f147 [hands-lower f131] story v3: in the gap before Brody's line the hands come down off his mouth to his chest
-//            and the boards (EASE.inOut, 3 sub-frames), his head tipping a little up toward it and his body settling onto
-//            the lower hand; down on f147, 0.1 s before 'Then'
-//   f150-f188 [leave f150] 'Then I'll just leave.': he lies DEAD STILL to the cut on 'It' (S13-leave.png = f156)
+//   f108-f149 DEAD STILL (S13-end.png at f126 exactly), hands clamped over his mouth on 'Silence won't hide him.' and
+//            through the 0.62 s gap after it (story v3.1: they stay up until Brody speaks; v3 lowered them f131-f147)
+//   f150-f166 [hands-lower f150 = leave f150, on 'Then'] story v3.1, Brody's tell (no lip-sync): the hands come down off
+//            his mouth to his chest and the boards while he says 'Then I'll just' (EASE.inOut, 3 sub-frames, the script's
+//            '(lowering his hands from his mouth)'), his head tipping a little up toward it and his body settling onto
+//            the lower hand; down on f166, the onset of 'leave' (v3: the same move f131-f147, before the line)
+//   f162-f175 on 'leave' (f166) a small head lift: his head tips up off the boards (LIFT, head-local roll -0.3, the
+//            grin still to the lens), up from f162, a hair past it at f168.5, held from f175
+//   f166-f188 then he holds, breathing only (BREATH: a slow rocking of his tilt from 0, exactly still before f166) to the
+//            cut on 'It' (S13-leave.png = f170, the head up, the hands down)
 // THE CHAIR: it tumbles onto its front at its fallen spot off the left of frame (fallenChair) by f9, then lies still.
 const A13 = { still: 9, land: 13, back: 16, pantEnd: 88, roll0: 90, hands: 108, end: 126,   // fix phase: contact f15 -> f13
-  lower0: 131, lower1: 147, leave: 150, leaveStill: 156 };                                    // story v3 (B13's new lines)
+  lower0: 150, lower1: 166, leave: 150, lift: 166, leaveStill: 170 };   // story v3.1: lowered on 'Then' (f150) -> 'leave' (f166)
+// v3.1 'leave' (f166 = 41.300 s): the head lift (LIFT.roll rad of head-local roll on the lowered head: it tips up off the
+// boards, the crown rising on screen, the face still to the lens) and the breath after it (tilt rad, 1 - cos: 0 with zero
+// slope at its start, so every frame before it is unchanged; its sign rocks his head away from its blazer on screen,
+// never into the boards: lowest point >= 0.006)
+const LIFT = { keys: [[162, 0], [168.5, 1.12], [175, 1]], roll: -0.3 };
+const BREATH = { from: 166, amp: -0.009, period: 1.7 };
 export function stageS13Anim(scene, W, H, params = {}) {
   const seg = SEGS.S13;
   const s0 = setupStateP3('S13', { beat: 'B12', t: 0.3 });
@@ -205,6 +216,8 @@ export function stageS13Anim(scene, W, H, params = {}) {
     let tilt = fall ? spline(K.tilt, t) : spline(K.tiltPost, t);
     // winded: a small fast pant, exactly 0 (and still) at f16, gone by f88
     if (f > A13.back && f < A13.pantEnd) tilt += P(params, 'pant', 0.012) * (1 - EASE.inOut(remap(f, 70, A13.pantEnd))) * zeroWave(t, A13.back / FPS, { period: 0.55, ratio: 1.13 });
+    // v3.1: after the hands are down, a slow breath (0 and still at f166, so nothing before it changes)
+    if (f > BREATH.from) tilt += P(params, 'breath', BREATH.amp) * 0.5 * (1 - Math.cos(2 * Math.PI * (t - BREATH.from / FPS) / BREATH.period));
     const off = fall ? spline(K.back, t) : 0;
     layBack(brody, { tilt, headDir, hips: hips.clone().add(dN.clone().multiplyScalar(-off)), y0: fall ? Math.max(0, spline(K.y0, t)) : 0, roll: f > A13.roll0 ? spline(K.roll, t) : 0 });
     return brody.position.clone();
@@ -228,12 +241,15 @@ export function stageS13Anim(scene, W, H, params = {}) {
     const kl = f > A13.lower0 ? EASE.inOut(clamp01(remap(f, A13.lower0, A13.lower1))) : 0;
     if (kl === 0) miloHandsOverMouth(brody, { k: clamp01(remap(t, 3.0, 3.6)), face: FACES.brody, handY: 3.8, headFwd: 0.12 });
     else {
-      // v3 [hands-lower f131] in the gap after 'him.' the hands come down off his mouth to his chest (the same reach,
-      // its hand point slid down the front of the torso and out to the shoulders' width), the head back on his neck and
-      // tipped up toward it; [leave f150] then DEAD STILL to the cut
+      // v3.1 [hands-lower f150, on 'Then'] the hands come down off his mouth to his chest while he says 'Then I'll
+      // just' (the same reach as v3, its hand point slid down the front of the torso and out to the shoulders' width),
+      // the head back on his neck and tipped up toward it, down on 'leave' (f166); then the lift and the breath only
       miloHandsOverMouth(brody, { k: 1, face: FACES.brody, handY: lerp(3.8, LOWER.handY, kl), handX: lerp(0.33, LOWER.handX, kl), headFwd: lerp(0.12, 0, kl),
         headDown: lerp(0.07, 0, kl), pivotBack: lerp(0.16, LOWER.pivotBack, kl) });
       if (H_UP) { const h = br.head.rotation; h.set(lerp(h.x, H_UP[0], kl), lerp(h.y, H_UP[1], kl), lerp(h.z, H_UP[2], kl), 'YXZ'); }
+      // v3.1: on 'leave' the small head lift (head-local roll, exactly 0 before f162), then held to the cut
+      const kh = H_LIFT && f > LIFT.keys[0][0] ? spline(LIFT.keys, t) : 0;
+      if (kh) { const h = br.head.rotation; h.set(lerp(h.x, H_LIFT[0], kh), lerp(h.y, H_LIFT[1], kh), lerp(h.z, H_LIFT[2], kh), 'YXZ'); }
       if (SETTLE) brody.position.y -= kl * SETTLE;
     }
     brody.updateMatrixWorld(true);
@@ -247,12 +263,16 @@ export function stageS13Anim(scene, W, H, params = {}) {
   // v3: the lowered hands (the reach's hand point on the front of his chest) and the head's turn up toward it ('headUp' of
   // the way from S13-end's head-on-the-body to its head), measured on the lowered pose itself
   const LOWER = { handY: P(params, 'lowY', 3.0), handX: P(params, 'lowX', 0.75), pivotBack: P(params, 'lowBack', 0.05) };   // the hands clear his torso (>= 0.15)
-  let H_UP = null, SETTLE = 0;
+  let H_UP = null, H_LIFT = null, SETTLE = 0;
   { setState(A13.lower1 / FPS); brody.updateMatrixWorld(true);
     const hc = br.head.getWorldPosition(V(0, 0, 0)), fwd = V(0, 0, 1).transformDirection(br.head.matrixWorld);
     const dir = fwd.lerp(gp.head.clone().sub(hc).normalize(), P(params, 'headUp', 0.12)).normalize();
     const keep = br.head.rotation.clone(); faceDir(brody, dir); H_UP = [br.head.rotation.x, br.head.rotation.y, br.head.rotation.z]; br.head.rotation.copy(keep);
+    // v3.1: the lift on 'leave': the lowered head tipped up off the boards about its own face axis (head-local roll,
+    // LIFT.roll), so the grin stays turned to the lens (turning the face further toward its head hid the grin)
+    H_LIFT = [H_UP[0], H_UP[1], H_UP[2] + P(params, 'liftRoll', LIFT.roll)];
     if (params.headUp === 0) H_UP = null;
+    if (params.headUp === 0 || params.liftRoll === 0) H_LIFT = null;
     // and as the arms relax he sags onto the lower one: the body settles until that hand rests on the boards
     SETTLE = P(params, 'settle', 1) * Math.max(0, new THREE.Box3().setFromObject(brody, true).min.y - 0.01); }
   const focus = () => br.head.getWorldPosition(V(0, 0, 0));
@@ -268,10 +288,10 @@ async function animated({ W, H, params, renderer }) {
   const light = lightState(renderer, scene, st.apt, 'day', { k: 0.35, at: v3(P(params, 'keyAt', [-6.6, 3.5, 4.0])), intensity: P(params, 'key', 80), hemi: P(params, 'hemi', 0.55),
     from: v3(P(params, 'from', [-11.3, 6.4, 6.8])), angle: P(params, 'angle', 0.75), penumbra: 0.8 });
   light.finish();
-  const subs = subsFor([[0, 16, 6], [17, 30, 2], [88, 110, 3], [130, 149, 3]], 1);   // v3: 3 on the hands coming down
+  const subs = subsFor([[0, 16, 6], [17, 30, 2], [88, 110, 3], [130, 188, 3]], 1);   // v3.1: 3 on the hands coming down (f150-f166), the lift and the breath
   if (params.report) {   // v3 checks per frame: his lowest point (the boards are y 0), each arm vs his torso / head, him vs it
     const rows = [], br = st.brody.userData.rig, noRib = (o) => !isRib(o) && o.name !== 'FACE';
-    for (const f of (params.reportFrames || [108, 126, 131, 135, 139, 143, 147, 150, 156, 170, 188])) {
+    for (const f of (params.reportFrames || [108, 126, 131, 149, 150, 154, 158, 162, 166, 169, 170, 176, 188])) {
       st.setState(f / FPS);
       const lo = new THREE.Box3().setFromObject(st.brody, true).min.y;
       const body = [...meshObbs(br.torso), ...meshObbs(br.head, noRib)];
