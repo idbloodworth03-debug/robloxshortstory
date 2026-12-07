@@ -8,7 +8,7 @@ overrides: {}
 
 sets:
   street: { kit: ruins, night: false, params: { fire: false } }                              # the route at dusk, left to right
-  road:   { kit: ruins, night: false, params: { fire: false, ring: [13, -9], ringOn: false } }  # the unlit Market Ring down the road
+  road:   { kit: ruins, night: false, params: { fire: false, ring: [9, -15], ringR: 4.5, ringOn: false } }  # the unlit Market Ring down the road
   night:  { kit: ruins, night: true,  params: { fire: false, barrel: false, ring: [9, -5] } }   # after the siren: the ring lamps on ahead
 
 marks:
@@ -143,7 +143,7 @@ shots:
     to: 'L02.end+0.25'
     set: street
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: insert, on: 'prop:radio', params: { az: 200, elev: 18, dist: 1.7 } }
+    camera: { preset: insert, on: 'prop:radio', params: { side: 0.35, elev: 12 } }
     cast:
       jude: { at: [-1.5, 1], facing: 25, decal: sad }
     props:
@@ -154,10 +154,10 @@ shots:
     to: B04
     set: street
     light: { rig: dusk.ash, params: { side: 1, haze: 1.2 } }
-    camera: { preset: wide, on: jude, params: { pos: [-5, 2.4, 11], look: [5, 6, -40], lens: 62 } }
+    camera: { preset: wide, on: jude, params: { pos: [-4, 4, 22], look: [3, 5, -40], lens: 55 } }
     cast:
-      jude: { at: [-2.2, 1.2], facing: 170 }
-      sweeper: { at: [14, -23], facing: -30, decal: none, still: true }
+      jude: { at: [-2.4, 2.5], facing: 175 }
+      sweeper: { at: [5, -23], facing: 10, decal: none, still: true }
   - id: S05
     beats: [B04]
     set: street
@@ -171,15 +171,15 @@ shots:
     beats: [B05]
     set: road
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: wide, on: jude, params: { pos: [-5, 2.6, 7], look: [12, 2.2, -9], lens: 56 } }
+    camera: { preset: wide, on: jude, params: { pos: [-3, 3.4, 10], look: [9, 1.2, -15], lens: 46 } }
     cast:
-      jude: { at: [-1.2, 1], facing: 55 }
+      jude: { at: [1.8, -3], facing: 149 }
   # ---- the companion
   - id: S07                                # locked off: the joke lands on the silence after "One sock."
     beats: [B06]
     set: street
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: two-shot, on: rook, params: { lens: 50 } }
+    camera: { preset: two-shot, on: rook, params: { lens: 44 } }
     cast:
       rook: { at: [1.8, 0.4], facing: camera }
       jude: { at: [-1.6, 1], facing: rook, decal: deadpan }
@@ -192,21 +192,21 @@ shots:
     beats: [B07]
     set: street
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: follow, on: jude }
+    camera: { preset: wide, on: jude, params: { pos: [-1.5, 2.6, 12], lens: 52, track: 1 } }
     cast:
-      jude: { at: [-5, 1], facing: 90 }
-      rook: { at: [-7, 0.5], facing: 90 }
+      jude: { at: [-5, 1.2], facing: 90 }
+      rook: { at: [-6.8, -0.4], facing: 90 }
     actions:
-      - { who: jude, do: walk, to: [1.5, 1], at: 0, speed: 1.6 }
-      - { who: rook, do: walk, to: [-0.5, 0.5], at: 0.2, speed: 1.6 }
+      - { who: jude, do: walk, to: [1.5, 1.2], at: 0, speed: 1.6 }
+      - { who: rook, do: walk, to: [-0.3, -0.4], at: 0.2, speed: 1.6 }
   - id: S09                                # sound only: two far chirps; they stop and look back
     beats: [B08]
     set: street
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: medium, on: jude, params: { side: 0.3, lens: 55 } }
+    camera: { preset: two-shot, on: jude, params: { lens: 50 } }
     cast:
-      jude: { at: [1.5, 1], facing: 90, decal: scared }
-      rook: { at: [-0.3, 0.5], facing: 90 }
+      jude: { at: [1.5, 1.2], facing: 90, decal: scared }
+      rook: { at: [-0.3, -0.4], facing: 90 }
     actions:
       - { who: jude, do: look, target: [-12, 2, -22], at: 0.25, dur: 0.5 }
       - { who: rook, do: look, target: [-12, 2, -22], at: 0.4, dur: 0.5 }
@@ -215,80 +215,78 @@ shots:
     beats: [B09]
     set: street
     light: { rig: dusk.ash, params: { side: 1, haze: 1.2 } }
-    camera: { preset: low-pov, on: jude, params: { height: 0.5 } }
+    camera: { preset: wide, on: sweeper, params: { pos: [1.5, 2.0, 4], look: [4.5, 3.0, -22], lens: 40 } }
     cast:
-      jude: { at: [1.5, 1.6], facing: camera, decal: scared }
-      rook: { at: [3.2, 1.0], facing: camera }
-      sweeper: { at: [9, -23], facing: -20, decal: none }
+      sweeper: { at: [4.5, -23], facing: 40, decal: none }
     actions:
-      - { who: sweeper, do: turn, target: [2, 1.5, 1], at: 'L10', dur: 1.6 }
+      - { who: sweeper, do: turn, target: [1.5, 1.5, 4], at: 'L10', dur: 1.6 }
   - id: S11                                # the main road closed: the new barriers
     beats: [B10]
-    set: street
+    set: { kit: ruins, night: false, params: { fire: false, barrel: false } }   # no barrel in front of Jude
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: wide, on: jude, params: { pos: [-1, 2.3, 6], look: [11, 1.4, -9], lens: 55 } }
+    camera: { preset: wide, on: jude, params: { pos: [-3, 6, 24], look: [10, 0.5, -9], lens: 50 } }
     cast:
-      jude: { at: [3.6, 0.2], facing: -50, decal: deadpan }
-      rook: { at: [2.0, 0.8], facing: -40 }
+      jude: { at: [5.0, 0], facing: 146, decal: deadpan }
+      rook: { at: [3.6, 0.8], facing: 142 }
   - id: S12                                # the cost: one cell; the counter ticks on "spend"
     beats: [B11]
-    set: street
+    set: { kit: ruins, night: false, params: { fire: false, barrel: false } }
     light: { rig: dusk.ash, params: { side: 1 } }
-    camera: { preset: mcu, on: jude, params: { side: -0.3, lens: 42 } }
+    camera: { preset: medium, on: jude, params: { side: -0.25, lens: 50 } }
     cast:
-      jude: { at: [3.6, 0.2], facing: 30, decal: deadpan }
+      jude: { at: [5.0, 0], facing: 30, decal: deadpan }
     props:
       - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: true }
   - id: S13                                # her voice: Jude listens, the radio at his ear
     beats: [B12]
-    set: street
+    set: { kit: ruins, night: false, params: { fire: false, barrel: false } }
     light: { rig: dusk.ash, params: { side: 1 } }
     camera: { preset: cu, on: jude, params: { side: 0.3, lens: 40, push: 0.06 } }
     cast:
-      jude: { at: [3.6, 0.2], facing: 30, decal: sad }
+      jude: { at: [5.0, 0], facing: 30, decal: sad }
     props:
       - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: true }
   # ---- the turn: the siren, early; the light goes cold
   - id: S14
     beats: [B13, B14]
     set: street
-    light: { rig: dusk.ash, params: { side: 1, intensity: 0.35, haze: 1.5, fill: 0.6 } }
-    camera: { preset: wide, on: jude, params: { pos: [1, 2.4, 9], look: [7, 6, -40], lens: 60 } }
+    light: { rig: dusk.ash, params: { side: 1, intensity: 0.25, haze: 1.6, fill: 0.55 } }
+    camera: { preset: wide, on: jude, params: { pos: [4, 3.5, 18], look: [6, 4, -40], lens: 58 } }
     post: { grade: night }
     cast:
-      jude: { at: [5.0, 0.4], facing: 175, decal: shocked }
-      rook: { at: [6.6, 0.8], facing: 185 }
-      sweeper: { at: [16, -24], facing: -25, decal: none, still: true }
+      jude: { at: [3.0, 4], facing: 175, decal: shocked }
+      rook: { at: [5.2, 4.4], facing: 180 }
+      sweeper: { at: [12, -23], facing: 10, decal: none, still: true }
   # ---- the cliffhanger
   - id: S15                                # they run, left to right; RULE 1: BROKEN on "not"
     beats: [B15]
     set: street
     light: { rig: dusk.ash, params: { side: 1, intensity: 0.3, haze: 1.5, fill: 0.55 } }
-    camera: { preset: follow, on: jude }
+    camera: { preset: wide, on: jude, params: { pos: [0, 2.4, 12], lens: 56, track: 1 } }
     post: { grade: night }
     cast:
-      jude: { at: [-6, 1], facing: 90, decal: scared }
-      rook: { at: [-8, 0.5], facing: 90 }
+      jude: { at: [-6, 1.2], facing: 90, decal: scared }
+      rook: { at: [-7.8, -1.6], facing: 90 }
     actions:
-      - { who: jude, do: run, to: [6, 1], at: 0 }
-      - { who: rook, do: run, to: [4, 0.5], at: 0.15 }
+      - { who: jude, do: run, to: [6, 1.2], at: 0 }
+      - { who: rook, do: run, to: [4.2, -1.6], at: 0.15 }
   - id: S16                                # the ring lamps on ahead; they stop dead on "stops"; then stillness
     beats: [B16, B17]
     set: night
     light: { rig: night.practical, params: { intensity: 1.0 } }
-    camera: { preset: wide, on: jude, params: { pos: [-4, 2.4, 8], look: [9, 2.6, -5], lens: 56 } }
+    camera: { preset: wide, on: jude, params: { pos: [-4, 8, 12], look: [9, 1.5, -5], lens: 56 } }
     cast:
-      jude: { at: [-1, 1.5], facing: 45 }
-      rook: { at: [-2.4, 2.2], facing: 45 }
+      jude: { at: [0.8, 2.6], facing: 140 }
+      rook: { at: [2.6, 4.2], facing: 140 }
     actions:
-      - { who: jude, do: walk, to: [1.6, -0.6], at: 0, speed: 1.4 }
-      - { who: rook, do: walk, to: [0.2, 0.2], at: 0.2, speed: 1.4 }
+      - { who: jude, do: walk, to: [2.6, 0.6], at: 0, speed: 1.4 }
+      - { who: rook, do: walk, to: [4.6, 2.3], at: 0.2, speed: 1.4 }
   - id: S17                                # insert 2 of 2: the cold lamp swings to them (the peak)
     from: B18
     to: 'B18+0.9'
     set: night
     light: { rig: night.practical, params: { intensity: 1.0 } }
-    camera: { preset: insert, on: sweeper }
+    camera: { preset: insert, on: sweeper, params: { dist: 2.2, elev: 4 } }
     cast:
       sweeper: { at: [16, -5], facing: 60, decal: none }
     actions:
@@ -302,17 +300,17 @@ shots:
     light: { rig: night.practical, params: { intensity: 1.0 } }
     camera: { preset: mcu, on: rook, params: { lens: 44 } }
     cast:
-      rook: { at: [0.2, 0.2], facing: camera }
-      jude: { at: [1.6, -0.6], facing: rook, decal: scared }
+      rook: { at: [4.6, 2.3], facing: camera }
+      jude: { at: [2.6, 0.6], facing: rook, decal: scared }
   - id: S19                                # the freeze: Rook toward the lens, the Sweeper's lamp behind him, ringed red
     beats: [B19, B20]
     set: night
     light: { rig: night.practical, params: { intensity: 1.0 } }
-    camera: { preset: freeze, on: rook }
+    camera: { preset: freeze, on: rook, params: { dist: 1.6 } }
     cast:
       rook: { at: [0, 0], facing: camera }
-      jude: { at: [-1.6, -0.4], facing: camera, decal: scared }
-      sweeper: { at: [3.5, -9], facing: rook, decal: none, still: true }
+      jude: { at: [-1.4, -0.6], facing: camera, decal: scared }
+      sweeper: { at: [1.4, -9], facing: rook, decal: none, still: true }
     fx:
       - { do: freeze, at: B19, flash: red, ring: sweeper }
 

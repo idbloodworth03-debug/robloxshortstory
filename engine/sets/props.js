@@ -582,12 +582,12 @@ export const PROPS = {
     put(g, cyl(0.03, 0.025, 0.55, dark, 8), -0.12, 0.6, 0);
     g.userData.glow = on ? [dial.material] : []; g.userData.hand = [0, -0.22, 0]; return g;
   },
-  sock({ color = '#a8483c', cuff = '#d6cfbf' } = {}) { // one soft toy sock, held by its cuff so it dangles (a dry-joke prop); blank knit
-    const g = G(), knit = fabric(color), rib = fabric(cuff);
-    put(g, rcyl(0.13, 0.12, rib, 0.04, 16), 0, 0.5, 0);                     // the ribbed cuff (top)
-    put(g, rcyl(0.12, 0.36, knit, 0.05, 16), 0, 0.27, 0);                   // the leg
-    put(g, rbox(0.23, 0.2, 0.36, knit, 0.09), 0, 0.06, 0.09);               // the foot, toe pointing forward
-    g.userData.hand = [0, 0.52, 0]; return g;
+  sock({ color = '#a8483c', cuff = '#d6cfbf', size = 1.6 } = {}) { // one soft toy sock held by its cuff so it dangles (a dry-joke prop); blank knit
+    const g = G(), knit = fabric(color), rib = fabric(cuff), k = size;
+    put(g, rcyl(0.13 * k, 0.12 * k, rib, 0.04 * k, 16), 0, 0.5 * k, 0);           // the ribbed cuff (top)
+    put(g, rcyl(0.12 * k, 0.36 * k, knit, 0.05 * k, 16), 0, 0.27 * k, 0);         // the leg
+    put(g, rbox(0.23 * k, 0.2 * k, 0.36 * k, knit, 0.09 * k), 0, 0.06 * k, 0.09 * k); // the foot, toe pointing forward
+    g.userData.hand = [0, 0.52 * k, 0]; return g;
   },
 };
 

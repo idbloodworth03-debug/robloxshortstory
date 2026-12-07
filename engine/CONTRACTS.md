@@ -178,7 +178,7 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - props (sets/props.js, also `props:` in a shot): door (+ peephole, mailSlot, slats), glassDoor, washer, dryer
   (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), barrier (`len`), chainFence (`len`, `h`,
   `torn`), deadTree (`scale`, `seed`), rubble (`scale`, `seed`, `n`, `r`), fireBarrel (`on`), wreck (`color`), lampRing
-  (`r`, `n`, `on`, `gap`: a ring of lamp posts and cable, a safe zone), radio (`on`: a hand radio with an amber dial; `hold:`), sock (`color`, `cuff`: one toy sock that dangles from a `hold:`), ...
+  (`r`, `n`, `on`, `gap`: a ring of lamp posts and cable, a safe zone), radio (`on`: a hand radio with an amber dial; `hold:`), sock (`color`, `cuff`, `size`: one toy sock that dangles from a `hold:`), ...
 - lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
   (`dusk.ash`: a low amber sun about 60 deg off the lens through haze fog, a grey-teal sky fill and a warm rim; params
   intensity, side (+1/-1), haze, fill, key [x,y,z])
