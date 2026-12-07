@@ -178,7 +178,7 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - props (sets/props.js, also `props:` in a shot): door (+ peephole, mailSlot, slats), glassDoor, washer, dryer
   (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), barrier (`len`), chainFence (`len`, `h`,
   `torn`), deadTree (`scale`, `seed`), rubble (`scale`, `seed`, `n`, `r`), fireBarrel (`on`), wreck (`color`), lampRing
-  (`r`, `n`, `on`, `gap`: a ring of lamp posts and cable, a safe zone), radio (`on`: a hand radio with an amber dial; `hold:`), ...
+  (`r`, `n`, `on`, `gap`: a ring of lamp posts and cable, a safe zone), radio (`on`: a hand radio with an amber dial; `hold:`), sock (`color`, `cuff`: one toy sock that dangles from a `hold:`), ...
 - lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
   (`dusk.ash`: a low amber sun about 60 deg off the lens through haze fog, a grey-teal sky fill and a warm rim; params
   intensity, side (+1/-1), haze, fill, key [x,y,z])
@@ -198,7 +198,7 @@ failed, anything else = crash.
 
 Registries:
 - voice fx: `cfg.voices.fx` names (wall, phone, device, + whisper/pitch where a format allows them)
-- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain`
+- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain wind.ash scanner.chirp siren.far radio.static`
 - music moods (`music[].mood`): `dread goofy sad hype chill suspense`, or a format mood from `cfg.music.moods` (its `bed` is one of these; its `level` and `stop: dead|freeze` are the defaults)
 - demos of every mood and SFX id: engine/samples/audio/ (README says what plays when)
 - overlays (`overlays[].type`): `label tally counter readout progress stamp corner_pop sfx_caption name_tag chat list tracked_text reveal end_card` (spoken captions come from the lines automatically)

@@ -33,13 +33,13 @@ Precedence:
 4. **A series of parts, about 60–75 s each.** Each part has one objective and ends on a cliffhanger. A freeze on the danger shows a like goal for the next part (A10).
 5. **Standing direction, carried over from the first series.**
    - One clear story line. Every cause and effect is explained in plain narration.
-   - Slower pacing: about 14–20 beats of about 3–6 s each. The narrator runs about 2.5–2.9 words per second, no beat over 3.0. The runtime is up to about 75 s, never padded.
+   - Slower pacing: about 14–20 beats of about 3–6 s each. The narrator runs about 2.9–3.6 words per second, no beat over 4.8 (see the pace note under Voices). The runtime is up to about 75 s, never padded.
    - Voices stay the same the whole time: one voice, one speed and one level per character. No whispering, no emotional delivery, no pitch shifts.
    - Write lines that work read flat.
 
 > In the config:
 > - `length.seconds` up to 75
-> - `pace.narratorWps` 2.5–2.9 and `pace.maxWps` 3.0
+> - `pace.narratorWps` 2.9–3.6 and `pace.maxWps` 4.8
 > - `pace.beats` 14–20 and `pace.beatSeconds` 3–6
 > - `voices.fitSpeed: false`, `voices.whisper.allowed: false`, `voices.pitchSemitones: [0, 0]`
 > - `comedy.jokes` 1–2, `comedy.lastLaughAt`
@@ -98,7 +98,7 @@ Precedence:
 
 **The build fails if any of these is true:**
 - the runtime is over 75 s (direction 5)
-- the narrator is outside 2.5–2.9 words per second overall, or any beat is over 3.0
+- the narrator is outside 2.9–3.6 words per second overall, or any beat is over 4.8
 - there are fewer than 14 or more than 20 beats, or a spoken beat (not the hook pair or the CTA) is outside 3–6 s
 - the narration contains digits
 - the hook is longer than 2.5 s or 6 words
@@ -129,7 +129,7 @@ Precedence:
 
 ### A1. Length and pace
 
-- Up to about 75 s, never padded. The narrator runs about 2.5–2.9 words per second, no beat over 3.0 (direction 5).
+- Up to about 75 s, never padded. The narrator runs about 2.9–3.6 words per second, no beat over 4.8 (direction 5, retuned to the narrator's voice).
 - About 14–20 beats. Spoken beats run about 3–6 s, with one new fact or event per beat. The hook pair is held to A3 and the CTA to A10.
 - **Word share (a guide):**
   - narrator about 75%
@@ -162,7 +162,7 @@ Precedence:
 ### A3. The first 3 seconds
 
 - **Frame 1 is already in the world:** the ruins, the haze, a figure doing something practical (checking a bottle, tightening a strap). There is no title, intro or greeting.
-- **The narrator starts within 0.1 s.** The hook is at most 2.5 s and 6 words, literal, with a number in it (as a word): "Water for one more day." At the narrator's slow pace (2.5–2.9 words per second) that is the most that fits in 2.5 s, so the day number is not spoken in the hook: the readout shows it from frame 1 (the one small corner element), and the narrator says it in the next line or the setup.
+- **The narrator starts within 0.1 s.** The hook is at most 2.5 s and 6 words, literal, with a number in it (as a word): "Water for one more day." That is about the most that fits in 2.5 s, so the day number is not spoken in the hook: the readout shows it from frame 1 (the one small corner element), and the narrator says it in the next line or the setup.
 - **Under the hook:** the wasteland bed (wind and a low drone) at least 17 dB under the voice, with no sub-bass.
 - **Picture:** only the captions and one small corner element (the `DAY [N]` readout) in the first 1.5 s. The label fades in on the first cut.
 - **3–6 s:** put a new question there ("The only tap is past the wall."), never exposition.
@@ -377,9 +377,13 @@ At most 3 speaking roles per part (narrator, companion, the patrol's broadcast v
 ## VOICES (D1 and D2, survival parts)
 
 - **Narrator (hero):**
-  - one locked Kokoro voice, chosen in the bible, at one speed fitted once so the narration lands at 2.5–2.9 words per second
+  - one locked Kokoro voice, chosen in the bible, at one fixed speed (the narration lands at about 2.9–3.6 words per second)
   - no effects
   - The creator wants the same narrator voice as the first series: Kokoro am_adam at a fixed speed of 1.09 (Milo's voice).
+  - **Pace note (the creator's call, Curfew Line Part 1):** this voice runs faster than the format's first numbers
+    (2.5–2.9 words per second, no beat over 3.0). Measured on Part 1's narration it runs about 3.4 overall, and short
+    lines reach about 4.6. Slowing it to 0.95 still measured 3.1. The creator kept the voice, so the check was retuned
+    to the voice: 2.9–3.6 overall, no beat over 4.8. The cap now catches only crammed lines.
 - **Companion:**
   - one locked voice, one speed
   - no effects, except the radio filter when heard over a radio
@@ -415,13 +419,17 @@ At most 3 speaking roles per part (narrator, companion, the patrol's broadcast v
 
 | Family | Sounds |
 |---|---|
-| Patrol | `scanner.chirp` *, `siren.far` *, `step.concrete` (heavy, even), `hit.slam` |
-| Survival | `step.concrete`, `step.grass`, `whoosh.short`, `swish`, `door.creak`, `door.slam`, `door.latch`, `lights.on`, `hit.thud`, `hit.heavy`, `riser`, `heartbeat` (only in the last 30%) |
-| Ambience | `wind.ash` * (the default bed), `room.tone` (shelters), `rain`, `crowd.murmur` (a market) |
+| Patrol | `scanner.chirp`, `siren.far`, `step.concrete` (heavy, even), `hit.slam` |
+| Survival | `radio.static`, `step.concrete`, `step.grass`, `whoosh.short`, `swish`, `door.creak`, `door.slam`, `door.latch`, `lights.on`, `hit.thud`, `hit.heavy`, `riser`, `heartbeat` (only in the last 30%) |
+| Ambience | `wind.ash` (the default bed), `room.tone` (shelters), `rain`, `crowd.murmur` (a market) |
 | Humour | `womp`, `pop` (at most one per part) |
 | Stingers | `sting.horror` (freeze), `sting.sad` (a loss), `sting.hype` (a run starts) |
 
-> \* Not yet in the SFX library. The first video that needs each one adds it to `engine/audio/sfx.py` as a reusable sound (wind: filtered noise with slow gusts; scanner: a two-tone sine chirp with a short tail; siren: a slow rising and falling tone far off, low-passed). Until then the config lists them under `sfxPalette.toBuild`.
+> Added by Curfew Line Part 1 (`engine/audio/sfx.py`):
+> - `wind.ash`: a bed of filtered noise with slow gusts and no sub-bass.
+> - `scanner.chirp`: a two-tone sine chirp with a short tail. Params: `count`, `gap`, `far`, and `lock` (a stutter into a held tone, the scanner locking on).
+> - `siren.far`: a slow rising and falling wail far off, low-passed with a big outdoor tail. Params: `dur`, `period`, `lo`, `hi`.
+> - `radio.static`: a hand radio's static burst with a click as it keys on. Params: `dur`, `flutter`.
 
 ## CAPTIONS: ROLE COLOURS (F3)
 

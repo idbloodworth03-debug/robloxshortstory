@@ -681,6 +681,92 @@ def rain(rng, p):
     return np.stack(out, 1)
 
 
+@sound('wind.ash', 'bed')
+def wind_ash(rng, p):
+    """Open-ground wind: a soft roar (90-900 Hz) and a whistle band that rises and brightens with slow gusts; no sub-bass.
+    The gust crosses the stereo field (the right side lags 0.18 s). params: gust (0.6: 0 steady, 1 gusty), rate (0.22 Hz)."""
+    q = P(p, gust=0.6, rate=0.22)
+    dur = _dur(p)
+    n = n_(dur)
+    g = np.clip(0.5 + 0.45 * smooth_rand(n, q['rate'], rng) + 0.15 * smooth_rand(n, 4 * q['rate'], rng), 0, 1)
+    lag = n_(0.18)
+    out = []
+    for ch in range(2):
+        gc = g if ch == 0 else np.concatenate([np.full(lag, g[0]), g[:n - lag]])
+        roar = minphase(rng.standard_normal(n), chain(hp(90, 2), lp(900, 2), tilt(200, -2)))
+
+        def mag(t, f, gc=gc):
+            fc = 380 + 560 * gc[min(n - 1, n_(t))]
+            return np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc) / 0.32) ** 2)
+        whistle = shaped_noise(dur, rng, mag)[:n]
+        level = 1 - q['gust'] + q['gust'] * gc
+        out.append(norm(roar) * level + 0.4 * norm(whistle) * gc ** 1.5)
+    return minphase(np.stack(out, 1), hp(80, 4))
+
+
+def _beep(f0, f1, dur, ring=0.05):
+    """A short electronic tone gliding f0 -> f1 with a faint 2nd harmonic, a 3 ms ramp and a short ring-out."""
+    n = n_(dur + 5 * ring)
+    t = t_(n)
+    f = f0 + (f1 - f0) * np.clip(t / dur, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    body = np.where(t < dur, 1.0, np.exp(-(t - dur) / ring))
+    return (np.sin(ph) + 0.18 * np.sin(2 * ph)) * body * raised(t, 0.003)
+
+
+@sound('scanner.chirp')
+def scanner_chirp(rng, p):
+    """A patrol scanner: a cold two-tone chirp (up a fourth, each tone gliding up) with a short ring-out.
+    params: count (1) chirps `gap` (0.42 s) apart; far (true: low-passed and thinner, as across a street);
+    lock (false: instead a fast three-step stutter into a held high tone, 0.6 s: the scanner locking on)."""
+    q = P(p, count=1, gap=0.42, far=True, lock=False)
+    if q['lock']:
+        x = lay((0, _beep(1700, 1760, 0.05, 0.01), 0.8), (0.075, _beep(1700, 1760, 0.05, 0.01), 0.9),
+                (0.15, _beep(2250, 2330, 0.45, 0.08), 1.0))
+    else:
+        one = lay((0, _beep(1250, 1350, 0.07), 0.85), (0.09, _beep(1660, 1790, 0.09), 1.0))
+        x = lay(*[(i * q['gap'], one, undb(rng.normal(0, 0.5))) for i in range(int(q['count']))])
+    mag = chain(hp(400, 2), lp(2600, 2)) if q['far'] else chain(hp(300, 2), lp(7000, 1))
+    return norm(minphase(x, mag, tail=0.05))
+
+
+@sound('siren.far')
+def siren_far(rng, p):
+    """A curfew siren far off: a slow rising and falling wail (two horns a little apart in pitch and place), low-passed
+    with a big outdoor tail, no sub-bass; starts low and swells in. params: dur (3.0 s), period (3.2 s), lo (420 Hz),
+    hi (760 Hz). The mix's `until` cuts it (the siren stopping is a hard cut)."""
+    q = P(p, dur=3.0, period=3.2, lo=420.0, hi=760.0)
+    dur = float(q['dur'])
+    n = n_(dur)
+    t = t_(n)
+    horns = []
+    for k, (det, lag, pan) in enumerate(((1.0, 0.0, -0.35), (1.013, 0.35, 0.4))):
+        ph = np.clip(t - lag, 0, None)
+        f = (q['lo'] + (q['hi'] - q['lo']) * (0.5 - 0.5 * np.cos(2 * np.pi * ph / q['period']))) * det
+        y = additive(f, lambda kk, fk: 1 / kk ** 1.2, 4000, rng) * raised(ph, 0.4) * (t >= lag)
+        horns.append(dsp.pan_bal(norm(y), pan) * (1.0 if k == 0 else 0.7))
+    x = minphase(horns[0] + horns[1], chain(hp(250, 2), lp(1600, 2), bump(900, 1.0, 3)))
+    wet = dsp.fft_conv(dsp.mono(x), dsp.ir('big'))[:n + n_(1.5)]
+    dry = np.concatenate([x, np.zeros((len(wet) - n, 2))])
+    y = 0.55 * norm(dry) + 0.8 * norm(wet)
+    return y * np.clip((len(y) - np.arange(len(y))) / n_(0.3), 0, 1)[:, None]
+
+
+@sound('radio.static')
+def radio_static(rng, p):
+    """A hand radio's static burst: band-limited hiss (300-3500 Hz) with crackle and a fast flutter, a click as it keys on.
+    params: dur (0.6 s), flutter (12 Hz)."""
+    q = P(p, dur=0.6, flutter=12.0)
+    dur = float(q['dur'])
+    n = n_(dur)
+    t = t_(n)
+    hiss = minphase(rng.standard_normal(n), chain(bp(300, 3500, 2), bump(1200, 1.0, 4)))[:n]
+    cr = crackle(dur, rng, 60, (800, 5000))[:n]
+    flut = 0.6 + 0.4 * np.abs(smooth_rand(n, q['flutter'], rng))
+    x = (norm(hiss) * flut + 0.6 * norm(cr)) * raised(t, 0.004) * np.clip((dur - t) / 0.03, 0, 1)
+    return norm(lay((0, x, 1.0), (0, norm(click(rng, 0.002, (1500, 6000))), 0.7)))
+
+
 IDS = list(REGISTRY)
 # Swells build up to their peak: `at` is where they start (or, with `align: peak` in video.yaml, where they peak);
 # the mixer's first-audible-sample check (E2) skips them.

@@ -1,0 +1,363 @@
+# Curfew Line, Part 1: "The Signal". Written from formats/dystopian-survival/template.yaml; the lines are the approved
+# script (p01/STORY.md) word for word. Cast, voices and overlay text come from projects/curfew-line/project.yaml.
+id: p01
+title: 'The Signal'
+part: 1
+format: dystopian-survival
+overrides: {}
+
+sets:
+  street: { kit: ruins, night: false, params: { fire: false } }                              # the route at dusk, left to right
+  road:   { kit: ruins, night: false, params: { fire: false, ring: [13, -9], ringOn: false } }  # the unlit Market Ring down the road
+  night:  { kit: ruins, night: true,  params: { fire: false, barrel: false, ring: [9, -5] } }   # after the siren: the ring lamps on ahead
+
+marks:
+  reveal: 'L19.end'                        # "Then the chirping stops." every sound cuts dead on "stops"
+  peak: 'B18'                              # after 1.0 s of total silence: the scanner lock, the loudest sound
+
+beats:
+  # HOOK: the creator's line, split across the hook pair (B01 is 6 words, inside the 2.5 s / 6-word hook rule).
+  - id: B01
+    label: hook
+    lead: 0.03
+    tail: 0.25
+    lines:
+      - { id: L01, who: jude, text: "The radio's been dead for days." }
+  - id: B02
+    label: hook2
+    lines:
+      - { id: L02, who: jude, text: "My sister is missing. But last night, I heard her." }
+  # SETUP: the day, the objective, the rule.
+  - id: B03
+    label: setup
+    lines:
+      - { id: L03, who: jude, text: "Day forty-one. Mara left three days ago." }
+  - id: B04
+    label: setup
+    lines:
+      - { id: L04, who: jude, text: "Her signal is too faint from here. The Market Ring is closer." }
+  - id: B05
+    label: setup
+    min: 4.3                               # the notebook holds 4 s on its own shot
+    lines:
+      - { id: L05, who: jude, text: "Be inside a ring by dusk, says the notebook." }
+  # COMPANION: Rook, the plan, joke 1 (it lands on the silence after "One sock.").
+  - id: B06
+    label: companion
+    tail: 0.65                             # the joke lands on this silence; the beat stays under 6 s
+    lines:
+      - { id: L06, who: jude, text: "Rook comes too." }
+      - { id: L07, who: rook, text: "Good news. I found a sock." }
+      - { id: L08, who: jude, text: "One sock.", pause_before: 0.5 }
+  # APPROACH: moving out, then the patrol's signature, sound only.
+  - id: B07
+    label: approach
+    lines:
+      - { id: L09, who: jude, text: "We leave at four. Three hours of light." }
+  - id: B08
+    label: approach
+    dur: 1.8
+  # ESCALATION: a Sweeper out early, the road closed, a cell spent, her voice.
+  - id: B09
+    label: escalation
+    lines:
+      - { id: L10, who: jude, text: "Two chirps means a Sweeper. Before dusk, that never happens." }
+  - id: B10
+    label: escalation
+    lines:
+      - { id: L11, who: jude, text: "The main road is closed." }
+      - { id: L12, who: rook, text: "Those barriers are new." }
+  - id: B11
+    label: escalation
+    min: 3.0                               # hold on the radio's static after the line
+    lines:
+      - { id: L13, who: jude, text: "I spend one cell to find her." }
+  - id: B12
+    label: escalation
+    lines:
+      - { id: L14, who: mara, text: "Jude. If you hear this, stay in the ring." }
+  # TURN: the dusk siren, early. No jokes from here on.
+  - id: B13
+    label: turn
+    dur: 1.2
+  - id: B14
+    label: turn
+    lines:
+      - { id: L15, who: sweeper, text: "Curfew is in effect." }
+      - { id: L16, who: jude, text: "Twenty minutes early.", pause_before: 0.5 }
+  # CLIFFHANGER: the rule broken, the reveal, the silence, the peak.
+  - id: B15
+    label: cliffhanger
+    lines:
+      - { id: L17, who: jude, text: "Be inside a ring by dusk. We are not inside a ring." }
+  - id: B16
+    label: cliffhanger
+    tail: 0.05                             # the reveal word ends the beat: the silence starts on it
+    lines:
+      - { id: L18, who: rook, text: "Ten more steps, Jude." }
+      - { id: L19, who: jude, text: "Then the chirping stops." }
+  - id: B17
+    label: cliffhanger
+    dur: 1.0                               # total silence
+  - id: B18
+    label: cliffhanger
+    lead: 0.8                              # the peak hits on frame 1 of the beat; a hold before the line
+    lines:
+      - { id: L20, who: jude, text: "The lamp turns. Right at Rook." }
+  - id: B19
+    label: freeze
+    dur: 0.5
+  - id: B20
+    label: cta
+    lead: 0.0
+    min: 4.0
+    lines:
+      - { id: L21, who: jude, text: "Hit one thousand likes for part two." }
+      - { id: L22, who: jude, text: "Before the lamp reaches Rook." }
+
+shots:
+  # ---- the hook: Jude alone in the haze with the dead radio
+  - id: S01
+    beats: [B01]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: wide, on: jude, params: { height: 1.2, lens: 58 } }
+    cast:
+      jude: { at: [-1.5, 1], facing: 25, decal: deadpan }
+    props:
+      - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: false }
+    actions:
+      - { who: jude, do: look, target: 'prop:radio', at: 0, dur: 0.8 }
+  - id: S02                                # the first cut after the hook: the label, the counter
+    from: B02
+    to: 'L02@heard'
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: mcu, on: jude, params: { side: 0.35, lens: 42 } }
+    cast:
+      jude: { at: [-1.5, 1], facing: 25, decal: sad }
+    props:
+      - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: false }
+  - id: S03                                # insert 1 of 2: on "heard" the dial flickers amber
+    from: 'L02@heard'
+    to: 'L02.end+0.25'
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: insert, on: 'prop:radio', params: { az: 200, elev: 18, dist: 1.7 } }
+    cast:
+      jude: { at: [-1.5, 1], facing: 25, decal: sad }
+    props:
+      - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: true }
+  # ---- the setup
+  - id: S04                                # wide: the ruins and the far Wall; the [TELL] plant, a pale-cyan dot in the haze
+    from: 'L02.end+0.25'
+    to: B04
+    set: street
+    light: { rig: dusk.ash, params: { side: 1, haze: 1.2 } }
+    camera: { preset: wide, on: jude, params: { pos: [-5, 2.4, 11], look: [5, 6, -40], lens: 62 } }
+    cast:
+      jude: { at: [-2.2, 1.2], facing: 170 }
+      sweeper: { at: [14, -23], facing: -30, decal: none, still: true }
+  - id: S05
+    beats: [B04]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: medium, on: jude, params: { side: -0.25, lens: 52 } }
+    cast:
+      jude: { at: [-1.5, 1], facing: 70, decal: deadpan }
+    props:
+      - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: false }
+  - id: S06                                # the road to the Market Ring, its lamps dark; the notebook over it
+    beats: [B05]
+    set: road
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: wide, on: jude, params: { pos: [-5, 2.6, 7], look: [12, 2.2, -9], lens: 56 } }
+    cast:
+      jude: { at: [-1.2, 1], facing: 55 }
+  # ---- the companion
+  - id: S07                                # locked off: the joke lands on the silence after "One sock."
+    beats: [B06]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: two-shot, on: rook, params: { lens: 50 } }
+    cast:
+      rook: { at: [1.8, 0.4], facing: camera }
+      jude: { at: [-1.6, 1], facing: rook, decal: deadpan }
+    props:
+      - { kind: sock, id: sock, hold: { who: rook, hand: R } }
+    actions:
+      - { who: jude, do: look, target: 'prop:sock', at: 'L08', dur: 0.5 }
+  # ---- the approach
+  - id: S08                                # moving out, left to right
+    beats: [B07]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: follow, on: jude }
+    cast:
+      jude: { at: [-5, 1], facing: 90 }
+      rook: { at: [-7, 0.5], facing: 90 }
+    actions:
+      - { who: jude, do: walk, to: [1.5, 1], at: 0, speed: 1.6 }
+      - { who: rook, do: walk, to: [-0.5, 0.5], at: 0.2, speed: 1.6 }
+  - id: S09                                # sound only: two far chirps; they stop and look back
+    beats: [B08]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: medium, on: jude, params: { side: 0.3, lens: 55 } }
+    cast:
+      jude: { at: [1.5, 1], facing: 90, decal: scared }
+      rook: { at: [-0.3, 0.5], facing: 90 }
+    actions:
+      - { who: jude, do: look, target: [-12, 2, -22], at: 0.25, dur: 0.5 }
+      - { who: rook, do: look, target: [-12, 2, -22], at: 0.4, dur: 0.5 }
+  # ---- the escalation
+  - id: S10                                # far wide: the Sweeper small behind the fence, its lamp the coldest light
+    beats: [B09]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1, haze: 1.2 } }
+    camera: { preset: low-pov, on: jude, params: { height: 0.5 } }
+    cast:
+      jude: { at: [1.5, 1.6], facing: camera, decal: scared }
+      rook: { at: [3.2, 1.0], facing: camera }
+      sweeper: { at: [9, -23], facing: -20, decal: none }
+    actions:
+      - { who: sweeper, do: turn, target: [2, 1.5, 1], at: 'L10', dur: 1.6 }
+  - id: S11                                # the main road closed: the new barriers
+    beats: [B10]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: wide, on: jude, params: { pos: [-1, 2.3, 6], look: [11, 1.4, -9], lens: 55 } }
+    cast:
+      jude: { at: [3.6, 0.2], facing: -50, decal: deadpan }
+      rook: { at: [2.0, 0.8], facing: -40 }
+  - id: S12                                # the cost: one cell; the counter ticks on "spend"
+    beats: [B11]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: mcu, on: jude, params: { side: -0.3, lens: 42 } }
+    cast:
+      jude: { at: [3.6, 0.2], facing: 30, decal: deadpan }
+    props:
+      - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: true }
+  - id: S13                                # her voice: Jude listens, the radio at his ear
+    beats: [B12]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: cu, on: jude, params: { side: 0.3, lens: 40, push: 0.06 } }
+    cast:
+      jude: { at: [3.6, 0.2], facing: 30, decal: sad }
+    props:
+      - { kind: radio, id: radio, hold: { who: jude, hand: R }, on: true }
+  # ---- the turn: the siren, early; the light goes cold
+  - id: S14
+    beats: [B13, B14]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1, intensity: 0.35, haze: 1.5, fill: 0.6 } }
+    camera: { preset: wide, on: jude, params: { pos: [1, 2.4, 9], look: [7, 6, -40], lens: 60 } }
+    post: { grade: night }
+    cast:
+      jude: { at: [5.0, 0.4], facing: 175, decal: shocked }
+      rook: { at: [6.6, 0.8], facing: 185 }
+      sweeper: { at: [16, -24], facing: -25, decal: none, still: true }
+  # ---- the cliffhanger
+  - id: S15                                # they run, left to right; RULE 1: BROKEN on "not"
+    beats: [B15]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1, intensity: 0.3, haze: 1.5, fill: 0.55 } }
+    camera: { preset: follow, on: jude }
+    post: { grade: night }
+    cast:
+      jude: { at: [-6, 1], facing: 90, decal: scared }
+      rook: { at: [-8, 0.5], facing: 90 }
+    actions:
+      - { who: jude, do: run, to: [6, 1], at: 0 }
+      - { who: rook, do: run, to: [4, 0.5], at: 0.15 }
+  - id: S16                                # the ring lamps on ahead; they stop dead on "stops"; then stillness
+    beats: [B16, B17]
+    set: night
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: wide, on: jude, params: { pos: [-4, 2.4, 8], look: [9, 2.6, -5], lens: 56 } }
+    cast:
+      jude: { at: [-1, 1.5], facing: 45 }
+      rook: { at: [-2.4, 2.2], facing: 45 }
+    actions:
+      - { who: jude, do: walk, to: [1.6, -0.6], at: 0, speed: 1.4 }
+      - { who: rook, do: walk, to: [0.2, 0.2], at: 0.2, speed: 1.4 }
+  - id: S17                                # insert 2 of 2: the cold lamp swings to them (the peak)
+    from: B18
+    to: 'B18+0.9'
+    set: night
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: insert, on: sweeper }
+    cast:
+      sweeper: { at: [16, -5], facing: 60, decal: none }
+    actions:
+      - { who: sweeper, do: turn, target: camera, at: 0, dur: 0.35 }
+    fx:
+      - { do: shake, at: peak, size: big }
+  - id: S18                                # "Right at Rook."
+    from: 'B18+0.9'
+    to: B19
+    set: night
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: mcu, on: rook, params: { lens: 44 } }
+    cast:
+      rook: { at: [0.2, 0.2], facing: camera }
+      jude: { at: [1.6, -0.6], facing: rook, decal: scared }
+  - id: S19                                # the freeze: Rook toward the lens, the Sweeper's lamp behind him, ringed red
+    beats: [B19, B20]
+    set: night
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: freeze, on: rook }
+    cast:
+      rook: { at: [0, 0], facing: camera }
+      jude: { at: [-1.6, -0.4], facing: camera, decal: scared }
+      sweeper: { at: [3.5, -9], facing: rook, decal: none, still: true }
+    fx:
+      - { do: freeze, at: B19, flash: red, ring: sweeper }
+
+sfx:
+  - { id: radio.static, at: 'L02@heard-0.05', gain: -10, params: { dur: 0.35 } }   # the dial flickers on "heard"
+  - { id: scanner.chirp, at: 'B08+0.25', gain: -2, params: { count: 2 } }         # two chirps: a Sweeper is on the street
+  - { id: radio.static, at: 'L13@spend', gain: -8, params: { dur: 0.8 } }         # one cell spent: the radio keys on
+  - { id: radio.static, at: 'L14-0.25', gain: -14, params: { dur: 0.25 } }        # her voice comes through
+  - { id: siren.far, at: B13, gain: -3, params: { dur: 3.4 } }                    # the dusk siren, far off, early
+  - { id: scanner.chirp, at: 'L15-0.5', gain: -6 }                                # the scanner before the broadcast
+  - { id: scanner.chirp, at: 'B15+0.2', gain: -6 }                                # the chirping follows them ...
+  - { id: scanner.chirp, at: 'B15+2.6', gain: -5 }
+  - { id: scanner.chirp, at: 'L18-0.3', gain: -4, params: { far: false } }        # ... closer ...
+  - { id: scanner.chirp, at: 'L19@chirping', gain: -4, params: { far: false } }   # ... and stops dead on "stops"
+  - { id: heartbeat, at: B16, gain: -10, params: { bpm: 88, beats: 5 } }         # only in the last 30%
+  - { id: hit.slam, at: peak, gain: 0 }                                           # the biggest hit: the loudest sound in the video
+  - { id: scanner.chirp, at: peak, gain: -4, params: { lock: true, far: false } } # the scanner locks on
+  - { id: sting.horror, at: B19, gain: -6 }                                       # the stinger on the freeze, quieter than the peak
+
+music:
+  - { mood: wasteland, from: B02, to: B08 }               # the default bed under the narration
+  - { mood: stalk, from: B09, to: B13, level: -40 }       # a Sweeper on the street (none in the sound-only beats)
+  - { mood: stalk, from: B14, to: B15, level: -38 }
+  - { mood: run, from: B15, to: reveal, cut: hard }       # the run, once; cut dead on the reveal
+  - { mood: cta, from: B20, to: end, cut: hard }          # the CTA drone, cut clean on the last frame
+
+ambience:
+  - { id: wind.ash, from: start, to: reveal, level: -46 }  # the wasteland bed from frame 1; cut dead on the reveal
+  - { id: wind.ash, from: peak, to: end, level: -52 }      # after the hit
+
+silence:
+  - { from: reveal, to: peak }                             # fx and music at digital zero (1.0 s)
+
+overlays:
+  - { type: label, text: "CURFEW LINE – PART 1", from: S02, to: B19 }
+  - { type: readout, text: "DAY 41 · 3:50 PM", from: start, to: B19, steps: [{ at: B07, text: "DAY 41 · 4:00 PM" }, { at: B13, text: "DAY 41 · 6:40 PM" }] }
+  - { type: counter, text: "BATTERY: 4", carry: supply, from: S02, to: B19, tick: { at: 'L13@spend', value: '3' } }
+  - { type: progress, count: 8, value: 1, from: L04, until: 'L04+2.5' }
+  - { type: list, style: handwritten, items: ["1. BE INSIDE A RING BY DUSK."], circle: 1, from: L05, until: 'L05+4.2' }
+  - { type: name_tag, who: rook, text: "ROOK – SOCKS FOUND: 42", from: L07, to: B07 }
+  - { type: stamp, text: "RULE 1: BROKEN", at: 'L17@not' }
+  - { type: sfx_caption, text: "CHIRP. CHIRP.", at: 'B08+0.25' }
+  - { type: sfx_caption, text: "SIREN.", at: B13 }
+  - { type: sfx_caption, text: "CLUNK.", at: peak, size: big }
+  - { type: end_card, goal: '1K', part: '2', from: B19, to: end }
+
+cta: { line: L21, card: { goal: '1K', text: 'LIKES = PART 2' } }
+thumb: { shot: S19, at: 0.2, hook: ['THE RADIO WAS DEAD', 'THEN I HEARD HER'], hookColours: ['white', 'red'], badge: 'PART 1', ring: sweeper }

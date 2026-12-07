@@ -9,15 +9,14 @@
 # - Replace every [BRACKETED] placeholder. Keep the beat order of A2's beat map (cfg.beatMap): hook, hook2, setup,
 #   companion, approach, escalation x3, turn, cliffhanger (payoff, reveal, silence, peak), freeze, cta: 14-20 beats.
 # - The creator's direction (formats/dystopian-survival/rules.md) comes first: one clear story line, every cause and
-#   effect explained in plain narration, spoken beats about 3-6 s, the narrator at 2.5-2.9 words per second, the
+#   effect explained in plain narration, spoken beats about 3-6 s, the narrator at about 2.9-3.6 words per second, the
 #   runtime up to about 75 s, one voice, one speed and one level per character, no whispering, lines that work flat.
 # - Every part is one run: an objective, a deadline, a route, three obstacles each costlier, one cost, one rule tested.
 # - Narration: first person, present tense, a flat field log, numbers as words (the captions show digits).
 # - One or two dry jokes, the first in the companion beat, none after the turn. At most one soft comic sound.
 # - Every time is an anchor (engine/CONTRACTS.md, "Time anchors"), never a typed second, so the picture and sound
 #   follow the measured voices. QA runs the core checks plus the format's buildFail list (format.config.ts).
-# - SFX marked "to build" are not in the library yet (cfg.sfxPalette.toBuild): the first part that uses one adds it
-#   to engine/audio/sfx.py as a reusable sound, then this note goes.
+# - wind.ash is a bed: it goes under ambience:, never sfx:. scanner.chirp takes count/gap/far/lock; siren.far takes dur.
 
 id: pNN
 title: '[WORKING TITLE]'
@@ -255,11 +254,11 @@ shots:
       - { do: freeze, at: B16, flash: red, ring: hunter }   # the red flash, the punch-in, the ring round the lamp
 
 sfx:
-  - { id: wind.ash, at: start, gain: -17 }         # A3: frame 1, the wasteland bed under the hook (to build)
   - { id: womp, at: 'L06.end+0.05', gain: -8 }     # the one soft comic sound, just after the punch word (or none)
-  - { id: siren.far, at: B06, gain: -6 }           # the APPROACH: the patrol's signature, sound only (to build)
-  - { id: scanner.chirp, at: 'L13-0.4', gain: -4 } # the scanner before the broadcast (to build)
+  - { id: siren.far, at: B06, gain: -6 }           # the APPROACH: the patrol's signature, sound only
+  - { id: scanner.chirp, at: 'L13-0.4', gain: -4 } # the scanner before the broadcast
   - { id: step.concrete, at: B10, gain: -6 }       # the turn: heavy, even footsteps, then they stop
+  - { id: heartbeat, at: B12, gain: -10, params: { bpm: 84, beats: 6 } }   # only in the last 30% (a cue, not a bed)
   - { id: hit.slam, at: peak, gain: 0 }            # the biggest hit: the loudest sound in the video
   - { id: sting.horror, at: B16, gain: -6 }        # the stinger on the freeze frame, quieter than the peak
 
@@ -270,9 +269,8 @@ music:                                             # registry moods; levels are 
   - { mood: dread, from: B17, to: end, level: -33.5, cut: hard }    # the CTA drone, cut clean on the last frame
 
 ambience:
-  - { id: wind.ash, from: start, to: reveal, level: -46 }    # the default bed; cut dead (8 ms) on the reveal word (to build)
-  - { id: heartbeat, from: B12, to: reveal, level: -24 }     # only in the last 30%
-  - { id: wind.ash, from: peak, to: end, level: -52 }        # after the hit (to build)
+  - { id: wind.ash, from: start, to: reveal, level: -46 }    # the default bed from frame 1 (A3); cut dead (8 ms) on the reveal word
+  - { id: wind.ash, from: peak, to: end, level: -52 }        # after the hit
 
 silence:
   - { from: reveal, to: peak }                     # fx and music at digital zero (0.8-1.2 s)

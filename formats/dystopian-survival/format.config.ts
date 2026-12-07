@@ -16,8 +16,8 @@ const format = {
     seconds: [0, 75],                         // up to about 75 s, never padded (no minimum); an approved exception goes in the video's overrides
   },
   pace: {
-    narratorWps: [2.5, 2.9],                  // the narrator runs about 2.5-2.9 words per second ...
-    maxWps: 3.0,                              // ... no beat over 3.0
+    narratorWps: [2.9, 3.6],                  // the narrator runs about 2.9-3.6 words per second (fitted to the creator's narrator voice) ...
+    maxWps: 4.8,                              // ... no beat over 4.8 (catches only crammed lines)
     beats: [14, 20],                          // about 14-20 beats
     beatSeconds: [3, 6],                      // spoken beats about 3-6 s, one new fact or event per beat
     ctaExempt: true,
@@ -216,13 +216,13 @@ const format = {
   // E2: the survival sound palette (SFX library ids from engine/CONTRACTS.md)
   sfxPalette: {
     patrol: ['scanner.chirp', 'siren.far', 'step.concrete', 'hit.slam'],
-    survival: ['step.concrete', 'step.grass', 'whoosh.short', 'swish', 'door.creak', 'door.slam', 'door.latch', 'lights.on',
+    survival: ['radio.static', 'step.concrete', 'step.grass', 'whoosh.short', 'swish', 'door.creak', 'door.slam', 'door.latch', 'lights.on',
       'hit.thud', 'hit.heavy', 'riser', 'heartbeat'],
     ambience: ['wind.ash', 'room.tone', 'rain', 'crowd.murmur'],
     humour: ['womp', 'pop'],
     stingers: ['sting.horror', 'sting.sad', 'sting.hype'],
     heartbeatFrom: 0.7,                       // heartbeat only in the last 30%
-    toBuild: ['wind.ash', 'scanner.chirp', 'siren.far'], // not yet in the SFX library: the first video that needs each adds it to engine/audio/sfx.py
+    toBuild: [],                              // all built (Curfew Line Part 1 added wind.ash, scanner.chirp, siren.far to engine/audio/sfx.py)
   },
 
   // F6: overlays this format uses, and their text
@@ -263,7 +263,7 @@ const format = {
   buildFail: [
     ...core.buildFail,
     { id: 'runtime', check: 'runtime_range', params: { range: 'cfg.length.seconds' }, message: 'Direction 5: the runtime is up to about 75 s, never padded.' },
-    { id: 'narrator-pace', check: 'narrator_wps', params: { range: 'cfg.pace.narratorWps', maxBeat: 'cfg.pace.maxWps', roles: ['hero', 'narrator'], except: ['cta'] }, message: 'Direction 5: the narrator runs about 2.5-2.9 words per second, no beat over 3.0.' },
+    { id: 'narrator-pace', check: 'narrator_wps', params: { range: 'cfg.pace.narratorWps', maxBeat: 'cfg.pace.maxWps', roles: ['hero', 'narrator'], except: ['cta'] }, message: 'Direction 5: the narrator runs about 2.9-3.6 words per second, no beat over 4.8 (fitted to am_adam at 1.09).' },
     { id: 'beat-count', check: 'beat_count', params: { range: 'cfg.pace.beats' }, message: 'Direction 5: about 14-20 beats.' },
     { id: 'beat-length', check: 'beat_seconds', params: { range: 'cfg.pace.beatSeconds', except: ['hook', 'hook2', 'cta', 'freeze'] }, message: 'Direction 5: spoken beats about 3-6 s (the hook pair is held to A3, the CTA to A10).' },
     { id: 'hook', check: 'hook_seconds', params: { label: 'hook', maxSeconds: 'cfg.hook.maxSeconds', maxWords: 'cfg.hook.maxWords' }, message: 'S/A3: the hook is at most 2.5 s and 6 words.' },

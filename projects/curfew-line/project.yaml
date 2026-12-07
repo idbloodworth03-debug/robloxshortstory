@@ -7,7 +7,7 @@ cast:                                          # project-local characters (proje
   jude:    { character: jude,    role: hero }      # the narrator (voice-over): Kokoro am_adam at a fixed 1.09
   rook:    { character: rook,    role: companion } # one locked smirk decal: Kokoro am_michael at a fixed 1.0
   sweeper: { character: sweeper, role: hunter }    # the patrol: no face, one cold brow lamp: am_onyx 0.95 + device
-  mara:    { character: mara,    role: other }     # Jude's sister, over the radio until Part 7: af_bella 1.0 + device
+  mara:    { character: mara,    role: other }     # Jude's sister, over the radio until Part 7: af_bella 0.82 + device
 
 overrides:                                     # series rules from bible.md, over the dystopian-survival format
   overlays:
