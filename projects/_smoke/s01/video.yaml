@@ -1,0 +1,40 @@
+# Engine test video (about 5 s): two lines, two shots, one sound effect, a music bed and a label.
+id: s01
+title: Engine smoke test
+sets:
+  room: { kit: house.living, night: false }
+beats:
+  - id: B01
+    lines:
+      - { id: L01, who: milo, text: "This is a test of the toy studio engine." }
+  - id: B02
+    tail: 0.5
+    lines:
+      - { id: L02, who: brody, text: "Bro, it works!" }
+shots:
+  - id: S01
+    beats: [B01]
+    set: room
+    light: { rig: day.interior }
+    camera: { preset: medium, on: milo }
+    cast:
+      milo:  { at: [0, 0], facing: camera }
+      brody: { at: [3, 0.5], facing: milo }
+    actions:
+      - { who: milo, do: wave, at: 'L01@toy', dur: 0.8 }
+  - id: S02
+    beats: [B02]
+    set: room
+    light: { rig: day.interior }
+    camera: { preset: mcu, on: brody }
+    cast:
+      milo:  { at: [0, 0], facing: brody }
+      brody: { at: [3, 0.5], facing: camera, decal: happy }
+    actions:
+      - { who: brody, do: jump, at: 'L02@works' }
+sfx:
+  - { id: boing, at: 'L02@works' }
+music:
+  - { mood: goofy, from: start, to: end, level: -22 }
+overlays:
+  - { type: label, text: "ENGINE TEST - PART 1", from: S02, to: end }

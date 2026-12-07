@@ -1,0 +1,6 @@
+# Engine test project: not a real video. The engine builders and `npm run smoke` use it to prove every stage runs.
+name: Engine smoke test
+format: _template
+cast:
+  milo:  { character: milo,  role: hero }
+  brody: { character: brody, role: friend }

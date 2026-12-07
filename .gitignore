@@ -7,3 +7,8 @@ series/*/ep*/final/stems/
 
 # Full-size picture+voice preview (~540 MB, over the GitHub file limit); the 540x960 preview is committed instead
 series/*/ep*/storyboard/anim/preview-*-picture-voice.mp4
+
+# Engine (engine/, formats/, projects/): build products, caches and logs are rebuilt from video.yaml
+/node_modules/
+/out/
+/cache/

@@ -1,0 +1,15 @@
+{
+  "name": "toy-figure-studio",
+  "private": true,
+  "type": "module",
+  "description": "Engine for blocky toy-figure videos: one video.yaml per video, a few commands per stage. Free local tools only (three.js, Kokoro TTS, ffmpeg). three.js comes from tools/storyboard/node_modules (the same 0.170.0 the earlier videos used).",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "video": "node engine/cli.ts",
+    "smoke": "node engine/smoke.ts",
+    "new": "node engine/new.ts"
+  },
+  "dependencies": {
+    "yaml": "2.6.1"
+  }
+}
