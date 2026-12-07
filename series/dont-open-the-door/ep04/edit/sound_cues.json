@@ -464,13 +464,13 @@
    "end": 28.0533,
    "event": "prop-down",
    "anchor": "event prop-down",
-   "peak_dbfs": -17.0,
+   "peak_dbfs": -22.0,
    "attack_ms": 0.1,
    "onset_ms": 0.06,
    "hard_end": false,
    "duck_db": 6,
-   "note": "B08: the old flashlight's plastic base clicking down on the TV's plastic top (a hollow plastic knock, the barrel's click, the cells settling); inside the line: its tail ducks 6 dB from 20 ms",
-   "audible_db": 39.4,
+   "note": "B08: the old flashlight's plastic base clicking down on the TV's plastic top (a hollow plastic knock, the barrel's click, the cells settling); inside the line (on 'we're'): peak -22 (was -17: 11.7 dB under the narrator's peak, E2 wants a hit under a spoken line 17 dB under), its tail ducks 6 dB from 20 ms",
+   "audible_db": 34.4,
    "audible_band_hz": 1000,
    "audible_at_s": 0.0
   },
@@ -592,7 +592,7 @@
    "hard_end": false,
    "duck_db": 6,
    "note": "B09 frame 0: the laundromat's glass door pulled open (the handle's clink, the sweep coming free of the sill, the closer's hiss) and the small brass bell on it rung by the swing: the clapper striking at +0.05 s (the timeline: 'the bell at 0.05 s'), then three smaller strikes as the door swings (+0.21, +0.43, +0.71 s), ringing out; the rising pulse stops dead on the bell; ducked 6 dB under 'One corner' from 0.45 s",
-   "audible_db": 55.8,
+   "audible_db": 55.9,
    "audible_band_hz": 800,
    "audible_at_s": 0.055
   },
@@ -617,12 +617,12 @@
    "end": 71.0,
    "event": null,
    "anchor": "event door-open (frame 0) -> event black (stops dead, 8 ms)",
-   "peak_dbfs": -30.8,
-   "attack_ms": 12.7,
-   "onset_ms": 0.29,
+   "peak_dbfs": -25.8,
+   "attack_ms": 995.5,
+   "onset_ms": 0.44,
    "hard_end": true,
    "duck_db": 3,
-   "note": "Part 4's signature sound: the one running dryer's steady tumble, one continuous take from the door to the black (q14: it never stops, not even under the voices; 'the dryer keeps tumbling under the voice' in B15): the motor's low hum, the drum's rumble, the blower's air and the clothes falling each turn (0.8 rev/s, in phase with the drum the animation turns from episode t 0), now and then a button ticking on the steel; -45.5 dBFS RMS off screen, -41.0 where it is seen behind them (S11a/b/c, 30 ms steps on the cuts); ducked 3 dB under the voices; cut dead on the black (8 ms)"
+   "note": "Part 4's signature sound: the one running dryer's steady tumble, one continuous take from the door to the black (q14: it never stops, not even under the voices; 'the dryer keeps tumbling under the voice' in B15): the motor's low hum, the drum's rumble, the blower's air and the clothes falling each turn (0.8 rev/s, in phase with the drum the animation turns from episode t 0), now and then a button ticking on the steel; -45.5 dBFS RMS off screen, -36.0 where it is seen behind them (S11a/b/c, 30 ms steps on the cuts); ducked 3 dB under the voices; cut dead on the black (8 ms)"
   },
   {
    "id": "bright room tone",
@@ -732,7 +732,7 @@
    "note": "B10: Brody's phone buzzing face-up on the folding table as its screen lights (a short 'bzt': the motor at 170 Hz knocking the phone on the table top, 60 ms), on the spin's stop; frame left with him",
    "audible_db": 37.8,
    "audible_band_hz": 160,
-   "audible_at_s": 0.0
+   "audible_at_s": 0.01
   },
   {
    "id": "screen-2",
@@ -778,9 +778,9 @@
    "hard_end": false,
    "duck_db": 6,
    "note": "B10: a soft notification 'ding' just after 'delivered' (one G6 bell note, 3 ms attack); its ring ducks 6 dB from 0.4 s (under 'Last', 0.46 s after it)",
-   "audible_db": 42.1,
-   "audible_band_hz": 1600,
-   "audible_at_s": 0.115
+   "audible_db": 42.4,
+   "audible_band_hz": 3150,
+   "audible_at_s": 0.025
   },
   {
    "id": "B10 s2 NARRATOR",
@@ -823,7 +823,7 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "B10: Brody's thumb hitting the glass (Part 1's phone tap: the nail on the cover glass, the pad on the body; the nail's bright 5-11 kHz edge; the phone knocking the table), on Forty: an 80 ms transient, not ducked",
-   "audible_db": 16.9,
+   "audible_db": 16.2,
    "audible_band_hz": 4000,
    "audible_at_s": 0.0
   },
@@ -840,7 +840,7 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "B10: Brody's thumb hitting the glass (Part 1's phone tap: the nail on the cover glass, the pad on the body; the nail's bright 5-11 kHz edge; the phone knocking the table), on more: an 80 ms transient, not ducked; 4 dB over the first: it lands on the loud onset of 'more' (at -18 it stood only 3.9 dB out of the line in any band)",
-   "audible_db": 7.9,
+   "audible_db": 7.8,
    "audible_band_hz": 3150,
    "audible_at_s": 0.0
   },
@@ -871,7 +871,7 @@
    "hard_end": false,
    "duck_db": 0.0,
    "note": "B10: a tiny 'order placed' chime just after 'here' (two glassy notes, E6 then B6, 70 ms apart): the last comic sound",
-   "audible_db": 42.2,
+   "audible_db": 40.0,
    "audible_band_hz": 2000,
    "audible_at_s": 0.07
   },
@@ -1000,13 +1000,13 @@
    "end": 61.6667,
    "event": null,
    "anchor": "event idea-note ('again': a 12 ms attack) -> event empty-strip (stops dead, 8 ms); resolves on event lights-back",
-   "peak_dbfs": -30.3,
-   "attack_ms": 9.2,
-   "onset_ms": 3.92,
+   "peak_dbfs": -28.6,
+   "attack_ms": 9.4,
+   "onset_ms": 4.0,
    "hard_end": true,
    "duck_db": 10,
    "note": "B13-B14: 'the low pulse's one rising note under again (the idea)': a soft tone starting on 'again' on F#3 (185 Hz), rising a fourth to B3 (247 Hz) over 0.7 s and held (the plan), stepping down a semitone to A#3 (233 Hz, the major third over the F# pulse) on 'back' (60.970 s: lights-back, over 0.12 s); -35 dBFS RMS; cut dead with the pulse at B15's start; ducked 10 dB under the voices",
-   "audible_db": 33.3,
+   "audible_db": 40.7,
    "audible_band_hz": 500,
    "audible_at_s": 0.325
   },
@@ -1107,7 +1107,7 @@
    "hard_end": false,
    "duck_db": 8,
    "note": "B15: the folding table's rubber-capped feet skidding on the tile as Brody springs off it (beats.json: 'Brody's chair scrapes': he sits on the table), on the cut on 'That's' (9 ms before it): high-passed at 1 kHz, over the voice's strongest band; from 12 ms it ducks 8 dB (fast duck); frame left with him",
-   "audible_db": 26.6,
+   "audible_db": 26.2,
    "audible_band_hz": 3150,
    "audible_at_s": 0.0
   },
@@ -1139,7 +1139,7 @@
     69.6333,
     70.4667
    ],
-   "audible_db": 49.9,
+   "audible_db": 49.8,
    "audible_band_hz": 2500,
    "audible_at_s": 0.25
   },
@@ -1218,7 +1218,7 @@
    "hard_end": true,
    "duck_db": 0.0,
    "note": "B16: his last slide slap, on the frame his front foot crosses the light's edge (S08c f124), 33 ms before the black: cut dead there with everything else (8 ms)",
-   "audible_db": 30.5,
+   "audible_db": 30.4,
    "audible_band_hz": 1250,
    "audible_at_s": 0.0
   },
@@ -1601,7 +1601,7 @@
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -46.2,
+   "rms_10ms_before_db": -45.9,
    "rms_10ms_after_db": -200.0
   },
   {
@@ -1617,7 +1617,7 @@
    ],
    "fade_ms": 8.0,
    "music": false,
-   "rms_10ms_before_db": -42.9,
+   "rms_10ms_before_db": -42.8,
    "rms_10ms_after_db": -200.0
   },
   {
@@ -1698,7 +1698,7 @@
    ],
    "fade_ms": 8.0,
    "music": true,
-   "rms_10ms_before_db": -46.2,
+   "rms_10ms_before_db": -45.9,
    "rms_10ms_after_db": -200.0
   }
  ],
@@ -1881,7 +1881,7 @@
    "music_rms_db": -38.4,
    "duck_depth_db": 3.5,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 22.2
+   "fx_under_voice_db": 25.5
   },
   {
    "line": "B08 s2 NARRATOR",
@@ -1929,7 +1929,7 @@
    "music_rms_db": -38.0,
    "duck_depth_db": 1.1,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 29.8
+   "fx_under_voice_db": 29.7
   },
   {
    "line": "B09 s3 BRODY",
@@ -1965,7 +1965,7 @@
    "music_rms_db": -38.6,
    "duck_depth_db": 2.8,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 24.9
+   "fx_under_voice_db": 20.2
   },
   {
    "line": "B10 s3 BRODY",
@@ -1977,7 +1977,7 @@
    "music_rms_db": -38.1,
    "duck_depth_db": 3.3,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 21.3
+   "fx_under_voice_db": 18.7
   },
   {
    "line": "B10 s4 BRODY",
@@ -1989,7 +1989,7 @@
    "music_rms_db": -38.2,
    "duck_depth_db": 1.8,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 24.1
+   "fx_under_voice_db": 19.7
   },
   {
    "line": "B11 s1 NARRATOR",
@@ -2061,7 +2061,7 @@
    "music_rms_db": -38.6,
    "duck_depth_db": 7.5,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 27.9
+   "fx_under_voice_db": 28.0
   },
   {
    "line": "B14 s1 NARRATOR",
@@ -2069,11 +2069,11 @@
    "t0": 55.95,
    "t1": 58.4501,
    "voice_rms_db": -19.1,
-   "music_bed_rms_db": -32.7,
+   "music_bed_rms_db": -32.6,
    "music_rms_db": -38.6,
-   "duck_depth_db": 5.9,
+   "duck_depth_db": 6.0,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 24.9
+   "fx_under_voice_db": 20.2
   },
   {
    "line": "B14 s2 NARRATOR",
@@ -2081,11 +2081,11 @@
    "t0": 58.85,
    "t1": 59.7675,
    "voice_rms_db": -19.0,
-   "music_bed_rms_db": -36.9,
+   "music_bed_rms_db": -36.1,
    "music_rms_db": -38.5,
-   "duck_depth_db": 1.6,
+   "duck_depth_db": 2.4,
    "music_under_voice_db": 19.5,
-   "fx_under_voice_db": 29.0
+   "fx_under_voice_db": 28.6
   },
   {
    "line": "B14 s3 NARRATOR",
@@ -2093,9 +2093,9 @@
    "t0": 60.17,
    "t1": 61.2788,
    "voice_rms_db": -19.0,
-   "music_bed_rms_db": -34.9,
+   "music_bed_rms_db": -35.1,
    "music_rms_db": -38.5,
-   "duck_depth_db": 3.6,
+   "duck_depth_db": 3.4,
    "music_under_voice_db": 19.5,
    "fx_under_voice_db": 29.4
   },
@@ -2133,7 +2133,7 @@
    "music_rms_db": null,
    "duck_depth_db": null,
    "music_under_voice_db": null,
-   "fx_under_voice_db": 24.3
+   "fx_under_voice_db": 20.1
   },
   {
    "line": "B16 s1 NARRATOR",
@@ -2236,8 +2236,8 @@
   "51.47:+2.3(ducked cues)",
   "53.00:+2.3(ducked cues)",
   "55.95:+3.9(ducked cues)",
-  "58.85:+8.2(ducked cues)",
-  "60.17:+6.1(ducked cues)"
+  "58.85:+7.4(ducked cues)",
+  "60.17:+6.4(ducked cues)"
  ],
  "big_hits": {
   "rows": {
@@ -2267,11 +2267,11 @@
    },
    "prop-down": {
     "t": 27.9333,
-    "peak_dbfs": -17.0,
-    "true_peak_dbtp": -16.95,
-    "momentary_max_lufs": -32.4,
-    "hp250_peak_dbfs": -15.13,
-    "hp250_momentary_max_lufs": -32.6
+    "peak_dbfs": -22.0,
+    "true_peak_dbtp": -21.95,
+    "momentary_max_lufs": -37.4,
+    "hp250_peak_dbfs": -20.13,
+    "hp250_momentary_max_lufs": -37.6
    },
    "cut-one": {
     "t": 30.4,

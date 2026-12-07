@@ -1060,14 +1060,14 @@
   {
    "file": "S06-end.png",
    "beat": "B07",
-   "t": 4.2,
+   "t": 4.657,
    "segment": "S06",
-   "local_frame": 187,
-   "frame": 774,
+   "local_frame": 201,
+   "frame": 788,
    "note": "",
-   "mean_diff": 8.0,
-   "p99_diff": 71.0,
-   "differs": true
+   "mean_diff": 2.3,
+   "p99_diff": 9.0,
+   "differs": false
   },
   {
    "file": "S05-b08.png",

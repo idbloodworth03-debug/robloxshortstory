@@ -132,7 +132,8 @@ BUZZ_PERSP = {'S01a': 0, 'S02a': 0, 'S03a': 2, 'S02b': 0, 'S04': 0, 'S03b': 2, '
 ROOM = {'apartment': -54.5, 'corridor': -56.0, 'laundromat': -57.0}  # the air (RMS)
 FAR_HUM = -47.0  # the fluorescent hum across the street, through the glass (RMS)
 PANELS = -49.0  # the laundromat's panels (RMS)
-DRYER = {'off': -45.5, 'seen': -41.0}  # the dryer (RMS): off screen / seen (S11 a, b, c)
+DRYER = {'off': -45.5, 'seen': -36.0}  # the dryer (RMS): off screen / seen (S11 a, b, c; E2: an appliance on screen
+#   -36; at -41 it measured -54 dBFS in the 300 Hz-8 kHz phone band, inaudible on a phone)
 DRYER_SEEN = ('S11a', 'S11b', 'S11c')
 PERSP_RAMP = 0.03  # s: a perspective change at a picture cut (starts on the cut)
 SCARE_PEAK = -2.0  # B17's scare peak (E2: the loudest sound, dry and close, a sub drop ringing about 1 s)
@@ -393,9 +394,10 @@ def build():
     ev('boop', bp_, peak=-16, note="B07: a tiny comic 'boop' just after 'laundry' (520 -> 390 Hz, 0.16 s): it isn't in frame")
 
     # ------------------------------------------------ B08: prop, back off, pack, the corridor, the shut
-    ev('prop-down', sfx.torch_set_down(), peak=-17, duck=6, duck_after=0.02,
+    ev('prop-down', sfx.torch_set_down(), peak=-22, duck=6, duck_after=0.02,
        note="B08: the old flashlight's plastic base clicking down on the TV's plastic top (a hollow plastic knock, the barrel's "
-            "click, the cells settling); inside the line: its tail ducks 6 dB from 20 ms")
+            "click, the cells settling); inside the line (on 'we're'): peak -22 (was -17: 11.7 dB under the narrator's peak, "
+            "E2 wants a hit under a spoken line 17 dB under), its tail ducks 6 dB from 20 ms")
     steps = [(F('S05b', lf) - EV['back-off'], w) for lf, w in zip(S05B_TOUCHDOWNS, (1.0, 0.9, 0.85, 0.8, 0.7, 0.62))]
     ev('back-off', sfx.back_off_steps(steps), peak=-24, duck=6, duck_after=0.05,
        note=f"B08: Milo backing away from the flashlight one soft step at a time: his weight shifting back on the event (a cotton "

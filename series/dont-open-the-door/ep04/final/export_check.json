@@ -11,7 +11,7 @@
    {
     "crf": 22.5,
     "maxrate_M": 11.0,
-    "mb": 86.52
+    "mb": 86.57
    }
   ]
  },
@@ -106,16 +106,16 @@
  },
  "master": {
   "file": "final/dont-open-the-door-ep04.mp4",
-  "size_mb": 86.521,
-  "bytes": 86521271,
+  "size_mb": 86.575,
+  "bytes": 86574839,
   "video_frames": 2422,
   "video_s": 80.733333,
   "audio_s": 80.733,
   "video_start": 0.0,
   "audio_start": 0.0,
-  "video_mbps": 8.255,
+  "video_mbps": 8.26,
   "audio_kbps": 309,
-  "audio_kbps_bed": 324.3,
+  "audio_kbps_bed": 324.7,
   "atoms": [
    "ftyp",
    "moov",
@@ -146,7 +146,7 @@
     "t": 27.5,
     "lag_samples": 0,
     "lag_ms": 0.0,
-    "corr_at_lag0": 0.9908
+    "corr_at_lag0": 0.994
    },
    {
     "t": 43.68,
@@ -227,7 +227,7 @@
    "input_i": -14.09,
    "input_tp": -1.8,
    "input_lra": 2.3,
-   "input_thresh": -25.07
+   "input_thresh": -25.06
   }
  },
  "events": [
@@ -1051,14 +1051,14 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 11.9,
-   "detector_on_full_mix_ms": -0.0,
+   "rise_db": 10.7,
+   "detector_on_full_mix_ms": 1.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
-   "detected": 27.9273,
+   "detected": 27.9283,
    "detected_frame": 837,
    "frame_err": -1,
-   "err_vs_t_ms": -6.0,
-   "err_vs_frame_start_ms": -6.0,
+   "err_vs_t_ms": -5.0,
+   "err_vs_frame_start_ms": -5.0,
    "ok": true
   },
   {
@@ -1071,11 +1071,11 @@
    "cues": [
     "back-off"
    ],
-   "mix_rms_dbfs": -17.8,
+   "mix_rms_dbfs": -17.9,
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 10.0,
+   "rise_db": 10.3,
    "detector_on_full_mix_ms": -26.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 28.0283,
@@ -1386,7 +1386,7 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 21.8,
+   "rise_db": 21.7,
    "detector_on_full_mix_ms": -1.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 36.4323,
@@ -1424,7 +1424,7 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 9.4,
+   "rise_db": 9.5,
    "detector_on_full_mix_ms": 8.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 36.8403,
@@ -1536,7 +1536,7 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 22.3,
+   "rise_db": 22.1,
    "detector_on_full_mix_ms": 1.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 38.083,
@@ -1561,14 +1561,14 @@
    "word": "Last",
    "word_start": 38.547,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 38.5363,
-   "detector_err_ms": 3.0,
+   "detector_on_voice_layer": 38.5373,
+   "detector_err_ms": 4.0,
    "how": "onset detector on the voice layer (a line after silence)",
-   "detected": 38.5363,
+   "detected": 38.5373,
    "detected_frame": 1156,
    "frame_err": 0,
-   "err_vs_t_ms": 3.0,
-   "err_vs_frame_start_ms": 3.0,
+   "err_vs_t_ms": 4.0,
+   "err_vs_frame_start_ms": 4.0,
    "ok": true
   },
   {
@@ -1585,7 +1585,7 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 17.4,
+   "rise_db": 15.2,
    "detector_on_full_mix_ms": -1.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 40.457,
@@ -1609,7 +1609,7 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 25.5,
+   "rise_db": 22.8,
    "detector_on_full_mix_ms": -1.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 40.709,
@@ -1654,18 +1654,18 @@
    "cues": [
     "chime"
    ],
-   "mix_rms_dbfs": -26.1,
+   "mix_rms_dbfs": -25.8,
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 9.3,
+   "rise_db": 18.6,
    "detector_on_full_mix_ms": 0.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
-   "detected": 42.002,
+   "detected": 42.003,
    "detected_frame": 1260,
    "frame_err": 0,
-   "err_vs_t_ms": -1.0,
-   "err_vs_frame_start_ms": 2.0,
+   "err_vs_t_ms": 0.0,
+   "err_vs_frame_start_ms": 3.0,
    "ok": true
   },
   {
@@ -1676,7 +1676,7 @@
    "t": 42.4667,
    "edit_only": true,
    "cues": [],
-   "mix_rms_dbfs": -29.2,
+   "mix_rms_dbfs": -28.9,
    "mix_lag_samples": 0,
    "kind": "none",
    "ok": true,
@@ -1690,7 +1690,7 @@
    "t": 42.4667,
    "edit_only": false,
    "cues": [],
-   "mix_rms_dbfs": -29.2,
+   "mix_rms_dbfs": -28.9,
    "mix_lag_samples": 0,
    "kind": "none",
    "ok": true,
@@ -1711,8 +1711,8 @@
    "word": "Across",
    "word_start": 42.789,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 42.779,
-   "detector_err_ms": -10.0,
+   "detector_on_voice_layer": 42.778,
+   "detector_err_ms": -11.0,
    "how": "word start + the MP4 voice lag (house method)",
    "detected": 42.789,
    "detected_frame": 1283,
@@ -1800,8 +1800,8 @@
    "word": "Nothing",
    "word_start": 47.999,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 48.012,
-   "detector_err_ms": 13.0,
+   "detector_on_voice_layer": 47.988,
+   "detector_err_ms": -11.0,
    "how": "word start + the MP4 voice lag (house method)",
    "detected": 47.999,
    "detected_frame": 1439,
@@ -1825,8 +1825,8 @@
    "word": "Nothing",
    "word_start": 47.999,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 48.012,
-   "detector_err_ms": 13.0,
+   "detector_on_voice_layer": 47.988,
+   "detector_err_ms": -11.0,
    "how": "word start + the MP4 voice lag (house method)",
    "detected": 47.999,
    "detected_frame": 1439,
@@ -1888,8 +1888,8 @@
    "word": "Not",
    "word_start": 51.488,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 51.476,
-   "detector_err_ms": -12.0,
+   "detector_on_voice_layer": 51.475,
+   "detector_err_ms": -13.0,
    "how": "word start + the MP4 voice lag (house method)",
    "detected": 51.488,
    "detected_frame": 1544,
@@ -1913,8 +1913,8 @@
    "word": "Not",
    "word_start": 51.488,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 51.476,
-   "detector_err_ms": -12.0,
+   "detector_on_voice_layer": 51.475,
+   "detector_err_ms": -13.0,
    "how": "word start + the MP4 voice lag (house method)",
    "detected": 51.488,
    "detected_frame": 1544,
@@ -1998,7 +1998,7 @@
    "t": 55.6667,
    "edit_only": false,
    "cues": [],
-   "mix_rms_dbfs": -24.4,
+   "mix_rms_dbfs": -24.3,
    "mix_lag_samples": 0,
    "kind": "none",
    "ok": true,
@@ -2083,14 +2083,14 @@
    "word": "It",
    "word_start": 58.869,
    "voice_lag_samples": 0,
-   "detector_on_voice_layer": 58.8557,
-   "detector_err_ms": -11.0,
+   "detector_on_voice_layer": 58.8537,
+   "detector_err_ms": -13.0,
    "how": "onset detector on the voice layer (a line after silence)",
-   "detected": 58.8557,
+   "detected": 58.8537,
    "detected_frame": 1765,
    "frame_err": -1,
-   "err_vs_t_ms": -11.0,
-   "err_vs_frame_start_ms": -11.0,
+   "err_vs_t_ms": -13.0,
+   "err_vs_frame_start_ms": -13.0,
    "ok": true
   },
   {
@@ -2140,7 +2140,7 @@
    "t": 61.6667,
    "edit_only": true,
    "cues": [],
-   "mix_rms_dbfs": -39.8,
+   "mix_rms_dbfs": -40.1,
    "mix_lag_samples": 0,
    "kind": "none",
    "ok": true,
@@ -2154,7 +2154,7 @@
    "t": 61.6667,
    "edit_only": false,
    "cues": [],
-   "mix_rms_dbfs": -39.8,
+   "mix_rms_dbfs": -40.1,
    "mix_lag_samples": 0,
    "kind": "none",
    "ok": true,
@@ -2262,14 +2262,14 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 11.6,
-   "detector_on_full_mix_ms": -5.0,
+   "rise_db": 10.3,
+   "detector_on_full_mix_ms": -3.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
-   "detected": 66.8283,
+   "detected": 66.8303,
    "detected_frame": 2004,
    "frame_err": -1,
-   "err_vs_t_ms": -5.0,
-   "err_vs_frame_start_ms": -5.0,
+   "err_vs_t_ms": -3.0,
+   "err_vs_frame_start_ms": -3.0,
    "ok": true
   },
   {
@@ -2286,14 +2286,14 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 11.6,
-   "detector_on_full_mix_ms": -5.0,
+   "rise_db": 10.3,
+   "detector_on_full_mix_ms": -3.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
-   "detected": 66.8283,
+   "detected": 66.8303,
    "detected_frame": 2004,
    "frame_err": -1,
-   "err_vs_t_ms": -5.0,
-   "err_vs_frame_start_ms": -5.0,
+   "err_vs_t_ms": -3.0,
+   "err_vs_frame_start_ms": -3.0,
    "ok": true
   },
   {
@@ -2335,7 +2335,7 @@
    "mix_lag_samples": 0,
    "kind": "cue",
    "layer": "fx",
-   "rise_db": 15.3,
+   "rise_db": 14.4,
    "detector_on_full_mix_ms": 0.0,
    "how": "onset detector (>= 9 dB band rise) on the effects layer",
    "detected": 69.862,
@@ -2588,7 +2588,7 @@
    "mark": "the pulse's 10th beat lands on 'hand' and it eases after it (1.0 s apart, -3 dB)",
    "kind": "onset",
    "detected": 8.608,
-   "rise_db": 13.9,
+   "rise_db": 14.0,
    "detected_frame": 258,
    "frame_err": -1,
    "err_vs_t_ms": -13.0,
@@ -2600,11 +2600,11 @@
    "t": 44.53,
    "mark": "the bright room tone is cut dead on 'dark' (music hard cut 2)",
    "kind": "stop",
-   "detected": 44.532,
-   "drop_db": 11.5,
+   "detected": 44.524,
+   "drop_db": 12.2,
    "detected_frame": 1335,
    "frame_err": -1,
-   "err_vs_t_ms": 2.0,
+   "err_vs_t_ms": -6.0,
    "ok": true
   },
   {
@@ -2614,7 +2614,7 @@
    "mark": "the very low pulse starts on \"It's\" (its first beat)",
    "kind": "onset",
    "detected": 45.872,
-   "rise_db": 18.0,
+   "rise_db": 17.8,
    "detected_frame": 1376,
    "frame_err": 0,
    "err_vs_t_ms": -7.0,
@@ -2624,27 +2624,27 @@
  "event_layer_leak_db": {
   "fx": -15.6,
   "voice": -27.1,
-  "music": -10.1
+  "music": -10.0
  },
  "b16_silence_mp4": {
   "runs": {
    "-90": {
-    "s": 0.9804,
+    "s": 0.9805,
     "from": 71.0156,
     "to": 71.996
    },
    "-80": {
-    "s": 0.9821,
-    "from": 71.0139,
+    "s": 0.9832,
+    "from": 71.0129,
     "to": 71.996
    },
    "-70": {
-    "s": 0.9866,
-    "from": 71.0095,
+    "s": 0.9865,
+    "from": 71.0096,
     "to": 71.9961
    },
    "-60": {
-    "s": 0.9978,
+    "s": 0.9979,
     "from": 70.9984,
     "to": 71.9962
    },
@@ -2655,17 +2655,17 @@
    }
   },
   "tail_peaks_dbfs": {
-   "71.0000-71.0050": -62.7,
-   "71.0050-71.0100": -64.0,
-   "71.0100-71.0156": -70.0
+   "71.0000-71.0050": -61.8,
+   "71.0050-71.0100": -64.4,
+   "71.0100-71.0156": -70.3
   },
   "pre_echo_peaks_dbfs": {
    "71.990-71.996": -240.0,
-   "71.996-71.998": -37.0,
-   "71.998-72.000": -33.9
+   "71.996-71.998": -39.5,
+   "71.998-72.000": -34.0
   },
   "scare_peak_dbfs": -1.9,
-  "shortfall_under_-90_ms": 19.6
+  "shortfall_under_-90_ms": 19.5
  },
  "picture": {
   "segments": [
@@ -2715,11 +2715,11 @@
     "segment": "S02b",
     "frames_tested": 63,
     "mean_diff_by_shift": {
-     "-2": 1.359,
-     "-1": 0.939,
-     "0": 0.59,
-     "1": 0.947,
-     "2": 1.374
+     "-2": 1.358,
+     "-1": 0.937,
+     "0": 0.589,
+     "1": 0.946,
+     "2": 1.372
     },
     "best_shift": 0,
     "spread": 0.783,
@@ -2729,14 +2729,14 @@
     "segment": "S04",
     "frames_tested": 73,
     "mean_diff_by_shift": {
-     "-2": 0.97,
-     "-1": 0.768,
-     "0": 0.542,
-     "1": 0.756,
-     "2": 0.927
+     "-2": 1.038,
+     "-1": 0.806,
+     "0": 0.543,
+     "1": 0.792,
+     "2": 0.991
     },
     "best_shift": 0,
-    "spread": 0.428,
+    "spread": 0.495,
     "verdict": "shift 0"
    },
    {
@@ -2757,11 +2757,11 @@
     "segment": "S05a",
     "frames_tested": 27,
     "mean_diff_by_shift": {
-     "-2": 0.806,
-     "-1": 0.724,
-     "0": 0.612,
-     "1": 0.723,
-     "2": 0.8
+     "-2": 0.803,
+     "-1": 0.721,
+     "0": 0.609,
+     "1": 0.721,
+     "2": 0.798
     },
     "best_shift": 0,
     "spread": 0.194,
@@ -2771,11 +2771,11 @@
     "segment": "S01b",
     "frames_tested": 89,
     "mean_diff_by_shift": {
-     "-2": 0.65,
-     "-1": 0.615,
-     "0": 0.587,
-     "1": 0.612,
-     "2": 0.645
+     "-2": 0.652,
+     "-1": 0.616,
+     "0": 0.588,
+     "1": 0.613,
+     "2": 0.647
     },
     "best_shift": 0,
     "spread": 0.063,
@@ -2786,7 +2786,7 @@
     "frames_tested": 199,
     "mean_diff_by_shift": {
      "-2": 1.803,
-     "-1": 1.281,
+     "-1": 1.282,
      "0": 0.614,
      "1": 1.281,
      "2": 1.802
@@ -2800,10 +2800,10 @@
     "frames_tested": 118,
     "mean_diff_by_shift": {
      "-2": 1.036,
-     "-1": 0.831,
-     "0": 0.595,
+     "-1": 0.83,
+     "0": 0.594,
      "1": 0.828,
-     "2": 1.034
+     "2": 1.033
     },
     "best_shift": 0,
     "spread": 0.441,
@@ -2813,70 +2813,70 @@
     "segment": "S07",
     "frames_tested": 43,
     "mean_diff_by_shift": {
-     "-2": 4.643,
-     "-1": 2.698,
+     "-2": 4.641,
+     "-1": 2.696,
      "0": 0.618,
-     "1": 2.69,
+     "1": 2.691,
      "2": 4.632
     },
     "best_shift": 0,
-    "spread": 4.025,
+    "spread": 4.023,
     "verdict": "shift 0"
    },
    {
     "segment": "S08a",
     "frames_tested": 66,
     "mean_diff_by_shift": {
-     "-2": 9.875,
-     "-1": 5.849,
-     "0": 0.5,
-     "1": 5.787,
-     "2": 9.696
+     "-2": 9.876,
+     "-1": 5.85,
+     "0": 0.501,
+     "1": 5.786,
+     "2": 9.695
     },
     "best_shift": 0,
-    "spread": 9.375,
+    "spread": 9.376,
     "verdict": "shift 0"
    },
    {
     "segment": "S09a",
     "frames_tested": 60,
     "mean_diff_by_shift": {
-     "-2": 2.716,
-     "-1": 1.733,
+     "-2": 2.717,
+     "-1": 1.734,
      "0": 0.455,
      "1": 1.723,
      "2": 2.677
     },
     "best_shift": 0,
-    "spread": 2.261,
+    "spread": 2.262,
     "verdict": "shift 0"
    },
    {
     "segment": "S10",
     "frames_tested": 59,
     "mean_diff_by_shift": {
-     "-2": 3.101,
-     "-1": 2.052,
-     "0": 0.432,
-     "1": 2.08,
-     "2": 3.191
+     "-2": 3.115,
+     "-1": 2.06,
+     "0": 0.43,
+     "1": 2.088,
+     "2": 3.203
     },
     "best_shift": 0,
-    "spread": 2.759,
+    "spread": 2.773,
     "verdict": "shift 0"
    },
    {
     "segment": "S11a",
     "frames_tested": 114,
     "mean_diff_by_shift": {
-     "-2": 1.194,
-     "-1": 0.859,
-     "0": 0.456,
-     "1": 0.846,
-     "2": 1.153
+     "-2": 1.195,
+     "-1": 0.86,
+     "0": 0.458,
+     "1": 0.847,
+     "2": 1.155
     },
     "best_shift": 0,
-    "spread": 0.737,
+    "spread": 0.736,
     "verdict": "shift 0"
    },
    {
@@ -2925,28 +2925,28 @@
     "segment": "S14a",
     "frames_tested": 76,
     "mean_diff_by_shift": {
-     "-2": 1.605,
-     "-1": 0.979,
+     "-2": 1.606,
+     "-1": 0.98,
      "0": 0.473,
      "1": 0.954,
-     "2": 1.526
+     "2": 1.525
     },
     "best_shift": 0,
-    "spread": 1.132,
+    "spread": 1.133,
     "verdict": "shift 0"
    },
    {
     "segment": "S11b",
     "frames_tested": 92,
     "mean_diff_by_shift": {
-     "-2": 0.783,
-     "-1": 0.63,
-     "0": 0.457,
-     "1": 0.63,
-     "2": 0.784
+     "-2": 0.784,
+     "-1": 0.631,
+     "0": 0.459,
+     "1": 0.631,
+     "2": 0.785
     },
     "best_shift": 0,
-    "spread": 0.327,
+    "spread": 0.326,
     "verdict": "shift 0"
    },
    {
@@ -2981,28 +2981,28 @@
     "segment": "S11c",
     "frames_tested": 27,
     "mean_diff_by_shift": {
-     "-2": 2.886,
-     "-1": 1.866,
-     "0": 0.469,
-     "1": 1.817,
-     "2": 2.706
+     "-2": 2.887,
+     "-1": 1.868,
+     "0": 0.47,
+     "1": 1.819,
+     "2": 2.707
     },
     "best_shift": 0,
-    "spread": 2.418,
+    "spread": 2.417,
     "verdict": "shift 0"
    },
    {
     "segment": "S08c",
     "frames_tested": 121,
     "mean_diff_by_shift": {
-     "-2": 3.626,
-     "-1": 2.209,
-     "0": 0.46,
-     "1": 2.169,
-     "2": 3.481
+     "-2": 3.547,
+     "-1": 2.164,
+     "0": 0.454,
+     "1": 2.125,
+     "2": 3.403
     },
     "best_shift": 0,
-    "spread": 3.166,
+    "spread": 3.092,
     "verdict": "shift 0"
    },
    {
@@ -3056,9 +3056,9 @@
     "from": "S02b",
     "to": "S04",
     "after_own": 1.26,
-    "after_vs_before": 62.9,
-    "before_own": 1.29,
-    "before_vs_after": 63.85,
+    "after_vs_before": 63.17,
+    "before_own": 1.3,
+    "before_vs_after": 63.86,
     "ok": true
    },
    {
@@ -3067,16 +3067,16 @@
     "to": "S03b",
     "after_own": 1.01,
     "after_vs_before": 49.23,
-    "before_own": 1.26,
-    "before_vs_after": 51.22,
+    "before_own": 1.27,
+    "before_vs_after": 52.56,
     "ok": true
    },
    {
     "frame": 463,
     "from": "S03b",
     "to": "S05a",
-    "after_own": 1.16,
-    "after_vs_before": 29.37,
+    "after_own": 1.15,
+    "after_vs_before": 29.36,
     "before_own": 0.89,
     "before_vs_after": 27.7,
     "ok": true
@@ -3086,9 +3086,9 @@
     "from": "S05a",
     "to": "S01b",
     "after_own": 1.23,
-    "after_vs_before": 38.55,
+    "after_vs_before": 38.37,
     "before_own": 1.13,
-    "before_vs_after": 37.21,
+    "before_vs_after": 37.2,
     "ok": true
    },
    {
@@ -3098,7 +3098,7 @@
     "after_own": 1.24,
     "after_vs_before": 45.1,
     "before_own": 1.22,
-    "before_vs_after": 44.49,
+    "before_vs_after": 44.38,
     "ok": true
    },
    {
@@ -3108,7 +3108,7 @@
     "after_own": 1.19,
     "after_vs_before": 36.33,
     "before_own": 1.28,
-    "before_vs_after": 36.66,
+    "before_vs_after": 36.65,
     "ok": true
    },
    {
@@ -3118,17 +3118,17 @@
     "after_own": 1.27,
     "after_vs_before": 45.92,
     "before_own": 1.17,
-    "before_vs_after": 46.27,
+    "before_vs_after": 46.26,
     "ok": true
    },
    {
     "frame": 959,
     "from": "S07",
     "to": "S08a",
-    "after_own": 1.24,
-    "after_vs_before": 145.91,
-    "before_own": 1.24,
-    "before_vs_after": 144.61,
+    "after_own": 1.22,
+    "after_vs_before": 145.89,
+    "before_own": 1.26,
+    "before_vs_after": 144.6,
     "ok": true
    },
    {
@@ -3148,7 +3148,7 @@
     "after_own": 1.12,
     "after_vs_before": 31.45,
     "before_own": 1.37,
-    "before_vs_after": 31.12,
+    "before_vs_after": 31.13,
     "ok": true
    },
    {
@@ -3158,7 +3158,7 @@
     "after_own": 1.21,
     "after_vs_before": 34.09,
     "before_own": 1.16,
-    "before_vs_after": 34.58,
+    "before_vs_after": 34.55,
     "ok": true
    },
    {
@@ -3168,7 +3168,7 @@
     "after_own": 1.24,
     "after_vs_before": 140.38,
     "before_own": 1.18,
-    "before_vs_after": 142.23,
+    "before_vs_after": 142.26,
     "ok": true
    },
    {
@@ -3205,10 +3205,10 @@
     "frame": 1670,
     "from": "S14a",
     "to": "S11b",
-    "after_own": 1.34,
-    "after_vs_before": 105.15,
-    "before_own": 1.35,
-    "before_vs_after": 104.49,
+    "after_own": 1.33,
+    "after_vs_before": 104.91,
+    "before_own": 1.34,
+    "before_vs_after": 104.5,
     "ok": true
    },
    {
@@ -3217,8 +3217,8 @@
     "to": "S14b",
     "after_own": 1.27,
     "after_vs_before": 96.86,
-    "before_own": 1.24,
-    "before_vs_after": 102.22,
+    "before_own": 1.22,
+    "before_vs_after": 101.99,
     "ok": true
    },
    {
@@ -3236,9 +3236,9 @@
     "from": "S08b",
     "to": "S11c",
     "after_own": 1.16,
-    "after_vs_before": 57.36,
-    "before_own": 1.2,
-    "before_vs_after": 55.03,
+    "after_vs_before": 57.35,
+    "before_own": 1.19,
+    "before_vs_after": 55.02,
     "ok": true
    },
    {
@@ -3246,9 +3246,9 @@
     "from": "S11c",
     "to": "S08c",
     "after_own": 1.19,
-    "after_vs_before": 56.13,
-    "before_own": 1.2,
-    "before_vs_after": 54.17,
+    "after_vs_before": 57.57,
+    "before_own": 1.18,
+    "before_vs_after": 54.16,
     "ok": true
    },
    {
@@ -3258,7 +3258,7 @@
     "after_own": 0.0,
     "after_vs_before": 170.39,
     "before_own": 1.18,
-    "before_vs_after": 182.72,
+    "before_vs_after": 183.16,
     "ok": true
    },
    {
@@ -3543,10 +3543,10 @@
    "max_rgb": 0,
    "nonzero_px": 0
   },
-  "freeze_corr_min": 0.946375904105325,
-  "freeze_corr_median": 0.9496472474246195,
+  "freeze_corr_min": 0.9463310980247144,
+  "freeze_corr_median": 0.9495868635892133,
   "loop_seam": {
-   "tail_still_max": 0.001,
+   "tail_still_max": 0.002,
    "last_frame_luma": 46.93,
    "first_frame_luma": 45.45,
    "held_freeze_luma": 47.73,
@@ -3555,10 +3555,10 @@
   },
   "frame_diff": {
    "n": 2141,
-   "median": 1.24,
-   "p99": 1.3881999999999999,
-   "max": 1.451358437538147,
-   "max_frame": 111
+   "median": 1.239,
+   "p99": 1.3865999999999998,
+   "max": 1.4580156803131104,
+   "max_frame": 276
   },
   "off_by_one_frames": []
  },
@@ -4286,16 +4286,16 @@
  },
  "preview": {
   "file": "final/preview-540x960.mp4",
-  "size_mb": 5.829,
-  "bytes": 5829455,
+  "size_mb": 5.888,
+  "bytes": 5888010,
   "video_frames": 2422,
   "video_s": 80.733333,
   "audio_s": 80.733,
   "video_start": 0.0,
   "audio_start": 0.0,
-  "video_mbps": 0.403,
+  "video_mbps": 0.409,
   "audio_kbps": 165,
-  "audio_kbps_bed": 170.7,
+  "audio_kbps_bed": 170.6,
   "atoms": [
    "ftyp",
    "moov",
@@ -4311,13 +4311,13 @@
   },
   "loudness": {
    "I_LUFS": -14.1,
-   "LRA_LU": 2.3,
-   "TP_dBTP": -1.6,
+   "LRA_LU": 2.4,
+   "TP_dBTP": -1.7,
    "loudnorm": {
     "input_i": -14.13,
-    "input_tp": -1.64,
+    "input_tp": -1.66,
     "input_lra": 2.3,
-    "input_thresh": -25.11
+    "input_thresh": -25.1
    }
   }
  },
@@ -4348,7 +4348,7 @@
      "input_i": -14.09,
      "input_tp": -1.8,
      "input_lra": 2.3,
-     "input_thresh": -25.07
+     "input_thresh": -25.06
     }
    },
    "dont-open-the-door-ep04.mp4": {
@@ -4366,7 +4366,7 @@
   "silences_on_mp4": [
    {
     "name": "B16: every sound cut dead on the black (8 ms), even the panels' hum and the dryer: total digital silence to the scare peak (the script: 1.0 s)",
-    "mp4_silent_s": 0.9804,
+    "mp4_silent_s": 0.9805,
     "mp4_silent_span": [
      71.0156,
      71.996
@@ -4410,7 +4410,7 @@
    "pass": true,
    "info": true,
    "miss": false,
-   "measured": "libx264 preset medium, CRF 22.5, maxrate 11M, bufsize 22M (Part G: CRF 20, 11M/22M; changed only to fit 95 MB, tried [{'crf': 22.5, 'maxrate_M': 11.0, 'mb': 86.52}]), High, yuv420p, bt709, 30 fps CFR, BLACK f2130-2159 forced keyframes; AAC 320 kb/s 48 kHz stereo from final/mix.wav; -shortest, +faststart"
+   "measured": "libx264 preset medium, CRF 22.5, maxrate 11M, bufsize 22M (Part G: CRF 20, 11M/22M; changed only to fit 95 MB, tried [{'crf': 22.5, 'maxrate_M': 11.0, 'mb': 86.57}]), High, yuv420p, bt709, 30 fps CFR, BLACK f2130-2159 forced keyframes; AAC 320 kb/s 48 kHz stereo from final/mix.wav; -shortest, +faststart"
   },
   {
    "name": "encode choice (measured)",
@@ -4438,7 +4438,7 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "h264 High yuv420p 1080x1920 30/1 fps (avg 30/1), 8.26 Mb/s; aac LC 48000 Hz 2 ch, asked 320 kb/s: 324 kb/s over 0-71 s (the continuous beds), 216 kb/s after the black (the scare, the lines and the stinger over digital silence: min 9 kb/s/s), 309 kb/s file average"
+   "measured": "h264 High yuv420p 1080x1920 30/1 fps (avg 30/1), 8.26 Mb/s; aac LC 48000 Hz 2 ch, asked 320 kb/s: 325 kb/s over 0-71 s (the continuous beds), 216 kb/s after the black (the scare, the lines and the stinger over digital silence: min 9 kb/s/s), 309 kb/s file average"
   },
   {
    "name": "master: bt709 colour tags, SDR",
@@ -4459,7 +4459,7 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "86.52 MB (86,521,271 bytes, 8.57 Mb/s overall)"
+   "measured": "86.57 MB (86,574,839 bytes, 8.58 Mb/s overall)"
   },
   {
    "name": "master: every BLACK frame f2130-2159 is a keyframe (no inter-coded ghost of S08c)",
@@ -4487,7 +4487,7 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "12.36 s: +0 smp (r 0.995); 21.94 s: +0 smp (r 0.996); 27.50 s: +0 smp (r 0.991); 43.68 s: +0 smp (r 0.996); 63.74 s: +0 smp (r 1.000); 76.82 s: +0 smp (r 1.000)"
+   "measured": "12.36 s: +0 smp (r 0.995); 21.94 s: +0 smp (r 0.996); 27.50 s: +0 smp (r 0.994); 43.68 s: +0 smp (r 0.996); 63.74 s: +0 smp (r 1.000); 76.82 s: +0 smp (r 1.000)"
   },
   {
    "name": "master: whole file vs final/mix.wav: best lag 0 (+-100 samples searched)",
@@ -4529,28 +4529,28 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "78 sound events (32 cues, 45 voice words, 1 scripted stops, 0 moved), each in its layer of the MP4 audio (layer vs its stem x gain: fx -15.6 dB, voice -27.1 dB, music -10.1 dB); detected frame - picture frame [-1, 0]; worst black 15.0 ms vs its time; failures: none"
+   "measured": "78 sound events (32 cues, 45 voice words, 1 scripted stops, 0 moved), each in its layer of the MP4 audio (layer vs its stem x gain: fx -15.6 dB, voice -27.1 dB, music -10.0 dB); detected frame - picture frame [-1, 0]; worst black 15.0 ms vs its time; failures: none"
   },
   {
    "name": "events: the effect cues and the scripted stop (each on the effects layer of the MP4)",
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "frame1 f0 -8.0 ms (60.7 dB); flinch f0 -8.0 ms (60.7 dB); shadow-creep f52 -0.0 ms (16.8 dB); raise f146 -0.0 ms (10.2 dB); side-on f284 -1.0 ms (9.7 dB); duck f346 -5.0 ms (11.4 dB); cut-so f587 3.0 ms (10.3 dB); step-in f747 0.0 ms (15.5 dB); boop f776 -0.0 ms (15.7 dB); prop-down f838 -6.0 ms (11.9 dB); back-off f841 -5.0 ms (10.0 dB); pack f856 1.0 ms (13.7 dB); cut-one f912 -5.0 ms (12.4 dB); door-shut f941 -3.0 ms (10.1 dB); door-open f959 2.0 ms (14.2 dB); bloop f1082 0.0 ms (20.9 dB); clock-spin f1093 -1.0 ms (21.8 dB); screen-1 f1105 7.0 ms (9.4 dB); screen-2 f1107 9.0 ms (10.0 dB); ding f1142 -0.0 ms (22.3 dB); tap-1 f1214 -1.0 ms (17.4 dB); tap-2 f1221 -1.0 ms (25.5 dB); chime f1260 -1.0 ms (9.3 dB); sock-squeak f1471 -0.0 ms (16.7 dB); cut-thats f1974 -1.0 ms (16.4 dB); bang-open f2005 -5.0 ms (11.6 dB); rule6-strip f2005 -5.0 ms (11.6 dB); arm-in f2096 2.0 ms (15.3 dB); foot-past-edge f2129 -1.0 ms (19.2 dB); black f2130 15.0 ms (drop 100.3 dB); scare-peak f2160 -10.0 ms (58.8 dB); door-settles f2160 -10.0 ms (58.8 dB); freeze f2281 -8.0 ms (67.5 dB)"
+   "measured": "frame1 f0 -8.0 ms (60.7 dB); flinch f0 -8.0 ms (60.7 dB); shadow-creep f52 -0.0 ms (16.8 dB); raise f146 -0.0 ms (10.2 dB); side-on f284 -1.0 ms (9.7 dB); duck f346 -5.0 ms (11.4 dB); cut-so f587 3.0 ms (10.3 dB); step-in f747 0.0 ms (15.5 dB); boop f776 -0.0 ms (15.7 dB); prop-down f838 -5.0 ms (10.7 dB); back-off f841 -5.0 ms (10.3 dB); pack f856 1.0 ms (13.7 dB); cut-one f912 -5.0 ms (12.4 dB); door-shut f941 -3.0 ms (10.1 dB); door-open f959 2.0 ms (14.2 dB); bloop f1082 0.0 ms (20.9 dB); clock-spin f1093 -1.0 ms (21.7 dB); screen-1 f1105 7.0 ms (9.5 dB); screen-2 f1107 9.0 ms (10.0 dB); ding f1142 -0.0 ms (22.1 dB); tap-1 f1214 -1.0 ms (15.2 dB); tap-2 f1221 -1.0 ms (22.8 dB); chime f1260 0.0 ms (18.6 dB); sock-squeak f1471 -0.0 ms (16.7 dB); cut-thats f1974 -1.0 ms (16.4 dB); bang-open f2005 -3.0 ms (10.3 dB); rule6-strip f2005 -3.0 ms (10.3 dB); arm-in f2096 2.0 ms (14.4 dB); foot-past-edge f2129 -1.0 ms (19.2 dB); black f2130 15.0 ms (drop 100.3 dB); scare-peak f2160 -10.0 ms (58.8 dB); door-settles f2160 -10.0 ms (58.8 dB); freeze f2281 -8.0 ms (67.5 dB)"
   },
   {
    "name": "events: the voice in the MP4 sits on the voice track at every voice event (GCC-PHAT, 0.5 s, +-60 ms)",
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "45 words, lags [0] samples; the onset detector on the voice layer reads [-103.0, -63.0, -56.0, -25.0, -25.0, -19.0, -19.0, -18.0, -15.0, -14.0, -13.0, -13.0, -13.0, -12.0, -12.0, -12.0, -12.0, -11.0, -11.0, -10.0, -10.0, -9.0, -8.0, -7.0, -6.0, -5.0, 1.0, 3.0, 3.0, 4.0, 4.0, 5.0, 5.0, 7.0, 10.0, 13.0, 13.0, 13.0, 15.0, 15.0, 15.0, 17.0, 23.0, 23.0, 26.0] ms vs the word starts (mid-sentence words run on from the syllable before)"
+   "measured": "45 words, lags [0] samples; the onset detector on the voice layer reads [-103.0, -63.0, -56.0, -25.0, -25.0, -19.0, -19.0, -18.0, -15.0, -14.0, -13.0, -13.0, -13.0, -13.0, -13.0, -13.0, -12.0, -12.0, -11.0, -11.0, -11.0, -11.0, -10.0, -9.0, -8.0, -7.0, -6.0, -5.0, 1.0, 3.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 10.0, 13.0, 15.0, 15.0, 15.0, 17.0, 23.0, 23.0, 26.0] ms vs the word starts (mid-sentence words run on from the syllable before)"
   },
   {
    "name": "events: the music marks on their voice events (onset / stop on the music layer of the MP4)",
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "shadow-below f259 onset -13.0 ms (13.9 dB); window-dark f1336 stop 2.0 ms (11.5 dB); free f1376 onset -7.0 ms (18.0 dB)"
+   "measured": "shadow-below f259 onset -13.0 ms (14.0 dB); window-dark f1336 stop -6.0 ms (12.2 dB); free f1376 onset -7.0 ms (17.8 dB)"
   },
   {
    "name": "events: '(none)' events have no cue",
@@ -4571,7 +4571,7 @@
    "pass": true,
    "info": true,
    "miss": false,
-   "measured": "longest run under -90 dBFS 0.9804 s (71.0156-71.9960), -80 dBFS 0.9821 s (71.0139-71.9960), -70 dBFS 0.9866 s (71.0095-71.9961), -60 dBFS 0.9978 s (70.9984-71.9962), -50 dBFS 1.0001 s (70.9965-71.9967); codec tail after the stop at 71.000: 71.0000-71.0050 s -62.7 dBFS, 71.0050-71.0100 s -64.0 dBFS, 71.0100-71.0156 s -70.0 dBFS; pre-echo before the scare at 72.000: 71.990-71.996 s -240.0 dBFS, 71.996-71.998 s -37.0 dBFS, 71.998-72.000 s -33.9 dBFS (the scare itself -1.9 dBFS); under -90 dBFS it is 19.6 ms short of 1 s"
+   "measured": "longest run under -90 dBFS 0.9805 s (71.0156-71.9960), -80 dBFS 0.9832 s (71.0129-71.9960), -70 dBFS 0.9865 s (71.0096-71.9961), -60 dBFS 0.9979 s (70.9984-71.9962), -50 dBFS 1.0001 s (70.9965-71.9967); codec tail after the stop at 71.000: 71.0000-71.0050 s -61.8 dBFS, 71.0050-71.0100 s -64.4 dBFS, 71.0100-71.0156 s -70.3 dBFS; pre-echo before the scare at 72.000: 71.990-71.996 s -240.0 dBFS, 71.996-71.998 s -39.5 dBFS, 71.998-72.000 s -34.0 dBFS (the scare itself -1.9 dBFS); under -90 dBFS it is 19.5 ms short of 1 s"
   },
   {
    "name": "picture: frame counts read back (export / step-4 preview)",
@@ -4585,21 +4585,21 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "25 clip segments: 25 best at shift 0, static (shifts within 0.05 of 255, ends pinned by the cut test): none, drift: none; shift 0 vs next best: S01a 0.58/0.84, S02a 0.57/0.96, S03a 0.65/1.39, S02b 0.59/0.94, S04 0.54/0.76, S03b 0.63/0.67, S05a 0.61/0.72, S01b 0.59/0.61, S06 0.61/1.28, S05b 0.59/0.83, S07 0.62/2.69, S08a 0.50/5.79, S09a 0.46/1.72, S10 0.43/2.05, S11a 0.46/0.85, S12 0.43/0.45, S13 0.49/0.96, S09b 0.42/0.59, S14a 0.47/0.95, S11b 0.46/0.63, S14b 0.47/0.91, S08b 0.43/0.52, S11c 0.47/1.82, S08c 0.46/2.17, S15 0.65/0.65"
+   "measured": "25 clip segments: 25 best at shift 0, static (shifts within 0.05 of 255, ends pinned by the cut test): none, drift: none; shift 0 vs next best: S01a 0.58/0.84, S02a 0.57/0.96, S03a 0.65/1.39, S02b 0.59/0.94, S04 0.54/0.79, S03b 0.63/0.67, S05a 0.61/0.72, S01b 0.59/0.61, S06 0.61/1.28, S05b 0.59/0.83, S07 0.62/2.69, S08a 0.50/5.79, S09a 0.46/1.72, S10 0.43/2.06, S11a 0.46/0.85, S12 0.43/0.45, S13 0.49/0.96, S09b 0.42/0.59, S14a 0.47/0.95, S11b 0.46/0.63, S14b 0.47/0.91, S08b 0.43/0.52, S11c 0.47/1.82, S08c 0.45/2.12, S15 0.65/0.65"
   },
   {
    "name": "picture: every frame that moves is closest to its own preview frame",
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "2141 frames tested (589 where a neighbouring preview frame differs by > 0.5 more than its own); off by a frame: none"
+   "measured": "2141 frames tested (591 where a neighbouring preview frame differs by > 0.5 more than its own); off by a frame: none"
   },
   {
    "name": "picture: each frame under the overlays = its preview frame (mean |diff| <= 2.5 of 255, 90x160 luma)",
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "2141 frames: median 1.24, 99th pct 1.39, max 1.45 (f111, S02a); f0-f911 compared with the preview through the edit's shadow lift (LIFT 0.5, KNEE 120.0): median 1.25, max 1.45 (without it: median 4.53, max 5.38); the cold-shadow grade keeps luma; encodes account for the rest"
+   "measured": "2141 frames: median 1.24, 99th pct 1.39, max 1.46 (f276, S02b); f0-f911 compared with the preview through the edit's shadow lift (LIFT 0.5, KNEE 120.0): median 1.25, max 1.46 (without it: median 4.53, max 5.38); the cold-shadow grade keeps luma; encodes account for the rest"
   },
   {
    "name": "picture: both sides of every cut land on their own frames",
@@ -4676,7 +4676,7 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "h264 High yuv420p 540x960 30/1 fps (avg 30/1), 0.40 Mb/s; aac LC 48000 Hz 2 ch, asked 160 kb/s: 171 kb/s over 0-71 s (the continuous beds), 140 kb/s after the black (the scare, the lines and the stinger over digital silence: min 7 kb/s/s), 165 kb/s file average"
+   "measured": "h264 High yuv420p 540x960 30/1 fps (avg 30/1), 0.41 Mb/s; aac LC 48000 Hz 2 ch, asked 160 kb/s: 171 kb/s over 0-71 s (the continuous beds), 140 kb/s after the black (the scare, the lines and the stinger over digital silence: min 7 kb/s/s), 165 kb/s file average"
   },
   {
    "name": "preview: bt709 colour tags, SDR",
@@ -4697,7 +4697,7 @@
    "pass": true,
    "info": false,
    "miss": false,
-   "measured": "5.83 MB (5,829,455 bytes, 0.58 Mb/s overall)"
+   "measured": "5.89 MB (5,888,010 bytes, 0.58 Mb/s overall)"
   },
   {
    "name": "preview: every BLACK frame f2130-2159 is a keyframe (no inter-coded ghost of S08c)",
@@ -4718,7 +4718,7 @@
    "pass": false,
    "info": false,
    "miss": true,
-   "measured": "16/17 pass (failed: [\"MP4: every silence window with a minimum holds that much silence (< -90 dBFS) on the MP4's audio too\"]); MP4 offsets vs the mix at the marks {'0.00': 0.0, '31.97': 0.0, '66.83': 0.0, '72.00': 0.0, '76.03': 0.0} ms; silences on the MP4's audio: B16 0.9804 s; the one failure is B16's silence on the AAC: 0.9804 s under -90 dBFS (19.6 ms short: the codec's tail after the hard stop and its pre-echo before the scare), 0.9978 s under -60, 1.0001 s under -50; mix.wav holds 1.000 s of exact zero (H1 passes). MISS, an open issue: not fixable in the export at Part G's AAC 320k"
+   "measured": "16/17 pass (failed: [\"MP4: every silence window with a minimum holds that much silence (< -90 dBFS) on the MP4's audio too\"]); MP4 offsets vs the mix at the marks {'0.00': 0.0, '31.97': 0.0, '66.83': 0.0, '72.00': 0.0, '76.03': 0.0} ms; silences on the MP4's audio: B16 0.9805 s; the one failure is B16's silence on the AAC: 0.9805 s under -90 dBFS (19.5 ms short: the codec's tail after the hard stop and its pre-echo before the scare), 0.9979 s under -60, 1.0001 s under -50; mix.wav holds 1.000 s of exact zero (H1 passes). MISS, an open issue: not fixable in the export at Part G's AAC 320k"
   }
  ],
  "summary": "38 PASS, 0 FAIL, 1 MISS, 6 INFO"

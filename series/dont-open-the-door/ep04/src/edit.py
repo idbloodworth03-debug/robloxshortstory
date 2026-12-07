@@ -113,28 +113,29 @@ CLOCK_XY_SEG = {  # (x, y[, 'right']): a steady spot per shot, on a dark area wh
     #   >= 12 px under every hand part over the shot), left of Brody's head
     'S01b': (84, 214),  # its head (x -62-334, y 269-669) sits behind the corner spot: the clock moves up into the dark
     #   corner above it (ink y 186-242), 27 px over its head box
-    'S08a': (84, 282), 'S11a': (84, 278), 'S11b': (84, 282),  # Brody's head reaches up to y ~318-327 under the corner
-    #   spot: a few px up keeps the clock's ink 8 px over his head box on every frame
+    'S08a': (84, 282), 'S11a': (84, 262), 'S11b': (84, 262),  # Brody's head reaches up to y ~318-327 under the corner
+    #   spot: a few px up keeps the clock's ink over his head box on every frame (S11a/S11b: 262, ~26 px over his beanie,
+    #   under the top label at y 200)
     'S10': (920, 362, 'right'),  # S10: Brody lifts his phone (lf 49-62) up through the corner spot (its card at x 215-529,
     #   y 229-467 at the top of the lift): the clock (and its spin) sits on the right wall under the tally for the whole
     #   shot (ink x 678-920, y 334-390), right of the outlet, clear of the phone's path
     'S11c': (920, 362, 'right'),  # S11c: Brody stands, his head (y >= 240) fills the left corner: the clock moves to the
     #   right edge under the tally (ink y 334-390, x 678-920), over Milo's head (top y 491)
-    'S08c': (920, 860, 'right'),  # S08c: the rule strip takes the top; Brody's head and his raised hand fill the left
-    #   and the top right under it: the clock sits on the right wall beside the doorway (ink x 678-920, y 832-888), clear
-    #   of his raised right arm (lowest bottom y 735 over its frames there) and the door's push bar
 }
 TALLY_XY = (920, 284)  # F6: right edge x, capitals centre y
 TALLY_XY_SEG = {
     'S02a': (432, 540), 'S02b': (432, 540),  # under the clock on its sleeve (ink x 84-432, y 521-559), >= 12 px from
-    #   every hand part
-    'S04': (920, 984),  # S04: its fingers fill the top right: the tally drops to the right edge under Brody's face (ink
-    #   y 965-1003, x 572-920; his face box bottom y ~917), over the caption band
-    'S01b': (920, 1080),  # S01b: its raised fingers and arm fill the top right, its head the top left: the tally drops
-    #   to the dark floor, right (ink y 1061-1099, x 572-920), right of its low hand, over the caption band
+    #   every hand part (kept on here: it carries the labels-in event on the cut to S02a, timeline events[])
 }
-TALLY_OFF_SEG = {'S08c'}  # no clear spot for the tally in S08c (the strip above, Brody and the door below)
-CLOCK_OFF_SEG = set()
+TALLY_OFF_SEG = {'S04', 'S01b', 'S08c'}  # no clear spot for the tally (off there, with the top label, for that shot):
+#   S04: its fingers fill the top right; the only spot left (right edge under Brody's face, ink y 965-1003) is on his
+#     shoulder and chest as he ducks out (inside his tracked body box on all 77 frames; the fix-pass review);
+#   S01b: its raised fingers and arm fill the top right, its head the top left; the only spot left (the dark floor, ink
+#     y 1061-1099) floats mid-frame by its legs and reads as a stray caption line over 'IT COMES / FOR HIM / ANYWHERE';
+#   S08c: the strip above, Brody and the door below
+CLOCK_OFF_SEG = {'S08c'}  # S08c: the rule 6 strip takes the top and the set's own wall clock is in frame; the only spot
+#   left floated '6:22 PM' mid-frame beside the push bar like a sign on the door. The time does not change in the shot
+#   (6:22 from clock-622 at f1850 to the black; 6:23 on frame 1 of S15), so nothing is lost
 HUD_BAND_BOTTOM = 1125  # px: a moved HUD keeps its ink bottom at or above this (30 px over the caption band's ink top)
 HUD_HAND_MARGIN = 12  # px: the HUD's ink box stays at least this far from every tracked hand part
 HUD_FACE_MARGIN = 8  # px: and this far from every face, head and its lens
@@ -150,7 +151,10 @@ STRIP_SLIDE = 8  # frames: the strip slides in from the right (0.27 s)
 STRIP_LOOP = 12  # frames: the marker loop round the '6' (0.4 s, A8)
 NOTE_WORDS = ['Your', 'nuggets', 'were', 'delivered.']
 NOTE_LINES = (2, 4)  # 'Your nuggets' / 'were delivered.'
-NOTE_BOX = (110, 1170, 830, 1384)  # the notification banner (x0, y0, x1, y1): under the two phones on the table
+NOTE_BOX = (110, 1150, 830, 1384)  # the notification banner (x0, y0, x1, y1): under the two phones on the table
+NOTE_HEAD = 20  # px: the banner's header room for the stamp (its top raised 1170 -> 1150; the two lines stay where they were)
+NOTE_STAMP_PX, NOTE_STAMP_BASE = 44, 56  # the '5:21 AM' stamp in the header: size, baseline under the box top (rule 6's
+#   clue: it must read at phone size, where the earlier 26 px mid-grey stamp did not)
 NOTE_TAIL_LF = (15, 43, 47)  # S10 local frames: the tail shows, starts to retract (before Brody's hand reaches the
 #   phone, lf 44-48), gone
 SIGN_TEXT = 'OPEN 24 HOURS'
@@ -457,6 +461,7 @@ class Notification:
                   them when Brody lifts it to the lens after the banner's F4 hold."""
     INK_C = (21, 23, 28)
     GREY = (118, 124, 134)
+    STAMP_C = (70, 76, 86)  # the stamp: a dark grey that reads on the white card at phone size (it is rule 6's clue)
     ORANGE = (240, 164, 58)
 
     def __init__(self):
@@ -477,15 +482,16 @@ class Notification:
             d.rounded_rectangle(box, 36 * S, fill=(10, 12, 14, 255))
             d.rounded_rectangle((box[0] + 3 * S, box[1] + 3 * S, box[2] - 3 * S, box[3] - 3 * S), 33 * S, fill=GREEN + (255,))
             d.rounded_rectangle((box[0] + 9 * S, box[1] + 9 * S, box[2] - 9 * S, box[3] - 9 * S), 28 * S, fill=(249, 250, 252, 255))
-            bx, by = box[0] + 64 * S, box[1] + bh * S / 2
+            bx, by = box[0] + 64 * S, box[1] + (NOTE_HEAD + (bh - NOTE_HEAD) / 2) * S  # the badge: beside the two lines
             d.ellipse((bx - 28 * S, by - 28 * S, bx + 28 * S, by + 28 * S), fill=self.ORANGE + (255,))
-            fs = font(26 * S, path=FONT_UI)
-            d.text((box[2] - 34 * S, box[1] + 46 * S), TEXTS['stamp'], font=fs, fill=self.GREY + (255,), anchor='rs')
+            fs = font(NOTE_STAMP_PX * S, path=FONT_UI)  # Inter ExtraBold (F6's small UI face), right-aligned in the header
+            d.text((box[2] - 34 * S, box[1] + NOTE_STAMP_BASE * S), TEXTS['stamp'], font=fs, fill=self.STAMP_C + (255,),
+                   anchor='rs')
             ft = font(68 * S, path=FONT_UI)
             x0 = box[0] + 116 * S
             for li, (a, b) in enumerate(((0, NOTE_LINES[0]), (NOTE_LINES[0], NOTE_LINES[1]))):
                 x = x0
-                y = box[1] + (112 if li == 0 else 184) * S
+                y = box[1] + ((112 if li == 0 else 184) + NOTE_HEAD) * S
                 for wi in range(a, b):
                     w = NOTE_WORDS[wi]
                     if wi < n:
@@ -501,7 +507,7 @@ class Notification:
             cw, ch = 576, 258
             im = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
-            d.text((548, 52), TEXTS['stamp'], font=font(30, path=FONT_UI), fill=self.GREY + (255,), anchor='rs')
+            d.text((548, 58), TEXTS['stamp'], font=font(40, path=FONT_UI), fill=self.STAMP_C + (255,), anchor='rs')
             ft = font(48, path=FONT_UI)
             for li, (a, b) in enumerate(((0, NOTE_LINES[0]), (NOTE_LINES[0], NOTE_LINES[1]))):
                 x, y = 160, (138 if li == 0 else 204)
@@ -1145,8 +1151,10 @@ class Edit:
         lb = draw_marker(ov, [pts], colour=RED, width=6)
         if lb:
             boxes.append(('freeze loop', 'overlay', None) + tuple(float(v) for v in lb) + (k >= 8,))
-        s = bounce(age, 0.32)  # settled: exactly CTA_CARD at CTA_XY (the timeline's card box x 85-915, y 715-1275); the
-        #   heart keeps beating
+        s = bounce(age, 0.32) * (1 + (0.012 * math.sin(2 * math.pi * 1.25 * (age - 0.32)) if age > 0.32 else 0))
+        #   F6 (Part 3's card): after the 0.32 s bounce the whole card pulses 1.2% at 1.25 Hz and everything on it scales
+        #   with it (the heart beats on top); CTA_CARD at CTA_XY is its rest size (the timeline's box x 85-915, y
+        #   715-1275), the pulse's widest x 80-920, y 712-1278 (inside the F1 safe zone)
         settled = age >= 0.32
         (ccx, ccy), (cw_, ch_) = CTA_XY, (CTA_CARD[0] * s, CTA_CARD[1] * s)
         d.rounded_rectangle((ccx - cw_ / 2, ccy - ch_ / 2, ccx + cw_ / 2, ccy + ch_ / 2), int(44 * s), fill=(0, 0, 0, 150),

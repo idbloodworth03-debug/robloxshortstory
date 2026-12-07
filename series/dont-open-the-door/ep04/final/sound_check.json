@@ -460,10 +460,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 27.926291666666668,
-   "err_ms": -7.0,
+   "detected": 27.927291666666665,
+   "err_ms": -6.0,
    "own_onset_ms": 0.06,
-   "rise_db": 12.1,
+   "rise_db": 11.2,
    "ok": true
   },
   {
@@ -683,7 +683,7 @@
    "detected": 36.840291666666666,
    "err_ms": 7.0,
    "own_onset_ms": 5.88,
-   "rise_db": 9.4,
+   "rise_db": 9.5,
    "ok": true
   },
   {
@@ -747,7 +747,7 @@
    "detected": 38.08297916666667,
    "err_ms": -0.0,
    "own_onset_ms": 0.75,
-   "rise_db": 22.5,
+   "rise_db": 21.9,
    "ok": true
   },
   {
@@ -774,7 +774,7 @@
    "detected": 40.45697916666666,
    "err_ms": -1.0,
    "own_onset_ms": 0.04,
-   "rise_db": 17.8,
+   "rise_db": 15.3,
    "ok": true
   },
   {
@@ -789,7 +789,7 @@
    "detected": 40.709,
    "err_ms": -1.0,
    "own_onset_ms": 0.04,
-   "rise_db": 25.7,
+   "rise_db": 23.3,
    "ok": true
   },
   {
@@ -813,10 +813,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 42.002,
-   "err_ms": -1.0,
+   "detected": 42.003,
+   "err_ms": 0.0,
    "own_onset_ms": 0.56,
-   "rise_db": 9.1,
+   "rise_db": 18.5,
    "ok": true
   },
   {
@@ -1156,10 +1156,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 66.82829166666667,
-   "err_ms": -5.0,
+   "detected": 66.83029166666667,
+   "err_ms": -3.0,
    "own_onset_ms": 0.04,
-   "rise_db": 11.4,
+   "rise_db": 10.4,
    "ok": true
   },
   {
@@ -1171,10 +1171,10 @@
    ],
    "placed_err_ms": 0.0,
    "kind": "onset",
-   "detected": 66.82829166666667,
-   "err_ms": -5.0,
+   "detected": 66.83029166666667,
+   "err_ms": -3.0,
    "own_onset_ms": 1.69,
-   "rise_db": 11.4,
+   "rise_db": 10.4,
    "ok": true
   },
   {
@@ -1201,7 +1201,7 @@
    "detected": 69.862,
    "err_ms": 2.0,
    "own_onset_ms": 2.6,
-   "rise_db": 15.4,
+   "rise_db": 14.4,
    "ok": true
   },
   {
@@ -1450,7 +1450,7 @@
    "onset_ok": true,
    "stop": 61.6646875,
    "stop_err_ms": -2.0,
-   "stop_drop_db": 94.9,
+   "stop_drop_db": 94.8,
    "stop_ok": true,
    "ok": true
   },
@@ -1464,7 +1464,7 @@
    "onset_ok": true,
    "stop": 61.6646875,
    "stop_err_ms": -2.0,
-   "stop_drop_db": 94.9,
+   "stop_drop_db": 94.8,
    "stop_ok": true,
    "ok": true
   }
@@ -1551,7 +1551,7 @@
     "input_i": -14.09,
     "input_tp": -1.8,
     "input_lra": 2.3,
-    "input_thresh": -25.07
+    "input_thresh": -25.06
    }
   }
  },
@@ -1798,11 +1798,11 @@
    "beat": "B08",
    "speaker": "NARRATOR",
    "speech_band_db_median": 26.6,
-   "speech_band_db_worst100ms": 4.6,
+   "speech_band_db_worst100ms": 6.4,
    "music_under_voice_db": 19.5,
-   "sii_mix": 0.986,
+   "sii_mix": 0.99,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.014,
+   "sii_loss": 0.01,
    "sii_ok": true,
    "heard_voice": "LIGHT HOLDS IT EVEN WHEN WE'RE GONE",
    "match_voice": 1.0,
@@ -1866,7 +1866,7 @@
    "beat": "B09",
    "speaker": "BRODY",
    "speech_band_db_median": 19.7,
-   "speech_band_db_worst100ms": 3.2,
+   "speech_band_db_worst100ms": 3.1,
    "music_under_voice_db": 19.5,
    "sii_mix": 0.946,
    "sii_voice_alone": 1.0,
@@ -1916,7 +1916,7 @@
   {
    "beat": "B10",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 18.6,
+   "speech_band_db_median": 18.4,
    "speech_band_db_worst100ms": 2.6,
    "music_under_voice_db": 19.5,
    "sii_mix": 0.971,
@@ -1925,7 +1925,7 @@
    "sii_ok": true,
    "heard_voice": "AND LAST NIGHT TO OUR FRONT DOOR OPENED",
    "match_voice": 1.0,
-   "heard_mix": "AND LAST NIGHT TO OUR FRONT DOOR",
+   "heard_mix": "LAST NIGHT LAST NIGHT TO OUR FRONT DOOR",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -1933,12 +1933,12 @@
   {
    "beat": "B10",
    "speaker": "BRODY",
-   "speech_band_db_median": 17.3,
-   "speech_band_db_worst100ms": 5.2,
+   "speech_band_db_median": 17.2,
+   "speech_band_db_worst100ms": 5.1,
    "music_under_voice_db": 19.5,
-   "sii_mix": 0.957,
+   "sii_mix": 0.952,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.043,
+   "sii_loss": 0.048,
    "sii_ok": true,
    "heard_voice": "FORTY MORE THAN ONE",
    "match_voice": 1.0,
@@ -1951,11 +1951,11 @@
    "beat": "B10",
    "speaker": "BRODY",
    "speech_band_db_median": 18.2,
-   "speech_band_db_worst100ms": 8.9,
+   "speech_band_db_worst100ms": 8.8,
    "music_under_voice_db": 19.5,
-   "sii_mix": 0.942,
+   "sii_mix": 0.941,
    "sii_voice_alone": 1.0,
-   "sii_loss": 0.058,
+   "sii_loss": 0.059,
    "sii_ok": true,
    "heard_voice": "AND TO HEAR HE SAID",
    "match_voice": 0.5,
@@ -2001,7 +2001,7 @@
   {
    "beat": "B12",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 31.4,
+   "speech_band_db_median": 31.3,
    "speech_band_db_worst100ms": 20.0,
    "music_under_voice_db": 19.5,
    "sii_mix": 1.0,
@@ -2019,7 +2019,7 @@
    "beat": "B12",
    "speaker": "NARRATOR",
    "speech_band_db_median": 34.5,
-   "speech_band_db_worst100ms": 19.4,
+   "speech_band_db_worst100ms": 19.5,
    "music_under_voice_db": 19.5,
    "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
@@ -2044,7 +2044,7 @@
    "sii_ok": true,
    "heard_voice": "NO NOT EVEN A SHADOW",
    "match_voice": 1.0,
-   "heard_mix": "NOT EVEN A SHADOW",
+   "heard_mix": "NO NOT EVEN A SHADOW",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2052,8 +2052,8 @@
   {
    "beat": "B13",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 32.7,
-   "speech_band_db_worst100ms": 17.7,
+   "speech_band_db_median": 32.6,
+   "speech_band_db_worst100ms": 12.4,
    "music_under_voice_db": 19.5,
    "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
@@ -2069,8 +2069,8 @@
   {
    "beat": "B14",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 29.6,
-   "speech_band_db_worst100ms": 16.0,
+   "speech_band_db_median": 25.2,
+   "speech_band_db_worst100ms": 12.8,
    "music_under_voice_db": 19.5,
    "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
@@ -2086,8 +2086,8 @@
   {
    "beat": "B14",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 24.3,
-   "speech_band_db_worst100ms": 14.3,
+   "speech_band_db_median": 19.3,
+   "speech_band_db_worst100ms": 8.9,
    "music_under_voice_db": 19.5,
    "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
@@ -2095,7 +2095,7 @@
    "sii_ok": true,
    "heard_voice": "YES IT GETS CLOSE",
    "match_voice": 1.0,
-   "heard_mix": "YES IT GETS CLOSE",
+   "heard_mix": "YES IT GETS CLOSE SAID",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2103,8 +2103,8 @@
   {
    "beat": "B14",
    "speaker": "NARRATOR",
-   "speech_band_db_median": 25.6,
-   "speech_band_db_worst100ms": 11.0,
+   "speech_band_db_median": 23.1,
+   "speech_band_db_worst100ms": 8.2,
    "music_under_voice_db": 19.5,
    "sii_mix": 1.0,
    "sii_voice_alone": 1.0,
@@ -2120,7 +2120,7 @@
   {
    "beat": "B15",
    "speaker": "GUEST-DRIVER",
-   "speech_band_db_median": 32.3,
+   "speech_band_db_median": 32.8,
    "speech_band_db_worst100ms": 22.8,
    "music_under_voice_db": null,
    "sii_mix": 0.999,
@@ -2138,7 +2138,7 @@
    "beat": "B15",
    "speaker": "GUEST-DRIVER",
    "speech_band_db_median": 32.7,
-   "speech_band_db_worst100ms": 24.3,
+   "speech_band_db_worst100ms": 23.9,
    "music_under_voice_db": null,
    "sii_mix": 0.999,
    "sii_voice_alone": 1.0,
@@ -2146,7 +2146,7 @@
    "sii_ok": true,
    "heard_voice": "AND FORTY NUGGETS FOR BRODIE",
    "match_voice": 1.0,
-   "heard_mix": "AND FORTY NUGGETS FOR BRODIE",
+   "heard_mix": "THREE FORTY NUGGETS FOR BRODIE",
    "match_mix": 1.0,
    "dry_match": 1.0,
    "masked": false
@@ -2154,8 +2154,8 @@
   {
    "beat": "B15",
    "speaker": "BRODY",
-   "speech_band_db_median": 36.1,
-   "speech_band_db_worst100ms": 18.4,
+   "speech_band_db_median": 33.1,
+   "speech_band_db_worst100ms": 17.7,
    "music_under_voice_db": null,
    "sii_mix": 0.992,
    "sii_voice_alone": 1.0,
@@ -2281,14 +2281,14 @@
    {
     "cue": "tap-2",
     "t": 40.71,
-    "audible_db": 7.9,
+    "audible_db": 7.8,
     "band_hz": 3150,
     "at_s": 0.0
    },
    {
     "cue": "tap-1",
     "t": 40.458,
-    "audible_db": 16.9,
+    "audible_db": 16.2,
     "band_hz": 4000,
     "at_s": 0.0
    },
@@ -2323,7 +2323,7 @@
    {
     "cue": "cut-thats",
     "t": 65.8,
-    "audible_db": 26.6,
+    "audible_db": 26.2,
     "band_hz": 3150,
     "at_s": 0.0
    },
@@ -2669,8 +2669,8 @@
    "t": 34.2767,
    "edge": "door-open (door + bell)",
    "hf_db": -64.2,
-   "hf_before_db": -62.9,
-   "jump_db": -1.4,
+   "hf_before_db": -62.7,
+   "jump_db": -1.5,
    "click": false
   },
   {
@@ -2731,9 +2731,9 @@
    "stem": "fx",
    "t": 38.683,
    "edge": "ding",
-   "hf_db": -64.2,
-   "hf_before_db": -63.5,
-   "jump_db": -0.7,
+   "hf_db": -62.2,
+   "hf_before_db": -61.1,
+   "jump_db": -1.1,
    "click": false
   },
   {
@@ -2749,18 +2749,18 @@
    "stem": "fx",
    "t": 40.539,
    "edge": "tap-1",
-   "hf_db": -64.2,
-   "hf_before_db": -63.5,
-   "jump_db": -0.7,
+   "hf_db": -62.3,
+   "hf_before_db": -60.3,
+   "jump_db": -2.0,
    "click": false
   },
   {
    "stem": "fx",
    "t": 40.791,
    "edge": "tap-2",
-   "hf_db": -64.0,
-   "hf_before_db": -63.6,
-   "jump_db": -0.4,
+   "hf_db": -62.0,
+   "hf_before_db": -61.0,
+   "jump_db": -0.9,
    "click": false
   },
   {
@@ -2785,8 +2785,8 @@
    "stem": "fx",
    "t": 42.423,
    "edge": "chime",
-   "hf_db": -62.1,
-   "hf_before_db": -61.2,
+   "hf_db": -59.5,
+   "hf_before_db": -58.6,
    "jump_db": -0.9,
    "click": false
   },
@@ -2831,8 +2831,8 @@
    "t": 49.232,
    "edge": "sock-squeak",
    "hf_db": -65.5,
-   "hf_before_db": -57.5,
-   "jump_db": -8.0,
+   "hf_before_db": -57.3,
+   "jump_db": -8.2,
    "click": false
   },
   {
@@ -2892,19 +2892,19 @@
   {
    "stem": "music",
    "t": 61.6667,
-   "edge": "very low pulse",
-   "hf_db": -121.8,
-   "hf_before_db": -111.4,
-   "jump_db": -10.4,
+   "edge": "rising note",
+   "hf_db": -121.5,
+   "hf_before_db": -110.0,
+   "jump_db": -11.4,
    "click": false
   },
   {
    "stem": "music",
    "t": 61.6667,
-   "edge": "rising note",
-   "hf_db": -121.8,
-   "hf_before_db": -111.4,
-   "jump_db": -10.4,
+   "edge": "very low pulse",
+   "hf_db": -121.5,
+   "hf_before_db": -110.0,
+   "jump_db": -11.4,
    "click": false
   },
   {
@@ -2929,9 +2929,9 @@
    "stem": "fx",
    "t": 66.0,
    "edge": "cut-thats",
-   "hf_db": -64.1,
-   "hf_before_db": -63.3,
-   "jump_db": -0.8,
+   "hf_db": -61.3,
+   "hf_before_db": -61.0,
+   "jump_db": -0.3,
    "click": false
   },
   {
@@ -2991,15 +2991,6 @@
   {
    "stem": "fx",
    "t": 71.0,
-   "edge": "panels' hum",
-   "hf_db": -87.9,
-   "hf_before_db": -63.2,
-   "jump_db": -24.7,
-   "click": false
-  },
-  {
-   "stem": "fx",
-   "t": 71.0,
    "edge": "foot-past-edge",
    "hf_db": -87.9,
    "hf_before_db": -63.2,
@@ -3009,7 +3000,7 @@
   {
    "stem": "fx",
    "t": 71.0,
-   "edge": "room tone",
+   "edge": "panels' hum",
    "hf_db": -87.9,
    "hf_before_db": -63.2,
    "jump_db": -24.7,
@@ -3019,6 +3010,15 @@
    "stem": "fx",
    "t": 71.0,
    "edge": "dryer tumble",
+   "hf_db": -87.9,
+   "hf_before_db": -63.2,
+   "jump_db": -24.7,
+   "click": false
+  },
+  {
+   "stem": "fx",
+   "t": 71.0,
+   "edge": "room tone",
    "hf_db": -87.9,
    "hf_before_db": -63.2,
    "jump_db": -24.7,
@@ -3247,7 +3247,7 @@
   {
    "name": "intelligibility: extended SII >= 0.8 on every line (target 0.90)",
    "pass": true,
-   "measured": "min 0.942 (B10), lines under 0.90: none"
+   "measured": "min 0.941 (B10), lines under 0.90: none"
   },
   {
    "name": "music 15-20 dB under the voice on every line (faint beds [] excepted)",
@@ -3257,7 +3257,7 @@
   {
    "name": "audibility: every cue >= +6 dB over the rest of the mix in some third-octave band",
    "pass": true,
-   "measured": "37 cues measured, weakest [('tap-2', 7.9), ('tap-1', 16.9), ('raise', 19.8)]; weak: none"
+   "measured": "37 cues measured, weakest [('tap-2', 7.8), ('tap-1', 16.2), ('raise', 19.8)]; weak: none"
   },
   {
    "name": "no clicks at any cue end, hard cut or the file ends (level above 5 kHz never jumps > 12 dB as a sound stops)",
@@ -3267,7 +3267,7 @@
   {
    "name": "no stem clipping (every stem < 0 dBFS)",
    "pass": true,
-   "measured": "stem peaks {'voice': -5.02, 'fx': -1.87, 'music': -16.77} dBFS"
+   "measured": "stem peaks {'voice': -5.02, 'fx': -1.87, 'music': -16.71} dBFS"
   },
   {
    "name": "the biggest scare (scare-peak) is the loudest moment on full range AND on a phone (250 Hz high-pass), every voice line included (max momentary loudness, mix.wav)",

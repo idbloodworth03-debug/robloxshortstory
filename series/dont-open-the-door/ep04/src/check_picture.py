@@ -380,7 +380,8 @@ class Checker:
                f"shots with no clear spot (label: {', '.join(sorted(E.LABEL_OFF_SEG, key=lambda k: ed.SEG[k]['f0']))}; tally: "
                f"{', '.join(sorted(E.TALLY_OFF_SEG))})", lab == want_lab and tal == want_tal and self.FE['labels-in'] == 52,
                f'label {fmt_runs(lab)} ({len(lab)} frames); tally {fmt_runs(tal)} ({len(tal)} frames)')
-        report('the corner clock on every frame but the BLACK (on through the freeze, C5)', clk == want_clk,
+        report(f"the corner clock on every frame but the BLACK and the shots with no clear spot "
+               f"({', '.join(sorted(E.CLOCK_OFF_SEG)) or 'none'}); on through the freeze (C5)", clk == want_clk,
                f'clock {fmt_runs(clk)} ({len(clk)} of {self.N} frames)')
         # the punch-in and the loop round the green slide (tracks.json freeze, after the punch)
         fz = self.tracks['freeze']
@@ -403,14 +404,26 @@ class Checker:
                'y 715-1275)', ok,
                f"zoom per frame {zooms}; fix {fp['fix']}; loop ink {[round(v) for v in lb]} round the slide "
                f"{[round(v) for v in sb]} (>= {ring:.0f} px outside it each side); " + ', '.join(f'{k} y {v:.0f}' for k, v in rows.items()))
-        # the end card: pops with a 0.32 s bounce and stays; '1K LIKES = PART 5'
+        # the end card: pops with a 0.32 s bounce and stays, pulsing 1.2% (F6, Part 3's card); '1K LIKES = PART 5'. Its
+        # rest size is the timeline's box x 85-915, y 715-1275 (CTA_CARD at CTA_XY); with the pulse every settled card
+        # (and everything on it) must stay inside the F1 safe zone (+-1 px)
         settled = [f for f in range(f0, self.N) if all(c for _, el, _, _, _, c in self.boxes[f] if el == 'end card')]
-        cb = self.els(self.N - 1, 'end card')[0]
+        cards = [self.els(f, 'end card')[0] for f in settled]
+        on_card = [b for f in settled for _, el, kind, grp, b, _ in self.boxes[f] if grp == 'endcard']
+        ext = [min(b[0] for b in cards), min(b[1] for b in cards), max(b[2] for b in cards), max(b[3] for b in cards)] if cards else None
+        rest = [E.CTA_XY[0] - E.CTA_CARD[0] / 2, E.CTA_XY[1] - E.CTA_CARD[1] / 2, E.CTA_XY[0] + E.CTA_CARD[0] / 2,
+                E.CTA_XY[1] + E.CTA_CARD[1] / 2]
+        sizes = sorted({round((b[2] - b[0]) / E.CTA_CARD[0], 4) for b in cards})
         ok = (settled and settled[0] == f0 + math.ceil(0.32 * FPS) and settled[-1] == self.N - 1
-              and [round(v) for v in cb] == [85, 715, 915, 1275])
-        report("the end card pops on the freeze frame (0.32 s bounce) and stays to the end, at x 85-915, y 715-1275", bool(ok),
-               f"settled from f{settled[0] if settled else None}; box {[round(v) for v in cb]}; heart 96 px; "
-               f"CTA {E.CTA_SIZE} px '1K' yellow + 'LIKES' white / '= PART 5'")
+              and [round(v) for v in rest] == [85, 715, 915, 1275]
+              and all(b[0] >= SAFE[0] - 1 and b[1] >= SAFE[1] - 1 and b[2] <= SAFE[2] + 1 and b[3] <= SAFE[3] + 1 for b in on_card)
+              and sizes and sizes[0] >= 0.987 and sizes[-1] <= 1.013 and len(sizes) > 3)
+        report("the end card pops on the freeze frame (0.32 s bounce) and stays to the end, its rest box x 85-915, y 715-1275, "
+               "pulsing 1.2% at 1.25 Hz (F6; the heart and the CTA lines scale with it), every settled frame inside the F1 safe "
+               "zone (80-920 x, 160-1420 y, +-1 px)", bool(ok),
+               f"settled from f{settled[0] if settled else None}; rest box {[round(v) for v in rest]}; widest over the pulse "
+               f"{[round(v, 1) for v in ext] if ext else None}; card scale {sizes[0] if sizes else None}-{sizes[-1] if sizes else None} "
+               f"({len(sizes)} sizes); heart 96 px (+12% beat); CTA {E.CTA_SIZE} px '1K' yellow + 'LIKES' white / '= PART 5'")
 
     # ------------------------------------------------------------------ 3. captions
     def plan_chunks(self, bid):
@@ -766,10 +779,12 @@ class Checker:
                + (f'; STATE {state}' if state else '') + f"; excepted by design: the spin's readings, the word build ({', '.join(built)})")
         # the clock's states on their frames (data.OVERLAYS)
         FE = self.FE
+        # the last frame before the black with the clock on (S08c is off: CLOCK_OFF_SEG, it holds '6:22 PM' to its cut)
+        last_on = max(f for f in range(ed.black[0]) if ed.seg_of(f)['id'] not in E.CLOCK_OFF_SEG)
         want = {0: '5:59 PM', FE['clock-602'] - 1: '5:59 PM', FE['clock-602']: '6:02 PM', FE['clock-603'] - 1: '6:02 PM',
                 FE['clock-603']: '6:03 PM', FE['clock-spin'] - 1: '6:03 PM', FE['clock-spin']: '6:03 PM',
                 FE['screen-1']: '6:19 PM', FE['clock-621'] - 1: '6:19 PM', FE['clock-621']: '6:21 PM',
-                FE['clock-622'] - 1: '6:21 PM', FE['clock-622']: '6:22 PM', ed.black[0] - 1: '6:22 PM',
+                FE['clock-622'] - 1: '6:21 PM', FE['clock-622']: '6:22 PM', last_on: '6:22 PM',
                 FE['clock-623']: '6:23 PM', self.N - 1: '6:23 PM'}
         bad = [f'f{f} {dict(self.texts[f]).get("clock")!r} (want {t!r})' for f, t in want.items() if dict(self.texts[f]).get('clock') != t]
         spin = [mins(dict(self.texts[f]).get('clock', '')) for f in range(FE['clock-spin'], FE['screen-1'] + 1)]
@@ -780,7 +795,8 @@ class Checker:
                  and FE['screen-1'] == 1105 and FE['clock-621'] == ed.SEG['S12']['f0'] == 1274 and FE['clock-622'] == ed.SEG['S08b']['f0'] == 1850
                  and FE['clock-623'] == ed.SEG['S15']['f0'] == 2160)
         report("clock states on their frames ('5:59 PM' f0, '6:02 PM' f912, '6:03 PM' f961, the spin f1093 -> '6:19 PM' "
-               "stopping dead f1105, '6:21 PM' f1274, '6:22 PM' f1850, off on the BLACK, '6:23 PM' f2160 to the end)",
+               "stopping dead f1105, '6:21 PM' f1274, '6:22 PM' f1850, off in S08c (no clear spot) and on the BLACK, '6:23 PM' "
+               "f2160 to the end)",
                not bad and ok_ev and mono and dead,
                ', '.join(f'f{f} {t}' for f, t in sorted(want.items())) + f'; spin minutes per frame {steps} (linear, no ease), '
                f"{'stops dead (no pop)' if dead else 'POPS on the stop'}" + (f'; BAD {bad}' if bad else '') + ('' if ok_ev else '; event frames moved'))

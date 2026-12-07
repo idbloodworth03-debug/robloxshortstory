@@ -413,7 +413,8 @@ def dryer_tumble(dur, t0, seed='ep04-dryer'):
             y = norm(modal([(2900, .01, 1.0), (4300, .007, .6), (6100, .005, .3)], 0.06, tau=1.5e-4, rng=rng, jitter=(.05, .1, 1.5)))
         else:
             m = n_(0.12)
-            flump = minphase(rng.standard_normal(m) * env_ad(m, 0.006, 0.035), bp(90, 700))
+            flump = minphase(rng.standard_normal(m) * env_ad(m, 0.006, 0.035), bp(150, 1200))  # 150-1200 Hz: the
+            #   fabric falls read on a phone speaker (90-700 Hz was below its band)
             y = norm(lay((0, norm(modal(DRUM, 0.4, tau=rng.uniform(5e-3, 8e-3), rng=rng, jitter=(.03, .1, 1))), 1.0), (0, norm(flump), 0.7)))
         if s < 0:  # a fall that started before the cue: its tail only
             j = n_(-s)
@@ -806,7 +807,7 @@ RISE = (185.0, 246.94, 233.08)  # Hz: the idea note rises F#3 -> B3 (a 4th up: s
 
 def rising_note(dur, resolve_at, seed='ep04-idea-note'):
     """B13 'idea-note' -> B14 'lights-back': 'the low pulse's one rising note under again (the idea)', which 'resolves on
-    back': a soft tone (a sine with a little of its 2nd and 3rd harmonics, a slow vibrato) that starts on its frame (a
+    back': a soft tone (a sine with its 2nd and 3rd harmonics, for a phone speaker, and a slow vibrato) that starts on its frame (a
     12 ms attack) on F#3, rises a fourth to B3 over 0.7 s (ease in-out), holds there (the suspension: the plan) and on
     `resolve_at` s steps down a semitone to A#3 over 0.12 s (the major third over the F# pulse: the lights come back).
     Stereo, unit RMS."""
@@ -820,6 +821,7 @@ def rising_note(dur, resolve_at, seed='ep04-idea-note'):
     for ch in range(2):
         vib = 1 + 0.002 * np.sin(2 * np.pi * 4.6 * t + rng.uniform(0, 6.28)) * smoothstep((t - 0.8) / 0.5)
         ph = 2 * np.pi * np.cumsum(f * vib * (1 + (0.0007 if ch else -0.0007))) / SR
-        x = np.sin(ph) + 0.22 * np.sin(2 * ph + 0.5) + 0.07 * np.sin(3 * ph + 1.0)
+        x = np.sin(ph) + 0.6 * np.sin(2 * ph + 0.5) + 0.25 * np.sin(3 * ph + 1.0)  # the 2nd and 3rd harmonics (370-740
+        #   Hz) carry the note on a phone speaker, whose band starts above its 185-247 Hz fundamental
         out[:, ch] = x * raised(t, 0.012) * (0.9 + 0.1 * np.sin(2 * np.pi * 0.12 * t + rng.uniform(0, 6.28)))
     return out / np.sqrt(np.mean(out ** 2)), f
