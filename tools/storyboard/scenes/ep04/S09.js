@@ -33,7 +33,9 @@ export const SPOTS_S09 = { brody: V(GX(9) + 0.448, 0, GZ(8) + 0.05), brodyYaw: 0
 export const HAND_S09 = { over: 0.17, footLift: 0.15 };   // review fix: the palm 0.15-0.2 over the tile; the green slide 0.15 up
 // review fix (story): the lens lowered to 0.6, looking down to 0.1, so the palm's 0.17 gap over the tile reads
 export const CAMERA = { pos: [-0.4, 0.6, -5.3], target: [3.74, 0.1, -9.18], fov: 66, label: 'S09',
-  b13: { pos: [-0.5, 1.5, -2.3], target: [1.8, -0.25, -6.0], fov: 60 } };
+  // b13 (review fix, look): tilted down (target y -0.25 -> -1.0) so the frame crops the black joggers higher; the socks
+  // and the clean lit floor round them take the frame, the legs only its top third
+  b13: { pos: [-0.5, 1.5, -2.3], target: [1.8, -1.0, -6.0], fov: 60 } };
 export const TAGS = { '': { beat: 'B09', t: wordAt('B09', 'Bro') + 0.1 }, end: { beat: 'B09', t: 4.2 }, b13: { beat: 'B13', t: 0.8 } };
 
 export default async function ({ W, H, params, renderer }) {

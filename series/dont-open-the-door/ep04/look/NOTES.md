@@ -97,6 +97,6 @@ Never add a light with `castShadow = true` in here. Never turn on `receiveShadow
   - The flashlight lies on the TV top, aimed at `PROP_AIM` with a wide spill (angle 1.1, penumbra 0.35). Every vertex of the frozen figure sits within the beam's 50 % core.
   - Its own right arm and shoulder would shadow its head from that low angle. So in this state the figure does not receive shadows (`opts.selfShadow: true` turns the cheat off). It still casts its shadow on the room.
   - This is the same kind of cheat as Part 3's beam touch.
-- **The black street through the bare window (S06).** Just the laundromat's wide white glow, far and small at street level.
-- **The building front (S12).** A dark facade with one window faintly warm (`setAptWindow('lit' | 'dark')`).
+- **The black street through the bare window (S06).** Just the laundromat's wide white glow, far and small at street level. Inside the glow, faintly and in one-point perspective, the set as it is: the floor and the folding table running back, the washers along the left wall and the dryer stacks along the right (seen from across the street), no front-on row of machines (step 3 review fix).
+- **The building front (S12).** A dark facade with one window faintly warm (`setAptWindow('lit' | 'dark')`). That window is one bare pane with the living-room opening's proportions (4.0 x 3.5), the same window S06 shows from inside (step 3 review fix: it had a cross of mullions).
 - **The dead building corridor (S07).** The only light is the warm spill from the apartment down the entry hall. It is shot through a wild corridor back wall (`apt.userData.corridorWild(true)`).

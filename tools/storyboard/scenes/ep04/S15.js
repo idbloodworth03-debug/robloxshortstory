@@ -23,7 +23,8 @@ export const TAGS = { '': { beat: 'B17', t: 0.05 }, end: { beat: 'B18', t: 0.0 }
 // the line; fallen on its side (resting on its sole's edge and the foot of the strap's arch: both touch the concrete),
 // the footbed and the strap turned to the lens. The heel and the footbed are in the light; the toe and the far side of
 // the strap reach over the line into the black (the edge cuts across it: half in the light).
-export const SLIDE_S15 = { x: 0.75, z: 4.85, yaw: Math.PI / 2 - 0.7, tilt: 1.19 };
+// (review fix: z 4.85 -> 5.3, its middle now on the line at z 5.41: the footbed half lit, the strap half in the black)
+export const SLIDE_S15 = { x: 0.75, z: 5.3, yaw: Math.PI / 2 - 0.7, tilt: 1.19 };
 
 // lay the lone slide on its side: rotate the sandal about its own long axis by `tilt`, then drop it so its lowest point
 // touches the ground (geometry contact: a hair into the concrete, never a gap)

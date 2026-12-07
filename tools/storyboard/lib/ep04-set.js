@@ -557,11 +557,31 @@ function streetViewAptTexture() {
     g.fillStyle = sg; g.beginPath(); g.moveTo(x0 - 0.8 * sx, yBot); g.lineTo(x1 + 0.8 * sx, yBot); g.lineTo(x1 + 1.6 * sx, yBot + 1.9 * sy); g.lineTo(x0 - 1.6 * sx, yBot + 1.9 * sy); g.fill();
     // the glass front: white glow
     g.fillStyle = 'rgb(246,248,252)'; g.fillRect(x0, yTop, x1 - x0, yBot - yTop);
-    // inside: the far wall's machines as rows of pale squares with round darker doors (tiny at this distance)
-    const n = 9, mw = (x1 - x0) / n;
-    for (let i = 0; i < n; i++) { const cx = x0 + (i + 0.5) * mw, cy = yBot - 0.32 * (yBot - yTop);
-      g.fillStyle = 'rgb(214,218,224)'; g.fillRect(cx - mw * 0.4, cy - mw * 0.45, mw * 0.8, mw * 0.9);
-      g.fillStyle = 'rgb(168,174,182)'; g.beginPath(); g.arc(cx, cy, mw * 0.26, 0, Math.PI * 2); g.fill(); }
+    // (review fix) inside, the room in one-point perspective as the set has it (LAUND), seen from up here across the
+    // street: the white floor running back to the bright back wall, the folding table down the middle, the six washers
+    // along the left wall and the three stacks of two dryers along the right (seen from the street, as in S15), as pale
+    // gray boxes seen from above (no front-on row of doors any more); low contrast, so the front still reads as one glow
+    const gw = x1 - x0, gh = yBot - yTop, vp = [x0 + 0.5 * gw, yTop - 0.35 * gh], LD = LAUND;
+    const pr = (x, v, z) => { const d = -z / 22, k = 1 - 1 / (1 + d * 0.667);
+      const fx = x0 + (x - LD.x0) / (LD.x1 - LD.x0) * gw, fy = yBot - v / 8.2 * gh; return [fx + (vp[0] - fx) * k, fy + (vp[1] - fy) * k]; };
+    const poly = (pts, c) => { g.fillStyle = c; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+    g.save(); g.beginPath(); g.rect(x0, yTop, gw, gh); g.clip();
+    poly([pr(LD.x0, 0, 0), pr(LD.x1, 0, 0), pr(LD.x1, 0, -22), pr(LD.x0, 0, -22)], 'rgb(224,226,230)');      // the floor
+    g.strokeStyle = 'rgba(190,193,198,0.55)'; g.lineWidth = 1.5;
+    for (let x = LD.x0 + 1.25; x < LD.x1; x += 1.25) { const [ax, ay] = pr(x, 0, 0), [bx, by] = pr(x, 0, -22); g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); }
+    poly([pr(LD.x0, 0, -22), pr(LD.x1, 0, -22), pr(LD.x1, 9, -22), pr(LD.x0, 9, -22)], 'rgb(248,249,252)');   // the back wall
+    const T = LD.table;   // the table top and its near edge
+    poly([pr(-T.w / 2, T.topY, T.z0), pr(T.w / 2, T.topY, T.z0), pr(T.w / 2, T.topY, T.z1), pr(-T.w / 2, T.topY, T.z1)], 'rgb(184,188,196)');
+    poly([pr(-T.w / 2, T.topY, T.z0), pr(T.w / 2, T.topY, T.z0), pr(T.w / 2, T.topY - 0.3, T.z0), pr(-T.w / 2, T.topY - 0.3, T.z0)], 'rgb(150,154,162)');
+    const box = (xf, xw, za, zb, v0, v1) => {   // a machine: its front to the aisle, its top (seen from above), its edge
+      poly([pr(xf, v0, za), pr(xf, v0, zb), pr(xf, v1, zb), pr(xf, v1, za)], 'rgb(168,174,186)');
+      poly([pr(xw, v1, za), pr(xw, v1, zb), pr(xf, v1, zb), pr(xf, v1, za)], 'rgb(204,208,216)');
+      g.strokeStyle = 'rgb(140,146,158)'; g.lineWidth = 2; g.beginPath(); g.moveTo(...pr(xf, v1, za)); g.lineTo(...pr(xf, v0, za)); g.stroke(); };
+    const Wa = LD.washers, Dr = LD.dryers;
+    for (const z of [...Wa.z].reverse()) box(Wa.x + Wa.depth, Wa.x, z + Wa.w / 2, z - Wa.w / 2, 0, Wa.h);
+    for (const z of [...Dr.z].reverse()) for (const lvl of [0, 1]) { const v0 = Dr.base + lvl * Dr.h;
+      box(Dr.x - Dr.depth, Dr.x, z + Dr.w / 2, z - Dr.w / 2, v0, v0 + Dr.h); }
+    g.restore();
     // the shopfront frame: a dark sill, posts, the door's frame, a blank dark band above (no sign, no text)
     g.fillStyle = 'rgb(40,42,46)';
     g.fillRect(x0 - 0.35 * sx, yTop - 0.9 * sy, x1 - x0 + 0.7 * sx, 0.9 * sy);
@@ -855,7 +875,7 @@ function foldingTable(T) {
   return g;
 }
 // The building across the street, seen from the laundromat (S12): its dark front, their window (2nd floor) faint yellow.
-export const STREET_VIEW_LAUND = { z: 62, centre: V(6, 13, 62), size: [110, 64], aptWindow: { x: 2.0, y: 15.2, w: 4.2, h: 3.6 } };
+export const STREET_VIEW_LAUND = { z: 62, centre: V(6, 13, 62), size: [110, 64], aptWindow: { x: 2.0, y: 15.2, w: 4.0, h: 3.5 } };   // w, h: the living-room window's opening (COORDS_P4.window.opening)
 function buildingFrontTexture() {
   return canvasTexture(2048, 1192, (g, W, H) => {
     const S = STREET_VIEW_LAUND, sx = W / S.size[0], sy = H / S.size[1];
@@ -880,13 +900,14 @@ function makeStreetViewLaund() {
   const grp = new THREE.Group(); grp.name = 'STREET_VIEW_LAUND'; grp.userData.noEdge = true;
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(S.size[0], S.size[1]), new THREE.MeshBasicMaterial({ map: buildingFrontTexture() }));
   plane.rotation.y = Math.PI; plane.position.copy(S.centre); plane.userData.noEdge = true; grp.add(plane);
-  // their window: the flashlight's faint warm glow inside (a soft yellow pane, the frame's cross darker), or black
+  // their window: the flashlight's faint warm glow inside (a soft yellow pane in a thin dark frame), or black. (review fix)
+  // One bare pane, no mullions, the opening's proportions: the same window S06 shows from inside
   const a = S.aptWindow;
   const winTex = canvasTexture(256, 220, (g, W, H) => {
     const r = g.createRadialGradient(W * 0.62, H * 0.6, 4, W * 0.55, H * 0.55, W * 0.75);
     r.addColorStop(0, 'rgb(255,214,140)'); r.addColorStop(0.6, 'rgb(196,140,70)'); r.addColorStop(1, 'rgb(120,80,36)');
     g.fillStyle = r; g.fillRect(0, 0, W, H);
-    g.fillStyle = 'rgb(40,30,18)'; g.fillRect(W / 2 - 5, 0, 10, H); g.fillRect(0, H * 0.45 - 4, W, 8);
+    g.fillStyle = 'rgb(40,30,18)'; g.fillRect(0, 0, W, 7); g.fillRect(0, H - 7, W, 7); g.fillRect(0, 0, 7, H); g.fillRect(W - 7, 0, 7, H);
   });
   const winMat = new THREE.MeshBasicMaterial({ map: winTex });
   const win = new THREE.Mesh(new THREE.PlaneGeometry(a.w, a.h), winMat); win.rotation.y = Math.PI; win.position.set(a.x, a.y, S.z - 0.05); win.userData.noEdge = true; win.name = 'APT_WINDOW_FAR'; grp.add(win);

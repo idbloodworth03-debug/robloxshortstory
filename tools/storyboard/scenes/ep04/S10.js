@@ -37,9 +37,11 @@ export default async function ({ W, H, params, renderer }) {
     brody.position.set(P(params, 'bx', -2.9), 0, P(params, 'bz', -21.35)); brody.rotation.y = P(params, 'byaw', 1.45);
     const r = brody.userData.rig; r.body.rotation.x = P(params, 'lean', 0.3); r.head.rotation.set(0.35, 0, 0);
     plantLegs(brody, [r.legR, r.legL]);
-    const at = v3(P(params, 'phoneAt', [-0.1, 3.08, -20.35]));
-    phoneTo(L4, 0, at, v3(P(params, 'cam', CAMERA.pos)), { roll: P(params, 'roll', -0.25) });   // the screen turned to the lens
-    aimLimbP4(r.armR, at.clone().add(V(P(params, 'grip', -0.55), -0.12, 0.0)));                  // the hand on its left edge
+    // (review fix: the phone a little higher, its foot rolled toward the outlet, the hand on its left edge, so the white
+    // cable leaving its foot shows: 'still plugged in' reads; the lit card stays clear of the hand)
+    const at = v3(P(params, 'phoneAt', [-0.1, 3.4, -20.25]));
+    phoneTo(L4, 0, at, v3(P(params, 'cam', CAMERA.pos)), { roll: P(params, 'roll', 0.4) });     // the screen turned to the lens
+    aimLimbP4(r.armR, at.clone().add(V(P(params, 'grip', -0.85), -0.12, 0.0)));                  // the hand on its left edge
     brody.updateMatrixWorld(true);
     pts.phone0 = phones[0].getWorldPosition(V());
     pts.wristband = r.armR.localToWorld(V(0, -1.6, 0)); pts.hand = r.armR.localToWorld(V(0, -1.9, 0));
