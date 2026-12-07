@@ -1,3 +1,23 @@
-# placeholder: replaced by the figure builder port (see characters/README.md)
+# Brody: the series friend (the same look as the Parts 1-4 storyboards). Schema: characters/README.md
 id: brody
-name: brody
+name: Brody
+lock: >-
+  A young adult man as a tall, broad blocky toy figure. Pale peach skin. Bright orange molded beanie. A bright orange
+  wristband on his right wrist. Face decal: huge open-mouth grin, half-lidded happy eyes. Mustard-yellow t-shirt with
+  a plain nugget-shaped graphic and red basketball shorts. One blue and one green slide sandal.
+build: { height: 1.08, width: 1.1 }
+skin: '#f3c9a8'
+face:
+  eyes: { shape: half, rx: 0.032, ry: 0.11, spacing: 0.09, y: 0.42 }
+  brows: { style: none }
+  mouth: { style: big-grin }
+hair: { style: none }
+headwear: { type: beanie, color: '#ff6a13', rib: '#e05a0c' }
+torso: { color: '#e8b21c', print: { type: shape, shape: blob, color: '#b8741c', color2: 'rgba(255,220,140,0.5)', size: 0.95, y: 0.1 } }
+arms: { sleeves: short }
+legs: { type: shorts, color: '#d42a2a', length: 1.15 }
+feet: { type: sandals, colors: ['#2f6fe0', '#2fb35a'] }   # [right, left]
+accessories:
+  - { type: wristband, color: '#ff6a13', side: R }
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: am_puck, speed: 1.15, fx: 'highpass=f=120,treble=g=3', pan: 0.12 }

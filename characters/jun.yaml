@@ -1,0 +1,25 @@
+# Jun: a generic kid (any niche): backwards cap, striped tee, backpack. Schema: characters/README.md
+id: jun
+name: Jun
+lock: >-
+  A kid as a short blocky toy figure. Deep brown skin. Short black molded hair under a teal backwards cap. Face decal:
+  round bright eyes, flat eyebrows, a small smile, light freckles. Coral t-shirt with one white stripe, navy shorts,
+  white sneakers with red toes, and a bright blue backpack.
+build: { height: 0.86, width: 0.9 }
+skin: '#7a4a2e'
+face:
+  eyes: { shape: oval, rx: 0.033, ry: 0.1, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: flat, gap: 0.19, len: 0.07, thickness: 0.026 }
+  mouth: { style: smile, width: 0.06, y: 0.74 }
+  extras: [freckles]
+  colors: { freckles: '#3e2416' }
+hair: { style: short, color: '#121212' }
+headwear: { type: backwards-cap, color: '#1f9a8a' }
+torso: { color: '#f06a4a', print: { type: stripe, color: '#f6f3ea', y: 0.05, width: 0.3 } }
+arms: { sleeves: short }
+legs: { type: shorts, color: '#2c3e66', length: 1.0 }
+feet: { type: sneakers, color: '#d83a2e', sole: '#f4f4f0' }
+accessories:
+  - { type: backpack, color: '#2f7be0' }
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: af_sky, speed: 1.08, pan: -0.15 }

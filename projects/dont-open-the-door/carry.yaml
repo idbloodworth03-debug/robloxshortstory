@@ -1,0 +1,71 @@
+# What carries across parts of Don't Open The Door. State after Part 4 ("Never Dark"); update it when a part is final.
+# Sources: bible.md (sections 7, 10, 11, 12), series/dont-open-the-door/ep04/src/data.py and ep04/OUTLINE.md.
+# Read by the writer, the tally overlay and QA's tally_carries check (key: tally).
+after_part: 4
+next_part: 5
+
+like_goal:                                   # bible 12: real, reachable, with a deadline; likes on either platform count
+  current: '1K'                              # Part 4's end card: "1K LIKES = PART 5" (the default; set the real one from Part 4's first 48 h)
+  words: one thousand
+  deadline_hours: 72
+  history: { 1: '1K', 2: '1K', 3: '1K', 4: '1K' }   # each part's POST.md
+  cta_alternates:                            # Part 4's ready versions of the same beat (ep04/src/data.py)
+    - { goal: '500', line: 'Hit five hundred likes for part five. Before it keeps Brody.' }
+    - { goal: '250', line: 'Hit two hundred fifty likes for part five. Before it keeps Brody.' }
+    - { goal: '2.5K', line: 'Hit twenty-five hundred likes for part five. Before it keeps Brody.' }
+
+tally:                                       # bible 10.3: Brody's rule-breaks, the red corner tally
+  text: 'RULES BROKEN: [count]'
+  count: 4
+  history:
+    - { part: 1, count: 1, rule: 2, how: 'Brody yells "Coming!" at the third knock' }
+    - { part: 2, count: 2, rule: 4, how: 'asleep, Brody answers his own voice: "Couch, bro."' }
+    - { part: 3, count: 3, rule: 3, how: 'Brody looks into its face (a peephole); it keeps his face' }
+    - { part: 4, count: 4, rule: 6, how: "Part 1's 2:59 AM order, delivered after midnight, taught it the driver's voice; a silent tick on 'gone', no stamp" }
+
+rules:                                       # H.'s fridge rules: the exact overlay text (bible 7)
+  - { n: 1, text: 'NEVER OPEN THE DOOR AFTER 3 AM. NO MATTER WHO.', pays_off: 8, status: untested }
+  - { n: 2, text: 'IF IT KNOCKS 3 TIMES, NEVER ANSWER. ANSWERING LETS IT IN.', pays_off: 1, status: broken, broken_in: 1 }
+  - { n: 3, text: 'NEVER LOOK THROUGH THE PEEPHOLE. IT LOOKS BACK.', pays_off: 3, status: broken, broken_in: 3 }
+  - { n: 4, text: "IF YOU HEAR YOUR OWN VOICE, DON'T ANSWER.", pays_off: 2, status: broken, broken_in: 2 }
+  - { n: 5, text: "COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT.", pays_off: 5, status: next }       # moved from Part 4 to Part 5
+  - { n: 6, text: "NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.", pays_off: [1, 4, 5], status: broken, broken_in: 4 }  # Part 5: Milo turns it into bait
+  - { n: 7, text: 'NEVER LET IT HEAR YOU LAUGH.', pays_off: 6, status: untested }
+  - { n: 8, text: "IF THE KNOCKING STOPS- (torn). The bottom half: ...IT'S ALREADY INSIDE.", pays_off: 1, status: revealed, back_of_scrap: 7 }
+
+voices:                                      # one voice, one speed, one level each (bible 4)
+  NARRATOR: { who: milo, kokoro: am_adam, speed: 1.09 }
+  BRODY: { who: brody, kokoro: am_puck, speed: 1.15, fx: 'highpass=f=120,treble=g=3' }
+  DRIVER: { who: driver, kokoro: am_michael, speed: 1.00, note: 'heard only as a copy so far; the real driver in Part 5' }
+  MOM: { who: mom, kokoro: af_heart, note: 'one fixed speed, set at her first in-person line' }
+  GUEST-[NAME]: { note: "that person's exact chain plus the light wall muffle; purple jitter captions" }
+
+running_gags:                                # bible 10, with where each stands after Part 4
+  - { id: count-the-knocks, gag: 'The knock comes in threes, the third late; every change to the count is a story beat.', next: 'Part 5 opens on the 3:00 AM knock' }
+  - { id: nuggets, gag: '"That\''s my nuggets!" Brody thinks every knock is his SnackSprint order. Always forty nuggets.' }
+  - { id: stamp-and-tally, gag: '"RULE X: BROKEN" stamp plus the corner tally of Brody''s rule-breaks.', state: 'RULES BROKEN: 4' }
+  - { id: name-tag, gag: "Brody's name tag updates every episode.", history: ['SURVIVAL SKILLS: 0', 'SURVIVAL SKILLS: -1', 'SURVIVAL SKILLS: STILL 0'], next: 'MISSING (Part 5), HONEY MUSTARD (Part 6)' }
+  - { id: slides, gag: 'The mismatched slides (one blue, one green) fly off at every tackle.', state: 'Part 4: one green slide is all that is left of him' }
+  - { id: wristband, gag: 'The orange wristband on a knob: the image every Brody cliffhanger is built on.' }
+  - { id: mail-slot, gag: 'The mail-slot squeak and CLACK every time the front door talks.' }
+  - { id: fridge-hum, gag: 'The fridge hum cutting out means it is inside (sound only; never explained).' }
+  - { id: real-moms, gag: "\"Real moms don't knock. They text 'outside.'\"", next: 'the scare in Part 7, the twist in Part 8' }
+  - { id: verdicts, gag: "Milo's flat verdicts (\"Rule two. Broken in one second.\"); never reuse one" }
+  - { id: loop, gag: "The CTA line flows into the episode's hook on replay." }
+  - { id: deeper-copy, gag: 'The copy is always deeper.', state: retired }   # copies are exact from Part 2 on; never call it back
+
+cliffhanger_types_used: { 1: 'a hand on the forbidden thing', 2: "a voice where it shouldn't be", 3: "don't turn around", 4: 'someone missing' }
+cliffhanger_plan: { 5: 'every door goes quiet but one', 6: 'a laugh you did not make', 7: 'a text message' }   # bible 3 rotation
+
+open_threads:                                # ep04/OUTLINE.md (section 1, "The road to beating it") and bible 11
+  - 'Brody was taken one step past the laundromat''s light at 6:23 PM (Night 2). One green slide is left. Whoever it keeps stays behind the home''s doors (rule 7).'
+  - 'It left the home to take Brody, so at exactly 3:00 AM the knock comes back to the front door (rule 1). The home stays invited: when the knocking stops, it is already inside. This is Part 5''s opening.'
+  - 'Milo is alone at the laundromat and has to go home. He walks back silent: it has not got his face, and a silent person is hidden from it.'
+  - 'Part 5 ("Every Door Is Brody"): rule 5''s count is the test; every door talks in Brody''s voice; Milo turns rule 6 into bait (forty nuggets after midnight, on purpose); cliffhanger: every door goes quiet but the one under his hand.'
+  - 'The driver''s voice (DRIVER, am_michael 1.00) is learned; it becomes the real driver''s voice in Part 5''s bait.'
+  - 'Mom texts that she is visiting this weekend (Part 5 plants Parts 7-8).'
+  - 'The flashlight on the TV died at 6:21 PM: their window went dark and it is free.'
+  - 'The trap (Part 8): it never moves again if it is in the never-dark laundromat when the lights come back. It needs one second of real dark (night only), Brody as bait, the laundromat''s breaker box (planted in Part 4) and a new bulb for the dead building corridor (found in Part 7).'
+  - 'H., the long mystery: the blazer one size too small (Part 3 plant), the old brown wool coat with his photo (Part 7), and the back of Part 1''s torn scrap naming THE LATE GUEST (Part 7).'
+  - 'Parts 5-8 each come one night earlier than first planned; their outlines settle the exact nights.'
+  - 'The season cliffhanger (the knock, Mom''s "outside" text, "Sweetie... don''t answer that.") must be re-fitted around a Guest held across the street, in the Part 8 outline.'

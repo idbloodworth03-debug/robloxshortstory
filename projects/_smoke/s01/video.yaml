@@ -22,19 +22,32 @@ shots:
       brody: { at: [3, 0.5], facing: milo }
     actions:
       - { who: milo, do: wave, at: 'L01@toy', dur: 0.8 }
+    fx:
+      - { do: punch, at: 'L01@engine', scale: 1.2, on: milo }
   - id: S02
     beats: [B02]
     set: room
     light: { rig: day.interior }
-    camera: { preset: mcu, on: brody }
+    camera: { preset: mcu, on: brody, params: { track: 0.85 } }   # follow the jump so the beanie stays in frame
     cast:
       milo:  { at: [0, 0], facing: brody }
       brody: { at: [3, 0.5], facing: camera, decal: happy }
     actions:
       - { who: brody, do: jump, at: 'L02@works' }
+    fx:
+      - { do: shake, at: 'L02@works', size: small }
+      - { do: freeze, at: 'L02.end', flash: red, ring: brody }
 sfx:
   - { id: boing, at: 'L02@works' }
 music:
   - { mood: goofy, from: start, to: end, level: -22 }
 overlays:
   - { type: label, text: "ENGINE TEST - PART 1", from: S02, to: end }
+  - { type: name_tag, who: milo, text: "MILO", from: 0.3, to: S01.end }
+  - { type: tally, text: "TESTS PASSED: [COUNT]", start: 0, from: 0.2, to: end, steps: [ { at: 'L02@works', value: '+1' } ] }
+  - { type: sfx_caption, text: "boing!", at: 'L02@works' }
+  - { type: end_card }
+captions:
+  marks: { L02: { colours: { WORKS: key } } }
+cta: { card: { goal: '1K', text: 'LIKES = PART 2' } }
+thumb: { shot: S02, at: 0.1, hook: ['IT', 'WORKS'], badge: 'PART 1', ring: brody, camera: { preset: medium } }

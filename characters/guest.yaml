@@ -1,0 +1,13 @@
+# The Late Guest: the series threat, a non-standard figure built by engine/figures/specials.js. Schema: characters/README.md
+id: guest
+name: The Late Guest
+lock: >-
+  A towering blocky figure about twice a normal toy figure's height, stooping, with a broad flat torso shaped like a
+  door. Matte putty-gray plastic skin like an unpainted toy. Dark-navy blazer one size too small, tiny brass buttons.
+  Extra-long gray fingers with one joint too many. A blank putty-gray cylinder head with one small brass peephole.
+special: late-guest
+skin: '#8d8a85'
+params: { stoop: 0.2, neck: 0.32, headFwd: 0.22, curl: 0.22 }
+decals: []          # no face decal: the peephole "blinks" instead
+# When it copies another character's voice, a line names that voice and sets fx: wall (see the series bible).
+voice: { kokoro: am_michael, speed: 1.0, fx: wall, pan: 0 }

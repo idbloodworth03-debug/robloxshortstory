@@ -1,0 +1,318 @@
+// The shared prop library: chunky low-poly props from rounded blocks, spheres and cylinders in the toy materials.
+//   import { PROPS, makeProp } from './props.js';   makeProp('couch', { color: '#c9b694' }) -> THREE.Group
+// Every prop stands on y 0 and faces +z. Everything is blank: screens, papers, boards and boxes carry no text or logos.
+// Shots can place any of these with `props: [{ kind: couch, at: [x, z], facing: 0 }]`; kits use them for dressing.
+// Props with `screen` / `lit` parts glow (night practicals); their emissive materials are in group.userData.glow.
+import * as THREE from 'three';
+import { plastic, fabric, matte, metal, glow, rbox, box, cyl, sphere, rcyl, plane, shadowed, canvasTexture } from '../render/materials.js';
+
+const G = () => new THREE.Group();
+const put = (g, m, x = 0, y = 0, z = 0, ry = 0) => { m.position.set(x, y, z); if (ry) m.rotation.y = ry; g.add(m); return m; };
+const C = { wood: '#7a4b2a', woodDark: '#5a3a24', white: '#f2f0ea', black: '#141416', steel: '#b9bec4', screen: '#0c0c0e' };
+
+function screenMesh(w, h, on, color = '#7aa8ff', k = 1.4) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), on ? glow(color, k) : plastic(C.screen, { roughness: 0.15, clearcoat: 1 }));
+  m.userData.glow = on; return m;
+}
+function abstractArt(w, h, palette, seed = 1) {
+  const tex = canvasTexture(256, Math.round(256 * h / w), (c, cw, ch) => {
+    c.fillStyle = palette[0]; c.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 6; i++) {
+      c.fillStyle = palette[1 + ((i + seed) % (palette.length - 1))];
+      const x = (i * 71 + seed * 37) % cw, y = (i * 53 + seed * 19) % ch;
+      if (i % 2) { c.beginPath(); c.arc(x, y, 20 + (i * 13) % 40, 0, Math.PI * 2); c.fill(); } else c.fillRect(x - 30, y - 20, 50 + (i * 17) % 60, 30 + (i * 11) % 50);
+    }
+  });
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 });
+}
+
+export const PROPS = {
+  couch({ color = '#c9b694', cushion } = {}) {
+    const g = G(), m = fabric(color, { roughness: 0.8, clearcoat: 0.05 }), cm = fabric(cushion ?? new THREE.Color(color).multiplyScalar(0.92), { roughness: 0.85, clearcoat: 0 });
+    put(g, rbox(7.5, 1.6, 3.2, m, 0.3), 0, 1.2, 0); put(g, rbox(7.5, 2.6, 0.9, m, 0.35), 0, 2.6, -1.3);
+    for (const s of [-1, 1]) { put(g, rbox(0.9, 2.4, 3.2, m, 0.35), s * 3.6, 1.9, 0); put(g, rbox(3.1, 0.6, 2.4, cm, 0.25), s * 1.6, 2.2, 0.2); }
+    g.userData.seat = 2.5; return g;
+  },
+  armchair({ color = '#8a6f9a' } = {}) {
+    const g = G(), m = fabric(color);
+    put(g, rbox(3.4, 1.6, 3.0, m, 0.3), 0, 1.2, 0); put(g, rbox(3.4, 2.6, 0.8, m, 0.3), 0, 2.6, -1.1);
+    for (const s of [-1, 1]) put(g, rbox(0.7, 2.2, 3.0, m, 0.3), s * 1.55, 1.8, 0);
+    g.userData.seat = 2.0; return g;
+  },
+  coffeeTable({ color = C.wood } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.5, clearcoat: 0.3 });
+    put(g, rbox(3.6, 0.25, 1.8, m, 0.06), 0, 1.35, 0);
+    for (const [x, z] of [[-1.6, -0.75], [1.6, -0.75], [-1.6, 0.75], [1.6, 0.75]]) put(g, rbox(0.22, 1.25, 0.22, m, 0.04), x, 0.62, z);
+    return g;
+  },
+  rug({ color = '#1f2f5c', r = 3.6, w, d } = {}) {
+    const g = G();
+    const m = new THREE.Mesh(w ? new THREE.PlaneGeometry(w, d) : new THREE.CircleGeometry(r, 48), matte(color, 0.95));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.02; m.receiveShadow = true; g.add(m); return g;
+  },
+  tv({ on = false, color = '#6f9cff' } = {}) {
+    const g = G(), wood = plastic(C.wood, { roughness: 0.5, clearcoat: 0.3 });
+    put(g, rbox(4.2, 1.8, 1.6, wood, 0.06), 0, 0.9, 0);
+    put(g, rbox(3.8, 2.4, 0.2, plastic(C.screen, { roughness: 0.2, clearcoat: 1 }), 0.05), 0, 3.2, 0);
+    const s = put(g, screenMesh(3.5, 2.1, on, color, 1.2), 0, 3.2, 0.105);
+    g.userData.glow = on ? [s.material] : []; g.userData.screen = [0, 3.2, 0.2]; return g;
+  },
+  floorLamp({ on = false, color = '#ffb062' } = {}) {
+    const g = G(), dark = plastic('#222222');
+    put(g, cyl(0.5, 0.55, 0.15, dark, 20), 0, 0.08, 0); put(g, cyl(0.06, 0.06, 6.0, dark, 10), 0, 3.1, 0);
+    const shade = put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, 1.0, 20, 1, true), on ? glow(color, 1.6) : matte('#e8dcc0', 0.9, { side: THREE.DoubleSide })), 0, 6.3, 0);
+    shade.material.side = THREE.DoubleSide;
+    g.userData.glow = on ? [shade.material] : []; g.userData.light = [0, 6.1, 0]; return g;
+  },
+  tableLamp({ on = false, color = '#ffb062' } = {}) {
+    const g = G();
+    put(g, rcyl(0.3, 0.9, plastic('#c86a3a'), 0.1, 20), 0, 0.45, 0);
+    const shade = put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.55, 0.7, 20, 1, true), on ? glow(color, 1.6) : matte('#efe6d0', 0.9)), 0, 1.2, 0);
+    shade.material.side = THREE.DoubleSide;
+    g.userData.glow = on ? [shade.material] : []; g.userData.light = [0, 1.15, 0]; return g;
+  },
+  plant({ scale = 1, pot = '#b5653a', leaf = '#2f7d3a' } = {}) {
+    const g = G();
+    put(g, cyl(0.55, 0.42, 1.0, plastic(pot, { roughness: 0.6 }), 20), 0, 0.5, 0);
+    const lm = plastic(leaf, { roughness: 0.5 });
+    for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; const l = shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.8 + (i % 3) * 0.4, 6), lm));
+      l.position.set(Math.cos(a) * 0.25, 1.7 + (i % 3) * 0.2, Math.sin(a) * 0.25); l.rotation.set(Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5); g.add(l); }
+    g.scale.setScalar(scale); return g;
+  },
+  bookshelf({ color = C.wood, w = 3.6, h = 6.5 } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.5 });
+    put(g, rbox(w, h, 1.2, m, 0.05), 0, h / 2, -0.1);
+    const cols = ['#b03a2e', '#2f5d8a', '#e0b040', '#3e8a4a', '#6b4a8a', '#d8d0c0'];
+    for (let r = 0; r < 4; r++) { const y = 0.6 + r * (h - 0.8) / 4;
+      put(g, rbox(w - 0.3, 0.12, 1.0, plastic(new THREE.Color(color).multiplyScalar(0.7)), 0.02), 0, y - 0.06, 0.15);
+      let x = -w / 2 + 0.3; let i = r * 3;
+      while (x < w / 2 - 0.5) { const bw = 0.18 + ((i * 7) % 3) * 0.06, bh = 0.9 + ((i * 5) % 4) * 0.12; put(g, rbox(bw, bh, 0.75, plastic(cols[i % cols.length]), 0.03), x + bw / 2, y + bh / 2, 0.2); x += bw + 0.03; i++; } }
+    return g;
+  },
+  picture({ w = 2.2, h = 1.5, seed = 1, palette = ['#efe8da', '#8c3b52', '#4a6fa5', '#f0c05a'] } = {}) { // abstract shapes, no text
+    const g = G(); put(g, rbox(w + 0.25, h + 0.25, 0.12, plastic('#2a2522', { roughness: 0.4 }), 0.03), 0, 0, 0);
+    const a = new THREE.Mesh(new THREE.PlaneGeometry(w, h), abstractArt(w, h, palette, seed)); a.position.z = 0.065; g.add(a); return g;
+  },
+  bed({ color = '#2f3b55', len = 6.0 } = {}) {
+    const g = G(), wood = plastic('#6e4a2c', { roughness: 0.55, clearcoat: 0.2 });
+    put(g, rbox(3.4, 1.0, len, wood, 0.06), 0, 0.5, 0); put(g, rbox(3.2, 0.6, len - 0.2, fabric('#f1efe9'), 0.12), 0, 1.3, 0);
+    put(g, rbox(3.35, 0.3, len * 0.62, fabric(color), 0.1), 0, 1.62, len * 0.17); put(g, rbox(2.3, 0.45, 1.0, fabric('#ffffff'), 0.18), 0, 1.85, -len / 2 + 0.9);
+    put(g, rbox(3.4, 2.8, 0.25, wood, 0.06), 0, 1.4, -len / 2 - 0.05);
+    g.userData.seat = 1.6; return g;
+  },
+  desk({ color = C.wood, w = 4.0 } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.5, clearcoat: 0.3 });
+    put(g, rbox(w, 0.2, 2.0, m, 0.04), 0, 3.0, 0);
+    for (const s of [-1, 1]) put(g, rbox(0.15, 2.9, 1.8, m, 0.03), s * (w / 2 - 0.15), 1.45, 0);
+    return g;
+  },
+  chair({ color = '#2b2f3a' } = {}) {
+    const g = G(), m = plastic(color);
+    put(g, rbox(1.6, 0.3, 1.6, m, 0.1), 0, 1.9, 0); put(g, rbox(1.6, 2.0, 0.3, m, 0.1), 0, 2.95, -0.7);
+    for (const [x, z] of [[-0.65, -0.65], [0.65, -0.65], [-0.65, 0.65], [0.65, 0.65]]) put(g, rbox(0.18, 1.8, 0.18, m, 0.04), x, 0.9, z);
+    g.userData.seat = 2.05; return g;
+  },
+  monitor({ on = false, color = '#7aa8ff' } = {}) {
+    const g = G(); const k = plastic('#111114', { roughness: 0.2, clearcoat: 1 });
+    put(g, rbox(2.3, 1.4, 0.18, k, 0.04), 0, 1.0, 0); put(g, rbox(0.2, 0.5, 0.2, k, 0.04), 0, 0.25, -0.05); put(g, rbox(0.9, 0.06, 0.6, k, 0.02), 0, 0.03, 0);
+    const s = put(g, screenMesh(2.1, 1.2, on, color, 1.3), 0, 1.0, 0.095); g.userData.glow = on ? [s.material] : []; return g;
+  },
+  dresser({ color = C.wood } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.5 }); put(g, rbox(3.0, 3.0, 1.4, m, 0.06), 0, 1.5, 0);
+    for (let i = 0; i < 3; i++) { put(g, rbox(2.6, 0.75, 0.06, plastic(new THREE.Color(color).multiplyScalar(1.08)), 0.03), 0, 0.55 + i * 0.95, 0.72); put(g, rbox(0.5, 0.1, 0.1, metal(), 0.03), 0, 0.6 + i * 0.95, 0.78); }
+    return g;
+  },
+  nightstand({ color = C.wood } = {}) { const g = G(); put(g, rbox(1.4, 1.9, 1.4, plastic(color, { roughness: 0.5 }), 0.06), 0, 0.95, 0); return g; },
+  fridge({ color = '#eee3c4' } = {}) {
+    const g = G(); put(g, rbox(3.0, 8.0, 2.8, plastic(color, { roughness: 0.4, clearcoat: 0.5 }), 0.35), 0, 4, 0);
+    put(g, box(2.9, 0.05, 0.02, matte('#9c937d')), 0, 5.4, 1.41);
+    for (const y of [6.7, 3.9]) put(g, rbox(0.18, 1.2, 0.22, plastic('#d9cfb4'), 0.06), 1.15, y, 1.5);
+    return g;
+  },
+  counter({ len = 8, color = '#8a5a36', top = '#3b3d42', sink = true, stove = true } = {}) { // a counter run along x, front at +z
+    const g = G(), cab = plastic(color, { roughness: 0.55, clearcoat: 0.2 }), handle = plastic('#d8d8d8', { roughness: 0.3 });
+    put(g, rbox(len, 3.2, 2.4, cab, 0.06), 0, 1.6, 0); put(g, rbox(len + 0.1, 0.25, 2.7, plastic(top, { roughness: 0.35, clearcoat: 0.5 }), 0.04), 0, 3.32, 0.15);
+    for (let x = -len / 2 + 0.95; x < len / 2; x += 1.9) { put(g, rbox(1.7, 2.6, 0.06, cab, 0.02), x, 1.6, 1.22); put(g, rbox(0.6, 0.08, 0.1, handle, 0.02), x + 0.4, 2.5, 1.28); }
+    if (sink) { put(g, box(2.0, 0.1, 1.6, new THREE.MeshPhysicalMaterial({ color: 0xb9bec4, metalness: 0.8, roughness: 0.25 })), -len / 4, 3.46, 0.1);
+      const tap = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.06, 8, 16, Math.PI), new THREE.MeshPhysicalMaterial({ color: 0xc9ced4, metalness: 0.9, roughness: 0.2 }))); put(g, tap, -len / 4, 3.9, -0.75); }
+    if (stove) { put(g, rbox(2.2, 0.12, 2.0, plastic('#1c1c1e', { roughness: 0.3 }), 0.03), len / 4, 3.5, 0.1);
+      for (const [dx, dz] of [[-0.5, -0.45], [-0.5, 0.45], [0.5, -0.45], [0.5, 0.45]]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.04, 6, 20), plastic('#444448')); r.rotation.x = Math.PI / 2; put(g, r, len / 4 + dx, 3.58, 0.1 + dz); } }
+    return g;
+  },
+  upperCabinets({ len = 8, color = '#8a5a36' } = {}) {
+    const g = G(), cab = plastic(color, { roughness: 0.55, clearcoat: 0.2 }); put(g, rbox(len, 2.4, 1.4, cab, 0.06), 0, 7.3, 0);
+    for (let x = -len / 2 + 0.95; x < len / 2; x += 1.9) put(g, rbox(0.6, 0.08, 0.1, plastic('#d8d8d8'), 0.02), x + 0.4, 6.5, 0.72);
+    return g;
+  },
+  kitchenTable({ color = '#c08a58' } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.45, clearcoat: 0.3 });
+    put(g, rbox(5.0, 0.25, 3.2, m, 0.06), 0, 3.1, 0);
+    for (const [x, z] of [[-2.2, -1.3], [2.2, -1.3], [-2.2, 1.3], [2.2, 1.3]]) put(g, rbox(0.25, 3.0, 0.25, m, 0.05), x, 1.5, z);
+    return g;
+  },
+  locker({ color = '#3f6fb5', n = 1 } = {}) {
+    const g = G();
+    for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 1.62;
+      put(g, rbox(1.55, 7.0, 1.6, plastic(color, { roughness: 0.4 }), 0.05), x, 3.5, 0);
+      for (let k = 0; k < 4; k++) put(g, box(0.9, 0.06, 0.02, matte('#203050')), x, 6.2 - k * 0.15, 0.81);
+      put(g, rbox(0.12, 0.5, 0.12, metal('#c8cdd2'), 0.03), x + 0.5, 3.6, 0.84); }
+    return g;
+  },
+  schoolDesk({ color = '#d9b27a', frame = '#4a5a6a' } = {}) {
+    const g = G(), f = plastic(frame, { roughness: 0.3 });
+    put(g, rbox(2.6, 0.18, 1.8, plastic(color, { roughness: 0.45 }), 0.05), 0, 2.75, 0);
+    for (const [x, z] of [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.7], [1.1, 0.7]]) put(g, rbox(0.14, 2.7, 0.14, f, 0.04), x, 1.35, z);
+    const ch = PROPS.chair({ color: '#c8573a' }); ch.position.set(0, 0, 1.7); ch.rotation.y = Math.PI; g.add(ch);
+    return g;
+  },
+  teacherDesk({ color = '#7a5a3a' } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.5 });
+    put(g, rbox(5.0, 0.25, 2.4, m, 0.06), 0, 3.0, 0); put(g, rbox(4.8, 2.9, 0.15, m, 0.04), 0, 1.45, -1.05);
+    for (const s of [-1, 1]) put(g, rbox(1.4, 2.9, 2.2, m, 0.05), s * 1.75, 1.45, 0);
+    put(g, rbox(0.8, 0.5, 0.6, plastic('#d0443a'), 0.12), 1.4, 3.4, 0.2); // a plain apple-red block
+    return g;
+  },
+  whiteboard({ w = 9, h = 3.6 } = {}) { // blank
+    const g = G(); put(g, rbox(w + 0.3, h + 0.3, 0.15, plastic('#9aa2aa', { roughness: 0.3 }), 0.04), 0, 0, 0);
+    put(g, plane(w, h, new THREE.MeshPhysicalMaterial({ color: '#f6f7f8', roughness: 0.15, clearcoat: 0.8 })), 0, 0, 0.08);
+    put(g, rbox(w * 0.8, 0.12, 0.35, plastic('#9aa2aa'), 0.03), 0, -h / 2 - 0.15, 0.2); return g;
+  },
+  cafeteriaTable({ color = '#e6e0d2', len = 9 } = {}) {
+    const g = G(), top = plastic(color, { roughness: 0.4, clearcoat: 0.4 }), fr = plastic('#5a6470', { roughness: 0.3 });
+    put(g, rbox(len, 0.2, 2.6, top, 0.06), 0, 2.8, 0);
+    for (const s of [-1, 1]) { put(g, rbox(len, 0.2, 1.0, plastic('#3f6fb5'), 0.06), 0, 1.8, s * 2.0); put(g, rbox(0.2, 2.7, 0.2, fr, 0.04), s * (len / 2 - 0.6), 1.35, 0);
+      for (const z of [-2, 2]) put(g, rbox(0.18, 1.7, 0.18, fr, 0.04), s * (len / 2 - 0.6), 0.85, z); }
+    for (let i = 0; i < 3; i++) put(g, rbox(1.3, 0.1, 0.9, plastic(['#e07a3a', '#4aa36a', '#d8c040'][i]), 0.04), (i - 1) * 2.6, 2.95, (i % 2 ? 0.6 : -0.6));
+    g.userData.seat = 1.9; return g;
+  },
+  storeShelf({ len = 8, color = '#e8e8e4' } = {}) { // shelves of blank coloured boxes
+    const g = G(), m = plastic(color, { roughness: 0.35 });
+    put(g, rbox(len, 6.0, 0.3, m, 0.04), 0, 3.0, -0.9);
+    const cols = ['#d84a3a', '#3a7ad8', '#e8c040', '#4ab070', '#e07ab0', '#f0f0f0', '#8a5ad0'];
+    for (let r = 0; r < 4; r++) { const y = 0.4 + r * 1.45;
+      put(g, rbox(len, 0.12, 1.8, m, 0.03), 0, y, 0);
+      for (let x = -len / 2 + 0.5, i = r; x < len / 2 - 0.4; x += 0.95, i++) { const bh = 0.8 + ((i * 3) % 3) * 0.15; put(g, rbox(0.8, bh, 1.0, plastic(cols[i % cols.length], { roughness: 0.45 }), 0.06), x + 0.2, y + 0.06 + bh / 2, 0.1); } }
+    return g;
+  },
+  checkout({ color = '#4a5058' } = {}) {
+    const g = G(); put(g, rbox(6.0, 3.0, 2.2, plastic(color, { roughness: 0.4 }), 0.08), 0, 1.5, 0);
+    put(g, rbox(6.1, 0.15, 2.4, plastic('#c8ccd0', { roughness: 0.2, clearcoat: 0.6 }), 0.04), 0, 3.05, 0);
+    put(g, rbox(1.4, 1.0, 1.0, plastic('#1a1a1c'), 0.06), 1.8, 3.6, -0.3); return g;
+  },
+  freezer({ len = 6, on = true } = {}) {
+    const g = G(); put(g, rbox(len, 7.0, 2.4, plastic('#e6e8ea', { roughness: 0.35 }), 0.08), 0, 3.5, -0.2);
+    const gl = put(g, plane(len - 0.6, 5.8, on ? glow('#cfe6ff', 0.6) : plastic('#9fb0c0', { roughness: 0.1, clearcoat: 1 })), 0, 3.7, 1.02);
+    g.userData.glow = on ? [gl.material] : []; return g;
+  },
+  car({ color = '#d23a3a' } = {}) {
+    const g = G(), body = plastic(color, { roughness: 0.3, clearcoat: 0.9 }), glass = new THREE.MeshPhysicalMaterial({ color: 0x1a2a3a, roughness: 0.05, clearcoat: 1, metalness: 0.2 });
+    put(g, rbox(4.4, 1.6, 9.0, body, 0.5), 0, 1.5, 0); put(g, rbox(4.0, 1.5, 5.0, body, 0.45), 0, 2.9, -0.4);
+    put(g, rbox(4.05, 1.0, 4.6, glass, 0.3), 0, 3.0, -0.4);
+    for (const [x, z] of [[-2.1, -3], [2.1, -3], [-2.1, 3], [2.1, 3]]) { const w = rcyl(0.8, 0.6, plastic('#1a1a1a', { roughness: 0.7 }), 0.15, 24); w.rotation.z = Math.PI / 2; put(g, w, x, 0.8, z); }
+    for (const s of [-1, 1]) put(g, rbox(0.8, 0.4, 0.1, glow('#fff4d0', 0.8), 0.08), s * 1.5, 1.7, 4.5);
+    return g;
+  },
+  streetlight({ on = false } = {}) {
+    const g = G(), m = plastic('#3a3f46', { roughness: 0.4 });
+    put(g, cyl(0.18, 0.24, 12, m, 12), 0, 6, 0); put(g, rbox(0.25, 0.25, 2.4, m, 0.08), 0, 11.9, 1.1);
+    const lamp = put(g, rbox(1.0, 0.3, 1.2, on ? glow('#ffd9a0', 3) : plastic('#d8d8d0', { roughness: 0.3 }), 0.1), 0, 11.7, 2.2);
+    g.userData.glow = on ? [lamp.material] : []; g.userData.light = [0, 11.4, 2.2]; return g;
+  },
+  tree({ scale = 1, leaf = '#3e8a3a', trunk = '#6e4a2c', seed = 1 } = {}) { // a rounded canopy of soft blobs
+    const g = G(), lm = plastic(leaf, { roughness: 0.55, clearcoat: 0.2 });
+    put(g, rcyl(0.55, 5.0, plastic(trunk, { roughness: 0.7, clearcoat: 0.1 }), 0.2, 16), 0, 2.5, 0);
+    for (let i = 0; i < 5; i++) { const a = i * 2.4 + seed, r = i === 0 ? 2.6 : 1.9; const s = sphere(r, lm, 20, 14);
+      put(g, s, i === 0 ? 0 : Math.cos(a) * 1.7, i === 0 ? 6.8 : 6.0 + (i % 2) * 1.2, i === 0 ? 0 : Math.sin(a) * 1.7); }
+    g.scale.setScalar(scale); return g;
+  },
+  pine({ scale = 1, leaf = '#2f6a45' } = {}) {
+    const g = G(), lm = plastic(leaf, { roughness: 0.6, clearcoat: 0.15 });
+    put(g, rcyl(0.45, 2.4, plastic('#5a3a24', { roughness: 0.7 }), 0.15, 12), 0, 1.2, 0);
+    for (let i = 0; i < 3; i++) { const c = shadowed(new THREE.Mesh(new THREE.ConeGeometry(2.6 - i * 0.7, 3.4, 10), lm)); put(g, c, 0, 3.4 + i * 1.9, 0); }
+    g.scale.setScalar(scale); return g;
+  },
+  bush({ scale = 1, leaf = '#4a9a42' } = {}) {
+    const g = G(), lm = plastic(leaf, { roughness: 0.55 });
+    for (const [x, y, z, r] of [[0, 0.9, 0, 1.2], [0.9, 0.7, 0.2, 0.9], [-0.9, 0.7, -0.1, 0.9]]) put(g, sphere(r, lm, 16, 12), x, y, z);
+    g.scale.setScalar(scale); return g;
+  },
+  rock({ scale = 1, color = '#8a8a86' } = {}) { const g = G(); const r = put(g, rbox(2.0, 1.2, 1.6, plastic(color, { roughness: 0.8, clearcoat: 0.05 }), 0.45), 0, 0.55, 0); r.rotation.y = 0.5; g.scale.setScalar(scale); return g; },
+  bench({ color = '#8a5a36' } = {}) {
+    const g = G(), w = plastic(color, { roughness: 0.55 }), f = plastic('#2c3036', { roughness: 0.4 });
+    for (let i = 0; i < 3; i++) put(g, rbox(6.0, 0.18, 0.5, w, 0.05), 0, 1.9, -0.6 + i * 0.6);
+    for (let i = 0; i < 2; i++) put(g, rbox(6.0, 0.5, 0.18, w, 0.05), 0, 2.8 + i * 0.7, -1.05);
+    for (const s of [-1, 1]) put(g, rbox(0.2, 1.9, 1.8, f, 0.05), s * 2.6, 0.95, -0.2);
+    g.userData.seat = 2.0; return g;
+  },
+  fence({ len = 10, color = '#f2efe6' } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.5 });
+    for (let x = -len / 2; x <= len / 2 + 1e-6; x += 1.0) put(g, rbox(0.35, 3.0, 0.2, m, 0.06), x, 1.5, 0);
+    for (const y of [0.9, 2.2]) put(g, rbox(len, 0.25, 0.15, m, 0.05), 0, y, -0.15);
+    return g;
+  },
+  trashCan({ color = '#3a6a4a' } = {}) { const g = G(); put(g, rcyl(0.9, 2.8, plastic(color, { roughness: 0.4 }), 0.12, 20), 0, 1.4, 0); put(g, rcyl(1.0, 0.25, plastic('#2a2a2a'), 0.08, 20), 0, 2.85, 0); return g; },
+  hydrant({ color = '#d23a2e' } = {}) { const g = G(), m = plastic(color, { roughness: 0.35 }); put(g, rcyl(0.45, 2.0, m, 0.1, 16), 0, 1.0, 0); put(g, sphere(0.48, m, 16, 10), 0, 2.0, 0); for (const s of [-1, 1]) { const n = cyl(0.18, 0.18, 0.4, m, 12); n.rotation.z = Math.PI / 2; put(g, n, s * 0.55, 1.3, 0); } return g; },
+  swingSet({ color = '#d84a3a' } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.35 });
+    for (const s of [-1, 1]) for (const z of [-1, 1]) { const l = put(g, cyl(0.15, 0.15, 7.4, m, 10), s * 4, 3.5, z * 1.2); l.rotation.x = -z * 0.33; }
+    const top = cyl(0.18, 0.18, 8.4, m, 10); top.rotation.z = Math.PI / 2; put(g, top, 0, 7.0, 0);
+    for (const x of [-1.6, 1.6]) { for (const s of [-0.5, 0.5]) put(g, cyl(0.03, 0.03, 4.4, plastic('#7a7a7a'), 6), x + s, 4.8, 0); put(g, rbox(1.3, 0.15, 0.6, plastic('#2a2a2a'), 0.05), x, 2.6, 0); }
+    return g;
+  },
+  slide({ color = '#3a7ad8' } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.3, clearcoat: 0.8 }), f = plastic('#e8c040', { roughness: 0.4 });
+    put(g, rbox(2.4, 0.3, 2.4, f, 0.08), 0, 4.0, -2.5); for (const [x, z] of [[-1, -3.5], [1, -3.5], [-1, -1.5], [1, -1.5]]) put(g, cyl(0.12, 0.12, 4, f, 8), x, 2, z);
+    const ch = put(g, rbox(2.0, 0.2, 6.0, m, 0.08), 0, 2.1, 0.9); ch.rotation.x = 0.62;
+    for (let i = 0; i < 5; i++) put(g, rbox(2.0, 0.12, 0.3, f, 0.04), 0, 0.6 + i * 0.75, -3.9);
+    return g;
+  },
+  log({ color = '#7a5232' } = {}) { const g = G(); const l = rcyl(0.7, 5, plastic(color, { roughness: 0.75, clearcoat: 0.05 }), 0.2, 16); l.rotation.z = Math.PI / 2; put(g, l, 0, 0.7, 0); return g; },
+  stump({ color = '#7a5232' } = {}) { const g = G(); put(g, rcyl(0.9, 1.4, plastic(color, { roughness: 0.75 }), 0.2, 16), 0, 0.7, 0); g.userData.seat = 1.4; return g; },
+  door({ w = 3.0, h = 7.2, color = '#f1ede4', open = 0, knob = 'R' } = {}) { // a hinged leaf in a trimmed frame (hinge on the left edge)
+    const g = G(), m = plastic(color, { roughness: 0.55, clearcoat: 0.25 }), trim = plastic('#f4f1ea', { roughness: 0.5 });
+    const hinge = new THREE.Group(); hinge.position.set(-w / 2, 0, 0); g.add(hinge); hinge.userData.dynamic = true;
+    const leaf = new THREE.Group(); leaf.position.x = w / 2; hinge.add(leaf);
+    put(leaf, rbox(w - 0.08, h - 0.06, 0.22, m, 0.04), 0, h / 2, 0);
+    for (const [y, hh] of [[h * 0.72, h * 0.34], [h * 0.3, h * 0.38]]) put(leaf, rbox(w * 0.72, hh, 0.06, m, 0.03), 0, y, 0.13);
+    put(leaf, sphere(0.15, metal(), 18, 12), (knob === 'R' ? 1 : -1) * (w / 2 - 0.4), h * 0.47, 0.2);
+    for (const s of [-1, 1]) put(g, rbox(0.28, h + 0.3, 0.36, trim, 0.04), s * (w / 2 + 0.14), (h + 0.3) / 2, 0);
+    put(g, rbox(w + 0.6, 0.28, 0.36, trim, 0.04), 0, h + 0.3, 0);
+    hinge.rotation.y = -open * 1.6; // opens toward +z (into the room)
+    g.userData.hinge = hinge; return g;
+  },
+  phone({ screen = true, color = '#9fc4ff' } = {}) { // a plain featureless black slab; the screen glows blank
+    const g = G(); put(g, rbox(0.5, 0.95, 0.07, plastic('#0b0b0d', { roughness: 0.2, clearcoat: 1 }), 0.06), 0, 0, 0);
+    if (screen) { const s = put(g, plane(0.44, 0.86, glow(color, 1.6)), 0, 0, 0.04); g.userData.glow = [s.material]; g.userData.screen = s; }
+    g.userData.hand = [0, -0.25, 0]; return g;
+  },
+  flashlight({ on = true } = {}) {
+    const g = G(), m = plastic('#2a2d33', { roughness: 0.35 });
+    const b = cyl(0.16, 0.16, 1.4, m, 16); b.rotation.x = Math.PI / 2; put(g, b, 0, 0, 0);
+    const hd = cyl(0.26, 0.18, 0.45, m, 16); hd.rotation.x = Math.PI / 2; put(g, hd, 0, 0, 0.9);
+    const lens = put(g, new THREE.Mesh(new THREE.CircleGeometry(0.22, 20), on ? glow('#f4f7ff', 4) : plastic('#cfd6e0', { roughness: 0.1 })), 0, 0, 1.13);
+    g.userData.glow = on ? [lens.material] : []; g.userData.beam = { from: [0, 0, 1.15], dir: [0, 0, 1] }; return g;
+  },
+  cup({ color = '#f2f2f2' } = {}) { const g = G(); put(g, cyl(0.16, 0.14, 0.32, plastic(color), 14), 0, 0.16, 0); return g; },
+  book({ color = '#2f5d8a' } = {}) { const g = G(); put(g, rbox(0.9, 0.18, 1.2, plastic(color, { roughness: 0.5 }), 0.03), 0, 0.09, 0); return g; },
+  ball({ color = '#e07a2a', r = 0.5 } = {}) { const g = G(); put(g, sphere(r, plastic(color), 20, 14), 0, r, 0); return g; },
+  crate({ color = '#c8a06a', s = 1.6 } = {}) { const g = G(); put(g, rbox(s, s, s, plastic(color, { roughness: 0.7, clearcoat: 0.05 }), 0.08), 0, s / 2, 0); return g; },
+  backpack({ color = '#d8573a' } = {}) { const g = G(); put(g, rbox(1.4, 1.7, 0.7, plastic(color, { roughness: 0.55 }), 0.2), 0, 0.85, 0); put(g, rbox(1.0, 0.6, 0.2, plastic(new THREE.Color(color).multiplyScalar(0.85)), 0.08), 0, 0.5, 0.42); return g; },
+  ceilingLight({ on = false, color = '#fff2dc' } = {}) {
+    const g = G(); const m = put(g, shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), on ? glow(color, 2.2) : plastic('#f3f0e8', { roughness: 0.2 })), false), 0, 0, 0);
+    m.rotation.x = Math.PI; g.userData.glow = on ? [m.material] : []; return g;
+  },
+  tubeLight({ on = true, len = 4, color = '#eef4ff' } = {}) { // a fluorescent fixture
+    const g = G(); put(g, rbox(len + 0.4, 0.2, 1.2, plastic('#d8dadc'), 0.05), 0, 0.1, 0);
+    const t = put(g, rbox(len, 0.12, 0.8, on ? glow(color, 2.4) : plastic('#f0f0f0'), 0.05), 0, -0.04, 0);
+    g.userData.glow = on ? [t.material] : []; return g;
+  },
+};
+
+/** Build a prop by kind (unknown kinds throw with the list). */
+export function makeProp(kind, params = {}) {
+  const make = PROPS[kind];
+  if (!make) throw new Error(`unknown prop "${kind}" (known: ${Object.keys(PROPS).join(' ')})`);
+  const g = make(params);
+  g.name = `PROP_${kind}`;
+  return g;
+}

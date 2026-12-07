@@ -1,0 +1,309 @@
+# HORROR-COMEDY EPISODE TEMPLATE: the skeleton a new episode is written from.
+#
+#   npm run new -- <project> <video-id>             copies this file to projects/<project>/<video-id>/video.yaml
+#   npm run video -- <project> <video-id> audio     renders and measures every line, prints the beat sheet
+#   npm run video -- <project> <video-id> preview   540x960 drafts + contact sheet (the look approval)
+#   npm run video -- <project> <video-id> all       render, mix, export, qa, thumb
+#
+# How to fill it in:
+# - Replace every [BRACKETED] placeholder. Keep the beat order of A2's beat map (cfg.beatMap): hook, hook2, setup,
+#   friend, test, escalation x3, turn, cliffhanger (payoff, reveal, silence, peak), freeze, cta: 14-20 beats in all.
+# - The direction (formats/horror-comedy/rules.md, MY DIRECTION FROM PART 2 ON) comes first: one clear story line,
+#   every cause and effect explained in plain narration, spoken beats about 3-6 s, the narrator at 2.5-2.9 words per
+#   second, the runtime up to about 75 s, one voice, one speed and one level per character, no whispering.
+# - Narration: first person, present tense, key word last, numbers as words (the captions show digits).
+# - Every time is an anchor (engine/CONTRACTS.md, "Time anchors"), never a typed second, so the picture and sound
+#   follow the measured voices. QA runs the core checks plus the format's buildFail list (format.config.ts).
+
+id: epNN
+title: '[WORKING TITLE]'
+part: 0                                    # [N]: this part's number (label, badge and end card use it)
+format: horror-comedy                      # optional: project.yaml already names it
+overrides: {}                              # config for this video only, e.g. an approved exception: { length: { seconds: [0, 86] } }
+
+# who: keys used below. Point each at a character id (projects/<p>/characters/ or characters/), or delete this
+# block and use the project's cast keys from project.yaml (dont-open-the-door: milo, brody, guest, mom).
+cast:
+  hero:   { character: '[HERO_ID]', role: hero }       # the narrator: voice-over only, carries the phone
+  friend: { character: '[FRIEND_ID]', role: friend }   # one locked grin decal, never blinks, all emotion in the body
+  threat: { character: '[THREAT_ID]', role: threat }   # shown only in parts, never moves on screen, never touches anyone
+  adult:  { character: '[ADULT_ID]', role: adult, overrides: { headwear: { color: '#6f6a64' } } } # optional; an outfit change goes through the lock
+
+sets:                                      # B5: one complete, enclosed, lived-in set; states continuous shot to shot
+  home: { kit: house.living, night: true, params: { door: 0.0, lamp: true } }
+  hall: { kit: house.hallway, night: true, params: { door: 0.0 } }
+
+marks:                                     # named times the sound, overlays and QA use
+  reveal: 'L16.end'                        # A2: the key reveal word (about 83%); every sound cuts dead on it
+  peak: 'B15'                              # A2: the scare peak (about 85%), after 1.0-1.2 s of total silence
+
+beats:
+  # 1. HOOK (0-2.5%): a literal, logical claim about what the threat is doing. At most 1.5 s and 8 words.
+  #    Frame 1 carries the signature sound; the narrator starts within 0.1 s. No intro, title or greeting.
+  - id: B01
+    label: hook
+    lead: 0.03
+    tail: 0.1
+    lines:
+      - { id: L01, who: hero, text: "[THE HOOK: WHAT IT IS DOING]." }
+  # 2. HOOK 2 (to about 5.5%): a plain new fact that makes the hook impossible or worse.
+  - id: B02
+    label: hook2
+    lines:
+      - { id: L02, who: hero, text: "[A PLAIN NEW FACT THAT MAKES IT WORSE]." }
+  # 3. SETUP + RULE (to about 17%): one backstory line (past tense) that opens the long mystery, then the rule.
+  - id: B03
+    label: setup
+    lines:
+      - { id: L03, who: hero, text: "[ONE BACKSTORY LINE THAT OPENS THE MYSTERY]." }
+      - { id: L04, who: hero, text: "Rule [NUMBER]. [THE RULE, WORD FOR WORD].", pause_before: 0.5 }
+  # 4. FRIEND + PLAN (17-25%): "My [relation] [NAME]..." and the dumb plan that will break the rule. First joke.
+  - id: B04
+    label: friend
+    lines:
+      - { id: L05, who: hero, text: "My [RELATION] [FRIEND]. [THE DUMB PLAN]." }
+      - { id: L06, who: friend, text: "[FRIEND LINE, FIVE OR SIX WORDS]." }
+  # 5. TEST (25-34%): about 2 s, sound only: the threat's signature sound.
+  - id: B05
+    label: test
+    dur: 2.0
+  #    The rule breaks on screen in the next beat; the stamp lands on the verdict word.
+  - id: B06
+    label: test
+    lines:
+      - { id: L07, who: hero, text: "Rule [NUMBER]. Broken in one second." }
+  # 6. ESCALATION (34-62%): three steps, each more personal and physical. Answer every scare within 1-2 beats.
+  - id: B07
+    label: escalation
+    lines:
+      - { id: L08, who: hero, text: "[STEP ONE: SOMETHING CLOSER]." }
+      - { id: L09, who: friend, text: "[THE FRIEND MISSES THE DANGER]." }
+  - id: B08
+    label: escalation
+    lines:
+      - { id: L10, who: hero, text: "[STEP TWO: SOMETHING PERSONAL]." }
+      - { id: L11, who: hero, text: "[THING]. [FLAT VERDICT]." }
+  - id: B09
+    label: escalation
+    lines:
+      - { id: L12, who: hero, text: "[STEP THREE: IT USES SOMEONE'S VOICE]." }
+      - { id: L13, who: threat, text: "[FIVE TO SEVEN POLITE WORDS]?", fx: wall, pause_before: 0.6 }   # a copy: that person's exact voice + the wall muffle
+  # 7. TURN (62-72%): the threat's pattern breaks (it stops early, a light dies, silence falls), about 1.2 s sound only ...
+  - id: B10
+    label: turn
+    dur: 1.2
+  #    ... then the friend's last laugh (69-72%). No jokes after it; no punch-in on it.
+  - id: B11
+    label: turn
+    lines:
+      - { id: L14, who: friend, text: "[THE LAST LAUGH]." }
+  # 8. CLIFFHANGER (72-92%): the plant pays off, the consequence, someone in danger, the freeze.
+  - id: B12
+    label: cliffhanger
+    lines:
+      - { id: L15, who: hero, text: "[THE PLANT PAYS OFF]." }
+  - id: B13
+    label: cliffhanger
+    tail: 0.05                             # the reveal word ends the beat: the silence starts on it
+    lines:
+      - { id: L16, who: hero, text: "[THE CONSEQUENCE, ENDING ON THE REVEAL WORD]." }
+  - id: B14
+    label: cliffhanger
+    dur: 1.1                               # total silence (cfg.scare.silence 1.0-1.2 s)
+  - id: B15
+    label: cliffhanger
+    lead: 0.8                              # the peak hits on frame 1 of the beat; a hold before the line
+    lines:
+      - { id: L17, who: hero, text: "[SOMEONE IS IN DANGER: THIS EPISODE'S CLIFFHANGER TYPE]." }
+  # 9. FREEZE (about 92%): the 0.5 s stinger beat, the red flash, the end card ...
+  - id: B16
+    label: freeze
+    dur: 0.5
+  #    ... and the CTA over the last 4.0-4.5 s, flowing back into the hook when the video loops.
+  - id: B17
+    label: cta
+    lead: 0.0
+    min: 4.0
+    lines:
+      - { id: L18, who: hero, text: "Hit [GOAL IN WORDS] likes for part [N PLUS ONE IN WORDS]." }
+      - { id: L19, who: hero, text: "Before [THE DANGER, ENDING ON A CONCRETE NOUN]." }
+
+shots:
+  # Opening (C2, horror): xcu flash-forward, the hero's reaction, a medium that reveals the premise, an insert on
+  # the key prop, a medium-wide that introduces the friend. Hard cuts only. One screen direction per location.
+  - id: S01
+    beats: [B01]
+    set: home
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: xcu, on: friend, params: { side: 0.2, dist: 0.6, height: 0.0 } }   # the flash-forward: S16's take, replayed later with the same sound file
+    cast:
+      friend: { at: [0, 0], facing: 180 }
+    actions:
+      - { who: friend, do: hold, target: door, at: 0 }
+  - id: S02
+    beats: [B02]
+    set: home
+    light: { rig: night.phone, params: { intensity: 1.0 } }
+    camera: { preset: cu, on: hero }      # a static reaction close-up at the reactor's eye level
+    cast:
+      hero: { at: [-2, 1], facing: camera, decal: scared, emotion: fear }
+    actions:
+      - { who: hero, do: startle, at: 'B02' }
+      - { who: hero, do: tremble, at: 'L02', dur: 2.0 }
+    props:
+      - { kind: phone, id: ph, hold: { who: hero, hand: R }, screen: true }   # the hero's phone: their key light
+    post: { grade: night, dof: auto, bloom: auto, motionBlur: auto, exposure: 1.25 }
+  - id: S03
+    beats: [B03]
+    set: home
+    light: { rig: night.phone, params: { intensity: 1.0 } }
+    camera: { preset: medium, on: hero, params: { push: 0.08, handheld: 0.3 } }   # a slow push on a tension shot
+    cast:
+      hero: { at: [-2, 1], facing: 90, decal: default }
+    props:
+      - { kind: phone, id: ph, hold: { who: hero, hand: R }, screen: true }
+  - id: S04
+    beats: [B04]
+    set: home
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: two-shot, on: friend }   # locked off: a comedy beat
+    cast:
+      friend: { at: [1, 0], facing: camera }
+      hero: { at: [-2.5, 1], facing: friend }
+    actions:
+      - { who: friend, do: point, target: door, at: 'L06' }
+      - { who: hero, do: facepalm, at: 'L06.end+0.1' }
+  - id: S05
+    beats: [B05]
+    set: hall
+    light: { rig: night.moon, params: { intensity: 1.0 } }
+    camera: { preset: insert, on: friend }  # insert 1 of 2: the door, the signature sound (fog off on flat inserts)
+    cast:
+      friend: { at: [0, 2], facing: 180 }
+  - id: S06
+    beats: [B06]
+    set: home
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: medium, on: friend }
+    cast:
+      friend: { at: [0, 0], facing: 180 }
+    actions:
+      - { who: friend, do: walk, to: [0, -2], at: 0.2, speed: 1.4 }
+    fx:
+      - { do: punch, at: 'L07@broken', scale: 1.2, frames: 0 }   # a snap punch-in on the key word
+      - { do: shake, at: 'L07@broken', size: stamp }
+  - id: S07
+    beats: [B07]
+    set: home
+    light: { rig: night.flashlight, params: { intensity: 1.0 } }
+    camera: { preset: cu, on: hero }
+    cast:
+      hero: { at: [-2, 1], facing: 120, decal: scared }
+    actions:
+      - { who: hero, do: look, target: door, at: 'L08', dur: 0.6 }
+  - id: S08
+    beats: [B08]
+    set: home
+    light: { rig: night.flashlight, params: { intensity: 1.0 } }
+    camera: { preset: ots, on: friend }
+    cast:
+      friend: { at: [0, 0], facing: hero }
+      hero: { at: [-2, 1], facing: friend, decal: deadpan }
+    actions:
+      - { who: friend, do: shrug, at: 'L11' }
+  - id: S09
+    beats: [B09]
+    set: hall
+    light: { rig: night.moon, params: { intensity: 1.0 } }
+    camera: { preset: low-pov, on: hero, params: { height: 0.4 } }   # the threat's floor-level POV
+    cast:
+      hero: { at: [0, 3], facing: camera, decal: scared }
+      threat: { at: [0, -1], facing: hero }    # only a part of it in frame, still; it moves only in the dark, between shots
+    actions:
+      - { who: hero, do: tremble, at: 'L12', dur: 3.0 }
+  - id: S10
+    beats: [B10, B11]
+    set: home
+    light: { rig: night.practical, params: { intensity: 1.0, until: 'B10+0.2' } }   # the practical dies: one click, then the cold fill adapts up
+    camera: { preset: wide, on: friend }
+    cast:
+      friend: { at: [1, 0], facing: camera }
+      hero: { at: [-2.5, 1], facing: friend }
+    actions:
+      - { who: friend, do: emote, emotion: excitement, at: 'L14' }
+  - id: S11
+    beats: [B12, B13]
+    set: home
+    light: { rig: night.phone, params: { intensity: 1.0 } }
+    camera: { preset: mcu, on: hero, params: { push: 0.1 } }
+    cast:
+      hero: { at: [-2, 1], facing: 60, decal: scared }
+    actions:
+      - { who: hero, do: turn, target: door, at: 'L16', dur: 1.2 }
+  - id: S12
+    beats: [B14, B15]
+    set: hall
+    light: { rig: night.moon, params: { intensity: 1.0 } }
+    camera: { preset: insert, on: threat }  # insert 2 of 2: the [TELL] in the gap
+    cast:
+      threat: { at: [0, 0], facing: camera }
+    fx:
+      - { do: shake, at: peak, size: big }
+  - id: S13
+    beats: [B16, B17]
+    set: home
+    light: { rig: night.practical, params: { intensity: 1.0 } }
+    camera: { preset: freeze, on: friend }  # static, pitched about 1.7 deg so the action sits above the card
+    cast:
+      friend: { at: [0, 0], facing: 180 }
+      threat: { at: [0, -3], facing: friend }  # its [TELL] in the same frame whenever the type allows
+    actions:
+      - { who: friend, do: hold, target: door, at: 0 }
+    fx:
+      - { do: freeze, at: B16, flash: red, ring: threat }   # the red flash, the punch-in, the ring round the [TELL]
+
+sfx:
+  - { id: door.knock, at: start, gain: -17 }       # A3: frame 1, the signature under the hook: no sub, 17 dB under the voice's peak
+  - { id: door.knock, at: B02, gain: 0 }           # the full-level hit, with its sub, on the cut after the hook line
+  - { id: bwomp, at: 'L06.end+0.05' }              # a comic sound just AFTER the punch word
+  - { id: door.knock, at: B05, gain: 0 }           # the TEST: the same 2-3 fixed signature files every time
+  - { id: hit.thud, at: 'L07@broken', gain: -3, pan: 0.2 }   # the stamp slam
+  - { id: record.scratch, at: 'L09.end+0.05' }
+  - { id: door.creak, at: B10 }                    # the turn: the pattern breaks
+  - { id: hit.heavy, at: peak, gain: 0 }           # the biggest scare: the loudest sound in the video
+  - { id: sting.horror, at: B16, gain: -6 }        # the stinger on the freeze frame, quieter than the peak
+
+music:                                             # registry moods; levels are RMS dBFS before the master (E1)
+  - { mood: dread, from: B02, to: B04, level: -30 }
+  - { mood: goofy, from: B04, to: B05, level: -27, cut: hard }   # only under the friend's intro; dead stop before the signature sound
+  - { mood: dread, from: B06, to: B10, level: -30, cut: hard }   # none in sound-only tension beats
+  - { mood: suspense, from: B11.end, to: reveal, level: -40, cut: hard }   # creeping dread into the reveal, cut dead on it
+  - { mood: dread, from: B17, to: end, level: -33.5, cut: hard } # the CTA drone, cut clean on the last frame
+
+ambience:
+  - { id: room.tone, from: start, to: reveal, level: -54.5 }
+  - { id: hvac, from: start, to: reveal, level: -48.5 }    # building hum; cut dead (8 ms) on the reveal word
+  - { id: heartbeat, from: B07, to: reveal, level: -23 }   # steps up in phase, never restarts
+  - { id: room.tone, from: peak, to: end, level: -58.5 }   # room tone after the big scare
+
+silence:
+  - { from: reveal, to: peak }                     # fx and music at digital zero (1.0-1.2 s)
+
+overlays:
+  - { type: label, text: "[SERIES] – PART [N]", from: S02, to: B16 }   # fades in at the first cut after the hook; off on the freeze
+  - { type: tally, text: "RULES BROKEN: [COUNT]", from: S02, to: B16, tick: { at: 'L07@broken', value: '[COUNT PLUS ONE]' } }  # starts at carry.yaml's count
+  - { type: readout, text: "[3:00 AM]", from: S02, to: end }
+  - { type: list, style: handwritten, items: ["[NUMBER]. [THE RULE, WORD FOR WORD]"], circle: 1, from: L04, until: 'L04+4.2' }   # A8: held at least 4 s, red circle from the spoken number
+  - { type: name_tag, who: friend, text: "[NAME] – [DEADPAN STAT]: 0", from: L05, to: B05 }
+  - { type: corner_pop, text: "[NAME] NO.", at: 'L06.end' }
+  - { type: stamp, text: "RULE [NUMBER]: BROKEN", at: 'L07@broken' }   # slams on the verdict word, then flies into the tally
+  - { type: sfx_caption, text: "[KNOCK].", at: B05 }                    # sound-only beats only; 0.5 s
+  - { type: sfx_caption, text: "[SFX WORD].", at: peak, size: big }     # the biggest scare's caption holds to its beat's end
+  - { type: end_card, goal: '[GOAL]', part: '[N PLUS ONE]', from: B16, to: end }   # "[GOAL] LIKES = PART [N+1]"
+
+captions:
+  marks:                                           # chunk and colour a line by hand (default: automatic, 1-3 words, <= 14 chars)
+    L07: { chunks: ['RULE [NUMBER].', 'BROKEN', 'IN 1 SECOND.'], colours: { BROKEN: key } }
+
+cta: { line: L18, card: { goal: '[GOAL]', text: 'LIKES = PART [N PLUS ONE]' } }
+thumb: { shot: S13, at: 0.2, hook: ['[RED LINE]', '[WHITE LINE]'], badge: 'PART [N]', ring: threat }

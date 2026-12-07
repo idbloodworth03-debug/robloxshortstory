@@ -1,0 +1,383 @@
+// Light rigs (B6): one motivated key from a visible practical, weaker matching cheats, never a pure-black void, and
+// life (flicker, phone breathing, impact flares) as pure functions of t.
+//   import { REGISTRY, buildRig } from './rigs.js';
+//   const rig = buildRig(name, L);   L = { scene, renderer, set, cfg, params, quality, subject(t) -> Vector3 head,
+//                                          camera(t) -> Vector3, holder(kind) -> { hand(t) -> Vector3, faces } | null, wide }
+//   rig = { name, exposure, key, update(t), underlight (bool: B4 decal settings for a strong underlight) }
+// Each rig sets scene.background, scene.fog, scene.environment (a PMREM of a tiny emissive room) and adds its lights.
+// params (every rig): intensity (x the key), key: [x, y, z] (key position override), side (-1..1: key side
+// relative to the camera), fill (x the fills), flare: [t, ...] (impact flares on the key), flicker (x the flicker).
+// Night numbers come from cfg.light (base, warm, phone, flashlight, cold, moon); day rigs use DEFAULTS below, which
+// cfg.light.rigs.<name> can override.
+import * as THREE from 'three';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { noise1 } from '../figures/motion.js';
+import { canvasTexture } from '../render/materials.js';
+
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const mid = (v, d) => (Array.isArray(v) ? (v[0] + v[1]) / 2 : v ?? d);
+const pick = (v, k = 0.5) => (Array.isArray(v) ? v[0] + (v[1] - v[0]) * k : v);
+const C = (c) => new THREE.Color(Array.isArray(c) ? c[0] : c);
+
+export const DEFAULTS = {
+  'day.exterior': { sun: '#fff1dc', sunK: 2.6, sky: '#a8d4ff', ground: '#7a8a5a', hemiK: 1.1, top: '#7fb8f0', horizon: '#dcecf8', env: 0.7, exposure: 1.0, fogNear: 90, fogFar: 260 },
+  'day.interior': { sun: '#ffe9c8', sunK: 3.2, hemiK: 0.75, sky: '#dfe8f2', ground: '#8a7a64', env: 0.55, exposure: 1.05, bg: '#c9d6e2' },
+  'school.fluorescent': { key: '#f2f7ff', keyK: 2.2, hemiK: 1.0, sky: '#eef4f8', ground: '#a8a49a', env: 0.6, exposure: 1.0, flicker: 0.04, bg: '#d8dde0' },
+  sunset: { sun: '#ff9a4a', sunK: 3.4, sky: '#8a6aa8', ground: '#5a3a3a', hemiK: 0.6, top: '#4a3a7a', horizon: '#ff9a5a', env: 0.5, exposure: 1.1, fogNear: 60, fogFar: 220 },
+  neon: { a: '#ff3aa8', b: '#3ae0ff', keyK: 60, rimK: 40, hemiK: 0.14, bg: '#07040f', fog: '#120820', fogDensity: 0.018, env: 0.25, exposure: 1.2 },
+};
+
+let rectInit = false;
+const envCache = new Map();
+/** A PMREM environment from a tiny emissive room: base colour + panels [{ color, k, pos, size, look }]. */
+export function roomEnv(renderer, key, base, panels) {
+  if (envCache.has(key)) return envCache.get(key);
+  const s = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(20, 10, 20), new THREE.MeshBasicMaterial({ color: base, side: THREE.BackSide }));
+  room.position.y = 5; s.add(room);
+  for (const p of panels) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(...p.size), new THREE.MeshBasicMaterial({ color: new THREE.Color(p.color).multiplyScalar(p.k), side: THREE.DoubleSide }));
+    m.position.set(...p.pos); m.lookAt(V(...(p.look ?? [0, 3, 0]))); s.add(m);
+  }
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(s, 0.02).texture;
+  pm.dispose();
+  envCache.set(key, tex);
+  return tex;
+}
+function skyTexture(top, horizon, ground = null) {
+  const t = canvasTexture(4, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, top); gr.addColorStop(0.55, horizon); gr.addColorStop(1, ground ?? horizon);
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  return t;
+}
+function shadowSetup(light, L, size, bias) {
+  const S = L.cfg.render?.shadows ?? {};
+  light.castShadow = true;
+  const ms = L.quality === 'draft' ? L.cfg.render?.draft?.shadowMapSize ?? 1024 : size ?? S.mapSize?.[1] ?? 2048;
+  light.shadow.mapSize.set(ms, ms);
+  light.shadow.bias = bias ?? mid(S.bias, -0.001);
+  light.shadow.normalBias = mid(S.normalBias, 0.0125);
+}
+function spot(color, k, angle, penumbra, decay, distance = 0) {
+  const s = new THREE.SpotLight(color, k, distance, angle, penumbra, decay);
+  return s;
+}
+function blindsTexture(slats, open) {
+  const t = canvasTexture(256, 256, (g, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const p = h / slats;
+    g.fillStyle = '#fff';
+    for (let i = 0; i < slats; i++) g.fillRect(w * 0.08, i * p + p * (1 - open) / 2, w * 0.84, p * open);
+  });
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+// an impact flare multiplier (B6: +60% to x2.4, decaying over 0.1-0.14 s)
+function flareAt(t, times, cfg) {
+  if (!times?.length) return 1;
+  const F = cfg.light?.flare ?? {};
+  const gain = mid(F.gain, 2), decay = mid(F.decay, 0.12);
+  let m = 1;
+  for (const e of times) { const d = t - e; if (d >= 0 && d < decay * 6) m = Math.max(m, 1 + (gain - 1) * Math.exp(-d / decay)); }
+  return m;
+}
+const flick = (t, depth, seed = 1) => 1 - depth * Math.max(0, Math.sin(t * 37 + seed) * Math.sin(t * 23.3 + seed * 2) * Math.sin(t * 61.7 + seed * 3)) * 2;
+
+/** The shared night base (B6): background, FogExp2, hemisphere, the dark env room with a warm strip and a cold window. */
+function nightBase(L, { warm = 1, cold = 1, envK, hemiK } = {}) {
+  const B = L.cfg.light?.base ?? {};
+  L.scene.background = new THREE.Color(B.background ?? '#03050b');
+  const fogD = L.params.fog ?? B.fog?.default ?? 0.012;
+  L.scene.fog = fogD > 0 && !L.noFog ? new THREE.FogExp2(B.fog?.color ?? '#04070f', fogD) : null;
+  const H = B.hemi ?? {};
+  const hemi = new THREE.HemisphereLight(C(pick(H.sky, 0.5) ?? '#24355c'), C(pick(H.ground, 0.5) ?? '#0f0906'), hemiK ?? (L.wide ? mid(H.wide, 0.58) : mid(H.intensity, 0.25)));
+  L.scene.add(hemi);
+  const E = B.env ?? {};
+  const w = (E.warm?.gain ?? 5) * Math.min(pick(E.warm?.scale, 0.6) ?? 1, 1.6) * warm, c = mid(E.cold?.gain, 1.35) * cold;
+  L.scene.environment = roomEnv(L.renderer, `night|${w.toFixed(2)}|${c.toFixed(2)}`, E.room ?? '#060a14', [
+    { color: E.warm?.color ?? '#ff8a2a', k: w, pos: [-9.9, 1.0, 0], size: [8, 1.2], look: [0, 1, 0] },
+    { color: E.cold?.color ?? '#7090d0', k: c, pos: [9.9, 6.5, 0], size: [4, 3.5], look: [0, 6.5, 0] },
+  ]);
+  L.scene.environmentIntensity = envK ?? mid(E.intensity, 0.2);
+  return hemi;
+}
+/** The cold cheats (B6): a night fill RectAreaLight from the camera side and a cold rim on the subject's hair and shoulders. */
+function coldCheats(L, { fillK = 1, rimK = 1 } = {}) {
+  if (!rectInit) { RectAreaLightUniformsLib.init(); rectInit = true; }
+  const Cc = L.cfg.light?.cold ?? {};
+  const fill = new THREE.RectAreaLight(C(Cc.fill?.color ?? '#5a6c9e'), mid(Cc.fill?.intensity, 2.1) * fillK * (L.params.fill ?? 1), 6, 6);
+  const rim = new THREE.SpotLight(C(Cc.rim?.color ?? '#8aa8e8'), mid(Cc.rim?.intensity, 16) * rimK * (L.params.fill ?? 1), 0, 0.5, 0.8, 2);
+  L.scene.add(fill, rim, rim.target);
+  return {
+    fill, rim,
+    update(t) {
+      const head = L.subject(t), cam = L.camera(t);
+      const side = V().subVectors(cam, head).setY(0).normalize();
+      const across = V(side.z, 0, -side.x);
+      fill.position.copy(head).addScaledVector(side, 7).addScaledVector(across, -3).add(V(0, 1.2, 0)); fill.lookAt(head);
+      rim.position.copy(head).addScaledVector(side, -6).addScaledVector(across, 3).add(V(0, 3.5, 0)); rim.target.position.copy(head);
+    },
+  };
+}
+// the warm practical spot (B6)
+function warmSpot(L, k = 1) {
+  const W = L.cfg.light?.warm?.spot ?? {};
+  const s = spot(C(W.color ?? '#ff8a2a'), (W.intensity ?? 45) * k * (L.params.intensity ?? 1), Math.PI / (W.angleDiv ?? 2.4), W.penumbra ?? 0.95, W.decay ?? 2);
+  shadowSetup(s, L, L.cfg.render?.shadows?.keyMapSize);
+  L.scene.add(s, s.target);
+  return s;
+}
+function findPractical(L, kinds) {
+  for (const k of kinds) { const p = (L.set?.practicals ?? []).find((x) => x.kind === k && x.on !== false); if (p) return p; }
+  return null;
+}
+// dust motes (B6): additive points, bright only inside the key's cone (a pure function of t)
+function dust(L, key, n, area) {
+  const geo = new THREE.BufferGeometry();
+  const rnd = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
+  const base = new Float32Array(n * 3), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { base[i * 3] = (rnd(i, 1) - 0.5) * area; base[i * 3 + 1] = rnd(i, 2) * 8 + 0.5; base[i * 3 + 2] = (rnd(i, 3) - 0.5) * area; }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, sizeAttenuation: true });
+  const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; L.scene.add(pts);
+  const kc = key.color.clone();
+  return (t, centre) => {
+    const dir = V().subVectors(key.target.position, key.position).normalize();
+    for (let i = 0; i < n; i++) {
+      const x = centre.x + base[i * 3] + 0.3 * Math.sin(t * 0.21 + i), y = base[i * 3 + 1] + 0.25 * Math.sin(t * 0.17 + i * 1.7), z = centre.z + base[i * 3 + 2] + 0.3 * Math.cos(t * 0.19 + i * 0.7);
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
+      const to = V(x, y, z).sub(key.position); const cos = to.normalize().dot(dir);
+      const lit = THREE.MathUtils.smoothstep(cos, Math.cos(key.angle ?? 0.6), Math.cos((key.angle ?? 0.6) * 0.5)) * 0.85 + 0.06;
+      col[i * 3] = kc.r * lit; col[i * 3 + 1] = kc.g * lit; col[i * 3 + 2] = kc.b * lit;
+    }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+  };
+}
+
+// ---- the rigs ---------------------------------------------------------------------------------------------------
+export const REGISTRY = {
+  'night.practical'(L) {
+    nightBase(L);
+    const key = warmSpot(L);
+    const prac = findPractical(L, ['lamp', 'strip', 'spill', 'streetlight', 'ceiling', 'screen', 'windows']);
+    const cold = coldCheats(L);
+    const depth = mid(L.cfg.light?.flicker, 0.025) * (L.params.flicker ?? 1);
+    const k0 = key.intensity;
+    const motes = dust(L, key, Math.round(mid(L.cfg.light?.dustMotes?.normal, 50)), 16);
+    const mats = prac?.mats ?? [], m0 = mats.map((m) => m.emissiveIntensity);
+    return {
+      key, exposure: L.cfg.render?.exposure?.default ?? 1.25,
+      update(t) {
+        const head = L.subject(t);
+        const from = L.params.key ? V(...L.params.key) : prac ? V(...prac.pos) : head.clone().add(V(6 * (L.params.side ?? -1), 3, -4));
+        key.position.copy(from); key.target.position.copy(head).add(V(0, -1.2, 0));
+        const f = flick(t, depth) * flareAt(t, L.params.flare, L.cfg);
+        key.intensity = k0 * f; mats.forEach((m, i) => (m.emissiveIntensity = m0[i] * f));
+        cold.update(t); motes(t, head);
+      },
+    };
+  },
+  'night.phone'(L) {
+    if (!rectInit) { RectAreaLightUniformsLib.init(); rectInit = true; }
+    nightBase(L, { warm: 0.3 });
+    const P = L.cfg.light?.phone ?? {};
+    const faceKey = spot(C(pick(P.faceKey?.color, 0.5) ?? '#a8cbff'), mid(P.faceKey?.intensity, 24) * (L.params.intensity ?? 1), 0.7, 0.8, 2);
+    shadowSetup(faceKey, L, L.cfg.render?.shadows?.mapSize?.[0]);
+    const rect = new THREE.RectAreaLight(C(P.rect?.color ?? '#9fc4ff'), mid(P.rect?.intensity, 4.5), 0.44, 0.86);
+    const pt = new THREE.PointLight(C(P.rect?.color ?? '#9fc4ff'), mid(P.point, 1.8), 6, 2);
+    L.scene.add(faceKey, faceKey.target, rect, pt);
+    const cold = coldCheats(L, { fillK: 0.6 });
+    const B = L.cfg.light?.phoneBreath ?? {}, depth = mid(B.depth, 0.042), period = mid(B.period, 1.45);
+    const k0 = faceKey.intensity, r0 = rect.intensity;
+    const holder = L.holder?.('phone');
+    return {
+      key: faceKey, exposure: L.cfg.render?.exposure?.default ?? 1.25, underlight: true,
+      update(t) {
+        const head = L.subject(t);
+        const phone = holder ? holder.hand(t) : head.clone().add(V(0, -1.4, 0)).addScaledVector(V().subVectors(L.camera(t), head).setY(0).normalize(), 1.1);
+        const b = (1 + depth * Math.sin((2 * Math.PI * t) / period)) * flareAt(t, L.params.flare, L.cfg);
+        faceKey.position.copy(phone).add(V(0, -0.1, 0)); faceKey.target.position.copy(holder ? holder.head(t) : head);
+        rect.position.copy(phone); rect.lookAt(holder ? holder.head(t) : head);
+        pt.position.copy(phone).add(V(0, 0.2, 0.2));
+        faceKey.intensity = k0 * b; rect.intensity = r0 * b;
+        if (holder?.screen) holder.screen.forEach((m) => (m.emissiveIntensity = pick(P.screenK, 0.6) * b));
+        cold.update(t);
+      },
+    };
+  },
+  'night.flashlight'(L) {
+    nightBase(L, { warm: 0.2 });
+    const F = L.cfg.light?.flashlight ?? {};
+    const key = spot(C(F.color ?? '#f4f7ff'), pick(F.intensity, 0.3) * (L.params.intensity ?? 1), mid(F.angle, 0.4), mid(F.penumbra, 0.7), mid(F.decay, 1.45));
+    shadowSetup(key, L, F.mapSize ?? 2048);
+    L.scene.add(key, key.target);
+    const cold = coldCheats(L);
+    const holder = L.holder?.('flashlight');
+    const k0 = key.intensity;
+    const motes = dust(L, key, Math.round(mid(L.cfg.light?.dustMotes?.beam, 100)), 14);
+    return {
+      key, exposure: L.cfg.render?.exposure?.default ?? 1.25,
+      update(t) {
+        const head = L.subject(t), cam = L.camera(t);
+        const from = L.params.key ? V(...L.params.key) : holder ? holder.hand(t) : cam.clone().lerp(head, 0.25).add(V(1.2 * (L.params.side ?? 1), 0.6, 0));
+        key.position.copy(from);
+        key.target.position.copy(holder?.aim ? holder.aim(t) : head.clone().add(V(0, -0.8, 0)));
+        key.intensity = k0 * (1 + 0.015 * noise1(t, 4, 7)) * flareAt(t, L.params.flare, L.cfg);
+        cold.update(t); motes(t, head);
+      },
+    };
+  },
+  'night.moon'(L) {
+    nightBase(L, { warm: 0.15, cold: 1.2 });
+    const M = L.cfg.light?.moon ?? {};
+    const key = spot(C(M.color ?? '#a9c6ff'), pick(M.typical, 0.5) * (L.params.intensity ?? 1), 0.32, 0.5, 2);
+    shadowSetup(key, L, L.cfg.render?.shadows?.keyMapSize);
+    key.map = blindsTexture(Math.round(mid(M.slats, 8.5)), L.params.open ?? mid(M.open, 0.5));
+    L.scene.add(key, key.target);
+    const win = findPractical(L, ['window']);
+    const cold = coldCheats(L, { fillK: 1.2 });
+    return {
+      key, exposure: L.cfg.render?.exposure?.default ?? 1.25,
+      update(t) {
+        const head = L.subject(t);
+        let from;
+        if (L.params.key) from = V(...L.params.key);
+        else if (win) from = V(...win.pos).addScaledVector(V(...win.normal), 0.8).add(V(0, 1.2, 0)); // just inside the glass: the slats are the gobo
+        else from = head.clone().add(V(-10 * (L.params.side ?? 1), 14, -6));
+        key.position.copy(from); key.target.position.copy(head).add(V(0, -0.8, 0));
+        cold.update(t);
+      },
+    };
+  },
+  'day.exterior'(L) {
+    const D = { ...DEFAULTS['day.exterior'], ...(L.cfg.light?.rigs?.['day.exterior'] ?? {}) };
+    L.scene.background = skyTexture(D.top, D.horizon);
+    L.scene.fog = L.noFog ? null : new THREE.Fog(D.horizon, D.fogNear, D.fogFar);
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK));
+    L.scene.environment = roomEnv(L.renderer, 'day.ext', D.horizon, [{ color: D.top, k: 1.2, pos: [0, 9.9, 0], size: [20, 20], look: [0, 0, 0] }, { color: '#fff4e0', k: 4, pos: [-8, 8, 6], size: [3, 3] }]);
+    L.scene.environmentIntensity = D.env;
+    const sun = new THREE.DirectionalLight(D.sun, D.sunK * (L.params.intensity ?? 1));
+    shadowSetup(sun, L, L.cfg.render?.shadows?.keyMapSize, -0.0005);
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 1; sc.far = 120;
+    L.scene.add(sun, sun.target);
+    return {
+      key: sun, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t);
+        const off = L.params.key ? V(...L.params.key) : V(-22 * (L.params.side ?? 1), 40, 26);
+        sun.position.copy(head).add(off); sun.target.position.copy(head);
+      },
+    };
+  },
+  'day.interior'(L) {
+    const D = { ...DEFAULTS['day.interior'], ...(L.cfg.light?.rigs?.['day.interior'] ?? {}) };
+    L.scene.background = new THREE.Color(D.bg);
+    L.scene.fog = null;
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'day.int', '#a8a092', [{ color: '#fff6e8', k: 3, pos: [9.9, 5, 0], size: [5, 4] }, { color: '#f0ece4', k: 1.2, pos: [0, 9.9, 0], size: [12, 12], look: [0, 0, 0] }]);
+    L.scene.environmentIntensity = D.env;
+    const win = findPractical(L, ['window']);
+    const sun = new THREE.DirectionalLight(D.sun, D.sunK * (L.params.intensity ?? 1));
+    shadowSetup(sun, L, L.cfg.render?.shadows?.keyMapSize, -0.0005);
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -18; sc.right = sc.top = 18; sc.near = 1; sc.far = 80;
+    L.scene.add(sun, sun.target);
+    const cold = { update() {} };
+    return {
+      key: sun, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t);
+        let dir;
+        if (L.params.key) dir = V(...L.params.key).sub(head);
+        else if (win) dir = V(...win.pos).sub(head).normalize().add(V(0, 0.9, 0)).multiplyScalar(30);
+        else dir = V(14 * (L.params.side ?? 1), 22, 12);
+        sun.position.copy(head).add(dir.normalize().multiplyScalar(30)); sun.target.position.copy(head);
+        cold.update(t);
+      },
+    };
+  },
+  'school.fluorescent'(L) {
+    const D = { ...DEFAULTS['school.fluorescent'], ...(L.cfg.light?.rigs?.['school.fluorescent'] ?? {}) };
+    L.scene.background = new THREE.Color(D.bg); L.scene.fog = null;
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'fluo', '#b8bcb8', [0, 1, 2].map((i) => ({ color: '#f2f7ff', k: 5, pos: [(i - 1) * 6, 9.9, 0], size: [1.2, 10], look: [(i - 1) * 6, 0, 0] })));
+    L.scene.environmentIntensity = D.env;
+    const key = new THREE.DirectionalLight(D.key, D.keyK * (L.params.intensity ?? 1));
+    shadowSetup(key, L, L.cfg.render?.shadows?.mapSize?.[1], -0.0006);
+    const sc = key.shadow.camera; sc.left = sc.bottom = -20; sc.right = sc.top = 20; sc.near = 1; sc.far = 80;
+    L.scene.add(key, key.target);
+    const tubes = (L.set?.practicals ?? []).filter((p) => p.kind === 'tube').flatMap((p) => p.mats ?? []);
+    const m0 = tubes.map((m) => m.emissiveIntensity), k0 = key.intensity;
+    return {
+      key, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t);
+        key.position.copy(head).add(L.params.key ? V(...L.params.key) : V(3 * (L.params.side ?? 1), 20, 8)); key.target.position.copy(head);
+        const f = flick(t, D.flicker * (L.params.flicker ?? 1) * 0.5, 3);
+        key.intensity = k0 * (1 - (1 - f) * 0.3);
+        if (tubes.length) tubes[tubes.length - 1].emissiveIntensity = m0[m0.length - 1] * f; // one tube buzzes
+      },
+    };
+  },
+  sunset(L) {
+    const D = { ...DEFAULTS.sunset, ...(L.cfg.light?.rigs?.sunset ?? {}) };
+    L.scene.background = skyTexture(D.top, D.horizon, '#ffc08a');
+    L.scene.fog = L.noFog ? null : new THREE.Fog(D.horizon, D.fogNear, D.fogFar);
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'sunset', '#3a2a4a', [{ color: D.horizon, k: 3, pos: [-9.9, 2.5, 0], size: [6, 3], look: [0, 2.5, 0] }, { color: D.top, k: 1, pos: [0, 9.9, 0], size: [16, 16], look: [0, 0, 0] }]);
+    L.scene.environmentIntensity = D.env;
+    const sun = new THREE.DirectionalLight(D.sun, D.sunK * (L.params.intensity ?? 1));
+    shadowSetup(sun, L, L.cfg.render?.shadows?.keyMapSize, -0.0005);
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 1; sc.far = 140;
+    L.scene.add(sun, sun.target);
+    return {
+      key: sun, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t), cam = L.camera(t);
+        // a low golden sun raking across the subject from the side (about 70 degrees off the lens axis)
+        const toCam = V().subVectors(cam, head).setY(0).normalize().applyAxisAngle(V(0, 1, 0), 1.2 * (L.params.side ?? 1));
+        const off = L.params.key ? V(...L.params.key) : toCam.multiplyScalar(40).add(V(0, 11, 0));
+        sun.position.copy(head).add(off); sun.target.position.copy(head);
+      },
+    };
+  },
+  neon(L) {
+    const D = { ...DEFAULTS.neon, ...(L.cfg.light?.rigs?.neon ?? {}) };
+    L.scene.background = new THREE.Color(D.bg);
+    L.scene.fog = L.noFog ? null : new THREE.FogExp2(D.fog, D.fogDensity);
+    L.scene.add(new THREE.HemisphereLight('#3a2a6a', '#100818', D.hemiK));
+    L.scene.environment = roomEnv(L.renderer, 'neon', '#06040c', [{ color: D.a, k: 4, pos: [-9.9, 4, 0], size: [0.6, 6], look: [0, 4, 0] }, { color: D.b, k: 4, pos: [9.9, 4, 0], size: [0.6, 6], look: [0, 4, 0] }]);
+    L.scene.environmentIntensity = D.env;
+    const key = spot(D.a, D.keyK * (L.params.intensity ?? 1), 0.75, 0.8, 2), rim = spot(D.b, D.rimK, 0.6, 0.8, 2);
+    shadowSetup(key, L, L.cfg.render?.shadows?.mapSize?.[1]);
+    L.scene.add(key, key.target, rim, rim.target);
+    // the visible sources: two blank glowing tubes (no text), standing where the key and rim come from
+    const tube = (c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 5, 12), new THREE.MeshStandardMaterial({ color: 0, emissive: c, emissiveIntensity: 3 })); L.scene.add(m); return m; };
+    const ta = tube(D.a), tb = tube(D.b);
+    const k0 = key.intensity;
+    return {
+      key, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t), cam = L.camera(t);
+        const side = V().subVectors(cam, head).setY(0).normalize(), across = V(side.z, 0, -side.x);
+        const s = L.params.side ?? -1;
+        key.position.copy(head).addScaledVector(across, 6 * s).addScaledVector(side, 2.5).add(V(0, 0.5, 0)); key.target.position.copy(head);
+        rim.position.copy(head).addScaledVector(across, -5 * s).addScaledVector(side, -5).add(V(0, 1.5, 0)); rim.target.position.copy(head);
+        ta.position.copy(key.position).addScaledVector(across, 1.5 * s).add(V(0, 0.5, 0)); tb.position.copy(rim.position).add(V(0, 0.5, 0));
+        key.intensity = k0 * flick(t, 0.02, 5) * flareAt(t, L.params.flare, L.cfg);
+      },
+    };
+  },
+};
+export const NAMES = Object.keys(REGISTRY);
+
+export function buildRig(name, L) {
+  const make = REGISTRY[name];
+  if (!make) throw new Error(`unknown light rig "${name}" (known: ${NAMES.join(' ')})`);
+  const r = make(L);
+  r.name = name;
+  if (L.params.exposure) r.exposure = L.params.exposure;
+  return r;
+}

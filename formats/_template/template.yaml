@@ -1,0 +1,56 @@
+# MINIMAL VIDEO TEMPLATE (blank format pack). The schema is engine/CONTRACTS.md, "video.yaml".
+#   npm run new -- <project> <video-id>          copies this file to projects/<project>/<video-id>/video.yaml
+#   npm run video -- <project> <video-id> audio  then preview, then all
+# Replace every [BRACKETED] placeholder. Times are anchors (B02, L03, L03@word, S02.end, +0.2), never typed seconds.
+
+id: vNN
+title: '[WORKING TITLE]'
+# part: 1                                # series part, if the project is a series
+# overrides: {}                          # config overrides for this video only
+
+cast:                                    # who: keys below -> a character id and a role from the format
+  hero:   { character: '[HERO_ID]', role: hero }
+  friend: { character: '[FRIEND_ID]', role: friend }
+
+sets:
+  room: { kit: house.living, night: false, params: {} }
+
+beats:
+  - id: B01                              # the hook: the first line starts on frame 1
+    label: hook
+    lead: 0.03
+    lines:
+      - { id: L01, who: hero, text: "[THE HOOK]." }
+  - id: B02
+    lines:
+      - { id: L02, who: friend, text: "[A REPLY]." }
+      - { id: L03, who: hero, text: "[WHAT HAPPENS NEXT]." }
+  - id: B03                              # the ending; `min` holds it for the end card
+    label: cta
+    min: 3.0
+    lines:
+      - { id: L04, who: hero, text: "[THE LAST LINE]." }
+
+shots:
+  - id: S01
+    beats: [B01, B02]
+    set: room
+    light: { rig: day.interior }
+    camera: { preset: medium, on: hero }
+    cast:
+      hero:   { at: [0, 0], facing: camera }
+      friend: { at: [3, 0.5], facing: hero }
+    actions:
+      - { who: friend, do: look, target: hero, at: L02 }
+  - id: S02
+    beats: [B03]
+    set: room
+    light: { rig: day.interior }
+    camera: { preset: mcu, on: hero }
+    cast:
+      hero: { at: [0, 0], facing: camera, decal: happy }   # a decal changes on a cut
+
+sfx:      [ { id: pop, at: 'L02.end' } ]
+music:    [ { mood: chill, from: start, to: end, level: -24 } ]
+overlays: [ { type: label, text: "[SERIES] – PART [N]", from: S01, to: end } ]
+thumb:    { shot: S02, at: 0.5, hook: ['[LINE 1]', '[LINE 2]'] }

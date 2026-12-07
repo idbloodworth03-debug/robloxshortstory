@@ -32,6 +32,9 @@ there is NO scipy). Models at `cfg.paths.models`. Python modules import each oth
 Objects merge key by key; arrays and values are replaced. Format-only keys (roles, beatMap, buildFail, ...) are
 simply added. Code reads numbers from `cfg`, never hard-codes a rule number. A module may keep a default for a
 key that is missing, but the key name must be documented in core.config.ts.
+`buildFail` is a list in core and in a format; a format keeps core's checks with `[...core.buildFail, ...]`. A check
+param written as a string `'cfg.a.b'` is a path read from the merged cfg at check time (see the list of checks and
+their params at the end of formats/horror-comedy/format.config.ts).
 
 ## video.yaml (the single source of truth for one video)
 
@@ -59,6 +62,8 @@ beats:
     lines:
       - { id: L01, who: milo, text: "Brody is turning around." }
       - { id: L02, who: brody, text: "Bro.", pause_before: 0.4, fx: wall }   # fx: a named voice effect
+      # more line keys (engine/audio/lines.py): fit: 2.1 (speed up to cfg.voices.speed.cap to fit, where the format
+      # allows), tts: "what Kokoro says", phonemes: "...", lead: (cut a lead-in word), pan, level (dB), whisper, pitch
 shots:
   - id: S01
     beats: [B01]              # spans these beats; or from:/to: anchors; else butts against its neighbours
@@ -68,6 +73,7 @@ shots:
     cast:                     # who is in this shot and where (x, z in set units; facing in degrees or a target)
       brody: { at: [0, 0], facing: camera, decal: default, emotion: neutral }
       milo:  { at: [-3, 1], facing: brody }
+      # or `spot: <set anchor>` instead of `at` (takes the anchor's x, z and floor height, e.g. spot: road on street)
     actions:                  # `at` is seconds from the shot start, or any anchor; `dur` in seconds
       - { who: brody, do: look, target: milo, at: L01, dur: 0.4 }
       - { who: milo, do: startle, at: 'L01@around' }
@@ -80,9 +86,9 @@ shots:
       - { do: punch, at: 'L03@door', scale: 1.15, frames: 4 }
       - { do: shake, at: B10, size: big }
       - { do: freeze, at: B17, flash: red, ring: brody }
-sfx:      [ { id: door.knock, at: 'L04@door', gain: 0, pan: 0 } ]
-music:    [ { mood: dread, from: B01, to: B10, level: -20, cut: hard } ]
-ambience: [ { id: room.tone, from: start, to: end, level: -48 } ]
+sfx:      [ { id: door.knock, at: 'L04@door', gain: 0, pan: 0 } ]   # + seed, params, duck: dB|word, room, until, level, align: peak
+music:    [ { mood: dread, from: B01, to: B10, level: -20, cut: hard } ]   # + bpm, key, intensity, seed, faint, snap: beat
+ambience: [ { id: room.tone, from: start, to: end, level: -48 } ]  # + pan, duck, fade, seed (full list: engine/audio/mix.py)
 silence:  [ { from: B16, to: B17 } ]          # fx + music forced to digital zero
 overlays: [ { type: label, text: "SERIES - PART 1", from: S02, to: end } ]
 captions:
@@ -107,12 +113,19 @@ browser or Python code runs: they only ever see seconds (and `<key>_src` holding
 | `timeline.json` | Node | `{fps, w, h, aspect, duration, frames, estimated, beats[{id,start,end,f0,f1,lines}], lines[{id,beat,who,text,t0,t1,f0,f1,dur,words[{w,t0,t1}],wav}], shots[{id,start,end,f0,f1,frames,beats}], marks}` (seconds are global) |
 | `audio/measured.json` | Python audio | `{lines: {L01: {dur, wav, words:[{w,t0,t1}], heard, match, speed, voice, hash}}}` with word times relative to the line start; `wav` relative to the build dir. Node rebuilds the timeline from `dur` and `words`. |
 | `audio/lines/<line>.wav` | Python audio | the final line clip (48 kHz, 24-bit), sentences joined with `cfg.timing.sentenceGap`, exactly as mixed |
-| `audio/voice.wav` | Python audio (`voicetrack`) | every line placed at its timeline t0 (48 kHz stereo), length = timeline duration |
+| `audio/voice.wav` | Python audio (`voicetrack`) | every line placed at its timeline t0 (48 kHz stereo), length = the picture: round(frames / fps × 48000) samples |
 | `clips/<shot>.mp4` + `clips/<shot>.tracks.json` | render | the shot at full size, frames = f1 - f0, libx264 crf 14 |
 | `preview/<shot>.mp4` | preview | the draft shot (540x960 at cfg.video.preview.fps) |
 | `mix/mix.wav`, `mix/stems/{voice,fx,music}.wav`, `mix/cues.json` | Python mix | the mastered mix and its stems; cues.json lists every cue `{id, kind, t, dur, gain, ...}` |
+| (mix, detail) | Python mix | mix.wav: 48 kHz 24-bit stereo, the picture's length (as voice.wav). Stems are pre-master. cues.json: `{duration, samples, sr, master{gain_db, limiter_max_gr_db, passes, I, LRA, TP, measured_file}, stem_peaks_dbfs, cues[{id, kind: voice\|sfx\|ambience\|music, stem, t, end, dur, peak_dbfs, gain, pan, duck_db, onset_ms, hard_end, audible_db, audible_band_hz, audible_at_s, at_src, seed, note, ...}], lines[{line, who, t0, t1, voice_rms_db, music_rms_db, music_under_voice_db, fx_under_voice_db, faint_only}], music_beats, silences[{from, to, fx_music_max, mix_peak_dbfs}], hard_cuts[{t, id, stem, fade_ms}], errors, music_under_voice_range_db}` |
+| `audio/report.json` | Python audio | per line `{id, beat, who, text, cached, dur, words, speed, voice, match, heard, notes, levels}` + `errors, rendered, cached, tts_renders, seconds` (for the audio summary and QA) |
 | `edit/picture.mp4` | Python export | clips joined, 2D edit fx, overlays and captions, no sound |
-| `qa/qa.json` | Python qa | `{ok, checks:[{id, ok, measured, limit, note}]}` |
+| `edit/layout.json` | Python export | `{fps, frames, size, safe, boxes[{name, kind: caption\|sfx_caption\|overlay\|endcard\|tracked\|ring, group, frames:[f0,f1] inclusive, box, settled, colours?}], fx{punches, shakes, silences, freeze, freeze_cfg, cta_frame}}` (QA's layout checks) |
+| `edit/captions.json` | Python export | `{fps, captions[{line, who, beat, text, words, style, colours, italic, f0, f1, word_f, early, late, short, size, pos, why, cta, cut_end?, pop_offset, t_word}], problems, notes, overlays[{name, type, f0, f1, values?, start?}]}` |
+| `edit/export.json` | Python export | `{final, mb, audio, frames, frames_out, fps (measured export speed), seconds, sheet, captions, problems, notes, fails}` |
+| `carry.json` | Node export/qa | `projects/<p>/carry.yaml` as JSON (Python has no YAML), `{}` when there is none |
+| `thumb/still.png`, `thumb/still.tracks.json`, `thumb/thumb.json` | Node thumb / Python thumb | the 3D still from `thumb:`, its tracks (`{"<cast>.face": box, ...}` for that frame), the thumbnail's boxes and checks |
+| `qa/qa.json` | Python qa | `{summary{verdict, pass, fail, skip, total}, results[{id, check, source: core\|buildFail, rule, params, status: pass\|fail\|skip, measured, details, seconds}]}` (engine/qa/README.md) |
 
 Deliverables (committed): `projects/<p>/<v>/` gets `BEAT_SHEET.md`, `SCRIPT.md`, `SHOTS.md` (generated, never
 hand-edited), `preview/contact-sheet.jpg` + `preview/preview.mp4`, `final/<p>-<v>.mp4` + `final/qa-report.md` +
@@ -152,7 +165,8 @@ failed, anything else = crash.
 Registries:
 - voice fx: `cfg.voices.fx` names (wall, phone, device, + whisper/pitch where a format allows them)
 - SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch room.tone hvac fridge.hum crowd.murmur birds rain`
-- music moods (`music[].mood`): `dread goofy sad hype chill suspense`
+- music moods (`music[].mood`): `dread goofy sad hype chill suspense`, or a format mood from `cfg.music.moods` (its `bed` is one of these; its `level` and `stop: dead|freeze` are the defaults)
+- demos of every mood and SFX id: engine/samples/audio/ (README says what plays when)
 - overlays (`overlays[].type`): `label tally counter readout progress stamp corner_pop sfx_caption name_tag chat list tracked_text reveal end_card` (spoken captions come from the lines automatically)
 - build-fail checks (format.config.ts `buildFail[].check`): see engine/qa/README.md
 

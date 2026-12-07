@@ -1,3 +1,21 @@
-# placeholder: replaced by the figure builder port (see characters/README.md)
+# Milo: the series hero / narrator (the same look as the Parts 1-4 storyboards). Schema: characters/README.md
 id: milo
-name: milo
+name: Milo
+lock: >-
+  A young adult man as a blocky toy figure of average height. Warm tan skin. Messy black molded-plastic hair with a
+  short fringe. Face decal: big worried oval eyes, thin flat eyebrows, small flat line mouth. Oversized plain
+  charcoal-gray hoodie with the hood down and no print. Black joggers, white socks, no shoes.
+build: { height: 1.0, width: 1.0 }
+skin: '#c8925f'
+face:
+  eyes: { shape: oval, rx: 0.03, ry: 0.11, spacing: 0.085, y: 0.47, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.085, thickness: 0.028 }
+  mouth: { style: line, width: 0.07, y: 0.74 }
+hair: { style: messy, color: '#141414' }
+torso: { color: '#3d3f44', material: fabric, print: { type: hoodie, pocket: '#36383d', drawstrings: false } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#18181b' }
+feet: { type: socks, color: '#f2f2f2' }
+accessories: []
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: am_adam, speed: 1.09, pan: 0 }

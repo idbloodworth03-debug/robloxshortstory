@@ -1,0 +1,25 @@
+# Ms. Vale: a generic adult teacher (school stories, any niche). Schema: characters/README.md
+id: teacher
+name: Ms. Vale
+lock: >-
+  A tall adult woman as a blocky toy figure. Light warm skin. Dark brown molded hair in a neat bun. Square rust-red
+  glasses. Face decal: calm oval eyes with lashes, arched eyebrows, a small straight mouth. Slate-blue blouse with a
+  white collar, a charcoal skirt with dark tights, burgundy shoes, a red lanyard with a blank card.
+build: { height: 1.05, width: 1.0 }
+skin: '#e3b08a'
+face:
+  eyes: { shape: oval, rx: 0.026, ry: 0.09, spacing: 0.086, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.19, len: 0.08, thickness: 0.024, tilt: 0.02 }
+  mouth: { style: line, width: 0.055, y: 0.75 }
+  extras: [lashes]
+hair: { style: bun, color: '#3b2a20' }
+torso: { color: '#4a6a8a', print: { type: collar, color: '#f2efe6' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#3a3a44', tights: '#2a2a30' }
+feet: { type: shoes, color: '#6a2430' }
+accessories:
+  - { type: glasses, color: '#8a3a26', shape: square }
+  - { type: lanyard, color: '#d84a3a' }
+  - { type: watch, color: '#d8d2c4', side: L }
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: af_sarah, speed: 0.98, pan: 0.1 }

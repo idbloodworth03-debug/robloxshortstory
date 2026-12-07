@@ -1,0 +1,29 @@
+# Don't Open The Door: the horror-comedy series. Parts 1-4 were made before the engine (series/dont-open-the-door/);
+# from Part 5 on each part is projects/dont-open-the-door/<video-id>/video.yaml (npm run new -- dont-open-the-door ep05).
+# The series bible is bible.md; what carries between parts (rules, tally, like goal, gags, open threads) is carry.yaml.
+name: Don't Open The Door
+format: horror-comedy
+
+cast:                                        # character ids in the shared characters/ library; roles from the format
+  milo:  { character: milo,  role: hero }    # the narrator (voice-over); Kokoro am_adam at a fixed 1.09
+  brody: { character: brody, role: friend }  # one locked grin decal; Kokoro am_puck at a fixed 1.15 + highpass=f=120,treble=g=3
+  guest: { character: guest, role: threat }  # The Late Guest: shown in parts, frozen whenever light is on it
+  mom:   { character: mom,   role: adult }   # voice-only so far; in person in Parts 7-8 (Kokoro af_heart, one speed)
+
+overrides:                                   # series rules from bible.md, over the horror-comedy format
+  comedy:
+    laughsPerEpisode: [2, 4]                 # bible 2-3: from Part 2 on, 2-4 laughs, the first by about 30 s, all before the dread
+    firstLaughBy: 30
+  threat:
+    shownWhole: frozen-in-light              # bible 3/6: unseen in Parts 1-2, shown whole from Part 3 but only ever frozen in light; never lunges, runs or chases
+    finds: speech-or-kept-face               # bible 6: it finds people only by what they say, or by a face it keeps; never by footsteps
+  actionSetPiece: { shots: [4, 8], cutEvery: [1.5, 2.5] }   # bible 3: wordless runs, each shot one cause and one result
+  captions:
+    colours: { phone: '#7FB8FF' }            # bible 4: PHONE-[NAME], a real person on a real phone
+    styles: { phone: { colour: 'phone', italic: true } }
+  overlays:
+    text:
+      label: "DON'T OPEN THE DOOR - PART [N]"                  # as Parts 1-4 shipped
+      nameTag: 'BRODY – [STAT]'                                 # bible 10.4: SURVIVAL SKILLS: 0 / -1 / STILL 0, MISSING, HONEY MUSTARD
+  sfxPalette:
+    signature: { id: door.knock, pattern: 'KNOCK... KNOCK... ......KNOCK', thirdLate: true }   # bible 1/10.1: the third knock always late
