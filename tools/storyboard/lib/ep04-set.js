@@ -1250,10 +1250,17 @@ export function brodyOnTable(brody, { x = SPOTS_L.brodyTable.x, z = SPOTS_L.brod
 }
 // Brody bent over the white floor: his RIGHT (wristband) hand palm-down over it, his LEFT foot (the green slide) lifted
 // forward off the floor so he can look under it. A toy bend: the torso tips forward about the hips, the legs stay straight.
-export function brodyFloorHand(brody, { pos = SPOTS_L.floorHand, yaw = 0, bend = 1.3, lift = 0.45, side = 0.35, hand = null, look = -0.15 } = {}) {
+// hinge 'front' (S09's review fix): the torso folds over the front edge of its hips (0, 2, 0.5) instead of their middle,
+// so its lower front edge no longer sinks into his shorts.
+export function brodyFloorHand(brody, { pos = SPOTS_L.floorHand, yaw = 0, bend = 1.3, lift = 0.45, side = 0.35, hand = null, look = -0.15, hinge = 'hip' } = {}) {
   const r = brody.userData.rig;
   standAt(brody, pos, yaw);
   r.body.rotation.set(bend, 0, 0); r.body.position.set(0, 2 - 2 * Math.cos(bend), -2 * Math.sin(bend));
+  if (hinge === 'front') { const hy = 2.02, hz = 0.53;   // just off the shorts' top front edge (no coincident faces)
+    r.body.position.set(0, hy - hy * Math.cos(bend) + hz * Math.sin(bend), hz - hy * Math.sin(bend) - hz * Math.cos(bend));
+    // the legs are the body's children: keep each hip pivot where it stood (root frame (x, 2, 0)), so the legs stay put
+    const qi = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -bend);
+    for (const leg of [r.legR, r.legL]) leg.position.copy(V(leg.position.x, 2, 0).sub(r.body.position).applyQuaternion(qi)); }
   r.legR.rotation.set(-bend, 0, -0.04);
   r.legL.rotation.set(-bend - lift, 0, side);                        // the green slide lifted, forward and out to his left
   r.head.rotation.set(look, 0, 0);

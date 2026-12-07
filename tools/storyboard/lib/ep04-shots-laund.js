@@ -158,8 +158,9 @@ export function phoneTo(L4, i, pos, look = null, { roll = 0 } = {}) {
 }
 // the boys at the table (S11 and S13 share these): Brody 'cross-legged' on the table near its outlet end, turned to face the
 // washer side (the S11 lens); Milo's molded chair moved off the back corner to the table's dryer side, angled to Brody and
-// the lens, so the lit drums of the dryer wall stand behind them both. (lib/ep04-set.js SPOTS_L keeps the look test's spots.)
-export const TABLE_SPOTS = { brody: { x: 1.0, z: -19.2, yaw: -Math.PI / 2 + 0.5 }, miloChair: { pos: V(3.95, 0, -17.1), yaw: -1.78 },
+// the lens, so the lit drums of the dryer wall stand behind them both (the chair 0.9 further toward the front than at
+// first: in the S11 two-shot Brody's arm then stays clear of Milo's face). (lib/ep04-set.js SPOTS_L keeps the look test's spots.)
+export const TABLE_SPOTS = { brody: { x: 1.0, z: -19.2, yaw: -Math.PI / 2 + 0.5 }, miloChair: { pos: V(3.95, 0, -16.2), yaw: -1.78 },
   spareChair: { pos: V(-3.1, 0, -12.6), yaw: Math.PI / 2 } };
 // both chairs to their spots (the spare one, the basket still on it, moved up the washer side out of the S11 lens)
 export function placeMiloChair(L4) {

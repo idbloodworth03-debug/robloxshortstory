@@ -9,7 +9,10 @@
 //   B16 'It heard last night's driver. Real drivers walk in.': the door bangs open (bell), Brody is out on the lit strip,
 //       his back to us, walking to the edge, waving at the dark, hands empty (his phone stays on the table, plugged in);
 //       on 'walk' Milo's arm and sleeve shoot in from frame left for the door as it swings shut; at 4.18 s his front foot
-//       (his right, the blue slide, on the lens's side) crosses the edge, the green one trailing: hard cut to black.
+//       (his left, the GREEN slide, the one left on the line in S15) is half its length into the black, seen through the
+//       swinging door's glass: hard cut to black. Review fixes: in b16 he is out past the swinging leaf (it cut through
+//       him; rep.leafVsBrody counts his vertices either side of it), 0.4 further from the hinge; b16-end: the green foot
+//       leads, both legs splayed so it reads past the blue one.
 // FRAMES (params.tag):
 //   ''         S08.png         B09 t 0.42: the door swung open, the bell swinging, Milo stepping over the threshold, Brody behind.
 //   'end'      S08-end.png     B09 t 2.2 (just before the cut on 'Bro.'): both inside, Milo's shoulders down; the door still
@@ -50,7 +53,7 @@ export default async function ({ W, H, params, renderer }) {
     standAt(milo, v3(P(params, 'milo', [0.55, 0, -0.75])), Math.PI + 0.3); walkPose(milo, 1);
     milo.userData.rig.head.rotation.set(-0.12, 0.2, 0);   // eyes up: the white room
     // Brody a few steps behind, still out on the lit strip (clear of the open leaf), the basket on his left hip
-    standAt(brody, v3(P(params, 'brody', [0.75, 0, 4.6])), Math.PI + 0.12); walkPose(brody, -1, { arms: 0.4 });
+    standAt(brody, v3(P(params, 'brody', [1.7, 0, 5.3])), P(params, 'byaw', 3.0));   // review fix: turned so the basket on his left hip reads in the doorway, clear of the open leaf (rep.leafVsBrody) walkPose(brody, -1, { arms: 0.4 });
     basketOnHip(brody, makeLaundryBasket());
     brody.userData.rig.head.rotation.set(-0.1, -0.15, 0);
     groundFig(milo); groundFig(brody);
@@ -60,9 +63,9 @@ export default async function ({ W, H, params, renderer }) {
     // just inside (the door still open behind them); Milo's shoulders drop (arms hang, head level, a breath out); Brody beside him,
     // the basket on his hip, looking round the room
     milo.visible = brody.visible = true;
-    standAt(milo, v3(P(params, 'milo', [-2.0, 0, -1.7])), Math.PI + 0.5);
+    standAt(milo, v3(P(params, 'milo', [-3.0, 0, -2.1])), Math.PI + 0.5);
     const mr = milo.userData.rig; mr.armL.rotation.set(0.05, 0, 0.02); mr.armR.rotation.set(0.05, 0, -0.02); mr.body.position.y = -0.06; mr.head.rotation.set(0.12, 0, 0);
-    standAt(brody, v3(P(params, 'brody', [0.3, 0, -1.1])), Math.PI + 0.3);
+    standAt(brody, v3(P(params, 'brody', [0.6, 0, -1.0])), P(params, 'byaw', 2.6));   // review fix: his left hip (the basket) turned to the lens, Milo a step right of it
     basketOnHip(brody, makeLaundryBasket());
     brody.userData.rig.head.rotation.set(-0.18, 0.3, 0);
     groundFig(milo); groundFig(brody);
@@ -72,14 +75,18 @@ export default async function ({ W, H, params, renderer }) {
     // Brody out on the strip, back to us, waving at the dark with his right (wristband) hand; his front foot is the green
     // (left) one. Milo's arm shoots in from frame left for the door (only the arm and sleeve in frame).
     brody.visible = true;
-    const zFront = tag === 'b16-end' ? LAUND.sidewalk.edge + P(params, 'past', 0.22) : P(params, 'zFront', 3.75);
-    standAt(brody, V(P(params, 'bx', 1.0), 0, zFront - 0.78), P(params, 'byaw', -0.12));
-    walkPose(brody, -1, { arms: 0.3 });   // his right leg (the blue slide, on the camera's side) leading; the green one trails
+    // review fixes: he walks 0.4 further from the hinge side (bx 1.0 -> 1.4, clear of the swinging leaf); b16-end: the
+    // GREEN (left) slide leads, more than half its length past the edge (past 0.55), seen through the open glass
+    const endF = tag === 'b16-end', lead = endF ? 'legL' : 'legR';
+    const zFront = endF ? LAUND.sidewalk.edge + P(params, 'past', 0.55) : P(params, 'zFront', 5.0);   // b16: 3.75 -> 5.0, past the swinging leaf (it cut through him)
+    standAt(brody, V(P(params, 'bx', endF ? 1.4 : 1.4), 0, zFront - 0.78), P(params, 'byaw', -0.12));
+    walkPose(brody, endF ? 1 : -1, { arms: 0.3 });   // b16: his right leg leading; b16-end: the left (green slide) steps into the black
     const br = brody.userData.rig; br.armR.rotation.set(-0.25, 0, -2.8); br.head.rotation.set(-0.12, 0, 0);   // the wave: his right (wristband) arm up high
-    br.legL.rotation.z = 0.12; br.legR.rotation.z = -0.1;   // a wide step: both slides read
+    br.legL.rotation.z = endF ? P(params, 'splay', 0.3) : 0.12; br.legR.rotation.z = endF ? -P(params, 'splayR', 0.32) : -0.1;   // a wide step: both slides read (b16-end: the green one out from behind the blue)
     groundFig(brody);
     // put the leading foot's toe exactly at zFront (b16-end: just past the line, into the black)
-    const toe = new THREE.Box3().setFromObject(br.legR).max.z; brody.position.z += zFront - toe; brody.updateMatrixWorld(true);
+    const toe = new THREE.Box3().setFromObject(br[lead]).max.z; brody.position.z += zFront - toe; brody.updateMatrixWorld(true);
+    rep.lead = lead;
     milo.visible = true;
     const late = tag === 'b16-end';
     standAt(milo, v3(P(params, 'milo', late ? [2.3, 0, -2.1] : [2.6, 0, -2.7])), P(params, 'miloYaw', -0.35)); walkPose(milo, 0.8);
@@ -93,13 +100,21 @@ export default async function ({ W, H, params, renderer }) {
   pts.bell = L4.userData.bell.group.getWorldPosition(V()).add(V(0, -0.2, 0));
   if (milo.visible) { pts.miloFace = milo.userData.rig.head.localToWorld(V(0, 0, 0.62)); pts.miloHand = milo.userData.rig.armR.localToWorld(V(0, -1.9, 0)); }
   if (brody.visible) { pts.brodyFace = brody.userData.rig.head.localToWorld(V(0, 0, 0.62)); pts.brodyHead = brody.userData.rig.head.getWorldPosition(V());
-    const bl = new THREE.Box3().setFromObject(brody.userData.rig.legR); pts.brodyFrontToe = V((bl.min.x + bl.max.x) / 2, 0.05, bl.max.z); }
+    const bl = new THREE.Box3().setFromObject(brody.userData.rig[rep.lead || 'legR']); pts.brodyFrontToe = V((bl.min.x + bl.max.x) / 2, 0.05, bl.max.z);
+    pts.brodyFrontHeel = V((bl.min.x + bl.max.x) / 2, 0.05, bl.min.z); }
   lt.finish();
   if (params.report) {
     rep.px = pixels(camera, W, H, pts);
     rep.layout = layoutL(rep.px, keys);
     if (milo.visible) { rep.miloFeet = feetY(milo); rep.miloBox = screenBox(camera, [milo.userData.rig.body], W, H); rep.miloTorsoBox = screenBox(camera, [milo.userData.rig.torso, milo.userData.rig.head], W, H); }
-    if (brody.visible) { rep.brodyFeet = feetY(brody); rep.brodyBox = screenBox(camera, [brody], W, H); }
+    if (brody.visible) { const bk = brody.getObjectByName('LAUNDRY_BASKET') || brody.userData.rig.body.children.find((o) => o.name && /BASKET/i.test(o.name)); if (bk) rep.basketBox = screenBox(camera, [bk], W, H);
+      rep.brodyFeet = feetY(brody); rep.brodyBox = screenBox(camera, [brody], W, H);
+      // the leaf vs Brody in 3D: his mesh vertices in the leaf's frame, over the leaf's own extent (both signs = a clip)
+      const inv = new THREE.Matrix4().copy(leaf.matrixWorld).invert(), lb = new THREE.Box3(); leaf.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); lb.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().copy(inv).multiply(o.matrixWorld))); } });
+      const side = { front: 0, back: 0, minAbs: 99 }, v = new THREE.Vector3();
+      brody.traverse((o) => { if (!o.isMesh || !o.visible) return; const pa = o.geometry.attributes.position; for (let i = 0; i < pa.count; i += 3) { v.fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        if (v.x < lb.min.x || v.x > lb.max.x || v.y < lb.min.y || v.y > lb.max.y) continue; if (v.z > lb.max.z) side.front++; else if (v.z < lb.min.z) side.back++; else { side.inside = (side.inside || 0) + 1; let q = o; while (q && !['armL', 'armR', 'legL', 'legR', 'head', 'torso', 'body'].some((k) => brody.userData.rig[k] === q)) q = q.parent; const nm = q ? Object.keys(brody.userData.rig).find((k) => brody.userData.rig[k] === q) : '?'; (side.parts = side.parts || {})[nm] = 1; } side.minAbs = Math.min(side.minAbs, Math.abs(v.z - (lb.min.z + lb.max.z) / 2)); } });
+      rep.leafVsBrody = { ...side, minAbs: +side.minAbs.toFixed(3), leafEnd: r2(leaf.localToWorld(V(3.7, 0, 0))), leafHinge: r2(leaf.localToWorld(V(0, 0, 0))), brodyAt: r2(brody.position) }; }
     rep.camera = { pos: r2(camera.position), target: P(params, 'look', CAMERA.target), fov: camera.fov };
     console.error('REPORT ' + JSON.stringify(rep));
   }

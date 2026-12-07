@@ -2,9 +2,15 @@
 // 0:51.17): close on the white floor. A local three.js storyboard mockup (not AI output, not a final frame). Light:
 // 'laundromat' (the shadowless rig: nothing casts a shadow, lib/ep04-set.js laundromatLight).
 //   B09: Brody has set the basket down (beside him, behind his legs), bent over, waving his RIGHT hand (the orange
-//       wristband) palm-down over the white floor: no shadow under it. Then, his hand braced on his right thigh, he lifts
-//       his left foot (the green slide) sole to the lens and looks under it: no shadow under that either. Low lens from his
-//       right-front; his face is cropped at the top edge (the grin is in S08/S11).
+//       wristband) palm-down 0.17 over the white floor, over a grout line: no shadow under it. Then, his hand braced on
+//       his right thigh, he lifts his left foot (the green slide) 0.15 straight up, sole flat, and looks under it: no
+//       shadow under that either. Low lens (0.6) from his right-front; his head is out of frame (the grin is in S08/S11).
+//       Review fixes: the palm height and grout line (HAND_S09, the rigid arm re-aimed), the 0.15 foot lift, the lens
+//       lowered and panned so his head is out of frame, the torso 1.5 % narrower (its sides z-fought with his shorts'
+//       where the bent torso dips into them; brodyFloorHand's hinge 'front' was tried: the torso then floats off his
+//       hips and his palm can't get under 0.35). The look review asked instead for a high lens pitched 35-45 degrees
+//       down at 2.5-3 units: tried, the rigid forearm block fills the frame between the lens and the floor, so the
+//       story review's low lens is kept.
 //   B13: Milo's feet (white socks: the MILO lock has no shoes; toes out a little) on the white floor, no shadow under them,
 //       as he looks down; a low three-quarter lens, the grout line running under the near sock.
 // THE FEET MUST READ AS STANDING ON THE FLOOR with no shadow: geometry contact (each sole sunk 0.006 into the floor, never
@@ -23,8 +29,10 @@ import { P, v3, r2, laundBase, bakeL, makeBrodyL, makeMiloL, groundFig, plantLeg
 
 // the floor tiles: 8 per 10 units (repeat (15/10, 22/10) on a 15 x 22 plane centred at x 0, z -11): grout every 1.25
 const TILE = 1.25, GX = (k) => -7.5 + k * TILE, GZ = (k) => 0 - k * TILE;
-export const SPOTS_S09 = { brody: V(GX(9) + 0.05, 0, GZ(8) + 0.05), brodyYaw: 0.25, milo: V(GX(7) + 0.48, 0, GZ(5) + 0.34), miloYaw: 0.3 };
-export const CAMERA = { pos: [-0.9, 1.15, -5.3], target: [3.6, 0.45, -8.7], fov: 66, label: 'S09',
+export const SPOTS_S09 = { brody: V(GX(9) + 0.448, 0, GZ(8) + 0.05), brodyYaw: 0.25, milo: V(GX(7) + 0.48, 0, GZ(5) + 0.34), miloYaw: 0.3 };
+export const HAND_S09 = { over: 0.17, footLift: 0.15 };   // review fix: the palm 0.15-0.2 over the tile; the green slide 0.15 up
+// review fix (story): the lens lowered to 0.6, looking down to 0.1, so the palm's 0.17 gap over the tile reads
+export const CAMERA = { pos: [-0.4, 0.6, -5.3], target: [3.74, 0.1, -9.18], fov: 66, label: 'S09',
   b13: { pos: [-0.5, 1.5, -2.3], target: [1.8, -0.25, -6.0], fov: 60 } };
 export const TAGS = { '': { beat: 'B09', t: wordAt('B09', 'Bro') + 0.1 }, end: { beat: 'B09', t: 4.2 }, b13: { beat: 'B13', t: 0.8 } };
 
@@ -38,20 +46,33 @@ export default async function ({ W, H, params, renderer }) {
   if (T.beat === 'B09') {
     const brody = makeBrodyL(); scene.add(brody);
     const lifted = tag === 'end';
-    brodyFloorHand(brody, { pos: v3(P(params, 'spot', SPOTS_S09.brody.toArray())), yaw: P(params, 'yaw', SPOTS_S09.brodyYaw), bend: P(params, 'bend', lifted ? 1.2 : 1.25),
-      lift: 0, side: 0.0, look: lifted ? -0.05 : -0.2 });
+    brodyFloorHand(brody, { pos: v3(P(params, 'spot', SPOTS_S09.brody.toArray())), yaw: P(params, 'yaw', SPOTS_S09.brodyYaw), bend: P(params, 'bend', lifted ? 1.2 : 1.55),
+      lift: 0, side: 0.0, look: lifted ? -0.05 : -0.2, hinge: P(params, 'hinge', 'hip') });
     const r = brody.userData.rig;
     r.legR.rotation.z = 0; r.legL.rotation.z = 0;
-    // the lifted foot: the whole toy leg swung forward and up off the floor (no knee), the green sole turned to his face
-    if (lifted) r.legL.rotation.set(r.legL.rotation.x - P(params, 'lift', 1.1), 0, P(params, 'side', -0.15));
-    // his right hand palm-down a hand's height over the floor, out in front and to his right (the wave)
-    // start: the hand out under him; end: the hand braced on his right thigh while the left foot comes up (clear of it)
+    // review fix (the torso/shorts clip): bent at the hips, the torso's sides were coplanar with his shorts' outer sides
+    // where its lower front edge dips into them (a striped z-fight); 1.5 % narrower, the shorts' red reads cleanly there
+    r.torso.scale.x = 0.985;
+    // his right hand: start: palm-down HAND_S09.over above the floor, out in front and to his right (the wave); end:
+    // braced on his right thigh while the left foot comes up
     const hand = lifted ? brody.localToWorld(V(P(params, 'hx', -0.78), P(params, 'hy', 2.0), P(params, 'hz', 0.45)))
-      : brody.localToWorld(V(P(params, 'hx', -0.8), 0, P(params, 'hz', 1.9))).setY(P(params, 'hy', 0.62));
+      : brody.localToWorld(V(P(params, 'hx', -1.0), 0, P(params, 'hz', 1.6))).setY(P(params, 'hy', 0.62));
     aimLimbP4(r.armR, hand);
     if (lifted) r.head.rotation.set(-0.05, 0.0, -0.25);   // peering down and under the lifted slide
     brody.updateMatrixWorld(true);
-    rep.feet = lifted ? plantLegs(brody, [brody.userData.rig.legR]) : plantLegs(brody, [brody.userData.rig.legR, brody.userData.rig.legL]);
+    rep.feet = plantLegs(brody, [brody.userData.rig.legR, brody.userData.rig.legL]);
+    if (!lifted) {
+      // review fix: the palm HAND_S09.over above the tile (the rigid arm re-aimed until its lowest point sits there), then
+      // the whole of him slid along x so the hand's centre is over a grout line
+      const want = P(params, 'over', HAND_S09.over); let a = -4, b = 4;   // bisection on the aim point's height
+      for (let i = 0; i < 24; i++) { hand.y = (a + b) / 2; aimLimbP4(r.armR, hand); brody.updateMatrixWorld(true); if (new THREE.Box3().setFromObject(r.armR).min.y > want) b = hand.y; else a = hand.y; }
+      const hc = r.armR.localToWorld(V(0, -1.9, 0)), gx = GX(Math.round((hc.x + 7.5) / TILE));
+      rep.groutShift = +(gx - hc.x).toFixed(3); if (P(params, 'grout', 1)) { brody.position.x += gx - hc.x; brody.updateMatrixWorld(true); }
+    } else {
+      // review fix: the green slide lifted HAND_S09.footLift straight up, sole flat (no shadow under the gap)
+      const lo = new THREE.Box3().setFromObject(r.legL.userData.slide).min.y, w = r.legL.getWorldPosition(V()); w.y += P(params, 'footLift', HAND_S09.footLift) - lo;
+      r.legL.position.copy(r.legL.parent.worldToLocal(w)); brody.updateMatrixWorld(true);
+    }
     if (params.dbg) { rep.dbg = []; for (const leg of [r.legR, r.legL]) leg.traverse((o) => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); rep.dbg.push([leg === r.legR ? 'R' : 'L', o.name || o.geometry.type, o.visible, +b.min.y.toFixed(3), +b.max.y.toFixed(3)]); } }); }
     // the basket, set down on the floor beside him (it goes to the spare chair later)
     const basket = makeLaundryBasket(); basket.scale.setScalar(0.82); basket.position.copy(brody.localToWorld(V(2.3, 0, -0.5)).setY(0)); basket.rotation.y = brody.rotation.y + 0.3; scene.add(basket);
@@ -60,6 +81,7 @@ export default async function ({ W, H, params, renderer }) {
     pts.greenSlide = lfoot.getWorldPosition(V()); pts.blueSlide = rfoot.getWorldPosition(V());
     pts.handFloor = pts.hand.clone().setY(0);
     rep.handHeight = +(new THREE.Box3().setFromObject(r.armR).min.y).toFixed(3);
+    rep.handOverGrout = { x: +pts.hand.x.toFixed(3), nearestGX: +GX(Math.round((pts.hand.x + 7.5) / TILE)).toFixed(3) };
     rep.greenSlideLow = +(new THREE.Box3().setFromObject(lfoot).min.y).toFixed(3);
     focus = pts.hand.clone().lerp(pts.greenSlide, 0.5);
     keys = ['wristband', 'hand', 'face', 'greenSlide', 'blueSlide'];
