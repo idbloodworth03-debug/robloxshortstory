@@ -169,14 +169,16 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
     name, open, peephole: true|'eye'|<height>, mailSlot: true|<height>, color, w, h }]` (the first entry door is the main one).
   - `ruins` (outdoor, day or night): concrete husks with dark window holes, rubble, a rust wreck, barriers, a torn chain
     fence, dead trees, dead streetlights, a fire barrel, a far wall with towers, a hazy skyline and smoke plumes. Params
-    `car` `fence` `wall` `smoke` (false = leave out), `fire` (default: on at night; a 'fire' practical). Anchors `center
-    road across wreck barrier fence gap barrel rubble wall spot_l spot_r`.
+    `car` `fence` `wall` `smoke` `barrel` `rubble` (false = leave out), `fire` (default: on at night; a 'fire' practical),
+    `ring` (true | [x, z]: a lampRing safe zone, with `ringR` `ringOn` `ringGap`; its 'lamp' practical sits at the camera-side
+    lamp). Anchors `center road across wreck barrier fence gap barrel rubble wall spot_l spot_r` (+ `ring`).
   - `laundromat`: params lights (false = all off), door, breaker, machines, running, street, strip, lampK, colors. Anchors
     `center door door_sill door_out outside edge breaker breaker_box table chair1 chair2 dryers washers window aisle_l
     aisle_r spot_l spot_r`; dressing names washer1..6 dryers1..3 table chair1 chair2 breaker.
 - props (sets/props.js, also `props:` in a shot): door (+ peephole, mailSlot, slats), glassDoor, washer, dryer
   (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), barrier (`len`), chainFence (`len`, `h`,
-  `torn`), deadTree (`scale`, `seed`), rubble (`scale`, `seed`, `n`, `r`), fireBarrel (`on`), wreck (`color`), ...
+  `torn`), deadTree (`scale`, `seed`), rubble (`scale`, `seed`, `n`, `r`), fireBarrel (`on`), wreck (`color`), lampRing
+  (`r`, `n`, `on`, `gap`: a ring of lamp posts and cable, a safe zone), radio (`on`: a hand radio with an amber dial; `hold:`), ...
 - lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
   (`dusk.ash`: a low amber sun about 60 deg off the lens through haze fog, a grey-teal sky fill and a warm rim; params
   intensity, side (+1/-1), haze, fill, key [x,y,z])
@@ -184,6 +186,8 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   intensity, fill, glow [x,y,z], at [x,y,z], color)
 - shots (`preset:`): `xcu cu mcu medium two-shot ots wide insert low-pov overhead follow walk-with orbit freeze`
 - post grades (`grade:`): `neutral night dread goofy sad hype chill suspense sunset neon ash`
+- NEW SERIES sheets: `node engine/render/samples.ts series <project>` renders the cast line-up and the set views from
+  project.yaml's `cast` and `lineup:` block into projects/<p>/preview/ (see seriesSheets in engine/render/samples.ts)
 
 ## The Python side
 

@@ -555,6 +555,7 @@ function outdoor(S, P, kind) {
     Object.assign(anchors, { water: [-22, 0, -20], hill: [20, 1, -20] });
   } else if (kind === 'ruins') { // a broken city street after the collapse: husks, rubble, a wreck, barriers, a far wall
     // params: wall (the far city wall with its towers, default true), fence (default true), car (default true),
+    // ring (a lamp-ring safe zone: true | [x, z]; ringR, ringOn, ringGap), barrel / rubble (false = leave out),
     // fire (a burning barrel at `barrel`, default = night), smoke (far plumes, default true), seed, colors.{ground, accent}
     const gr = ground(200, matte(P.colors?.ground ?? '#6e665a', 0.95)); gr.position.y = -0.4; g.add(gr);
     const road = plane(160, 12, matte('#403e3a', 0.9)); road.rotation.x = -Math.PI / 2; road.position.set(0, -0.39, -9); g.add(road);
@@ -573,16 +574,23 @@ function outdoor(S, P, kind) {
       const b2 = husk(w, h * 0.7, 10, cols[Math.floor(rnd() * cols.length)], rnd); b2.position.set(x + w / 2, -0.4, 9); b2.rotation.y = Math.PI; g.add(b2);
       b2.userData.hide = { normal: [0, 0, -1], line: [0, 0, 4] }; walls.push(b2);
       x += w + (rnd() < 0.25 ? 3 + rnd() * 4 : 0.4); } // gaps where a building came down
-    for (const [rx, rz, sc, sd] of [[-16, -21.5, 1.6, 2], [9, -22, 1.3, 3], [-5, 3.2, 0.8, 4], [19, 2.8, 1.0, 5], [-27, -14, 1.2, 6], [27, -6, 1.1, 7]])
+    if (P.rubble !== false) for (const [rx, rz, sc, sd] of [[-16, -21.5, 1.6, 2], [9, -22, 1.3, 3], [-5, 3.2, 0.8, 4], [19, 2.8, 1.0, 5], [-27, -14, 1.2, 6], [27, -6, 1.1, 7]])
       place(g, 'rubble', { scale: sc, seed: sd }, [rx, rz], rnd() * 360, rz > -1 ? 0 : -0.4);
     if (P.car !== false) place(g, 'wreck', { color: P.colors?.accent ?? '#6a4632' }, [-9, -6], 78, -0.4, 'wreck');
     for (const [bx, bf] of [[7, 4], [11.4, -6], [15.8, 3]]) place(g, 'barrier', { len: 4 }, [bx, -9 + (bf % 2)], bf, -0.4, null);
     if (P.fence !== false) place(g, 'chainFence', { len: 30, h: 5, torn: 4 }, [2, -20.6], 0, 0, 'fence');
     for (const [tx, tz, sd] of [[-22, 2.6, 1], [23, 2.4, 2], [-12, -19.8, 3]]) place(g, 'deadTree', { scale: 0.9 + rnd() * 0.3, seed: sd }, [tx, tz], rnd() * 360);
     for (const [lx, lean] of [[-22, 0], [-13, 0.2], [24, 0]]) { const sl = place(g, 'streetlight', { on: false }, [lx, -2.4], 0, 0); sl.rotation.z = lean; }
+    if (P.ring) { // a safe zone: a lamp ring (ring: true | [x, z]; ringR, ringOn default true, ringGap: a post index left out)
+      const [rx, rz] = Array.isArray(P.ring) ? P.ring : [0, 0.5], ringOn = P.ringOn ?? true;
+      const ring = place(g, 'lampRing', { r: P.ringR ?? 5, on: ringOn, gap: P.ringGap ?? null }, [rx, rz], 0, 0, 'ring');
+      const rr = P.ringR ?? 5; // the warm key comes from the camera-side lamp (+z), low and in front, never from the centre (a hot spot)
+      if (ringOn) practicals.push({ name: 'ring', kind: 'lamp', pos: [rx, 3.4, rz + rr * 0.9], color: '#ffc27a', on: true, mats: glowList(ring) });
+      anchors.ring = [rx, 0, rz];
+    }
     const fire = P.fire ?? night;
-    const barrel = place(g, 'fireBarrel', { on: fire }, [5.5, 2.2], 0, 0, 'barrel');
-    if (fire) practicals.push({ name: 'fire', kind: 'fire', pos: [5.5, 3.4, 2.2], color: '#ff8a3a', on: true, mats: glowList(barrel) });
+    const barrel = P.barrel === false ? null : place(g, 'fireBarrel', { on: fire }, [5.5, 2.2], 0, 0, 'barrel');
+    if (fire && barrel) practicals.push({ name: 'fire', kind: 'fire', pos: [5.5, 3.4, 2.2], color: '#ff8a3a', on: true, mats: glowList(barrel) });
     if (P.wall !== false) { // the far wall: one long blank concrete wall with squat towers, lit at night
       const wm = matte('#77726a', 0.92);
       const wall = rbox(260, 24, 3, wm, 0.3); wall.position.set(0, 11.6, -78); g.add(wall);

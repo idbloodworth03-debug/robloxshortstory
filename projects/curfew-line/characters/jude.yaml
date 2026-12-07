@@ -1,0 +1,25 @@
+# Curfew Line: the survivor narrator (hero role). Schema: characters/README.md
+id: jude
+name: Jude
+lock: >-
+  A teenage boy as a blocky toy figure of average height. Warm brown skin. Short dark-brown molded hair with a side
+  part. Amber-lens goggles pushed up on his forehead. Face decal: calm oval eyes, flat brows, a small flat line mouth.
+  A faded olive field jacket with a chest pocket, a rust scarf that was his sister's, a dark khaki backpack, gray-brown
+  cargo pants, dark brown boots. Carries a chunky olive hand radio with one amber dial light.
+build: { height: 1.0, width: 1.0 }
+skin: '#a8724a'
+face:
+  eyes: { shape: oval, rx: 0.03, ry: 0.105, spacing: 0.085, y: 0.47, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.085, thickness: 0.028 }
+  mouth: { style: line, width: 0.065, y: 0.74 }
+hair: { style: side-part, color: '#2e2018', side: L }
+torso: { color: '#5c6044', material: fabric, print: { type: pocket, color: '#50543a' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#4c473e' }
+feet: { type: boots, color: '#3a2c22' }
+accessories:
+  - { type: goggles, color: '#3a3430', lens: '#d08a3a' }
+  - { type: scarf, color: '#9c4a2c', side: R }
+  - { type: backpack, color: '#5e5236', straps: '#3a3226' }
+decals: [default, blink, deadpan, scared, sad, shocked]
+voice: { kokoro: am_adam, speed: 1.09, pan: 0 }   # the creator's choice: the first series' narrator voice, one speed

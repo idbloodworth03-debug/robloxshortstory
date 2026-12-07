@@ -1,0 +1,36 @@
+# What carries across parts of Curfew Line. State before Part 1. Read by the writer, the counter overlay
+# (carry: supply) and QA's supply check (tally_carries, key: supply, type: counter).
+after_part: 0
+next_part: 1
+status: planned
+
+day: 41                                        # the readout's day; Mara left on day 38
+like_goal: { current: '1K', words: one thousand, smaller: ['500', '250'] }
+
+supply:                                        # bible 7: the radio's battery cells (top-centre counter)
+  text: 'BATTERY: [N]'
+  count: 4
+  history: []
+
+stops_left: 8                                  # bible 8: progress dots, the Overpass ring to the Wall
+stop_names: [the Overpass, the Market Ring, the Drain, the Relay Tower, the Rail Yard, the Glass Hall, the Gate Road, the Wall]
+
+rules:                                         # bible 6: the notebook's exact overlay text, and the part each pays off in
+  - { n: 1, text: 'BE INSIDE A RING BY DUSK.', pays_off: 1, status: untested }
+  - { n: 2, text: 'A RING WITH ONE DEAD LAMP IS NOT A RING.', pays_off: 2, status: untested }
+  - { n: 3, text: 'ONE MINUTE OF RADIO A NIGHT.', pays_off: [1, 6], status: untested }
+  - { n: 4, text: 'TWO CHIRPS: A SWEEPER IS ON THE STREET.', pays_off: 1, status: untested }
+  - { n: 5, text: 'NEVER ANSWER A BROADCAST THAT SAYS YOUR NAME.', pays_off: 3, status: untested }
+  - { n: 6, text: 'NEVER TRADE YOUR LIGHT.', pays_off: 2, status: untested }
+  - { n: 7, text: 'SWEEPERS NEVER GO BELOW THE STREET.', pays_off: 3, status: untested }
+  - { n: 8, text: "IF THE SIGNAL MOVES, IT ISN'T HER.", pays_off: 5, status: untested }
+
+gags:
+  socks: 41                                    # Rook's count of socks found (name tag stat), up most parts
+  good_news: 'Rook opens every useless report with "Good news."'
+
+open_threads:
+  - "Mara's radio signal, live again on day 41, three days after she left to fix a relay"
+  - 'Who sends the broadcasts from the Wall'
+  - 'Why the Sweepers never step inside a lit ring'
+  - 'Where the people they take are taken'

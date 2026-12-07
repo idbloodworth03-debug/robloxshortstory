@@ -1,0 +1,22 @@
+# Curfew Line: Mara, Jude's older sister (other role). Heard only over the radio until Part 7. Schema: characters/README.md
+id: mara
+name: Mara
+lock: >-
+  A young woman as a blocky toy figure, a little taller than Jude. Warm brown skin. Dark-brown molded hair in a bun. Face
+  decal: steady oval eyes, straight brows, a small closed smile. A charcoal-blue work jacket with a pocket, dark gray
+  pants, dark boots, and a mustard-yellow wristband on her right wrist (the plant for Part 7). Her rust scarf is on Jude.
+build: { height: 1.05, width: 1.0 }
+skin: '#9c6a46'
+face:
+  eyes: { shape: oval, rx: 0.03, ry: 0.1, spacing: 0.085, y: 0.47, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.08, thickness: 0.026 }
+  mouth: { style: smile, width: 0.06, y: 0.74 }
+hair: { style: bun, color: '#2a1c14' }
+torso: { color: '#4f5f70', material: fabric, print: { type: pocket, color: '#45535f' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#34363a' }
+feet: { type: boots, color: '#2a2420' }
+accessories:
+  - { type: wristband, color: '#c89a3a', side: R }
+decals: [default, blink, deadpan, scared, sad]
+voice: { kokoro: af_bella, speed: 0.82, fx: device, pan: 0 }   # one speed, fitted once to the others' pace; always over the radio (the device filter) until she is found

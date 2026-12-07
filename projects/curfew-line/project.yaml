@@ -1,0 +1,43 @@
+# Curfew Line: a dystopian-survival series. Each part is projects/curfew-line/<video-id>/video.yaml
+# (npm run new -- curfew-line p01). The series bible is bible.md; what carries between parts is carry.yaml.
+name: Curfew Line
+format: dystopian-survival
+
+cast:                                          # project-local characters (projects/curfew-line/characters/)
+  jude:    { character: jude,    role: hero }      # the narrator (voice-over): Kokoro am_adam at a fixed 1.09
+  rook:    { character: rook,    role: companion } # one locked smirk decal: Kokoro am_michael at a fixed 1.0
+  sweeper: { character: sweeper, role: hunter }    # the patrol: no face, one cold brow lamp: am_onyx 0.95 + device
+  mara:    { character: mara,    role: other }     # Jude's sister, over the radio until Part 7: af_bella 1.0 + device
+
+overrides:                                     # series rules from bible.md, over the dystopian-survival format
+  overlays:
+    text:
+      label: 'CURFEW LINE – PART [N]'
+      readout: 'DAY [N] · [TIME]'
+      counter: 'BATTERY: [N]'                  # bible 7: the radio's cells; carry.yaml supply.count
+      nameTag: 'ROOK – SOCKS FOUND: [N]'       # bible 5: his running count
+
+lineup:                                        # the NEW SERIES sheets: node engine/render/samples.ts series curfew-line
+  set: { kit: ruins, night: false, params: { fire: false, barrel: false, rubble: false } }
+  light: { rig: dusk.ash, params: { side: 1, key: [18, 22, 30] } }   # a higher sun so the camera-side ruins don't shade the row
+  grade: ash
+  camera: { pos: [0, 4.6, 17], look: [0, 4.0, 0], lens: 40 }
+  views:
+    - name: set-day                            # the route at dusk: left to right toward the Wall; an unlit ring on the road
+      set: { kit: ruins, night: false, params: { fire: false, ring: [2, -7] } }
+      light: { rig: dusk.ash, params: { side: 1 } }
+      grade: ash
+      camera: { pos: [0.6, 3.4, 16], look: [1.4, 6.0, -12], lens: 62 }
+      cast:
+        jude:    { at: [-0.8, 1.2], facing: 60 }
+        rook:    { at: [-2.8, 0.5], facing: 60 }
+        sweeper: { at: [8, -15], facing: -40 }
+    - name: set-night                          # after the siren: a lit ring is a warm island; a Sweeper's lamp outside it
+      set: { kit: ruins, night: true, params: { ring: [0, -3], fire: false } }
+      light: { rig: night.practical, params: { intensity: 1.0 } }
+      grade: night
+      camera: { pos: [1.5, 3.4, 13], look: [0.5, 3.8, -4], lens: 58 }
+      cast:
+        jude:    { at: [-1.2, -2.4], facing: 20 }
+        rook:    { at: [1.6, -3.4], facing: -20 }
+        sweeper: { at: [6.5, -15], facing: -40 }

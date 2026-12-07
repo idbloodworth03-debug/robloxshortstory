@@ -1,11 +1,12 @@
 // Sample sheets of the 3D engine (local three.js renders, no AI): node engine/render/samples.ts [sheet ...]
+//   or: node engine/render/samples.ts series <project>   (the NEW SERIES step: cast line-up + set views, see seriesSheets)
 //   sheets: lineup sets-day sets-night lights presets decals motion ep-kit-additions   (default: all)
 // Writes engine/samples/3d/<sheet>.jpg (labelled contact sheets, JPEG) and prints the measured render times.
 // Every job here is built by hand with the same shape as engine/render/jobs.ts makes from a video.yaml.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readYaml, ensureDir } from '../lib/util.ts';
-import { loadCore } from '../lib/project.ts';
+import { loadCore, findCharacter } from '../lib/project.ts';
 import { Worker } from './session.ts';
 import { pickCfg } from './jobs.ts';
 
@@ -180,12 +181,46 @@ async function setSheet(w: Worker, cfg: any, night: boolean) {
   await sheet(w, night ? 'sets-night' : 'sets-day', `Set kits, ${night ? 'night' : 'day'} (wide, milo for scale) - local three.js renders`, cells, 7, 216, 384);
 }
 
+// NEW SERIES: the cast line-up and the set views of one project, from project.yaml's cast and its `lineup:` block:
+//   lineup: { set: { kit, night, params }, light: { rig, params }, grade, camera?: { pos, look, lens },
+//             views: [{ name, set, light, grade, camera: { pos, look, lens }, cast?: { <key>: { at, facing, decal } } }] }
+// Writes projects/<p>/preview/lineup.jpg (1600x1000, the cast left to right in project.yaml order, facing the lens)
+// and one 1080x1920 full-quality still per view (projects/<p>/preview/<name>.jpg). Local three.js renders, no AI.
+async function seriesSheets(w: Worker, cfg: any, project: string) {
+  const pdir = path.join(ROOT, 'projects', project);
+  const py = readYaml(path.join(pdir, 'project.yaml'));
+  const L = py.lineup ?? {}, keys = Object.keys(py.cast ?? {});
+  if (!keys.length) throw new Error(`projects/${project}/project.yaml has no cast`);
+  const spec = (k: string) => Object.fromEntries(Object.entries(findCharacter(project, py.cast[k].character)).filter(([x]) => !VISUAL_DROP.has(x)));
+  const out = ensureDir(path.join(pdir, 'preview'));
+  const mk = (o: any) => ({ ...job(cfg, { ...o, cast: {} }), cast: Object.fromEntries(Object.entries(o.cast ?? {}).map(([k, v]: any) =>
+    [k, { spec: spec(k), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal } }])) });
+  const camOf = (c: any, on: string) => ({ preset: 'wide', on, params: { pos: c.pos, look: c.look, lens: c.lens } });
+  const gap = 4.3, cast: any = {};
+  keys.forEach((k, i) => { cast[k] = { at: [(i - (keys.length - 1) / 2) * gap, L.z ?? 0.5] }; });
+  const cam = L.camera ?? { pos: [0, 5.2, 7 + keys.length * 4], look: [0, 4.2, 0], lens: 44 };
+  const j = mk({ id: 'lineup', w: 1600, h: 1000, quality: 'full', set: L.set ?? { kit: 'park', night: false }, light: L.light ?? { rig: 'day.exterior' },
+    camera: camOf(cam, keys[0]), cast, post: { dof: false, grade: L.grade ?? 'neutral' } });
+  const [img] = await shoot(w, j);
+  const names = keys.map((k) => py.cast[k].character).join(', ');
+  const jpg = await w.sheet({ cells: [{ src: img, label: [`projects/${project}/characters`, `${names} (left to right)`] }], cols: 1, cellW: 1600, cellH: 1000, labelH: 56,
+    title: `${py.name ?? project}: cast line-up (${(L.light ?? {}).rig ?? 'day.exterior'}, ${(L.set ?? {}).kit ?? 'park'}) - local three.js render`, quality: 0.88 });
+  fs.writeFileSync(path.join(out, 'lineup.jpg'), jpg); console.log(`wrote projects/${project}/preview/lineup.jpg`);
+  for (const v of L.views ?? []) {
+    const vc = v.cast ?? {}, on = Object.keys(vc)[0] ?? keys[0];
+    const vj = mk({ id: v.name, w: 1080, h: 1920, quality: 'full', set: v.set, light: v.light, camera: camOf(v.camera, on), cast: vc, post: { grade: v.grade ?? L.grade ?? 'neutral' } });
+    const [vi] = await shoot(w, vj);
+    fs.writeFileSync(path.join(out, `${v.name}.jpg`), Buffer.from(vi, 'base64')); console.log(`wrote projects/${project}/preview/${v.name}.jpg`);
+  }
+}
+
 const want = process.argv.slice(2);
 const cfg = await loadCore();
 const w = await Worker.open(cfg);
 console.log(`WebGL: ${w.renderer} (${w.gpu ? 'GPU' : 'SwiftShader'})`);
 try {
-  for (const name of want.length ? want : Object.keys(SHEETS)) {
+  if (want[0] === 'series') { if (!want[1]) throw new Error('usage: node engine/render/samples.ts series <project>'); await seriesSheets(w, cfg, want[1]); want.length = 0; want.push('--done'); }
+  for (const name of want[0] === '--done' ? [] : want.length ? want : Object.keys(SHEETS)) {
     if (!SHEETS[name]) { console.error(`unknown sheet ${name}`); continue; }
     const t0 = Date.now(); stats = { stills: 0, seconds: 0 };
     await SHEETS[name](w, cfg);

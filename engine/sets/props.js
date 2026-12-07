@@ -552,6 +552,36 @@ export const PROPS = {
     for (const [x, z] of [[-2.1, -3], [2.1, -3], [-2.1, 3], [2.1, 3]]) { const w = rcyl(0.8, 0.6, plastic('#1c1a18', { roughness: 0.9 }), 0.15, 24); w.rotation.z = Math.PI / 2; w.scale.set(1, 1, 0.8); put(g, w, x, 0.55, z); }
     return g;
   },
+  lampRing({ r = 5, n = 10, on = true, color = '#ffc27a', post = '#3a3f46', gap = null } = {}) {
+    // a safe zone: a ring of short lamp posts joined by a sagging cable. Posts reach 0.4 below the origin so they
+    // stand on uneven ground; caps glow when on (userData.glow), pale otherwise. gap: a post index left out (an exit).
+    const g = G(), pm = plastic(post, { roughness: 0.45 }), cm = matte('#1e2024', 0.7);
+    const capM = on ? glow(color, 3.2) : plastic('#7e786c', { roughness: 0.35 }); // off: a dull frosted grey
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r;
+      pts.push([x, z]);
+      if (i === gap) continue;
+      put(g, rcyl(0.16, 2.6, pm, 0.05, 12), x, 0.9, z);
+      put(g, rcyl(0.3, 0.32, capM, 0.08, 16), x, 2.36, z);
+      put(g, rcyl(0.36, 0.08, pm, 0.03, 16), x, 2.56, z);
+    }
+    for (let i = 0; i < n; i++) { // the cable from post i to post i+1 (none across the gap)
+      const j = (i + 1) % n; if (i === gap || j === gap) continue;
+      const [x0, z0] = pts[i], [x1, z1] = pts[j];
+      const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(x0, 1.7, z0), new THREE.Vector3((x0 + x1) / 2, 1.2, (z0 + z1) / 2), new THREE.Vector3(x1, 1.7, z1));
+      g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve, 10, 0.045, 6), cm)));
+    }
+    g.userData.glow = on ? [capM] : []; g.userData.light = [0, 4.5, 0]; return g;
+  },
+  radio({ on = true, color = '#4a4f3a' } = {}) { // a chunky handheld radio: a body, a grille, one dial light, an antenna
+    const g = G(), body = plastic(color, { roughness: 0.55 }), dark = matte('#1a1b1d', 0.8);
+    put(g, rbox(0.42, 0.66, 0.2, body, 0.07), 0, 0, 0);
+    put(g, rbox(0.32, 0.26, 0.04, dark, 0.03), 0, -0.1, 0.1);
+    const dial = put(g, rcyl(0.05, 0.04, on ? glow('#ffb24a', 2.4) : plastic('#5a4a30'), 0.01, 12), 0.1, 0.18, 0.1); dial.rotation.x = Math.PI / 2;
+    put(g, cyl(0.03, 0.025, 0.55, dark, 8), -0.12, 0.6, 0);
+    g.userData.glow = on ? [dial.material] : []; g.userData.hand = [0, -0.22, 0]; return g;
+  },
 };
 
 /** Build a prop by kind (unknown kinds throw with the list). */
