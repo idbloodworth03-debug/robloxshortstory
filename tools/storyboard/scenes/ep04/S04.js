@@ -21,12 +21,24 @@
 // LIGHT: 'beam-raised' (raise 1) with the bulb at SHADOW_P4.closeCheat as in S02-b03 (Milo off screen), lib/ep04-set.js:
 // the warm beam, the Brody-only cold fill, its blazer rim, the touch on its third fingertip; plus a soft cool lift on
 // its blazer (lib/ep04-shots-apt.js navyLift, k 0.5) so it reads navy, not charcoal.
+// ANIMATION (step 4, edit/timeline.json S04, 77 frames; lib/ep04-anim-g1.js S04_KEYS / s04Pose): a cut on action out of
+// S02b: the end of his turn in the 0.5 s lead (the waist comes round onto it by f14, each foot stepping, never sliding;
+// the hands already on their way down from his mouth, by his sides, at his sides by f12), the look up already half way
+// on f0 and landing on 'Bro.' (f15, a small dip before and overshoot after), the puff on 'That's', the jab on 'room'
+// (wind-up f43-f48, arriving on f53 = S04.png, a small rebound, settled by f59), the duck in the tail (f62-f76, S04-end
+// but for the planted near foot: the figure rides 0.37 higher so that foot never sinks into the floor). The keys are
+// built here from the stills' own pose code (base, hands over mouth, S04.png, S04-end); the monster is never touched
+// (makeFrozenGuest once); the Brody-only fill follows his head (liveBeam.aim) every frame. Gap to it >= 64 px at 1080
+// (21 px phone) on every frame (qa_probes silgap, every motion-blur sub-frame).
 // CHECKS (params.report): Part 3's silhouette gap and 3D contact (lib/ep04-shots-apt.js silGapP4 / contact3dP4, and the
 // Part 3 probes copied to series/dont-open-the-door/ep04/src/qa_probes: silgap.mjs, contact3d.mjs), its feet on the
 // threshold, the beam on it, the shadow edge, the walls (searched in node: no part of Brody in a wall).
 import * as THREE from 'three';
-import { makeBrodyP3, standAt, brodyHeadPoints, guestFingertip, guestPointsP3 } from '../../lib/ep03-set.js';
+import { makeBrodyP3, standAt, brodyHeadPoints, guestFingertip, guestPointsP3, brodyHandsOverMouth } from '../../lib/ep03-set.js';
 import { shotBake } from '../../lib/ep02v2-s0813.js';
+import { animBake } from '../../lib/ep03-anim-g4.js';
+import { brodyTuckR, TUCK_R } from '../ep03/S19.js';
+import { segOfG1, subsG1, liveBeam, rigSnap, rigApply, s04Pose, S04_KEYS } from '../../lib/ep04-anim-g1.js';
 import {
   setupStateP4, makeApartmentP4, makeFrozenGuest, lightStateP4, shadowEdgeP4, wallShadowTop, beamCoverage, coneCovers,
   mkCam, DOORS, BEATS_P4, WORDS_P4, aimLimbP4, V, SHADOW_P4,
@@ -53,7 +65,8 @@ function bend(fig, a) {
 }
 
 export default async function ({ W, H, params, renderer }) {
-  const tag = params.tag || ''; const T = TAGS[tag]; if (!T) throw new Error('S04: unknown tag ' + tag);
+  const seg = segOfG1(params, 'S04');
+  const tag = seg.anim ? '' : (params.tag || ''); const T = TAGS[tag]; if (!T) throw new Error('S04: unknown tag ' + tag);
   const rep = { tag, beat: T.beat, t: +T.t.toFixed(3) };
   const scene = new THREE.Scene();
   const s = setupStateP4('S04', { beat: T.beat, t: P(params, 't', T.t) });
@@ -68,13 +81,9 @@ export default async function ({ W, H, params, renderer }) {
   const duck = tag === 'end';
   const pos = v3(P(params, 'bpos', duck ? DUCK_S04 : BRODY_S04)), yaw = P(params, 'byaw', BRODY_S04_YAW);
   standAt(brody, pos, yaw);
-  if (!duck) {
-    // the look up at it, the head way back; the jab down and forward at his doorway, between its feet
-    rep.look = lookAtP4(brody, v3(P(params, 'lookAt', [3.2, 7.2, 7.4])), { maxPitch: P(params, 'pitch', 0.6) });   // up at its shoulder and the arm rising from it
-    { const sh = br.armR.getWorldPosition(V(0, 0, 0)); aimLimbP4(br.armR, sh.clone().add(v3(P(params, 'jabDir', JAB_S04)).normalize().multiplyScalar(2)), P(params, 'jabTwist', 0)); }
-    br.armL.rotation.set(0.05, 0, 0.1);
-  } else {
-    // ducking out to his left: the torso leaning out sideways about the hips, arms in, eyes still up on it
+  const base = seg.anim ? rigSnap(brody) : null;   // the clip's keys start from the bare stance
+  // ducking out to his left: the torso leaning out sideways about the hips, arms in, eyes still up on it
+  const duckPose = () => {
     bend(brody, P(params, 'bend', 0));
     { const lr = P(params, 'lean', -0.45); if (lr) { const b = br.body; b.rotation.z = lr; b.position.x += 2 * Math.sin(lr); b.position.y += 2 - 2 * Math.cos(lr); } }
     br.legL.rotation.z = P(params, 'splay', 0.3) - P(params, 'lean', -0.45); br.legR.rotation.z = -0.06 - P(params, 'lean', -0.45);
@@ -82,6 +91,30 @@ export default async function ({ W, H, params, renderer }) {
     br.armR.rotation.set(-0.3, 0, -0.12); br.armL.rotation.set(-0.3, 0, 0.12);
     brody.updateMatrixWorld(true);
     const fb = new THREE.Box3().setFromObject(br.legR); brody.position.y -= fb.min.y; brody.updateMatrixWorld(true);
+  };
+  if (!duck) {
+    // the look up at it, the head way back; the jab down and forward at his doorway, between its feet
+    rep.look = lookAtP4(brody, v3(P(params, 'lookAt', [3.2, 7.2, 7.4])), { maxPitch: P(params, 'pitch', 0.6) });   // up at its shoulder and the arm rising from it
+    { const sh = br.armR.getWorldPosition(V(0, 0, 0)); aimLimbP4(br.armR, sh.clone().add(v3(P(params, 'jabDir', JAB_S04)).normalize().multiplyScalar(2)), P(params, 'jabTwist', 0)); }
+    br.armL.rotation.set(0.05, 0, 0.1);
+  } else duckPose();
+  // the clip's keys (lib/ep04-anim-g1.js s04Pose): every one from the stills' own pose code on this same figure
+  let keys = null;
+  if (seg.anim) {
+    const jab = rigSnap(brody);
+    rigApply(brody, base); brodyHandsOverMouth(brody, 1); brodyTuckR(brody, TUCK_R); const mouth = rigSnap(brody);   // S02's hands over his mouth
+    mouth.head.p.copy(base.head.p);   // the head stays over his shoulders (pushed forward it would be inside 20 px of its arm here)
+    rigApply(brody, base); standAt(brody, v3(P(params, 'bpos', DUCK_S04)), yaw); duckPose(); const end = rigSnap(brody);
+    rigApply(brody, base);
+    const restLow = new THREE.Box3().setFromObject(br.legL).min.y;
+    const sh = br.armR.getWorldPosition(V(0, 0, 0)), jd = v3(JAB_S04).normalize(), wd = v3(S04_KEYS.windDir).normalize();
+    const armQ = (d) => { aimLimbP4(br.armR, sh.clone().addScaledVector(d, 2), 0); return br.armR.quaternion.clone(); };
+    const wind = armQ(wd), over = armQ(jd.clone().applyAxisAngle(wd.clone().cross(jd).normalize(), -S04_KEYS.over));   // the rebound (toward the wind-up, away from its legs)
+    const hangR = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, 0, -0.1));
+    const side = (d) => new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), v3(d).normalize());   // out by his side (body frame)
+    const sideR = side(S04_KEYS.sideR), sideL = side(S04_KEYS.sideL);
+    keys = { base, mouth, jab, end, hangR, sideR, sideL, wind, over, lean: P(params, 'lean', -0.45), splayL: P(params, 'splay', 0.3), splayR: -0.06, restLow };
+    rigApply(brody, jab);
   }
   const camera = mkCam(W, H, v3(P(params, 'cam', CAMERA.pos)), v3(P(params, 'look', CAMERA.target)), P(params, 'fov', CAMERA.fov));
   // the raised beam; the bulb at SHADOW_P4.closeCheat as in S02-b03 just before (the same cheat: the edge stays low)
@@ -103,6 +136,12 @@ export default async function ({ W, H, params, renderer }) {
     rep.camera = { pos: r2(camera.position), target: P(params, 'look', CAMERA.target), fov: camera.fov };
     console.error('REPORT ' + JSON.stringify(rep));
   }
-  return shotBake(renderer, scene, camera, W, H, { focus: bh.centre.clone().lerp(tip1, 0.5), aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
-    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } });
+  const bake = { focus: bh.centre.clone().lerp(tip1, 0.5), aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } };
+  if (!seg.anim) return shotBake(renderer, scene, camera, W, H, bake);
+  // the clip: Brody re-posed from the keys every (sub-)frame; the Brody-only fill re-aimed at his head; nothing else moves
+  const beam = liveBeam(scene, L, guest, brody);
+  const setState = (t) => { s04Pose(brody, keys, t * 30); beam.aim(); };
+  return animBake(renderer, scene, camera, W, H, { ...bake, focus: () => brodyHeadPoints(brody).centre.lerp(tip1, 0.5), setState,
+    subs: subsG1([[1, 16, 3], [43, 59, 3], [62, 76, 3]], 1) });
 }

@@ -19,14 +19,27 @@
 // freeze staging: between the lowest fingertip and Brody's beanie top, plus a shift down so the B03 drop stays in frame).
 // LIGHT: 'beam-held' (B02) / 'beam-raised' to SHADOW_P4.closeCheat (B03), lib/ep04-set.js: the warm old bulb from Milo
 // off frame left, the Brody-only cold fill (his shadow reads inside its arm's shadow), the touch on its third fingertip.
+// ANIMATION (step 4; edit/timeline.json; lib/ep04-anim-g1.js; local three.js renders, not AI). The lens is locked off (the
+// shadow's edge is the move). The monster is built once (makeFrozenGuest) and never touched again.
+//   S02a  f52-f136 (85 f, B02): THE CREEP, Brody's own move (brodyB13): from the cut he straightens out of the flinch and
+//         leans back into the turn (dip -0.15 -> -0.09, lean -0.16 -> -0.02, smoothstep, turnK 0.35 -> 0.7 on the same
+//         PCHIP as S01a, continuous through the cut) to 'nearest' on local f57 ('it moves.'): the top edge of his head
+//         shadow climbs the pale wall from 169 px under its lowest lit fingertip to 61 px, never onto it; then he holds
+//         still to the cut (S02-end = the last frame's look). The cold fill follows his head (liveBeam.aim). Sub-frames 1.
+//   S02b  f217-f283 (67 f, B03 from the cut on 'His'): Milo's raise goes on off screen: the bulb rises on the state's
+//         raise (B03 [0.3, 'hand']) to SHADOW_P4.closeCheat on 'hand' (local f42) (liveBeam.from: the key, the fill and
+//         the fingertip touch move with it), so the edge slides DOWN the wall below its fingers, a hand's width under
+//         them by 'hand', held (S02-b03 = local f65). Brody's turn eases on (B03 0.7 -> 0.8). Sub-frames 1.
 import * as THREE from 'three';
 import { brodyHeadPoints, guestFingertip } from '../../lib/ep03-set.js';
 import { shotBake } from '../../lib/ep02v2-s0813.js';
 import {
   setupStateP4, makeApartmentP4, makeFrozenGuest, makeBrodyAtFreeze, lightStateP4, shadowEdgeP4, wallShadowTop, SHADOW_P4,
-  S19_CAMERA, mkCam, BEATS_P4, WORDS_P4, excludeFromShadow, forearmMeshes,
+  S19_CAMERA, mkCam, BEATS_P4, WORDS_P4, excludeFromShadow, forearmMeshes, setBrodyTurnP4,
 } from '../../lib/ep04-set.js';
 import { P, v3, r2, r3, pxP4, layoutP4, silGapP4, navyLift, guestColourPts } from '../../lib/ep04-shots-apt.js';
+import { segOfG1, brodyB13, liveBeam, bulbS02b, raiseB03 } from '../../lib/ep04-anim-g1.js';
+import { animBake } from '../../lib/ep03-anim-g4.js';
 
 export const CAMERA = { pos: S19_CAMERA.pos.slice(), target: [5.64, 5.29, 8.62], fov: 28, label: 'S02 (the close, S19 position)' };
 const dur = (i) => BEATS_P4[i].t1 - BEATS_P4[i].t0;
@@ -34,10 +47,12 @@ const FILL_K = 1.41;   // the Brody-only cold fill +0.5 stop (story review): his
 export const TAGS = { '': { beat: 'B02', t: 0 }, end: { beat: 'B02', t: dur(1) - 0.001 }, b03: { beat: 'B03', t: dur(2) - 0.05 } };
 
 export default async function ({ W, H, params, renderer }) {
-  const tag = params.tag || ''; const T = TAGS[tag]; if (!T) throw new Error('S02: unknown tag ' + tag);
-  const rep = { tag, beat: T.beat, t: +T.t.toFixed(3) };
+  const seg = segOfG1(params, 'S02');   // the clips (render_timeline.py); still mode keeps the tag stills exactly
+  const tag = seg.anim ? (seg.seg === 'b' ? 'b03' : '') : (params.tag || ''); const T = TAGS[tag]; if (!T) throw new Error('S02: unknown tag ' + tag);
+  const rep = { tag, beat: T.beat, t: +T.t.toFixed(3), segment: seg.anim ? seg.id : null };
   const scene = new THREE.Scene();
-  const s = setupStateP4('S02', { beat: T.beat, t: P(params, 't', T.t) });
+  const s = setupStateP4('S02', { beat: T.beat, t: seg.anim ? seg.bt(0) : P(params, 't', T.t) });
+  if (seg.anim) { const b = brodyB13(seg.ep(0)); Object.assign(s, { turnK: b.turnK, dipP4: b.dip, leanP4: b.lean }); if (seg.seg === 'b') s.raiseK = raiseB03(seg.bt(0)); }
   const apt = makeApartmentP4(s); scene.add(apt);
   const guest = makeFrozenGuest(scene);
   const brody = makeBrodyAtFreeze(scene, { turnK: P(params, 'turnK', s.turnK), dip: P(params, 'dip', s.dipP4), lean: P(params, 'lean', s.leanP4) });
@@ -64,7 +79,15 @@ export default async function ({ W, H, params, renderer }) {
     rep.camera = { pos: r2(camera.position), target: P(params, 'look', CAMERA.target), fov: camera.fov };
     console.error('REPORT ' + JSON.stringify(rep));
   }
-  return shotBake(renderer, scene, camera, W, H, { focus: tipLow.clone().lerp(bh.top, 0.35), aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
-    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } });
+  const bake = { focus: tipLow.clone().lerp(bh.top, 0.35), aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } };
+  if (!seg.anim) return shotBake(renderer, scene, camera, W, H, bake);
+  // ---------------------------------------------------------------------------------------- the clips
+  const beam = liveBeam(scene, L, guest, brody);
+  const setState = (t) => {
+    const b = brodyB13(seg.ep(t)); setBrodyTurnP4(brody, b.turnK, { dip: b.dip, lean: b.lean }); beam.aim();
+    if (raised) beam.from(bulbS02b(seg.bt(t)));
+  };
+  return animBake(renderer, scene, camera, W, H, { ...bake, focus: () => tipLow.clone().lerp(brodyHeadPoints(brody).top, 0.35), setState, subs: () => 1 });
 }
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
