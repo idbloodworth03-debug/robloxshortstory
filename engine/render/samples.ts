@@ -1,5 +1,5 @@
 // Sample sheets of the 3D engine (local three.js renders, no AI): node engine/render/samples.ts [sheet ...]
-//   sheets: lineup sets-day sets-night lights presets decals motion   (default: all)
+//   sheets: lineup sets-day sets-night lights presets decals motion ep-kit-additions   (default: all)
 // Writes engine/samples/3d/<sheet>.jpg (labelled contact sheets, JPEG) and prints the measured render times.
 // Every job here is built by hand with the same shape as engine/render/jobs.ts makes from a video.yaml.
 import fs from 'node:fs';
@@ -13,13 +13,13 @@ const OUT = ensureDir(path.join(ROOT, 'engine', 'samples', '3d'));
 const VISUAL_DROP = new Set(['voice', '_file', 'lock', 'name', 'notes']);
 const char = (id: string) => Object.fromEntries(Object.entries(readYaml(path.join(ROOT, 'characters', `${id}.yaml`))).filter(([k]) => !VISUAL_DROP.has(k)));
 
-type J = { id: string; set: any; light: any; camera: any; cast?: Record<string, { c: string; at?: number[]; spot?: string; facing?: any; decal?: string; emotion?: string }>;
+type J = { id: string; set: any; light: any; camera: any; cast?: Record<string, { c: string; at?: number[]; spot?: string; facing?: any; decal?: string; emotion?: string; overrides?: any; still?: boolean }>;
   actions?: any[]; props?: any[]; post?: any; w?: number; h?: number; t0?: number; frames?: number; fps?: number; quality?: 'draft' | 'full' };
 
 function job(cfg: any, o: J): any {
   const w = o.w ?? 540, h = o.h ?? 960;
   const cast: any = {};
-  for (const [k, v] of Object.entries(o.cast ?? {})) cast[k] = { spec: char(v.c), entry: { at: v.at ?? [0, 0], spot: v.spot, facing: v.facing ?? 'camera', decal: v.decal, emotion: v.emotion } };
+  for (const [k, v] of Object.entries(o.cast ?? {})) cast[k] = { spec: char(v.c), entry: { at: v.at ?? [0, 0], spot: v.spot, facing: v.facing ?? 'camera', decal: v.decal, emotion: v.emotion, overrides: v.overrides, still: v.still } };
   return { id: o.id, quality: o.quality ?? 'draft', fps: o.fps ?? 30, frames: o.frames ?? 1, t0: o.t0 ?? 0, f0: 0, dur: (o.frames ?? 1) / (o.fps ?? 30), w, h,
     exportSize: [w, h], scale: 1, image: 'jpeg', jpegQuality: 0.92, cfg: pickCfg(cfg), set: o.set, light: o.light, camera: o.camera, cast,
     actions: o.actions ?? [], props: o.props ?? [], post: o.post ?? {} };
@@ -125,6 +125,45 @@ const SHEETS: Record<string, (w: Worker, cfg: any) => Promise<void>> = {
       imgs.forEach((src, i) => cells.push({ src, label: [`${label} t=${times[i].toFixed(2)} s`, c] }));
     }
     await sheet(w, 'motion', 'Motion: walk, run, jump and 3 dance loops (pure functions of t) - local three.js renders', cells, 6, 216, 384);
+  },
+  // the laundromat kit (lights on / off), the breaker box, a hallway from params.doors, the guest's frozen reach, the
+  // new props, attach: and per-shot cast overrides
+  async 'ep-kit-additions'(w, cfg) {
+    const shop = { kit: 'laundromat', night: true }, two = { milo: { c: 'milo', at: [-3.4, -6.4], facing: 140 }, brody: { c: 'brody', at: [-0.6, -4.4], facing: 'milo' } };
+    const wideCam = { preset: 'wide', on: 'milo', params: { pos: [5.0, 8.6, 10.4], look: [-1.6, 2.8, -7], lens: 62, clamp: false } };
+    const doors = [
+      { wall: 'back', at: -1.6, kind: 'entry', name: 'front', mailSlot: true, peephole: 'eye' },
+      { wall: 'left', at: -9, kind: 'interior', name: 'milo_door', peephole: true },
+      { wall: 'right', at: -1, kind: 'interior', name: 'brody_door', peephole: true },
+      { wall: 'left', at: 4, kind: 'interior', name: 'bath', peephole: true },
+      { wall: 'right', at: -10.5, kind: 'closet', name: 'closet' },
+    ];
+    const rows: [string, string, J][] = [
+      ['laundromat, lights on', 'rig laundromat | milo + brody', { id: 'on', set: shop, light: { rig: 'laundromat' }, camera: wideCam, cast: two }],
+      ['same angle, lights off', 'lights: false | laundromat off: true', { id: 'off', set: { ...shop, params: { lights: false } }, camera: wideCam, cast: two,
+        light: { rig: 'laundromat', params: { off: true, glow: [-1, 8, -19], at: [-1.5, 0, -4.5], intensity: 1.3 } }, post: { dof: false, grade: 'night' } }],
+      ['breaker box close', 'milo reach R -> breaker_box', { id: 'breaker', set: shop, light: { rig: 'laundromat' }, cast: { milo: { c: 'milo', at: [-5.9, -1.3], facing: -125 } },
+        camera: { preset: 'insert', on: 'milo', params: { pos: [-3.8, 4.8, -9.2], look: [-6.6, 3.6, -2.4], lens: 54 } }, actions: [{ who: 'milo', do: 'reach', target: 'breaker_box', hand: 'R', at: 0, rise: 0, short: 0.15 }] }],
+      ['hallway from params.doors', 'night.phone | peepholes, mail slot, closet, fridge', { id: 'hall', set: { kit: 'house.hallway', night: true, params: { doors, props: [{ kind: 'fridge', at: [2.75, -15.5], name: 'fridge' }] } },
+        light: { rig: 'night.phone' }, camera: { preset: 'wide', on: 'milo', params: { pos: [1.3, 5.6, 14.5], look: [-0.2, 4.0, -14], lens: 58 } },
+        cast: { milo: { c: 'milo', at: [0.4, -3.0], facing: 'camera' } }, props: [{ kind: 'phone', id: 'ph', hold: { who: 'milo', hand: 'R' } }], post: { dof: false, grade: 'night' } }],
+      ['guest frozen mid-reach', 'reach -> milo, rise 0, still', { id: 'reach', set: { kit: 'house.hallway', night: true, params: { doors: doors.map((d) => (d.name === 'brody_door' ? { ...d, open: 1, h: 9.0 } : d)) } },
+        light: { rig: 'night.flashlight' }, camera: { preset: 'medium', on: 'guest', params: { pos: [-3.2, 4.6, 9.0], look: [3.2, 6.0, -1.0], lens: 55 } },
+        cast: { guest: { c: 'guest', at: [6.0, -1], facing: -90, still: true }, milo: { c: 'milo', at: [-1.6, 3.2], facing: 'guest', emotion: 'fear' } },
+        actions: [{ who: 'guest', do: 'reach', target: 'milo', hand: 'R', at: 0, rise: 0 }], props: [{ kind: 'flashlight', id: 'fl', hold: { who: 'milo', hand: 'R' } }], post: { dof: false, grade: 'night' } }],
+      ['props', 'breakerBox on:false, takeoutBox, sandal (+ tipped)', { id: 'props', set: shop, light: { rig: 'laundromat' }, camera: { preset: 'insert', params: { pos: [1.6, 7.0, 13.5], look: [0, 2.8, 3.8], lens: 36 } },
+        props: [{ kind: 'breakerBox', id: 'bb', at: [-0.4, 2.4], y: 3.3, facing: 10, params: { on: false } }, { kind: 'takeoutBox', id: 'tb', at: [0.6, 3.4], y: 2.55, facing: 20 },
+          { kind: 'sandal', id: 's1', at: [0.6, 5.4], y: 2.55, facing: -15 }, { kind: 'sandal', id: 's2', at: [-0.7, 4.3], y: 2.55, facing: 90, params: { tipped: true } }] }],
+      ['brody, one sandal missing', 'overrides feet.colors [blue, null] | attach handL', { id: 'brody', set: shop, light: { rig: 'laundromat' }, camera: { preset: 'wide', on: 'brody', params: { pos: [0.4, 3.2, -1.8], look: [0, 2.6, -8.5], lens: 60 } },
+        cast: { brody: { c: 'brody', at: [0, -8.5], facing: 'camera', overrides: { feet: { colors: ['#2f6fe0', null] } } } },
+        props: [{ kind: 'takeoutBox', id: 'food', attach: 'brody.handL' }, { kind: 'sandal', id: 'lost', at: [-0.9, -7.3], facing: 30, params: { color: '#2fb35a', tipped: true } }] }],
+    ];
+    const cells: any[] = [];
+    for (const [a, b, o] of rows) {
+      const [src] = await shoot(w, job(cfg, { post: { dof: false }, ...o }), [0]);
+      cells.push({ src, label: [a, b] });
+    }
+    await sheet(w, 'ep-kit-additions', 'Kit additions: laundromat (on/off), breaker, hallway doors, guest reach, props, overrides - local three.js renders (no AI)', cells, 4, 324, 576);
   },
 };
 

@@ -77,13 +77,21 @@ shots:
       brody: { at: [0, 0], facing: camera, decal: default, emotion: neutral }
       milo:  { at: [-3, 1], facing: brody }
       # or `spot: <set anchor>` instead of `at` (takes the anchor's x, z and floor height, e.g. spot: road on street)
+      # overrides: deep-merged into this character's spec for this shot only (null clears a key), e.g. one foot bare:
+      #   brody: { at: [0, 0], overrides: { feet: { colors: ['#2f6fe0', null] } } }   # feet.colors = [right, left]
+      # still: true = no idle life (a frozen figure; pair with a `reach` / `pose` at 0)
     actions:                  # `at` is seconds from the shot start, or any anchor; `dur` in seconds
       - { who: brody, do: look, target: milo, at: L01, dur: 0.4 }
       - { who: milo, do: startle, at: 'L01@around' }
       - { who: brody, do: walk, to: [2, 0], at: 0.5, speed: 1.4 }
       - { who: brody, do: decal, name: happy, at: L02 }
+      - { who: guest, do: reach, target: milo, hand: R, at: 0, rise: 0 }   # arm out at a cast key / anchor / [x,y,z], fingers
+        # curled, stopping short. + rise (s, 0 = already there), short (units short of it, 0.4), curl (0..1, 0.7), lean (deg), y
     props:
       - { kind: phone, id: ph, hold: { who: milo, hand: R }, screen: true }
+      - { kind: takeoutBox, id: food, attach: brody.handL }   # rides <cast>.handR|handL|head|body without posing the arm;
+        # + offset [x,y,z] (in the part's frame), rot [deg x,y,z], scale. A prop with a grip (takeoutBox) hangs from it.
+      - { kind: sandal, id: lost, at: [-1, -7], facing: 30, y: 0, params: { color: '#2fb35a', tipped: true } }
     post: { grade: night, dof: auto, bloom: auto, motionBlur: auto, exposure: 1.25 }
     fx:                       # edit effects applied in the export stage (2D)
       - { do: punch, at: 'L03@door', scale: 1.15, frames: 4 }
@@ -151,10 +159,22 @@ function of the frame index (local time `t = i / fps`), returning the encoded fr
 
 Registries (names used in video.yaml; each module exports a `REGISTRY` object keyed by these names):
 - figures/decals: `default blink happy sad angry scared deadpan shocked`
-- figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand wave point facepalm shrug dance emote decal pose hold`
+- figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand wave point facepalm shrug dance emote decal pose reach hold`
   (dance takes `name: loop1|loop2|loop3`; emote takes `emotion: fear|excitement|sadness|anger|smugness|neutral`; every move takes `ease`, `anticipation`, `overshoot`)
-- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store street park forest terrain obby` (each takes `night: true|false` and `params`)
-- lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon`
+- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
+  - every room kit: `props: [{ kind, at: [x, z], facing, y, params, name }]` (a name is a `hide:` key), `hide: [names]`,
+    `open: { <door name>: 0..1 }`, `openings: { <door name>: { peephole, mailSlot, color, ... } }`. Each door named N
+    gives anchors `N` (2.2 inside), `N_sill`, `N_out` (1.4 outside).
+  - `house.hallway` params.doors replaces its default doors: `[{ wall: back|left|right, at, kind: entry|interior|closet,
+    name, open, peephole: true|'eye'|<height>, mailSlot: true|<height>, color, w, h }]` (the first entry door is the main one).
+  - `laundromat`: params lights (false = all off), door, breaker, machines, running, street, strip, lampK, colors. Anchors
+    `center door door_sill door_out outside edge breaker breaker_box table chair1 chair2 dryers washers window aisle_l
+    aisle_r spot_l spot_r`; dressing names washer1..6 dryers1..3 table chair1 chair2 breaker.
+- props (sets/props.js, also `props:` in a shot): door (+ peephole, mailSlot, slats), glassDoor, washer, dryer
+  (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), ...
+- lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout`
+  (`laundromat` + params.off: true = `night.blackout`: black but a faint cold glow through the set's glass; params
+  intensity, fill, glow [x,y,z], at [x,y,z], color)
 - shots (`preset:`): `xcu cu mcu medium two-shot ots wide insert low-pov overhead follow walk-with orbit freeze`
 - post grades (`grade:`): `neutral night dread goofy sad hype chill suspense sunset neon`
 

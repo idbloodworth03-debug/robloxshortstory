@@ -25,8 +25,8 @@ export const DEFAULTS = {
   'school.fluorescent': { key: '#f2f7ff', keyK: 2.2, hemiK: 1.0, sky: '#eef4f8', ground: '#a8a49a', env: 0.6, exposure: 1.0, flicker: 0.04, bg: '#d8dde0' },
   sunset: { sun: '#ff9a4a', sunK: 3.4, sky: '#8a6aa8', ground: '#5a3a3a', hemiK: 0.6, top: '#4a3a7a', horizon: '#ff9a5a', env: 0.5, exposure: 1.1, fogNear: 60, fogFar: 220 },
   neon: { a: '#ff3aa8', b: '#3ae0ff', keyK: 60, rimK: 40, hemiK: 0.14, bg: '#07040f', fog: '#120820', fogDensity: 0.018, env: 0.25, exposure: 1.2 },
-  laundromat: { sky: '#ffffff', ground: '#e6e2da', hemiK: 1.5, room: '#d4d4d0', panel: '#f6f8fb', panelK: 3.0, env: 0.9, key: '#ffffff', keyK: 0.9, exposure: 1.0, bg: '#000000' },
-  'night.blackout': { bg: '#000000', sky: '#1c2840', ground: '#040404', hemiK: 0.1, env: 0.06, color: '#8ea4d0', keyK: 40, exposure: 1.25 },
+  laundromat: { sky: '#ffffff', ground: '#e2ddd4', hemiK: 0.75, room: '#b8b8b4', panel: '#f6f8fb', panelK: 2.2, env: 0.55, key: '#ffffff', keyK: 0.55, exposure: 0.95, bg: '#000000' },
+  'night.blackout': { bg: '#000000', sky: '#1c2840', ground: '#040404', hemiK: 0.2, env: 0.14, color: '#8ea4d0', keyK: 200, exposure: 1.25 },
 };
 
 let rectInit = false;

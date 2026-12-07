@@ -164,7 +164,7 @@ function streetBackdrop(night, k) {
   m.name = 'STREET_BACKDROP';
   return m;
 }
-function concreteMat(lit) {
+function concreteMat(lit, glowColor = '#ffffff', glowK = 0.12) {
   const tex = canvasTexture(256, 256, (c, w, h) => {
     c.fillStyle = '#bdbbb4'; c.fillRect(0, 0, w, h);
     let r = 11; for (let i = 0; i < 2500; i++) { r = (r * 16807) % 2147483647; const x = r % w; r = (r * 16807) % 2147483647; const y = r % h;
@@ -172,7 +172,7 @@ function concreteMat(lit) {
     c.fillStyle = 'rgba(70,70,66,0.5)'; c.fillRect(0, 0, w, 3); c.fillRect(0, 0, 3, h); // the slab joints
   });
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: lit ? '#ffffff' : '#000000', emissiveMap: lit ? tex : null, emissiveIntensity: lit ? 0.12 : 0 });
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: lit ? glowColor : '#000000', emissiveMap: lit ? tex : null, emissiveIntensity: lit ? glowK : 0 });
 }
 
 // ---- the kits ---------------------------------------------------------------------------------------------------
@@ -343,8 +343,8 @@ export const REGISTRY = {
   // params.off: true (= night.blackout): black but for the faint street glow through the glass.
   // params: lights, door (0..1, the glass door open, outward), breaker (lever up = on; default = lights), machines
   // (0..1 the machine doors' swing; default 1, propped open), running (default true: the top dryer of the back stack
-  // shut with clothes in it), street (x the far glow; default 0.35 lit, 1 dark), strip (the lit strip's depth, 5.4),
-  // colors: { wall, accent (the chairs) }. Props are named washer1..6, dryers1..3, table, chair1, chair2, breaker (hide:).
+  // shut with clothes in it), street (x the far glow; default 0.35 lit, 4 dark), strip (the lit strip's depth, 5.4),
+  // lampK (lights off: the faint street-lamp glow on the sidewalk, default 0.3; 0 = none), colors: { wall, accent (the chairs) }. Props are named washer1..6, dryers1..3, table, chair1, chair2, breaker (hide:).
   // anchors: center door door_sill door_out outside edge breaker (stand here to work it) breaker_box table (the top)
   //   chair1 chair2 (seats) dryers washers window aisle_l aisle_r spot_l spot_r
   laundromat(S, P) {
@@ -388,13 +388,13 @@ export const REGISTRY = {
       const b = box(x1 - x0, y1 - y0, 0.04, fac); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, zf - 0.03); out.add(b);
     }
     const band = rbox(W + 0.2, 1.1, 0.12, matte('#3a3c40', 0.7), 0.03); band.position.set(0, 10.2, zf - 0.1); out.add(band); // blank, no sign
-    const sm = concreteMat(on); sm.map.repeat.set(26 / 4.5, (zf - edge) / 4.5);
+    const sm = on ? concreteMat(true) : concreteMat((P.lampK ?? 0.3) > 0, '#9fb0d8', P.lampK ?? 0.3); sm.map.repeat.set(26 / 4.5, (zf - edge) / 4.5);
     const strip = new THREE.Mesh(new THREE.BoxGeometry(26, 0.2, zf - edge), sm); strip.position.set(0, -0.1, (zf + edge) / 2); strip.receiveShadow = true; strip.name = 'SIDEWALK_LIT'; out.add(strip);
     const dark = matte('#0b0c0e', 0.9);
     const rest = new THREE.Mesh(new THREE.BoxGeometry(26, 0.2, edge - curb), dark); rest.position.set(0, -0.1, (edge + curb) / 2); rest.receiveShadow = true; out.add(rest);
     const cb = box(26, 0.4, 0.4, matte('#111214', 0.9)); cb.position.set(0, -0.2, curb - 0.2); out.add(cb);
     const st = new THREE.Mesh(new THREE.PlaneGeometry(260, 80), matte('#07080a', 0.9)); st.rotation.x = -Math.PI / 2; st.position.set(0, -0.4, curb - 40.4); out.add(st);
-    const far = streetBackdrop(night, P.street ?? (on ? 0.35 : 1)); far.position.set(0, 30, curb - 70); out.add(far);
+    const far = streetBackdrop(night, P.street ?? (on ? 0.35 : 4)); far.position.set(0, 30, curb - 70); out.add(far);
     // the machines, the table, the chairs, the breaker box
     const mopen = P.machines ?? 1;
     for (let i = 0; i < 6; i++) place(g, 'washer', { open: mopen, lit: on }, [W / 2 - 1.32, -7.0 + i * 2.35], -90, 0, `washer${i + 1}`);
@@ -535,7 +535,7 @@ function mergeStatic(root) {
   const buckets = new Map(), drop = [];
   root.traverse((o) => {
     if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
-    for (let p = o; p && p !== root; p = p.parent) if (p.userData.dynamic || p.userData.hide) return;
+    for (let p = o; p && p !== root; p = p.parent) if (p.userData.dynamic || p.userData.hide || !p.visible) return; // hidden (hide:) stays out
     const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
     if (!geo.attributes.uv || !geo.attributes.normal) return;
