@@ -64,7 +64,7 @@ beats:
   - id: B13
     label: turn
     lines:
-      - { id: L13, who: milo, text: "Across the street, my phone dies. It's free.", pause_before: 1.2 }   # the pattern breaks: our window goes dark
+      - { id: L13, who: milo, text: "Across the street, my phone dies. It's free.", pause_before: 1.2 }   # the pattern breaks: the propped phone dies (S13a -> S13b)
   - id: B14
     label: cliffhanger
     lines:
@@ -91,7 +91,290 @@ beats:
     lines:
       - { id: L19, who: milo, text: "Like and subscribe to never miss another short." }
 
-shots: []                                    # written after the set kits land (step 2)
+sets:
+  laund:     { kit: laundromat, night: true, params: { hide: [chair1] } }
+  laund_off: { kit: laundromat, night: true, params: { lights: false, hide: [chair1] } }   # one second of dark: panels dead, lever down
+  street:    { kit: street, night: true, params: { lights: false } }       # the block is black: no streetlight, no moon
+  # the apartment at 3 AM, as a hallway of doors (front door at the far end, z -17). Closet R, Brody's room L,
+  # the bathroom R, Milo's room L; the power is out, so the only light is under the front door or a phone
+  apt:
+    kit: house.hallway
+    night: true
+    params:
+      doors:
+        - { wall: back, at: 0, kind: entry, name: front, peephole: true, mailSlot: true }
+        - { wall: right, at: -9, kind: closet, name: closet }
+        - { wall: left, at: -4, kind: interior, name: brodys }
+        - { wall: right, at: 2, kind: interior, name: bathroom }
+        - { wall: left, at: 9, kind: interior, name: milos }
+  apt_g:                                     # the Guest in Milo's open doorway
+    kit: house.hallway
+    night: true
+    params:
+      doors:
+        - { wall: back, at: 0, kind: entry, name: front, peephole: true, mailSlot: true }
+        - { wall: right, at: -9, kind: closet, name: closet }
+        - { wall: left, at: -4, kind: interior, name: brodys }
+        - { wall: right, at: 2, kind: interior, name: bathroom }
+        - { wall: left, at: 9, kind: interior, name: milos, open: 1 }
+  apt_gb:                                    # + the bathroom open (Brody is out)
+    kit: house.hallway
+    night: true
+    params:
+      doors:
+        - { wall: back, at: 0, kind: entry, name: front, peephole: true, mailSlot: true }
+        - { wall: right, at: -9, kind: closet, name: closet }
+        - { wall: left, at: -4, kind: interior, name: brodys }
+        - { wall: right, at: 2, kind: interior, name: bathroom, open: 1 }
+        - { wall: left, at: 9, kind: interior, name: milos, open: 1 }
+
+shots:
+  # ---- the laundromat, 6:23 PM: straight on from Part 4's freeze
+  - id: S01                                  # insert 1 of 2: the green slide at the edge of the light (Part 4's last image)
+    beats: [B01]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: insert, on: 'prop:slide', params: { az: 200, elev: 34, dist: 2.6, clamp: false } }
+    props:
+      - { kind: sandal, id: slide, pos: [0.6, -16.3], facing: 20 }
+  - id: S02                                  # Milo alone at the glass, looking out at the black street; seen from outside
+    beats: [B02]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: mcu, on: milo, params: { clamp: false } }
+    cast:
+      milo: { at: [-3.7, -9.7], facing: 180, decal: sad }
+  - id: S03                                  # he still has the slide
+    beats: [B03]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: medium, on: milo, params: { side: -0.3, push: 0.08 } }
+    cast:
+      milo: { at: [-2.2, -6.5], facing: camera, decal: sad }
+    props:
+      - { kind: sandal, id: slide, hold: { who: milo, hand: R } }
+    actions:
+      - { who: milo, do: look, target: 'prop:slide', at: 0.2, dur: 0.6 }
+      - { who: milo, do: look, target: camera, at: 'L03@three', dur: 0.4 }
+  # ---- the street: home without a word
+  - id: S04
+    beats: [B04]
+    set: street
+    light: { rig: night.phone }
+    camera: { preset: walk-with, on: milo, params: { dist: 1.3 } }
+    cast:
+      milo: { at: [-7, 0.5], facing: 90, decal: deadpan }
+    props:
+      - { kind: phone, id: ph, hold: { who: milo, hand: R }, screen: true }
+    actions:
+      - { who: milo, do: walk, to: [5, 0.5], at: 0, speed: 1.0 }
+  # ---- home, 3:00 AM
+  - id: S05                                  # the knock: down the hall to the front door, the building light under it
+    beats: [B05]
+    set: apt
+    light: { rig: night.practical }
+    camera: { preset: wide, on: milo, params: { pos: [1.6, 6.2, 16.2], look: [-0.2, 3.4, -17] } }
+    cast:
+      milo: { at: [-1.7, 8.5], facing: 180 }
+  - id: S06                                  # it's inside: two doors, one voice
+    beats: [B06]
+    set: apt
+    light: { rig: night.phone }
+    camera: { preset: medium, on: milo, params: { handheld: 0.3 } }
+    cast:
+      milo: { at: [0, -1], facing: camera, decal: scared }
+    props:
+      - { kind: phone, id: ph, hold: { who: milo, hand: R }, screen: true }
+    actions:
+      - { who: milo, do: look, target: milos_out, at: L06b, dur: 0.4 }
+      - { who: milo, do: look, target: bathroom_out, at: L06c, dur: 0.4 }
+  - id: S07                                  # the sauce test
+    beats: [B07]
+    set: apt
+    light: { rig: night.phone }
+    camera: { preset: cu, on: milo, params: { push: 0.06 } }
+    cast:
+      milo: { at: [0, -1], facing: camera, decal: scared }
+    props:
+      - { kind: phone, id: ph, hold: { who: milo, hand: R }, screen: true }
+    actions:
+      - { who: milo, do: decal, name: deadpan, at: L07b }
+  - id: S08                                  # every door says ketchup; one small voice from the bathroom says honey mustard
+    beats: [B08]
+    set: apt
+    light: { rig: night.phone, params: { intensity: 0.75 } }
+    camera: { preset: medium, on: milo, params: { pos: [-3.9, 5.0, 2.8], look: [4.0, 3.8, 2.8], lens: 50 } }
+    cast:
+      milo: { at: [3.0, 3.9], facing: -90, decal: scared }   # beside the bathroom door, facing the hall
+    props:
+      - { kind: phone, id: ph, hold: { who: milo, hand: R }, screen: true }
+    actions:
+      - { who: milo, do: look, target: brodys_out, at: L08, dur: 0.4 }
+      - { who: milo, do: look, target: closet_out, at: L08b, dur: 0.4 }
+      - { who: milo, do: look, target: bathroom_sill, at: 'L08c@mustard', dur: 0.3 }
+      - { who: milo, do: decal, name: shocked, at: 'L08c@mustard' }
+  - id: S09                                  # his voice told it where he is; his light gets there first
+    beats: [B09]
+    set: apt_g
+    light: { rig: night.flashlight, params: { key: [0.6, 4.0, 4.8] } }
+    camera: { preset: medium, on: guest, params: { pos: [3.0, 3.2, 1.6], look: [-3.6, 6.6, 8.6], lens: 60 } }
+    cast:
+      guest: { spot: milos_sill, facing: 90, still: true }
+    actions:
+      - { who: guest, do: reach, target: [0.6, 4.2, 4.8], hand: R, rise: 0, short: 1.6 }
+  - id: S10                                  # light holds it; the bathroom; Brody, one slide, forty cold nuggets
+    beats: [B10]
+    set: apt_gb
+    light: { rig: night.flashlight, params: { key: [-0.8, 4.2, 6.5] } }
+    camera: { preset: medium, on: brody, params: { pos: [-2.8, 4.6, 7.4], look: [3.6, 3.4, 2.0], lens: 55 } }
+    cast:
+      brody: { spot: bathroom_sill, facing: -90, decal: default, overrides: { feet: { colors: ['#2f6fe0', null] } } }
+    props:
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+    actions:
+      - { who: brody, do: walk, to: [2.2, 2], at: 'L10.end', speed: 2.2 }
+      - { who: brody, do: fall, dir: forward, at: 'L10.end+0.15' }
+  - id: S11                                  # the light stays, propped on the floor; they run for the front door, toward us
+    beats: [B11]
+    set: apt_gb
+    light: { rig: night.flashlight, params: { key: [0.4, 0.35, 5.6] } }
+    camera: { preset: wide, on: guest, params: { pos: [1.4, 5.0, -12.5], look: [-1.6, 4.4, 6.0], lens: 50 } }
+    cast:
+      guest: { spot: milos_sill, facing: 90, still: true }
+      milo: { at: [0.8, 3.6], facing: 180 }
+      brody: { at: [-0.8, 2.6], facing: 180, overrides: { feet: { colors: ['#2f6fe0', null] } } }
+    props:
+      - { kind: phone, id: propped, pos: [0.4, 5.6], facing: -60, screen: true }
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+    actions:
+      - { who: guest, do: reach, target: [0.0, 4.6, 4.0], hand: R, rise: 0, short: 1.6 }
+      - { who: milo, do: run, to: [0.9, -8.5], at: 'L11@run', speed: 1.0 }
+      - { who: brody, do: run, to: [-0.9, -9.2], at: 'L11@run+0.15', speed: 1.0 }
+  # ---- the laundromat, 3:19 AM
+  - id: S12                                  # the slide comes home
+    beats: [B12]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: two-shot, on: brody, with: milo, params: { pos: [2.0, 5.2, 4.0], look: [1.9, 4.0, -6.6], lens: 50 } }
+    cast:
+      brody: { at: [3.0, -6.4], facing: -40, decal: happy, overrides: { feet: { colors: ['#2f6fe0', null] } } }
+      milo: { at: [0.8, -6.8], facing: 40, decal: default }
+    props:
+      - { kind: sandal, id: slide, hold: { who: milo, hand: R } }
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+  - id: S13a                                 # across the street, the propped phone still holds it...
+    from: B13
+    to: 'L13@dies'
+    set: apt_gb
+    light: { rig: night.flashlight, params: { key: [0.4, 0.35, 5.6] } }
+    camera: { preset: medium, on: guest, params: { side: 1.2 } }
+    cast:
+      guest: { spot: milos_sill, facing: 90, still: true }
+    props:
+      - { kind: phone, id: propped, pos: [0.4, 5.6], facing: -60, screen: true }
+    actions:
+      - { who: guest, do: reach, target: [0.0, 4.6, 4.0], hand: R, rise: 0, short: 1.6 }
+  - id: S13b                                 # ...until it dies: the same frame, no light at all. It's free.
+    from: 'L13@dies'
+    to: B14
+    set: apt_gb
+    light: { rig: night.blackout, params: { intensity: 0.3 } }
+    camera: { preset: medium, on: guest, params: { side: 1.2 } }
+    cast:
+      guest: { spot: milos_sill, facing: 90, still: true }
+    props:
+      - { kind: phone, id: propped, pos: [0.4, 5.6], facing: -60, screen: false }
+    actions:
+      - { who: guest, do: reach, target: [0.0, 4.6, 4.0], hand: R, rise: 0, short: 1.6 }
+  - id: S14                                  # Milo at the breaker: one second of dark
+    beats: [B14]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: medium, on: milo, params: { az: 20 } }
+    cast:
+      milo: { spot: breaker, facing: -45, decal: deadpan }
+    actions:
+      - { who: milo, do: reach, target: breaker_box, hand: R, rise: 0.8, at: 'L15@second' }
+  - id: S15                                  # the clunk: no light at all
+    beats: [B15]
+    set: laund_off
+    light: { rig: laundromat, params: { off: true, glow: [-1, 8, -19], at: [-4.6, 0, -2.6], intensity: 1.3 } }
+    camera: { preset: medium, on: milo, params: { az: 20 } }
+    cast:
+      milo: { spot: breaker, facing: -45 }
+    actions:
+      - { who: milo, do: reach, target: breaker_box, hand: R, rise: 0 }
+  - id: S16                                  # the lights come back: it came for his face, and it's in here
+    beats: [B16]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
+    post: { dof: false }                     # the Guest behind him stays sharp
+    cast:
+      brody: { at: [2.4, -4.2], facing: 0, decal: happy }
+      guest: { at: [2.4, -7.3], facing: brody, still: true }
+    props:
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+    actions:
+      - { who: guest, do: reach, target: brody, hand: R, rise: 0, short: 0.9 }
+    fx:
+      - { do: punch, at: peak, scale: 1.15, frames: 0 }
+      - { do: shake, at: peak, size: big }
+  - id: S17                                  # it never moves again
+    beats: [B17]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: wide, on: guest, params: { pos: [-3.4, 8.2, 10.2], look: [0.0, 6.4, -5.6], lens: 60 } }
+    post: { dof: false }                     # the Guest behind him stays sharp
+    cast:
+      guest: { at: [2.4, -7.3], facing: brody, still: true }
+      brody: { at: [2.4, -4.2], facing: 0 }
+      milo: { at: [-3.6, -3.4], facing: brody }
+    props:
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+    actions:
+      - { who: guest, do: reach, target: brody, hand: R, rise: 0, short: 0.9 }
+  - id: S18a                                 # count everyone
+    from: B18
+    to: L18b
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: mcu, on: milo }
+    cast:
+      milo: { at: [-3.6, -3.4], facing: [2.4, -5.8], decal: deadpan }
+    actions:
+      - { who: milo, do: look, target: brody, at: 'L18@Count', dur: 0.5 }
+      - { who: milo, do: look, target: guest, at: 'L18@extra', dur: 0.5 }
+  - id: S18b                                 # Brody counts out loud
+    from: L18b
+    to: B19
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
+    post: { dof: false }                     # the Guest behind him stays sharp
+    cast:
+      brody: { at: [2.4, -4.2], facing: 0, decal: happy }
+      guest: { at: [2.4, -7.3], facing: brody, still: true }
+    props:
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+    actions:
+      - { who: guest, do: reach, target: brody, hand: R, rise: 0, short: 0.9 }
+      - { who: brody, do: point, target: guest, at: 'L18b@three', dur: 1.4 }
+  - id: S19                                  # the freeze: Brody eats next to the thing that took him
+    beats: [B19]
+    set: laund
+    light: { rig: laundromat }
+    camera: { preset: freeze, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
+    post: { dof: false }                     # the Guest behind him stays sharp
+    cast:
+      brody: { at: [2.4, -4.2], facing: 0, decal: happy }
+      guest: { at: [2.4, -7.3], facing: brody, still: true }
+    props:
+      - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
+    actions:
+      - { who: guest, do: reach, target: brody, hand: R, rise: 0, short: 0.9 }
+    fx:
+      - { do: freeze, at: 0.4, ring: guest }
 
 sfx:
   - { id: door.knock, at: B05, gain: 0 }               # 3:00 AM, the front door: the TEST
