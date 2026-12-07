@@ -159,6 +159,14 @@ export function feetP4(guest, D) {
   return { soleW: [+mn.toFixed(3), +mx.toFixed(3)], onThreshold: mx <= 0.29 };
 }
 
+// ---------------------------------------------------------------------------------------------------- the colour lock check
+// Points on its surface for the colour-lock measure (the review targets: head saturation <= 0.35, blazer hue 215-240):
+// the head's side above the peephole, the blazer's chest, the reaching sleeve's middle. px via pxP4; sampled on the PNG.
+export function guestColourPts(guest) {
+  const r = guest.userData.rig; guest.updateMatrixWorld(true);
+  return { gHead: r.head.localToWorld(V(0.35, 0.95, 0.55)), gBlazer: r.body.localToWorld(V(0.7, 3.6, 0.5)), gSleeve: r.armL.localToWorld(V(0, -1.2, 0.4)) };
+}
+
 // ---------------------------------------------------------------------------------------------------- layout
 export function pxP4(camera, pts) {
   camera.updateMatrixWorld(true); const out = {};

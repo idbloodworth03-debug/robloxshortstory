@@ -8,9 +8,11 @@
 // THE RIG LIMIT (reported): the toy's arms are rigid, 3 units apart at the shoulders, 1.91 long, 1 thick; the barrel is
 // 0.32 across. Two hands can't meet on it over his head without one arm passing through his head (and BULB_RAISED's y
 // 7.15 is ~0.9 above anything he can reach on his toes). So, as in Part 3's S20, the flashlight is in his LEFT hand
-// (screen right), that arm locked straight up; his right arm rises with it, mirrored, open hand high beside it: both arms
-// up, the stretch reads. The bulb here sits where his hand can hold it (rep.bulb; the off-screen beam in S01/S02/S04
-// keeps the set's BULB_RAISED / closeCheat: a lighting cheat, the same light from further back and higher).
+// (screen right), that arm locked straight up and leaning in over his head (RAISE_S03: the shoulder shrugged, his head
+// tipped away from it), the bulb above and beside his hair; his free right fist comes in to his chest (a two-hand grip on
+// the barrel up there is out of reach: shoulders 3 apart, the hand 1.91 out, his hair 1.65 over the shoulder pivots).
+// The bulb here sits where his hand can hold it (rep.bulb; the off-screen beam in S01/S02/S04 keeps the set's
+// BULB_RAISED / closeCheat: a lighting cheat, the same light from further back and higher).
 // FRAMES (params.tag):
 //   ''        S03.png         B03 t 0: the flashlight at his chest, Part 3's S20 pose (bulb = BULB_HELD exactly).
 //   'end'     S03-end.png     B03 just before the cut on 'His' (raiseK ~0.64): on his toes, the light at head height and rising.
@@ -18,7 +20,9 @@
 //   'b05'     S03-b05.png     B05 just before the cut on 'Then': the flare yellowed and dimmer (dimK 1), the flat look up.
 // CAMERA: S20's position, pulled wider and tilted up so the raised light stays in frame (CAMERA below).
 // LIGHT: 'beam-raised' (B03) / 'beam-dim' (B05) from lib/ep04-set.js with `from` = the bulb in his hand; S20's faint warm
-// bounce on his face (no shadows); the flare in the overlay pass (flareOverlay: S20's halo, streak and ghost).
+// bounce on his face (no shadows); COLD_S03 (review fix: the frame read as a black void): a cold rim from behind, screen
+// left, and a cold RectAreaLight fill from the window side; the flare in the overlay pass (flareOverlay: S20's halo,
+// streak and ghost).
 import * as THREE from 'three';
 import { makeFlashlightP3, MILO_BEAM_SPOT } from '../../lib/ep03-set.js';
 import { makeMilo, setFace, FACE_VARIANTS } from '../../lib/figures.js';
@@ -33,6 +37,13 @@ export const TAGS = {
   '': { beat: 'B03', t: 0 }, end: { beat: 'B03', t: WORDS_P4.B03.His - 0.001 },
   raised: { beat: 'B05', t: 0 }, b05: { beat: 'B05', t: B05_THEN - 0.001 },
 };
+// Review fix (S03 raise): one straight arm, the light at the top of it (see THE RIG LIMIT above): inward (rad) the arm's
+// lean in over his head, roll (rad) his head tipped away from it, shrug the shoulder's lift, chest the free fist's
+// direction from his right shoulder ([left, up, forward] weights in his frame).
+export const RAISE_S03 = { inward: 0.27, roll: 0.16, shrug: 0.14, chest: [1.3, -0.65, 0.9] };
+// Review fix (look, the black void): a cold rim from behind him, screen left (the laundromat's far glow through the
+// window behind him), on his hair, shoulders and both arms; a cold night fill from the window side. No shadows.
+export const COLD_S03 = { rim: 13, rimHex: 0x8aa8e8, fill: 1.5, fillHex: 0x5a6c9e };
 const GRIP = V(0, -0.24, -0.15);   // S20: the hand's centre under the barrel's middle (flashlight-local)
 const REACH = 1.75;                 // S20: shoulder to that grip point with the arm straight
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -82,27 +93,33 @@ export default async function ({ W, H, params, renderer }) {
   // 2. the raise: up on his toes; the left arm swings from the held line to straight up (a 9-degree forward lean), the
   //    flashlight riding on the hand, re-aimed at BEAM_AIM all the way; the right arm untucks, then rises mirrored.
   const lift = 0.28 * smooth(0, 0.6, k);
-  milo.position.y = lift; milo.updateMatrixWorld(true);
+  milo.position.y = lift;
+  mr.armL.position.y += P(params, 'shrug', RAISE_S03.shrug) * smooth(0.3, 1, k);   // the shoulder lifts into the reach
+  milo.updateMatrixWorld(true);
   const side = V(Math.cos(yaw), 0, -Math.sin(yaw));   // his left (rig +x) in world
   // straight up, a 9-degree lean forward and P(inward) in over his head (the arm's axis stays > 1.12 from his head's)
-  const inward = P(params, 'inward', 0.17);
+  const inward = P(params, 'inward', RAISE_S03.inward);
+  // the head tips away from the raised arm (his right), so the arm can pass in over it and the light sits over his head
+  const headRoll = P(params, 'roll', RAISE_S03.roll) * smooth(0.2, 1, k);
+  mr.head.rotation.z = headRoll; milo.updateMatrixWorld(true);
   const dirL1 = fwd.clone().multiplyScalar(Math.sin(0.16)).addScaledVector(up, Math.cos(0.16)).addScaledVector(side, -Math.sin(inward)).normalize();
   const dirL = slerpV(dirL0, dirL1, smooth(0, 1, k));
   const shL = mr.armL.getWorldPosition(V(0, 0, 0));
   aimArm(milo, mr.armL, dirL, 1.91);
   const grip = shL.clone().addScaledVector(dirL, REACH);
   const bulb = placeOnGrip(fl, grip, BEAM_AIM);
-  // the right arm: the mirror of the left (across his body's centre plane), blended in from the tuck over k 0..0.3
-  const mirror = dirL.clone().addScaledVector(side, -2 * dirL.dot(side));
-  const dirR = k > 0 ? slerpV(dirR0, mirror, smooth(0, 0.3, k)) : dirR0;
+  // the right (free) hand: from S20's tuck to a fist held in front of his chest (review fix: no empty hand up in the dark,
+  // which read as a shrug or a surrender; the one straight arm with the light at the top of it reads as the lift)
+  const chest = side.clone().multiplyScalar(RAISE_S03.chest[0]).addScaledVector(up, RAISE_S03.chest[1]).addScaledVector(fwd, RAISE_S03.chest[2]).normalize();
+  const dirR = k > 0 ? slerpV(dirR0, chest, smooth(0, 0.45, k)) : dirR0;
   if (k > 0) aimArm(milo, mr.armR, dirR, 1.91);
   milo.updateMatrixWorld(true);
   const eye = facePt(milo);
   const camPos = v3(P(params, 'cam', CAMERA.pos)), camLook = v3(P(params, 'look', CAMERA.target));
   // 3. the face: scared, eyes down the beam on Brody (a touch toward the lens, as S20); B05's end: the flat look up at it
   const flat = T.beat === 'B05' && tag === 'b05';
-  if (flat) { faceDir(milo, bulb.clone().add(V(0, 0.1, 0)).sub(eye).normalize().lerp(camPos.clone().sub(eye).normalize(), 0.25)); setFace(milo, FACE_VARIANTS.miloDeadpan); }
-  else { faceDir(milo, BEAM_AIM.clone().sub(eye).normalize().lerp(camPos.clone().sub(eye).normalize(), 0.3)); setFace(milo, FACE_VARIANTS.miloScared); }
+  if (flat) { faceDir(milo, bulb.clone().add(V(0, 0.1, 0)).sub(eye).normalize().lerp(camPos.clone().sub(eye).normalize(), 0.25), { roll: headRoll }); setFace(milo, FACE_VARIANTS.miloDeadpan); }
+  else { faceDir(milo, BEAM_AIM.clone().sub(eye).normalize().lerp(camPos.clone().sub(eye).normalize(), 0.3), { roll: headRoll }); setFace(milo, FACE_VARIANTS.miloScared); }
   milo.updateMatrixWorld(true);
   const camera = mkCam(W, H, camPos, camLook, P(params, 'fov', CAMERA.fov));
   // 4. light: the beam from the bulb in his hand; B05 yellowed and dimmer
@@ -125,6 +142,16 @@ export default async function ({ W, H, params, renderer }) {
   const room = new THREE.SpotLight(new THREE.Color(0xc8946a).lerp(new THREE.Color(0xc8903c), T.beat === 'B05' ? dimK : 0), P(params, 'room', 9) * dimI,
     roomFrom.distanceTo(mid) + 1.2, 0.55, 1.0, 1.0);
   room.position.copy(roomFrom); room.target.position.copy(mid); scene.add(room, room.target);
+  { const rk = P(params, 'rim', COLD_S03.rim); if (rk > 0) {   // COLD_RIM: from behind him, screen left, high (no shadow)
+      const at = mr.head.getWorldPosition(V(0, 0, 0)).add(V(0, -0.6, 0)).addScaledVector(side, 0.4);
+      const rim = new THREE.SpotLight(COLD_S03.rimHex, rk, 0, 0.5, 0.7, 1.2);
+      rim.position.copy(at).addScaledVector(fwd, -4.0).addScaledVector(side, -2.6).add(V(0, 2.6, 0)); rim.target.position.copy(at);
+      rim.castShadow = false; rim.name = 'S03_COLD_RIM'; scene.add(rim, rim.target); } }
+  { const fk = P(params, 'cfill', COLD_S03.fill); if (fk > 0) {   // COLD_FILL: the night through the window, soft, broad
+      const at = milo.position.clone().add(V(0, 4.2, 0));
+      const fl2 = new THREE.RectAreaLight(COLD_S03.fillHex, fk, 4, 6);
+      fl2.position.copy(at).addScaledVector(fwd, -2.5).addScaledVector(side, -3.0).add(V(0, 1.0, 0)); fl2.lookAt(at);
+      fl2.name = 'S03_COLD_FILL'; scene.add(fl2); } }
   L.finish();
   // checks: the bulb and his face seen, nothing of him in the counter / cabinets / lamp, the layout
   { const hits = new Set(); const ob = apt.userData.obstacles || {};

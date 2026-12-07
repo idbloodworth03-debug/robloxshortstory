@@ -66,12 +66,18 @@
 //
 // THE MONSTER AND BRODY AT THE FREEZE (S01 continuity with Part 3's last frame)
 //   FREEZE_EPT: Part 3's freeze frame (episode f2452 = S19-end), the time poseGuest is called with.
-//   makeFrozenGuest(scene) -> makeGuestP3 posed with ep03-guest-pose.js poseGuest(guest, FREEZE_EPT): Part 3's freeze pose,
-//     unchanged, feet on Brody's threshold. Every lit whole-figure shot of Part 4 uses it (S01, S04, S05, REF-propped-beam).
-//   makeBrodyAtFreeze(scene) -> Brody exactly as S19-end: BRODY_SPOT / BRODY_YAW, hands over his mouth, STEP 6's tucked
-//     right elbow (S19.js brodyTuckR(TUCK_R)), the matte beanie ribs, and the S19c turn at the freeze (TURN.end).
-//   setBrodyTurnP4(brody, k) -> Brody keeps turning toward his door past the freeze (k 0 = the freeze .. 1 = TURN_P4.max):
-//     the waist twist of ep03-anim-g6.js setBrody (feet planted). TURN_P4 holds the numbers and the measured gaps.
+//   makeFrozenGuest(scene, { colourLock = true }) -> makeGuestP3 posed with ep03-guest-pose.js poseGuest(guest, FREEZE_EPT):
+//     Part 3's freeze pose, unchanged, feet on Brody's threshold. Every lit whole-figure shot of Part 4 uses it (S01, S02,
+//     S04, S05, REF-propped-beam). colourLock: lockGuestColoursP4 (GUEST_LOCK_P4), the bible's colours under any light:
+//     putty #9a9a94 head and hands (saturation <= 0.35 under the warm beam), a navy blazer (hue 215-240).
+//   makeBrodyAtFreeze(scene, { turnK, dip, lean }) -> Brody exactly as S19-end: BRODY_SPOT / BRODY_YAW, hands over his
+//     mouth, STEP 6's tucked right elbow (S19.js brodyTuckR(TUCK_R)), the matte beanie ribs, and the S19c turn at the
+//     freeze (TURN.end); then setBrodyTurnP4.
+//   setBrodyTurnP4(brody, k, { dip, lean }) -> Brody keeps turning toward his door past the freeze (k 0 = the freeze .. 1 =
+//     TURN_P4.max): the waist twist of ep03-anim-g6.js setBrody (feet planted); dip adds to the hunch channel (his
+//     shoulders and head down), lean rolls his body about the hips (leanBrodyP4, the soles stay planted). TURN_P4 holds
+//     the turn's numbers; CREEP_P4 the B01 flinch and the B02 creep (p4State's dipP4 / leanP4).
+//   forearmMeshes(guest, side) -> its arm's meshes above the wrist (S02 leaves them out of the key's shadow pass).
 //
 // LIGHT STATES (each has exactly ONE key; anything else is a sourceless render fill, a bounce or a cheat that never shows)
 //   lightStateP4(renderer, scene, root, name, opts) -> { name, key, fill, ..., finish() }. Call finish() last.
@@ -270,8 +276,8 @@ const APT = { place: 'apartment', clock: '5:59 PM', guest: 'frozen', flashlight:
 const LAU = { place: 'laundromat', light: 'laundromat', guest: 'free-unseen', flashlight: 'tv', flashlightOn: true, phones: 'outlet', basket: 'chair',
   frontDoorOpen: 0, raiseK: 1, dimK: 1, propK: 1, laundromatDoorOpen: 0, dryer: 'tumble', aptWindow: 'lit', slide: 'none' };
 const PER = {
-  B01: { ...APT, light: 'beam-held', turn: [0, 0.35], note: "S01: Part 3's freeze frame, then Brody keeps turning; the top edge of his shadow creeps toward its lit fingertips, visibly short of them" },
-  B02: { ...APT, light: 'beam-held', turn: [0.35, 0.7], note: 'S02 (the close): the shadow edge creeps toward its fingers, never onto them; nothing of it moves' },
+  B01: { ...APT, light: 'beam-held', turn: [0, 0.35], note: "S01: Part 3's freeze frame, then Brody flinches down and away as he starts to turn: the gap under its fingers opens, his shadow's top drops away from them" },
+  B02: { ...APT, light: 'beam-held', turn: [0.35, 0.7], note: "S02 (the close): he straightens into the turn and the top edge of his head shadow climbs the pale wall from well under its fingers to just short of them (169 -> 61 px), never onto them; nothing of it moves" },
   B03: { ...APT, light: 'beam-raised', turn: [0.7, 0.8], raise: [0.3, 'hand'], milo: 'raising',
     note: "S03: Milo lifts the flashlight over his head (the flare climbs); cut on 'His' to S02: the shadow slides down below its fingers as the light rises, a hand's width under them by 'hand'; the beam never leaves them" },
   B04: { ...APT, light: 'beam-raised', raiseK: 1, turnK: 1, milo: 'raised', brody: 'facesIt', thumb: 'room', duck: [-0.5, 0],
@@ -329,6 +335,14 @@ export function dryerAngleAt(T, q14 = OPEN_P4.q14) {
   const d = Math.min(T - ts, DRYER.stop);          // a dead stop: decelerates over 0.12 s
   return w * ts + w * (d - d * d / (2 * DRYER.stop));
 }
+// Review fix (B01-B02): the creep is Brody's own move. B01: the flinch, reached `flinch` s in: his shoulders drop from
+// Part 3's fear shrug to his rest height (dipLow, the hunch channel) and he recoils sideways, away from his door (leanLow
+// rad about the hips): the gap under its fingers opens and his shadow's top drops away from them. B02: as he turns he
+// straightens and leans back (dipEnd, leanEnd, eased over the beat): the top of his head shadow climbs the wall toward
+// its fingers (S02's close, measured: 169 px under the nearest lit fingertip at B02's start, 61 px at its end; his beanie
+// 132 -> 75 px under its fingers; at the S19 wide, S01-end: the edge 94 px under them, the beanie 74 px, 76 px by 0.3 s).
+// B03 holds the end pose.
+export const CREEP_P4 = { dipLow: -0.15, leanLow: -0.16, flinch: 0.3, dipEnd: -0.09, leanEnd: -0.02 };
 export function p4State(id, localT = 0, { q14 = OPEN_P4.q14 } = {}) {
   const s0 = EP04_STATE[id];
   if (!s0) throw new Error(`p4State: unknown beat ${id}`);
@@ -356,6 +370,12 @@ export function p4State(id, localT = 0, { q14 = OPEN_P4.q14 } = {}) {
   s.bell = s0.bellAt !== undefined ? Math.max(0, Math.exp(-3 * (t - s0.bellAt)) * Math.sin(18 * (t - s0.bellAt))) * (t >= s0.bellAt ? 1 : 0) : 0;
   if (s0.windowOut) s.aptWindow = t < at(id, s0.windowOut) ? 'lit' : 'dark';
   if (s0.clockSpin) s.clock = t < s0.clockSpin[1] ? 'spin' : s0.clockTo;
+  // B01-B03: Brody's flinch down (B01, opens the gap under its fingers), then he straightens and leans into the turn
+  // (B02: the top of his head shadow creeps up the wall toward its fingers), held through B03 (CREEP_P4)
+  s.dipP4 = 0; s.leanP4 = 0;
+  if (id === 'B01') { const e = EASE.out(remap(t, 0, CREEP_P4.flinch)); s.dipP4 = CREEP_P4.dipLow * e; s.leanP4 = CREEP_P4.leanLow * e; }
+  else if (id === 'B02') { const e = EASE.inOut(remap(t, 0, dur)); s.dipP4 = lerp(CREEP_P4.dipLow, CREEP_P4.dipEnd, e); s.leanP4 = lerp(CREEP_P4.leanLow, CREEP_P4.leanEnd, e); }
+  else if (id === 'B03') { s.dipP4 = CREEP_P4.dipEnd; s.leanP4 = CREEP_P4.leanEnd; }
   s.dryerAngle = dryerAngleAt(T, q14);
   s.dryer = q14 === 'stop' && T > BEATS_P4[14].t0 + 0.25 ? 'stopped' : 'tumble';
   s.black = s0.black !== undefined && t >= s0.black;
@@ -415,7 +435,39 @@ export function basketOnHip(brody, basket) {
 }
 
 // ============================================================================================ the monster + Brody at the freeze
-export function makeFrozenGuest(scene) { const g = makeGuestP3(); if (scene) scene.add(g); poseGuest(g, FREEZE_EPT); g.userData.frozenP4 = true; return g; }
+export function makeFrozenGuest(scene, { colourLock = true } = {}) {
+  const g = makeGuestP3(); if (scene) scene.add(g); poseGuest(g, FREEZE_EPT); g.userData.frozenP4 = true;
+  if (colourLock) lockGuestColoursP4(g);
+  return g;
+}
+// Review fix (look, the colour lock): in the warm old-bulb beam its head sampled caramel (saturation ~0.7) and its blazer
+// brown-black, against the bible lock (putty-gray skin, a navy blazer). Its OWN materials (no other object, no light)
+// keep the lock in any light: after lighting, the lit colour is pulled toward its luminance times the lock's hue
+// (GUEST_LOCK_P4: k = how far; tint = the lock colour normalised to luminance 1). The light's brightness and modelling
+// are kept (the shadows, the beam's fall-off, the rim); only the hue the warm beam pushed onto it is taken back out.
+// Targets (measured on the renders): head saturation <= 0.35, blazer hue 215-240. The other figures and the set are untouched.
+export const GUEST_LOCK_P4 = { skin: { hex: 0x9a9a94, k: 0.8 }, blazer: { hex: 0x22305a, k: 0.85 }, lapel: { hex: 0x2c3c6e, k: 0.85 } };
+const lumaTint = (hex) => { const c = new THREE.Color(hex); const l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; return new THREE.Vector3(c.r / l, c.g / l, c.b / l); };
+export function lockGuestColoursP4(guest) {
+  const m = guest.userData.rig.materials || {};
+  const jobs = [[m.skin, GUEST_LOCK_P4.skin], [m.head, GUEST_LOCK_P4.skin], [m.blazer, GUEST_LOCK_P4.blazer], [m.lapel, GUEST_LOCK_P4.lapel]];
+  for (const [mat, L] of jobs) {
+    if (!mat || mat.userData.p4Lock) continue;
+    mat.userData.p4Lock = true;
+    const tint = lumaTint(L.hex), k = L.k;
+    const prev = mat.onBeforeCompile;
+    mat.onBeforeCompile = (shader, r) => {
+      if (prev) prev.call(mat, shader, r);
+      shader.uniforms.uLockTint = { value: tint }; shader.uniforms.uLockK = { value: k };
+      shader.fragmentShader = 'uniform vec3 uLockTint;\nuniform float uLockK;\n' + shader.fragmentShader.replace('#include <opaque_fragment>',
+        '{ float lockL = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)); outgoingLight = mix(outgoingLight, lockL * uLockTint, uLockK); }\n#include <opaque_fragment>');
+    };
+    const key0 = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    mat.customProgramCacheKey = () => key0() + '|p4lock' + k + L.hex;
+    mat.needsUpdate = true;
+  }
+  return guest;
+}
 // Brody's continued turn (B01-B03): from TURN.end (the freeze) toward his door. The head leads, the shoulders follow, no
 // more hunch. k 1 = TURN_P4.max, the most the held beam allows with the edge still short of its fingers (measured).
 const _fz = brodyAt(STILL_FRAMES.end / 30);   // Part 3's freeze frame exactly (the S19c turn's end plus the breath at f2452)
@@ -424,7 +476,7 @@ export function brodyTurnStateP4(k = 0) {
   const e = clamp01(k), a = TURN_P4.freeze, b = TURN_P4.max;
   return { body: lerp(a.body, b.body, e), head: lerp(a.head, b.head, e), hunch: lerp(a.hunch, b.hunch, e), nod: lerp(a.nod, b.nod, e) };
 }
-export function makeBrodyAtFreeze(scene, { turnK = 0 } = {}) {
+export function makeBrodyAtFreeze(scene, { turnK = 0, dip = 0, lean = 0 } = {}) {
   const b = makeBrodyP3({ sandals: true }); if (scene) scene.add(b);
   standAt(b, v3(BRODY_SPOT), BRODY_YAW);
   brodyHandsOverMouth(b, 1);
@@ -433,10 +485,44 @@ export function makeBrodyAtFreeze(scene, { turnK = 0 } = {}) {
   b.userData.rig.head.traverse((o) => { if (o.isMesh && o.geometry.type === 'BoxGeometry' && o.geometry.parameters.width < 0.05 && o.material) {
     o.material = o.material.clone(); o.material.roughness = 0.95; if ('clearcoat' in o.material) o.material.clearcoat = 0; } });
   setBrody(b, { body: 0, head: 0, hunch: 0, nod: 0 });   // captures the staged base (ep03-anim-g6.js)
-  setBrody(b, brodyTurnStateP4(turnK));
+  setBrodyTurnP4(b, turnK, { dip, lean });
   return b;
 }
-export function setBrodyTurnP4(brody, k) { return setBrody(brody, brodyTurnStateP4(k)); }
+// Review fix (B01-B02, the creep made the move): two channels on top of the turn.
+//   dip  : added to the hunch channel (the shoulders and head; the arms' pivots 0.8x). Part 3's freeze has his shoulders
+//          up (hunch ~0.15, the fear shrug); dip -0.15 lets them drop to his rest height (never lower: below that the head
+//          would sink into the torso). B01: the flinch down opens the gap under its fingers.
+//   lean : the upper body rolled about the hips toward his door (rad, + = his right = toward the door, world -z), the
+//          legs counter-rolled so the soles stay planted. B02: he straightens and leans into the turn, and the top of his
+//          head shadow slides up the wall under its fingers (the creep).
+export function setBrodyTurnP4(brody, k, { dip = 0, lean = 0 } = {}) {
+  const st = brodyTurnStateP4(k); st.hunch += dip;
+  setBrody(brody, st);
+  leanBrodyP4(brody, lean);
+  return brody;
+}
+const _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
+function leanBrodyP4(b, lean = 0) {
+  const r = b.userData.rig, u = b.userData;
+  if (!u.leanBase) u.leanBase = { pos: r.body.position.clone(), legR: r.legR.position.clone(), legL: r.legL.position.clone() };
+  const B = u.leanBase, hip = V(0, 2, 0);
+  // setBrody left the body at its base position, twisted (rotation y), the legs counter-twisted at their base pivots
+  const legPos0 = { R: r.legR.position.clone(), L: r.legL.position.clone() };
+  r.body.position.copy(B.pos);
+  if (!lean) { b.updateMatrixWorld(true); return b; }
+  const R0 = new THREE.Matrix4().makeRotationFromEuler(r.body.rotation);
+  const P0 = { R: legPos0.R.clone().applyMatrix4(R0).add(B.pos), L: legPos0.L.clone().applyMatrix4(R0).add(B.pos) };   // the leg pivots in the root frame
+  r.body.rotation.z = lean;
+  const R1 = new THREE.Matrix4().makeRotationFromEuler(r.body.rotation);
+  r.body.position.copy(B.pos).add(hip).sub(hip.clone().applyMatrix4(R1));   // rolled about the hip point
+  const inv = R1.clone().invert();
+  for (const [leg, k] of [[r.legR, 'R'], [r.legL, 'L']]) {
+    leg.position.copy(P0[k].clone().sub(r.body.position).applyMatrix4(inv));   // the pivot stays where it was
+    leg.quaternion.premultiply(_q.setFromAxisAngle(V(0, 0, 1), -lean));          // the leg stays vertical
+  }
+  b.updateMatrixWorld(true);
+  return b;
+}
 
 // ============================================================================================ the apartment
 const isBox = (o, w, h, d, tol = 0.02) => o.isMesh && o.geometry && o.geometry.type === 'BoxGeometry' &&
@@ -1126,6 +1212,13 @@ function doorwayBlockers(apt) {
   const grp = apt.getObjectByName('BEDROOM_DOOR_BRODY');
   if (grp) for (const c of grp.children) if (c.isMesh && c.position.x < -1.3) out.push(c);   // the hinge-side casing (local -x)
   apt.traverse((o) => { if (o.name === 'WALL_PIECE' && o.isMesh) { const b = new THREE.Box3().setFromObject(o); if (b.min.x > 6.9 && b.max.z <= 4.75 && b.max.z > 3) out.push(o); } });
+  return out;
+}
+// Its reaching arm minus the hand: the sleeve, the cuff, the elbow and the bare forearm (S02's no-shadow cheat; the hand
+// and the three fingers keep their shadows).
+export function forearmMeshes(guest, side = 'L') {
+  const r = guest.userData.rig, arm = side === 'L' ? r.armL : r.armR, wrist = side === 'L' ? r.wristL : r.wristR, out = [];
+  arm.traverse((o) => { if (!o.isMesh) return; for (let q = o; q && q !== arm; q = q.parent) if (q === wrist) return; out.push(o); });
   return out;
 }
 export function excludeFromShadow(light, roots) {

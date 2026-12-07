@@ -287,6 +287,8 @@ Every shot where any part of it is visible, and the rule that allows it. It is f
 
 Frame 1 (S01, B01) copies Part 3's final freeze, so it inherits Part 3's STEP6 item 1 fix (commit 2a91059, "Tuck his elbow in"): Brody's right arm is tucked against his chest, 0.326 units clear of its blazer in 3D, and its one on-screen depth overlap (his tucked arm in front of the lower edge of its blazer, up to 42 px, Part 3 STEP6 item 2), which the 20 px near-miss rule above does not cover. S01 and S04 get the 3D contact probe and the 20 px gap check before they are rendered.
 
+Frame 1's fingertip gap is Part 3's (about 11 px at phone), exempt for continuity. From there Brody flinches down and away as he turns (B01): the gap opens to at least 60 px at 1080 by about 0.3 s and stays there (S01-end 74 px; S02 132 px, S02-end 75 px, S02-b03 73 px).
+
 | Beat | Setup | Framing | Lighting | What's visible | Moves? | The rule that allows it |
 |---|---|---|---|---|---|---|
 | B01 | S01 | Wide, front-on: Brody in the beam, it in his doorway behind him | The warm flashlight beam from Milo off frame left, falling on it | The whole figure, fingers an inch from Brody's head | No: frozen | Rule 6, light holds it; the whole figure frozen in light (Eps 4-8) |

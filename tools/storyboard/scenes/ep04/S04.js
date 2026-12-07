@@ -31,9 +31,12 @@ import {
   setupStateP4, makeApartmentP4, makeFrozenGuest, lightStateP4, shadowEdgeP4, wallShadowTop, beamCoverage, coneCovers,
   mkCam, DOORS, BEATS_P4, WORDS_P4, aimLimbP4, V, SHADOW_P4,
 } from '../../lib/ep04-set.js';
-import { P, v3, r2, silGapP4, contact3dP4, pxP4, layoutP4, feetP4, lookAtP4, navyLift } from '../../lib/ep04-shots-apt.js';
+import { P, v3, r2, silGapP4, contact3dP4, pxP4, layoutP4, feetP4, lookAtP4, navyLift, guestColourPts } from '../../lib/ep04-shots-apt.js';
 
-export const CAMERA = { pos: [-7.5, 7.0, 8.4], target: [4.0, 5.3, 7.6], fov: 50, label: 'S04 (side-on)' };
+// Review fix (look: the jab and the duck sat in the caption band): the lens pitched down ~7.5 degrees (target y 5.3 ->
+// 3.9): his face at y ~700 (S04) / ~850 (S04-end), the jab hand and the wristband above y 1100, its fingertips below
+// the top overlays.
+export const CAMERA = { pos: [-7.5, 7.0, 8.4], target: [4.0, 3.9, 7.6], fov: 50, label: 'S04 (side-on)' };
 export const BRODY_S04 = [3.9, 0, 8.95];
 export const BRODY_S04_YAW = Math.PI;   // facing -z: its stooped flank and the arm rising over him; his back to the front wall (z 10)
 export const JAB_S04 = [0.171, -0.866, -0.47];   // his right arm: down and forward, at the doorway between its feet (his room)
@@ -95,7 +98,7 @@ export default async function ({ W, H, params, renderer }) {
     rep.contact3d = contact3dP4(guest, brody);
     rep.shadow = shadowEdgeP4(L.from, brody, guest, apt, camera, W, H, { maxPx: 900 });
     rep.wall = wallShadowTop(L.from, brody, guest);
-    rep.px = pxP4(camera, { peep: gp.peephole, head: gp.head, tip: tip1, handL, brodyFace: bh.face, brodyTop: bh.top, wristband: br.armR.localToWorld(V(0, -1.6, 0)) });
+    rep.px = pxP4(camera, { ...guestColourPts(guest), peep: gp.peephole, head: gp.head, tip: tip1, handL, brodyFace: bh.face, brodyTop: bh.top, wristband: br.armR.localToWorld(V(0, -1.6, 0)) });
     rep.layout = layoutP4(rep.px, ['peep', 'tip', 'brodyFace']);
     rep.camera = { pos: r2(camera.position), target: P(params, 'look', CAMERA.target), fov: camera.fov };
     console.error('REPORT ' + JSON.stringify(rep));
