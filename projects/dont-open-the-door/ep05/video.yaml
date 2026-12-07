@@ -421,6 +421,8 @@ overlays:
 
 captions:
   marks:
+    L02:  { chunks: ["HE'S BEHIND", 'ONE OF OUR', 'DOORS.'] }      # auto split left "HE'S" up 7 frames (< 8)
+    L12:  { chunks: ['MY SLIDE!', 'BRO, YOU', 'KEPT MY SLIDE.'] }   # auto split left "BRO," up 7 frames (< 8)
     L07b: { colours: { SAUCE: key } }
     L08c: { colours: { MUSTARD: key } }
     L15:  { colours: { SECOND: danger } }
