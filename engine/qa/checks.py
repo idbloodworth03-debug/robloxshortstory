@@ -552,8 +552,8 @@ def locked_decals(q, p):
         spec = ((q.r.get('cast') or {}).get(k) or {}).get('spec') or {}
         if 'decals' in spec and not spec['decals']:  # a character with `decals: []` has no face to print ('default' = none)
             seen.discard('default')
-        if q.roles.get(k) == 'threat' and seen - {'none', None}:
-            bad.append(f'{k} (threat) wears a decal {sorted(map(str, seen))}')
+        if q.roles.get(k) in (p.get('faceless') or ['threat']) and seen - {'none', None}:  # faceless: roles that show no decal (default the threat)
+            bad.append(f'{k} ({q.roles.get(k)}) wears a decal {sorted(map(str, seen))}')
         elif len(seen) > 1:
             bad.append(f'{k} changes decal across shots {sorted(map(str, seen))}')
     return not bad, '; '.join(bad) or f"{', '.join(ks)}: one decal, no changes or blinks", {}
@@ -590,10 +590,14 @@ def threat_static(q, p):
     if not th:
         return True, f"no {p.get('role')} in the cast (nothing to check)", {}
     tol = p.get('tolPx', 2)
+    moves = set(p.get('exceptDo') or [])  # option: skip a shot where the role has one of these actions (it walks on purpose)
+    acts = {sp['id']: sp.get('actions') or [] for sp in q.spec.get('shots') or []}
     worst = []
     for s in q.tl['shots']:
         objs = (q.tracks.get(s['id']) or {}).get('objects') or {}
         for t in th:
+            if moves and any(a.get('who') == t and a.get('do') in moves for a in acts.get(s['id'], [])):
+                continue
             bs = [b for b in objs.get(f'{t}.body') or [] if b]
             if len(bs) < 2:
                 continue
@@ -655,14 +659,15 @@ def label_present(q, p):
 
 def tally_carries(q, p):
     k = p.get('key', 'tally')
-    t = [o for o in q.captions.get('overlays', []) if o['type'] == 'tally']
+    ty = p.get('type', 'tally')  # option: the overlay type that carries (e.g. a supply counter)
+    t = [o for o in q.captions.get('overlays', []) if o['type'] == ty]
     if not t:
-        return False, 'no tally overlay', {}
+        return False, f'no {ty} overlay', {}
     c = q.carry.get(k)
     start = t[0].get('start')
     if not c:
-        return True, f'tally starts at {start}; no carry.yaml {k} entry (first video of the series?)', {}
-    return start == c.get('count'), f"tally starts at {start}; carry.yaml {k}.count {c.get('count')}", {}
+        return True, f'{ty} starts at {start}; no carry.yaml {k} entry (first video of the series?)', {}
+    return start == c.get('count'), f"{ty} starts at {start}; carry.yaml {k}.count {c.get('count')}", {}
 
 
 def captions_spell_script(q, p):

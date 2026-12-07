@@ -1,0 +1,16 @@
+# Format sample only: a patrol hunter (hunter role): faceless visor helmet, one small cold brow lamp as its [TELL].
+id: sample-hunter
+name: Patrol
+lock: >-
+  A tall blocky toy figure in matte slate-gray armour plates over a charcoal suit. A rounded slate helmet with a
+  black glossy visor over the whole face and one small round pale-cyan lamp on the brow above the visor. No face, no marks.
+build: { height: 1.12, width: 1.08 }
+skin: '#3a3d42'
+headwear: { type: visor-helmet, color: '#5b6066', visor: '#0a0b0e', glow: '#8ff3ff', glowK: 2.5 }
+torso: { color: '#50555c', material: plastic, print: { type: two-tone, color: '#3a3e44', split: 0.45 } }
+arms: { sleeves: long, color: '#3e4248' }
+legs: { type: pants, color: '#30333a' }
+feet: { type: boots, color: '#1c1e22' }
+accessories: []
+decals: []
+voice: { kokoro: am_onyx, speed: 0.95, fx: device, pan: 0 }

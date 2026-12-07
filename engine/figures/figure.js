@@ -205,7 +205,7 @@ function drawShape(g, w, h, shape, c, c2) {
 // ---- molded hair (B3: a flattened half-sphere about 1.06x the head radius + block fringe spikes or tufts)
 function addHair(skull, hair, headwear, { HR, HH }, F) {
   if (!hair || !hair.style || hair.style === 'none' || hair.style === 'bald') return;
-  const hidden = ['beanie', 'hood', 'bucket'].includes(headwear?.type); // the top is under the hat: keep only what shows
+  const hidden = ['beanie', 'hood', 'bucket', 'visor-helmet'].includes(headwear?.type); // the top is under the hat: keep only what shows
   const m = hairMat(hair.color ?? '#141414');
   const k = F.hairScale ?? 1.06;
   const cap = (sy = 0.55, kk = k) => { const c = shadowed(new THREE.Mesh(new THREE.SphereGeometry(HR * kk, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), m)); c.scale.set(1, sy, 1); c.position.y = HH / 2 - 0.12; skull.add(c); return c; };
@@ -291,6 +291,21 @@ function addHeadwear(skull, hw, { HR, HH }, topCol) {
       const rim = shadowed(new THREE.Mesh(new THREE.TorusGeometry(HR * 1.02, 0.1, 10, 32), m)); rim.position.set(0, 0.05, HR * 0.62); rim.scale.set(0.92, 1.05, 1); skull.add(rim);
       break;
     }
+    case 'visor-helmet': { // a faceless patrol helmet: a matte shell, a black glossy visor over the face, an optional
+      // small round lamp on the brow (hw.glow, hw.glowK: the [TELL]). Pair it with `decals: []` (QA then expects no face).
+      const shellM = plastic(c, { roughness: 0.6, clearcoat: 0.15 });
+      const shell = shadowed(new THREE.Mesh(roundedCylinderGeometry(HR * 1.12, HH * 1.08, 0.2), shellM)); shell.position.y = 0.04; skull.add(shell);
+      const vm = new THREE.MeshPhysicalMaterial({ color: hw.visor ?? '#0b0c0f', roughness: 0.08, clearcoat: 1, metalness: 0.3 });
+      const visor = new THREE.Mesh(new THREE.CylinderGeometry(HR * 1.15, HR * 1.15, HH * 0.62, 40, 1, true, -1.15, 2.3), vm);
+      visor.material.side = THREE.DoubleSide; visor.position.y = -0.02; shadowed(visor); skull.add(visor);
+      if (hw.glow) { // one small round lamp on the brow, above the visor (static; the [TELL] glint)
+        const gm = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: new THREE.Color(hw.glow), emissiveIntensity: hw.glowK ?? 3, roughness: 0.5 });
+        const lamp = rcyl(0.09, 0.07, gm, 0.02, 20); lamp.rotation.x = Math.PI / 2; lamp.position.set(0, HH * 0.36, HR * 1.12 + 0.02); lamp.name = 'TELL'; skull.add(lamp);
+        skull.userData.glow = [gm];
+      }
+      const ridge = rbox(0.18, 0.12, HR * 2.0, shellM, 0.05); ridge.position.y = HH / 2 + 0.12; skull.add(ridge);
+      break;
+    }
     case 'headband': { const b = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(HR * 1.025, HR * 1.025, 0.16, 40, 1, true), fabric(c))); b.position.y = HH / 2 - 0.2; skull.add(b); break; }
     case 'headphones': {
       const m = plastic(c, { roughness: 0.3 });
@@ -346,6 +361,20 @@ function addAccessories(rig, list, { HR, eyeY, eyeAng }, D, F) {
         const m = fabric(c);
         const ring = shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.2, 10, 28), m)); ring.rotation.x = Math.PI / 2; ring.scale.set(1.15, 0.85, 1); ring.position.y = D.torH / 2 + 0.06; rig.torso.add(ring);
         const tail = rbox(0.36, 1.0, 0.14, m, 0.06); tail.position.set(side * 0.35, D.torH / 2 - 0.5, D.torD / 2 + 0.1); tail.rotation.z = side * 0.06; rig.torso.add(tail);
+        break;
+      }
+      case 'goggles': { // pushed up on the forehead (never over the printed eyes): a strap round the head, two lens cups
+        const y = eyeY + (a.lift ?? 0.36); // head units above the eye line, clear of the brows
+        const strap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(HR * 1.03, HR * 1.03, 0.13, 40, 1, true), fabric(a.strap ?? '#2a2622')));
+        strap.position.y = y; rig.skull.add(strap);
+        const frame = plastic(c, { roughness: 0.45 }), lens = new THREE.MeshPhysicalMaterial({ color: a.lens ?? '#c87a3a', roughness: 0.05, clearcoat: 1, metalness: 0.1 });
+        for (const s of [-1, 1]) {
+          const ang = s * eyeAng * 1.05, g = new THREE.Group();
+          g.position.set(HR * 1.04 * Math.sin(ang), y, HR * 1.04 * Math.cos(ang)); g.rotation.y = ang; rig.skull.add(g);
+          const cup = rcyl(0.17, 0.15, frame, 0.04, 24); cup.rotation.x = Math.PI / 2; g.add(cup);
+          const glass = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), lens); glass.position.z = 0.08; g.add(glass);
+        }
+        const br = box(HR * Math.sin(eyeAng * 1.05) * 2 - 0.3, 0.05, 0.05, frame); br.position.set(0, y, HR * 1.06); rig.skull.add(br);
         break;
       }
       case 'lanyard': { // a cord and a blank card (no text)

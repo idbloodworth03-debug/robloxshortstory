@@ -416,6 +416,7 @@ export const REGISTRY = {
   forest(S, P) { return outdoor(S, P, 'forest'); },
   terrain(S, P) { return outdoor(S, P, 'terrain'); },
   obby(S, P) { return outdoor(S, P, 'obby'); },
+  ruins(S, P) { return outdoor(S, P, 'ruins'); },
 };
 
 // ---- outdoor kits -----------------------------------------------------------------------------------------------
@@ -436,6 +437,53 @@ function building(w, h, d, color, night, rnd, lit = 0.45) {
   const aw = rbox(4.0, 0.3, 1.6, plastic(['#c84a3a', '#3a7a5a', '#3a5a9a'][Math.floor(rnd() * 3)], { roughness: 0.5 }), 0.1); aw.position.set(-w / 4, 4.6, d / 2 + 0.7); aw.rotation.x = 0.25; g.add(aw);
   g.userData.glow = glows.length ? [winOn] : [];
   return g;
+}
+
+// ---- ruins helpers ----------------------------------------------------------------------------------------------
+// A burned-out concrete husk: empty dark window holes (no glass, no glow), a jagged broken top, one exposed floor
+// slab. Blank: no signs, no marks.
+function husk(w, h, d, color, rnd) {
+  const g = new THREE.Group(), mat = matte(color, 0.92), hole = matte('#15120f', 0.95), slabM = matte('#9a948a', 0.9);
+  const body = rbox(w, h, d, mat, 0.15); body.position.y = h / 2; g.add(body);
+  for (let i = 0, x = -w / 2; i < 3; i++) { // the broken top: stepped chunks of uneven height
+    const cw = w / 3, ch = 1 + rnd() * 3.5;
+    if (rnd() < 0.75) { const c = rbox(cw - 0.2, ch, d - 0.4, mat, 0.15); c.position.set(x + cw / 2, h + ch / 2 - 0.1, 0); c.rotation.z = (rnd() - 0.5) * 0.08; g.add(c); }
+    x += cw;
+  }
+  for (let y = 3.6; y < h - 1.2; y += 3.4) for (let x = -w / 2 + 1.5; x < w / 2 - 1.1; x += 2.6) {
+    if (rnd() < 0.12) continue; // a filled-in or collapsed bay
+    const m = rbox(1.4, 1.9, 0.3, hole, 0.04); m.position.set(x + 0.35, y, d / 2 - 0.05); g.add(m);
+  }
+  const fy = 3 + Math.floor(rnd() * Math.max(1, (h - 6) / 3.4)) * 3.4; // one floor slab sticking out of a blown-out bay
+  const slab = rbox(w * 0.45, 0.4, 2.4, slabM, 0.08); slab.position.set((rnd() - 0.5) * w * 0.4, fy, d / 2 + 0.6); slab.rotation.z = (rnd() - 0.5) * 0.18; g.add(slab);
+  return g;
+}
+// The far ruined skyline: jagged silhouettes on a transparent canvas (the rig's sky shows through), toned to the haze.
+function ruinSkyline(night, tone) {
+  const tex = canvasTexture(1024, 256, (c, w, h) => {
+    c.clearRect(0, 0, w, h); c.fillStyle = tone ?? (night ? '#07080b' : '#6b5d50');
+    let x = 0, s = 9;
+    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    while (x < w) {
+      const bw = 30 + r() * 70, bh = 50 + r() * 150; c.beginPath(); c.moveTo(x, h);
+      c.lineTo(x, h - bh); const steps = 2 + Math.floor(r() * 4);
+      for (let k = 1; k <= steps; k++) c.lineTo(x + (bw * k) / steps, h - bh + (r() - 0.3) * 40);
+      c.lineTo(x + bw, h); c.closePath(); c.fill(); x += bw + r() * 6;
+    }
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(360, 90), new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.2, fog: false }));
+  m.name = 'RUIN_SKYLINE'; return m;
+}
+// A soft smoke column (static): stacked soft blobs widening as they rise, on a transparent plane.
+function smokePlume(color = '#4a4440') {
+  const tex = canvasTexture(128, 512, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    for (let i = 0; i < 14; i++) { const y = h - 20 - i * 34, r = 18 + i * 3.4, x = w / 2 + Math.sin(i * 0.7) * (4 + i * 1.6);
+      const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, color + 'cc'); gr.addColorStop(1, color + '00');
+      c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2); }
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(22, 88), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
+  m.name = 'SMOKE'; return m;
 }
 
 function outdoor(S, P, kind) {
@@ -505,6 +553,47 @@ function outdoor(S, P, kind) {
     for (let i = 0; i < 14; i++) { const x = (rnd() - 0.5) * 70, z = -rnd() * 60 + 14; if (Math.abs(x) < 8 && z > -14) continue; if (Math.hypot(x + 22, z + 28) < 14) continue; place(g, 'tree', { scale: 0.7 + rnd() * 0.5, seed: i, leaf: '#3e9a3a' }, [x, z], rnd() * 360, (x > 14 && z < -14) ? 1 : 0); }
     for (let i = 0; i < 6; i++) place(g, 'rock', { scale: 0.6 + rnd() * 0.8 }, [(rnd() - 0.5) * 50, -rnd() * 40], rnd() * 360);
     Object.assign(anchors, { water: [-22, 0, -20], hill: [20, 1, -20] });
+  } else if (kind === 'ruins') { // a broken city street after the collapse: husks, rubble, a wreck, barriers, a far wall
+    // params: wall (the far city wall with its towers, default true), fence (default true), car (default true),
+    // fire (a burning barrel at `barrel`, default = night), smoke (far plumes, default true), seed, colors.{ground, accent}
+    const gr = ground(200, matte(P.colors?.ground ?? '#6e665a', 0.95)); gr.position.y = -0.4; g.add(gr);
+    const road = plane(160, 12, matte('#403e3a', 0.9)); road.rotation.x = -Math.PI / 2; road.position.set(0, -0.39, -9); g.add(road);
+    for (let i = 0; i < 26; i++) { const cr = plane(0.12, 1.5 + rnd() * 4, matte('#24221f', 0.95)); cr.rotation.x = -Math.PI / 2; cr.rotation.z = rnd() * Math.PI;
+      cr.position.set((rnd() - 0.5) * 60, -0.38, -9 + (rnd() - 0.5) * 10); g.add(cr); } // cracks in the asphalt
+    for (const [z, d] of [[0.6, 6], [-18.6, 6]]) for (let x = -70; x < 70; x += 5) { // broken sidewalk slabs, some tipped
+      if (rnd() < 0.08) continue;
+      const sl = rbox(4.8, 0.4, d - 0.2, matte(rnd() < 0.5 ? '#a49e92' : '#948e82', 0.9), 0.08); sl.position.set(x + 2.5, -0.2, z);
+      if (Math.abs(x) > 8 && rnd() < 0.18) { sl.rotation.z = (rnd() - 0.5) * 0.12; sl.rotation.x = (rnd() - 0.5) * 0.08; }
+      g.add(sl);
+    }
+    const cols = ['#78756f', '#67645f', '#86827b', '#5c5b59', '#7b7067'];
+    let x = -64;
+    while (x < 64) { const w = 9 + Math.floor(rnd() * 6), h = 10 + Math.floor(rnd() * 16);
+      const b = husk(w, h, 10, cols[Math.floor(rnd() * cols.length)], rnd); b.position.set(x + w / 2, -0.4, -28); g.add(b);
+      const b2 = husk(w, h * 0.7, 10, cols[Math.floor(rnd() * cols.length)], rnd); b2.position.set(x + w / 2, -0.4, 9); b2.rotation.y = Math.PI; g.add(b2);
+      b2.userData.hide = { normal: [0, 0, -1], line: [0, 0, 4] }; walls.push(b2);
+      x += w + (rnd() < 0.25 ? 3 + rnd() * 4 : 0.4); } // gaps where a building came down
+    for (const [rx, rz, sc, sd] of [[-16, -21.5, 1.6, 2], [9, -22, 1.3, 3], [-5, 3.2, 0.8, 4], [19, 2.8, 1.0, 5], [-27, -14, 1.2, 6], [27, -6, 1.1, 7]])
+      place(g, 'rubble', { scale: sc, seed: sd }, [rx, rz], rnd() * 360, rz > -1 ? 0 : -0.4);
+    if (P.car !== false) place(g, 'wreck', { color: P.colors?.accent ?? '#6a4632' }, [-9, -6], 78, -0.4, 'wreck');
+    for (const [bx, bf] of [[7, 4], [11.4, -6], [15.8, 3]]) place(g, 'barrier', { len: 4 }, [bx, -9 + (bf % 2)], bf, -0.4, null);
+    if (P.fence !== false) place(g, 'chainFence', { len: 30, h: 5, torn: 4 }, [2, -20.6], 0, 0, 'fence');
+    for (const [tx, tz, sd] of [[-22, 2.6, 1], [23, 2.4, 2], [-12, -19.8, 3]]) place(g, 'deadTree', { scale: 0.9 + rnd() * 0.3, seed: sd }, [tx, tz], rnd() * 360);
+    for (const [lx, lean] of [[-22, 0], [-13, 0.2], [24, 0]]) { const sl = place(g, 'streetlight', { on: false }, [lx, -2.4], 0, 0); sl.rotation.z = lean; }
+    const fire = P.fire ?? night;
+    const barrel = place(g, 'fireBarrel', { on: fire }, [5.5, 2.2], 0, 0, 'barrel');
+    if (fire) practicals.push({ name: 'fire', kind: 'fire', pos: [5.5, 3.4, 2.2], color: '#ff8a3a', on: true, mats: glowList(barrel) });
+    if (P.wall !== false) { // the far wall: one long blank concrete wall with squat towers, lit at night
+      const wm = matte('#77726a', 0.92);
+      const wall = rbox(260, 24, 3, wm, 0.3); wall.position.set(0, 11.6, -78); g.add(wall);
+      for (let tx = -100; tx <= 100; tx += 40) { const tw = rbox(9, 34, 9, wm, 0.4); tw.position.set(tx, 16.6, -76); g.add(tw);
+        const lamp = rbox(3, 1.2, 0.6, night ? glow('#ffe2b0', 4) : matte('#2a2826', 0.6), 0.2); lamp.position.set(tx, 30, -71.4); g.add(lamp);
+        if (night) practicals.push({ name: 'tower', kind: 'tower', pos: [tx, 30, -71], color: '#ffe2b0', on: true, mats: [lamp.material] }); }
+    }
+    const sky = ruinSkyline(night, P.colors?.skyline); sky.position.set(0, 40, -140); g.add(sky);
+    if (P.smoke !== false) for (const [sx, sz] of [[-38, -110], [30, -125]]) { const sm = smokePlume(night ? '#151417' : '#5a5048'); sm.position.set(sx, 40, sz); g.add(sm); }
+    Object.assign(anchors, { center: [0, 0, 0.5], road: [0, -0.4, -9], across: [0, 0, -18], wreck: [-9, -0.4, -6], barrier: [11, -0.4, -9], fence: [2, 0, -19.6],
+      gap: [6, 0, -19.6], barrel: [5.5, 0, 2.2], rubble: [-5, 0, 3.2], wall: [0, 0, -76], spot_l: [-3.5, 0, 0.5], spot_r: [3.5, 0, 0.5] });
   } else if (kind === 'obby') { // obstacle-course platforms floating over a void
     const cols = P.colors?.platforms ?? ['#e84a4a', '#f0a030', '#f0d040', '#4ac070', '#3a9ae8', '#9a5ae8'];
     const plat = (w, d, x, y, z, ci, name) => { const p = rbox(w, 1.0, d, plastic(cols[ci % cols.length], { roughness: 0.3, clearcoat: 0.8 }), 0.3); p.position.set(x, y - 0.5, z); g.add(p); if (name) anchors[name] = [x, y, z]; return p; };

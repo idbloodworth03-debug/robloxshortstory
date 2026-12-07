@@ -26,6 +26,7 @@ export const DEFAULTS = {
   sunset: { sun: '#ff9a4a', sunK: 3.4, sky: '#8a6aa8', ground: '#5a3a3a', hemiK: 0.6, top: '#4a3a7a', horizon: '#ff9a5a', env: 0.5, exposure: 1.1, fogNear: 60, fogFar: 220 },
   neon: { a: '#ff3aa8', b: '#3ae0ff', keyK: 60, rimK: 40, hemiK: 0.14, bg: '#07040f', fog: '#120820', fogDensity: 0.018, env: 0.25, exposure: 1.2 },
   laundromat: { sky: '#ffffff', ground: '#e2ddd4', hemiK: 0.75, room: '#b8b8b4', panel: '#f6f8fb', panelK: 2.2, env: 0.55, key: '#ffffff', keyK: 0.55, exposure: 0.95, bg: '#000000' },
+  'dusk.ash': { sun: '#ffbe8a', sunK: 3.4, sky: '#9fb0b6', ground: '#4a4038', hemiK: 1.25, top: '#56626d', horizon: '#d39467', low: '#93806e', fog: '#a8968a', env: 0.7, exposure: 1.18, fogNear: 30, fogFar: 210, rim: '#ffd0a0', rimK: 1.8 },
   'night.blackout': { bg: '#000000', sky: '#1c2840', ground: '#040404', hemiK: 0.2, env: 0.14, color: '#8ea4d0', keyK: 200, exposure: 1.25 },
 };
 
@@ -320,6 +321,33 @@ export const REGISTRY = {
         const f = flick(t, D.flicker * (L.params.flicker ?? 1) * 0.5, 3);
         key.intensity = k0 * (1 - (1 - f) * 0.3);
         if (tubes.length) tubes[tubes.length - 1].emissiveIntensity = m0[m0.length - 1] * f; // one tube buzzes
+      },
+    };
+  },
+  // dusk.ash (dystopian exteriors): a low amber sun through thick dust haze, a cool grey-teal sky fill so faces stay
+  // readable, a warm rim from behind, and fog the colour of the horizon so far ruins melt into the haze.
+  // params: intensity (x the sun), side (-1..1: which side the sun rakes from), haze (x the fog density), fill, key.
+  'dusk.ash'(L) {
+    const D = { ...DEFAULTS['dusk.ash'], ...(L.cfg.light?.rigs?.['dusk.ash'] ?? {}) };
+    L.scene.background = skyTexture(D.top, D.horizon, D.low);
+    const hz = L.params.haze ?? 1;
+    L.scene.fog = L.noFog ? null : new THREE.Fog(D.fog, D.fogNear / hz, D.fogFar / hz);
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'dusk.ash', '#3a3430', [{ color: D.horizon, k: 2.4, pos: [-9.9, 2.5, 0], size: [8, 3], look: [0, 2.5, 0] }, { color: D.top, k: 0.9, pos: [0, 9.9, 0], size: [16, 16], look: [0, 0, 0] }]);
+    L.scene.environmentIntensity = D.env;
+    const sun = new THREE.DirectionalLight(D.sun, D.sunK * (L.params.intensity ?? 1));
+    shadowSetup(sun, L, L.cfg.render?.shadows?.keyMapSize, -0.0005);
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 1; sc.far = 140;
+    const rim = new THREE.DirectionalLight(D.rim, D.rimK);
+    L.scene.add(sun, sun.target, rim, rim.target);
+    return {
+      key: sun, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t), cam = L.camera(t);
+        const flat = V().subVectors(cam, head).setY(0).normalize();
+        const toKey = flat.clone().applyAxisAngle(V(0, 1, 0), 1.05 * (L.params.side ?? 1)); // about 60 degrees off the lens, low
+        sun.position.copy(head).add(L.params.key ? V(...L.params.key) : toKey.multiplyScalar(40).add(V(0, 9, 0))); sun.target.position.copy(head);
+        rim.position.copy(head).add(flat.clone().multiplyScalar(-30).add(V(-8 * (L.params.side ?? 1), 10, 0))); rim.target.position.copy(head);
       },
     };
   },

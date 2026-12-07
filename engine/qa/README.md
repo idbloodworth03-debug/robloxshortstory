@@ -69,14 +69,14 @@ threshold comes from cfg, never from the code. When a format's rule names a chec
 | `has_freeze` | `minSeconds` | a freeze fx holds at least `minSeconds` |
 | `freeze_last` | none | the freeze runs to the last frame; no line starts after the CTA line |
 | `shot_count` | `main`, `maxInserts` | Main shots inside `main` and inserts at most `maxInserts`. An insert is a shot with `camera.preset: insert` or `insert: true`. |
-| `locked_decals` | `roles` | Those roles never change or blink their decal: no `decal`/`blink`/`emote`/`expression` actions and one decal across their shots. A threat wears none. |
+| `locked_decals` | `roles`, `faceless` | Those roles never change or blink their decal: no `decal`/`blink`/`emote`/`expression` actions and one decal across their shots. The roles in `faceless` (default `['threat']`) wear none. |
 | `min_screen_gap` | `role`, `others`, `px` | The smallest on-screen gap between the role's body box and every other listed role's body box is at least `px`, through the edit-fx window. These are bounding boxes, so the gap is coarse and conservative. |
-| `threat_static` | `role`, `tolPx` | the role's body box moves at most `tolPx` within each shot (clip pixels, before the edit fx) |
+| `threat_static` | `role`, `tolPx`, `exceptDo` | the role's body box moves at most `tolPx` within each shot (clip pixels, before the edit fx); shots where the role has an action in `exceptDo` (e.g. `walk`) are skipped |
 | `silence_before_peak` | `mark`, `seconds` | The run of mix samples below `qa.silence.mixBelowDb` before the mark lasts within `seconds` (+-0.01 s). The run ends 5 ms before the mark, which leaves the peak's own attack out. |
 | `peak_loudest` | `mark` | The highest momentary loudness (ebur128, 400 ms) of the windows around `mark + qa.peakWindow` is at least that of every other window. |
 | `no_whisper` | none | no line in video.yaml has a `whisper` voice fx |
 | `label_present` | `type` | Such an overlay exists, starts on the first cut after the `hook` beat (+-1 frame), and runs to the end. |
-| `tally_carries` | `key` | A tally overlay exists, and its start equals `carry.yaml <key>.count`. With no carry entry (the first video of a series) it passes and says so. |
+| `tally_carries` | `key`, `type` | An overlay of `type` (default `tally`; e.g. a `counter` with `carry: <key>`) exists, and its start equals `carry.yaml <key>.count`. With no carry entry (the first video of a series) it passes and says so. |
 | `captions_spell_script` | none | Per line, the caption chunks put together spell the script (letters and digits; numbers as the captions show them). |
 | `caption_colours_max` | `max` | At most `max` spoken-caption colours are on screen on any frame. Sound captions (F5) are not spoken captions and are not counted. |
 | `music_under_voice` | `range` | as the core check |

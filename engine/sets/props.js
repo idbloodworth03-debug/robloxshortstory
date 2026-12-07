@@ -472,6 +472,86 @@ export const PROPS = {
     if (tipped) { inner.rotation.z = Math.PI / 2; inner.position.set(0.0, 0.52, 0); }
     g.add(inner); return g;
   },
+
+  // ---- ruins dressing (the `ruins` kit, any wasteland or end-of-the-world street); all blank, no marks or text ----
+  // A concrete road barrier: a sloped profile run along x, chipped corners.
+  barrier({ len = 4, color = '#a8a296' } = {}) {
+    const g = G(), sh = new THREE.Shape();
+    sh.moveTo(-0.6, 0); sh.lineTo(0.6, 0); sh.lineTo(0.42, 0.35); sh.lineTo(0.24, 1.55); sh.lineTo(-0.24, 1.55); sh.lineTo(-0.42, 0.35); sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 2 });
+    geo.translate(0, 0, -len / 2); geo.rotateY(Math.PI / 2);
+    put(g, shadowed(new THREE.Mesh(geo, plastic(color, { roughness: 0.85, clearcoat: 0.05 }))), 0, 0, 0);
+    const chip = rbox(0.5, 0.4, 0.5, matte('#6e695f', 0.9), 0.12); put(g, chip, len / 2 - 0.3, 1.45, 0.05).rotation.set(0.4, 0.3, 0.2);
+    return g;
+  },
+  // A chain-link fence along x: posts, a top rail and a see-through diamond mesh; torn: a gap peeled back at x ~ torn.
+  chainFence({ len = 12, h = 5, color = '#8e908a', torn = null } = {}) {
+    const g = G(), m = metal(color, { roughness: 0.5 });
+    for (let x = -len / 2; x <= len / 2 + 1e-6; x += 3) put(g, cyl(0.1, 0.1, h + 0.2, m, 10), x, (h + 0.2) / 2, 0);
+    const rail = cyl(0.07, 0.07, len, m, 8); rail.rotation.z = Math.PI / 2; put(g, rail, 0, h, 0);
+    const tex = canvasTexture(128, 128, (c, w) => {
+      c.clearRect(0, 0, w, w); c.strokeStyle = color; c.lineWidth = 5;
+      for (let i = -w; i < w * 2; i += 32) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + w, w); c.stroke(); c.beginPath(); c.moveTo(i + w, 0); c.lineTo(i, w); c.stroke(); }
+    });
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    const meshMat = (rx) => { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(rx / 1.2, h / 1.2);
+      return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }); };
+    const span = (x0, x1, lean = 0) => { const w = x1 - x0; if (w <= 0.05) return; const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h - 0.2), meshMat(w)); p.castShadow = true;
+      put(g, p, (x0 + x1) / 2, (h - 0.2) / 2 + 0.1, 0).rotation.x = lean; };
+    if (torn == null) span(-len / 2, len / 2);
+    else { span(-len / 2, torn - 1.2); span(torn + 1.4, len / 2); span(torn - 1.2, torn + 1.4, 0.0); g.children[g.children.length - 1].scale.y = 0.45; g.children[g.children.length - 1].position.y = h * 0.78; }
+    return g;
+  },
+  // A bare dead tree: a leaning trunk and a few thin forked branches.
+  deadTree({ scale = 1, color = '#4a3e34', seed = 1 } = {}) {
+    const g = G(), m = plastic(color, { roughness: 0.85, clearcoat: 0.05 });
+    let s = seed * 9301 + 49297; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const trunk = put(g, cyl(0.3, 0.55, 6.5, m, 10), 0, 3.25, 0); trunk.rotation.z = (r() - 0.5) * 0.16;
+    for (let i = 0; i < 5; i++) {
+      const len = 1.6 + r() * 2.0, a = r() * Math.PI * 2, tilt = 0.6 + r() * 0.5, y = 3.6 + i * 0.6;
+      const b = new THREE.Group(); b.position.set(0, y, 0); b.rotation.set(0, a, tilt); g.add(b);
+      put(b, cyl(0.06, 0.16, len, m, 6), 0, len / 2, 0);
+      const tw = cyl(0.03, 0.07, len * 0.5, m, 5); put(b, tw, 0, len * 0.8, 0).rotation.z = -0.7;
+    }
+    g.scale.setScalar(scale); return g;
+  },
+  // A low pile of broken rounded slabs (never a cube grid): a mound of n chunks.
+  rubble({ scale = 1, color = '#8a8478', seed = 1, n = 8, r = 2.2 } = {}) {
+    const g = G();
+    let s = seed * 7919 + 17; const rn = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const tones = [color, '#6e6a62', '#a39d90', '#5e5a54'];
+    for (let i = 0; i < n; i++) {
+      const w = 0.8 + rn() * 1.8, h = 0.25 + rn() * 0.7, d = 0.6 + rn() * 1.4, a = rn() * Math.PI * 2, rr = rn() * r * (i < 3 ? 0.4 : 1);
+      const chunk = rbox(w, h, d, plastic(tones[i % tones.length], { roughness: 0.9, clearcoat: 0.03 }), Math.min(h, 0.18));
+      put(g, chunk, Math.cos(a) * rr, h / 2 + (i < 3 ? 0.25 : 0), Math.sin(a) * rr).rotation.set((rn() - 0.5) * 0.6, rn() * 3, (rn() - 0.5) * 0.5);
+    }
+    const rod = cyl(0.04, 0.04, 2.2, metal('#6a4a36', { roughness: 0.7 }), 6); put(g, rod, 0.3, 0.9, -0.2).rotation.set(0.5, 0, 0.9); // a bent bar sticking out
+    g.scale.setScalar(scale); return g;
+  },
+  // A rusted drum with a fire in it (static flames; the light flickers in the rig). on: false = cold ashes.
+  fireBarrel({ on = true, color = '#5e3a26' } = {}) {
+    const g = G(), rust = plastic(color, { roughness: 0.8, clearcoat: 0.05 });
+    put(g, rcyl(0.8, 2.6, rust, 0.08, 20), 0, 1.3, 0);
+    for (const y of [0.6, 1.9]) put(g, rcyl(0.84, 0.14, plastic('#4a2e20', { roughness: 0.8 }), 0.04, 20), 0, y, 0);
+    const mats = [];
+    if (on) {
+      const ember = glow('#ff7a2a', 3.2); mats.push(ember); put(g, cyl(0.72, 0.72, 0.1, ember, 20), 0, 2.58, 0);
+      [[0, 0.95, 0, '#ffb040', 4], [0.28, 0.65, 0.12, '#ff7a24', 3.5], [-0.26, 0.7, -0.1, '#ff8a2a', 3.5]].forEach(([x, hh, z, c, k], i) => {
+        const fm = glow(c, k); fm.transparent = true; fm.opacity = 0.92; mats.push(fm);
+        const f = new THREE.Mesh(new THREE.ConeGeometry(0.32 - i * 0.05, hh, 8), fm); put(g, f, x, 2.6 + hh / 2, z);
+      });
+    } else put(g, cyl(0.72, 0.72, 0.1, matte('#2a2622', 0.9)), 0, 2.4, 0);
+    g.userData.glow = mats; g.userData.light = [0, 3.4, 0]; return g;
+  },
+  // A burned-out car shell: matte rust, empty dark windows, flat tyres, sitting low.
+  wreck({ color = '#6a4632' } = {}) {
+    const g = G(), body = plastic(color, { roughness: 0.85, clearcoat: 0.05 }), dark = matte('#141210', 0.95);
+    put(g, rbox(4.4, 1.5, 9.0, body, 0.45), 0, 1.15, 0); put(g, rbox(4.0, 1.4, 5.0, body, 0.4), 0, 2.45, -0.4);
+    put(g, rbox(4.06, 0.95, 4.6, dark, 0.28), 0, 2.55, -0.4);
+    put(g, rbox(3.2, 0.12, 2.2, matte('#3a2a20', 0.9), 0.05), 0, 1.92, 3.0).rotation.x = -0.25; // the hood sprung open
+    for (const [x, z] of [[-2.1, -3], [2.1, -3], [-2.1, 3], [2.1, 3]]) { const w = rcyl(0.8, 0.6, plastic('#1c1a18', { roughness: 0.9 }), 0.15, 24); w.rotation.z = Math.PI / 2; w.scale.set(1, 1, 0.8); put(g, w, x, 0.55, z); }
+    return g;
+  },
 };
 
 /** Build a prop by kind (unknown kinds throw with the list). */

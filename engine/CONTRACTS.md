@@ -161,22 +161,29 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - figures/decals: `default blink happy sad angry scared deadpan shocked`
 - figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand wave point facepalm shrug dance emote decal pose reach hold`
   (dance takes `name: loop1|loop2|loop3`; emote takes `emotion: fear|excitement|sadness|anger|smugness|neutral`; every move takes `ease`, `anticipation`, `overshoot`)
-- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
+- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby ruins` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
   - every room kit: `props: [{ kind, at: [x, z], facing, y, params, name }]` (a name is a `hide:` key), `hide: [names]`,
     `open: { <door name>: 0..1 }`, `openings: { <door name>: { peephole, mailSlot, color, ... } }`. Each door named N
     gives anchors `N` (2.2 inside), `N_sill`, `N_out` (1.4 outside).
   - `house.hallway` params.doors replaces its default doors: `[{ wall: back|left|right, at, kind: entry|interior|closet,
     name, open, peephole: true|'eye'|<height>, mailSlot: true|<height>, color, w, h }]` (the first entry door is the main one).
+  - `ruins` (outdoor, day or night): concrete husks with dark window holes, rubble, a rust wreck, barriers, a torn chain
+    fence, dead trees, dead streetlights, a fire barrel, a far wall with towers, a hazy skyline and smoke plumes. Params
+    `car` `fence` `wall` `smoke` (false = leave out), `fire` (default: on at night; a 'fire' practical). Anchors `center
+    road across wreck barrier fence gap barrel rubble wall spot_l spot_r`.
   - `laundromat`: params lights (false = all off), door, breaker, machines, running, street, strip, lampK, colors. Anchors
     `center door door_sill door_out outside edge breaker breaker_box table chair1 chair2 dryers washers window aisle_l
     aisle_r spot_l spot_r`; dressing names washer1..6 dryers1..3 table chair1 chair2 breaker.
 - props (sets/props.js, also `props:` in a shot): door (+ peephole, mailSlot, slats), glassDoor, washer, dryer
-  (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), ...
-- lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout`
+  (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), barrier (`len`), chainFence (`len`, `h`,
+  `torn`), deadTree (`scale`, `seed`), rubble (`scale`, `seed`, `n`, `r`), fireBarrel (`on`), wreck (`color`), ...
+- lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
+  (`dusk.ash`: a low amber sun about 60 deg off the lens through haze fog, a grey-teal sky fill and a warm rim; params
+  intensity, side (+1/-1), haze, fill, key [x,y,z])
   (`laundromat` + params.off: true = `night.blackout`: black but a faint cold glow through the set's glass; params
   intensity, fill, glow [x,y,z], at [x,y,z], color)
 - shots (`preset:`): `xcu cu mcu medium two-shot ots wide insert low-pov overhead follow walk-with orbit freeze`
-- post grades (`grade:`): `neutral night dread goofy sad hype chill suspense sunset neon`
+- post grades (`grade:`): `neutral night dread goofy sad hype chill suspense sunset neon ash`
 
 ## The Python side
 

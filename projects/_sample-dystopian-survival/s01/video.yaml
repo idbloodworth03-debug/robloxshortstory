@@ -1,0 +1,34 @@
+# Format sample (step 0, NEW FORMAT): one still and one voice sample for the dystopian-survival look. Not a video.
+id: s01
+title: 'Format sample: water for one more day'
+part: 1
+
+sets:
+  street: { kit: ruins, night: false, params: { fire: false } }
+
+beats:
+  - id: B01
+    label: hook
+    lead: 0.03
+    lines:
+      - { id: L01, who: ash, text: "Water. One more day." }   # the hook: 4 words, a number as a word, at most 2.5 s and 3.0 w/s (A3)
+  - id: B02
+    label: setup
+    lines:
+      - { id: L02, who: ash, text: "Day forty-one. The patrol sweeps this street at dusk." }
+      - { id: L03, who: rook, text: "Good news. I found a sock.", pause_before: 0.5 }
+      - { id: L04, who: ash, text: "It's dusk.", pause_before: 0.5 }
+      - { id: L05, who: unit, text: "Curfew is in effect.", fx: device, pause_before: 0.6 }
+
+shots:
+  - id: S01
+    beats: [B01, B02]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: two-shot, on: ash, params: { pos: [0.6, 3.4, 16], look: [1.4, 6.0, -12], lens: 62 } }   # low and wide: sky, far wall and the patrol in the haze
+    cast:
+      ash:  { at: [-1.6, 1.0], facing: 15, decal: default }
+      rook: { at: [1.9, 0.4], facing: -25 }
+      unit: { at: [8.6, -12.2], facing: -35 }
+
+thumb: { shot: S01, at: 1.0, hook: ['ONE MORE', 'DAY OF WATER'], hookColours: ['white', 'red'], badge: 'PART 1', ring: unit }

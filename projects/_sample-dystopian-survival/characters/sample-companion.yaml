@@ -1,0 +1,23 @@
+# Format sample only: the companion (dry humour). One locked decal. Schema: characters/README.md
+id: sample-companion
+name: Rook
+lock: >-
+  A tall young man as a blocky toy figure. Light tan skin. A dusty teal bucket hat. Face decal: sleepy half-lidded
+  eyes and a crooked smirk. A faded red-orange work jacket with a pocket, dark gray pants, one gray boot and one
+  white sneaker, a worn tan shoulder bag.
+build: { height: 1.08, width: 1.0 }
+skin: '#e0b896'
+face:
+  eyes: { shape: half, spacing: 0.09, y: 0.46 }
+  brows: { style: arched, gap: 0.21, len: 0.08 }
+  mouth: { style: smirk, width: 0.075, y: 0.74 }
+hair: { style: short, color: '#5a3a24' }
+headwear: { type: bucket, color: '#4f7470' }
+torso: { color: '#b0583a', material: fabric, print: { type: pocket, color: '#9a4c32' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#3e3c3a' }
+feet: { type: boots, types: [boots, sneakers], colors: ['#4a4846', '#e6e2d8'] }
+accessories:
+  - { type: shoulder-bag, color: '#a08460', side: L }
+decals: [default]
+voice: { kokoro: am_michael, speed: 1.0, pan: 0 }

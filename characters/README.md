@@ -32,8 +32,10 @@ face:                         # the printed decal (engine/figures/decals.js); fr
   colors: { blush, freckles, tongue, mouth }
   ink: '#111111'
 hair: { style: messy|short|spiky|curly|bun|long|buzz|side-part|afro-puff|none, color: '#141414', side: L|R }  # side: side-part
-headwear: { type: beanie|cap|backwards-cap|bucket|hood|headband|headphones|none, color: '#d04030',
-            rib: '#...', brim: '#...', cups: '#...' }          # rib: beanie ribs, brim: cap brim, cups: headphones
+headwear: { type: beanie|cap|backwards-cap|bucket|hood|headband|headphones|visor-helmet|none, color: '#d04030',
+            rib: '#...', brim: '#...', cups: '#...',            # rib: beanie ribs, brim: cap brim, cups: headphones
+            visor: '#0b0c0f', glow: '#8ff3ff', glowK: 3 }        # visor-helmet: a matte shell, a black glossy visor over the
+                              # face (hides the hair), glow = one small round brow lamp; pair it with `decals: []`
 torso:
   color: '#5a6270'
   material: plastic|fabric    # fabric = knit (B3 roughness 0.55-0.75)
@@ -50,6 +52,7 @@ accessories:                  # side: R (default, the character's right) or L
   - { type: shoulder-bag, color: '#b98a55', strap: '#...', side: L }
   - { type: scarf, color: '#...', side: R }
   - { type: lanyard, color: '#d84a3a', card: '#f4f4f0' }       # a blank card
+  - { type: goggles, color: '#...', lens: '#c87a3a', strap: '#2a2622', lift: 0.36 }   # pushed up on the forehead (lift above the eyes)
 decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]   # the allowed expressions (a locked set);
                               # missing or empty = all eight; asking for one not listed shows `default`
 special: late-guest           # optional: a non-standard figure from engine/figures/specials.js (then `params:`)

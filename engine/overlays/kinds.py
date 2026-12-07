@@ -98,7 +98,7 @@ class Tally(Base):
 
     def __init__(self, *a):
         super().__init__(*a)
-        carry = (self.env.carry.get(self.s.get('carry', 'tally')) or {}) if self.cfg_key == 'tally' else {}
+        carry = (self.env.carry.get(self.s.get('carry', 'tally')) or {}) if self.cfg_key == 'tally' or 'carry' in self.s else {}  # a counter carries when it names `carry:`
         m = re.findall(r'\d+', self.s.get('text', ''))
         self.start = self.s.get('start', carry.get('count', int(m[-1]) if m else 0))
         self.steps = []

@@ -1,0 +1,297 @@
+# DYSTOPIAN-SURVIVAL PART TEMPLATE: the skeleton a new part is written from.
+#
+#   npm run new -- <project> <video-id>             copies this file to projects/<project>/<video-id>/video.yaml
+#   npm run video -- <project> <video-id> audio     renders and measures every line, prints the beat sheet
+#   npm run video -- <project> <video-id> preview   540x960 drafts + contact sheet (the look approval)
+#   npm run video -- <project> <video-id> all       render, mix, export, qa, thumb
+#
+# How to fill it in:
+# - Replace every [BRACKETED] placeholder. Keep the beat order of A2's beat map (cfg.beatMap): hook, hook2, setup,
+#   companion, approach, escalation x3, turn, cliffhanger (payoff, reveal, silence, peak), freeze, cta: 14-20 beats.
+# - The creator's direction (formats/dystopian-survival/rules.md) comes first: one clear story line, every cause and
+#   effect explained in plain narration, spoken beats about 3-6 s, the narrator at 2.5-2.9 words per second, the
+#   runtime up to about 75 s, one voice, one speed and one level per character, no whispering, lines that work flat.
+# - Every part is one run: an objective, a deadline, a route, three obstacles each costlier, one cost, one rule tested.
+# - Narration: first person, present tense, a flat field log, numbers as words (the captions show digits).
+# - One or two dry jokes, the first in the companion beat, none after the turn. At most one soft comic sound.
+# - Every time is an anchor (engine/CONTRACTS.md, "Time anchors"), never a typed second, so the picture and sound
+#   follow the measured voices. QA runs the core checks plus the format's buildFail list (format.config.ts).
+# - SFX marked "to build" are not in the library yet (cfg.sfxPalette.toBuild): the first part that uses one adds it
+#   to engine/audio/sfx.py as a reusable sound, then this note goes.
+
+id: pNN
+title: '[WORKING TITLE]'
+part: 0                                    # [N]: this part's number (label, badge and end card use it)
+format: dystopian-survival                 # optional: project.yaml already names it
+overrides: {}                              # config for this video only, e.g. an approved exception: { length: { seconds: [0, 80] } }
+
+# who: keys used below. Point each at a character id (projects/<p>/characters/ or characters/), or delete this
+# block and use the project's cast keys from project.yaml.
+cast:
+  hero:      { character: '[HERO_ID]', role: hero }           # the survivor narrator: voice-over only, carries the gear
+  companion: { character: '[COMPANION_ID]', role: companion } # one locked decal, never blinks, all emotion in the body
+  hunter:    { character: '[HUNTER_ID]', role: hunter }       # the patrol: no face, one cold brow lamp, slow, never touches anyone
+  other:     { character: '[OTHER_ID]', role: other }         # optional: a trader, a stranger, a voice on the radio
+
+sets:                                      # one route per part, left to right on screen toward the destination
+  ruins: { kit: ruins, night: false, params: { fire: false } }       # day exterior: husks, rubble, wreck, fence, far wall, smoke
+  ruins_night: { kit: ruins, night: true, params: { fire: true } }   # night: the fire barrel and the wall's tower lamps
+  shelter: { kit: house.living, night: true, params: { lamp: true } } # an interior with the lights off but one
+
+marks:                                     # named times the sound, overlays and QA use
+  reveal: 'L16.end'                        # A2: the key reveal word (about 83%); every sound cuts dead on it
+  peak: 'B15'                              # A2: the biggest hit (about 85%), after 0.8-1.2 s of total silence
+
+beats:
+  # 1. HOOK (0-3.5%): a stark, literal survival fact with a number (as a word) and stakes. At most 2.5 s and 6 words.
+  #    The day is not spoken here: the DAY readout shows it from frame 1, and the narrator says it in B02 or B03.
+  #    Frame 1 is already in the world; the narrator starts within 0.1 s. No intro, title or greeting.
+  - id: B01
+    label: hook
+    lead: 0.03
+    tail: 0.1
+    lines:
+      - { id: L01, who: hero, text: "[THE COUNT OF THE SUPPLY, E.G. WATER FOR ONE MORE DAY]." }
+  # 2. HOOK 2 (to about 6.5%): a plain new fact that makes it worse. Never a restatement.
+  - id: B02
+    label: hook2
+    lines:
+      - { id: L02, who: hero, text: "Day [N IN WORDS]. [A PLAIN NEW FACT THAT MAKES IT WORSE]." }
+  # 3. SETUP (to about 17%): where and when, the objective, and the rule that will matter ("[RULE], says the notebook.").
+  - id: B03
+    label: setup
+    lines:
+      - { id: L03, who: hero, text: "[THE OBJECTIVE AND ITS DEADLINE]." }
+      - { id: L04, who: hero, text: "[THE RULE, WORD FOR WORD], says the notebook.", pause_before: 0.5 }
+  # 4. COMPANION + PLAN (17-25%): the companion, the plan, the first dry joke.
+  - id: B04
+    label: companion
+    lines:
+      - { id: L05, who: hero, text: "[NAME] [THE PLAN]. [WHAT IT COSTS]." }
+      - { id: L06, who: companion, text: "[COMPANION LINE, FOUR TO SEVEN WORDS].", pause_before: 0.4 }
+  # 5. APPROACH (25-34%): moving out, then 1.5-2 s sound only: the patrol's signature (a far siren or scanner chirp).
+  - id: B05
+    label: approach
+    lines:
+      - { id: L07, who: hero, text: "[MOVING OUT: WHERE AND HOW]." }
+  - id: B06
+    label: approach
+    dur: 1.8
+  # 6. ESCALATION (34-62%): three obstacles, each costlier. The cost lands on the counter or the notebook on its word.
+  #    A second dry joke may land in the first half; none after the turn.
+  - id: B07
+    label: escalation
+    lines:
+      - { id: L08, who: hero, text: "[OBSTACLE ONE: A ROUTE CLOSES]." }
+      - { id: L09, who: companion, text: "[THE COMPANION'S WRONG-MOMENT OPTIMISM]." }
+  - id: B08
+    label: escalation
+    lines:
+      - { id: L10, who: hero, text: "[OBSTACLE TWO: A TRADE OR A COST]." }
+      - { id: L11, who: hero, text: "[THING]. [FLAT VERDICT]." }
+  - id: B09
+    label: escalation
+    lines:
+      - { id: L12, who: hero, text: "[OBSTACLE THREE: THE PATROL COMES CLOSER]." }
+      - { id: L13, who: hunter, text: "[A FIXED BROADCAST PHRASE, THREE TO SIX WORDS].", fx: device, pause_before: 0.6 }
+  # 7. TURN (62-72%): the plan breaks (the light changes, the siren stops, the patrol turns the wrong way, the supply
+  #    runs out). About 1.2 s sound only, then one line. No jokes from here on.
+  - id: B10
+    label: turn
+    dur: 1.2
+  - id: B11
+    label: turn
+    lines:
+      - { id: L14, who: hero, text: "[WHAT JUST BROKE THE PLAN]." }
+  # 8. CLIFFHANGER (72-92%): the rule pays off, the consequence, someone in danger, the silence, the peak.
+  - id: B12
+    label: cliffhanger
+    lines:
+      - { id: L15, who: hero, text: "[THE RULE PAYS OFF]." }
+  - id: B13
+    label: cliffhanger
+    tail: 0.05                             # the reveal word ends the beat: the silence starts on it
+    lines:
+      - { id: L16, who: hero, text: "[THE CONSEQUENCE, ENDING ON THE REVEAL WORD]." }
+  - id: B14
+    label: cliffhanger
+    dur: 1.0                               # total silence (cfg.scare.silence 0.8-1.2 s)
+  - id: B15
+    label: cliffhanger
+    lead: 0.8                              # the peak hits on frame 1 of the beat; a hold before the line
+    lines:
+      - { id: L17, who: hero, text: "[SOMEONE IS IN DANGER: THIS PART'S CLIFFHANGER TYPE]." }
+  # 9. FREEZE (about 92%): the 0.5 s stinger beat, the red flash, the end card ...
+  - id: B16
+    label: freeze
+    dur: 0.5
+  #    ... and the CTA over the last 4.0-4.5 s (10-14 words).
+  - id: B17
+    label: cta
+    lead: 0.0
+    min: 4.0
+    lines:
+      - { id: L18, who: hero, text: "Hit [GOAL IN WORDS] likes for part [N PLUS ONE IN WORDS]." }
+      - { id: L19, who: hero, text: "Before [THE DANGER, ENDING ON A CONCRETE NOUN]." }
+
+shots:
+  # Opening (C): a wide or medium of the hero doing something practical in the haze, an insert on the counted thing,
+  # a wide of the obstacle, a two-shot introducing the companion. At least two wides per part where the ruins are
+  # bigger than the people: low cameras, wide lenses (`lens` is the vertical FOV in degrees: 55-65 wides, 35-45 close).
+  # The route runs left to right on screen; a retreat runs right to left. Hard cuts only.
+  - id: S01
+    beats: [B01]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: wide, on: hero, params: { height: 1.2, lens: 60 } }   # the hook: the hero small in the haze
+    cast:
+      hero: { at: [-1.5, 1], facing: 20, decal: deadpan }
+    actions:
+      - { who: hero, do: look, target: [0, 1.2, 3], at: 0, dur: 0.8 }   # checking the bottle
+  - id: S02
+    beats: [B02]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: insert, on: hero }      # insert 1 of 2: the counted thing (the bottle, the battery)
+    cast:
+      hero: { at: [-1.5, 1], facing: 20 }
+  - id: S03
+    beats: [B03]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1, haze: 1.2 } }
+    camera: { preset: wide, on: hero, params: { lens: 62 } }   # the obstacle: the far wall, the fence, the open ground
+    cast:
+      hero: { at: [-1.5, 1], facing: 180 }
+  - id: S04
+    beats: [B04]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: two-shot, on: companion, params: { lens: 50 } }   # locked off: the joke lands on a beat of silence
+    cast:
+      companion: { at: [1.8, 0.4], facing: camera }
+      hero: { at: [-1.6, 1], facing: companion, decal: deadpan }
+    actions:
+      - { who: companion, do: shrug, at: 'L06.end+0.1' }
+  - id: S05
+    beats: [B05]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: follow, on: hero }      # moving out, left to right
+    cast:
+      hero: { at: [-4, 1], facing: 90 }
+      companion: { at: [-6, 0.6], facing: 90 }
+    actions:
+      - { who: hero, do: walk, to: [2, 1], at: 0, speed: 1.0 }
+      - { who: companion, do: walk, to: [0, 0.6], at: 0.2, speed: 1.0 }
+  - id: S06
+    beats: [B06]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1, haze: 1.4 } }
+    camera: { preset: wide, on: hunter, params: { lens: 58 } }   # sound only: the lamp far off in the haze (parts 1-2)
+    cast:
+      hunter: { at: [9, -14], facing: -30 }
+  - id: S07
+    beats: [B07]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: medium, on: hero }
+    cast:
+      hero: { at: [0, 1], facing: 90, decal: scared }
+      companion: { at: [-2, 0.6], facing: 90 }
+  - id: S08
+    beats: [B08]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: ots, on: companion }
+    cast:
+      companion: { at: [1.5, 0], facing: hero }
+      hero: { at: [-1.5, 1], facing: companion, decal: deadpan }
+  - id: S09
+    beats: [B09]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1, haze: 1.2 } }
+    camera: { preset: low-pov, on: hero, params: { height: 0.5 } }   # hiding behind the wreck; the patrol at the back
+    cast:
+      hero: { at: [0, 2], facing: camera, decal: scared }
+      hunter: { at: [6, -10], facing: hero }    # far and small; at least 20 px from everyone at phone size
+    actions:
+      - { who: hunter, do: look, target: hero, at: 'L13', dur: 0.8 }   # it turns its head and scans; still otherwise
+  - id: S10
+    beats: [B10, B11]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1, until: 'B10+0.2' } }   # the turn: the light changes
+    camera: { preset: wide, on: hero, params: { lens: 60 } }
+    cast:
+      hero: { at: [-1, 1], facing: 180, decal: shocked }
+      companion: { at: [1.5, 0.5], facing: 180 }
+  - id: S11
+    beats: [B12, B13]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: mcu, on: hero, params: { push: 0.1, lens: 40 } }
+    cast:
+      hero: { at: [-1, 1], facing: 60, decal: scared }
+    actions:
+      - { who: hero, do: turn, target: [4, 1.5, -8], at: 'L16', dur: 1.2 }
+  - id: S12
+    beats: [B14, B15]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1, haze: 1.3 } }
+    camera: { preset: insert, on: hunter }    # insert 2 of 2: the [TELL] lamp
+    cast:
+      hunter: { at: [0, 0], facing: camera }
+    fx:
+      - { do: shake, at: peak, size: big }
+  - id: S13
+    beats: [B16, B17]
+    set: ruins
+    light: { rig: dusk.ash, params: { side: 1 } }
+    camera: { preset: freeze, on: hero }      # static, pitched about 1.7 deg so the action sits above the card
+    cast:
+      hero: { at: [0, 0], facing: camera, decal: scared }   # toward the lens: the danger behind them, never between
+      companion: { at: [1.6, -0.4], facing: camera }
+      hunter: { at: [3, -8], facing: hero }   # its [TELL] in the same frame whenever the type allows
+    fx:
+      - { do: freeze, at: B16, flash: red, ring: hunter }   # the red flash, the punch-in, the ring round the lamp
+
+sfx:
+  - { id: wind.ash, at: start, gain: -17 }         # A3: frame 1, the wasteland bed under the hook (to build)
+  - { id: womp, at: 'L06.end+0.05', gain: -8 }     # the one soft comic sound, just after the punch word (or none)
+  - { id: siren.far, at: B06, gain: -6 }           # the APPROACH: the patrol's signature, sound only (to build)
+  - { id: scanner.chirp, at: 'L13-0.4', gain: -4 } # the scanner before the broadcast (to build)
+  - { id: step.concrete, at: B10, gain: -6 }       # the turn: heavy, even footsteps, then they stop
+  - { id: hit.slam, at: peak, gain: 0 }            # the biggest hit: the loudest sound in the video
+  - { id: sting.horror, at: B16, gain: -6 }        # the stinger on the freeze frame, quieter than the peak
+
+music:                                             # registry moods; levels are RMS dBFS before the master (E1)
+  - { mood: dread, from: B02, to: B06, level: -31 }                 # wasteland: the default bed under narration
+  - { mood: dread, from: B07, to: B10, level: -31, cut: hard }      # none in the sound-only beats
+  - { mood: suspense, from: B11, to: reveal, level: -40, cut: hard } # stalk: the patrol is near; cut dead on the reveal
+  - { mood: dread, from: B17, to: end, level: -33.5, cut: hard }    # the CTA drone, cut clean on the last frame
+
+ambience:
+  - { id: wind.ash, from: start, to: reveal, level: -46 }    # the default bed; cut dead (8 ms) on the reveal word (to build)
+  - { id: heartbeat, from: B12, to: reveal, level: -24 }     # only in the last 30%
+  - { id: wind.ash, from: peak, to: end, level: -52 }        # after the hit (to build)
+
+silence:
+  - { from: reveal, to: peak }                     # fx and music at digital zero (0.8-1.2 s)
+
+overlays:
+  - { type: label, text: "[SERIES] – PART [N]", from: S02, to: B16 }   # fades in at the first cut after the hook; off on the freeze
+  - { type: readout, text: "DAY [N] · [TIME]", from: start, to: B16, steps: [{ at: B10, text: "DAY [N] · [LATER TIME]" }] }
+  - { type: counter, text: "[SUPPLY]: [COUNT]", carry: supply, from: S02, to: B16, tick: { at: 'L10@[WORD]', value: '[COUNT MINUS ONE]' } }  # starts at carry.yaml's supply count; changes on its word
+  - { type: progress, count: 5, value: 1, from: L03, until: 'L03+2.5' }   # stops left on the map (at most twice a part)
+  - { type: list, style: handwritten, items: ["[NUMBER]. [THE RULE, WORD FOR WORD]"], circle: 1, from: L04, until: 'L04+4.2' }   # the notebook: held at least 4 s, red circle from the spoken number
+  - { type: name_tag, who: companion, text: "[NAME] – [DRY STAT]", from: L05, to: B05 }   # once per character per series
+  - { type: stamp, text: "[ITEM]: LOST", at: 'L11@[VERDICT]' }          # on the verdict word; at most 2 a part
+  - { type: sfx_caption, text: "SIREN.", at: B06 }                       # sound-only beats only; 0.5 s
+  - { type: sfx_caption, text: "[SFX WORD].", at: peak, size: big }     # the biggest hit's caption holds to its beat's end
+  - { type: end_card, goal: '[GOAL]', part: '[N PLUS ONE]', from: B16, to: end }   # "[GOAL] LIKES = PART [N+1]"
+
+captions:
+  marks:                                           # chunk and colour a line by hand (default: automatic, 1-3 words, <= 14 chars)
+    L01: { chunks: ['[SUPPLY]', 'FOR 1', 'MORE DAY.'], colours: { '[SUPPLY]': key } }
+
+cta: { line: L18, card: { goal: '[GOAL]', text: 'LIKES = PART [N PLUS ONE]' } }
+thumb: { shot: S13, at: 0.2, hook: ['[WHITE LINE: THE SITUATION]', '[RED LINE: THE STAKES]'], hookColours: ['white', 'red'], badge: 'PART [N]', ring: hunter }

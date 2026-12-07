@@ -1,0 +1,8 @@
+# Format sample, not a real series: the dystopian-survival look and voice test (step 0, NEW FORMAT).
+# The real series cast, sets and voices are built at the NEW SERIES step in their own project.
+name: Dystopian survival format sample
+format: dystopian-survival
+cast:
+  ash:  { character: sample-survivor, role: hero }
+  rook: { character: sample-companion, role: companion }
+  unit: { character: sample-hunter, role: hunter }
