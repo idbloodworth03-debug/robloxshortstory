@@ -87,9 +87,10 @@ export function buildFigure(spec, cfg) {
   const geo = { HR, HH, eyeY: eyeLocalY(spec.face, cfg, HH), eyeAng: eyeAngle(spec.face, cfg) };
   addHair(skull, spec.hair, spec.headwear, geo, F);
   addHeadwear(skull, spec.headwear, geo, topCol);
+  const features = featuresMarker(spec.face, cfg, geo); skull.add(features);
 
   const rig = { root, hips, body, torso, neck, head, skull, armR: arms[0], armL: arms[1], legR: legs[0], legL: legs[1], face,
-    parts: { head: skull, face: face.mesh, body: root, hands },
+    parts: { head: skull, face: face.mesh, features, body: root, hands },
     rest: { armR: [0, 0, 0], armL: [0, 0, 0], legR: [0, 0, 0], legL: [0, 0, 0], head: [0, 0, 0], body: [0, 0, 0] },
     restPos: { armR: arms[0].position.y, armL: arms[1].position.y },
     dims: { legLen: legH, hipY, armLen: armH + handH, headY: neck.position.y + hipY + HH / 2, height: F.height, legD } };
@@ -103,6 +104,20 @@ export function buildFigure(spec, cfg) {
   root.userData.rig = rig;
   root.userData.spec = spec;
   return root;
+}
+
+// An invisible box over the printed eyes and mouth only (not the decal strip under hair or caps):
+// the <cast>.features screen track that captions and overlays keep clear of.
+function featuresMarker(face, cfg, geo) {
+  const band = geo.HH * (cfg.face?.heightFrac ?? 0.78);
+  const ey = face?.eyes?.y ?? ((cfg.face?.eye?.y?.[0] ?? 0.42) + (cfg.face?.eye?.y?.[1] ?? 0.47)) / 2;
+  const my = face?.mouth?.y ?? cfg.face?.mouth?.y ?? 0.74;
+  const top = -0.02 + band / 2 - (ey - 0.12) * band, bot = -0.02 + band / 2 - (my + 0.09) * band;
+  const ang = Math.min(geo.eyeAng * 1.8, ((cfg.face?.arcDeg ?? 171) * Math.PI / 180) / 2);
+  const w = 2 * geo.HR * Math.sin(ang), d = geo.HR * (1 - Math.cos(ang)) + 0.01;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, top - bot, d), new THREE.MeshBasicMaterial());
+  m.name = 'FEATURES'; m.visible = false; m.position.set(0, (top + bot) / 2, geo.HR - d / 2 + 0.005);
+  return m;
 }
 
 // Where the eyes sit on the head (head-centre coordinates): used for glasses.

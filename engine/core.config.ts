@@ -209,6 +209,7 @@ const core = {
 
   // C1/C2: camera and shot grammar
   camera: {
+    clampMaxFov: 70,                         // indoors the camera stays inside the room; a pulled-in framing widens to at most this vertical fov (shot params.clamp: false = cutaway)
     // C1: vertical fov in degrees (flat inserts 26; close-ups and MCUs 33-48; mediums and medium-wides 55-64;
     // wides and floor-level POVs 72-92). One default per preset, inside its range.
     fov: { xcu: 33, cu: 38, mcu: 44, medium: 58, wide: 80, insert: 26, mediumWide: 62, lowPov: 80 },
@@ -360,7 +361,7 @@ const core = {
     styles: {},                               // F3: named role styles { colour, italic, jitterPx, jitterEveryFrames, scale } (formats add)
     autoKey: 'last',                          // engine: with no caption marks, colour the last chunk of each narrator sentence of 2+ chunks 'key' (false: off)
     yCandidates: [1210, 1250, 1290, 1330, 1170, 1130], // engine (Parts 3-4): capitals y tried per shot until no tracked face is touched
-    keepClear: ['face'],                      // F1/F6: tracks.json objects (<cast>.<part>) captions and overlays keep off
+    keepClear: ['features'],                  // F1/F6: tracks.json objects (<cast>.<part>) captions and overlays keep off (features = printed eyes + mouth)
     keepMarginPx: 6,                          // Parts 3-4: px between a caption's ink and a keep-clear box
     jitter: [[1, -0.67], [-1, 0.67], [0.67, 0.67], [-0.67, -0.67]], // Parts 1-4: the jitter offsets (x jitterPx), changed every jitterEveryFrames
     dropFullStop: true,                       // Parts 1-4: a chunk drops a lone trailing full stop ('...', '?', '!' and ',' stay)
@@ -387,7 +388,7 @@ const core = {
     list: { size: 56, gap: 20, top: 300, width: 760, paper: '#ECE2B8', ink: '#282A46', marker: '#FF2E2E', slideFrames: 8, circleDraw: 0.4, tilt: -1.2 }, // engine (Parts 2-4's rule strip)
     tracked: { size: 44, gapPx: 16 },                    // engine: tracked_text above its anchor
     reveal: { size: 72, capsY: 760, maxWidth: 760, lineGap: 16 }, // engine: payoff text built word by word (A8)
-    keepClear: ['face'],                                 // F6: tracks.json parts every overlay keeps off (name tags: always the face)
+    keepClear: ['features'],                             // F6: tracks.json parts every overlay keeps off (name tags: always the face)
     endCard: { box: [830, 560], radius: 44, fill: 0.59, outline: 3, outlineAlpha: 0.27, centre: [500, 995], heart: { size: 96, y: 785, pulse: 0.12, hz: 1.25, colour: '#FF4060' }, lines: { size: 174, stroke: 12, shadow: 6, y: [973, 1167], maxWidth: 780 }, pulse: 0.012, bounce: 0.32, minHold: 4.5 },
   },
 

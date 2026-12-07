@@ -45,8 +45,19 @@ export async function loadCtx(project: string, video: string): Promise<Ctx> {
   const core = await loadCore(), format = await loadFormat(formatName);
   const cfg = deepMerge<any>(core, format, projectSpec.overrides, videoSpec.overrides, { format: formatName });
 
-  // cast: the project's default cast, then the video's (a video entry may override outfit/voice fields)
-  const castSpec = deepMerge<any>(projectSpec.cast ?? {}, videoSpec.cast ?? {});
+  // cast: the project's default cast, then the video's (a video entry may override outfit/voice fields).
+  // A video entry under a key the project doesn't have (a template's role keys: hero, friend...) takes the place of the
+  // project member with the same role; a missing or [PLACEHOLDER] character is filled from that member.
+  const pc: any = projectSpec.cast ?? {}, vc: any = videoSpec.cast ?? {};
+  const castSpec: any = { ...pc };
+  for (const [k, c] of Object.entries<any>(vc)) {
+    const byRole = !pc[k] && c?.role ? Object.keys(pc).find((pk) => pc[pk]?.role === c.role && !(pk in vc)) : undefined;
+    const base = pc[k] ?? (byRole ? pc[byRole] : {});
+    if (byRole) delete castSpec[byRole];
+    const merged = deepMerge<any>(base, c ?? {});
+    if (!c?.character || /^\[.*\]$/.test(String(c.character))) merged.character = base.character ?? c?.character;
+    castSpec[k] = merged;
+  }
   const cast: Ctx['cast'] = {};
   for (const [key, c] of Object.entries<any>(castSpec)) {
     const id = c.character ?? key;

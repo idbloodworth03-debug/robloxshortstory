@@ -160,7 +160,7 @@ function build(job) {
     point(target, t) {
       if (target === undefined || target === null) return null;
       const str = typeof target === 'string' ? target : null;
-      const m = str && /^([\w-]+)\.(hands?|handR|handL|head|face|body)$/.exec(str);
+      const m = str && /^([\w-]+)\.(hands?|handR|handL|head|face|features|body)$/.exec(str);
       if (m && actors[m[1]]) {
         if (m[2].startsWith('hand')) return handWorld(m[1], t, m[2] === 'handR' ? 'R' : m[2] === 'handL' ? 'L' : null);
         const s = stateOf(m[1], t); if (!s) return null;
@@ -239,8 +239,23 @@ function build(job) {
   }
 
   let focusDist = 5;
+  // Indoors the camera never leaves the room: a framing that would put it behind a wall (a wide two-shot in 9:16) is
+  // pulled in along its line of sight to stay inside, and the lens widens to keep the same framing (capped).
+  const CB = !set.outdoor && set.bounds && camSpec.params?.clamp !== false ? set.bounds : null;
+  function keepInside(o) {
+    if (!CB) return o;
+    const m = 0.45, x0 = CB.x0 + m, x1 = CB.x1 - m, z0 = CB.z0 + m, z1 = CB.z1 - m, y1 = (CB.h ?? 9.5) - m;
+    const L = o.look, P = o.pos, inside = (v) => v.x >= x0 && v.x <= x1 && v.z >= z0 && v.z <= z1 && v.y <= y1;
+    if (inside(P) || !inside(L)) return o;
+    let s = 1;
+    const lim = (a, b, lo, hi) => { const d = b - a; if (b > hi && d > 0) s = Math.min(s, (hi - a) / d); if (b < lo && d < 0) s = Math.min(s, (lo - a) / d); };
+    lim(L.x, P.x, x0, x1); lim(L.z, P.z, z0, z1); lim(L.y, P.y, -Infinity, y1);
+    s = Math.max(0.05, s);
+    const fov = Math.min(cfg.camera?.clampMaxFov ?? 70, (2 * Math.atan(Math.tan((o.fov * Math.PI) / 360) / s) * 180) / Math.PI);
+    return { ...o, pos: L.clone().lerp(P, s), fov };
+  }
   function setTime(t) {
-    const o = cam(t);
+    const o = keepInside(cam(t));
     const te = o.freezeAt ?? t;
     for (const k of castKeys) actors[k].apply(te);
     camera.position.copy(o.pos); camera.up.copy(o.up ?? V(0, 1, 0)); camera.fov = o.fov; camera.aspect = aspect;
@@ -286,7 +301,7 @@ function build(job) {
     const out = {};
     for (const k of castKeys) {
       const p = actors[k].rig.parts ?? {};
-      out[`${k}.head`] = boxOf([p.head]); out[`${k}.face`] = boxOf([p.face]); out[`${k}.body`] = boxOf([figs[k]]);
+      out[`${k}.head`] = boxOf([p.head]); out[`${k}.face`] = boxOf([p.face]); out[`${k}.features`] = boxOf([p.features ?? p.face]); out[`${k}.body`] = boxOf([figs[k]]);
       out[`${k}.hands`] = boxOf(p.hands ?? []);
     }
     for (const [id, pr] of Object.entries(props)) out[`prop:${id}`] = boxOf([pr.g]);

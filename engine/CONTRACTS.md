@@ -46,6 +46,8 @@ format: horror-comedy         # optional, default from project.yaml
 aspect: '9:16'                # optional; '16:9' only if the format allows it
 overrides: {}                 # config overrides for this video only
 cast:                         # key -> character (projects/<p>/characters/ then characters/); role from the format
+                              # a key the project lacks (template role keys) replaces the project member with that role;
+                              # a missing or [PLACEHOLDER] character is filled from that member
   milo:  { character: milo,  role: hero }
   brody: { character: brody, role: friend, overrides: { headwear: { color: '#2f6fe0' } } }
 sets:                         # named set instances used by shots
@@ -134,7 +136,7 @@ hand-edited), `preview/contact-sheet.jpg` + `preview/preview.mp4`, `final/<p>-<v
 ### tracks.json (one per rendered clip)
 ```json
 { "shot": "S01", "fps": 30, "w": 1080, "h": 1920, "frames": 52,
-  "objects": { "brody.head": [[x0,y0,x1,y1] | null, ...], "brody.face": [...], "brody.body": [...], "brody.hands": [...],
+  "objects": { "brody.head": [[x0,y0,x1,y1] | null, ...], "brody.face": [...], "brody.features": [...], "brody.body": [...], "brody.hands": [...],
                "prop:ph": [...], "anchor:<name>": [[x, y] | null, ...] } }
 ```
 Boxes are screen pixels at the export size, one entry per frame (null when off screen). The overlays use them for

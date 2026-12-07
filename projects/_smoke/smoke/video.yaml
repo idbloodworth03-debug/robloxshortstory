@@ -1,0 +1,20 @@
+# `npm run smoke` uses this: one 30-word line, one shot (day park). The night still reuses the shot in the night set.
+id: smoke
+title: Engine smoke test (npm run smoke)
+sets:
+  day:   { kit: park, night: false }
+  night: { kit: house.living, night: true, params: { lamp: true } }
+beats:
+  - id: B01
+    lines:
+      - { id: L01, who: milo, text: "This is the toy studio smoke test. One line, two stills and a short clip, all made on this computer, to prove that the whole engine still works fine today." }
+shots:
+  - id: S01
+    beats: [B01]
+    set: day
+    light: { rig: day.exterior }
+    camera: { preset: medium, on: milo }
+    cast:
+      milo: { at: [0, 0], facing: camera }
+    actions:
+      - { who: milo, do: wave, at: 0.3, dur: 0.9 }

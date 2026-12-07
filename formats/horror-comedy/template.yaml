@@ -166,7 +166,7 @@ shots:
     beats: [B04]
     set: home
     light: { rig: night.practical, params: { intensity: 1.0 } }
-    camera: { preset: two-shot, on: friend }   # locked off: a comedy beat
+    camera: { preset: two-shot, on: friend, params: { az: -25 } }   # locked off: a comedy beat; az keeps the TV out of the lens
     cast:
       friend: { at: [1, 0], facing: camera }
       hero: { at: [-2.5, 1], facing: friend }
@@ -198,7 +198,7 @@ shots:
     light: { rig: night.flashlight, params: { intensity: 1.0 } }
     camera: { preset: cu, on: hero }
     cast:
-      hero: { at: [-2, 1], facing: 120, decal: scared }
+      hero: { at: [-2, 1], facing: 170, decal: scared }   # the door is about 45 deg off his facing, so the look stays three-quarter
     actions:
       - { who: hero, do: look, target: door, at: 'L08', dur: 0.6 }
   - id: S08
@@ -255,7 +255,7 @@ shots:
     light: { rig: night.practical, params: { intensity: 1.0 } }
     camera: { preset: freeze, on: friend }  # static, pitched about 1.7 deg so the action sits above the card
     cast:
-      friend: { at: [0, 0], facing: 180 }
+      friend: { at: [0, 0], facing: camera }   # toward the lens: the threat stands behind him, never between
       threat: { at: [0, -3], facing: friend }  # its [TELL] in the same frame whenever the type allows
     actions:
       - { who: friend, do: hold, target: door, at: 0 }

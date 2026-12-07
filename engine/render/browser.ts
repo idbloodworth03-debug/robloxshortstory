@@ -5,6 +5,8 @@
 // (SwiftShader, llvmpipe, softpipe); otherwise the browser is closed and relaunched with cfg.render.chromiumArgs.
 // The probe result is remembered for the process, so parallel workers do not each probe again.
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import path from 'node:path';
 import type { StageLog } from '../lib/log.ts';
 
 const require = createRequire(import.meta.url);
@@ -19,8 +21,13 @@ const SWIFT = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swi
 export type Launched = { browser: any; renderer: string; gpu: boolean; args: string[] };
 let chosen: { args: string[]; renderer: string; gpu: boolean } | null = null;
 
+// Playwright is used from the project if installed there, else from the global npm folder (no NODE_PATH needed).
 export function chromium(): any {
-  return require('playwright').chromium;
+  try { return require('playwright').chromium; } catch { /* not local */ }
+  let root = '';
+  try { root = execSync('npm root -g', { encoding: 'utf8' }).trim(); } catch { /* no npm */ }
+  try { return createRequire(path.join(root, 'noop.js'))('playwright').chromium; } catch { /* not global either */ }
+  throw new Error(`Playwright not found (looked in the project and ${root || 'the global npm folder'})`);
 }
 
 async function probe(browser: any): Promise<string> {

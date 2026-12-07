@@ -30,7 +30,7 @@ class Env:
         self.tracks, self.fx, self.carry = tracks, fx, carry or {}
         self.cast = resolved.get('cast') or {}
         self.freeze_hide = set(fx.freeze_cfg.get('hide', [])) if fx.freeze else set()
-        self.keep_parts = self.cfg.get('captions', {}).get('keepClear', ['face'])
+        self.keep_parts = self.cfg.get('captions', {}).get('keepClear', ['features'])
         self.overlays = []
         self._kc = {}
 

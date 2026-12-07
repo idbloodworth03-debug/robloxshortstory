@@ -381,7 +381,7 @@ def layout_check(q, p):
     tol = q.Qc.get('layoutTolPx', 1)
     sx0, sy0, sx1, sy1 = q.layout['safe']
     exempt = {'ring', 'tracked'}
-    parts = set(q.cfg.get('captions', {}).get('keepClear', ['face'])) | set(q.cfg.get('overlays', {}).get('keepClear', ['face']))
+    parts = set(q.cfg.get('captions', {}).get('keepClear', ['features'])) | set(q.cfg.get('overlays', {}).get('keepClear', ['features']))
     out_safe, overl, faces = {}, {}, {}
     for fi, boxes in enumerate(q.frame_boxes):
         live = [b for b in boxes if b['settled'] and b['kind'] not in exempt]
