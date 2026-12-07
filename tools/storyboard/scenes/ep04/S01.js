@@ -34,10 +34,10 @@ import { brodyHeadPoints, guestFingertip, doorwayCheck, guestPointsP3 } from '..
 import { shotBake, punchIn } from '../../lib/ep02v2-s0813.js';
 import {
   setupStateP4, makeApartmentP4, makeFrozenGuest, makeBrodyAtFreeze, lightStateP4, shadowEdgeP4, beamCoverage, coneCovers,
-  S19_CAMERA, mkCam, DOORS, BEATS_P4, setBrodyTurnP4,
+  S19_CAMERA, mkCam, DOORS, BEATS_P4,
 } from '../../lib/ep04-set.js';
 import { P, v3, r2, silGapP4, contact3dP4, pxP4, layoutP4, feetP4, guestColourPts } from '../../lib/ep04-shots-apt.js';
-import { segOfG1, brodyB13, liveBeam, pushS01b, subsG1, FPS } from '../../lib/ep04-anim-g1.js';
+import { segOfG1, setBrodyB13, liveBeam, pushS01b, subsG1, FPS } from '../../lib/ep04-anim-g1.js';
 import { animBake } from '../../lib/ep03-anim-g4.js';
 
 export const CAMERA = { pos: S19_CAMERA.pos.slice(), target: S19_CAMERA.target.slice(), fov: S19_CAMERA.fov, label: 'S01' };
@@ -86,7 +86,7 @@ export default async function ({ W, H, params, renderer }) {
   if (seg.id === 'S01a') punchIn(camera, W, H, MATCH_P3.zoom, MATCH_P3.fix[0] * W / 1080, MATCH_P3.fix[1] * H / 1920);   // frame 1 = Part 3's last picture
   const beam = brody ? liveBeam(scene, L, guest, brody) : null;
   const setState = (t) => {
-    if (brody) { const b = brodyB13(seg.ep(t)); setBrodyTurnP4(brody, b.turnK, { dip: b.dip, lean: b.lean }); beam.aim(); }
+    if (brody) { setBrodyB13(brody, seg.ep(t)); beam.aim(); }
     if (seg.id === 'S01b') { camera.position.copy(camPos).addScaledVector(camDir, pushS01b(t, seg.frames)); camera.updateMatrixWorld(true); }
   };
   const focusFn = brody ? () => brodyHeadPoints(brody).centre.lerp(tip0, 0.5) : () => focus;

@@ -35,10 +35,10 @@ import { brodyHeadPoints, guestFingertip } from '../../lib/ep03-set.js';
 import { shotBake } from '../../lib/ep02v2-s0813.js';
 import {
   setupStateP4, makeApartmentP4, makeFrozenGuest, makeBrodyAtFreeze, lightStateP4, shadowEdgeP4, wallShadowTop, SHADOW_P4,
-  S19_CAMERA, mkCam, BEATS_P4, WORDS_P4, excludeFromShadow, forearmMeshes, setBrodyTurnP4,
+  S19_CAMERA, mkCam, BEATS_P4, WORDS_P4, excludeFromShadow, forearmMeshes,
 } from '../../lib/ep04-set.js';
 import { P, v3, r2, r3, pxP4, layoutP4, silGapP4, navyLift, guestColourPts } from '../../lib/ep04-shots-apt.js';
-import { segOfG1, brodyB13, liveBeam, bulbS02b, raiseB03 } from '../../lib/ep04-anim-g1.js';
+import { segOfG1, brodyB13, setBrodyB13, liveBeam, bulbS02b, raiseB03 } from '../../lib/ep04-anim-g1.js';
 import { animBake } from '../../lib/ep03-anim-g4.js';
 
 export const CAMERA = { pos: S19_CAMERA.pos.slice(), target: [5.64, 5.29, 8.62], fov: 28, label: 'S02 (the close, S19 position)' };
@@ -85,7 +85,7 @@ export default async function ({ W, H, params, renderer }) {
   // ---------------------------------------------------------------------------------------- the clips
   const beam = liveBeam(scene, L, guest, brody);
   const setState = (t) => {
-    const b = brodyB13(seg.ep(t)); setBrodyTurnP4(brody, b.turnK, { dip: b.dip, lean: b.lean }); beam.aim();
+    setBrodyB13(brody, seg.ep(t)); beam.aim();
     if (raised) beam.from(bulbS02b(seg.bt(t)));
   };
   return animBake(renderer, scene, camera, W, H, { ...bake, focus: () => tipLow.clone().lerp(brodyHeadPoints(brody).top, 0.35), setState, subs: () => 1 });

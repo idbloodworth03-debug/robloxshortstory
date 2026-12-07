@@ -22,7 +22,7 @@ import { EASE, remap, clamp01, lerp } from './anim.js';
 import { spline, bump } from './ep03-anim-g4.js';
 import { beamTouch } from './ep03-anim-g6.js';
 import { brodyHeadPoints, guestFingertip } from './ep03-set.js';
-import { BEATS_P4, WORDS_P4, CREEP_P4, p4State, beamFromRaise, SHADOW_P4 } from './ep04-set.js';
+import { BEATS_P4, WORDS_P4, CREEP_P4, p4State, beamFromRaise, SHADOW_P4, setBrodyTurnP4 } from './ep04-set.js';
 import { TIP_TOUCH } from '../scenes/ep03/S19.js';
 
 export { EASE, remap, clamp01, lerp, spline, bump };
@@ -74,6 +74,18 @@ export function brodyB13(T) {
   if (T < B13.cutA) { const e = EASE.smooth(remap(T, 0, B13.flinchEnd)); dip = CREEP_P4.dipLow * e; lean = CREEP_P4.leanLow * e; }
   else { const e = EASE.smooth(remap(T, B13.cutA, B13.nearest)); dip = lerp(CREEP_P4.dipLow, CREEP_P4.dipEnd, e); lean = lerp(CREEP_P4.leanLow, CREEP_P4.leanEnd, e); }
   return { turnK, dip, lean };
+}
+/**
+ * Pose Brody for episode time T (brodyB13) with lib/ep04-set.js setBrodyTurnP4, stateless. setBrodyTurnP4 is written for
+ * one call per figure (the stills): its lean step reads the body's current rotation (setBrody resets only the yaw), so
+ * a second call would counter-roll the legs from the previous frame's lean and they drift off their planted pivots
+ * (0.33 at the hip by S01a's end). The body's roll is zeroed first, so every frame is exactly the still at that state.
+ */
+export function setBrodyB13(brody, T) {
+  const b = brodyB13(T);
+  brody.userData.rig.body.rotation.z = 0;
+  setBrodyTurnP4(brody, b.turnK, { dip: b.dip, lean: b.lean });
+  return b;
 }
 // S02b's bulb: Milo's raise (B03 raise [0.3, 'hand'], the state's ease), seen in the close as the cheat bulb rising
 export const raiseB03 = (bt) => p4State('B03', bt).raiseK;
