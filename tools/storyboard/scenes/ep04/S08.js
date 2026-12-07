@@ -25,6 +25,8 @@ import * as THREE from 'three';
 import { makeLaundryBasket, basketOnHip, LAUND, aimLimbP4 } from '../../lib/ep04-set.js';
 import { EASE, remap } from '../../lib/anim-g4.js';
 import { P, v3, r2, laundBase, bakeL, makeBrodyL, makeMiloL, groundFig, feetY, standAt, pixels, layoutL, screenBox, wordAt, V } from '../../lib/ep04-shots-laund.js';
+import { p4State, dryerAngleAt, OPEN_P4 } from '../../lib/ep04-set.js';
+import { segOfG3, beatT, animBakeG3, snapRig, gaitFeet, poseWalk, aimArm, breathe, keysF, hermiteF, sine, smooth, overshoot, clamp01, lerp, frameOf, F, FPS, meshPoints, localBox, hitsBox, makeGait, frontWallHits, minGap } from '../../lib/ep04-anim-g3.js';
 
 export const CAMERA = { pos: [-4.5, 4.6, -7.0], target: [1.0, 2.0, 4.0], fov: 72, label: 'S08' };
 export const TAGS = {
@@ -36,7 +38,7 @@ const walkPose = (fig, k = 1, { arms = 1 } = {}) => {   // a toy stride: k -1..1
   r.armL.rotation.set(0.3 * k * arms, 0, 0.04); r.armR.rotation.set(-0.3 * k * arms, 0, -0.04); fig.updateMatrixWorld(true);
 };
 
-export default async function ({ W, H, params, renderer }) {
+async function stillS08({ W, H, params, renderer }) {
   const tag = params.tag || ''; const T = TAGS[tag]; if (!T) throw new Error('S08: unknown tag ' + tag);
   const t = P(params, 't', T.t);
   const { s, scene, L4, lt } = laundBase(renderer, 'S08', T.beat, t);
@@ -109,6 +111,8 @@ export default async function ({ W, H, params, renderer }) {
     if (milo.visible) { rep.miloFeet = feetY(milo); rep.miloBox = screenBox(camera, [milo.userData.rig.body], W, H); rep.miloTorsoBox = screenBox(camera, [milo.userData.rig.torso, milo.userData.rig.head], W, H); }
     if (brody.visible) { const bk = brody.getObjectByName('LAUNDRY_BASKET') || brody.userData.rig.body.children.find((o) => o.name && /BASKET/i.test(o.name)); if (bk) rep.basketBox = screenBox(camera, [bk], W, H);
       rep.brodyFeet = feetY(brody); rep.brodyBox = screenBox(camera, [brody], W, H);
+      rep.brodySoles = Object.fromEntries(['legL', 'legR'].map((k) => { const b = new THREE.Box3().setFromObject(brody.userData.rig[k]); return [k, [+((b.min.x + b.max.x) / 2).toFixed(3), +((b.min.z + b.max.z) / 2).toFixed(3), +b.min.z.toFixed(3), +b.max.z.toFixed(3)]]; }));
+      rep.brodyRoot = brody.position.toArray().map((x) => +x.toFixed(4)); rep.brodyLegEnds = Object.fromEntries(['legL', 'legR'].map((k) => [k, brody.userData.rig[k].localToWorld(V(0, -2, 0)).toArray().map((x) => +x.toFixed(4))])); rep.brodyLegs = { L: [brody.userData.rig.legL.rotation.x, brody.userData.rig.legL.rotation.z].map((x) => +x.toFixed(3)), R: [brody.userData.rig.legR.rotation.x, brody.userData.rig.legR.rotation.z].map((x) => +x.toFixed(3)) };
       // the leaf vs Brody in 3D: his mesh vertices in the leaf's frame, over the leaf's own extent (both signs = a clip)
       const inv = new THREE.Matrix4().copy(leaf.matrixWorld).invert(), lb = new THREE.Box3(); leaf.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); lb.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().copy(inv).multiply(o.matrixWorld))); } });
       const side = { front: 0, back: 0, minAbs: 99 }, v = new THREE.Vector3();
@@ -119,4 +123,210 @@ export default async function ({ W, H, params, renderer }) {
     console.error('REPORT ' + JSON.stringify(rep));
   }
   return bakeL(renderer, scene, camera, W, H, { focus, ap: P(params, 'ap', 0.0003), vig: P(params, 'vig', 0.12) });
+}
+
+// ================================================================================================ ANIMATION (step 4, G3)
+// S08a (B09, f0-69): f0 Milo, outside on the latch side, yanks the door open by its pull (the state table swings it OUT,
+//   0 -> 1.15 rad over 0.6 s; the bell on 0.05 s; his hand off it by f3) and hurries in round the swinging leaf. The open
+//   leaf leaves a 3.36-wide gap to the latch jamb and he is 4.0 wide, so he goes through side-on, facing the glass, head
+//   turned into the room: in the doorway on f13 (S08.png's moment: there he is already inside; the outward door sweeps the
+//   spot he would need to stand on, so the clip is about 3 frames later), over the threshold on f16, curving to his spot
+//   by the washers (S08-end) by f46; f39 'corner': his shoulders drop (arms to a hang, a breath out, his head tips down).
+//   Brody comes out of the black with the basket on his hip, stands on the strip f10-14 (S08.png: feet together, looking
+//   in), goes out wide of the leaf's edge, then side-steps through the gap basket hip first, in by f49, turns to the room
+//   and settles by the jamb (S08-end) on f65.
+// S08b (B15, f0-123): nobody, the door shut, the black street; nothing moves; from f48 (S08-b15) a slow creep 1.00 ->
+//   1.07 toward the edge (an exact viewport punch, no resampling) to the last frame.
+// S08c (B16, f0-124): f0 Brody's hands hit the push bar (the door bangs OUT, 0 -> 1.15 rad over 0.35 s), he shoulders
+//   through side-on and walks out on the lit strip, back to us, keeping clear of the open leaf (it swings back toward
+//   shut from 'walk' - 0.2 s), waving at the dark (right, wristband arm up from f52); f91 'walk': Milo's arm and sleeve
+//   shoot in from frame left for the door; f124 his green (left) slide lands half its length past the light's edge.
+// The dryer is driven every sub-frame (not in this frame). Report mode (params.report) prints per frame: clearance of
+// each boy against the leaf (+ push bar, pull handle) and the front wall / jambs, the boy-boy gap, the touchdowns.
+const PI = Math.PI;
+const S08_ANIM = {
+  milo_a: {   // the grip on the pull (f0-2), round the swinging leaf, side-on (facing the glass) down the 3.36-wide gap between leaf and jamb, in on f16, the curve to the washers
+    x: [[0, 3.1], [2, 3.07], [4, 2.72], [7, 1.85], [10, 1.05], [13, 0.4], [16, -0.1], [18, -0.12], [20, -0.22], [22, -0.58], [25, -1.3], [29, -2.05], [34, -2.66], [40, -2.95], [46, -3]],
+    z: [[0, 2.7], [2, 2.72], [4, 2.68], [7, 2.45], [10, 1.95], [13, 1.1], [16, 0.1], [18, -0.65], [20, -1.38], [22, -2.1], [25, -2.5], [29, -2.6], [34, -2.42], [40, -2.2], [46, -2.1]],
+    yaw: [[0, 4.49], [3, 4.55], [7, 4.75], [10, 5], [13, 5.13], [16, 5.05], [18, 4.85], [20, 4.6], [22, 4.35], [25, 4.3], [29, 4.15], [34, 3.95], [40, 3.72], [46, 3.64]],
+    lean: [[0, -0.06], [2, -0.08], [4, 0.06], [8, 0.12], [14, 0.08], [22, 0.06], [30, 0.02], [44, 0]],
+    steps: [
+      { side: 'L', up: 2, tm: 0 }, { side: 'R', up: 7, tm: 0 }, { side: 'L', down: 6, up: 12 }, { side: 'R', down: 11, up: 17 },
+      { side: 'L', down: 16, up: 22 }, { side: 'R', down: 21, up: 27 }, { side: 'L', down: 26, up: 32 }, { side: 'R', down: 31, up: 37 },
+      { side: 'L', down: 36, up: 42 }, { side: 'R', down: 41, tm: 56 }, { side: 'L', down: 46, tm: 56 }],
+    lift: 0.3, track: 0.5,
+  },
+  brody_a: {   // on the strip f10-14 (S08.png), out wide of the leaf's edge with the basket, then side-on (basket hip first) through the gap, in on ~f47, the turn to the room
+    x: [[0, 2], [5, 1.84], [10, 1.7], [14, 1.7], [18, 2.72], [22, 3.25], [26, 2.8], [30, 1.85], [33, 1.5], [37, 1.2], [41, 0.85], [45, 0.48], [49, 0.12], [53, -0.08], [56, -0.08], [59, 0.12], [62, 0.38], [65, 0.6]],
+    z: [[0, 7.15], [5, 6.15], [10, 5.3], [14, 5.3], [18, 4.85], [22, 4], [26, 3.1], [30, 2.4], [33, 1.98], [37, 1.45], [41, 0.9], [45, 0.35], [49, -0.2], [53, -0.85], [56, -1.3], [59, -1.45], [62, -1.25], [65, -1]],
+    yaw: [[0, 3.05], [10, 3], [14, 3], [18, 3.05], [22, 3.05], [26, 2.8], [30, 2.4], [33, 2.15], [37, 2.1], [49, 2.12], [53, 2.2], [56, 2.3], [59, 2.42], [62, 2.53], [65, 2.6]],
+    lean: [[0, 0.04], [10, 0], [15, 0], [21, 0.04], [56, 0.03], [64, 0]],
+    steps: [
+      { side: 'L', up: -3, tm: -6 }, { side: 'R', up: 2, tm: -1 }, { side: 'L', down: 4, up: 15, tm: 13 }, { side: 'R', down: 10, up: 19, tm: 13 },
+      { side: 'L', down: 18, up: 23 }, { side: 'R', down: 22, up: 27 }, { side: 'L', down: 26, up: 31 }, { side: 'R', down: 30, up: 35 },
+      { side: 'L', down: 34, up: 39 }, { side: 'R', down: 38, up: 43 }, { side: 'L', down: 42, up: 47 }, { side: 'R', down: 46, up: 51 },
+      { side: 'L', down: 50, up: 55 }, { side: 'R', down: 54, up: 58 }, { side: 'L', down: 57, up: 61 }, { side: 'R', down: 60, tm: 70 },
+      { side: 'L', down: 64, tm: 70 }],
+    lift: 0.2, track: 0.55,
+  },
+  creep: { from: 48, to: 123, zoom: 1.07 },
+  wave: { fwd: 48, from: 92, ramp: 6, c: -2.85, a: 0.18, ref: 98.58 },   // armR.z = c - a sin(2 pi (f - ref) / 13): -2.80 on f98 and f124 (the stills)
+  brody_c: {
+    x: [[0, 0], [6, 0], [12, 0.05], [18, 0.15], [23, 0.7], [28, 1.35], [34, 1.9], [44, 2.3], [56, 2.45], [71, 2.42], [84, 2.4], [98, 2.25], [110, 2.15], [124, 2.08]],
+    z: [[0, -2.3], [6, -1.55], [12, -0.6], [18, 0.45], [23, 0.95], [28, 1.35], [34, 1.85], [44, 2.4], [56, 2.75], [71, 3.05], [84, 3.78], [98, 4.12], [110, 4.28], [124, 4.5]],
+    yaw: [[0, 0], [4, -0.3], [9, -1], [14, -1.1], [19, -1.05], [24, -0.8], [29, -0.45], [35, -0.2], [44, -0.05], [60, 0], [84, -0.1], [98, -0.12], [124, -0.12]],
+    lean: [[0, 0.1], [4, 0.14], [10, 0.1], [24, 0.05], [40, 0.02], [60, 0]],
+    steps: [{ side: 'R', up: 6, tm: -2 }, { side: 'L', up: -4, tm: -9 }, { side: 'L', down: 4, up: 12 },
+      { side: 'R', down: 11, up: 19 }, { side: 'L', down: 18, up: 26 }, { side: 'R', down: 25, up: 34 },
+      { side: 'L', down: 33, up: 43 }, { side: 'R', down: 42, up: 53 }, { side: 'L', down: 52, up: 63 },
+      { side: 'R', down: 62, up: 73 }, { side: 'L', down: 71, up: 104, at: [2.8, 3.2] }, { side: 'R', down: 84, at: [1.55, 4.08] },
+      { side: 'L', down: 124, at: [2.95, 5.09] }],
+    lift: 0.22, track: 0.55,
+  },
+  milo_c: {
+    x: [[0, 6.5], [80, 4.6], [91, 3.25], [98, 2.6], [124, 2.3]],
+    z: [[0, -4.6], [80, -3.9], [91, -3.1], [98, -2.7], [124, -2.1]],
+    yaw: [[0, -0.3], [98, -0.35], [124, -0.35]],
+    lean: [[0, 0], [86, 0.05], [96, 0.12], [124, 0.1]],
+    steps: [{ side: 'L', up: 82, tm: 70 }, { side: 'R', up: 87, tm: 76 }, { side: 'L', down: 88, up: 95 }, { side: 'R', down: 94, up: 104 },
+      { side: 'L', down: 103 }, { side: 'R', down: 116 }],
+    lift: 0.25, track: 0.5,
+  },
+};
+
+async function animS08({ W, H, params, renderer }, seg) {
+  const id = seg.id, b0 = beatT(seg, 0), rp = params.report;
+  const { scene, L4, lt } = laundBase(renderer, 'S08', b0.beat, Math.max(0, b0.t));
+  const camera = new THREE.PerspectiveCamera(CAMERA.fov, W / H, 0.05, 160);
+  camera.position.copy(v3(CAMERA.pos)); camera.lookAt(v3(CAMERA.target)); camera.updateMatrixWorld(true); camera.updateProjectionMatrix();
+  const milo = makeMiloL(), brody = makeBrodyL(); scene.add(milo, brody);
+  const door = L4.userData.door, leaf = door.leaf, bell = L4.userData.bell;
+  const A = { ...S08_ANIM, ...(params.anim || {}) };
+  if (id === 'S08a') basketOnHip(brody, makeLaundryBasket());
+  milo.visible = id !== 'S08b'; brody.visible = id !== 'S08b';
+  const resetM = snapRig(milo), resetB = snapRig(brody);
+  const mr = milo.userData.rig, br = brody.userData.rig;
+  const fr = (tt) => tt * FPS;
+  const world = (tt) => {
+    const b = beatT(seg, tt), st = p4State(b.beat, b.t);
+    door.setOpen(st.laundromatDoorOpen || 0); bell.setSwing(st.bell || 0);
+    L4.userData.setDryer(dryerAngleAt(seg.epT0 + tt, OPEN_P4.q14));
+    L4.updateMatrixWorld(true);
+    return st;
+  };
+  const hs = (fig, x, y, z) => { fig.userData.rig.head.rotation.set(x, y, z); };
+  let focus = V(0, 3.6, 0.2), crop = null, cropAt = null, subs = () => 1;
+  let setFigs = () => {};
+  const gM = id === 'S08a' ? makeGait(A.milo_a) : id === 'S08c' ? makeGait(A.milo_c) : null;
+  const gB = id === 'S08a' ? makeGait(A.brody_a) : id === 'S08c' ? makeGait(A.brody_c) : null;
+
+  if (id === 'S08a') {
+    const edgeL = V(LAUND.door.leafW - 0.45, 3.75, 0.65);   // in front of the outside pull (leaf frame): Milo's grip
+    setFigs = (tt) => {
+      const f = fr(tt);
+      // Milo: the yank (f0-2 his right hand hooked on the leaf's edge, let go by f4), the hurried entry, the stop
+      resetM(); const pm = gM.pose(tt);
+      poseWalk(milo, { ...pm, armK: lerp(0.5, 1.0, smooth((f - 3) / 6)) * (1 - 0.75 * smooth((f - 36) / 10)), arms: { L: true, R: true } });
+      const hook = 1 - smooth((f - 1) / 2.5);
+      if (hook > 0) aimArm(milo, mr.armR, leaf.localToWorld(edgeL.clone()), hook);
+      // f39 'corner': the shoulders drop (arms to the still's hang, a breath out); breathing from f48, 0 at f66 (S08-end)
+      const drop = smooth((f - 39) / 9);
+      if (drop > 0) {
+        const qa = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, 0, 0.02)), qb = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, 0, -0.02));
+        mr.armL.quaternion.slerp(qa, drop); mr.armR.quaternion.slerp(qb, drop);
+      }
+      // the head: on the pull, then turned to his right (into the room) through the side-on squeeze, round to the room, down on 'corner'
+      const down = smooth((f - 39) / 12);
+      hs(milo, lerp(keysF([[0, 0.05], [8, -0.05], [20, -0.12]], tt), 0.12, down), lerp(keysF([[0, -0.2], [6, -0.55], [14, -0.75], [19, -0.35], [25, 0.2]], tt), 0, down), 0);
+      const sag = -0.05 * Math.sin(Math.PI * clamp01((f - 39) / 24)) ** 2;   // the breath out, back by f63
+      mr.body.position.y += sag; mr.legL.position.y -= sag; mr.legR.position.y -= sag;
+      if (f >= 44) breathe(milo, tt, { amt: smooth((f - 44) / 10), anchor: F(66) });
+      milo.updateMatrixWorld(true);
+      // Brody: out of the black, a stop on the strip (f10-17), the basket in first, the turn to the room
+      resetB(); const pb = gB.pose(tt);
+      poseWalk(brody, { ...pb, armK: 0.55 * (1 - smooth((f - 27) / 7)), arms: { L: false, R: true } });   // arms still for the side-steps
+      const around = smooth((f - 24) / 36);
+      hs(brody, lerp(-0.1, -0.18, around), lerp(-0.15, 0.3, around) + 0.45 * Math.sin(Math.PI * clamp01((f - 22) / 40)), 0);   // looks into the room as he side-steps
+      if (f >= 60) breathe(brody, tt, { amt: smooth((f - 60) / 8), anchor: F(66), rate: 3.0 });
+      brody.updateMatrixWorld(true);
+      focus = mr.head.getWorldPosition(V());
+    };
+    subs = (t) => { const f = frameOf(t); return f <= 22 ? 4 : f <= 62 ? 3 : 1; };
+  } else if (id === 'S08b') {
+    const C = A.creep;
+    crop = (tt) => 1 + (C.zoom - 1) * sine((fr(tt) - C.from) / (C.to - C.from));
+    cropAt = pixels(camera, W, H, { e: V(0, 0, LAUND.sidewalk.edge) }).e.slice(0, 2);
+  } else if (id === 'S08c') {
+    const bar = (dx) => V(LAUND.door.leafW / 2 + dx, 3.6, -0.6);   // the hands' aim: just short of the bar's face (contact, not into it)
+    setFigs = (tt) => {
+      const f = fr(tt);
+      resetB(); const pb = gB.pose(tt);
+      poseWalk(brody, { ...pb, armK: 0.6 * smooth((f - 4) / 8), arms: { L: true, R: true } });
+      // f0: both hands on the push bar (the bang), released as the door outruns them (gone by f6)
+      const push = 1 - smooth((f - 1) / 5);
+      if (push > 0) { aimArm(brody, br.armL, leaf.localToWorld(bar(0.75)), push); aimArm(brody, br.armR, leaf.localToWorld(bar(-0.75)), push); }
+      // the wave: his right (wristband) arm up from f50, side to side (13-frame cycle), at the stills' -2.8 on f98 and f124
+      // first up forward toward the dark (from f`fwd`, a small side-to-side wave: clear of the open leaf), then out to the
+      // stills' sideways wave as the leaf swings away (f from .. from+9)
+      const W8 = A.wave, ph = Math.sin((2 * PI / 13) * (f - W8.ref));
+      const up1 = smooth((f - W8.fwd) / 9), up2 = smooth((f - W8.from) / (W8.ramp || 9));
+      if (up1 > 0) {
+        const fz = 0.05 - 0.2 * ph * smooth((f - W8.fwd - 6) / 8);
+        br.armR.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(-2.4, 0, fz)), up1);
+        if (up2 > 0) br.armR.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.25, 0, W8.c - W8.a * ph)), up2);
+      }
+      hs(brody, -0.12 * smooth((f - 24) / 20), 0, 0);
+      brody.updateMatrixWorld(true);
+      // Milo: off frame left until his arm shoots in on 'walk' (f91), the still's reach on f98, a little further by f124
+      resetM(); const pm = gM.pose(tt);
+      poseWalk(milo, { ...pm, armK: 0.6, arms: { L: true, R: true } });
+      const reach = overshoot(tt, F(87), F(95), { os: 0.06, settle: F(4) });
+      if (reach > 0) {
+        const tgt = V(1.15, 3.7, -0.35).lerp(V(0.9, 3.65, -0.25), smooth((f - 98) / 26));
+        aimArm(milo, mr.armR, tgt, Math.min(1, reach)); if (reach > 1) aimArm(milo, mr.armR, tgt.clone().add(V(-0.25 * (reach - 1) / 0.06, 0.15 * (reach - 1) / 0.06, 0)), 1);
+      }
+      hs(milo, 0, 0, 0); milo.updateMatrixWorld(true);
+      focus = V(0.3, 3.4, 1.8).lerp(br.head.getWorldPosition(V()), 0.5);
+    };
+    subs = (t) => { const f = frameOf(t); return f <= 14 ? 4 : (f >= 86 && f <= 100 ? 4 : 2); };
+  }
+  const setState = (tt) => { world(tt); setFigs(tt); };
+  setState(0);
+  lt.finish();
+
+  if (rp) {
+    // the leaf as its three solid parts (its bounding box would count the push bar's depth over the whole height)
+    const B3 = (a, b) => new THREE.Box3(V(...a), V(...b));
+    const parts = [B3([0, 0.05, -0.14], [3.7, 7.75, 0]), B3([0.33, 3.45, -0.49], [3.37, 3.75, -0.12]), B3([3.19, 3.2, -0.03], [3.31, 4.6, 0.26])];
+    const leafHit = (pts) => parts.reduce((a, bx) => { const h = hitsBox(pts, leaf, bx); return { n: a.n + h.n, deep: Math.max(a.deep, h.deep) }; }, { n: 0, deep: 0 });
+    const out = [];
+    for (let f = 0; f < seg.frames; f++) {
+      const tt = F(f); setState(tt);
+      const row = { f, door: +(world(tt).laundromatDoorOpen || 0).toFixed(3) };
+      for (const [nm, fig] of [['m', milo], ['b', brody]]) {
+        if (!fig.visible) continue;
+        const pts = meshPoints(fig, 2), hl = leafHit(pts), hw = frontWallHits(pts);
+        const who = (fn) => Object.fromEntries(['head', 'torso', 'armL', 'armR', 'legL', 'legR'].map((k) => [k, fn(meshPoints(fig.userData.rig[k], 2)).n]).filter((e) => e[1] > 0));
+        if (hl.n) row[nm + 'Leaf'] = { ...hl, by: who(leafHit) }; if (hw.n) row[nm + 'Wall'] = { ...hw, by: who(frontWallHits) };
+        if (params.report > 2) { const r = fig.userData.rig, q = (v) => [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]; row[nm + 'Arm'] = { sR: q(r.armR.getWorldPosition(V())), hR: q(r.armR.localToWorld(V(0, -1.9, 0))), sL: q(r.armL.getWorldPosition(V())) }; }
+        if (hl.n && params.report > 1) { const bad = pts.filter((p) => leafHit([p]).n); const bb = new THREE.Box3().setFromPoints(bad); row[nm + 'LeafBox'] = [bb.min, bb.max].map((v) => [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]); }
+        if (hw.n && params.report > 1) { const bad = pts.filter((p) => frontWallHits([p]).n); const bb = new THREE.Box3().setFromPoints(bad); row[nm + 'WallBox'] = [bb.min, bb.max].map((v) => [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]); }
+        row[nm + 'At'] = [+fig.position.x.toFixed(2), +fig.position.z.toFixed(2), +fig.rotation.y.toFixed(2)];
+        const fy = feetY(fig); row[nm + 'Feet'] = [fy.L, fy.R];
+      }
+      if (milo.visible && brody.visible && (f % 3 === 0)) row.gap = minGap(meshPoints(milo, 4), meshPoints(brody, 4));
+      if (id === 'S08c') { const h = mr.armR.localToWorld(V(0, -1.9, 0)); row.mHandPx = pixels(camera, W, H, { h }).h.slice(0, 2); row.bHeadPx = pixels(camera, W, H, { h: br.head.getWorldPosition(V()) }).h.slice(0, 2); }
+      if (id === 'S08a') { row.mFacePx = pixels(camera, W, H, { h: mr.head.localToWorld(V(0, 0, 0.62)) }).h.slice(0, 2); row.bFacePx = pixels(camera, W, H, { h: br.head.localToWorld(V(0, 0, 0.62)) }).h.slice(0, 2); }
+      out.push(row);
+    }
+    console.error('REPORT ' + JSON.stringify({ id, rows: out, downsB: gB && gB.downs(), downsM: gM && gM.downs(), cropAt }));
+  }
+  const job = animBakeG3(renderer, scene, camera, W, H, { focus: () => focus, ap: 0.0003, vig: 0.12, setState, subs, crop, cropAt });
+  return job;
+}
+
+export default async function (args) {
+  const seg = segOfG3(args.params || {}, 'S08');
+  if (!seg.anim) return stillS08(args);
+  return animS08(args, seg);
 }
