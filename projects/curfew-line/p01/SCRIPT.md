@@ -13,105 +13,107 @@ Every spoken line with its speaker, place on the timeline and how it was voiced.
 - **L02** JUDE (2.28-5.35 s, 3.07 s, 3.25 w/s): "My sister is missing. But last night, I heard her."
   - voice am_adam @1.09, fx: none; ASR 100% heard "YES MY SISTER IS MISSING YES BUT LAST NIGHT I HEARD HER AND"
 
-## B03 (setup): 5.85-9.48 s
+## B03 (setup): 5.85-11.40 s
 
-- **L03** JUDE (6.15-8.98 s, 2.83 s, 2.83 w/s): "Day forty-one. Mara left three days ago."
-  - voice am_adam @1.09, fx: none; ASR 86% heard "THE DAY FORTY ONE SAID MARA LEFT THREE DAYS AGO"
+- **L03** ROOK (6.15-8.45 s, 2.29 s, 2.62 w/s): "You heard Mara? On that thing?"
+  - voice am_michael @1, fx: none; ASR 100% heard "WELL YOU HEARD MARA SAID AND ON THAT THING"
+- **L04** JUDE (8.85-10.90 s, 2.06 s, 1.94 w/s): "Two seconds. Then static."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "IN TWO SECONDS THEN STATIC AND"
 
-## B04 (setup): 9.48-13.73 s
+## B04 (setup): 11.40-15.20 s
 
-- **L04** JUDE (9.78-13.23 s, 3.45 s, 3.48 w/s): "Her signal is too faint from here. The Market Ring is closer."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "YES HER SIGNAL IS TOO FAINT FROM HERE YES THE MARKET RING IS CLOSER SAID"
+- **L05** JUDE (11.70-14.70 s, 2.99 s, 3.34 w/s): "Her signal's too weak here. We need the Market Ring."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "YES HER SIGNAL'S TOO WEAK HERE WELL WE NEED THE MARKET RING SAID"
 
-## B05 (setup): 13.73-18.03 s
+## B05 (setup): 15.20-20.00 s
 
-- **L05** JUDE (14.03-16.33 s, 2.30 s, 3.91 w/s): "Be inside a ring by dusk, says the notebook."
-  - voice am_adam @1.09, fx: none; ASR 89% heard "I MUST BE INSIDE A RING BY DUSK SAYS THE NOTE BOOK"
+- **L06** ROOK (15.50-16.53 s, 1.04 s, 3.86 w/s): "And if we're late?"
+  - voice am_michael @1, fx: none; ASR 100% heard "AND IF WE'RE LATE"
+- **L07** JUDE (16.93-19.50 s, 2.57 s, 3.11 w/s): "Be inside a ring by dusk. Rule one."
+  - voice am_adam @1.09, fx: none; ASR 88% heard "I MUST BE INSIDE A RING BY DUSK HE AND RULE WANTS"
 
-## B06 (companion): 18.03-24.01 s
+## B06 (companion): 20.00-24.55 s
 
-- **L06** JUDE (18.33-19.36 s, 1.03 s, 2.92 w/s): "Rook comes too."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "NO ROOK COMES TOO SAID"
-- **L07** ROOK (19.76-22.06 s, 2.31 s, 2.60 w/s): "Good news. I found a sock."
+- **L08** ROOK (20.30-22.61 s, 2.31 s, 2.60 w/s): "Good news. I found a sock."
   - voice am_michael @1, fx: none; ASR 83% heard "GOOD NEWS I FOUND A SOCKET"
-- **L08** JUDE (22.56-23.36 s, 0.79 s, 2.52 w/s): "One sock."
+- **L09** JUDE (23.11-23.90 s, 0.79 s, 2.52 w/s): "One sock."
   - voice am_adam @1.09, fx: none; ASR 100% heard "ONE SOCK ONE"
 
-## B07 (approach): 24.01-27.34 s
-
-- **L09** JUDE (24.31-26.84 s, 2.53 s, 3.16 w/s): "We leave at four. Three hours of light."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "WELL WE LEAVE AT FOUR SAID IN THREE HOURS OF LIGHT"
-
-## B08 (approach): 27.34-29.14 s
+## B07 (approach): 24.55-26.35 s
 
 _(no lines)_
 
 
-## B09 (escalation): 29.14-33.45 s
+## B08 (escalation): 26.35-32.28 s
 
-- **L10** JUDE (29.44-32.95 s, 3.51 s, 2.85 w/s): "Two chirps means a Sweeper. Before dusk, that never happens."
-  - voice am_adam @1.09, fx: none; ASR 90% heard "BUT TWO CHIRRUPS MEANS A SWEEPER YES BEFORE DUSK THAT NEVER HAPPENS SAID"
+- **L10** ROOK (26.65-29.51 s, 2.86 s, 1.75 w/s): "Oh no. A Sweeper? Now?"
+  - voice am_michael @1, fx: none; ASR 100% heard "OH NO SAID HE HE A SWEEPER NOW I"
+- **L11** JUDE (29.91-31.98 s, 2.06 s, 2.91 w/s): "Get down. We need to hide."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "I GET DOWN SAID HE WELL WE NEED TO HIDE SAID"
 
-## B10 (escalation): 33.45-37.26 s
+## B09 (escalation): 32.28-37.39 s
 
-- **L11** JUDE (33.75-35.07 s, 1.32 s, 3.78 w/s): "The main road is closed."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "NOW THE MAIN ROAD IS CLOSED AND"
-- **L12** ROOK (35.47-36.76 s, 1.29 s, 3.11 w/s): "Those barriers are new."
-  - voice am_michael @1, fx: none; ASR 75% heard "YES THOSE BARRIERS ARE NEWS"
+- **L12** ROOK (32.58-34.91 s, 2.33 s, 2.58 w/s): "Good news. It hasn't seen us."
+  - voice am_michael @1, fx: none; ASR 100% heard "GOOD NEWS YES IT HASN'T SEEN US SAID"
+- **L13** JUDE (35.31-36.89 s, 1.58 s, 1.90 w/s): "Yet. Don't move."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "YES YET NO DON'T MOVE HE"
 
-## B11 (escalation): 37.26-40.26 s
+## B10 (escalation): 37.39-42.59 s
 
-- **L13** JUDE (37.56-39.14 s, 1.58 s, 4.42 w/s): "I spend one cell to find her."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "YES I SPEND ONE CELL TO FIND HER"
+- **L14** JUDE (37.69-40.18 s, 2.49 s, 2.81 w/s): "It's gone. I'm turning the radio on."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "WELL IT'S GONE WELL I'M TURNING THE RADIO ON SAID"
+- **L15** ROOK (40.58-42.09 s, 1.51 s, 3.32 w/s): "We only have four cells."
+  - voice am_michael @1, fx: none; ASR 80% heard "WELL WE ONLY HAVE FOUR SELVES"
 
-## B12 (escalation): 40.26-44.26 s
+## B11 (escalation): 42.59-47.97 s
 
-- **L14** MARA (40.56-43.76 s, 3.20 s, 2.81 w/s): "Jude. If you hear this, stay in the ring."
+- **L16** MARA (42.89-46.09 s, 3.20 s, 2.81 w/s): "Jude. If you hear this, stay in the ring."
   - voice af_bella @0.82, fx: device, hiss; ASR 100% heard "JUDE JUDE SAID WELL IF YOU HEAR THIS STAY IN THE RING"
+- **L17** ROOK (46.49-47.47 s, 0.98 s, 3.06 w/s): "It's really her."
+  - voice am_michael @1, fx: none; ASR 100% heard "NO IT'S REALLY HER HE"
 
-## B13 (turn): 44.26-45.46 s
+## B12 (turn): 47.97-53.18 s
 
-_(no lines)_
-
-
-## B14 (turn): 45.46-49.36 s
-
-- **L15** SWEEPER (45.76-47.34 s, 1.57 s, 2.54 w/s): "Curfew is in effect."
+- **L18** SWEEPER (49.27-50.84 s, 1.57 s, 2.54 w/s): "Curfew is in effect."
   - voice am_onyx @0.95, fx: device, hiss; ASR 75% heard "BUT CURFEW IS IN EFFECTOR"
-- **L16** JUDE (47.84-48.86 s, 1.03 s, 2.92 w/s): "Twenty minutes early."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "IT WAS TWENTY MINUTES EARLY"
+- **L19** ROOK (51.24-52.68 s, 1.44 s, 2.77 w/s): "That's twenty minutes early."
+  - voice am_michael @1, fx: none; ASR 100% heard "WELL THAT'S TWENTY MINUTES EARLY"
 
-## B15 (cliffhanger): 49.36-53.37 s
+## B13 (cliffhanger): 53.18-58.09 s
 
-- **L17** JUDE (49.66-52.87 s, 3.20 s, 3.75 w/s): "Be inside a ring by dusk. We are not inside a ring."
+- **L20** JUDE (53.48-53.99 s, 0.50 s, 1.98 w/s): "Run."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "RUN RUN TONGUE"
+- **L21** JUDE (54.39-57.59 s, 3.20 s, 3.75 w/s): "Be inside a ring by dusk. We are not inside a ring."
   - voice am_adam @1.09, fx: none; ASR 100% heard "I MUST BE INSIDE A RING BY DUSK HE WELL WE ARE NOT INSIDE A RING SAID"
 
-## B16 (cliffhanger): 53.37-56.69 s
+## B14 (cliffhanger): 58.09-63.34 s
 
-- **L18** ROOK (53.67-55.01 s, 1.35 s, 2.97 w/s): "Ten more steps, Jude."
-  - voice am_michael @1, fx: none; ASR 100% heard "THEN TEN MORE STEPS JUDE"
-- **L19** JUDE (55.41-56.64 s, 1.23 s, 3.25 w/s): "Then the chirping stops."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "THEN THE CHIRPING STOPS"
+- **L22** ROOK (58.39-60.94 s, 2.55 s, 2.74 w/s): "The lamps are on! Ten more steps!"
+  - voice am_michael @1, fx: none; ASR 100% heard "WELL THE LAMPS ARE ON SAID THERE WAS TEN MORE STEPS"
+- **L23** JUDE (61.34-63.29 s, 1.95 s, 2.05 w/s): "Rook. The chirping stopped."
+  - voice am_adam @1.09, fx: none; ASR 75% heard "YOU ROCKY SAID HE THEN THE CHIRPING STOPPED AND"
 
-## B17 (cliffhanger): 56.69-57.69 s
-
-_(no lines)_
-
-
-## B18 (cliffhanger): 57.69-61.14 s
-
-- **L20** JUDE (58.49-60.64 s, 2.14 s, 2.80 w/s): "The lamp turns. Right at Rook."
-  - voice am_adam @1.09, fx: none; ASR 100% heard "THEN THE LAMP TURNS AND RIGHT AT ROOK SAID"
-
-## B19 (freeze): 61.14-61.64 s
+## B15 (cliffhanger): 63.34-64.34 s
 
 _(no lines)_
 
 
-## B20 (cta): 61.64-65.85 s
+## B16 (cliffhanger): 64.34-69.40 s
 
-- **L21** JUDE (61.64-63.51 s, 1.87 s, 3.74 w/s): "Hit one thousand likes for part two."
+- **L24** JUDE (65.14-66.13 s, 0.99 s, 3.04 w/s): "The lamp turns."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "THEN THE LAMP TURNS AND"
+- **L25** ROOK (66.53-68.90 s, 2.37 s, 2.53 w/s): "Jude. It's looking right at me."
+  - voice am_michael @1, fx: none; ASR 100% heard "JUDE JUDE SAID YES IT'S LOOKING RIGHT AT ME HE"
+
+## B17 (freeze): 69.40-69.90 s
+
+_(no lines)_
+
+
+## B18 (cta): 69.90-74.11 s
+
+- **L26** JUDE (69.90-71.77 s, 1.87 s, 3.74 w/s): "Hit one thousand likes for part two."
   - voice am_adam @1.09, fx: none; ASR 100% heard "I HIT ONE THOUSAND LIKES FOR PART TWO"
-- **L22** JUDE (63.91-65.35 s, 1.44 s, 3.47 w/s): "Before the lamp reaches Rook."
+- **L27** JUDE (72.17-73.61 s, 1.44 s, 3.47 w/s): "Before the lamp reaches Rook."
   - voice am_adam @1.09, fx: none; ASR 100% heard "ONCE BEFORE THE LAMP REACHES ROOK HE SAID"
 
