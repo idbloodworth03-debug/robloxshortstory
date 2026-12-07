@@ -90,6 +90,13 @@ export function setBrodyB13(brody, T) {
 // S02b's bulb: Milo's raise (B03 raise [0.3, 'hand'], the state's ease), seen in the close as the cheat bulb rising
 export const raiseB03 = (bt) => p4State('B03', bt).raiseK;
 export const bulbS02b = (bt) => beamFromRaise(raiseB03(bt), SHADOW_P4.closeCheat);
+// (Fix phase, sync review) the close's cheat bulb on its OWN local curve: S02b opens with the bulb where the held beam
+// had it (the edge at S02-end's height, 61 px under the lowest fingertip, continuous with the close before the S03a
+// cutaway), then rises EASE.inOut over local f0-f42 to closeCheat, landing on 'hand.' (episode f259), so 'His shadow
+// drops below its hand' plays as the edge sliding about 150 px (at 1080) down the wall on screen; held to the cut
+// (S02-b03 = local f65 is unchanged: k = 1 there, as before). S03a (Milo's own raise, another lens) is untouched.
+export const S02B_SLIDE = { from: 0, to: 42 };
+export const bulbS02bLocal = (t) => beamFromRaise(EASE.inOut(remap(t * FPS, S02B_SLIDE.from, S02B_SLIDE.to)), SHADOW_P4.closeCheat);
 
 // ------------------------------------------------------------------------------------------------ the live beam
 // lib/ep04-set.js beamRig builds, for 'beam-held' / 'beam-raised' / 'beam-dim': the key spot at `from` aimed at BEAM_AIM,

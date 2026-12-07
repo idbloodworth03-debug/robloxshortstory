@@ -134,18 +134,20 @@ function itInFrame(camera) {
 // 1.1 s (f161-f194) and the body 1.0 s (f163-f192); the pose lands ~13 frames later than the note, still before the cut.
 const F = (f) => f / FPS;
 export const WALK_S06 = {
-  from: [-6.0, 0, 0.8], c1: [-6.3, 0, 2.7], c2back: 1.6,   // c2 = the b07 spot 1.6 back along its yaw (the walk ends facing it)
-  tStart: F(72), tStop: F(160), acc: 0.45, dec: 0.5,
-  plants: [0.16, 0.35, 0.54, 0.73],          // R, L, R, L (fractions of the path), then the b07 stance (R back, L forward)
+  from: [-6.0, 0, 0.8], c1: [-6.4, 0, 2.9], c2back: 1.6,   // c2 = the b07 spot 1.6 back along its yaw (the walk ends facing it)
+  tStart: F(117), tStop: F(170), acc: 0.45, dec: 0.45,
+  plants: [0.26, 0.51, 0.745],               // L, R, L (fractions of the path; 3 long ~1.5 strides, about 9-10 frames each
+                                             // at the brisk pace), then the b07 stance (R back, L forward)
   lastTouch: 0.1,                            // the last (left) foot lands this far before the stop (path units)
-  swing: 0.8, headTurn: [122, 156],          // the right arm's swing (x leg); the head comes round to the glow (settled f161)
+  swing: 0.8, headTurn: [146, 167],          // the right arm's swing (x leg); the head comes round to the glow as he arrives
+  light: [130, 156], aim: [132, 164],        // the follow lights come up with him (not before he is in frame)
 };
 // the turn: the head leads (f161-f194, 1.1 s, settled f199), the body twists (f163-f192, settled f196); three pivot steps keep the feet
 // under him: right to a half-turned spot (midTwist), left to its end spot, right to its end spot; kick: the swing leg's
 // outward tip at mid-swing (rad), so the sole clears the floor
-export const TURN_S06 = { head: [161, 194], body: [163, 192], steps: [['R', 165, 175, 'mid'], ['L', 175, 184, 'end'], ['R', 184, 193, 'end']], midTwist: 0.85, kick: 0.24, punch: 172, settle: 196, end: 199 };
+export const TURN_S06 = { head: [171, 200], body: [172, 198], steps: [['R', 174, 183, 'mid'], ['L', 183, 191, 'end'], ['R', 191, 198, 'end']], midTwist: 0.85, kick: 0.24, punch: 172, settle: 200, end: 202 };
 // on 'I'll' (f160): the basket hitched up on his hip, a small body bump
-export const HITCH_S06 = { roll: [[154, 0], [158, 0.02], [160, -0.035], [163, 0.008], [166, 0]], basket: [[155, 0], [158, -0.04], [160, 0.1], [162.5, -0.015], [165, 0]] };
+export const HITCH_S06 = { roll: [[164, 0], [168, 0.02], [170, -0.035], [173, 0.008], [176, 0]], basket: [[165, 0], [168, -0.04], [170, 0.1], [172.5, -0.015], [175, 0]] };
 const kF = (k, f) => hermiteF(k.map(([a, v]) => [a, v, 0]), F(f));
 const oshoot = (f, f0, f1, os, settle) => {   // 0 -> 1 between f0 and f1 with an overshoot that settles exactly by f1 + settle
   if (f <= f0) return 0; if (f < f1) { const u = (f - f0) / (f1 - f0); return sine(u) * (1 + os * Math.sin(Math.PI * u / 2) ** 2); }
@@ -176,7 +178,7 @@ export default async function (args) {
     const fwd = V(Math.sin(yaw0), 0, Math.cos(yaw0));
     const path = makePath(WALK_S06.from, WALK_S06.c1, root0.clone().addScaledVector(fwd, -WALK_S06.c2back), root0);
     const prof = speedProfile({ s0: 0, sEnd: path.len, tStart: WALK_S06.tStart, tStop: WALK_S06.tStop, acc: WALK_S06.acc, dec: WALK_S06.dec });
-    const sides = ['R', 'L', 'R', 'L'];
+    const nP = WALK_S06.plants.length, sides = WALK_S06.plants.map((_, i) => ((nP - 1 - i) % 2 === 0 ? 'L' : 'R'));   // alternating, so the last one is L (then the stance's R, L)
     const walk = walker({ path, prof, L: LL, tMin: 0, tMax: 8, bob: 0.03, yawOf: (t, s) => path.heading(s), sx: brody.scale.x, sy: brody.scale.y,
       plants: [{ side: 'L', s: 0 }, { side: 'R', s: 0 }, ...WALK_S06.plants.map((k, i) => ({ side: sides[i], s: k * path.len })),
         { side: 'R', s: path.len - LL * brody.scale.x * Math.sin(BRODY_S06.step), w: F_R0 }, { side: 'L', s: path.len + LL * brody.scale.x * Math.sin(BRODY_S06.step), w: F_L0, touch: path.len - WALK_S06.lastTouch }] });
@@ -217,11 +219,12 @@ export default async function (args) {
       if (f < turnStart) {
         // the walk; the dip that the b07 stance leaves (0.03) blended out so the stop is the still's root
         const w = walk(t); applyWalk(brody, w);
-        brody.position.y += dipEnd * smooth(remap(f, 150, 160));
-        const swK = smooth(remap(f, 74, 90)) * (1 - smooth(remap(f, 146, 160)));
+        const fS = WALK_S06.tStart * FPS, fE = WALK_S06.tStop * FPS;
+        brody.position.y += dipEnd * smooth(remap(f, fE - 10, fE));
+        const swK = smooth(remap(f, fS + 2, fS + 16)) * (1 - smooth(remap(f, fE - 12, fE)));
         br.armR.rotation.set(0.05 + WALK_S06.swing * w.legL.x * swK, 0, -0.12);
-        // the head: along the walk, then round to the glow (f122-f156, 1.13 s, a 3 degree overshoot settled by f161)
-        const hk = oshoot(f, WALK_S06.headTurn[0], WALK_S06.headTurn[1], 0.05, 5);
+        // the head: along the walk, then round to the glow as he arrives (f146-f167, a 3 degree overshoot settled by f170)
+        const hk = oshoot(f, WALK_S06.headTurn[0], WALK_S06.headTurn[1], 0.05, 3);
         br.head.rotation.set(h07.x * hk, h07.y * hk, 0, 'YXZ');
       } else {
         // the turn back: the body twists about his root (fixed), the head leads, three pivot steps. The root height
@@ -244,10 +247,10 @@ export default async function (args) {
       breathe(brody, t, { rate: 2.4, amt: 1, anchor: F(TURN_S06.end) });
       brody.updateMatrixWorld(true);
       // light and focus follow him in (the S06.png look until he enters)
-      const head = br.head.getWorldPosition(V(0, 0, 0)), inK = smooth(remap(f, 80, 125));
+      const head = br.head.getWorldPosition(V(0, 0, 0)), inK = smooth(remap(f, WALK_S06.aim[0], WALK_S06.aim[1]));
       const at = fillAt0.clone().lerp(head.clone().setY(3.5), inK);
       if (L.fill) { L.fill.position.copy(camera.position).add(V(0, 2.2, 0)).addScaledVector(camera.position.clone().sub(at).setY(0).normalize(), 1.5); L.fill.lookAt(at); }
-      const lk = smooth(remap(f, 75, 100));
+      const lk = smooth(remap(f, WALK_S06.light[0], WALK_S06.light[1]));
       if (bounce) { bounce.intensity = bI * lk; bounce.target.position.copy(head).add(V(0, -1.6, 0)); }
       if (warm) { warm.intensity = wI * lk; warm.position.copy(head).add(V(1.4, 0.5, 1.6)); }
       focus.copy(focus0).lerp(head, inK);
@@ -255,7 +258,7 @@ export default async function (args) {
       if (Math.round(f) >= TURN_S06.punch) punchIn(camera, W, H, PUNCH.zoom, PUNCH.at[0] * W / 1080, PUNCH.at[1] * H / 1920);
       else { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
     };
-    const subs = (t) => { const f = Math.round(t * FPS); return f >= 166 && f <= 190 ? 5 : f >= 72 && f <= 198 ? 3 : 1; };
+    const subs = (t) => { const f = Math.round(t * FPS); return f >= 172 && f <= 198 ? 5 : f >= 126 && f <= 201 ? 3 : 1; };
     const job = animBakeG2(renderer, scene, camera, W, H, { focus: () => focus, aperture: 0.0002, maxblur: 0.008, exposure: LIGHTS_S06.exposure,
       bloom: { strength: 0.45, radius: 0.5, threshold: 0.85 }, post: { grain: 0.05, vignette: 0.5 }, setState, subs });
     job.walk = walk;

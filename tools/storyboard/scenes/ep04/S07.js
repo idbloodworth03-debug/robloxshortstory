@@ -157,7 +157,9 @@ export const MILO_S07_ANIM = {
   legR: [[0, -0.12], [3, -0.2], [8, -0.2], [14, 0.2], [17, 0.1], [21, 0], [38, 0], [40.5, 0.25], [42, 0.2], [44.5, 0.02], [46, 0]],
   lean: [[0, 0], [16, 0], [26, 0.07], [29, 0.07], [34, -0.1], [38, 0], [40, -0.05], [44, 0]],
   reachR: [16, 26], releaseR: [34, 38], knobL: [31, 38], letGoL: [39, 43],
-  face: [-0.1, 3.6],   // where his right hand meets the leaf's corridor face (leaf-local x, y)
+  face: [-0.1, 4.7],   // where his right hand meets the leaf's corridor face (leaf-local x, y). (Fix phase, look review) up
+                       // from 3.6, where Brody's basket arm hid it: now his dark sleeve and hand cross the lit doorway
+                       // beside Brody's head on screen, so the pull that shuts the door is seen (one cause, one result)
 };
 export const BRODY_S07_ANIM = { nod: [[0, 0], [11, 0], [14, -0.05], [17, 0.11], [21, -0.015], [25, 0]], twist: [[0, 0], [11, 0], [17, 0.06], [25, 0]] };
 const kF7 = (k, f) => hermiteF(k.map(([a, v]) => [a, v, 0]), F(f));

@@ -26,10 +26,12 @@
 //         PCHIP as S01a, continuous through the cut) to 'nearest' on local f57 ('it moves.'): the top edge of his head
 //         shadow climbs the pale wall from 169 px under its lowest lit fingertip to 61 px, never onto it; then he holds
 //         still to the cut (S02-end = the last frame's look). The cold fill follows his head (liveBeam.aim). Sub-frames 1.
-//   S02b  f217-f283 (67 f, B03 from the cut on 'His'): Milo's raise goes on off screen: the bulb rises on the state's
-//         raise (B03 [0.3, 'hand']) to SHADOW_P4.closeCheat on 'hand' (local f42) (liveBeam.from: the key, the fill and
-//         the fingertip touch move with it), so the edge slides DOWN the wall below its fingers, a hand's width under
-//         them by 'hand', held (S02-b03 = local f65). Brody's turn eases on (B03 0.7 -> 0.8). Sub-frames 1.
+//   S02b  f217-f283 (67 f, B03 from the cut on 'His'): Milo's raise goes on off screen: (Fix phase) the close's cheat
+//         bulb runs on its own local curve (lib/ep04-anim-g1.js bulbS02bLocal): it opens where the held beam had it
+//         (the edge at S02-end's height, 61 px under the fingertips) and rises EASE.inOut over local f0-f42 to
+//         SHADOW_P4.closeCheat, landing on 'hand' (local f42) (liveBeam.from: the key, the fill and the fingertip
+//         touch move with it), so the edge visibly slides DOWN the wall below its fingers on screen, a hand's width
+//         under them by 'hand', held (S02-b03 = local f65). Brody's turn eases on (B03 0.7 -> 0.8). Sub-frames 1.
 import * as THREE from 'three';
 import { brodyHeadPoints, guestFingertip } from '../../lib/ep03-set.js';
 import { shotBake } from '../../lib/ep02v2-s0813.js';
@@ -38,7 +40,7 @@ import {
   S19_CAMERA, mkCam, BEATS_P4, WORDS_P4, excludeFromShadow, forearmMeshes,
 } from '../../lib/ep04-set.js';
 import { P, v3, r2, r3, pxP4, layoutP4, silGapP4, navyLift, guestColourPts } from '../../lib/ep04-shots-apt.js';
-import { segOfG1, brodyB13, setBrodyB13, liveBeam, bulbS02b, raiseB03 } from '../../lib/ep04-anim-g1.js';
+import { segOfG1, brodyB13, setBrodyB13, liveBeam, bulbS02bLocal, raiseB03 } from '../../lib/ep04-anim-g1.js';
 import { animBake } from '../../lib/ep03-anim-g4.js';
 
 export const CAMERA = { pos: S19_CAMERA.pos.slice(), target: [5.64, 5.29, 8.62], fov: 28, label: 'S02 (the close, S19 position)' };
@@ -86,7 +88,7 @@ export default async function ({ W, H, params, renderer }) {
   const beam = liveBeam(scene, L, guest, brody);
   const setState = (t) => {
     setBrodyB13(brody, seg.ep(t)); beam.aim();
-    if (raised) beam.from(bulbS02b(seg.bt(t)));
+    if (raised) beam.from(bulbS02bLocal(t));   // (Fix phase) the cheat bulb's own local rise f0-f42: the slide is on screen
   };
   return animBake(renderer, scene, camera, W, H, { ...bake, focus: () => tipLow.clone().lerp(brodyHeadPoints(brody).top, 0.35), setState, subs: () => 1 });
 }
