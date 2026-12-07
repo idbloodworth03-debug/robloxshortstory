@@ -1,0 +1,4834 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "story_version": 2,
+ "duration": 80.72,
+ "frames": 2422,
+ "rendered_frames": 2251,
+ "frame1_match": {
+  "what": "Part 4's frame 0 = Part 3's last picture frame (under its overlays)",
+  "zoom": 1.13,
+  "fix": [
+   993.9,
+   1276.0
+  ],
+  "punch_frames": 8,
+  "source": "Part 3 FREEZE = S19c local f99 (episode f2452), ep03/edit/tracks.json freeze.punch, ep03/src/edit.py Edit.view",
+  "measured": {
+   "final_frame": 2600,
+   "best": {
+    "zoom": 1.13,
+    "fix": [
+     994.0,
+     1278.0
+    ],
+    "ncc": 0.9587
+   },
+   "at_edit_numbers": {
+    "ncc": 0.9587
+   },
+   "uncropped": {
+    "ncc": 0.3083
+   },
+   "s01_png_under_crop": {
+    "ncc": 0.9561
+   },
+   "s01_png_uncropped": {
+    "ncc": 0.3017
+   },
+   "method": "luminance NCC at 270x480, y < 700 (above the end card), the clock box and the red circle masked; grid zoom 1.08-1.18 step 0.01, fixed point x 940-1040, y 1220-1330 step 10, then +-0.01 / +-10 px refined"
+  },
+  "view_offset_1080": {
+   "x": 114.342,
+   "y": 146.796,
+   "width": 955.752,
+   "height": 1699.115
+  },
+  "segment": "S01a",
+  "how": "S01a renders S01's camera (Part 3's S19 wide) with camera.setViewOffset(1080, 1920, x, y, width, height) (lib/ep02v2-s0813.js punchIn(camera, W, H, 1.13, 993.9 * W / 1080, 1276.0 * H / 1920)), held for B01; S01b (B06) uses the approved S01 framing"
+ },
+ "monster": {
+  "module": "tools/storyboard/lib/ep04-set.js makeFrozenGuest (-> lib/ep03-guest-pose.js poseGuest(guest, FREEZE_EPT), never edited)",
+  "rule": "it is lit in EVERY frame it appears in (B01-B08) and so never moves: no breath, no drift, no blink, the same frozen pose (Part 3's freeze) in every frame of S01a/b, S02a/b, S04, S05a/b; nothing of it on screen from f912 (30.400 s, the cut on 'One') to the end; never in the laundromat, on the street or in B11's window; the driver's voice comes from the dark; it never touches anyone: >= 20 px at phone size (360x640) to any boy every frame, frame 0 exempt (Part 3's own gap, OUTLINE.md), open by B01 0.3 s; its feet never pass Brody's threshold; the colour lock GUEST_LOCK_P4 (putty-gray head, a dark brass lens that never glows, the navy blazer)",
+  "freeze_ept": 81.73333333333333,
+  "self_test": "scratch monster_freeze_selftest.mjs (this step): S01 9 builds, S02 9, S04 5, S05 10: every point and every mesh world matrix identical to Part 3's guestAtBrodyDoor(FREEZE_EPT) (max diff 0), soles on the threshold"
+ },
+ "restage": {
+  "A": {
+   "segments": [
+    "S09a",
+    "S09b"
+   ],
+   "stills": [
+    "S09.png",
+    "S09-end.png",
+    "S09-b13.png"
+   ],
+   "brief": "S09 WIDER: B09 from 'Bro.': Brody whole, head to feet, standing on the white tile with clean bright floor all around him (lens about hip height, tilted down a little; enough floor round his feet that a viewer sees there is no shadow anywhere); he looks down at his feet, waves his wristband (RIGHT) hand low over the floor, then lifts his GREEN (left) slide off the tile; nothing dark under him at any moment; his grin readable at phone size; his face out of the caption band (y 1150-1270) and the side columns (x < 60, x > 960). Reference the creator has seen: storyboard/REF-floor-no-shadow.png. B13 (S09b, to the cut on 'If'): the same idea for Milo: his whole figure (or at least knees to feet with lots of floor) on the white floor in his white socks, the clean floor around and under his feet the main subject; his black joggers must not fill the frame. Same set, same shadowless light."
+  },
+  "B": {
+   "segments": [
+    "S14a",
+    "S14b"
+   ],
+   "stills": [
+    "S14.png",
+    "S14-end.png",
+    "S14-b14.png"
+   ],
+   "brief": "S14 RAISED: the lens at about his shoulder height, three-quarter front, looking slightly up, so his FACE (eyes, brows, mouth) reads at phone size and the glowing ceiling panels fill the frame above and behind his head; his head tilted up so the eyeline clearly goes to the panels. Keep the matte black hair (luminance < 70), the slow push-in, and in B14 the head tick toward another panel (S14-b14)."
+  }
+ },
+ "dryer": {
+  "module": "lib/ep04-set.js dryerAngleAt(T, OPEN_P4.q14) (q14 tumble: 0.8 rev/s from T 0; never stops)",
+  "rule": "every laundromat segment (S08-S15) drives L4.userData.setDryer(dryerAngleAt(epT0 + t)) every frame and sub-frame, whether or not the drum is in frame, so the tumble is continuous across cuts and re-stages",
+  "seen": {
+   "S08": "not in frame (all five S08 stills: 0/75 in frame)",
+   "S09": "in frame but hidden (S09/S09-end: 20/75 in the frustum, 0 first hits; S09-b13: 0/75); RE-STAGE A widens the lens: re-check",
+   "S10": "not in frame (0/75)",
+   "S11": "SEEN behind them (S11 x 410-685 y 460-601; S11-end 397-666 / 479-619; S11-b14 401-660 / 485-643; S11-b15 469-689 / 429-705, at 1080x1920)",
+   "S12": "not in frame (0/75)",
+   "S13": "not in frame (0/75: the back stack is under and behind the high lens)",
+   "S14": "not in frame (0/75); RE-STAGE B raises the lens: re-check",
+   "S15": "SEEN, small, through the glass front (S15 x 214-246 y 69-176; S15-end 216-245 / 37-172: in the top overlay zone); it is the FREEZE frame too"
+  }
+ },
+ "layout": {
+  "caption_band_y": [
+   1150,
+   1270
+  ],
+  "top_zone_y_lt": 330,
+  "side_columns_x": [
+   60,
+   960
+  ],
+  "end_card_from": "B18 (FREEZE)",
+  "end_card": {
+   "x": [
+    85,
+    915
+   ],
+   "y": [
+    715,
+    1275
+   ]
+  },
+  "rule": "faces and clues out of the caption band, the top zone and the side columns in every frame; from B18 only black street inside the end card box (S15's last frame)"
+ },
+ "locks": [
+  "Brody's grin decal never changes; no lip-sync (mouth decals never move)",
+  "Brody's orange wristband on his RIGHT wrist; slides: BLUE on the right foot, GREEN on the left (the one on the line in S15)",
+  "Milo: white socks, no shoes (even where the script says 'sneakers'); black joggers; matte black hair",
+  "the laundromat is SHADOWLESS: no light there casts a shadow ('laundromat' light state)",
+  "the apartment is lit only by Milo's flashlight beam (held, raised, dimmed, then propped on the TV in B08); the corridor light is dead; no streetlight",
+  "the glass door opens OUT (push bar inside, a brass bell)",
+  "phones: plain black, no logos; screens show no text (the notification words are a step-5 overlay)",
+  "no text, brand, logo or game or platform name in any frame; SnackSprint exists only as a spoken name"
+ ],
+ "punch_ins": [
+  {
+   "id": "frame1-match",
+   "segment": "S01a",
+   "rendered_in_3d": true,
+   "zoom": 1.13,
+   "fix": [
+    993.9,
+    1276.0
+   ],
+   "frames": [
+    0,
+    51
+   ]
+  },
+  {
+   "id": "laundry",
+   "segment": "S06",
+   "rendered_in_3d": true,
+   "zoom": 1.2,
+   "at": [
+    700,
+    600
+   ],
+   "frame": 759,
+   "local_frame": 172
+  }
+ ],
+ "shakes": [
+  {
+   "id": "peak-shake",
+   "frame": 2160,
+   "frames": 12,
+   "px": 24,
+   "bump": 0.06,
+   "note": "C4 'the biggest hit' on the scare peak (as Part 3); step 5's call"
+  }
+ ],
+ "how": "Build edit/timeline.json for Part 4 (story v2, \"Never Dark\"): the picture cut list every later step renders from\n(one rendered clip per segment, plus the edit-made black and freeze), every cut with its episode time and frame, and\nevery SYNC EVENT, i.e. each moment where picture and sound must land together (Brody's flinch and turn, the shadow edge,\nthe raise and the drop, the jab and the duck, the dim, the punch-in on 'laundry', the flashlight on the TV, the door,\nthe bell, the wave and the slide, the phones, the window going dark, the head turn, the spring, the bang, the foot past\nthe edge, the black, the scare peak, the freeze).\n\n    tools/animatic/.venv/bin/python series/dont-open-the-door/ep04/src/timeline.py\n\nAdapted from Part 3's src/timeline.py (the same JSON shape: tools/storyboard/render_timeline.py reads fps, size and\nsegments[] with id, scene, seg, dur, frames, clip, events[]; edit-made segments carry frozen: true).\n\nInputs (never hand-edit the output; re-run this after any of them changes):\n  ../audio/timing.json        the measured beat starts/ends (story_version 2) and the runtime (80.72 s)\n  ../beats.json               each beat's shots, its planned segments (word or time), marks, captions, freeze flag\n                              (src/build.py from src/data.py)\n  ../audio/word_times.json    measured word starts/ends per line (episode seconds)\n  ../storyboard/frames.json   'beat_sheet': per beat, the approved stills on screen and each one's span in the beat\n                              ('same_shot' = a later moment of the same take, no cut; 'black_to' = the picture holds full\n                              black until then: B16's 1.0 s); 'frames': each still's beat + t\n\nSegments: every appearance of a setup is one segment (a setup used more than once gets ids S01a, S01b, ...; its scene\nmodule receives params.seg 'a'/'b'/'c' and params.segment = the id). A take that runs on across a beat boundary is ONE\nsegment (S06: from the cut on 'So' in B06 through B07, its 120% punch-in on 'laundry' rendered in 3D inside the take;\nS12 is the whole of B11 with the window going dark on 'dark'). kind: 'clip' (rendered by tools/storyboard/animate.js via\ntools/storyboard/render_timeline.py into render/clips/<ID>.mp4), 'black' (B16's 1.0 s of true black, made in the edit)\nor 'freeze' (B18: the S15 clip's LAST frame held to the end, made in the edit). Edit-made segments carry frozen: true,\nso render_timeline.py skips them; their frames still count. The episode is ceil(80.72 * 30) = 2422 frames (80.733 s):\nthe freeze absorbs the extra 0.013 s and the mix is padded with 13 ms of silence. Frame math (frame-exact, no gaps, no\noverlaps, asserted): frame0 = round(start*30), frame1 = round(end*30), frames = frame1 - frame0; local time of frame i =\ni/30, measured from the segment's FIRST FRAME (frame0/30, which can sit up to half a frame off the beat time). An\nanimator's episode time is epT = frame0/30 + local t (dryerAngleAt(epT) is driven from it, so the running drum is\ncontinuous across cuts). Each segment lists 'beats': the beat-local time of its local 0 ('beat_t0': beat_t = local +\nbeat_t0) for every beat it covers, so a module that times itself in beat seconds (setupStateP4 / p4State(beat, t),\nlib/ep04-set.js) converts exactly; 'stills': the approved frames it must pass through (local time and frame); 'params':\nwhat its module needs from the edit (segment, seg, plus the frame-1 match, the punch-in, the dryer, the approved\nre-stages); 'monster': where the monster is and what it does in it (nothing: it is frozen and lit wherever it is seen).\n\nCuts: an in-beat cut comes from the beat_sheet span (B16's black at 4.18 s is beats.json's), except where CUT_RULES puts\nit on a spoken word: the cut 'on' a word sits on the last frame boundary at or before the word's measured onset, so the\nnew picture leads the word by < 1 frame and no cut frame lands inside a measured word (asserted). The beat_sheet must\nagree with the result within half a frame (asserted), so the storyboard docs match this file. 'near_cut_lines' (THE\nCREATOR'S RULE): every voice line that ends less than 0.1 s before the next cut, whole episode.\n\nEvents: (id, anchor, picture, sound). Anchors: (beat, seconds) = beat start + seconds, snapped to its frame (t is that\nframe's time, so the sound lands on the picture's frame); (beat, 'word') = that word's measured onset; (beat, 'word',\n+s) = onset + s; (beat, 'word', 'end', +s) = the word's measured end + s; ('@', SEG, n) = frame n of segment SEG. A\npicture text starting with '(edit only)' is an overlay, clock, stamp, strip, circle, caption, flash, black or freeze made\nin the edit: nobody animates it (edit_only: true). The sound step places its effects at the SAME event times, so picture\nand sound stay in sync by construction. 'plan' notes where the step-3 state (lib/ep04-set.js), a still or a doc timed\nthe moment differently: this file (the locked script + the measured audio) wins. 'disagreements' lists every such\nconflict found while building it.\n\nNo edit-made punch-ins before the freeze: the frame-1 match (S01a) and 'laundry' (S06) are rendered in 3D as view offsets of their own lenses; the freeze's C5 punch-in is the edit's (step 5).",
+ "near_cut_lines": {
+  "rule": "THE CREATOR'S RULE: every voice line that ends less than 0.1 s before the next cut (the line's last measured word end -> the first cut at or after it), whole episode",
+  "lines": [],
+  "cut_inside_line": [],
+  "closest": [
+   {
+    "gap_ms": 211,
+    "beat": "B15",
+    "sentence": 3,
+    "text": "That's my nuggets!"
+   },
+   {
+    "gap_ms": 300,
+    "beat": "B01",
+    "sentence": 1,
+    "text": "Brody is turning around."
+   },
+   {
+    "gap_ms": 366,
+    "beat": "B05",
+    "sentence": 3,
+    "text": "Then we leave."
+   },
+   {
+    "gap_ms": 385,
+    "beat": "B11",
+    "sentence": 2,
+    "text": "It's free."
+   },
+   {
+    "gap_ms": 388,
+    "beat": "B08",
+    "sentence": 2,
+    "text": "Twenty minutes of light."
+   },
+   {
+    "gap_ms": 388,
+    "beat": "B14",
+    "sentence": 3,
+    "text": "The lights come back."
+   }
+  ]
+ },
+ "segments": [
+  {
+   "id": "S01a",
+   "kind": "clip",
+   "shot": "S01",
+   "scene": "scenes/ep04/S01.js",
+   "seg": "a",
+   "clip": "render/clips/S01a.mp4",
+   "start": 0.0,
+   "end": 1.7333,
+   "frame0": 0,
+   "frame1": 52,
+   "frames": 52,
+   "dur": 1.7333,
+   "beats": [
+    {
+     "beat": "B01",
+     "local_from": 0.0,
+     "local_to": 1.7333,
+     "beat_t0": 0.0
+    }
+   ],
+   "stills": [
+    {
+     "file": "S01.png",
+     "beat": "B01",
+     "beat_t": 0.0,
+     "t": 0.0,
+     "frame": 0,
+     "local": 0.0,
+     "local_frame": 0
+    },
+    {
+     "file": "S01-end.png",
+     "beat": "B01",
+     "beat_t": 1.729,
+     "t": 1.729,
+     "frame": 52,
+     "local": 1.7,
+     "local_frame": 51,
+     "note": "the frame at the cut: render it as this segment's LAST frame's look"
+    }
+   ],
+   "events": [
+    {
+     "id": "frame1",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 0.0,
+     "frame": 0,
+     "edit_only": false,
+     "picture": "frame 0 = Part 3's last picture frame (S19c f99 under Part 3's 1.13x freeze punch-in), rebuilt in 3D: S01's camera (Part 3's S19 wide) with the view offset in params.match_part3, held for all of S01a. Brody front-on in the warm beam from Milo off frame left, hands over his mouth, right elbow tucked; behind him, stooped in his doorway, it stands whole and frozen (makeFrozenGuest: Part 3's freeze pose), fingers an inch over his beanie (Part 3's ~11 px gap at phone size: the documented frame-1 exemption, OUTLINE.md Monster section); S01.png = turnK 0",
+     "sound": "the thin buzz of the old flashlight bulb from frame 0 (A3: frame 1's sound; no sub-bass under the line); on the loop it follows B18's 'Brody.' as a hard cut"
+    },
+    {
+     "id": "flinch",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 0.0,
+     "frame": 0,
+     "edit_only": false,
+     "picture": "Brody flinches down and away as he starts to turn (CREEP_P4: dip 0 -> -0.15, lean 0 -> -0.16, EASE.out over 0.3 s, the waist twist turnK 0 -> 0.35 eased over the beat, feet planted): the gap under its fingertips opens",
+     "sound": "the scuff of Brody's slide as he turns (starting on the flinch)",
+     "plan": "beats.json B01 action: 'as he turns, the edge of his shadow on the door creeps toward its lit fingertips'; the step-3 review fix (CREEP_P4, approved with the stills) makes B01 the flinch DOWN and away (the gap opens, the edge drops away) and B02 the creep toward them: the approved stills win"
+    },
+    {
+     "id": "captions-B01",
+     "local": 0.121,
+     "local_frame": 4,
+     "t": 0.121,
+     "frame": 4,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: BRODY IS / TURNING AROUND. (white, red on 'around')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "gap-open",
+     "local": 0.3,
+     "local_frame": 9,
+     "t": 0.3,
+     "frame": 9,
+     "edit_only": false,
+     "picture": "the flinch is reached: its fingertips >= 60 px over his beanie at 1080 wide (>= 20 px at phone size; x1.13 on screen under the frame-1 view offset), and it stays open for the rest of the episode; the top of his head shadow has dropped away from its lit fingers (S01-end: 94 px under them)",
+     "sound": "(none)"
+    },
+    {
+     "id": "turning",
+     "local": 0.62,
+     "local_frame": 19,
+     "t": 0.62,
+     "frame": 19,
+     "edit_only": false,
+     "picture": "his head and shoulders keep turning slowly toward his door (the head leads; grin decal unchanged); nothing of it moves",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "whole, stooped in Brody's doorway, fingers over his beanie (B01: beam-held; B06: beam-dim, raised, alone)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S01a",
+    "seg": "a",
+    "epT0": 0.0,
+    "match_part3": {
+     "camera": {
+      "pos": [
+       -7.5,
+       6.1,
+       9.8
+      ],
+      "target": [
+       5.0,
+       3.2,
+       6.7
+      ],
+      "fov": 50
+     },
+     "view_offset_1080": {
+      "fullWidth": 1080,
+      "fullHeight": 1920,
+      "x": 114.342,
+      "y": 146.796,
+      "width": 955.752,
+      "height": 1699.115
+     },
+     "zoom": 1.13,
+     "fix_px_1080": [
+      993.9,
+      1276.0
+     ],
+     "fix_frac": [
+      0.920278,
+      0.664583
+     ],
+     "call": "punchIn(camera, W, H, 1.13, 993.9 * W / 1080, 1276.0 * H / 1920) (lib/ep02v2-s0813.js: camera.setViewOffset(W, H, x, y, W / 1.13, H / 1.13), x = cx (1 - 1 / 1.13)); exact at any render size (540x960 previews too)",
+     "fov_equivalent_deg": 44.848,
+     "fov_note": "for reference only: that fov would zoom about the frame centre; the crop is off centre (its centre at source px (592.2, 996.4)), so use the view offset, not a fov change",
+     "hold": "every frame of S01a (f0-f51, the whole of B01): the camera locked off with this view offset; the cut to S02a ends it; S01b (B06) uses the approved S01 framing (no view offset)",
+     "on_screen_scale": "every on-screen distance in S01a is x1.13 of the S01 still's (the silgap probe must apply the view offset)",
+     "not_matched": "Part 3's edit-made freeze look (the red flash/tint, the vignette, the darkening and blur under the end card, the overlays) is not part of the picture: frame 0 is the clean picture under them"
+    }
+   }
+  },
+  {
+   "id": "S02a",
+   "kind": "clip",
+   "shot": "S02",
+   "scene": "scenes/ep04/S02.js",
+   "seg": "a",
+   "clip": "render/clips/S02a.mp4",
+   "start": 1.7333,
+   "end": 4.5667,
+   "frame0": 52,
+   "frame1": 137,
+   "frames": 85,
+   "dur": 2.8333,
+   "beats": [
+    {
+     "beat": "B02",
+     "local_from": 0.0,
+     "local_to": 2.8333,
+     "beat_t0": 0.0033
+    }
+   ],
+   "stills": [
+    {
+     "file": "S02.png",
+     "beat": "B02",
+     "beat_t": 0.0,
+     "t": 1.73,
+     "frame": 52,
+     "local": 0.0,
+     "local_frame": 0
+    },
+    {
+     "file": "S02-end.png",
+     "beat": "B02",
+     "beat_t": 2.829,
+     "t": 4.559,
+     "frame": 137,
+     "local": 2.8,
+     "local_frame": 84,
+     "note": "the frame at the cut: render it as this segment's LAST frame's look"
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-close",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 1.7333,
+     "frame": 52,
+     "edit_only": false,
+     "picture": "the cut to S02, the close (S19's close position, 28 deg): its lit gray fingers over the pale wall, the top edge of Brody's head shadow well under them (169 px under the nearest lit fingertip at 1080; S02.png)",
+     "sound": "the bulb buzz carries over the cut"
+    },
+    {
+     "id": "labels-in",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 1.7333,
+     "frame": 52,
+     "edit_only": true,
+     "picture": "(edit only) the top label 'DON'T OPEN THE DOOR - PART 4' and the corner tally 'RULES BROKEN: 3' fade in on the cut and stay to the freeze; the corner clock '5:59 PM' (on since frame 0)",
+     "sound": "(none)"
+    },
+    {
+     "id": "shadow-creep",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 1.7333,
+     "frame": 52,
+     "edit_only": false,
+     "picture": "THE CREEP (Brody's own move): he straightens out of the flinch and leans back into the turn (turnK 0.35 -> 0.7, CREEP_P4 dip -0.15 -> -0.09, lean -0.16 -> -0.02, EASE.inOut over the beat): the top edge of his shadow climbs the wall toward its fingers, 169 px -> 61 px under them, NEVER onto them; its forearm casts no shadow in this lens (excludeFromShadow); nothing of it moves",
+     "sound": "the bulb buzz; a slow scuff of his slide"
+    },
+    {
+     "id": "captions-B02",
+     "local": 0.3137,
+     "local_frame": 9,
+     "t": 2.047,
+     "frame": 61,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: IF HIS SHADOW / HITS ITS HAND, / IT MOVES. (red on 'moves')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "nearest",
+     "local": 1.8967,
+     "local_frame": 57,
+     "t": 3.63,
+     "frame": 109,
+     "edit_only": false,
+     "picture": "'it moves.' lands on stillness: the edge at its nearest (S02-end, 61 px), its fingers lit and still; held to the cut",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "its three lit fingers and the blazer cuff over the pale wall (beam-held B02; beam-raised to SHADOW_P4.closeCheat B03)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S02a",
+    "seg": "a",
+    "epT0": 1.733333
+   }
+  },
+  {
+   "id": "S03a",
+   "kind": "clip",
+   "shot": "S03",
+   "scene": "scenes/ep04/S03.js",
+   "seg": "a",
+   "clip": "render/clips/S03a.mp4",
+   "start": 4.5667,
+   "end": 7.2333,
+   "frame0": 137,
+   "frame1": 217,
+   "frames": 80,
+   "dur": 2.6667,
+   "beats": [
+    {
+     "beat": "B03",
+     "local_from": 0.0,
+     "local_to": 2.6667,
+     "beat_t0": 0.0067
+    }
+   ],
+   "stills": [
+    {
+     "file": "S03.png",
+     "beat": "B03",
+     "beat_t": 0.0,
+     "t": 4.56,
+     "frame": 137,
+     "local": 0.0,
+     "local_frame": 0
+    },
+    {
+     "file": "S03-end.png",
+     "beat": "B03",
+     "beat_t": 2.693,
+     "t": 7.253,
+     "frame": 218,
+     "local": 2.6333,
+     "local_frame": 79,
+     "note": "the frame at the cut: its t (rendered before the cut moved to the frame boundary before the word) now falls 1 frame into the next segment; render it as this segment's LAST frame's look"
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-milo",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 4.5667,
+     "frame": 137,
+     "edit_only": false,
+     "picture": "hard cut to S03: Milo behind the old flashlight at chest height (Part 3's S20, widened), the warm flare toward the lens (S03.png, bulb = BULB_HELD)",
+     "sound": "(the bulb buzz)"
+    },
+    {
+     "id": "raise",
+     "local": 0.3,
+     "local_frame": 9,
+     "t": 4.8667,
+     "frame": 146,
+     "edit_only": false,
+     "picture": "Milo goes up on his toes and lifts the flashlight over his head in his left hand, arm locked straight, right fist to his chest (S03's rig limit): raiseK 0 -> 1 from here to 'hand' (EASE.inOut, the state's raise [0.3, 'hand']), the flare climbing with it; the beam never leaves its fingers; S03-end (raiseK ~0.64) is S03a's last frame",
+     "sound": "Milo's socks squeak on the boards as he pushes up onto his toes; the bulb buzz rises with the light"
+    },
+    {
+     "id": "captions-B03",
+     "local": 0.3193,
+     "local_frame": 10,
+     "t": 4.886,
+     "frame": 147,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: SO I LIFT THE LIGHT / OVER MY HEAD. / HIS SHADOW DROPS / BELOW ITS HAND. (red on 'hand')",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "behind the lens (S03 does not build it)"
+   },
+   "params": {
+    "segment": "S03a",
+    "seg": "a",
+    "epT0": 4.566667
+   }
+  },
+  {
+   "id": "S02b",
+   "kind": "clip",
+   "shot": "S02",
+   "scene": "scenes/ep04/S02.js",
+   "seg": "b",
+   "clip": "render/clips/S02b.mp4",
+   "start": 7.2333,
+   "end": 9.4667,
+   "frame0": 217,
+   "frame1": 284,
+   "frames": 67,
+   "dur": 2.2333,
+   "beats": [
+    {
+     "beat": "B03",
+     "local_from": 0.0,
+     "local_to": 2.2333,
+     "beat_t0": 2.6733
+    }
+   ],
+   "stills": [
+    {
+     "file": "S02-b03.png",
+     "beat": "B03",
+     "beat_t": 4.85,
+     "t": 9.41,
+     "frame": 282,
+     "local": 2.1767,
+     "local_frame": 65
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-his",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 7.2333,
+     "frame": 217,
+     "edit_only": false,
+     "picture": "the cut on 'His' (the frame boundary before the onset) back to the close (S02's lens): the raise continues off screen (beam-raised to SHADOW_P4.closeCheat, raiseK from the state), so the top edge of Brody's shadow slides DOWN the wall away from its fingers, which stay lit; Brody's turn eases on (turnK 0.7 -> 0.8)",
+     "sound": "(voice) NARRATOR",
+     "plan": "frames.json beat_sheet said 2.694 s (7.254 s rounds to f218, 13 ms INSIDE 'His' 7.254-7.405): now 2.6733 (f217, 7.2333 s, 21 ms before the onset); frames.json updated. ep04-set.js WORDS_P4.B03.His (2.694) is the onset itself and only switches p4State's segment label"
+    },
+    {
+     "id": "shadow-below",
+     "local": 1.3877,
+     "local_frame": 42,
+     "t": 8.621,
+     "frame": 259,
+     "edit_only": false,
+     "picture": "raiseK 1 on 'hand': the edge sits a hand's width below its fingers (~114 px at 1080; S02-b03 at B03 4.85, held to the cut); the fingers lit; nothing of it moves",
+     "sound": "(voice) NARRATOR; the pulse eases on hand (music)"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "its three lit fingers and the blazer cuff over the pale wall (beam-held B02; beam-raised to SHADOW_P4.closeCheat B03)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S02b",
+    "seg": "b",
+    "epT0": 7.233333,
+    "light": "beam-raised to SHADOW_P4.closeCheat, raise = the state's raiseK (B03 [0.3, 'hand'])"
+   }
+  },
+  {
+   "id": "S04",
+   "kind": "clip",
+   "shot": "S04",
+   "scene": "scenes/ep04/S04.js",
+   "seg": null,
+   "clip": "render/clips/S04.mp4",
+   "start": 9.4667,
+   "end": 12.0333,
+   "frame0": 284,
+   "frame1": 361,
+   "frames": 77,
+   "dur": 2.5667,
+   "beats": [
+    {
+     "beat": "B04",
+     "local_from": 0.0,
+     "local_to": 2.5667,
+     "beat_t0": 0.0067
+    }
+   ],
+   "stills": [
+    {
+     "file": "S04.png",
+     "beat": "B04",
+     "beat_t": 1.77,
+     "t": 11.23,
+     "frame": 337,
+     "local": 1.7633,
+     "local_frame": 53
+    },
+    {
+     "file": "S04-end.png",
+     "beat": "B04",
+     "beat_t": 2.53,
+     "t": 11.99,
+     "frame": 360,
+     "local": 2.5233,
+     "local_frame": 76
+    }
+   ],
+   "events": [
+    {
+     "id": "side-on",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 9.4667,
+     "frame": 284,
+     "edit_only": false,
+     "picture": "S04 side-on in the raised beam: THE END OF BRODY'S TURN in the 0.5 s lead: he comes round to face it under its frozen arm and hand (BRODY_S04, yaw PI; his head >= 0.6 clear of its arm in 3D, >= 20 px at phone size every frame), his shadow low on the wall below its fingers",
+     "sound": "Brody's slide scuff as the turn ends"
+    },
+    {
+     "id": "look-up",
+     "local": 0.5133,
+     "local_frame": 15,
+     "t": 9.98,
+     "frame": 299,
+     "edit_only": false,
+     "picture": "the look up lands on 'Bro.': his head tipped way back, looking up and up at it (anticipation from ~0.2 s before); it doesn't move",
+     "sound": "(voice) BRODY under its frozen hand, side-on, pan -0.2, dry and close; no comic sound (it's in frame)"
+    },
+    {
+     "id": "captions-B04",
+     "local": 0.5133,
+     "local_frame": 15,
+     "t": 9.98,
+     "frame": 299,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: BRO. / THAT'S MY ROOM. (green)",
+     "sound": "(voice) BRODY"
+    },
+    {
+     "id": "thumb-jab",
+     "local": 1.7633,
+     "local_frame": 53,
+     "t": 11.23,
+     "frame": 337,
+     "edit_only": false,
+     "picture": "the jab's apex on 'room' (S04.png): his right (wristband) arm jabs down and forward at his doorway, between its feet (JAB_S04: every jab at chest height crosses its arm on screen); offended; ~0.2 s of anticipation before the word",
+     "sound": "(voice) BRODY"
+    },
+    {
+     "id": "duck",
+     "local": 2.0773,
+     "local_frame": 62,
+     "t": 11.544,
+     "frame": 346,
+     "edit_only": false,
+     "picture": "the duck, in the 0.5 s tail: he leans the whole body out to his left (toward the living room) about the hips with a step along the wall (DUCK_S04), head down, eyes up on it, never touching it (S04-end at 2.53); it doesn't move",
+     "sound": "Brody's slide scuff on the duck step"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "torso, raised arm, hand and peephole head, side-on, Brody under its hand (beam-raised, closeCheat)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S04",
+    "epT0": 9.466667
+   }
+  },
+  {
+   "id": "S03b",
+   "kind": "clip",
+   "shot": "S03",
+   "scene": "scenes/ep04/S03.js",
+   "seg": "b",
+   "clip": "render/clips/S03b.mp4",
+   "start": 12.0333,
+   "end": 15.4333,
+   "frame0": 361,
+   "frame1": 463,
+   "frames": 102,
+   "dur": 3.4,
+   "beats": [
+    {
+     "beat": "B05",
+     "local_from": 0.0,
+     "local_to": 3.4,
+     "beat_t0": -0.0067
+    }
+   ],
+   "stills": [
+    {
+     "file": "S03-raised.png",
+     "beat": "B05",
+     "beat_t": 0.0,
+     "t": 12.04,
+     "frame": 361,
+     "local": 0.0067,
+     "local_frame": 0
+    },
+    {
+     "file": "S03-b05.png",
+     "beat": "B05",
+     "beat_t": 3.4,
+     "t": 15.44,
+     "frame": 463,
+     "local": 3.3667,
+     "local_frame": 101,
+     "note": "the frame at the cut: render it as this segment's LAST frame's look"
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-raised",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 12.0333,
+     "frame": 361,
+     "edit_only": false,
+     "picture": "S03 again (the same lens): the flashlight held up over Milo's head, the bulb above his hair, a cold rim on his arms (S03-raised, raiseK 1); the beam not yet dimmed",
+     "sound": "(the bulb buzz)"
+    },
+    {
+     "id": "dim",
+     "local": 0.3,
+     "local_frame": 9,
+     "t": 12.3333,
+     "frame": 370,
+     "edit_only": false,
+     "picture": "the remote's batteries sag: the flare yellows and dims a touch, then steadies, weaker (dimK 0 -> 1, EASE.out over 0.3-1.3 s; BEAM_DIM); the beam stays on its fingers (off screen)",
+     "sound": "the bulb's buzz sags in pitch as it dims (0.3-1.3 s), then holds lower"
+    },
+    {
+     "id": "captions-B05",
+     "local": 0.3247,
+     "local_frame": 10,
+     "t": 12.358,
+     "frame": 371,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: REMOTE BATTERIES. / TWENTY MINUTES, / MAYBE. (white, red on 'maybe'); THEN WE LEAVE. (green)",
+     "sound": "(voice) NARRATOR, BRODY"
+    },
+    {
+     "id": "flat-look",
+     "local": 2.4467,
+     "local_frame": 73,
+     "t": 14.48,
+     "frame": 434,
+     "edit_only": false,
+     "picture": "Milo gives the flashlight one flat look (deadpan decal, head tipped up to it) on 'maybe', held to the cut (S03-b05: S03b's last frame)",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "behind the lens (S03 does not build it)"
+   },
+   "params": {
+    "segment": "S03b",
+    "seg": "b",
+    "epT0": 12.033333
+   }
+  },
+  {
+   "id": "S05a",
+   "kind": "clip",
+   "shot": "S05",
+   "scene": "scenes/ep04/S05.js",
+   "seg": "a",
+   "clip": "render/clips/S05a.mp4",
+   "start": 15.4333,
+   "end": 16.4667,
+   "frame0": 463,
+   "frame1": 494,
+   "frames": 31,
+   "dur": 1.0333,
+   "beats": [
+    {
+     "beat": "B05",
+     "local_from": 0.0,
+     "local_to": 1.0333,
+     "beat_t0": 3.3933
+    }
+   ],
+   "stills": [
+    {
+     "file": "S05.png",
+     "beat": "B05",
+     "beat_t": 3.401,
+     "t": 15.441,
+     "frame": 463,
+     "local": 0.0077,
+     "local_frame": 0
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-then",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 15.4333,
+     "frame": 463,
+     "edit_only": false,
+     "picture": "the cut on 'Then' to S05, wide from the kitchen side (S05.png): Brody by the couch, his right (wristband) arm up and out, thumb at the front door, head turned back to Milo; far right, it stands stooped in Brody's doorway, whole and frozen in the raised, yellowed beam; the TV at frame left (the plant for B08)",
+     "sound": "(voice) BRODY by the couch, frame left of S05, pan -0.2"
+    },
+    {
+     "id": "thumb-pump",
+     "local": 0.2667,
+     "local_frame": 8,
+     "t": 15.7,
+     "frame": 471,
+     "edit_only": false,
+     "picture": "a small thumb pump toward the front door on 'leave' (the stressed word; the arm is already out on the cut); it doesn't move",
+     "sound": "(voice) BRODY",
+     "plan": "beats.json B05 emotion: 'Brody ... claps once and throws a thumb at the front door'; the cut on 'Then' lands on S05.png with the arm already out (the clap would be off screen, in S03b, and has no sfx): the clap is dropped, the thumb pumps on 'leave'"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "whole and small far right in Brody's doorway (B05: beam-dim raised; B08: beam-propped from the TV top)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S05a",
+    "seg": "a",
+    "epT0": 15.433333,
+    "lens": "CAMERA (S05.js, fov 81)"
+   }
+  },
+  {
+   "id": "S01b",
+   "kind": "clip",
+   "shot": "S01",
+   "scene": "scenes/ep04/S01.js",
+   "seg": "b",
+   "clip": "render/clips/S01b.mp4",
+   "start": 16.4667,
+   "end": 19.5667,
+   "frame0": 494,
+   "frame1": 587,
+   "frames": 93,
+   "dur": 3.1,
+   "beats": [
+    {
+     "beat": "B06",
+     "local_from": 0.0,
+     "local_to": 3.1,
+     "beat_t0": 0.0167
+    }
+   ],
+   "stills": [
+    {
+     "file": "S01-b06.png",
+     "beat": "B06",
+     "beat_t": 1.0,
+     "t": 17.45,
+     "frame": 524,
+     "local": 0.9833,
+     "local_frame": 30
+    }
+   ],
+   "events": [
+    {
+     "id": "alone",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 16.4667,
+     "frame": 494,
+     "edit_only": false,
+     "picture": "S01 again, the APPROVED S01 framing (S19 wide, no view offset): it alone in Brody's doorway in the dimmed, raised beam, whole and frozen, still reaching into the empty air where Brody stood (S01-b06); nothing moves (Milo's beam is rock steady: no tremble on the light)",
+     "sound": "the bulb buzz, low"
+    },
+    {
+     "id": "captions-B06",
+     "local": 0.2993,
+     "local_frame": 9,
+     "t": 16.766,
+     "frame": 503,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: IN THE DARK, / IT COMES FOR HIM. (red on 'him') / ANYWHERE. (red) / SO WE GO / WHERE IT'S / NEVER DARK. (yellow on 'never dark')",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "whole, stooped in Brody's doorway, fingers over his beanie (B01: beam-held; B06: beam-dim, raised, alone)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S01b",
+    "seg": "b",
+    "epT0": 16.466667,
+    "framing": "the approved S01 framing: S19_CAMERA (pos, target, fov 50), no view offset"
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "clip",
+   "shot": "S06",
+   "scene": "scenes/ep04/S06.js",
+   "seg": null,
+   "clip": "render/clips/S06.mp4",
+   "start": 19.5667,
+   "end": 26.3333,
+   "frame0": 587,
+   "frame1": 790,
+   "frames": 203,
+   "dur": 6.7667,
+   "beats": [
+    {
+     "beat": "B06",
+     "local_from": 0.0,
+     "local_to": 2.0333,
+     "beat_t0": 3.1167
+    },
+    {
+     "beat": "B07",
+     "local_from": 2.0333,
+     "local_to": 6.7667,
+     "beat_t0": -2.0433
+    }
+   ],
+   "stills": [
+    {
+     "file": "S06.png",
+     "beat": "B06",
+     "beat_t": 3.14,
+     "t": 19.59,
+     "frame": 588,
+     "local": 0.0233,
+     "local_frame": 1
+    },
+    {
+     "file": "S06.png",
+     "beat": "B07",
+     "beat_t": 0.0,
+     "t": 21.61,
+     "frame": 648,
+     "local": 2.0433,
+     "local_frame": 61,
+     "also": true
+    },
+    {
+     "file": "S06-b07.png",
+     "beat": "B07",
+     "beat_t": 3.45,
+     "t": 25.06,
+     "frame": 752,
+     "local": 5.4933,
+     "local_frame": 165
+    },
+    {
+     "file": "S06-end.png",
+     "beat": "B07",
+     "beat_t": 4.2,
+     "t": 25.81,
+     "frame": 774,
+     "local": 6.2433,
+     "local_frame": 187
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-so",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 19.5667,
+     "frame": 587,
+     "edit_only": false,
+     "picture": "the cut on 'So' to S06: the bare living-room window from inside, the black street, no streetlight; across it the laundromat's small, wide white glow at street level (S06.png)",
+     "sound": "on the cut, a faint far-off fluorescent hum from across the street",
+     "plan": "frames.json said 3.14 (19.590 s -> f588, 10 ms inside 'So' 19.590-19.675): now 3.1167 (f587, 19.5667 s); frames.json updated"
+    },
+    {
+     "id": "carries-on",
+     "local": 2.0333,
+     "local_frame": 61,
+     "t": 21.6,
+     "frame": 648,
+     "edit_only": false,
+     "picture": "S06 carries on (one take, no cut at the beat): the far white glow under 'The laundromat across the street never goes dark.'; nothing moves",
+     "sound": "(voice) NARRATOR; the far fluorescent hum"
+    },
+    {
+     "id": "captions-B07",
+     "local": 2.3673,
+     "local_frame": 71,
+     "t": 21.934,
+     "frame": 658,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: THE LAUNDROMAT / ACROSS THE STREET / NEVER GOES DARK. (yellow on 'dark'); I'LL BRING / MY LAUNDRY. (green)",
+     "sound": "(voice) NARRATOR, BRODY"
+    },
+    {
+     "id": "step-in",
+     "local": 5.3413,
+     "local_frame": 160,
+     "t": 24.908,
+     "frame": 747,
+     "edit_only": false,
+     "picture": "on 'I'll' Brody steps in at frame left with the plain plastic basket heaped with clothes on his left hip, his back to us, and looks out at the glow, chin up (S06-b07 at B07 3.45; he is in frame from this frame: the step starts a few frames before, off frame)",
+     "sound": "a plastic basket creak on his entrance; (voice) BRODY stepping in at frame left, pan -0.2"
+    },
+    {
+     "id": "punch-laundry",
+     "local": 5.7233,
+     "local_frame": 172,
+     "t": 25.29,
+     "frame": 759,
+     "edit_only": false,
+     "picture": "THE SNAP PUNCH-IN to 120% on 'laundry', rendered in 3D inside the take (not a cut, not an edit crop): on this frame the camera jumps to S06.js PUNCH (setViewOffset zoom 1.2 about (700, 600) at 1080x1920, the same lens), in one frame, no ease; then Brody turns back toward the room (Milo, off frame) on the line, the body leading and the head the rest, chin up, the grin (S06-end at B07 4.2), held to the cut",
+     "sound": "(voice) BRODY"
+    },
+    {
+     "id": "boop",
+     "local": 6.3073,
+     "local_frame": 189,
+     "t": 25.874,
+     "frame": 776,
+     "edit_only": false,
+     "picture": "(nothing new: the punch holds)",
+     "sound": "a tiny comic 'boop' just after 'laundry' (it isn't in frame)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "the window lens is in front of all of it (S06 does not build it)"
+   },
+   "params": {
+    "segment": "S06",
+    "epT0": 19.566667,
+    "punch": {
+     "zoom": 1.2,
+     "at_px_1080": [
+      700,
+      600
+     ],
+     "local_frame": 172,
+     "how": "S06.js PUNCH: punchIn(camera, W, H, 1.2, 700 * W / 1080, 600 * H / 1920) from this local frame to the end of the segment (a snap: one frame, no ease)"
+    }
+   }
+  },
+  {
+   "id": "S05b",
+   "kind": "clip",
+   "shot": "S05",
+   "scene": "scenes/ep04/S05.js",
+   "seg": "b",
+   "clip": "render/clips/S05b.mp4",
+   "start": 26.3333,
+   "end": 30.4,
+   "frame0": 790,
+   "frame1": 912,
+   "frames": 122,
+   "dur": 4.0667,
+   "beats": [
+    {
+     "beat": "B08",
+     "local_from": 0.0,
+     "local_to": 4.0667,
+     "beat_t0": -0.0067
+    }
+   ],
+   "stills": [
+    {
+     "file": "S05-b08.png",
+     "beat": "B08",
+     "beat_t": 0.95,
+     "t": 27.29,
+     "frame": 819,
+     "local": 0.9567,
+     "local_frame": 29
+    },
+    {
+     "file": "S05-end.png",
+     "beat": "B08",
+     "beat_t": 4.039,
+     "t": 30.379,
+     "frame": 911,
+     "local": 4.0457,
+     "local_frame": 121
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-tv",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 26.3333,
+     "frame": 790,
+     "edit_only": false,
+     "picture": "S05 again with its B08 lens (CAMERA_B08: the same position, fov 74): Milo at the TV's near end holding the flashlight over the TV top in both hands, aimed at it; far right it stands frozen in the beam; Brody out of frame by the hall mouth (two characters in shot: Milo and it)",
+     "sound": "(the bulb buzz)"
+    },
+    {
+     "id": "prop",
+     "local": 0.3,
+     "local_frame": 9,
+     "t": 26.6333,
+     "frame": 799,
+     "edit_only": false,
+     "picture": "Milo lowers the flashlight onto the TV top with both hands, slowly, never letting the beam leave it (propK 0 -> 1, EASE.inOut over 0.3-1.6 s; the light 'beam-propped' from beamFromProp(propK); S05-b08 at 0.95 = propK 0.5)",
+     "sound": "(none)"
+    },
+    {
+     "id": "captions-B08",
+     "local": 0.3277,
+     "local_frame": 10,
+     "t": 26.661,
+     "frame": 800,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "prop-down",
+     "local": 1.6,
+     "local_frame": 48,
+     "t": 27.9333,
+     "frame": 838,
+     "edit_only": false,
+     "picture": "the flashlight stands on the TV by itself, aimed at its doorway, the beam on it head to feet (coneCovers; nothing between them); a faint warm haze cone from its lens to the doorway",
+     "sound": "the flashlight's base clicks down on the TV top"
+    },
+    {
+     "id": "back-off",
+     "local": 1.7,
+     "local_frame": 51,
+     "t": 28.0333,
+     "frame": 841,
+     "edit_only": false,
+     "picture": "Milo backs away one step at a time, hands down, eyes on it, to between the coffee table and the couch (MILO_TV.end; S05-end = S05b's last frame, the last frame with it on screen)",
+     "sound": "his socks on the boards, one soft step at a time (each foot contact on its frame)"
+    },
+    {
+     "id": "pack",
+     "local": 2.2087,
+     "local_frame": 66,
+     "t": 28.542,
+     "frame": 856,
+     "edit_only": false,
+     "picture": "(none: off frame: Brody packing by the hall mouth)",
+     "sound": "off frame, phones and cables clatter into the basket (in the gap after 'gone.', before 'Twenty')"
+    }
+   ],
+   "monster": {
+    "on_screen": true,
+    "in_scene": true,
+    "where": "whole and small far right in Brody's doorway (B05: beam-dim raised; B08: beam-propped from the TV top)",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S05b",
+    "seg": "b",
+    "epT0": 26.333333,
+    "lens": "CAMERA_B08 (S05.js: the same position, fov 74)"
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "clip",
+   "shot": "S07",
+   "scene": "scenes/ep04/S07.js",
+   "seg": null,
+   "clip": "render/clips/S07.mp4",
+   "start": 30.4,
+   "end": 31.9667,
+   "frame0": 912,
+   "frame1": 959,
+   "frames": 47,
+   "dur": 1.5667,
+   "beats": [
+    {
+     "beat": "B08",
+     "local_from": 0.0,
+     "local_to": 1.5667,
+     "beat_t0": 4.06
+    }
+   ],
+   "stills": [
+    {
+     "file": "S07.png",
+     "beat": "B08",
+     "beat_t": 4.149,
+     "t": 30.489,
+     "frame": 915,
+     "local": 0.089,
+     "local_frame": 3
+    },
+    {
+     "file": "S07-end.png",
+     "beat": "B08",
+     "beat_t": 5.33,
+     "t": 31.67,
+     "frame": 950,
+     "local": 1.27,
+     "local_frame": 38
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-one",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 30.4,
+     "frame": 912,
+     "edit_only": false,
+     "picture": "the cut on 'One' to S07: the front door from the dark building corridor, knees up (the doormat never in frame): the door already standing open inward (S07's OPEN_K cheat), the boys backing out into the black, Brody out with the basket grinning back over his shoulder, Milo last in the doorway, eyes on the apartment; the living room glows warm down the hall (S07.png at 'One' + 0.06). Nothing of it on screen from this frame to the end",
+     "sound": "the front door's latch (it has just been opened) on the cut",
+     "plan": "frames.json said 4.089 (30.429 s -> f913, 4 ms inside 'One' 30.429-30.640): now 4.06 (f912, 30.4000 s); frames.json updated. beats.json B08 action: 'the door opens inward and the boys back out'; S07.png (0.06 s after the cut) has it already standing open: it opens on the cut, unseen (the latch on the cut)"
+    },
+    {
+     "id": "clock-602",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 30.4,
+     "frame": 912,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock flips '5:59 PM' -> '6:02 PM' on the cut",
+     "sound": "(none)"
+    },
+    {
+     "id": "door-shut",
+     "local": 0.9667,
+     "local_frame": 29,
+     "t": 31.3667,
+     "frame": 941,
+     "edit_only": false,
+     "picture": "in the 0.6 s tail Milo pulls the door shut by its corridor-side knob (frontDoorOpen -> 0, EASE.inOut, 5.03-5.58 s): the leaf comes between them and the glow (S07-end at 5.33: half shut); shut on S07's last frame",
+     "sound": "a soft, careful shut (no slam), the latch clicking home on S07's last frame",
+     "plan": "ep04-set.js: shut0 = B08 dur - 0.6 = 5.03 s, closed at dur - 0.05 = 5.58 s (S07's last frame is B08 5.5967 s)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": true,
+    "where": "built where it is (far end of the apartment), hidden by Milo's closet door (S07 maskCounter: 0 px); nothing of it on screen from the cut on 'One'",
+    "pose": "makeFrozenGuest(scene) (lib/ep04-set.js): Part 3's freeze pose, poseGuest(guest, FREEZE_EPT) once at build; NEVER re-posed per frame and NEVER from Part 4's epT",
+    "moves": "nothing: no breath, no drift, no blink (it is lit in every frame)"
+   },
+   "params": {
+    "segment": "S07",
+    "epT0": 30.4
+   }
+  },
+  {
+   "id": "S08a",
+   "kind": "clip",
+   "shot": "S08",
+   "scene": "scenes/ep04/S08.js",
+   "seg": "a",
+   "clip": "render/clips/S08a.mp4",
+   "start": 31.9667,
+   "end": 34.3,
+   "frame0": 959,
+   "frame1": 1029,
+   "frames": 70,
+   "dur": 2.3333,
+   "beats": [
+    {
+     "beat": "B09",
+     "local_from": 0.0,
+     "local_to": 2.3333,
+     "beat_t0": -0.0033
+    }
+   ],
+   "stills": [
+    {
+     "file": "S08.png",
+     "beat": "B09",
+     "beat_t": 0.42,
+     "t": 32.39,
+     "frame": 972,
+     "local": 0.4233,
+     "local_frame": 13
+    },
+    {
+     "file": "S08-end.png",
+     "beat": "B09",
+     "beat_t": 2.2,
+     "t": 34.17,
+     "frame": 1025,
+     "local": 2.2033,
+     "local_frame": 66
+    }
+   ],
+   "events": [
+    {
+     "id": "door-open",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 31.9667,
+     "frame": 959,
+     "edit_only": false,
+     "picture": "S08, the laundromat's glass door from inside, low three-quarter: in the 0.6 s lead the door swings OPEN, OUTWARD (the bible lock: push bar inside, it opens out; laundromatDoorOpen 0 -> 1.15 rad, EASE.out over 0.6 s) and the boys step in out of the black into the flat white light, Milo first over the threshold, Brody behind on the lit strip with the basket on his hip (S08.png at 0.42)",
+     "sound": "the small brass bell rings on the door (B09 0.05 s); the pulse stops on the bell (music); from here the running dryer's steady tumble (Part 4's signature sound) to the black in B16",
+     "plan": "beats.json B09 action and marks say the door 'swings in' on the bell; the bible lock (the glass door opens OUT, push bar inside) and the approved S08.png ('swung out') win"
+    },
+    {
+     "id": "clock-603",
+     "local": 0.0666,
+     "local_frame": 2,
+     "t": 32.0333,
+     "frame": 961,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock flips to '6:03 PM' on the bell",
+     "sound": "(none)"
+    },
+    {
+     "id": "captions-B09",
+     "local": 0.6233,
+     "local_frame": 19,
+     "t": 32.59,
+     "frame": 978,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: NOT ONE / DARK CORNER. (white, yellow on 'corner'); BRO. / WHERE'S MY SHADOW? (green)",
+     "sound": "(voice) NARRATOR, BRODY"
+    },
+    {
+     "id": "shoulders-drop",
+     "local": 1.2833,
+     "local_frame": 39,
+     "t": 33.25,
+     "frame": 998,
+     "edit_only": false,
+     "picture": "just inside, Milo lets his shoulders drop for the first time on 'corner' (the relief); Brody steps in behind him with the basket; the door stands open on the black street behind them (S08-end at 2.2)",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S08a",
+    "seg": "a",
+    "epT0": 31.966667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (all five S08 stills: 0/75 in frame)"
+    }
+   }
+  },
+  {
+   "id": "S09a",
+   "kind": "clip",
+   "shot": "S09",
+   "scene": "scenes/ep04/S09.js",
+   "seg": "a",
+   "clip": "render/clips/S09a.mp4",
+   "start": 34.3,
+   "end": 36.4333,
+   "frame0": 1029,
+   "frame1": 1093,
+   "frames": 64,
+   "dur": 2.1333,
+   "beats": [
+    {
+     "beat": "B09",
+     "local_from": 0.0,
+     "local_to": 2.1333,
+     "beat_t0": 2.33
+    }
+   ],
+   "stills": [
+    {
+     "file": "S09.png",
+     "beat": "B09",
+     "beat_t": 2.43,
+     "t": 34.4,
+     "frame": 1032,
+     "local": 0.1,
+     "local_frame": 3,
+     "restage": "A"
+    },
+    {
+     "file": "S09-end.png",
+     "beat": "B09",
+     "beat_t": 4.2,
+     "t": 36.17,
+     "frame": 1085,
+     "local": 1.87,
+     "local_frame": 56,
+     "restage": "A"
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-bro",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 34.3,
+     "frame": 1029,
+     "edit_only": false,
+     "picture": "the cut on 'Bro.' (exactly on the onset, 34.300 s) to S09 RE-STAGED (re-stage A): Brody whole, head to feet, standing on the white tile with clean bright floor all round him; the basket set down beside him (beats.json: he sets it down)",
+     "sound": "(voice) BRODY at the white floor, pan -0.2"
+    },
+    {
+     "id": "look-down",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 34.3,
+     "frame": 1029,
+     "edit_only": false,
+     "picture": "he looks down at his feet on 'Bro.' (head down, grin readable at phone size)",
+     "sound": "(voice) BRODY"
+    },
+    {
+     "id": "wave",
+     "local": 0.445,
+     "local_frame": 13,
+     "t": 34.745,
+     "frame": 1042,
+     "edit_only": false,
+     "picture": "he waves his wristband (RIGHT) hand low over the floor, palm down (from the end of 'Bro.' through \"Where's\"): no shadow under it anywhere (S09.png's beat, re-staged)",
+     "sound": "(none)"
+    },
+    {
+     "id": "slide-lift",
+     "local": 1.29,
+     "local_frame": 39,
+     "t": 35.59,
+     "frame": 1068,
+     "edit_only": false,
+     "picture": "the apex on 'shadow': he lifts his GREEN (left) slide off the tile and looks under it: nothing dark under him at any moment; held to the cut (S09-end at 4.2)",
+     "sound": "(voice) BRODY"
+    },
+    {
+     "id": "bloop",
+     "local": 1.757,
+     "local_frame": 53,
+     "t": 36.057,
+     "frame": 1082,
+     "edit_only": false,
+     "picture": "(nothing new: the slide stays up)",
+     "sound": "a small comic 'bloop' just after 'shadow'"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S09a",
+    "seg": "a",
+    "epT0": 34.3,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "in frame but hidden (S09/S09-end: 20/75 in the frustum, 0 first hits; S09-b13: 0/75); RE-STAGE A widens the lens: re-check"
+    },
+    "restage": "A"
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "clip",
+   "shot": "S10",
+   "scene": "scenes/ep04/S10.js",
+   "seg": null,
+   "clip": "render/clips/S10.mp4",
+   "start": 36.4333,
+   "end": 38.5333,
+   "frame0": 1093,
+   "frame1": 1156,
+   "frames": 63,
+   "dur": 2.1,
+   "beats": [
+    {
+     "beat": "B10",
+     "local_from": 0.0,
+     "local_to": 2.1,
+     "beat_t0": 0.0033
+    }
+   ],
+   "stills": [
+    {
+     "file": "S10.png",
+     "beat": "B10",
+     "beat_t": 0.05,
+     "t": 36.48,
+     "frame": 1094,
+     "local": 0.0467,
+     "local_frame": 1
+    },
+    {
+     "file": "S10-b10.png",
+     "beat": "B10",
+     "beat_t": 0.75,
+     "t": 37.18,
+     "frame": 1115,
+     "local": 0.7467,
+     "local_frame": 22
+    },
+    {
+     "file": "S10-end.png",
+     "beat": "B10",
+     "beat_t": 1.9,
+     "t": 38.33,
+     "frame": 1150,
+     "local": 1.8967,
+     "local_frame": 57
+    }
+   ],
+   "events": [
+    {
+     "id": "clock-spin",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 36.4333,
+     "frame": 1093,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock spins '6:03 PM' -> '6:19 PM' in the lead (B10 0.0-0.4 s), landing on the frame the screens light",
+     "sound": "a clock-spin whirr in the lead, stopping dead at 0.4 s",
+     "plan": "ep04-set.js B10 clockSpin [0, 0.5] (an edit-only overlay: nothing renders it); here the spin lands at 0.4 s, on the frame the screens light (cause -> result), 0.12 s before 'Your'"
+    },
+    {
+     "id": "charging",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 36.4333,
+     "frame": 1093,
+     "edit_only": false,
+     "picture": "S10: close on the wall outlet at the folding table's end, at table height: the two plain black phones charging, screens dark (S10.png); nothing moves",
+     "sound": "(the panels' hum, the dryer)"
+    },
+    {
+     "id": "screen-1",
+     "local": 0.4,
+     "local_frame": 12,
+     "t": 36.8333,
+     "frame": 1105,
+     "edit_only": false,
+     "picture": "Brody's phone (index 0, left) lights up: a plain lock screen, a soft blue gradient and a plain battery shape filling (no digits, no text, no logo)",
+     "sound": "a phone buzz (Brody's)",
+     "plan": "beats.json: 'in the 0.5 s lead ... both screens light up and buzz'; S10.png (0.05) dark, S10-b10 (0.75) lit: the light frames are set here, 0.40 and 0.4667 s (before 'Your' at 0.521)"
+    },
+    {
+     "id": "screen-2",
+     "local": 0.4667,
+     "local_frame": 14,
+     "t": 36.9,
+     "frame": 1107,
+     "edit_only": false,
+     "picture": "Milo's phone (index 1) lights up 2 frames later (S10-b10 at 0.75: both lit)",
+     "sound": "a second phone buzz (Milo's), before 'Your'"
+    },
+    {
+     "id": "notification",
+     "local": 0.5177,
+     "local_frame": 16,
+     "t": 36.951,
+     "frame": 1109,
+     "edit_only": true,
+     "picture": "(edit only) the notification builds word by word over Brody's screen in sync with his voice: 'Your nuggets were delivered.', stamped '5:21 AM' (plain, no app name or logo; OPEN_P4.q15): his caption (A8), drawn in step 5 on the screen's own pixels; the 3D screen shows only a plain light card",
+     "sound": "(voice) BRODY (off frame left, pan -0.2)"
+    },
+    {
+     "id": "captions-B10",
+     "local": 0.5177,
+     "local_frame": 16,
+     "t": 36.951,
+     "frame": 1109,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
+     "sound": "(voice) BRODY, NARRATOR"
+    },
+    {
+     "id": "take-phone",
+     "local": 1.5997,
+     "local_frame": 48,
+     "t": 38.033,
+     "frame": 1141,
+     "edit_only": false,
+     "picture": "Brody's wristband hand comes in from frame left and lifts his phone off the table, still plugged in, the card turned to the lens (S10-end at 1.9 = just before the cut)",
+     "sound": "(none)"
+    },
+    {
+     "id": "ding",
+     "local": 1.6497,
+     "local_frame": 49,
+     "t": 38.083,
+     "frame": 1142,
+     "edit_only": false,
+     "picture": "(nothing new)",
+     "sound": "a soft notification 'ding' just after 'delivered'"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S10",
+    "epT0": 36.433333,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (0/75)"
+    }
+   }
+  },
+  {
+   "id": "S11a",
+   "kind": "clip",
+   "shot": "S11",
+   "scene": "scenes/ep04/S11.js",
+   "seg": "a",
+   "clip": "render/clips/S11a.mp4",
+   "start": 38.5333,
+   "end": 42.4667,
+   "frame0": 1156,
+   "frame1": 1274,
+   "frames": 118,
+   "dur": 3.9333,
+   "beats": [
+    {
+     "beat": "B10",
+     "local_from": 0.0,
+     "local_to": 3.9333,
+     "beat_t0": 2.1033
+    }
+   ],
+   "stills": [
+    {
+     "file": "S11.png",
+     "beat": "B10",
+     "beat_t": 2.417,
+     "t": 38.847,
+     "frame": 1165,
+     "local": 0.3137,
+     "local_frame": 9
+    },
+    {
+     "file": "S11-end.png",
+     "beat": "B10",
+     "beat_t": 5.411,
+     "t": 41.841,
+     "frame": 1255,
+     "local": 3.3077,
+     "local_frame": 99
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-last",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 38.5333,
+     "frame": 1156,
+     "edit_only": false,
+     "picture": "the cut on 'Last' to S11, the folding-table two-shot: Brody cross-legged on the table, his phone up by his grin in his RIGHT (wristband) hand, delighted; Milo in the plastic chair just looking at him; the running dryer tumbling behind (S11.png at 'Last' + 0.3)",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "tap-1",
+     "local": 1.9247,
+     "local_frame": 58,
+     "t": 40.458,
+     "frame": 1214,
+     "edit_only": false,
+     "picture": "Brody thumbs the screen hard: tap 1 on 'Forty' (the thumb's contact frame)",
+     "sound": "a thumb tap on the glass; (voice) BRODY, pan -0.2"
+    },
+    {
+     "id": "tap-2",
+     "local": 2.1767,
+     "local_frame": 65,
+     "t": 40.71,
+     "frame": 1221,
+     "edit_only": false,
+     "picture": "tap 2 on 'more.'",
+     "sound": "a second thumb tap"
+    },
+    {
+     "id": "point",
+     "local": 3.1077,
+     "local_frame": 93,
+     "t": 41.641,
+     "frame": 1249,
+     "edit_only": false,
+     "picture": "the apex on 'here': he points straight down at the tabletop with his LEFT hand, the arm swung out from his side, the phone still in his right (S11-end at 'here' + 0.2); Milo just looks at him",
+     "sound": "(voice) BRODY"
+    },
+    {
+     "id": "chime",
+     "local": 3.4697,
+     "local_frame": 104,
+     "t": 42.003,
+     "frame": 1260,
+     "edit_only": false,
+     "picture": "(nothing new: the point holds)",
+     "sound": "a tiny 'order placed' chime just after 'here'"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S11a",
+    "seg": "a",
+    "epT0": 38.533333,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "SEEN behind them (S11 x 410-685 y 460-601; S11-end 397-666 / 479-619; S11-b14 401-660 / 485-643; S11-b15 469-689 / 429-705, at 1080x1920)"
+    },
+    "lens": "CAMERA (S11.js)"
+   }
+  },
+  {
+   "id": "S12",
+   "kind": "clip",
+   "shot": "S12",
+   "scene": "scenes/ep04/S12.js",
+   "seg": null,
+   "clip": "render/clips/S12.mp4",
+   "start": 42.4667,
+   "end": 46.9667,
+   "frame0": 1274,
+   "frame1": 1409,
+   "frames": 135,
+   "dur": 4.5,
+   "beats": [
+    {
+     "beat": "B11",
+     "local_from": 0.0,
+     "local_to": 4.5,
+     "beat_t0": -0.0033
+    }
+   ],
+   "stills": [
+    {
+     "file": "S12.png",
+     "beat": "B11",
+     "beat_t": 1.0,
+     "t": 43.47,
+     "frame": 1304,
+     "local": 1.0033,
+     "local_frame": 30
+    },
+    {
+     "file": "S12-end.png",
+     "beat": "B11",
+     "beat_t": 3.2,
+     "t": 45.67,
+     "frame": 1370,
+     "local": 3.2033,
+     "local_frame": 96
+    }
+   ],
+   "events": [
+    {
+     "id": "clock-621",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 42.4667,
+     "frame": 1274,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock flips '6:19 PM' -> '6:21 PM' at the beat's start",
+     "sound": "(none)"
+    },
+    {
+     "id": "window-view",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 42.4667,
+     "frame": 1274,
+     "edit_only": false,
+     "picture": "S12, through the laundromat's front window over Milo's palm flat on the glass (only his shoulder and hand at frame edge, very still), locked off: across the black street the building's dark front, their one bare window glowing faintly yellow (the propped flashlight; S12.png)",
+     "sound": "only the panels' hum and the dryer behind him; no sound at all from across the street"
+    },
+    {
+     "id": "captions-B11",
+     "local": 0.3223,
+     "local_frame": 10,
+     "t": 42.789,
+     "frame": 1284,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: ACROSS THE STREET, / OUR WINDOW / GOES DARK. (red on 'dark'); IT'S FREE. (red)",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "window-dark",
+     "local": 2.0633,
+     "local_frame": 62,
+     "t": 44.53,
+     "frame": 1336,
+     "edit_only": false,
+     "picture": "on 'dark' their window goes black: ONE change on one frame, no flicker, no fade (aptWindow 'lit' -> 'dark'; not a camera cut); 'It's free.' over the dark building (S12-end)",
+     "sound": "(voice) NARRATOR; no click, no sound from across the street; the bright room tone drops out on 'dark' (music)"
+    },
+    {
+     "id": "free",
+     "local": 3.4123,
+     "local_frame": 102,
+     "t": 45.879,
+     "frame": 1376,
+     "edit_only": false,
+     "picture": "'It's free.' over the dark building; nothing moves",
+     "sound": "(voice) NARRATOR; a very low pulse starts (music)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S12",
+    "epT0": 42.466667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (0/75)"
+    }
+   }
+  },
+  {
+   "id": "S13",
+   "kind": "clip",
+   "shot": "S13",
+   "scene": "scenes/ep04/S13.js",
+   "seg": null,
+   "clip": "render/clips/S13.mp4",
+   "start": 46.9667,
+   "end": 51.1667,
+   "frame0": 1409,
+   "frame1": 1535,
+   "frames": 126,
+   "dur": 4.2,
+   "beats": [
+    {
+     "beat": "B12",
+     "local_from": 0.0,
+     "local_to": 4.2,
+     "beat_t0": -0.0133
+    }
+   ],
+   "stills": [
+    {
+     "file": "S13.png",
+     "beat": "B12",
+     "beat_t": 0.2,
+     "t": 47.18,
+     "frame": 1415,
+     "local": 0.2133,
+     "local_frame": 6
+    },
+    {
+     "file": "S13-end.png",
+     "beat": "B12",
+     "beat_t": 4.0,
+     "t": 50.98,
+     "frame": 1529,
+     "local": 4.0133,
+     "local_frame": 120
+    }
+   ],
+   "events": [
+    {
+     "id": "wait",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 46.9667,
+     "frame": 1409,
+     "edit_only": false,
+     "picture": "S13, the high wide from the back corner (S13.png): the white floor, the lit open drums, the table, Milo standing in the middle of the floor watching the door, Brody on the table at its outlet end thumbing his phone, the glass door and the black street at frame top. The 1.0 s lead is the wait: nothing happens anywhere. A slow push-in over the whole shot (CAMERA -> CAMERA.end, eased; S13-end at 4.0)",
+     "sound": "the panels' hum, the dryer's tumble; nothing from outside"
+    },
+    {
+     "id": "milo-turns",
+     "local": 1.0323,
+     "local_frame": 31,
+     "t": 47.999,
+     "frame": 1440,
+     "edit_only": false,
+     "picture": "Milo turns slowly on the spot toward the door (yaw 0.35 -> 0.05 over the push, the state's k), watching the door and the black street; Brody thumbs his phone, oblivious; nothing comes",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "captions-B12",
+     "local": 1.0323,
+     "local_frame": 31,
+     "t": 47.999,
+     "frame": 1440,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: NOTHING COMES. (white); IN HERE, / THERE IS / NO DARK. (yellow on 'no dark')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "sock-squeak",
+     "local": 2.0653,
+     "local_frame": 62,
+     "t": 49.032,
+     "frame": 1471,
+     "edit_only": false,
+     "picture": "(Milo's turn: the pivot foot)",
+     "sound": "one slow sock squeak on the tile (beats.json: 'sneaker'; the bible: white socks, no shoes), in the gap before 'In'",
+     "plan": "beats.json B12 sfx 'one slow sneaker squeak' and B13 action \"Milo's sneakers\": the bible locks Milo in white socks, no shoes (S09-b13 already socks): a sock squeak"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S13",
+    "epT0": 46.966667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (0/75: the back stack is under and behind the high lens)"
+    }
+   }
+  },
+  {
+   "id": "S09b",
+   "kind": "clip",
+   "shot": "S09",
+   "scene": "scenes/ep04/S09.js",
+   "seg": "b",
+   "clip": "render/clips/S09b.mp4",
+   "start": 51.1667,
+   "end": 53.0,
+   "frame0": 1535,
+   "frame1": 1590,
+   "frames": 55,
+   "dur": 1.8333,
+   "beats": [
+    {
+     "beat": "B13",
+     "local_from": 0.0,
+     "local_to": 1.8333,
+     "beat_t0": -0.0033
+    }
+   ],
+   "stills": [
+    {
+     "file": "S09-b13.png",
+     "beat": "B13",
+     "beat_t": 0.8,
+     "t": 51.97,
+     "frame": 1559,
+     "local": 0.8033,
+     "local_frame": 24,
+     "restage": "A"
+    }
+   ],
+   "events": [
+    {
+     "id": "socks",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 51.1667,
+     "frame": 1535,
+     "edit_only": false,
+     "picture": "S09 RE-STAGED for Milo (re-stage A): his whole figure (or at least knees to feet with lots of floor) on the white floor in his white socks, the clean floor around and under his feet the main subject, the joggers never filling the frame; no shadow anywhere (S09-b13's beat)",
+     "sound": "(the hum)"
+    },
+    {
+     "id": "looks-down",
+     "local": 0.3213,
+     "local_frame": 10,
+     "t": 51.488,
+     "frame": 1545,
+     "edit_only": false,
+     "picture": "Milo looks down at his own feet on 'Not' (head down if his head is in frame)",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "captions-B13",
+     "local": 0.3213,
+     "local_frame": 10,
+     "t": 51.488,
+     "frame": 1545,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: NOT EVEN / A SHADOW. (white); IF IT'S EVER / IN HERE, / IT NEVER / MOVES AGAIN. (yellow on 'never moves again')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "chin-lift",
+     "local": 1.3313,
+     "local_frame": 40,
+     "t": 52.498,
+     "frame": 1575,
+     "edit_only": false,
+     "picture": "after 'shadow.' he slowly lifts his chin toward the ceiling; the lift carries over the cut on 'If' (a cut on the action) and ends in S14a by S14.png's moment ('If' + 0.25)",
+     "sound": "(none)",
+     "plan": "S14.png ('If' + 0.25) already has his chin up and S09-b13 (0.8) his head down: the lift is a cut on the action across S09b -> S14a (beats.json: 'Milo looks down at his own feet, then slowly lifts his chin')"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S09b",
+    "seg": "b",
+    "epT0": 51.166667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "in frame but hidden (S09/S09-end: 20/75 in the frustum, 0 first hits; S09-b13: 0/75); RE-STAGE A widens the lens: re-check"
+    },
+    "restage": "A"
+   }
+  },
+  {
+   "id": "S14a",
+   "kind": "clip",
+   "shot": "S14",
+   "scene": "scenes/ep04/S14.js",
+   "seg": "a",
+   "clip": "render/clips/S14a.mp4",
+   "start": 53.0,
+   "end": 55.6667,
+   "frame0": 1590,
+   "frame1": 1670,
+   "frames": 80,
+   "dur": 2.6667,
+   "beats": [
+    {
+     "beat": "B13",
+     "local_from": 0.0,
+     "local_to": 2.6667,
+     "beat_t0": 1.83
+    }
+   ],
+   "stills": [
+    {
+     "file": "S14.png",
+     "beat": "B13",
+     "beat_t": 2.1,
+     "t": 53.27,
+     "frame": 1598,
+     "local": 0.27,
+     "local_frame": 8,
+     "restage": "B"
+    },
+    {
+     "file": "S14-end.png",
+     "beat": "B13",
+     "beat_t": 4.3,
+     "t": 55.47,
+     "frame": 1664,
+     "local": 2.47,
+     "local_frame": 74,
+     "restage": "B"
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-if",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 53.0,
+     "frame": 1590,
+     "edit_only": false,
+     "picture": "the cut on 'If' to S14 RE-STAGED (re-stage B): the lens at his shoulder height, three-quarter front, looking slightly up: his face reads (eyes, brows, mouth), his head tilted up, the eyeline to the glowing ceiling panels that fill the frame above and behind him; matte black hair; a slow push-in over the shot (S14.png -> S14-end)",
+     "sound": "(voice) NARRATOR",
+     "plan": "frames.json said 1.85 (53.020 s -> f1591, 13 ms inside 'If' 53.020-53.100): now 1.83 (f1590, 53.0000 s); frames.json updated"
+    },
+    {
+     "id": "very-still",
+     "local": 0.27,
+     "local_frame": 8,
+     "t": 53.27,
+     "frame": 1598,
+     "edit_only": false,
+     "picture": "chin up, eyes on the panels: he holds very still (breathing only) through 'it never moves again.'",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "idea-note",
+     "local": 1.88,
+     "local_frame": 56,
+     "t": 54.88,
+     "frame": 1646,
+     "edit_only": false,
+     "picture": "(nothing new: he holds)",
+     "sound": "the low pulse's one rising note under 'again' (the idea; music)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S14a",
+    "seg": "a",
+    "epT0": 53.0,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (0/75); RE-STAGE B raises the lens: re-check"
+    },
+    "restage": "B"
+   }
+  },
+  {
+   "id": "S11b",
+   "kind": "clip",
+   "shot": "S11",
+   "scene": "scenes/ep04/S11.js",
+   "seg": "b",
+   "clip": "render/clips/S11b.mp4",
+   "start": 55.6667,
+   "end": 58.8667,
+   "frame0": 1670,
+   "frame1": 1766,
+   "frames": 96,
+   "dur": 3.2,
+   "beats": [
+    {
+     "beat": "B14",
+     "local_from": 0.0,
+     "local_to": 3.2,
+     "beat_t0": 0.0167
+    }
+   ],
+   "stills": [
+    {
+     "file": "S11-b14.png",
+     "beat": "B14",
+     "beat_t": 2.495,
+     "t": 58.145,
+     "frame": 1744,
+     "local": 2.4783,
+     "local_frame": 74
+    }
+   ],
+   "events": [
+    {
+     "id": "table-again",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 55.6667,
+     "frame": 1670,
+     "edit_only": false,
+     "picture": "S11 again (the same lens as S11a): Milo in the chair, working it out; Brody on the table, head down, happily thumbing his phone; the small gray breaker box on the back wall beside the outlet (present, never pointed at, never centred)",
+     "sound": "(the hum, the dryer)"
+    },
+    {
+     "id": "captions-B14",
+     "local": 0.3093,
+     "local_frame": 9,
+     "t": 55.976,
+     "frame": 1679,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "head-turn",
+     "local": 1.2783,
+     "local_frame": 38,
+     "t": 56.945,
+     "frame": 1708,
+     "edit_only": false,
+     "picture": "Milo's slow head turn to Brody starts (1.1-1.45 s, sine ease, ~3 deg overshoot): it passes its midpoint on 'Brody' (the mark) and lands on 'bait.' (S11-b14 at 'Brody' + 0.6: turned to Brody, a hand at his chin); Brody doesn't look up",
+     "sound": "(voice) NARRATOR",
+     "plan": "beats.json B14 marks \"'Brody': Milo's head turns slowly to Brody\"; S11-b14 at 'Brody' + 0.6 has the head turned: a 0.6 s turn from 'Brody' would be fast (C3: 1.1-1.45 s), so the turn is centred on the word: starts 0.6 s before, lands on 'bait.'"
+    },
+    {
+     "id": "turned",
+     "local": 2.4833,
+     "local_frame": 75,
+     "t": 58.15,
+     "frame": 1745,
+     "edit_only": false,
+     "picture": "the head turn lands: Milo looking at Brody, a hand at his chin; held to the cut",
+     "sound": "(voice) NARRATOR"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S11b",
+    "seg": "b",
+    "epT0": 55.666667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "SEEN behind them (S11 x 410-685 y 460-601; S11-end 397-666 / 479-619; S11-b14 401-660 / 485-643; S11-b15 469-689 / 429-705, at 1080x1920)"
+    },
+    "lens": "CAMERA (S11.js)"
+   }
+  },
+  {
+   "id": "S14b",
+   "kind": "clip",
+   "shot": "S14",
+   "scene": "scenes/ep04/S14.js",
+   "seg": "b",
+   "clip": "render/clips/S14b.mp4",
+   "start": 58.8667,
+   "end": 61.6667,
+   "frame0": 1766,
+   "frame1": 1850,
+   "frames": 84,
+   "dur": 2.8,
+   "beats": [
+    {
+     "beat": "B14",
+     "local_from": 0.0,
+     "local_to": 2.8,
+     "beat_t0": 3.2167
+    }
+   ],
+   "stills": [
+    {
+     "file": "S14-b14.png",
+     "beat": "B14",
+     "beat_t": 3.819,
+     "t": 59.469,
+     "frame": 1784,
+     "local": 0.6023,
+     "local_frame": 18,
+     "restage": "B"
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-it",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 58.8667,
+     "frame": 1766,
+     "edit_only": false,
+     "picture": "the cut on 'It' to S14 again (re-stage B): Milo's eyes back up on the panels; the slow push-in again from its start (S14-b14 at k 0.3)",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "panel-tick",
+     "local": 0.4233,
+     "local_frame": 13,
+     "t": 59.29,
+     "frame": 1779,
+     "edit_only": false,
+     "picture": "the head tick toward another panel lands on 'close' (S14-b14 at 'It' + 0.6 shows the ticked look): eyes panel to panel, as if counting them; a second small tick on 'lights' is the animator's option; nothing in the room changes",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "lights-back",
+     "local": 2.1033,
+     "local_frame": 63,
+     "t": 60.97,
+     "frame": 1829,
+     "edit_only": false,
+     "picture": "(nothing new: he holds on the panels)",
+     "sound": "the rising note resolves on 'back' (music)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S14b",
+    "seg": "b",
+    "epT0": 58.866667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (0/75); RE-STAGE B raises the lens: re-check"
+    },
+    "restage": "B"
+   }
+  },
+  {
+   "id": "S08b",
+   "kind": "clip",
+   "shot": "S08",
+   "scene": "scenes/ep04/S08.js",
+   "seg": "b",
+   "clip": "render/clips/S08b.mp4",
+   "start": 61.6667,
+   "end": 65.8,
+   "frame0": 1850,
+   "frame1": 1974,
+   "frames": 124,
+   "dur": 4.1333,
+   "beats": [
+    {
+     "beat": "B15",
+     "local_from": 0.0,
+     "local_to": 4.1333,
+     "beat_t0": -0.0133
+    }
+   ],
+   "stills": [
+    {
+     "file": "S08-b15.png",
+     "beat": "B15",
+     "beat_t": 1.6,
+     "t": 63.28,
+     "frame": 1898,
+     "local": 1.6133,
+     "local_frame": 48
+    }
+   ],
+   "events": [
+    {
+     "id": "clock-622",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 61.6667,
+     "frame": 1850,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock flips to '6:22 PM' at the beat's start",
+     "sound": "(none)"
+    },
+    {
+     "id": "empty-strip",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 61.6667,
+     "frame": 1850,
+     "edit_only": false,
+     "picture": "S08 again (S08a's lens): the empty lit strip of sidewalk, the glass door shut, the black street past the clean edge; NOBODY there, nothing in the dark, ever (S08-b15 at 1.6). The 0.5 s lead is a still beat. Nothing moves (a slow creep 100% -> ~108% toward the edge is allowed by C2 for this 4.1 s tension shot; S08-b15's framing at 1.6 s)",
+     "sound": "the pulse cuts at the beat's start (music); the dryer keeps tumbling under the voice (q14, sound only: it is not in this frame); the panels' hum stays",
+     "plan": "VIDEO_RULES C2: a shot over 4 s gets a visible change ~60% through (a snap punch-in or a push); S08b is 4.13 s with nothing moving (the voice is the change): a slow creep is allowed, not required"
+    },
+    {
+     "id": "voice-dark",
+     "local": 0.5703,
+     "local_frame": 17,
+     "t": 62.237,
+     "frame": 1867,
+     "edit_only": false,
+     "picture": "the voice comes from the dark beyond the glass door: nothing on screen changes, nobody is ever seen out there",
+     "sound": "(voice) GUEST-DRIVER through the glass door with the light wall muffle, panned to the door"
+    },
+    {
+     "id": "captions-B15",
+     "local": 0.5703,
+     "local_frame": 17,
+     "t": 62.237,
+     "frame": 1867,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: GUEST-DRIVER: SNACKSPRINT. / FORTY NUGGETS / FOR BRODY. (purple #B58CFF italic, 2-frame jitter); THAT'S MY NUGGETS! (green)",
+     "sound": "(voice) GUEST-DRIVER, BRODY"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S08b",
+    "seg": "b",
+    "epT0": 61.666667,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (all five S08 stills: 0/75 in frame)"
+    }
+   }
+  },
+  {
+   "id": "S11c",
+   "kind": "clip",
+   "shot": "S11",
+   "scene": "scenes/ep04/S11.js",
+   "seg": "c",
+   "clip": "render/clips/S11c.mp4",
+   "start": 65.8,
+   "end": 66.8333,
+   "frame0": 1974,
+   "frame1": 2005,
+   "frames": 31,
+   "dur": 1.0333,
+   "beats": [
+    {
+     "beat": "B15",
+     "local_from": 0.0,
+     "local_to": 1.0333,
+     "beat_t0": 4.12
+    }
+   ],
+   "stills": [
+    {
+     "file": "S11-b15.png",
+     "beat": "B15",
+     "beat_t": 4.479,
+     "t": 66.159,
+     "frame": 1985,
+     "local": 0.359,
+     "local_frame": 11
+    }
+   ],
+   "events": [
+    {
+     "id": "cut-thats",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 65.8,
+     "frame": 1974,
+     "edit_only": false,
+     "picture": "the cut on \"That's\" to S11 with its B15 lens (CAMERA_B15: wider, pitched down): Brody springs up off the table, both arms high (a startle-fast rise: the apex within ~6 frames, S11-b15 at \"That's\" + 0.35), his phone left on the table, still plugged in, the cable to the outlet in frame (no light goes out of the door with him); both phones above the caption band",
+     "sound": "(voice) BRODY springing up, pan -0.2; the folding table's feet skid on the tile as he springs off it (beats.json: 'Brody's chair scrapes': he sits on the table)",
+     "plan": "beats.json B15 sfx \"Brody's chair scrapes\": Brody sits cross-legged on the folding table (S11), Milo in the chair; the scrape is the table skidding as he springs off it (or Milo's chair as his head snaps: the sound step's call)"
+    },
+    {
+     "id": "milo-snaps",
+     "local": 0.109,
+     "local_frame": 3,
+     "t": 65.909,
+     "frame": 1977,
+     "edit_only": false,
+     "picture": "Milo's head snaps toward the door (frame right, the lens side) within ~4 frames; Brody is off the table before 'nuggets!' ends and heading for the door",
+     "sound": "(none)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S11c",
+    "seg": "c",
+    "epT0": 65.8,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "SEEN behind them (S11 x 410-685 y 460-601; S11-end 397-666 / 479-619; S11-b14 401-660 / 485-643; S11-b15 469-689 / 429-705, at 1080x1920)"
+    },
+    "lens": "CAMERA_B15 (S11.js: wider, pitched down)"
+   }
+  },
+  {
+   "id": "S08c",
+   "kind": "clip",
+   "shot": "S08",
+   "scene": "scenes/ep04/S08.js",
+   "seg": "c",
+   "clip": "render/clips/S08c.mp4",
+   "start": 66.8333,
+   "end": 71.0,
+   "frame0": 2005,
+   "frame1": 2130,
+   "frames": 125,
+   "dur": 4.1667,
+   "beats": [
+    {
+     "beat": "B16",
+     "local_from": 0.0,
+     "local_to": 4.1667,
+     "beat_t0": 0.0133
+    }
+   ],
+   "stills": [
+    {
+     "file": "S08-b16.png",
+     "beat": "B16",
+     "beat_t": 3.29,
+     "t": 70.11,
+     "frame": 2103,
+     "local": 3.2767,
+     "local_frame": 98
+    },
+    {
+     "file": "S08-b16-end.png",
+     "beat": "B16",
+     "beat_t": 4.15,
+     "t": 70.97,
+     "frame": 2129,
+     "local": 4.1367,
+     "local_frame": 124
+    }
+   ],
+   "events": [
+    {
+     "id": "bang-open",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 66.8333,
+     "frame": 2005,
+     "edit_only": false,
+     "picture": "S08 again: Brody hits the push bar with both hands and the glass door bangs OPEN, outward (laundromatDoorOpen 0 -> 1.15 rad, EASE.out over 0.35 s); he is out on the lit strip, his back to us, walking toward the edge and the black street, hands empty, waving at the dark",
+     "sound": "the push bar's clack on frame 0; the bell at 0.05 s; then Brody's slides slapping the sidewalk, each foot contact on its frame (the animator lists them)"
+    },
+    {
+     "id": "rule6-strip",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 66.8333,
+     "frame": 2005,
+     "edit_only": true,
+     "picture": "(edit only) the rule 6 strip '6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.' slides in as Brody hits the push bar and stays to the black; a red marker circle draws round the '6' over 0.4 s from the strip's arrival",
+     "sound": "a paper rustle as the strip lands"
+    },
+    {
+     "id": "captions-B16",
+     "local": 0.3037,
+     "local_frame": 9,
+     "t": 67.137,
+     "frame": 2014,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: Below the strip: IT HEARD / LAST NIGHT'S DRIVER. (red on 'driver'); REAL DRIVERS / WALK IN. (red on 'walk in'); no captions in the black",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "arm-in",
+     "local": 3.0267,
+     "local_frame": 91,
+     "t": 69.86,
+     "frame": 2096,
+     "edit_only": false,
+     "picture": "on 'walk' Milo's arm and sleeve shoot into frame from the left for the door, one second too late, as the door swings back toward shut (the state: open x (1 - 0.7 x EASE.inOut over 'walk' -0.2 .. +0.6)); S08-b16 at 'walk' + 0.25",
+     "sound": "(voice) NARRATOR; Milo's sleeve whips (a cloth swish)"
+    },
+    {
+     "id": "foot-past-edge",
+     "local": 4.1334,
+     "local_frame": 124,
+     "t": 70.9667,
+     "frame": 2129,
+     "edit_only": false,
+     "picture": "S08c's LAST frame (S08-b16-end, B16 4.15): Brody's front foot (his LEFT, the GREEN slide) half its length past the light's clean edge, into the black, seen through the swinging door's glass. On the next frame: the hard cut to black",
+     "sound": "his last slide slap lands on this frame"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S08c",
+    "seg": "c",
+    "epT0": 66.833333,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "not in frame (all five S08 stills: 0/75 in frame)"
+    }
+   }
+  },
+  {
+   "id": "BLACK",
+   "kind": "black",
+   "frozen": true,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "note": "true black made in the edit (B16 4.18-5.18 s: Brody's front foot past the light's edge, hard cut, 1.0 s of total silence; the take is never shown; intra-coded so no ghost of the frame before survives); nothing to render",
+   "start": 71.0,
+   "end": 72.0,
+   "frame0": 2130,
+   "frame1": 2160,
+   "frames": 30,
+   "dur": 1.0,
+   "beats": [
+    {
+     "beat": "B16",
+     "local_from": 0.0,
+     "local_to": 1.0,
+     "beat_t0": 4.18
+    }
+   ],
+   "stills": [],
+   "events": [
+    {
+     "id": "black",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 71.0,
+     "frame": 2130,
+     "edit_only": true,
+     "picture": "(edit only) ONE hard cut to true black for 1.0 s (30 frames, RGB 0, no flicker, intra-coded); the take is never shown; no captions in the black; the rule 6 strip goes off on the cut",
+     "sound": "every sound cut dead on this frame, even the panels' hum and the dryer: 1.0 s of total digital silence"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "where": "nothing rendered (edit-made)"
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "clip",
+   "shot": "S15",
+   "scene": "scenes/ep04/S15.js",
+   "seg": null,
+   "clip": "render/clips/S15.mp4",
+   "start": 72.0,
+   "end": 76.0333,
+   "frame0": 2160,
+   "frame1": 2281,
+   "frames": 121,
+   "dur": 4.0333,
+   "beats": [
+    {
+     "beat": "B17",
+     "local_from": 0.0,
+     "local_to": 4.0333,
+     "beat_t0": 0.0
+    }
+   ],
+   "stills": [
+    {
+     "file": "S15.png",
+     "beat": "B17",
+     "beat_t": 0.05,
+     "t": 72.05,
+     "frame": 2162,
+     "local": 0.05,
+     "local_frame": 2
+    },
+    {
+     "file": "S15-end.png",
+     "beat": "B18",
+     "beat_t": 0.0,
+     "t": 76.02,
+     "frame": 2281,
+     "local": 4.0,
+     "local_frame": 120,
+     "note": "held by the FREEZE (B18 t 0.0): this clip's LAST frame"
+    }
+   ],
+   "events": [
+    {
+     "id": "scare-peak",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 72.0,
+     "frame": 2160,
+     "edit_only": false,
+     "picture": "frame 1 of B17, the scare peak: S15, low on the sidewalk outside the laundromat along the light's edge: the glass door at frame left still swinging outward (0.35 rad), slowing; the white light pooled flat on the concrete to the clean edge; the black street; exactly on the line, one green slide on its side, half in the light (S15.png at 0.05). Nobody; nothing in the dark. A 0.8 s hold before the line. (edit) the C4 peak shake (12 frames, 24 px, 6% bump), step 5's call",
+     "sound": "the scare peak on this frame: a hard hit with sub-bass, the loudest sound in the episode; then silence under the lines",
+     "plan": "Part 3 put its C4 peak shake on its scare peak (timeline 'shakes'); listed again here as the default"
+    },
+    {
+     "id": "clock-623",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 72.0,
+     "frame": 2160,
+     "edit_only": true,
+     "picture": "(edit only) the corner clock flips to '6:23 PM' on frame 1",
+     "sound": "(none)"
+    },
+    {
+     "id": "door-settles",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 72.0,
+     "frame": 2160,
+     "edit_only": false,
+     "picture": "the door swings and slows, settling shut (laundromatDoorOpen = 0.35 e^(-1.2t) cos^2(2.2t), the state's 'settle'): shut by S15's last frame (S15-end: the door shut, the same slide); the running dryer still turns, tiny, through the glass",
+     "sound": "the door's slow creak as it settles shut, under the lines (no dryer sound after the black: silence under the lines)"
+    },
+    {
+     "id": "captions-B17",
+     "local": 0.822,
+     "local_frame": 25,
+     "t": 72.822,
+     "frame": 2185,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: ONE STEP / PAST THE LIGHT. (red on 'light'); BRODY / IS GONE. (red on 'gone')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "tally-4",
+     "local": 3.28,
+     "local_frame": 98,
+     "t": 75.28,
+     "frame": 2258,
+     "edit_only": true,
+     "picture": "(edit only) the corner tally ticks 'RULES BROKEN: 3' -> '4' in red on 'gone': no stamp, no sound",
+     "sound": "(none)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "in_scene": false,
+    "where": "never in the laundromat, never on the street, never seen in the dark: not built"
+   },
+   "params": {
+    "segment": "S15",
+    "epT0": 72.0,
+    "dryer": {
+     "drive": "L4.userData.setDryer(dryerAngleAt(epT0 + t, OPEN_P4.q14)) every frame (and sub-frame)",
+     "seen": "SEEN, small, through the glass front (S15 x 214-246 y 69-176; S15-end 216-245 / 37-172: in the top overlay zone); it is the FREEZE frame too"
+    }
+   }
+  },
+  {
+   "id": "FREEZE",
+   "kind": "freeze",
+   "frozen": true,
+   "shot": "S15",
+   "source": {
+    "segment": "S15",
+    "clip": "render/clips/S15.mp4",
+    "local_frame": 120,
+    "frame": 2280
+   },
+   "note": "the last frame of the S15 clip held to the last frame (f2421), made in the edit (red flash, tint, the C5 punch-in, the circle round the green slide, the end card)",
+   "start": 76.0333,
+   "end": 80.7333,
+   "frame0": 2281,
+   "frame1": 2422,
+   "frames": 141,
+   "dur": 4.7,
+   "beats": [
+    {
+     "beat": "B18",
+     "local_from": 0.0,
+     "local_to": 4.7,
+     "beat_t0": 0.0133
+    }
+   ],
+   "stills": [
+    {
+     "file": "S15-end.png",
+     "beat": "B18",
+     "beat_t": 0.0,
+     "t": 76.02,
+     "frame": 2281,
+     "local": 0.0,
+     "local_frame": 0
+    }
+   ],
+   "events": [
+    {
+     "id": "freeze",
+     "local": 0.0,
+     "local_frame": 0,
+     "t": 76.0333,
+     "frame": 2281,
+     "edit_only": true,
+     "picture": "(edit only) FREEZE on S15's last frame (the door shut, the slide on the line) for the rest of the video: the red flash (RGB 200,0,0 at 60% for 3 frames), the 18% red tint and vignette, the C5 punch-in 100% -> up to 120% eased over 8 frames about the slide, a red marker circle round the green slide (r 46 px, tracking the punch), the end card '1K LIKES = PART 5' pops (0.32 s bounce) and stays; the spoken captions, the top label and the tally go off (C5); the clock '6:23 PM' stays; the end-card zone (x 85-915, y 715-1275) is only black street",
+     "sound": "the 0.5 s freeze stinger (a dry hit, short tail, under the peak) on this frame, then the CTA over silence"
+    },
+    {
+     "id": "cta",
+     "local": 0.6167,
+     "local_frame": 19,
+     "t": 76.65,
+     "frame": 2300,
+     "edit_only": true,
+     "picture": "(edit only) the CTA captions under the card (HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY.); when the CTA voice starts, darken 40% + 3 px blur below the card's top - 20 px (C5)",
+     "sound": "(voice) NARRATOR, the CTA"
+    },
+    {
+     "id": "captions-B18",
+     "local": 0.6167,
+     "local_frame": 19,
+     "t": 76.65,
+     "frame": 2300,
+     "edit_only": true,
+     "picture": "(edit only) the spoken captions: HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY. (red on 'Brody')",
+     "sound": "(voice) NARRATOR"
+    },
+    {
+     "id": "loop",
+     "local": 4.2517,
+     "local_frame": 128,
+     "t": 80.285,
+     "frame": 2409,
+     "edit_only": true,
+     "picture": "(edit only) the freeze holds to the last frame (f2421); nothing after the CTA",
+     "sound": "'Brody.' ends; on the loop it hands over to frame 1's bulb buzz and 'Brody is turning around.' (a hard cut)"
+    }
+   ],
+   "monster": {
+    "on_screen": false,
+    "where": "nothing rendered (edit-made)"
+   }
+  }
+ ],
+ "cuts": [
+  {
+   "frame": 52,
+   "t": 1.7333,
+   "from": "S01a",
+   "to": "S02a",
+   "kind": "beat",
+   "beat": "B02",
+   "beat_local": 0.0033,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B01 'around.' ends 1.433",
+    "before": "B02 'If' starts 2.047",
+    "clear_after_ms": 300,
+    "clear_before_ms": 314
+   }
+  },
+  {
+   "frame": 137,
+   "t": 4.5667,
+   "from": "S02a",
+   "to": "S03a",
+   "kind": "beat",
+   "beat": "B03",
+   "beat_local": 0.0067,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B02 'moves.' ends 4.081",
+    "before": "B03 'So' starts 4.886",
+    "clear_after_ms": 486,
+    "clear_before_ms": 319
+   }
+  },
+  {
+   "frame": 217,
+   "t": 7.2333,
+   "from": "S03a",
+   "to": "S02b",
+   "kind": "in-beat",
+   "beat": "B03",
+   "beat_local": 2.6733,
+   "sits": "on 'His' (onset 7.254; the frame boundary 21 ms before it)",
+   "gap": {
+    "after": "B03 'head.' ends 6.529",
+    "before": "B03 'His' starts 7.254",
+    "clear_after_ms": 704,
+    "clear_before_ms": 21
+   },
+   "rule": "before 'His'"
+  },
+  {
+   "frame": 284,
+   "t": 9.4667,
+   "from": "S02b",
+   "to": "S04",
+   "kind": "beat",
+   "beat": "B04",
+   "beat_local": 0.0067,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B03 'hand.' ends 8.957",
+    "before": "B04 'Bro.' starts 9.980",
+    "clear_after_ms": 510,
+    "clear_before_ms": 513
+   }
+  },
+  {
+   "frame": 361,
+   "t": 12.0333,
+   "from": "S04",
+   "to": "S03b",
+   "kind": "beat",
+   "beat": "B05",
+   "beat_local": -0.0067,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B04 'room.' ends 11.544",
+    "before": "B05 'Remote' starts 12.358",
+    "clear_after_ms": 489,
+    "clear_before_ms": 325
+   }
+  },
+  {
+   "frame": 463,
+   "t": 15.4333,
+   "from": "S03b",
+   "to": "S05a",
+   "kind": "in-beat",
+   "beat": "B05",
+   "beat_local": 3.3933,
+   "sits": "on 'Then' (onset 15.441; the frame boundary 8 ms before it)",
+   "gap": {
+    "after": "B05 'maybe.' ends 14.921",
+    "before": "B05 'Then' starts 15.441",
+    "clear_after_ms": 512,
+    "clear_before_ms": 8
+   },
+   "rule": "before 'Then'"
+  },
+  {
+   "frame": 494,
+   "t": 16.4667,
+   "from": "S05a",
+   "to": "S01b",
+   "kind": "beat",
+   "beat": "B06",
+   "beat_local": 0.0167,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B05 'leave.' ends 16.101",
+    "before": "B06 'In' starts 16.766",
+    "clear_after_ms": 366,
+    "clear_before_ms": 299
+   }
+  },
+  {
+   "frame": 587,
+   "t": 19.5667,
+   "from": "S01b",
+   "to": "S06",
+   "kind": "in-beat",
+   "beat": "B06",
+   "beat_local": 3.1167,
+   "sits": "on 'So' (onset 19.590; the frame boundary 23 ms before it)",
+   "gap": {
+    "after": "B06 'Anywhere.' ends 19.160",
+    "before": "B06 'So' starts 19.590",
+    "clear_after_ms": 407,
+    "clear_before_ms": 23
+   },
+   "rule": "before 'So'"
+  },
+  {
+   "frame": 790,
+   "t": 26.3333,
+   "from": "S06",
+   "to": "S05b",
+   "kind": "beat",
+   "beat": "B08",
+   "beat_local": -0.0067,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B07 'laundry.' ends 25.844",
+    "before": "B08 'Light' starts 26.661",
+    "clear_after_ms": 489,
+    "clear_before_ms": 328
+   }
+  },
+  {
+   "frame": 912,
+   "t": 30.4,
+   "from": "S05b",
+   "to": "S07",
+   "kind": "in-beat",
+   "beat": "B08",
+   "beat_local": 4.06,
+   "sits": "on 'One' (onset 30.429; the frame boundary 29 ms before it)",
+   "gap": {
+    "after": "B08 'light.' ends 30.012",
+    "before": "B08 'One' starts 30.429",
+    "clear_after_ms": 388,
+    "clear_before_ms": 29
+   },
+   "rule": "before 'One'"
+  },
+  {
+   "frame": 959,
+   "t": 31.9667,
+   "from": "S07",
+   "to": "S08a",
+   "kind": "beat",
+   "beat": "B09",
+   "beat_local": -0.0033,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B08 'away.' ends 31.369",
+    "before": "B09 'Not' starts 32.590",
+    "clear_after_ms": 598,
+    "clear_before_ms": 623
+   }
+  },
+  {
+   "frame": 1029,
+   "t": 34.3,
+   "from": "S08a",
+   "to": "S09a",
+   "kind": "in-beat",
+   "beat": "B09",
+   "beat_local": 2.33,
+   "sits": "on 'Bro.' (onset 34.300; the frame boundary exactly on it)",
+   "gap": {
+    "after": "B09 'corner.' ends 33.779",
+    "before": "B09 'Bro.' starts 34.300",
+    "clear_after_ms": 521,
+    "clear_before_ms": 0
+   },
+   "rule": "before 'Bro.'"
+  },
+  {
+   "frame": 1093,
+   "t": 36.4333,
+   "from": "S09a",
+   "to": "S10",
+   "kind": "beat",
+   "beat": "B10",
+   "beat_local": 0.0033,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B09 'shadow?' ends 36.027",
+    "before": "B10 'Your' starts 36.951",
+    "clear_after_ms": 406,
+    "clear_before_ms": 518
+   }
+  },
+  {
+   "frame": 1156,
+   "t": 38.5333,
+   "from": "S10",
+   "to": "S11a",
+   "kind": "in-beat",
+   "beat": "B10",
+   "beat_local": 2.1033,
+   "sits": "on 'Last' (onset 38.547; the frame boundary 14 ms before it)",
+   "gap": {
+    "after": "B10 'delivered.' ends 38.033",
+    "before": "B10 'Last' starts 38.547",
+    "clear_after_ms": 500,
+    "clear_before_ms": 14
+   },
+   "rule": "before 'Last'"
+  },
+  {
+   "frame": 1274,
+   "t": 42.4667,
+   "from": "S11a",
+   "to": "S12",
+   "kind": "beat",
+   "beat": "B11",
+   "beat_local": -0.0033,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B10 'here.' ends 41.973",
+    "before": "B11 'Across' starts 42.789",
+    "clear_after_ms": 494,
+    "clear_before_ms": 322
+   }
+  },
+  {
+   "frame": 1409,
+   "t": 46.9667,
+   "from": "S12",
+   "to": "S13",
+   "kind": "beat",
+   "beat": "B12",
+   "beat_local": -0.0133,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B11 'free.' ends 46.582",
+    "before": "B12 'Nothing' starts 47.999",
+    "clear_after_ms": 385,
+    "clear_before_ms": 1032
+   }
+  },
+  {
+   "frame": 1535,
+   "t": 51.1667,
+   "from": "S13",
+   "to": "S09b",
+   "kind": "beat",
+   "beat": "B13",
+   "beat_local": -0.0033,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B12 'dark.' ends 50.666",
+    "before": "B13 'Not' starts 51.488",
+    "clear_after_ms": 501,
+    "clear_before_ms": 321
+   }
+  },
+  {
+   "frame": 1590,
+   "t": 53.0,
+   "from": "S09b",
+   "to": "S14a",
+   "kind": "in-beat",
+   "beat": "B13",
+   "beat_local": 1.83,
+   "sits": "on 'If' (onset 53.020; the frame boundary 20 ms before it)",
+   "gap": {
+    "after": "B13 'shadow.' ends 52.498",
+    "before": "B13 'If' starts 53.020",
+    "clear_after_ms": 502,
+    "clear_before_ms": 20
+   },
+   "rule": "before 'If'"
+  },
+  {
+   "frame": 1670,
+   "t": 55.6667,
+   "from": "S14a",
+   "to": "S11b",
+   "kind": "beat",
+   "beat": "B14",
+   "beat_local": 0.0167,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B13 'again.' ends 55.155",
+    "before": "B14 'The' starts 55.976",
+    "clear_after_ms": 512,
+    "clear_before_ms": 309
+   }
+  },
+  {
+   "frame": 1766,
+   "t": 58.8667,
+   "from": "S11b",
+   "to": "S14b",
+   "kind": "in-beat",
+   "beat": "B14",
+   "beat_local": 3.2167,
+   "sits": "on 'It' (onset 58.869; the frame boundary 2 ms before it)",
+   "gap": {
+    "after": "B14 'bait.' ends 58.450",
+    "before": "B14 'It' starts 58.869",
+    "clear_after_ms": 417,
+    "clear_before_ms": 2
+   },
+   "rule": "before 'It'"
+  },
+  {
+   "frame": 1850,
+   "t": 61.6667,
+   "from": "S14b",
+   "to": "S08b",
+   "kind": "beat",
+   "beat": "B15",
+   "beat_local": -0.0133,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B14 'back.' ends 61.279",
+    "before": "B15 'SnackSprint.' starts 62.237",
+    "clear_after_ms": 388,
+    "clear_before_ms": 570
+   }
+  },
+  {
+   "frame": 1974,
+   "t": 65.8,
+   "from": "S08b",
+   "to": "S11c",
+   "kind": "in-beat",
+   "beat": "B15",
+   "beat_local": 4.12,
+   "sits": "on \"That's\" (onset 65.809; the frame boundary 9 ms before it)",
+   "gap": {
+    "after": "B15 'Brody.' ends 65.289",
+    "before": "B15 \"That's\" starts 65.809",
+    "clear_after_ms": 511,
+    "clear_before_ms": 9
+   },
+   "rule": "before \"That's\""
+  },
+  {
+   "frame": 2005,
+   "t": 66.8333,
+   "from": "S11c",
+   "to": "S08c",
+   "kind": "beat",
+   "beat": "B16",
+   "beat_local": 0.0133,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B15 'nuggets!' ends 66.622",
+    "before": "B16 'It' starts 67.137",
+    "clear_after_ms": 211,
+    "clear_before_ms": 304
+   }
+  },
+  {
+   "frame": 2130,
+   "t": 71.0,
+   "from": "S08c",
+   "to": "BLACK",
+   "kind": "black",
+   "beat": "B16",
+   "beat_local": 4.18,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B16 'in.' ends 70.402",
+    "before": "B17 'One' starts 72.822",
+    "clear_after_ms": 598,
+    "clear_before_ms": 1822
+   }
+  },
+  {
+   "frame": 2160,
+   "t": 72.0,
+   "from": "BLACK",
+   "to": "S15",
+   "kind": "beat",
+   "beat": "B17",
+   "beat_local": 0.0,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B16 'in.' ends 70.402",
+    "before": "B17 'One' starts 72.822",
+    "clear_after_ms": 1598,
+    "clear_before_ms": 822
+   }
+  },
+  {
+   "frame": 2281,
+   "t": 76.0333,
+   "from": "S15",
+   "to": "FREEZE",
+   "kind": "freeze",
+   "beat": "B18",
+   "beat_local": 0.0133,
+   "sits": "in a word gap",
+   "gap": {
+    "after": "B17 'gone.' ends 75.624",
+    "before": "B18 'Hit' starts 76.650",
+    "clear_after_ms": 409,
+    "clear_before_ms": 617
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "frame1",
+   "t": 0.0,
+   "frame": 0,
+   "segment": "S01a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B01",
+   "beat_local": 0.0,
+   "anchor": "S01a frame 0",
+   "edit_only": false,
+   "picture": "frame 0 = Part 3's last picture frame (S19c f99 under Part 3's 1.13x freeze punch-in), rebuilt in 3D: S01's camera (Part 3's S19 wide) with the view offset in params.match_part3, held for all of S01a. Brody front-on in the warm beam from Milo off frame left, hands over his mouth, right elbow tucked; behind him, stooped in his doorway, it stands whole and frozen (makeFrozenGuest: Part 3's freeze pose), fingers an inch over his beanie (Part 3's ~11 px gap at phone size: the documented frame-1 exemption, OUTLINE.md Monster section); S01.png = turnK 0",
+   "sound": "the thin buzz of the old flashlight bulb from frame 0 (A3: frame 1's sound; no sub-bass under the line); on the loop it follows B18's 'Brody.' as a hard cut"
+  },
+  {
+   "id": "flinch",
+   "t": 0.0,
+   "frame": 0,
+   "segment": "S01a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B01",
+   "beat_local": 0.0,
+   "anchor": "B01 +0.00 s",
+   "edit_only": false,
+   "picture": "Brody flinches down and away as he starts to turn (CREEP_P4: dip 0 -> -0.15, lean 0 -> -0.16, EASE.out over 0.3 s, the waist twist turnK 0 -> 0.35 eased over the beat, feet planted): the gap under its fingertips opens",
+   "sound": "the scuff of Brody's slide as he turns (starting on the flinch)",
+   "plan": "beats.json B01 action: 'as he turns, the edge of his shadow on the door creeps toward its lit fingertips'; the step-3 review fix (CREEP_P4, approved with the stills) makes B01 the flinch DOWN and away (the gap opens, the edge drops away) and B02 the creep toward them: the approved stills win"
+  },
+  {
+   "id": "captions-B01",
+   "t": 0.121,
+   "frame": 4,
+   "segment": "S01a",
+   "local": 0.121,
+   "local_frame": 4,
+   "beat": "B01",
+   "beat_local": 0.121,
+   "anchor": "B01 'Brody'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: BRODY IS / TURNING AROUND. (white, red on 'around')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "gap-open",
+   "t": 0.3,
+   "frame": 9,
+   "segment": "S01a",
+   "local": 0.3,
+   "local_frame": 9,
+   "beat": "B01",
+   "beat_local": 0.3,
+   "anchor": "B01 +0.30 s",
+   "edit_only": false,
+   "picture": "the flinch is reached: its fingertips >= 60 px over his beanie at 1080 wide (>= 20 px at phone size; x1.13 on screen under the frame-1 view offset), and it stays open for the rest of the episode; the top of his head shadow has dropped away from its lit fingers (S01-end: 94 px under them)",
+   "sound": "(none)"
+  },
+  {
+   "id": "turning",
+   "t": 0.62,
+   "frame": 19,
+   "segment": "S01a",
+   "local": 0.62,
+   "local_frame": 19,
+   "beat": "B01",
+   "beat_local": 0.62,
+   "anchor": "B01 'turning'",
+   "edit_only": false,
+   "picture": "his head and shoulders keep turning slowly toward his door (the head leads; grin decal unchanged); nothing of it moves",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-close",
+   "t": 1.7333,
+   "frame": 52,
+   "segment": "S02a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B02",
+   "beat_local": 0.0033,
+   "anchor": "S02a frame 0",
+   "edit_only": false,
+   "picture": "the cut to S02, the close (S19's close position, 28 deg): its lit gray fingers over the pale wall, the top edge of Brody's head shadow well under them (169 px under the nearest lit fingertip at 1080; S02.png)",
+   "sound": "the bulb buzz carries over the cut"
+  },
+  {
+   "id": "labels-in",
+   "t": 1.7333,
+   "frame": 52,
+   "segment": "S02a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B02",
+   "beat_local": 0.0033,
+   "anchor": "B02 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the top label 'DON'T OPEN THE DOOR - PART 4' and the corner tally 'RULES BROKEN: 3' fade in on the cut and stay to the freeze; the corner clock '5:59 PM' (on since frame 0)",
+   "sound": "(none)"
+  },
+  {
+   "id": "shadow-creep",
+   "t": 1.7333,
+   "frame": 52,
+   "segment": "S02a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B02",
+   "beat_local": 0.0033,
+   "anchor": "B02 +0.00 s",
+   "edit_only": false,
+   "picture": "THE CREEP (Brody's own move): he straightens out of the flinch and leans back into the turn (turnK 0.35 -> 0.7, CREEP_P4 dip -0.15 -> -0.09, lean -0.16 -> -0.02, EASE.inOut over the beat): the top edge of his shadow climbs the wall toward its fingers, 169 px -> 61 px under them, NEVER onto them; its forearm casts no shadow in this lens (excludeFromShadow); nothing of it moves",
+   "sound": "the bulb buzz; a slow scuff of his slide"
+  },
+  {
+   "id": "captions-B02",
+   "t": 2.047,
+   "frame": 61,
+   "segment": "S02a",
+   "local": 0.3137,
+   "local_frame": 9,
+   "beat": "B02",
+   "beat_local": 0.317,
+   "anchor": "B02 'If'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: IF HIS SHADOW / HITS ITS HAND, / IT MOVES. (red on 'moves')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "nearest",
+   "t": 3.63,
+   "frame": 109,
+   "segment": "S02a",
+   "local": 1.8967,
+   "local_frame": 57,
+   "beat": "B02",
+   "beat_local": 1.9,
+   "anchor": "B02 'moves.'",
+   "edit_only": false,
+   "picture": "'it moves.' lands on stillness: the edge at its nearest (S02-end, 61 px), its fingers lit and still; held to the cut",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-milo",
+   "t": 4.5667,
+   "frame": 137,
+   "segment": "S03a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B03",
+   "beat_local": 0.0067,
+   "anchor": "S03a frame 0",
+   "edit_only": false,
+   "picture": "hard cut to S03: Milo behind the old flashlight at chest height (Part 3's S20, widened), the warm flare toward the lens (S03.png, bulb = BULB_HELD)",
+   "sound": "(the bulb buzz)"
+  },
+  {
+   "id": "raise",
+   "t": 4.8667,
+   "frame": 146,
+   "segment": "S03a",
+   "local": 0.3,
+   "local_frame": 9,
+   "beat": "B03",
+   "beat_local": 0.3067,
+   "anchor": "B03 +0.30 s",
+   "edit_only": false,
+   "picture": "Milo goes up on his toes and lifts the flashlight over his head in his left hand, arm locked straight, right fist to his chest (S03's rig limit): raiseK 0 -> 1 from here to 'hand' (EASE.inOut, the state's raise [0.3, 'hand']), the flare climbing with it; the beam never leaves its fingers; S03-end (raiseK ~0.64) is S03a's last frame",
+   "sound": "Milo's socks squeak on the boards as he pushes up onto his toes; the bulb buzz rises with the light"
+  },
+  {
+   "id": "captions-B03",
+   "t": 4.886,
+   "frame": 147,
+   "segment": "S03a",
+   "local": 0.3193,
+   "local_frame": 10,
+   "beat": "B03",
+   "beat_local": 0.326,
+   "anchor": "B03 'So'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: SO I LIFT THE LIGHT / OVER MY HEAD. / HIS SHADOW DROPS / BELOW ITS HAND. (red on 'hand')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-his",
+   "t": 7.2333,
+   "frame": 217,
+   "segment": "S02b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B03",
+   "beat_local": 2.6733,
+   "anchor": "S02b frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'His' (the frame boundary before the onset) back to the close (S02's lens): the raise continues off screen (beam-raised to SHADOW_P4.closeCheat, raiseK from the state), so the top edge of Brody's shadow slides DOWN the wall away from its fingers, which stay lit; Brody's turn eases on (turnK 0.7 -> 0.8)",
+   "sound": "(voice) NARRATOR",
+   "plan": "frames.json beat_sheet said 2.694 s (7.254 s rounds to f218, 13 ms INSIDE 'His' 7.254-7.405): now 2.6733 (f217, 7.2333 s, 21 ms before the onset); frames.json updated. ep04-set.js WORDS_P4.B03.His (2.694) is the onset itself and only switches p4State's segment label"
+  },
+  {
+   "id": "shadow-below",
+   "t": 8.621,
+   "frame": 259,
+   "segment": "S02b",
+   "local": 1.3877,
+   "local_frame": 42,
+   "beat": "B03",
+   "beat_local": 4.061,
+   "anchor": "B03 'hand.'",
+   "edit_only": false,
+   "picture": "raiseK 1 on 'hand': the edge sits a hand's width below its fingers (~114 px at 1080; S02-b03 at B03 4.85, held to the cut); the fingers lit; nothing of it moves",
+   "sound": "(voice) NARRATOR; the pulse eases on hand (music)"
+  },
+  {
+   "id": "side-on",
+   "t": 9.4667,
+   "frame": 284,
+   "segment": "S04",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B04",
+   "beat_local": 0.0067,
+   "anchor": "S04 frame 0",
+   "edit_only": false,
+   "picture": "S04 side-on in the raised beam: THE END OF BRODY'S TURN in the 0.5 s lead: he comes round to face it under its frozen arm and hand (BRODY_S04, yaw PI; his head >= 0.6 clear of its arm in 3D, >= 20 px at phone size every frame), his shadow low on the wall below its fingers",
+   "sound": "Brody's slide scuff as the turn ends"
+  },
+  {
+   "id": "look-up",
+   "t": 9.98,
+   "frame": 299,
+   "segment": "S04",
+   "local": 0.5133,
+   "local_frame": 15,
+   "beat": "B04",
+   "beat_local": 0.52,
+   "anchor": "B04 'Bro.'",
+   "edit_only": false,
+   "picture": "the look up lands on 'Bro.': his head tipped way back, looking up and up at it (anticipation from ~0.2 s before); it doesn't move",
+   "sound": "(voice) BRODY under its frozen hand, side-on, pan -0.2, dry and close; no comic sound (it's in frame)"
+  },
+  {
+   "id": "captions-B04",
+   "t": 9.98,
+   "frame": 299,
+   "segment": "S04",
+   "local": 0.5133,
+   "local_frame": 15,
+   "beat": "B04",
+   "beat_local": 0.52,
+   "anchor": "B04 'Bro.'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: BRO. / THAT'S MY ROOM. (green)",
+   "sound": "(voice) BRODY"
+  },
+  {
+   "id": "thumb-jab",
+   "t": 11.23,
+   "frame": 337,
+   "segment": "S04",
+   "local": 1.7633,
+   "local_frame": 53,
+   "beat": "B04",
+   "beat_local": 1.77,
+   "anchor": "B04 'room.'",
+   "edit_only": false,
+   "picture": "the jab's apex on 'room' (S04.png): his right (wristband) arm jabs down and forward at his doorway, between its feet (JAB_S04: every jab at chest height crosses its arm on screen); offended; ~0.2 s of anticipation before the word",
+   "sound": "(voice) BRODY"
+  },
+  {
+   "id": "duck",
+   "t": 11.544,
+   "frame": 346,
+   "segment": "S04",
+   "local": 2.0773,
+   "local_frame": 62,
+   "beat": "B04",
+   "beat_local": 2.084,
+   "anchor": "B04 'room.' end",
+   "edit_only": false,
+   "picture": "the duck, in the 0.5 s tail: he leans the whole body out to his left (toward the living room) about the hips with a step along the wall (DUCK_S04), head down, eyes up on it, never touching it (S04-end at 2.53); it doesn't move",
+   "sound": "Brody's slide scuff on the duck step"
+  },
+  {
+   "id": "cut-raised",
+   "t": 12.0333,
+   "frame": 361,
+   "segment": "S03b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B05",
+   "beat_local": -0.0067,
+   "anchor": "S03b frame 0",
+   "edit_only": false,
+   "picture": "S03 again (the same lens): the flashlight held up over Milo's head, the bulb above his hair, a cold rim on his arms (S03-raised, raiseK 1); the beam not yet dimmed",
+   "sound": "(the bulb buzz)"
+  },
+  {
+   "id": "dim",
+   "t": 12.3333,
+   "frame": 370,
+   "segment": "S03b",
+   "local": 0.3,
+   "local_frame": 9,
+   "beat": "B05",
+   "beat_local": 0.2933,
+   "anchor": "B05 +0.30 s",
+   "edit_only": false,
+   "picture": "the remote's batteries sag: the flare yellows and dims a touch, then steadies, weaker (dimK 0 -> 1, EASE.out over 0.3-1.3 s; BEAM_DIM); the beam stays on its fingers (off screen)",
+   "sound": "the bulb's buzz sags in pitch as it dims (0.3-1.3 s), then holds lower"
+  },
+  {
+   "id": "captions-B05",
+   "t": 12.358,
+   "frame": 371,
+   "segment": "S03b",
+   "local": 0.3247,
+   "local_frame": 10,
+   "beat": "B05",
+   "beat_local": 0.318,
+   "anchor": "B05 'Remote'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: REMOTE BATTERIES. / TWENTY MINUTES, / MAYBE. (white, red on 'maybe'); THEN WE LEAVE. (green)",
+   "sound": "(voice) NARRATOR, BRODY"
+  },
+  {
+   "id": "flat-look",
+   "t": 14.48,
+   "frame": 434,
+   "segment": "S03b",
+   "local": 2.4467,
+   "local_frame": 73,
+   "beat": "B05",
+   "beat_local": 2.44,
+   "anchor": "B05 'maybe.'",
+   "edit_only": false,
+   "picture": "Milo gives the flashlight one flat look (deadpan decal, head tipped up to it) on 'maybe', held to the cut (S03-b05: S03b's last frame)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-then",
+   "t": 15.4333,
+   "frame": 463,
+   "segment": "S05a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B05",
+   "beat_local": 3.3933,
+   "anchor": "S05a frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'Then' to S05, wide from the kitchen side (S05.png): Brody by the couch, his right (wristband) arm up and out, thumb at the front door, head turned back to Milo; far right, it stands stooped in Brody's doorway, whole and frozen in the raised, yellowed beam; the TV at frame left (the plant for B08)",
+   "sound": "(voice) BRODY by the couch, frame left of S05, pan -0.2"
+  },
+  {
+   "id": "thumb-pump",
+   "t": 15.7,
+   "frame": 471,
+   "segment": "S05a",
+   "local": 0.2667,
+   "local_frame": 8,
+   "beat": "B05",
+   "beat_local": 3.66,
+   "anchor": "B05 'leave.'",
+   "edit_only": false,
+   "picture": "a small thumb pump toward the front door on 'leave' (the stressed word; the arm is already out on the cut); it doesn't move",
+   "sound": "(voice) BRODY",
+   "plan": "beats.json B05 emotion: 'Brody ... claps once and throws a thumb at the front door'; the cut on 'Then' lands on S05.png with the arm already out (the clap would be off screen, in S03b, and has no sfx): the clap is dropped, the thumb pumps on 'leave'"
+  },
+  {
+   "id": "alone",
+   "t": 16.4667,
+   "frame": 494,
+   "segment": "S01b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B06",
+   "beat_local": 0.0167,
+   "anchor": "S01b frame 0",
+   "edit_only": false,
+   "picture": "S01 again, the APPROVED S01 framing (S19 wide, no view offset): it alone in Brody's doorway in the dimmed, raised beam, whole and frozen, still reaching into the empty air where Brody stood (S01-b06); nothing moves (Milo's beam is rock steady: no tremble on the light)",
+   "sound": "the bulb buzz, low"
+  },
+  {
+   "id": "captions-B06",
+   "t": 16.766,
+   "frame": 503,
+   "segment": "S01b",
+   "local": 0.2993,
+   "local_frame": 9,
+   "beat": "B06",
+   "beat_local": 0.316,
+   "anchor": "B06 'In'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: IN THE DARK, / IT COMES FOR HIM. (red on 'him') / ANYWHERE. (red) / SO WE GO / WHERE IT'S / NEVER DARK. (yellow on 'never dark')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-so",
+   "t": 19.5667,
+   "frame": 587,
+   "segment": "S06",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B06",
+   "beat_local": 3.1167,
+   "anchor": "S06 frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'So' to S06: the bare living-room window from inside, the black street, no streetlight; across it the laundromat's small, wide white glow at street level (S06.png)",
+   "sound": "on the cut, a faint far-off fluorescent hum from across the street",
+   "plan": "frames.json said 3.14 (19.590 s -> f588, 10 ms inside 'So' 19.590-19.675): now 3.1167 (f587, 19.5667 s); frames.json updated"
+  },
+  {
+   "id": "carries-on",
+   "t": 21.6,
+   "frame": 648,
+   "segment": "S06",
+   "local": 2.0333,
+   "local_frame": 61,
+   "beat": "B07",
+   "beat_local": -0.01,
+   "anchor": "B07 +0.00 s",
+   "edit_only": false,
+   "picture": "S06 carries on (one take, no cut at the beat): the far white glow under 'The laundromat across the street never goes dark.'; nothing moves",
+   "sound": "(voice) NARRATOR; the far fluorescent hum"
+  },
+  {
+   "id": "captions-B07",
+   "t": 21.934,
+   "frame": 658,
+   "segment": "S06",
+   "local": 2.3673,
+   "local_frame": 71,
+   "beat": "B07",
+   "beat_local": 0.324,
+   "anchor": "B07 'The'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: THE LAUNDROMAT / ACROSS THE STREET / NEVER GOES DARK. (yellow on 'dark'); I'LL BRING / MY LAUNDRY. (green)",
+   "sound": "(voice) NARRATOR, BRODY"
+  },
+  {
+   "id": "step-in",
+   "t": 24.908,
+   "frame": 747,
+   "segment": "S06",
+   "local": 5.3413,
+   "local_frame": 160,
+   "beat": "B07",
+   "beat_local": 3.298,
+   "anchor": "B07 \"I'll\"",
+   "edit_only": false,
+   "picture": "on 'I'll' Brody steps in at frame left with the plain plastic basket heaped with clothes on his left hip, his back to us, and looks out at the glow, chin up (S06-b07 at B07 3.45; he is in frame from this frame: the step starts a few frames before, off frame)",
+   "sound": "a plastic basket creak on his entrance; (voice) BRODY stepping in at frame left, pan -0.2"
+  },
+  {
+   "id": "punch-laundry",
+   "t": 25.29,
+   "frame": 759,
+   "segment": "S06",
+   "local": 5.7233,
+   "local_frame": 172,
+   "beat": "B07",
+   "beat_local": 3.68,
+   "anchor": "B07 'laundry.'",
+   "edit_only": false,
+   "picture": "THE SNAP PUNCH-IN to 120% on 'laundry', rendered in 3D inside the take (not a cut, not an edit crop): on this frame the camera jumps to S06.js PUNCH (setViewOffset zoom 1.2 about (700, 600) at 1080x1920, the same lens), in one frame, no ease; then Brody turns back toward the room (Milo, off frame) on the line, the body leading and the head the rest, chin up, the grin (S06-end at B07 4.2), held to the cut",
+   "sound": "(voice) BRODY"
+  },
+  {
+   "id": "boop",
+   "t": 25.874,
+   "frame": 776,
+   "segment": "S06",
+   "local": 6.3073,
+   "local_frame": 189,
+   "beat": "B07",
+   "beat_local": 4.264,
+   "anchor": "B07 'laundry.' end +0.03 s",
+   "edit_only": false,
+   "picture": "(nothing new: the punch holds)",
+   "sound": "a tiny comic 'boop' just after 'laundry' (it isn't in frame)"
+  },
+  {
+   "id": "cut-tv",
+   "t": 26.3333,
+   "frame": 790,
+   "segment": "S05b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B08",
+   "beat_local": -0.0067,
+   "anchor": "S05b frame 0",
+   "edit_only": false,
+   "picture": "S05 again with its B08 lens (CAMERA_B08: the same position, fov 74): Milo at the TV's near end holding the flashlight over the TV top in both hands, aimed at it; far right it stands frozen in the beam; Brody out of frame by the hall mouth (two characters in shot: Milo and it)",
+   "sound": "(the bulb buzz)"
+  },
+  {
+   "id": "prop",
+   "t": 26.6333,
+   "frame": 799,
+   "segment": "S05b",
+   "local": 0.3,
+   "local_frame": 9,
+   "beat": "B08",
+   "beat_local": 0.2933,
+   "anchor": "B08 +0.30 s",
+   "edit_only": false,
+   "picture": "Milo lowers the flashlight onto the TV top with both hands, slowly, never letting the beam leave it (propK 0 -> 1, EASE.inOut over 0.3-1.6 s; the light 'beam-propped' from beamFromProp(propK); S05-b08 at 0.95 = propK 0.5)",
+   "sound": "(none)"
+  },
+  {
+   "id": "captions-B08",
+   "t": 26.661,
+   "frame": 800,
+   "segment": "S05b",
+   "local": 0.3277,
+   "local_frame": 10,
+   "beat": "B08",
+   "beat_local": 0.321,
+   "anchor": "B08 'Light'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: LIGHT HOLDS IT, / EVEN WHEN / WE'RE GONE. (yellow on 'we're gone'); TWENTY MINUTES / OF LIGHT. (white, red on 'light'); ONE MINUTE / AWAY. (white)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "prop-down",
+   "t": 27.9333,
+   "frame": 838,
+   "segment": "S05b",
+   "local": 1.6,
+   "local_frame": 48,
+   "beat": "B08",
+   "beat_local": 1.5933,
+   "anchor": "B08 +1.60 s",
+   "edit_only": false,
+   "picture": "the flashlight stands on the TV by itself, aimed at its doorway, the beam on it head to feet (coneCovers; nothing between them); a faint warm haze cone from its lens to the doorway",
+   "sound": "the flashlight's base clicks down on the TV top"
+  },
+  {
+   "id": "back-off",
+   "t": 28.0333,
+   "frame": 841,
+   "segment": "S05b",
+   "local": 1.7,
+   "local_frame": 51,
+   "beat": "B08",
+   "beat_local": 1.6933,
+   "anchor": "B08 +1.70 s",
+   "edit_only": false,
+   "picture": "Milo backs away one step at a time, hands down, eyes on it, to between the coffee table and the couch (MILO_TV.end; S05-end = S05b's last frame, the last frame with it on screen)",
+   "sound": "his socks on the boards, one soft step at a time (each foot contact on its frame)"
+  },
+  {
+   "id": "pack",
+   "t": 28.542,
+   "frame": 856,
+   "segment": "S05b",
+   "local": 2.2087,
+   "local_frame": 66,
+   "beat": "B08",
+   "beat_local": 2.202,
+   "anchor": "B08 'gone.' end +0.15 s",
+   "edit_only": false,
+   "picture": "(none: off frame: Brody packing by the hall mouth)",
+   "sound": "off frame, phones and cables clatter into the basket (in the gap after 'gone.', before 'Twenty')"
+  },
+  {
+   "id": "cut-one",
+   "t": 30.4,
+   "frame": 912,
+   "segment": "S07",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B08",
+   "beat_local": 4.06,
+   "anchor": "S07 frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'One' to S07: the front door from the dark building corridor, knees up (the doormat never in frame): the door already standing open inward (S07's OPEN_K cheat), the boys backing out into the black, Brody out with the basket grinning back over his shoulder, Milo last in the doorway, eyes on the apartment; the living room glows warm down the hall (S07.png at 'One' + 0.06). Nothing of it on screen from this frame to the end",
+   "sound": "the front door's latch (it has just been opened) on the cut",
+   "plan": "frames.json said 4.089 (30.429 s -> f913, 4 ms inside 'One' 30.429-30.640): now 4.06 (f912, 30.4000 s); frames.json updated. beats.json B08 action: 'the door opens inward and the boys back out'; S07.png (0.06 s after the cut) has it already standing open: it opens on the cut, unseen (the latch on the cut)"
+  },
+  {
+   "id": "clock-602",
+   "t": 30.4,
+   "frame": 912,
+   "segment": "S07",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B08",
+   "beat_local": 4.06,
+   "anchor": "S07 frame 0",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock flips '5:59 PM' -> '6:02 PM' on the cut",
+   "sound": "(none)"
+  },
+  {
+   "id": "door-shut",
+   "t": 31.3667,
+   "frame": 941,
+   "segment": "S07",
+   "local": 0.9667,
+   "local_frame": 29,
+   "beat": "B08",
+   "beat_local": 5.0267,
+   "anchor": "B08 +5.03 s",
+   "edit_only": false,
+   "picture": "in the 0.6 s tail Milo pulls the door shut by its corridor-side knob (frontDoorOpen -> 0, EASE.inOut, 5.03-5.58 s): the leaf comes between them and the glow (S07-end at 5.33: half shut); shut on S07's last frame",
+   "sound": "a soft, careful shut (no slam), the latch clicking home on S07's last frame",
+   "plan": "ep04-set.js: shut0 = B08 dur - 0.6 = 5.03 s, closed at dur - 0.05 = 5.58 s (S07's last frame is B08 5.5967 s)"
+  },
+  {
+   "id": "door-open",
+   "t": 31.9667,
+   "frame": 959,
+   "segment": "S08a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B09",
+   "beat_local": -0.0033,
+   "anchor": "S08a frame 0",
+   "edit_only": false,
+   "picture": "S08, the laundromat's glass door from inside, low three-quarter: in the 0.6 s lead the door swings OPEN, OUTWARD (the bible lock: push bar inside, it opens out; laundromatDoorOpen 0 -> 1.15 rad, EASE.out over 0.6 s) and the boys step in out of the black into the flat white light, Milo first over the threshold, Brody behind on the lit strip with the basket on his hip (S08.png at 0.42)",
+   "sound": "the small brass bell rings on the door (B09 0.05 s); the pulse stops on the bell (music); from here the running dryer's steady tumble (Part 4's signature sound) to the black in B16",
+   "plan": "beats.json B09 action and marks say the door 'swings in' on the bell; the bible lock (the glass door opens OUT, push bar inside) and the approved S08.png ('swung out') win"
+  },
+  {
+   "id": "clock-603",
+   "t": 32.0333,
+   "frame": 961,
+   "segment": "S08a",
+   "local": 0.0666,
+   "local_frame": 2,
+   "beat": "B09",
+   "beat_local": 0.0633,
+   "anchor": "B09 +0.05 s",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock flips to '6:03 PM' on the bell",
+   "sound": "(none)"
+  },
+  {
+   "id": "captions-B09",
+   "t": 32.59,
+   "frame": 978,
+   "segment": "S08a",
+   "local": 0.6233,
+   "local_frame": 19,
+   "beat": "B09",
+   "beat_local": 0.62,
+   "anchor": "B09 'Not'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: NOT ONE / DARK CORNER. (white, yellow on 'corner'); BRO. / WHERE'S MY SHADOW? (green)",
+   "sound": "(voice) NARRATOR, BRODY"
+  },
+  {
+   "id": "shoulders-drop",
+   "t": 33.25,
+   "frame": 998,
+   "segment": "S08a",
+   "local": 1.2833,
+   "local_frame": 39,
+   "beat": "B09",
+   "beat_local": 1.28,
+   "anchor": "B09 'corner.'",
+   "edit_only": false,
+   "picture": "just inside, Milo lets his shoulders drop for the first time on 'corner' (the relief); Brody steps in behind him with the basket; the door stands open on the black street behind them (S08-end at 2.2)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-bro",
+   "t": 34.3,
+   "frame": 1029,
+   "segment": "S09a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B09",
+   "beat_local": 2.33,
+   "anchor": "S09a frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'Bro.' (exactly on the onset, 34.300 s) to S09 RE-STAGED (re-stage A): Brody whole, head to feet, standing on the white tile with clean bright floor all round him; the basket set down beside him (beats.json: he sets it down)",
+   "sound": "(voice) BRODY at the white floor, pan -0.2"
+  },
+  {
+   "id": "look-down",
+   "t": 34.3,
+   "frame": 1029,
+   "segment": "S09a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B09",
+   "beat_local": 2.33,
+   "anchor": "B09 'Bro.'",
+   "edit_only": false,
+   "picture": "he looks down at his feet on 'Bro.' (head down, grin readable at phone size)",
+   "sound": "(voice) BRODY"
+  },
+  {
+   "id": "wave",
+   "t": 34.745,
+   "frame": 1042,
+   "segment": "S09a",
+   "local": 0.445,
+   "local_frame": 13,
+   "beat": "B09",
+   "beat_local": 2.775,
+   "anchor": "B09 'Bro.' end",
+   "edit_only": false,
+   "picture": "he waves his wristband (RIGHT) hand low over the floor, palm down (from the end of 'Bro.' through \"Where's\"): no shadow under it anywhere (S09.png's beat, re-staged)",
+   "sound": "(none)"
+  },
+  {
+   "id": "slide-lift",
+   "t": 35.59,
+   "frame": 1068,
+   "segment": "S09a",
+   "local": 1.29,
+   "local_frame": 39,
+   "beat": "B09",
+   "beat_local": 3.62,
+   "anchor": "B09 'shadow?'",
+   "edit_only": false,
+   "picture": "the apex on 'shadow': he lifts his GREEN (left) slide off the tile and looks under it: nothing dark under him at any moment; held to the cut (S09-end at 4.2)",
+   "sound": "(voice) BRODY"
+  },
+  {
+   "id": "bloop",
+   "t": 36.057,
+   "frame": 1082,
+   "segment": "S09a",
+   "local": 1.757,
+   "local_frame": 53,
+   "beat": "B09",
+   "beat_local": 4.087,
+   "anchor": "B09 'shadow?' end +0.03 s",
+   "edit_only": false,
+   "picture": "(nothing new: the slide stays up)",
+   "sound": "a small comic 'bloop' just after 'shadow'"
+  },
+  {
+   "id": "clock-spin",
+   "t": 36.4333,
+   "frame": 1093,
+   "segment": "S10",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B10",
+   "beat_local": 0.0033,
+   "anchor": "S10 frame 0",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock spins '6:03 PM' -> '6:19 PM' in the lead (B10 0.0-0.4 s), landing on the frame the screens light",
+   "sound": "a clock-spin whirr in the lead, stopping dead at 0.4 s",
+   "plan": "ep04-set.js B10 clockSpin [0, 0.5] (an edit-only overlay: nothing renders it); here the spin lands at 0.4 s, on the frame the screens light (cause -> result), 0.12 s before 'Your'"
+  },
+  {
+   "id": "charging",
+   "t": 36.4333,
+   "frame": 1093,
+   "segment": "S10",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B10",
+   "beat_local": 0.0033,
+   "anchor": "S10 frame 0",
+   "edit_only": false,
+   "picture": "S10: close on the wall outlet at the folding table's end, at table height: the two plain black phones charging, screens dark (S10.png); nothing moves",
+   "sound": "(the panels' hum, the dryer)"
+  },
+  {
+   "id": "screen-1",
+   "t": 36.8333,
+   "frame": 1105,
+   "segment": "S10",
+   "local": 0.4,
+   "local_frame": 12,
+   "beat": "B10",
+   "beat_local": 0.4033,
+   "anchor": "B10 +0.40 s",
+   "edit_only": false,
+   "picture": "Brody's phone (index 0, left) lights up: a plain lock screen, a soft blue gradient and a plain battery shape filling (no digits, no text, no logo)",
+   "sound": "a phone buzz (Brody's)",
+   "plan": "beats.json: 'in the 0.5 s lead ... both screens light up and buzz'; S10.png (0.05) dark, S10-b10 (0.75) lit: the light frames are set here, 0.40 and 0.4667 s (before 'Your' at 0.521)"
+  },
+  {
+   "id": "screen-2",
+   "t": 36.9,
+   "frame": 1107,
+   "segment": "S10",
+   "local": 0.4667,
+   "local_frame": 14,
+   "beat": "B10",
+   "beat_local": 0.47,
+   "anchor": "B10 +0.47 s",
+   "edit_only": false,
+   "picture": "Milo's phone (index 1) lights up 2 frames later (S10-b10 at 0.75: both lit)",
+   "sound": "a second phone buzz (Milo's), before 'Your'"
+  },
+  {
+   "id": "notification",
+   "t": 36.951,
+   "frame": 1109,
+   "segment": "S10",
+   "local": 0.5177,
+   "local_frame": 16,
+   "beat": "B10",
+   "beat_local": 0.521,
+   "anchor": "B10 'Your'",
+   "edit_only": true,
+   "picture": "(edit only) the notification builds word by word over Brody's screen in sync with his voice: 'Your nuggets were delivered.', stamped '5:21 AM' (plain, no app name or logo; OPEN_P4.q15): his caption (A8), drawn in step 5 on the screen's own pixels; the 3D screen shows only a plain light card",
+   "sound": "(voice) BRODY (off frame left, pan -0.2)"
+  },
+  {
+   "id": "captions-B10",
+   "t": 36.951,
+   "frame": 1109,
+   "segment": "S10",
+   "local": 0.5177,
+   "local_frame": 16,
+   "beat": "B10",
+   "beat_local": 0.521,
+   "anchor": "B10 'Your'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: Brody's first line: the notification text is its caption (green outline); LAST NIGHT, / TO OUR / FRONT DOOR. (white, red on 'front door'); FORTY MORE. / TO HERE. (green)",
+   "sound": "(voice) BRODY, NARRATOR"
+  },
+  {
+   "id": "take-phone",
+   "t": 38.033,
+   "frame": 1141,
+   "segment": "S10",
+   "local": 1.5997,
+   "local_frame": 48,
+   "beat": "B10",
+   "beat_local": 1.603,
+   "anchor": "B10 'delivered.' end",
+   "edit_only": false,
+   "picture": "Brody's wristband hand comes in from frame left and lifts his phone off the table, still plugged in, the card turned to the lens (S10-end at 1.9 = just before the cut)",
+   "sound": "(none)"
+  },
+  {
+   "id": "ding",
+   "t": 38.083,
+   "frame": 1142,
+   "segment": "S10",
+   "local": 1.6497,
+   "local_frame": 49,
+   "beat": "B10",
+   "beat_local": 1.653,
+   "anchor": "B10 'delivered.' end +0.05 s",
+   "edit_only": false,
+   "picture": "(nothing new)",
+   "sound": "a soft notification 'ding' just after 'delivered'"
+  },
+  {
+   "id": "cut-last",
+   "t": 38.5333,
+   "frame": 1156,
+   "segment": "S11a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B10",
+   "beat_local": 2.1033,
+   "anchor": "S11a frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'Last' to S11, the folding-table two-shot: Brody cross-legged on the table, his phone up by his grin in his RIGHT (wristband) hand, delighted; Milo in the plastic chair just looking at him; the running dryer tumbling behind (S11.png at 'Last' + 0.3)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "tap-1",
+   "t": 40.458,
+   "frame": 1214,
+   "segment": "S11a",
+   "local": 1.9247,
+   "local_frame": 58,
+   "beat": "B10",
+   "beat_local": 4.028,
+   "anchor": "B10 'Forty'",
+   "edit_only": false,
+   "picture": "Brody thumbs the screen hard: tap 1 on 'Forty' (the thumb's contact frame)",
+   "sound": "a thumb tap on the glass; (voice) BRODY, pan -0.2"
+  },
+  {
+   "id": "tap-2",
+   "t": 40.71,
+   "frame": 1221,
+   "segment": "S11a",
+   "local": 2.1767,
+   "local_frame": 65,
+   "beat": "B10",
+   "beat_local": 4.28,
+   "anchor": "B10 'more.'",
+   "edit_only": false,
+   "picture": "tap 2 on 'more.'",
+   "sound": "a second thumb tap"
+  },
+  {
+   "id": "point",
+   "t": 41.641,
+   "frame": 1249,
+   "segment": "S11a",
+   "local": 3.1077,
+   "local_frame": 93,
+   "beat": "B10",
+   "beat_local": 5.211,
+   "anchor": "B10 'here.'",
+   "edit_only": false,
+   "picture": "the apex on 'here': he points straight down at the tabletop with his LEFT hand, the arm swung out from his side, the phone still in his right (S11-end at 'here' + 0.2); Milo just looks at him",
+   "sound": "(voice) BRODY"
+  },
+  {
+   "id": "chime",
+   "t": 42.003,
+   "frame": 1260,
+   "segment": "S11a",
+   "local": 3.4697,
+   "local_frame": 104,
+   "beat": "B10",
+   "beat_local": 5.573,
+   "anchor": "B10 'here.' end +0.03 s",
+   "edit_only": false,
+   "picture": "(nothing new: the point holds)",
+   "sound": "a tiny 'order placed' chime just after 'here'"
+  },
+  {
+   "id": "clock-621",
+   "t": 42.4667,
+   "frame": 1274,
+   "segment": "S12",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B11",
+   "beat_local": -0.0033,
+   "anchor": "S12 frame 0",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock flips '6:19 PM' -> '6:21 PM' at the beat's start",
+   "sound": "(none)"
+  },
+  {
+   "id": "window-view",
+   "t": 42.4667,
+   "frame": 1274,
+   "segment": "S12",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B11",
+   "beat_local": -0.0033,
+   "anchor": "S12 frame 0",
+   "edit_only": false,
+   "picture": "S12, through the laundromat's front window over Milo's palm flat on the glass (only his shoulder and hand at frame edge, very still), locked off: across the black street the building's dark front, their one bare window glowing faintly yellow (the propped flashlight; S12.png)",
+   "sound": "only the panels' hum and the dryer behind him; no sound at all from across the street"
+  },
+  {
+   "id": "captions-B11",
+   "t": 42.789,
+   "frame": 1284,
+   "segment": "S12",
+   "local": 0.3223,
+   "local_frame": 10,
+   "beat": "B11",
+   "beat_local": 0.319,
+   "anchor": "B11 'Across'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: ACROSS THE STREET, / OUR WINDOW / GOES DARK. (red on 'dark'); IT'S FREE. (red)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "window-dark",
+   "t": 44.53,
+   "frame": 1336,
+   "segment": "S12",
+   "local": 2.0633,
+   "local_frame": 62,
+   "beat": "B11",
+   "beat_local": 2.06,
+   "anchor": "B11 'dark.'",
+   "edit_only": false,
+   "picture": "on 'dark' their window goes black: ONE change on one frame, no flicker, no fade (aptWindow 'lit' -> 'dark'; not a camera cut); 'It's free.' over the dark building (S12-end)",
+   "sound": "(voice) NARRATOR; no click, no sound from across the street; the bright room tone drops out on 'dark' (music)"
+  },
+  {
+   "id": "free",
+   "t": 45.879,
+   "frame": 1376,
+   "segment": "S12",
+   "local": 3.4123,
+   "local_frame": 102,
+   "beat": "B11",
+   "beat_local": 3.409,
+   "anchor": "B11 \"It's\"",
+   "edit_only": false,
+   "picture": "'It's free.' over the dark building; nothing moves",
+   "sound": "(voice) NARRATOR; a very low pulse starts (music)"
+  },
+  {
+   "id": "wait",
+   "t": 46.9667,
+   "frame": 1409,
+   "segment": "S13",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B12",
+   "beat_local": -0.0133,
+   "anchor": "S13 frame 0",
+   "edit_only": false,
+   "picture": "S13, the high wide from the back corner (S13.png): the white floor, the lit open drums, the table, Milo standing in the middle of the floor watching the door, Brody on the table at its outlet end thumbing his phone, the glass door and the black street at frame top. The 1.0 s lead is the wait: nothing happens anywhere. A slow push-in over the whole shot (CAMERA -> CAMERA.end, eased; S13-end at 4.0)",
+   "sound": "the panels' hum, the dryer's tumble; nothing from outside"
+  },
+  {
+   "id": "milo-turns",
+   "t": 47.999,
+   "frame": 1440,
+   "segment": "S13",
+   "local": 1.0323,
+   "local_frame": 31,
+   "beat": "B12",
+   "beat_local": 1.019,
+   "anchor": "B12 'Nothing'",
+   "edit_only": false,
+   "picture": "Milo turns slowly on the spot toward the door (yaw 0.35 -> 0.05 over the push, the state's k), watching the door and the black street; Brody thumbs his phone, oblivious; nothing comes",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "captions-B12",
+   "t": 47.999,
+   "frame": 1440,
+   "segment": "S13",
+   "local": 1.0323,
+   "local_frame": 31,
+   "beat": "B12",
+   "beat_local": 1.019,
+   "anchor": "B12 'Nothing'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: NOTHING COMES. (white); IN HERE, / THERE IS / NO DARK. (yellow on 'no dark')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "sock-squeak",
+   "t": 49.032,
+   "frame": 1471,
+   "segment": "S13",
+   "local": 2.0653,
+   "local_frame": 62,
+   "beat": "B12",
+   "beat_local": 2.052,
+   "anchor": "B12 'comes.' end +0.20 s",
+   "edit_only": false,
+   "picture": "(Milo's turn: the pivot foot)",
+   "sound": "one slow sock squeak on the tile (beats.json: 'sneaker'; the bible: white socks, no shoes), in the gap before 'In'",
+   "plan": "beats.json B12 sfx 'one slow sneaker squeak' and B13 action \"Milo's sneakers\": the bible locks Milo in white socks, no shoes (S09-b13 already socks): a sock squeak"
+  },
+  {
+   "id": "socks",
+   "t": 51.1667,
+   "frame": 1535,
+   "segment": "S09b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B13",
+   "beat_local": -0.0033,
+   "anchor": "S09b frame 0",
+   "edit_only": false,
+   "picture": "S09 RE-STAGED for Milo (re-stage A): his whole figure (or at least knees to feet with lots of floor) on the white floor in his white socks, the clean floor around and under his feet the main subject, the joggers never filling the frame; no shadow anywhere (S09-b13's beat)",
+   "sound": "(the hum)"
+  },
+  {
+   "id": "looks-down",
+   "t": 51.488,
+   "frame": 1545,
+   "segment": "S09b",
+   "local": 0.3213,
+   "local_frame": 10,
+   "beat": "B13",
+   "beat_local": 0.318,
+   "anchor": "B13 'Not'",
+   "edit_only": false,
+   "picture": "Milo looks down at his own feet on 'Not' (head down if his head is in frame)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "captions-B13",
+   "t": 51.488,
+   "frame": 1545,
+   "segment": "S09b",
+   "local": 0.3213,
+   "local_frame": 10,
+   "beat": "B13",
+   "beat_local": 0.318,
+   "anchor": "B13 'Not'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: NOT EVEN / A SHADOW. (white); IF IT'S EVER / IN HERE, / IT NEVER / MOVES AGAIN. (yellow on 'never moves again')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "chin-lift",
+   "t": 52.498,
+   "frame": 1575,
+   "segment": "S09b",
+   "local": 1.3313,
+   "local_frame": 40,
+   "beat": "B13",
+   "beat_local": 1.328,
+   "anchor": "B13 'shadow.' end",
+   "edit_only": false,
+   "picture": "after 'shadow.' he slowly lifts his chin toward the ceiling; the lift carries over the cut on 'If' (a cut on the action) and ends in S14a by S14.png's moment ('If' + 0.25)",
+   "sound": "(none)",
+   "plan": "S14.png ('If' + 0.25) already has his chin up and S09-b13 (0.8) his head down: the lift is a cut on the action across S09b -> S14a (beats.json: 'Milo looks down at his own feet, then slowly lifts his chin')"
+  },
+  {
+   "id": "cut-if",
+   "t": 53.0,
+   "frame": 1590,
+   "segment": "S14a",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B13",
+   "beat_local": 1.83,
+   "anchor": "S14a frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'If' to S14 RE-STAGED (re-stage B): the lens at his shoulder height, three-quarter front, looking slightly up: his face reads (eyes, brows, mouth), his head tilted up, the eyeline to the glowing ceiling panels that fill the frame above and behind him; matte black hair; a slow push-in over the shot (S14.png -> S14-end)",
+   "sound": "(voice) NARRATOR",
+   "plan": "frames.json said 1.85 (53.020 s -> f1591, 13 ms inside 'If' 53.020-53.100): now 1.83 (f1590, 53.0000 s); frames.json updated"
+  },
+  {
+   "id": "very-still",
+   "t": 53.27,
+   "frame": 1598,
+   "segment": "S14a",
+   "local": 0.27,
+   "local_frame": 8,
+   "beat": "B13",
+   "beat_local": 2.1,
+   "anchor": "B13 'If' +0.25 s",
+   "edit_only": false,
+   "picture": "chin up, eyes on the panels: he holds very still (breathing only) through 'it never moves again.'",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "idea-note",
+   "t": 54.88,
+   "frame": 1646,
+   "segment": "S14a",
+   "local": 1.88,
+   "local_frame": 56,
+   "beat": "B13",
+   "beat_local": 3.71,
+   "anchor": "B13 'again.'",
+   "edit_only": false,
+   "picture": "(nothing new: he holds)",
+   "sound": "the low pulse's one rising note under 'again' (the idea; music)"
+  },
+  {
+   "id": "table-again",
+   "t": 55.6667,
+   "frame": 1670,
+   "segment": "S11b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B14",
+   "beat_local": 0.0167,
+   "anchor": "S11b frame 0",
+   "edit_only": false,
+   "picture": "S11 again (the same lens as S11a): Milo in the chair, working it out; Brody on the table, head down, happily thumbing his phone; the small gray breaker box on the back wall beside the outlet (present, never pointed at, never centred)",
+   "sound": "(the hum, the dryer)"
+  },
+  {
+   "id": "captions-B14",
+   "t": 55.976,
+   "frame": 1679,
+   "segment": "S11b",
+   "local": 0.3093,
+   "local_frame": 9,
+   "beat": "B14",
+   "beat_local": 0.326,
+   "anchor": "B14 'The'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: THE PLAN: / ONE SECOND OF DARK, / BRODY AS BAIT. (red on 'bait'); IT GETS CLOSE. (red on 'close'); THE LIGHTS / COME BACK. (yellow on 'back')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "head-turn",
+   "t": 56.945,
+   "frame": 1708,
+   "segment": "S11b",
+   "local": 1.2783,
+   "local_frame": 38,
+   "beat": "B14",
+   "beat_local": 1.295,
+   "anchor": "B14 'Brody' -0.60 s",
+   "edit_only": false,
+   "picture": "Milo's slow head turn to Brody starts (1.1-1.45 s, sine ease, ~3 deg overshoot): it passes its midpoint on 'Brody' (the mark) and lands on 'bait.' (S11-b14 at 'Brody' + 0.6: turned to Brody, a hand at his chin); Brody doesn't look up",
+   "sound": "(voice) NARRATOR",
+   "plan": "beats.json B14 marks \"'Brody': Milo's head turns slowly to Brody\"; S11-b14 at 'Brody' + 0.6 has the head turned: a 0.6 s turn from 'Brody' would be fast (C3: 1.1-1.45 s), so the turn is centred on the word: starts 0.6 s before, lands on 'bait.'"
+  },
+  {
+   "id": "turned",
+   "t": 58.15,
+   "frame": 1745,
+   "segment": "S11b",
+   "local": 2.4833,
+   "local_frame": 75,
+   "beat": "B14",
+   "beat_local": 2.5,
+   "anchor": "B14 'bait.'",
+   "edit_only": false,
+   "picture": "the head turn lands: Milo looking at Brody, a hand at his chin; held to the cut",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "cut-it",
+   "t": 58.8667,
+   "frame": 1766,
+   "segment": "S14b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B14",
+   "beat_local": 3.2167,
+   "anchor": "S14b frame 0",
+   "edit_only": false,
+   "picture": "the cut on 'It' to S14 again (re-stage B): Milo's eyes back up on the panels; the slow push-in again from its start (S14-b14 at k 0.3)",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "panel-tick",
+   "t": 59.29,
+   "frame": 1779,
+   "segment": "S14b",
+   "local": 0.4233,
+   "local_frame": 13,
+   "beat": "B14",
+   "beat_local": 3.64,
+   "anchor": "B14 'close.'",
+   "edit_only": false,
+   "picture": "the head tick toward another panel lands on 'close' (S14-b14 at 'It' + 0.6 shows the ticked look): eyes panel to panel, as if counting them; a second small tick on 'lights' is the animator's option; nothing in the room changes",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "lights-back",
+   "t": 60.97,
+   "frame": 1829,
+   "segment": "S14b",
+   "local": 2.1033,
+   "local_frame": 63,
+   "beat": "B14",
+   "beat_local": 5.32,
+   "anchor": "B14 'back.'",
+   "edit_only": false,
+   "picture": "(nothing new: he holds on the panels)",
+   "sound": "the rising note resolves on 'back' (music)"
+  },
+  {
+   "id": "clock-622",
+   "t": 61.6667,
+   "frame": 1850,
+   "segment": "S08b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B15",
+   "beat_local": -0.0133,
+   "anchor": "S08b frame 0",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock flips to '6:22 PM' at the beat's start",
+   "sound": "(none)"
+  },
+  {
+   "id": "empty-strip",
+   "t": 61.6667,
+   "frame": 1850,
+   "segment": "S08b",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B15",
+   "beat_local": -0.0133,
+   "anchor": "S08b frame 0",
+   "edit_only": false,
+   "picture": "S08 again (S08a's lens): the empty lit strip of sidewalk, the glass door shut, the black street past the clean edge; NOBODY there, nothing in the dark, ever (S08-b15 at 1.6). The 0.5 s lead is a still beat. Nothing moves (a slow creep 100% -> ~108% toward the edge is allowed by C2 for this 4.1 s tension shot; S08-b15's framing at 1.6 s)",
+   "sound": "the pulse cuts at the beat's start (music); the dryer keeps tumbling under the voice (q14, sound only: it is not in this frame); the panels' hum stays",
+   "plan": "VIDEO_RULES C2: a shot over 4 s gets a visible change ~60% through (a snap punch-in or a push); S08b is 4.13 s with nothing moving (the voice is the change): a slow creep is allowed, not required"
+  },
+  {
+   "id": "voice-dark",
+   "t": 62.237,
+   "frame": 1867,
+   "segment": "S08b",
+   "local": 0.5703,
+   "local_frame": 17,
+   "beat": "B15",
+   "beat_local": 0.557,
+   "anchor": "B15 'SnackSprint.'",
+   "edit_only": false,
+   "picture": "the voice comes from the dark beyond the glass door: nothing on screen changes, nobody is ever seen out there",
+   "sound": "(voice) GUEST-DRIVER through the glass door with the light wall muffle, panned to the door"
+  },
+  {
+   "id": "captions-B15",
+   "t": 62.237,
+   "frame": 1867,
+   "segment": "S08b",
+   "local": 0.5703,
+   "local_frame": 17,
+   "beat": "B15",
+   "beat_local": 0.557,
+   "anchor": "B15 'SnackSprint.'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: GUEST-DRIVER: SNACKSPRINT. / FORTY NUGGETS / FOR BRODY. (purple #B58CFF italic, 2-frame jitter); THAT'S MY NUGGETS! (green)",
+   "sound": "(voice) GUEST-DRIVER, BRODY"
+  },
+  {
+   "id": "cut-thats",
+   "t": 65.8,
+   "frame": 1974,
+   "segment": "S11c",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B15",
+   "beat_local": 4.12,
+   "anchor": "S11c frame 0",
+   "edit_only": false,
+   "picture": "the cut on \"That's\" to S11 with its B15 lens (CAMERA_B15: wider, pitched down): Brody springs up off the table, both arms high (a startle-fast rise: the apex within ~6 frames, S11-b15 at \"That's\" + 0.35), his phone left on the table, still plugged in, the cable to the outlet in frame (no light goes out of the door with him); both phones above the caption band",
+   "sound": "(voice) BRODY springing up, pan -0.2; the folding table's feet skid on the tile as he springs off it (beats.json: 'Brody's chair scrapes': he sits on the table)",
+   "plan": "beats.json B15 sfx \"Brody's chair scrapes\": Brody sits cross-legged on the folding table (S11), Milo in the chair; the scrape is the table skidding as he springs off it (or Milo's chair as his head snaps: the sound step's call)"
+  },
+  {
+   "id": "milo-snaps",
+   "t": 65.909,
+   "frame": 1977,
+   "segment": "S11c",
+   "local": 0.109,
+   "local_frame": 3,
+   "beat": "B15",
+   "beat_local": 4.229,
+   "anchor": "B15 \"That's\" +0.10 s",
+   "edit_only": false,
+   "picture": "Milo's head snaps toward the door (frame right, the lens side) within ~4 frames; Brody is off the table before 'nuggets!' ends and heading for the door",
+   "sound": "(none)"
+  },
+  {
+   "id": "bang-open",
+   "t": 66.8333,
+   "frame": 2005,
+   "segment": "S08c",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B16",
+   "beat_local": 0.0133,
+   "anchor": "S08c frame 0",
+   "edit_only": false,
+   "picture": "S08 again: Brody hits the push bar with both hands and the glass door bangs OPEN, outward (laundromatDoorOpen 0 -> 1.15 rad, EASE.out over 0.35 s); he is out on the lit strip, his back to us, walking toward the edge and the black street, hands empty, waving at the dark",
+   "sound": "the push bar's clack on frame 0; the bell at 0.05 s; then Brody's slides slapping the sidewalk, each foot contact on its frame (the animator lists them)"
+  },
+  {
+   "id": "rule6-strip",
+   "t": 66.8333,
+   "frame": 2005,
+   "segment": "S08c",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B16",
+   "beat_local": 0.0133,
+   "anchor": "B16 +0.00 s",
+   "edit_only": true,
+   "picture": "(edit only) the rule 6 strip '6. NO DELIVERIES AFTER MIDNIGHT. IT LEARNS THE DRIVER'S VOICE.' slides in as Brody hits the push bar and stays to the black; a red marker circle draws round the '6' over 0.4 s from the strip's arrival",
+   "sound": "a paper rustle as the strip lands"
+  },
+  {
+   "id": "captions-B16",
+   "t": 67.137,
+   "frame": 2014,
+   "segment": "S08c",
+   "local": 0.3037,
+   "local_frame": 9,
+   "beat": "B16",
+   "beat_local": 0.317,
+   "anchor": "B16 'It'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: Below the strip: IT HEARD / LAST NIGHT'S DRIVER. (red on 'driver'); REAL DRIVERS / WALK IN. (red on 'walk in'); no captions in the black",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "arm-in",
+   "t": 69.86,
+   "frame": 2096,
+   "segment": "S08c",
+   "local": 3.0267,
+   "local_frame": 91,
+   "beat": "B16",
+   "beat_local": 3.04,
+   "anchor": "B16 'walk'",
+   "edit_only": false,
+   "picture": "on 'walk' Milo's arm and sleeve shoot into frame from the left for the door, one second too late, as the door swings back toward shut (the state: open x (1 - 0.7 x EASE.inOut over 'walk' -0.2 .. +0.6)); S08-b16 at 'walk' + 0.25",
+   "sound": "(voice) NARRATOR; Milo's sleeve whips (a cloth swish)"
+  },
+  {
+   "id": "foot-past-edge",
+   "t": 70.9667,
+   "frame": 2129,
+   "segment": "S08c",
+   "local": 4.1334,
+   "local_frame": 124,
+   "beat": "B16",
+   "beat_local": 4.1467,
+   "anchor": "B16 +4.15 s",
+   "edit_only": false,
+   "picture": "S08c's LAST frame (S08-b16-end, B16 4.15): Brody's front foot (his LEFT, the GREEN slide) half its length past the light's clean edge, into the black, seen through the swinging door's glass. On the next frame: the hard cut to black",
+   "sound": "his last slide slap lands on this frame"
+  },
+  {
+   "id": "black",
+   "t": 71.0,
+   "frame": 2130,
+   "segment": "BLACK",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B16",
+   "beat_local": 4.18,
+   "anchor": "BLACK frame 0",
+   "edit_only": true,
+   "picture": "(edit only) ONE hard cut to true black for 1.0 s (30 frames, RGB 0, no flicker, intra-coded); the take is never shown; no captions in the black; the rule 6 strip goes off on the cut",
+   "sound": "every sound cut dead on this frame, even the panels' hum and the dryer: 1.0 s of total digital silence"
+  },
+  {
+   "id": "scare-peak",
+   "t": 72.0,
+   "frame": 2160,
+   "segment": "S15",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B17",
+   "beat_local": 0.0,
+   "anchor": "S15 frame 0",
+   "edit_only": false,
+   "picture": "frame 1 of B17, the scare peak: S15, low on the sidewalk outside the laundromat along the light's edge: the glass door at frame left still swinging outward (0.35 rad), slowing; the white light pooled flat on the concrete to the clean edge; the black street; exactly on the line, one green slide on its side, half in the light (S15.png at 0.05). Nobody; nothing in the dark. A 0.8 s hold before the line. (edit) the C4 peak shake (12 frames, 24 px, 6% bump), step 5's call",
+   "sound": "the scare peak on this frame: a hard hit with sub-bass, the loudest sound in the episode; then silence under the lines",
+   "plan": "Part 3 put its C4 peak shake on its scare peak (timeline 'shakes'); listed again here as the default"
+  },
+  {
+   "id": "clock-623",
+   "t": 72.0,
+   "frame": 2160,
+   "segment": "S15",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B17",
+   "beat_local": 0.0,
+   "anchor": "S15 frame 0",
+   "edit_only": true,
+   "picture": "(edit only) the corner clock flips to '6:23 PM' on frame 1",
+   "sound": "(none)"
+  },
+  {
+   "id": "door-settles",
+   "t": 72.0,
+   "frame": 2160,
+   "segment": "S15",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B17",
+   "beat_local": 0.0,
+   "anchor": "B17 +0.00 s",
+   "edit_only": false,
+   "picture": "the door swings and slows, settling shut (laundromatDoorOpen = 0.35 e^(-1.2t) cos^2(2.2t), the state's 'settle'): shut by S15's last frame (S15-end: the door shut, the same slide); the running dryer still turns, tiny, through the glass",
+   "sound": "the door's slow creak as it settles shut, under the lines (no dryer sound after the black: silence under the lines)"
+  },
+  {
+   "id": "captions-B17",
+   "t": 72.822,
+   "frame": 2185,
+   "segment": "S15",
+   "local": 0.822,
+   "local_frame": 25,
+   "beat": "B17",
+   "beat_local": 0.822,
+   "anchor": "B17 'One'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: ONE STEP / PAST THE LIGHT. (red on 'light'); BRODY / IS GONE. (red on 'gone')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "tally-4",
+   "t": 75.28,
+   "frame": 2258,
+   "segment": "S15",
+   "local": 3.28,
+   "local_frame": 98,
+   "beat": "B17",
+   "beat_local": 3.28,
+   "anchor": "B17 'gone.'",
+   "edit_only": true,
+   "picture": "(edit only) the corner tally ticks 'RULES BROKEN: 3' -> '4' in red on 'gone': no stamp, no sound",
+   "sound": "(none)"
+  },
+  {
+   "id": "freeze",
+   "t": 76.0333,
+   "frame": 2281,
+   "segment": "FREEZE",
+   "local": 0.0,
+   "local_frame": 0,
+   "beat": "B18",
+   "beat_local": 0.0133,
+   "anchor": "FREEZE frame 0",
+   "edit_only": true,
+   "picture": "(edit only) FREEZE on S15's last frame (the door shut, the slide on the line) for the rest of the video: the red flash (RGB 200,0,0 at 60% for 3 frames), the 18% red tint and vignette, the C5 punch-in 100% -> up to 120% eased over 8 frames about the slide, a red marker circle round the green slide (r 46 px, tracking the punch), the end card '1K LIKES = PART 5' pops (0.32 s bounce) and stays; the spoken captions, the top label and the tally go off (C5); the clock '6:23 PM' stays; the end-card zone (x 85-915, y 715-1275) is only black street",
+   "sound": "the 0.5 s freeze stinger (a dry hit, short tail, under the peak) on this frame, then the CTA over silence"
+  },
+  {
+   "id": "cta",
+   "t": 76.65,
+   "frame": 2300,
+   "segment": "FREEZE",
+   "local": 0.6167,
+   "local_frame": 19,
+   "beat": "B18",
+   "beat_local": 0.63,
+   "anchor": "B18 'Hit'",
+   "edit_only": true,
+   "picture": "(edit only) the CTA captions under the card (HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY.); when the CTA voice starts, darken 40% + 3 px blur below the card's top - 20 px (C5)",
+   "sound": "(voice) NARRATOR, the CTA"
+  },
+  {
+   "id": "captions-B18",
+   "t": 76.65,
+   "frame": 2300,
+   "segment": "FREEZE",
+   "local": 0.6167,
+   "local_frame": 19,
+   "beat": "B18",
+   "beat_local": 0.63,
+   "anchor": "B18 'Hit'",
+   "edit_only": true,
+   "picture": "(edit only) the spoken captions: HIT 1K LIKES / FOR PART 5. / BEFORE IT / KEEPS BRODY. (red on 'Brody')",
+   "sound": "(voice) NARRATOR"
+  },
+  {
+   "id": "loop",
+   "t": 80.285,
+   "frame": 2409,
+   "segment": "FREEZE",
+   "local": 4.2517,
+   "local_frame": 128,
+   "beat": "B18",
+   "beat_local": 4.265,
+   "anchor": "B18 'Brody.' end",
+   "edit_only": true,
+   "picture": "(edit only) the freeze holds to the last frame (f2421); nothing after the CTA",
+   "sound": "'Brody.' ends; on the loop it hands over to frame 1's bulb buzz and 'Brody is turning around.' (a hard cut)"
+  }
+ ],
+ "disagreements": [
+  "Cut frames: frames.json beat_sheet put the cuts on 'His' (B03 2.694), 'So' (B06 3.14), 'One' (B08 4.089) and 'If' (B13 1.85) at the word onsets themselves; each rounds to a frame 4-13 ms INSIDE the word. The cuts sit on the last frame boundary at or before the onset: B03 2.6733 (f217), B06 3.1167 (f587), B08 4.06 (f912), B13 1.83 (f1590); frames.json beat_sheet updated and beat-sheet.jpg rebuilt. 'Then', 'Bro.', 'Last', 'It' and \"That's\" already round to the boundary before their onsets ('Bro.' at 34.300 s is exactly a frame boundary). ep04-set.js WORDS_P4 keeps the onsets (p4State's segment label and ramps only; nothing reads it for the cuts).",
+  "Stills at a moved cut: S03-end.png (B03 t 2.693, 'just before the cut on His') now falls 1 frame past the cut (f218 = S02b frame 1): it is S03a's last frame's look (f216, t 2.6400 in the beat). S03-b05 (B05 3.4) and S05-end (B08 4.039) are likewise the last frames of S03b and S05b.",
+  "B09: beats.json action and marks say the glass door 'swings in' on the bell; the bible lock (opens OUT, push bar inside) and the approved S08.png ('swung out') win: it swings out, toward the street.",
+  "B01: beats.json action has the shadow edge creeping toward its fingertips as he turns in B01; the approved step-3 review fix (CREEP_P4, S01-end) makes B01 the flinch down and away (the gap opens to >= 60 px at 1080 by 0.3 s, the edge drops away) and B02 the creep toward them (S02: 169 -> 61 px). The approved stills win.",
+  "B05: beats.json emotion has Brody clap once and throw a thumb at the front door; the cut on 'Then' lands on S05.png with his arm already out (the clap would be off screen in S03b, with no sfx): no clap, a small thumb pump on 'leave'.",
+  "B08: beats.json action 'the door opens inward and the boys back out'; S07.png (0.06 s after the cut on 'One') has the door standing wide open (S07's OPEN_K cheat): it opens on the cut, unseen; the latch is heard on the cut.",
+  "B08: beats.json monster_off_screen_from 30.429 (the onset of 'One'); the cut is on the frame boundary before it (f912, 30.400 s): the last frame with it on screen is S05b's last, f911 (30.367 s).",
+  "B10: beats.json 'in the 0.5 s lead the clock spins ... and both screens light up and buzz'; ep04-set.js clockSpin [0, 0.5]. Here the clock (edit only) spins 0-0.4 s and lands on the frame Brody's screen lights (0.40 s; Milo's 2 frames later), both before 'Your' (0.521 s): time passes, then the phones wake.",
+  "B12/B13: beats.json sfx 'one slow sneaker squeak' and B13 \"Milo's sneakers\"; the bible locks Milo in white socks, no shoes: a sock squeak; socks on the floor (S09-b13 already).",
+  "B15: beats.json sfx \"Brody's chair scrapes\"; Brody sits cross-legged on the folding table (S11), Milo has the chair: the scrape is the table skidding as Brody springs off it (or Milo's chair as his head snaps).",
+  "B14: beats.json marks \"'Brody': Milo's head turns slowly to Brody\" and S11-b14 ('Brody' + 0.6) shows it turned: a turn from 'Brody' to that still is 0.6 s (C3 wants 1.1-1.45 s); the turn is centred on 'Brody' (from 0.6 s before it to 'bait.', 1.18 s).",
+  "B13: beats.json \"Milo looks down at his own feet, then slowly lifts his chin\"; S09-b13 (0.8) has his head down and S14.png ('If' + 0.25) his chin up: the lift is a cut on the action across S09b -> S14a.",
+  "B15: S08b is 4.13 s of the empty strip with nothing moving (the voice is the change); VIDEO_RULES C2 asks for a visible change in a shot over 4 s: a slow creep (100% -> ~108%) is allowed there; not required by the script.",
+  "B17: after the black the running dryer still turns (tiny, through the glass in S15: the probe sees it at x 214-246, y 37-176) but OUTLINE.md keeps its sound from the bell to the black only (silence under the lines).",
+  "Re-stages A and B (approved for this step): S09.png, S09-end.png, S09-b13.png, S14.png, S14-end.png and S14-b14.png are re-rendered by the S09/S14 animators into storyboard/ under the same names (frames.json 'what' to match); until then the stills in the repo show the old framing (the timeline's stills entries carry restage A/B).",
+  "render_timeline.py passes a scene only {segment, seg, dur, fps}; the per-segment 'params' here (the frame-1 view offset, the punch-in, the dryer, the lens) reach a module only if it reads them by params.segment from its own constants, or if render_timeline.py forwards s['params'] (a one-line additive change, not made in this step).",
+  "The runtime is 80.72 s = 2421.6 frames: the episode is 2422 frames (80.733 s); the freeze absorbs the extra 0.013 s and the mix is padded with 13 ms of silence."
+ ]
+}
