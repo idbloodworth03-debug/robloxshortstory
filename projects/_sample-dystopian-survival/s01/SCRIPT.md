@@ -3,19 +3,19 @@
 
 Every spoken line with its speaker, place on the timeline and how it was voiced. Times measured from the rendered voice lines.
 
-## B01 (hook): 0.00-2.69 s
+## B01 (hook): 0.00-2.34 s
 
-- **L01** ASH (0.03-2.19 s, 2.16 s, 1.86 w/s): "Water. One more day."
-  - voice af_heart @0.8, fx: none; ASR 100% heard "WATER WATER ONE MORE DAY"
+- **L01** ASH (0.03-1.84 s, 1.81 s, 2.21 w/s): "Water. One more day."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "WATER WATER ONE DAY ONE MORE DAY"
 
-## B02 (setup): 2.69-13.85 s
+## B02 (setup): 2.34-12.53 s
 
-- **L02** ASH (2.99-6.86 s, 3.87 s, 2.58 w/s): "Day forty-one. The patrol sweeps this street at dusk."
-  - voice af_heart @0.8, fx: none; ASR 89% heard "DAY FORTY ONE DAY YES THE PATROL SWEEPS THIS STREET AT DUSK YES"
-- **L03** ROOK (7.36-9.66 s, 2.31 s, 2.60 w/s): "Good news. I found a sock."
+- **L02** ASH (2.64-5.82 s, 3.18 s, 3.14 w/s): "Day forty-one. The patrol sweeps this street at dusk."
+  - voice am_adam @1.09, fx: none; ASR 89% heard "THE DAY FORTY ONE SAID YES THE PATROL SWEEPS THIS STREET AT DUSK SAID"
+- **L03** ROOK (6.32-8.63 s, 2.31 s, 2.60 w/s): "Good news. I found a sock."
   - voice am_michael @1, fx: none; ASR 83% heard "GOOD NEWS I FOUND A SOCKET"
-- **L04** ASH (10.16-11.18 s, 1.01 s, 1.97 w/s): "It's dusk."
-  - voice af_heart @0.8, fx: none; ASR 100% heard "IT'S IT'S DUSK SAID"
-- **L05** UNIT (11.78-13.35 s, 1.57 s, 2.54 w/s): "Curfew is in effect."
+- **L04** ASH (9.13-9.86 s, 0.73 s, 2.74 w/s): "It's dusk."
+  - voice am_adam @1.09, fx: none; ASR 100% heard "WELL IT'S DUSK SAID"
+- **L05** UNIT (10.46-12.03 s, 1.57 s, 2.54 w/s): "Curfew is in effect."
   - voice am_onyx @0.95, fx: device, device, hiss; ASR 75% heard "BUT CURFEW IS IN EFFECTOR"
 

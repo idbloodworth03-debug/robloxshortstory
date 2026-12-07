@@ -5,4 +5,4 @@
 
 | shot | start | end | frames | beats | set | camera | light |
 |---|---:|---:|---:|---|---|---|---|
-| S01 | 0.00 | 13.85 | 415 | B01 B02 | street | two-shot on ash | dusk.ash |
+| S01 | 0.00 | 12.53 | 376 | B01 B02 | street | two-shot on ash | dusk.ash |

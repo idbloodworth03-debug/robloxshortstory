@@ -379,7 +379,7 @@ At most 3 speaking roles per part (narrator, companion, the patrol's broadcast v
 - **Narrator (hero):**
   - one locked Kokoro voice, chosen in the bible, at one speed fitted once so the narration lands at 2.5–2.9 words per second
   - no effects
-  - The format sample used af_heart at 0.8.
+  - The creator wants the same narrator voice as the first series: Kokoro am_adam at a fixed speed of 1.09 (Milo's voice).
 - **Companion:**
   - one locked voice, one speed
   - no effects, except the radio filter when heard over a radio

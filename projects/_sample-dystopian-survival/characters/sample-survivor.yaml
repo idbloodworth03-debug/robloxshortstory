@@ -21,4 +21,4 @@ accessories:
   - { type: scarf, color: '#9c4a2c', side: R }
   - { type: backpack, color: '#5e5236', straps: '#3a3226' }
 decals: [default, blink, deadpan, scared, sad, shocked]
-voice: { kokoro: af_heart, speed: 0.8, pan: 0 }
+voice: { kokoro: am_adam, speed: 1.09, pan: 0 }   # the creator's choice: the same narrator voice as the first series (Milo)
