@@ -226,14 +226,14 @@ shots:
     beats: [B10]
     set: apt_gb
     light: { rig: night.flashlight, params: { key: [-0.8, 4.2, 6.5] } }
-    camera: { preset: medium, on: brody, params: { pos: [-2.8, 4.6, 7.4], look: [3.6, 3.4, 2.0], lens: 55 } }
+    camera: { preset: medium, on: brody, params: { pos: [-2.8, 4.8, 7.6], look: [2.6, 2.8, 2.6], lens: 60 } }
     cast:
       brody: { spot: bathroom_sill, facing: -90, decal: default, overrides: { feet: { colors: ['#2f6fe0', null] } } }
     props:
       - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
     actions:
-      - { who: brody, do: walk, to: [2.2, 2], at: 'L10.end', speed: 2.2 }
-      - { who: brody, do: fall, dir: forward, at: 'L10.end+0.15' }
+      - { who: brody, do: walk, to: [2.0, 3.2], at: 'L10.end', speed: 2.2 }      # stumbles out...
+      - { who: brody, do: sit, to: [2.0, 0, 3.2], seat: 0, at: 'L10.end+0.45', dur: 0.2 }   # ...and plops on the floor
   - id: S11                                  # the light stays, propped on the floor; they run for the front door, toward us
     beats: [B11]
     set: apt_gb
@@ -248,8 +248,8 @@ shots:
       - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
     actions:
       - { who: guest, do: reach, target: [0.0, 4.6, 4.0], hand: R, rise: 0, short: 1.6 }
-      - { who: milo, do: run, to: [0.9, -8.5], at: 'L11@run', speed: 1.0 }
-      - { who: brody, do: run, to: [-0.9, -9.2], at: 'L11@run+0.15', speed: 1.0 }
+      - { who: milo, do: run, to: [0.9, -8.5], at: 'L11@stays+0.25', speed: 1.0 }
+      - { who: brody, do: run, to: [-0.9, -9.2], at: 'L11@stays+0.4', speed: 1.0 }
   # ---- the laundromat, 3:19 AM
   - id: S12                                  # the slide comes home
     beats: [B12]
@@ -381,7 +381,7 @@ sfx:
   - { id: bwomp, at: 'L08c.end+0.05' }                 # comic sound just after "Obviously."
   - { id: sting.horror, at: B09, gain: -10 }           # the light finds it, frozen mid-reach
   - { id: door.creak, at: 'L10@bathroom', gain: -6 }
-  - { id: hit.thud, at: 'L10.end+0.15', gain: -6 }     # Brody tumbles out
+  - { id: hit.thud, at: 'L10.end+0.62', gain: -6 }     # Brody plops on the floor
   - { id: womp, at: 'L10b.end+0.05' }
   - { id: pop, at: 'L12@slide', gain: -4 }
   - { id: door.latch, at: B15, gain: 0 }               # the breaker CLUNK; then total silence to the peak

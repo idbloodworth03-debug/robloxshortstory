@@ -451,9 +451,9 @@ function outdoor(S, P, kind) {
     const cols = ['#c8a882', '#9a6a5a', '#d8cbb0', '#7a8a9a', '#b07a5a', '#e0d4bc'];
     let x = -60;
     while (x < 60) { const w = 9 + Math.floor(rnd() * 6), h = 12 + Math.floor(rnd() * 14);
-      const b = building(w, h, 10, cols[Math.floor(rnd() * cols.length)], night, rnd); b.position.set(x + w / 2, -0.4, -27); g.add(b);
+      const b = building(w, h, 10, cols[Math.floor(rnd() * cols.length)], night, rnd, lights ? 0.45 : 0); b.position.set(x + w / 2, -0.4, -27); g.add(b); // lights: false = no lit windows either
       // the camera-side row hides whenever the camera stands behind its front face (an off-camera cheat, B5)
-      const b2 = building(w, h * 0.8, 10, cols[Math.floor(rnd() * cols.length)], night, rnd); b2.position.set(x + w / 2, -0.4, 9); b2.rotation.y = Math.PI; g.add(b2);
+      const b2 = building(w, h * 0.8, 10, cols[Math.floor(rnd() * cols.length)], night, rnd, lights ? 0.45 : 0); b2.position.set(x + w / 2, -0.4, 9); b2.rotation.y = Math.PI; g.add(b2);
       b2.userData.hide = { normal: [0, 0, -1], line: [0, 0, 4] }; walls.push(b2);
       practicals.push(...b.userData.glow.map((m) => ({ name: 'windows', kind: 'windows', pos: [x + w / 2, 6, -22], color: '#ffd59a', on: true, mats: [m] })));
       x += w + 0.4; }
