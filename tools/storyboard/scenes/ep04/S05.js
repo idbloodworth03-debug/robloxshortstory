@@ -1,5 +1,7 @@
 // S05 (Part 4 "Never Dark", B05 from 'Then' 0:15.44 and B08 0:26.34-0:30.43): wide across the living room from the
 // kitchen side. A local three.js storyboard mockup (not AI output, not a final frame).
+// ANIMATION PLAN (Part 4 step 4, segments S05a + S05b): see 'step 4: the motion' at the bottom of this file. Without
+// params.segment this module renders the approved stills unchanged (pixel-identical).
 //   B05 'Then we leave.': Brody by the couch's front (its TV end, beside the coffee table), half turned toward the hall
 //       mouth, his right (wristband) arm up and out at the front door, his head turned back to Milo; far right, it stands
 //       stooped in Brody's doorway, whole and frozen in Milo's raised, yellowed beam (Milo off frame, under the lens, on
@@ -45,6 +47,7 @@ import {
 } from '../../lib/ep04-set.js';
 import { beamCone, glowSprite, radialTexture } from '../../lib/helpers-g4.js';
 import { P, v3, r2, silGapP4, contact3dP4, pxP4, layoutP4, feetP4, lookAtP4, navyLift, guestColourPts } from '../../lib/ep04-shots-apt.js';
+import { segOfG2, beatT, animBakeG2, hermite, hermiteF, breathe, makePath, speedProfile, walker, applyWalk, sine, smooth, remap, FPS } from '../../lib/ep04-anim-g2.js';
 
 export const CAMERA = { pos: [-8.0, 9.2, 4.5], target: [4.6, 3.1, 3.95], fov: 81, label: 'S05 (kitchen side, high)' };
 // B08 (b08, end): the same lens a little tighter (review fix: the flashlight on the TV >= 40 px long at phone size)
@@ -63,7 +66,9 @@ export const LIGHTS_S05 = { brodySpill: 1.3, spillAngle: 0.14, handWarm: 0.25, w
 const dur = (i) => BEATS_P4[i].t1 - BEATS_P4[i].t0;
 export const TAGS = { '': { beat: 'B05', t: WORDS_P4.B05.Then }, b08: { beat: 'B08', t: 0.95 }, end: { beat: 'B08', t: WORDS_P4.B08.One - 0.05 } };
 
-export default async function ({ W, H, params, renderer }) {
+// The step-3 still (render.js; also the base every animated frame is built from: `hook` gets the built scene before the
+// report and the bake, and the moving shot takes it from there).
+async function stillS05({ W, H, params, renderer }, hook = null) {
   const tag = params.tag || ''; const T = TAGS[tag]; if (!T) throw new Error('S05: unknown tag ' + tag);
   const rep = { tag, beat: T.beat, t: +T.t.toFixed(3) };
   const scene = new THREE.Scene();
@@ -75,7 +80,7 @@ export default async function ({ W, H, params, renderer }) {
   const camera = mkCam(W, H, v3(P(params, 'cam', CAM.pos)), v3(P(params, 'look', CAM.target)), P(params, 'fov', CAM.fov));
   const brody = makeBrodyP3({ sandals: true }); scene.add(brody); const br = brody.userData.rig;
   const milo = makeMilo(); scene.add(milo); const mr = milo.userData.rig;
-  let L, fl = null, bulb;
+  let L, fl = null, bulb, haze = [];
   if (!b08) {
     // B05: Brody by the couch; Milo on his spot by the window with the raised flashlight (under the lens, off frame)
     standAt(brody, v3(P(params, 'bpos', BRODY_S05.pos)), P(params, 'byaw', BRODY_S05.yaw));
@@ -123,7 +128,7 @@ export default async function ({ W, H, params, renderer }) {
     const fk = P(params, 'mfill', LIGHTS_S05.miloFill); if (fk > 0) { const c = mr.head.getWorldPosition(V(0, 0, 0)).add(V(0, -1.2, 0)); const l = new THREE.RectAreaLight(0x8fa6d8, 4 * fk, 1.6, 1.6);
       l.position.copy(c).add(camera.position.clone().sub(c).setY(0).normalize().multiplyScalar(2.4)).add(V(0, 0.8, 0)); l.lookAt(c); l.name = 'S05_MILO_FILL'; scene.add(l); }
     const mk = P(params, 'mlift', LIGHTS_S05.lensSpill); if (mk > 0) { const pl = new THREE.PointLight(BEAM_DIM.color, mk, 4.5, 2); pl.position.copy(bulb).addScaledVector(tvFlashlightPose().dir, -0.5).add(V(0, 0.15, 0)); pl.name = 'S05_LENS_SPILL'; scene.add(pl); }
-    hazeS05(scene, camera, bulb, tvFlashlightPose().dir, params);
+    { const n0 = scene.children.length; hazeS05(scene, camera, bulb, tvFlashlightPose().dir, params); haze = scene.children.slice(n0); }
   }
   if (!b08) { const bk = P(params, 'blift', LIGHTS_S05.brodySpill); if (bk > 0) {   // BRODY_SPILL: the beam's edge on him, from the bulb, a narrow cone on him only
     const c = brody.userData.rig.head.getWorldPosition(V(0, 0, 0)).add(V(0, -0.7, 0));
@@ -135,6 +140,7 @@ export default async function ({ W, H, params, renderer }) {
   { const nk = P(params, 'navy', LIGHTS_S05.navy[T.beat]); if (nk > 0) navyLift(scene, guest, camera, { k: nk, part: 'body', dist: 2.4, size: 1.8 }); }
   milo.updateMatrixWorld(true); brody.updateMatrixWorld(true);
   L.finish();
+  if (hook) return hook({ scene, camera, apt, guest, gp, brody, milo, fl, bulb, L, s, haze });
   rep.camera0 = CAM.label;
   rep.state = { light: L.name, dimK: s.dimK, propK: s.propK, flashlight: s.flashlight, phones: s.phones, bulb: r2(bulb) };
   if (params.report) {
@@ -176,4 +182,121 @@ function hazeS05(scene, camera, bulb, dir, params) {
   const gl = glowSprite(scene, bulb.clone().addScaledVector(d, 0.04), { size: H5.glint, color: 0xffc070, strength: 1.1 * k }); gl.name = 'S05_GLINT';
   // the TV case's top edge, warm from the flashlight's own spill (a short point light just over the edge, lens side)
   const rim = new THREE.PointLight(0xffb060, P(params, 'tvRim', H5.tvRim), 2.4, 2); rim.position.set(5.55, 4.95, -0.35); rim.name = 'S05_TV_RIM'; scene.add(rim);
+}
+
+// ================================================================================================ step 4: the motion
+// (segments S05a, S05b; render_timeline.py passes params.segment. Without it this module renders the stills above.)
+const F = (f) => f / FPS;
+const BAKE_S05 = { aperture: 0.0002, maxblur: 0.006, exposure: 1.4, bloom: { strength: 0.32, radius: 0.5, threshold: 0.88 }, post: { grain: 0.05, vignette: 0.45 } };
+// S05a: Brody's thumb pump at the front door on 'leave' (local f8). Keys in local frames: lift (rad, the arm's aim tipped
+// up (+) / down (-) about its own line), twist (rad, the body turned toward the door), nod (rad, chin down +), roll (rad).
+export const PUMP_S05 = {
+  lift: [[0, 0], [2, 0], [5.5, 0.18], [8, -0.14], [10.5, 0.03], [13, 0]],
+  twist: [[0, 0], [3, 0], [5.5, -0.03], [8, 0.07], [11, -0.012], [14, 0]],
+  nod: [[0, 0], [3, 0], [6, -0.03], [8.5, 0.08], [12, -0.012], [15, 0]],
+  roll: [[0, 0], [4, 0], [6, -0.012], [8.5, 0.02], [12, -0.004], [15, 0]],   // a small roll into the jab (the body pivots at the floor)
+};
+// S05b: Milo lowers the flashlight onto the TV (B08 0.3-1.6 s, local f9-f48, the state's propK), lets go of it (f48-f62:
+// the hands hover off it, then down), and backs off it to his end spot between the coffee table and the couch (a walk
+// of four steps and a close, f52-f114, along PATH round the table's far corner; the body turns from the TV (0.8) to the
+// end yaw (-0.5) while his eyes stay on it), settling into the S05-end pose by f114 (breathing anchored at f121).
+export const MILO_S05B = {
+  path: [MILO_TV.pos, [4.1, 0, 0.1], [2.6, 0, 1.3], MILO_TV.end],
+  walk: { tStart: F(52), tStop: F(114), acc: 0.42, dec: 0.5 },
+  plants: [['R', 0.12], ['L', 0.37], ['R', 0.62], ['L', 0.86], ['R', 1], ['L', 1]],   // fractions of the path length
+  yaw: [[0, 0.8], [50, 0.8], [64, 0.1], [80, -0.55], [100, -0.62], [112, -0.5]],
+  lean: [[0, 0], [30, 0], [46, 0.05], [58, 0]],
+  hover: { up: 0.3, back: 0.25, f: [48, 53], down: [53, 63] },
+  swing: 0.35,
+};
+const keysF = (k, f) => hermiteF(k.map(([a, v]) => [a, v, 0]), F(f));
+
+export default async function (args) {
+  const seg = segOfG2(args.params, 'S05');
+  if (!seg.anim) return stillS05(args);
+  return seg.id === 'S05a' ? animS05a(args) : animS05b(args, seg);
+}
+
+function animS05a(args) {
+  const { W, H, renderer } = args;
+  return stillS05({ ...args, params: { ...args.params, tag: '' } }, ({ scene, camera, brody }) => {
+    const br = brody.userData.rig, armL0 = br.armL.rotation.clone();
+    const spill = scene.getObjectByName('S05_BRODY_SPILL'), hand = scene.getObjectByName('S05_HAND_WARM');
+    const door = COORDS_P4.frontDoor.centre.clone(), look = v3(BULB_S03).add(V(-1.0, -1.2, 0.6));
+    // the twist's sign: toward the door (his body's yaw to it)
+    const bq = brody.quaternion.clone().invert(), dl = door.clone().sub(brody.position).applyQuaternion(bq), sgn = Math.sign(Math.atan2(dl.x, dl.z)) || 1;
+    const setState = (t) => {
+      const f = t * FPS, K = (k) => keysF(k, f);
+      br.body.rotation.set(0, sgn * K(PUMP_S05.twist), sgn * K(PUMP_S05.roll)); br.body.position.set(0, 0, 0);
+      br.armL.rotation.copy(armL0); br.head.rotation.set(0, 0, 0);
+      brody.updateMatrixWorld(true);
+      const sh = br.armR.getWorldPosition(V(0, 0, 0));
+      const d = door.clone().setY(sh.y).sub(sh).normalize(); d.y = BRODY_S05.lift; d.normalize();
+      d.applyAxisAngle(new THREE.Vector3().crossVectors(d, V(0, 1, 0)).normalize(), K(PUMP_S05.lift));
+      aimLimbP4(br.armR, sh.clone().add(d.multiplyScalar(2)));
+      lookAtP4(brody, look, { maxPitch: 0.3 });
+      br.head.rotation.x += K(PUMP_S05.nod);
+      breathe(brody, t, { rate: 1.6, amt: 1, anchor: 0 });
+      brody.updateMatrixWorld(true);
+      if (spill) spill.target.position.copy(br.head.getWorldPosition(V(0, 0, 0)).add(V(0, -0.7, 0)));
+      if (hand) { const h = br.armR.localToWorld(V(0, -1.75, 0)); hand.position.copy(h).add(camera.position.clone().sub(h).normalize().multiplyScalar(0.7)); }
+    };
+    const subs = (t) => { const f = Math.round(t * FPS); return f >= 5 && f <= 10 ? 4 : f >= 3 && f <= 14 ? 3 : 1; };
+    return animBakeG2(renderer, scene, camera, W, H, { focus: PROP_AIM.clone(), ...BAKE_S05, setState, subs });
+  });
+}
+
+function animS05b(args, seg) {
+  const { W, H, renderer } = args;
+  return stillS05({ ...args, params: { ...args.params, tag: 'b08' } }, ({ scene, camera, apt, guest, gp, milo, fl, bulb: b0, L, haze }) => {
+    const mr = milo.userData.rig, M = MILO_S05B, tvp = tvFlashlightPose(), flTV = apt.userData.flashlightTV;
+    const lens = scene.getObjectByName('S05_LENS_SPILL'), fill = scene.getObjectByName('S05_MILO_FILL');
+    const hazeBase = haze.map((o) => o.position.clone());
+    const I0 = L.key.intensity, d0 = b0.distanceTo(L.aim);
+    // the walk
+    const path = makePath(...M.path), prof = speedProfile({ s0: 0, sEnd: path.len, ...M.walk });
+    const yawK = M.yaw.map(([f, v]) => [F(f), v, 0]);
+    const plants = M.plants.map(([side, k], i) => ({ side, s: k * path.len, ...(k === 1 ? { yaw: MILO_TV.endYaw } : {}), ...(i === M.plants.length - 1 ? { touch: path.len } : {}) }));
+    const walk = walker({ path, prof, plants: [{ side: 'L', s: 0 }, { side: 'R', s: 0 }, ...plants], L: 2, half: 0.5, yawOf: (t) => hermite(yawK, t), tMin: 0, tMax: 5, bob: 0.025 });
+    const downL = new THREE.Euler(-0.12, 0, -0.12), downR = new THREE.Euler(-0.18, 0, 0.12);
+    const qa = new THREE.Quaternion(), qd = new THREE.Quaternion();
+    const ax = tvp.dir.clone(), side = new THREE.Vector3().crossVectors(ax, V(0, 1, 0)).normalize();
+    const setState = (t) => {
+      const f = t * FPS, bt = beatT(seg, t).t;
+      const st = setupStateP4('S05', { beat: 'B08', t: Math.max(0, bt) });
+      const onTV = st.flashlight === 'tv', bulb = onTV ? tvp.bulb.clone() : beamFromProp(st.propK);
+      // the flashlight: in his hands until it stands on the TV
+      fl.visible = !onTV; fl.position.copy(tvp.position).add(bulb.clone().sub(tvp.bulb)); fl.updateMatrixWorld(true);
+      flTV.visible = onTV; if (onTV) flTV.userData.setOn(1);
+      // its beam, lens spill and haze go with it
+      L.key.position.copy(bulb); L.key.intensity = I0 * Math.pow(bulb.distanceTo(L.aim) / d0, 1.5);
+      if (lens) lens.position.copy(bulb).addScaledVector(tvp.dir, -0.5).add(V(0, 0.15, 0));
+      haze.forEach((o, i) => o.position.copy(hazeBase[i]).add(bulb.clone().sub(b0)));
+      // Milo: the walk (standing until f52), the lean as he sets it down, the hands, the eyes on it
+      const w = walk(t); applyWalk(milo, w);
+      mr.body.position.set(0, 0, 0); mr.body.rotation.set(keysF(M.lean, f), 0, 0); mr.head.rotation.set(0, 0, 0);
+      milo.updateMatrixWorld(true);
+      const mid = bulb.clone().addScaledVector(ax, -0.75);
+      const hv = sine(remap(f, M.hover.f[0], M.hover.f[1]));
+      const away = milo.position.clone().sub(mid).setY(0).normalize();
+      const grip = (sg) => mid.clone().addScaledVector(side, sg * 0.32).add(V(0, M.hover.up * hv, 0)).addScaledVector(away, M.hover.back * hv);
+      const wd = sine(remap(f, M.hover.down[0], M.hover.down[1]));
+      const legSw = (w.legL.x - w.legR.x) / 2, swK = M.swing * smooth(remap(f, 56, 66));
+      for (const [arm, sg, dn, sw] of [[mr.armL, 1, downL, -legSw], [mr.armR, -1, downR, legSw]]) {
+        aimLimbP4(arm, grip(sg)); qa.copy(arm.quaternion);
+        qd.setFromEuler(new THREE.Euler(dn.x + sw * swK, dn.y, dn.z));
+        arm.quaternion.slerpQuaternions(qa, qd, wd);
+      }
+      milo.updateMatrixWorld(true);
+      lookAtP4(milo, gp.head, { maxPitch: f < 48 ? 0.5 : 0.4 });
+      breathe(milo, t, { rate: 1.4, amt: 1.2, anchor: F(121) });
+      milo.updateMatrixWorld(true);
+      if (fill) { const c = mr.head.getWorldPosition(V(0, 0, 0)).add(V(0, -1.2, 0)); fill.position.copy(c).add(camera.position.clone().sub(c).setY(0).normalize().multiplyScalar(2.4)).add(V(0, 0.8, 0)); fill.lookAt(c); }
+    };
+    setState.walk = walk;
+    const subs = (t) => { const f = Math.round(t * FPS); return f < 9 ? 1 : f < 48 ? 2 : f <= 116 ? 4 : 2; };
+    const job = animBakeG2(renderer, scene, camera, W, H, { focus: PROP_AIM.clone(), ...BAKE_S05, setState, subs });
+    job.walk = walk;
+    return job;
+  });
 }
