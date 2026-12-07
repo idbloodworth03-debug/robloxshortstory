@@ -1,0 +1,62 @@
+// S02 (Part 4 "Never Dark", B02 0:01.73 and B03 from 'His'): the close. Part 3's S19 close lens (the same camera
+// position as S01, a 19-degree lens turned onto the gap): its three long gray fingers lit by the beam, in front of the
+// pale wall beside Brody's door, and under them the top edge of Brody's head shadow on that wall. A local three.js
+// storyboard mockup (not AI output, not a final frame). Nothing of it moves: it is lit.
+//   B02 'If his shadow hits its hand, it moves.': Brody's turn goes on (turnK 0.35 -> 0.7, the waist twist), his head
+//       shadow's top edge creeps up toward its lowest fingertip, never onto it (shadowEdgeP4: the gap at the wide).
+//   B03 from 'His' 'His shadow drops below its hand.': Milo has lifted the flashlight over his head; in this close the
+//       bulb rises to SHADOW_P4.closeCheat (Milo is off screen; the cheat gives the full hand's width), so the shadow's
+//       top edge slides down the wall below the fingers, which stay lit (turnK 0.7 -> 0.8).
+// FRAMES (params.tag):
+//   ''     S02.png      B02 t 0: the edge a little under the fingers (turnK 0.35).
+//   'end'  S02-end.png  B02 end: the nearest it comes (turnK 0.7), still short of the fingertips.
+//   'b03'  S02-b03.png  B03 end ('hand'): the bulb at closeCheat, the edge a hand's width below the fingers (turnK 0.8).
+// CAMERA: S19_CAMERA's position; the close look and fov (CAMERA below; S19's CLOSE fov 19, look solved once from the
+// freeze staging: between the lowest fingertip and Brody's beanie top, plus a shift down so the B03 drop stays in frame).
+// LIGHT: 'beam-held' (B02) / 'beam-raised' to SHADOW_P4.closeCheat (B03), lib/ep04-set.js: the warm old bulb from Milo
+// off frame left, the Brody-only cold fill (his shadow reads inside its arm's shadow), the touch on its third fingertip.
+import * as THREE from 'three';
+import { brodyHeadPoints, guestFingertip } from '../../lib/ep03-set.js';
+import { shotBake } from '../../lib/ep02v2-s0813.js';
+import {
+  setupStateP4, makeApartmentP4, makeFrozenGuest, makeBrodyAtFreeze, lightStateP4, shadowEdgeP4, wallShadowTop, SHADOW_P4,
+  S19_CAMERA, mkCam, BEATS_P4, WORDS_P4,
+} from '../../lib/ep04-set.js';
+import { P, v3, r2, r3, pxP4, layoutP4, silGapP4, navyLift } from '../../lib/ep04-shots-apt.js';
+
+export const CAMERA = { pos: S19_CAMERA.pos.slice(), target: [5.64, 5.29, 8.62], fov: 28, label: 'S02 (the close, S19 position)' };
+const dur = (i) => BEATS_P4[i].t1 - BEATS_P4[i].t0;
+export const TAGS = { '': { beat: 'B02', t: 0 }, end: { beat: 'B02', t: dur(1) - 0.001 }, b03: { beat: 'B03', t: dur(2) - 0.05 } };
+
+export default async function ({ W, H, params, renderer }) {
+  const tag = params.tag || ''; const T = TAGS[tag]; if (!T) throw new Error('S02: unknown tag ' + tag);
+  const rep = { tag, beat: T.beat, t: +T.t.toFixed(3) };
+  const scene = new THREE.Scene();
+  const s = setupStateP4('S02', { beat: T.beat, t: P(params, 't', T.t) });
+  const apt = makeApartmentP4(s); scene.add(apt);
+  const guest = makeFrozenGuest(scene);
+  const brody = makeBrodyAtFreeze(scene, { turnK: P(params, 'turnK', s.turnK) });
+  const camera = mkCam(W, H, v3(P(params, 'cam', CAMERA.pos)), v3(P(params, 'look', CAMERA.target)), P(params, 'fov', CAMERA.fov));
+  const raised = T.beat === 'B03';
+  const L = raised ? lightStateP4(renderer, scene, apt, 'beam-raised', { camera, guest, brody, raise: P(params, 'raise', s.raiseK), to: SHADOW_P4.closeCheat })
+    : lightStateP4(renderer, scene, apt, 'beam-held', { camera, guest, brody });
+  const nk = P(params, 'navy', 1); if (nk > 0) navyLift(scene, guest, camera, { k: nk });
+  L.finish();
+  const tips = [0, 1, 2].map((f) => guestFingertip(guest, 'L', f)), tipLow = tips.slice().sort((a, b) => a.y - b.y)[0];
+  const bh = brodyHeadPoints(brody);
+  rep.state = { light: L.name, turnK: +s.turnK.toFixed(3), raiseK: +s.raiseK.toFixed(3), from: r2(L.from), hisAt: WORDS_P4.B03.His };
+  if (params.report) {
+    rep.lookSolve = r3(tipLow.clone().lerp(bh.top, 0.5).add(V3(0, -0.1, 0.05)));
+    rep.shadowWide = shadowEdgeP4(L.from, brody, guest, apt, mkCam(W, H, v3(S19_CAMERA.pos), v3(S19_CAMERA.target), S19_CAMERA.fov), W, H);
+    rep.shadowClose = shadowEdgeP4(L.from, brody, guest, apt, camera, W, H, { maxPx: 900 });
+    rep.wall = wallShadowTop(L.from, brody, guest);
+    rep.silgap = silGapP4(camera, guest, [brody]);
+    rep.px = pxP4(camera, { tip0: tips[0], tip1: tips[1], tip2: tips[2], brodyTop: bh.top, brodyFace: bh.face });
+    rep.layout = layoutP4(rep.px, ['tip0', 'tip1', 'tip2']);
+    rep.camera = { pos: r2(camera.position), target: P(params, 'look', CAMERA.target), fov: camera.fov };
+    console.error('REPORT ' + JSON.stringify(rep));
+  }
+  return shotBake(renderer, scene, camera, W, H, { focus: tipLow.clone().lerp(bh.top, 0.35), aperture: P(params, 'ap', 0.0003), maxblur: 0.008, exposure: P(params, 'exposure', 1.3),
+    bloom: { strength: 0.3, radius: 0.5, threshold: 0.9 }, post: { grain: 0.05, vignette: 0.5 } });
+}
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
