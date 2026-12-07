@@ -64,6 +64,7 @@ beats:
     lines:
       - { id: L01, who: milo, text: "Brody is turning around." }
       - { id: L02, who: brody, text: "Bro.", pause_before: 0.4, fx: wall }   # fx: a named voice effect
+      - { id: L03, who: guest, voice: brody, text: "Bro? I'm in here.", fx: wall }   # a copy: who = the speaker (caption style), voice = whose voice it borrows
       # more line keys (engine/audio/lines.py): fit: 2.1 (speed up to cfg.voices.speed.cap to fit, where the format
       # allows), tts: "what Kokoro says", phonemes: "...", lead: (cut a lead-in word), pan, level (dB), whisper, pitch
 shots:
@@ -95,7 +96,7 @@ silence:  [ { from: B16, to: B17 } ]          # fx + music forced to digital zer
 overlays: [ { type: label, text: "SERIES - PART 1", from: S02, to: end } ]
 captions:
   marks: { L01: { chunks: ['BRODY IS', 'TURNING', 'AROUND'], colours: { AROUND: danger } } }
-cta: { line: L20, card: { goal: '1K', text: 'LIKES = PART 2' } }
+cta: { line: L20, card: { goal: '1K', text: 'LIKES = PART 2' } }   # or card: { lines: ['LIKE +', 'SUBSCRIBE'] } (no like goal)
 thumb: { shot: S15, at: 0.5, hook: ["DON'T STEP", 'OUTSIDE'], badge: 'PART 4', ring: brody }
 ```
 

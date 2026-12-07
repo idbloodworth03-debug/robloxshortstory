@@ -33,10 +33,12 @@ def words_of(text):
 
 
 def voice_of(R, line):
-    who = line.get('who')
+    """The voice a line is spoken in: the speaker's own, or with `voice: <cast key>` a borrowed one (a copy: that
+    character's exact voice, speed and chain; the line's own fx, e.g. wall, is added after it)."""
+    who = line.get('voice') or line.get('who')
     c = R['cast'].get(who)
     if c is None:
-        raise ValueError(f'{line["id"]}: who "{who}" is not in the cast ({", ".join(R["cast"])})')
+        raise ValueError(f'{line["id"]}: {"voice" if line.get("voice") else "who"} "{who}" is not in the cast ({", ".join(R["cast"])})')
     v = dict(c['spec'].get('voice') or {})
     if not v.get('kokoro'):
         raise ValueError(f'{line["id"]}: character {c["character"]} has no voice.kokoro')
@@ -45,7 +47,7 @@ def voice_of(R, line):
 
 
 def line_pan(R, line):
-    v = (R['cast'].get(line.get('who')) or {}).get('spec', {}).get('voice') or {}
+    v = (R['cast'].get(line.get('voice') or line.get('who')) or {}).get('spec', {}).get('voice') or {}
     return float(line.get('pan', v.get('pan', 0.0)) or 0.0)
 
 

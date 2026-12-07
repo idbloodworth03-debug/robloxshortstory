@@ -487,8 +487,9 @@ def has_cta(q, p):
             bad.append(f"{line['id']} is not the last line")
         if b and line['beat'] != b['id']:
             bad.append(f"{line['id']} is not in the {lab} beat {b['id']}")
-    if not (cta.get('card') or {}).get('goal'):
-        bad.append('no cta.card.goal (the like goal)')
+    card = cta.get('card') or {}
+    if not (card.get('goal') or card.get('lines')):   # a like goal, or a card with its own lines (e.g. like + subscribe)
+        bad.append('no cta.card.goal (the like goal) or cta.card.lines')
     return not bad, '; '.join(bad) or f"{line['id']}: {line['text']!r} in {b['id']}", {}
 
 

@@ -1,0 +1,147 @@
+# Part 5 "One Second of Dark": the finale. Straight on from Part 4's freeze (the laundromat, 6:23 PM, Brody gone,
+# one green slide at the edge of the light). Milo gets Brody back from behind the home's doors (the sauce test), then
+# springs Part 4's trap: one second of dark in a room that is never dark. Approved script, word for word.
+id: ep05
+title: 'One Second of Dark'
+part: 5
+overrides:                                   # approved finale exceptions (creator, script approval)
+  endCard: { ctaWords: [6, 13] }             # the CTA is "Like and subscribe to never miss another short." (no like goal, no next part)
+  length: { seconds: [0, 84] }               # measured 82.7 s with the approved words (Part 4 ran 81.7 s); flagged at the preview stop
+
+marks:
+  reveal: 'L15.end'                          # "...one second of it." every sound cuts dead here
+  peak: 'B16'                                # the lights slam back on: the loudest sound in the video
+
+beats:
+  # ---- the laundromat, 6:23 PM, straight on from Part 4
+  - { id: B01, label: hook, lead: 0.03, tail: 0.1, lines: [ { id: L01, who: milo, text: "Brody isn't gone." } ] }
+  - { id: B02, label: hook2, lines: [ { id: L02, who: milo, text: "He's behind one of our doors." } ] }
+  - id: B03
+    label: setup
+    lines:
+      - { id: L03, who: milo, text: "Whoever it takes, it keeps at home. And at three, it comes back." }
+  - id: B04
+    label: setup
+    lines:
+      - { id: L04, who: milo, text: "So I walk home without a word. A silent person is hidden from it." }
+  # ---- home, 3:00 AM
+  - { id: B05, label: test, dur: 2.2 }       # sound only: KNOCK... KNOCK... ......KNOCK at the front door
+  - id: B06
+    label: escalation
+    lines:
+      - { id: L06, who: milo, text: "When the knocking stops, it's already inside." }
+      - { id: L06b, who: guest, voice: brody, text: "Bro? I'm in here.", fx: wall, pan: -0.5, pause_before: 0.4 }
+      - { id: L06c, who: guest, voice: brody, text: "Bro? I'm in here.", fx: wall, pan: 0.5, pause_before: 0.1 }
+  - id: B07
+    label: escalation
+    lines:
+      - { id: L07, who: milo, text: "Every door sounds like Brody. Copies only know what they heard at a door." }
+      - { id: L07b, who: milo, text: "Brody. What sauce?", pause_before: 0.5 }
+  - id: B08
+    label: escalation
+    lines:
+      - { id: L08, who: guest, voice: brody, text: "Ketchup.", fx: wall, pan: -0.5, pause_before: 0.4 }
+      - { id: L08b, who: guest, voice: brody, text: "Ketchup.", fx: wall, pan: 0.5, pause_before: 0.1 }
+      - { id: L08c, who: brody, text: "Bro. Honey mustard. Obviously.", fx: wall, pan: 0.2, pause_before: 0.5 }
+  - id: B09
+    label: escalation
+    lines:
+      - { id: L09, who: milo, text: "Talking told it where I am. My light catches it first." }
+  - id: B10
+    label: escalation
+    lines:
+      - { id: L10, who: milo, text: "Light holds it. I open the bathroom." }
+      - { id: L10b, who: brody, text: "Bro. They're cold.", pause_before: 0.5 }
+  - id: B11
+    label: escalation
+    lines:
+      - { id: L11, who: milo, text: "In the dark, it comes for his face. So the light stays. We run." }
+  # ---- the laundromat again
+  - id: B12
+    label: turn
+    lines:
+      - { id: L12, who: brody, text: "My slide! Bro, you kept my slide." }
+  - id: B13
+    label: turn
+    lines:
+      - { id: L13, who: milo, text: "Across the street, my phone dies. It's free.", pause_before: 1.2 }   # the pattern breaks: our window goes dark
+  - id: B14
+    label: cliffhanger
+    lines:
+      - { id: L15, who: milo, text: "It can't come where there's no dark. So I make one second of it." }
+  - { id: B15, label: cliffhanger, dur: 1.3 }   # the breaker CLUNK, then black and total silence
+  - id: B16
+    label: cliffhanger
+    lead: 0.5
+    lines:
+      - { id: L16, who: milo, text: "It came for his face. Now it's in a room that's never dark." }
+  - id: B17
+    label: cliffhanger
+    lines:
+      - { id: L17, who: milo, text: "It never moves again." }
+  - id: B18
+    label: cliffhanger
+    lines:
+      - { id: L18, who: milo, text: "Count everyone, says rule five. One extra? Don't say it." }
+      - { id: L18b, who: brody, text: "Bro. There's three of us.", pause_before: 0.4 }
+      - { id: L18c, who: milo, text: "Rule five. Broken. Nothing happens.", pause_before: 0.3 }
+  - id: B19
+    label: cta
+    min: 4.6
+    lines:
+      - { id: L19, who: milo, text: "Like and subscribe to never miss another short." }
+
+shots: []                                    # written after the set kits land (step 2)
+
+sfx:
+  - { id: door.knock, at: B05, gain: 0 }               # 3:00 AM, the front door: the TEST
+  - { id: bwomp, at: 'L08c.end+0.05' }                 # comic sound just after "Obviously."
+  - { id: sting.horror, at: B09, gain: -10 }           # the light finds it, frozen mid-reach
+  - { id: door.creak, at: 'L10@bathroom', gain: -6 }
+  - { id: hit.thud, at: 'L10.end+0.15', gain: -6 }     # Brody tumbles out
+  - { id: womp, at: 'L10b.end+0.05' }
+  - { id: pop, at: 'L12@slide', gain: -4 }
+  - { id: door.latch, at: B15, gain: 0 }               # the breaker CLUNK; then total silence to the peak
+  - { id: hit.slam, at: peak, gain: 0 }                # the lights slam back: the loudest sound
+  - { id: hit.thud, at: 'L18c@Broken', gain: -3, pan: 0.2 }   # the stamp
+  - { id: sting.comedy, at: B19, gain: -8 }            # the freeze stinger, under the peak
+
+music:
+  - { mood: dread, from: B02, to: B05, level: -30, cut: hard }
+  - { mood: dread, from: B06, to: 'L10b', level: -31, cut: hard }
+  - { mood: goofy, from: 'L10b', to: B11, level: -27, cut: hard }   # Brody is back: about 5 s, a dead stop
+  - { mood: suspense, from: B13, to: reveal, level: -40, cut: hard }
+  - { mood: chill, from: B17, to: end, level: -32, cut: hard }
+
+ambience:
+  - { id: hvac, from: start, to: B05, level: -50 }                 # the laundromat's lights hum
+  - { id: room.tone, from: B05, to: B12, level: -54.5 }            # home, power out
+  - { id: hvac, from: B12, to: reveal, level: -48.5 }              # back under the lights; cut dead on the reveal
+  - { id: hvac, from: peak, to: end, level: -50 }
+
+silence:
+  - { from: 'B15+0.2', to: peak }            # fx and music at digital zero after the CLUNK (1.1 s)
+
+overlays:
+  - { type: label, text: "DON'T OPEN THE DOOR - PART 5", from: B02, to: B19 }
+  - { type: tally, text: "RULES BROKEN: [COUNT]", start: 4, from: B02, to: B19, steps: [ { at: 'L18c@Broken', value: '+1' } ] }
+  - { type: readout, text: "6:23 PM", from: B02, to: B05 }
+  - { type: readout, text: "3:00 AM", from: B05, to: B12 }
+  - { type: readout, text: "3:19 AM", from: B12, to: B19 }
+  - { type: sfx_caption, text: "KNOCK.", at: B05 }
+  - { type: corner_pop, text: "MILO NO.", at: 'L07b.end' }
+  - { type: name_tag, who: brody, text: "BRODY – RESCUED. SKILLS: STILL 0", from: 'L10b', to: B11 }
+  - { type: sfx_caption, text: "CLUNK.", at: B15 }
+  - { type: list, style: handwritten, items: ["5. COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT."], circle: 1, from: L18, until: 'L18+4.2' }
+  - { type: stamp, text: "RULE 5: BROKEN", at: 'L18c@Broken' }
+  - { type: end_card, lines: ['LIKE +', 'SUBSCRIBE'], from: B19, to: end }
+
+captions:
+  marks:
+    L07b: { colours: { SAUCE: key } }
+    L08c: { colours: { MUSTARD: key } }
+    L15:  { colours: { SECOND: danger } }
+    L17:  { colours: { AGAIN: key } }
+
+cta: { line: L19, card: { lines: ['LIKE +', 'SUBSCRIBE'] } }
+thumb: { shot: S16, at: 0.3, hook: ['ONE SECOND', 'OF DARK'], badge: 'FINALE', ring: guest }
