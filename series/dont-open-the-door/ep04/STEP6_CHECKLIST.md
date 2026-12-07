@@ -325,6 +325,7 @@ How each column was checked:
       - the monster's colour shift from Part 3's last frame: preview.py, not re-run, reads its head and lens at mean RGB (73, 48, 38) in Part 3 against (52, 47, 49) here, with NCC 0.9971 against Part 3's clean frame
       - the 80.733 s runtime
       - the B08 and B14 wordings, as voiced
+      - the S08a hand poke-through, f1020-1028 (34.0-34.3 s): Brody's hand clips through Milo's sleeve, ending as an 18x19 px dot at 1080 (found by the independent final check, `final/qa-review/finalcheck-s08a-pokethrough.jpg`). Kept as is; no re-render.
     - **Accepted by the step-5 fix pass:**
       - the rule 6 strip over the back of Brody's beanie in S08c f2008-2031 (his face turned away, cos at most 0.12)
       - the S01a corner clock near its head (106 px from its hand parts, 42 px from the face, head and lens boxes)
@@ -360,6 +361,7 @@ How each column was checked:
 | Depth overlaps (20 px rule) | S01a -48, S02a -138, S02b -145.8 px on screen; 3D >= 0.062, no penetration | Part 3's tucked arm in front of its body | not yet: the same kind as Part 3's item 2; for the creator to confirm |
 | The monster's colour shift from Part 3's last frame | head and lens (73, 48, 38) -> (52, 47, 49) mean RGB (preview.py, not re-run) | Part 4's look | the creator (accepted) |
 | Milo's one-hand raise (S03), the block hand (S12), the small green slide (S15) | as rendered | the approved look | the creator (accepted) |
+| S08a hand through Milo's sleeve | f1020-1028: a wedge, then an 18x19 px dot at 1080 for 6 frames | a 3D intersection in the rendered clip | the creator ("Keep as is") |
 | S09a hand over the tile | 0.9-1.0 units (the scene file's figure) | the toy rig's rigid legs | not yet: listed at step 4; for the creator to confirm |
 | Feet past the wall face | toes +0.242 past it, 0.048 behind the casing front | the unchanged Part 3 pose | the creator's rule (never edit the pose); for the creator to confirm |
 | B16 silence on the MP4 (house check) | 0.9805 s under -90 dBFS (mix: 1.000 s exact zero) | the AAC's tail and pre-echo; no encoder setting reaches 1.0 s | my call, measured; for the creator to confirm |
