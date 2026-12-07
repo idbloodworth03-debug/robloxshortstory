@@ -26,7 +26,7 @@
   - re-export, and ask before changing anything already posted.
 
   Part 4's phone shows no app name: the notification is only "Your nuggets were delivered." with the 5:21 AM stamp.
-- [ ] **The file is the QA'd master.** It's `final/dont-open-the-door-ep04.mp4` from this repo, after the step 6 QA passes. This kit was written while that export and its review were still running, so check that the QA is signed off first.
+- [ ] **The file is the QA'd master.** It's `final/dont-open-the-door-ep04.mp4` from this repo: 2422 frames, 80.733 s, 86,574,839 bytes, md5 `376eeb776eeba73b98ed000f55cf5c76`. The step 6 QA on that file is done (`STEP6_CHECKLIST.md`, commit 43222fa), and an independent final check after it re-measured the same file. Before posting, read that checklist's "Items I could not fix, or left as judgement calls" and decide the ones it leaves to you. If any of them makes you re-export, run the step 6 QA again on the new file and check its md5 before uploading.
 - [ ] **The cover matches the video.** The cover was rendered from `scenes/ep04/S15.js` (git blob 6be778d7), `lib/ep04-set.js` (38e42fb4), `lib/ep04-shots-laund.js` (00619859) and `lib/ep04-anim-g5.js` (8778d1ec). Those were still the current files when this kit was written. If a fix changes the freeze frame, re-render the cover first (the command is at the top of `thumbnail/make_thumbnail.py`) and run the script again.
 
 ---
