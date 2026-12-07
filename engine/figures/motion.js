@@ -369,6 +369,28 @@ export const REGISTRY = {
     for (const k of ['lean', 'twist', 'roll']) if (typeof a[k] === 'number') p[k] = a[k] * D2R;
     blend(s, p, w);
   },
+  /**
+   * Reach one arm toward a target and keep it there (persistent unless `dur`): the arm aims at the target in the
+   * figure's own body frame (rest spins and a stoop included, so it works on special rigs such as the Late Guest). A
+   * rig with an elbow bends it so the fingertips stop `short` units before the target (default 0.4; a rig without one
+   * just aims, so place it out of reach); a rig with fingers curls them (curl 0..1, default 0.7). target: a cast key (its
+   * head), an anchor, 'prop:<id>', [x, z] or [x, y, z]; y: aim height override; spin: degrees about the arm (0 = palm
+   * down); lean: degrees toward it; rise: seconds to get there (default 1.2; 0 = already there, e.g. frozen mid-reach).
+   */
+  reach(s, t, a, E) {
+    const o = opts(a, E, { rise: 1.2, hold: a.dur ?? Infinity });
+    o.ease = a.ease ?? 'sine';
+    const w = envelope(t, { start: a.at, ...o });
+    if (!w) return;
+    const sd = (a.hand ?? 'R') === 'R' ? 'R' : 'L';
+    if (a.lean) s.lean += a.lean * D2R * w;
+    let p = E.point(a.target, t, 'head');
+    if (p && typeof a.y === 'number') p = { ...p, y: a.y };
+    const sol = p && E.rig ? reachSolve(s, E, sd === 'R', p, a) : null;
+    blend(s, { [`arm${sd}`]: sol ? sol.arm : [-1.5, 0, 0] }, w);
+    if (sol) s[`elbow${sd}`] = lerp(s[`elbow${sd}`], sol.elbow, w);
+    s[`curl${sd}`] = lerp(s[`curl${sd}`] ?? E.rig?.curl ?? 0, (a.curl ?? 0.7) * 0.6, w);
+  },
   /** Hold a prop in a hand from `at` (props: { id, hold: {who, hand} } does it for the whole shot). */
   hold(s, t, a, E) {
     if (t < a.at - 0.3 || (a.dur !== undefined && t > a.at + a.dur + 0.3)) return;
@@ -389,6 +411,36 @@ function applyEmotion(s, name, w, t) {
   if (e.breath) s.breath = w > 0.5 ? e.breath : s.breath;
   if (e.tremble) s.tremble += e.tremble * Math.max(0, w);
   if (e.bounce) s.y += e.bounce.amp * Math.abs(Math.sin(Math.PI * e.bounce.hz * t)) * Math.max(0, w);
+}
+
+// reach: the arm rotation (minus the rig's rest, as apply adds it back) that aims it at p from its real shoulder, in the
+// body's frame (yaw, pitch, build scale, stoop and lean undone), plus a two-bone elbow bend that stops `short` of p
+const _X = new THREE.Vector3(1, 0, 0), _Y = new THREE.Vector3(0, 1, 0);
+function reachSolve(s, E, right, p, a) {
+  const rig = E.rig, sd = right ? 'R' : 'L', arm = rig[`arm${sd}`], rest = rig.rest, sc = new THREE.Vector3(...(E.dims.scale ?? [1, 1, 1]));
+  const qFig = new THREE.Quaternion().setFromEuler(new THREE.Euler(s.pitch, s.yaw, s.rollRoot, 'YXZ'));
+  const qBody = new THREE.Quaternion().setFromEuler(new THREE.Euler(rest.body[0] + s.lean, rest.body[1] + s.twist, rest.body[2] + s.roll));
+  const pivotY = (rig.hips?.position.y ?? 0) + (rig.restPos?.bodyY ?? 0) + s.bob;
+  const sh = new THREE.Vector3(arm.position.x, (rig.restPos?.[`arm${sd}`] ?? arm.position.y) + (s[`sh${sd}`] ?? 0), arm.position.z).applyQuaternion(qBody).add(new THREE.Vector3(0, pivotY, 0));
+  const shW = sh.multiply(sc).applyQuaternion(qFig).add(new THREE.Vector3(s.x + s.dx * Math.cos(s.yaw), s.y, s.z - s.dx * Math.sin(s.yaw)));
+  const d = new THREE.Vector3(p.x, p.y, p.z).sub(shW).applyQuaternion(qFig.invert()).divide(sc).applyQuaternion(qBody.invert());
+  const dist = d.length();
+  if (dist < 1e-4) return null;
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.normalize());
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(_Y, (a.spin ?? 0) * D2R));
+  let elbow = 0;
+  const el = arm.userData?.elbow;
+  if (el) {
+    const A = -el.position.y, B = Math.max(0.2, (E.dims.reach ?? arm.userData.length ?? 2 * A) - A);
+    const want = Math.max(Math.abs(A - B) + 0.05, dist - (a.short ?? 0.4));
+    if (want < A + B - 1e-3) {
+      const gamma = Math.acos(Math.max(-1, Math.min(1, (A * A + B * B - want * want) / (2 * A * B)))); // the elbow's inner angle
+      const alpha = Math.acos(Math.max(-1, Math.min(1, (A * A + want * want - B * B) / (2 * A * want)))); // the upper arm off the line
+      q.multiply(new THREE.Quaternion().setFromAxisAngle(_X, alpha)); elbow = -(Math.PI - gamma);
+    }
+  }
+  const e = new THREE.Euler().setFromQuaternion(q, 'XYZ'), r = rest[`arm${sd}`];
+  return { arm: [e.x - r[0], e.y - r[1], e.z - r[2]], elbow };
 }
 
 // arm rotation (Euler XYZ, rig axes) that points the arm from its shoulder at the world point p
@@ -414,7 +466,7 @@ function baseState(entry, E) {
   const s = { x: p.x, y: floor, z: p.z, floor, yaw: 0, pitch: 0, rollRoot: 0, lean: 0, twist: 0, roll: 0, bob: 0, dx: 0,
     head: [0, 0, 0], armR: [0, 0, 0], armL: [0, 0, 0], legR: [0, 0, 0], legL: [0, 0, 0], shR: 0, shL: 0,
     decal: entry.decal ?? 'default', blink: false, tremble: 0, life: entry.still ? 0 : 1, breath: 'calm', breathPeriod: 0, breathAmp: 1,
-    holds: {}, sitting: 0 };
+    holds: {}, sitting: 0, elbowR: 0, elbowL: 0, curlR: null, curlL: null };
   const f = E.facing(entry.facing ?? 0, 0, s);
   if (f !== undefined) s.yaw = f;
   return s;
@@ -431,7 +483,7 @@ export function makeActor(key, fig, entry, actions, env) {
   const mine = actions.filter((a) => a.who === key && REGISTRY[a.do]).map((a) => ({ ...a, at: a.at ?? 0 }))
     .sort((p, q) => (p.at - (p.do === 'walk' || p.do === 'run' ? 0 : 0)) - q.at);
   const unknown = actions.filter((a) => a.who === key && !REGISTRY[a.do]).map((a) => a.do);
-  const E = { ...env, dims, key };
+  const E = { ...env, dims, key, rig };
   const A = env.cfg.acting ?? {};
   const seed = [...key].reduce((h, c) => h + c.charCodeAt(0), 0) * 0.37;
 
@@ -469,6 +521,10 @@ export function makeActor(key, fig, entry, actions, env) {
     rig.head.rotation.set(R.head[0] + s.head[0], R.head[1] + s.head[1], R.head[2] + s.head[2]);
     for (const k of ['armR', 'armL', 'legR', 'legL']) rig[k].rotation.set(R[k][0] + s[k][0], R[k][1] + s[k][1], R[k][2] + s[k][2]);
     rig.armR.position.y = rig.restPos.armR + s.shR; rig.armL.position.y = rig.restPos.armL + s.shL;
+    for (const sd of ['R', 'L']) { // rigs with elbows and fingers (specials): reach bends and curls them
+      const el = rig[`arm${sd}`].userData?.elbow; if (el) el.rotation.x = s[`elbow${sd}`];
+      const fs = rig[`fingers${sd}`]; if (fs) { const c = s[`curl${sd}`] ?? rig.curl ?? 0; for (const f of fs) for (const j of f) j.rotation.x = c; }
+    }
     if (rig.face) rig.face.set(s.blink && rig.face.materials.blink ? 'blink' : s.decal);
     else if (rig.blink) rig.blink(s.blink ? 1 : 0);
     fig.updateMatrixWorld(true);

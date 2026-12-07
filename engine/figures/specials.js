@@ -178,7 +178,9 @@ export function makeLateGuest({ stoop = 0.2, neck = 0.32, headFwd = 0.22, curl =
     parts: { head: hd, face: ph, body: root, hands },
     rest: { armR: [-stoop, -Math.PI / 2, 0.05], armL: [-stoop, Math.PI / 2, -0.05], legR: [0, 0, 0], legL: [0, 0, 0], head: [neck, 0, 0], body: [stoop, 0, 0] },
     restPos: { armR: arms[0].position.y, armL: arms[1].position.y, bodyY: G.hipY },
-    dims: { legLen: G.hipY, hipY: G.hipY, armLen: G.wristY + G.hand.h, headY: G.hipY + T.h + HD.gap + HD.h / 2, height: 10.27, legD: 0.82, scale: [1, 1, 1] },
+    dims: { legLen: G.hipY, hipY: G.hipY, armLen: G.wristY + G.hand.h, headY: G.hipY + T.h + HD.gap + HD.h / 2, height: 10.27, legD: 0.82, scale: [1, 1, 1],
+      reach: G.wristY + G.hand.h + G.fingerSegs.reduce((x, y) => x + y, 0) * 0.85 }, // shoulder to curled fingertips (motion `reach`)
+    curl, // the fingers' rest curl per joint (motion `reach` curls them further)
     blink: (k) => ph.userData.setOpen(1 - k) };
   root.userData.rig = rig;
   return root;

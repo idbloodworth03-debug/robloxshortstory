@@ -42,7 +42,7 @@ torso:
          # shape: shape (circle|star|heart|bolt|triangle|blob), color, color2, size, y  (a blank graphic, never text)
 arms: { sleeves: long|short|none, color: '#...', cuffs: '#...' }  # sleeve colour defaults to the torso colour
 legs: { type: pants|shorts|skirt, color: '#30343c', length: 1.15, denim: false, tights: '#...', skirtColor: '#...' }
-feet: { type: shoes|sneakers|boots|sandals|socks|barefoot, color: '#f2f2f2', colors: [right, left], sole: '#...' }
+feet: { type: shoes|sneakers|boots|sandals|socks|barefoot, color: '#f2f2f2', colors: [right, left], types: [right, left], sole: '#...' }   # a null colour = that foot bare
 accessories:                  # side: R (default, the character's right) or L
   - { type: glasses, color: '#111111', shape: round|square }
   - { type: backpack, color: '#2f7be0', color2: '#...', straps: '#...' }

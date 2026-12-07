@@ -20,6 +20,17 @@ const D2R = Math.PI / 180;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const mid = (v, d) => (Array.isArray(v) ? (v[0] + v[1]) / 2 : v ?? d);
 const FAST = { run: 3, jump: 1.3, fall: 1.4, startle: 0.7, dance: Infinity, wave: 0.9, facepalm: 0.9, point: 0.8, shrug: 0.8 };
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+/** A shot cast entry's `overrides`, deep-merged into the character's visual spec for this shot only (as deepMerge in
+ *  engine/lib/util.ts: objects merge key by key, arrays and values replace, null clears a key). */
+function mergeSpec(a, b) {
+  if (!isObj(b)) return a;
+  const o = { ...(isObj(a) ? a : {}) };
+  for (const [k, v] of Object.entries(b)) o[k] = isObj(v) && isObj(o[k]) ? mergeSpec(o[k], v) : v;
+  return o;
+}
+// props: [{ attach: '<cast>.handR|handL|head|body' }] rides that part without posing the arm (hold: raises it)
+const ATTACH = /^([\w-]+)\.(handR|handL|hand|head|body)$/;
 
 let S = null; // the built shot
 
@@ -47,7 +58,10 @@ function build(job) {
   const figs = {}, actors = {};
   const actions = [...(job.actions ?? [])];
   const props = {};
-  for (const k of castKeys) { figs[k] = buildFigure(job.cast[k].spec, cfg); figs[k].name = `CAST_${k}`; scene.add(figs[k]); }
+  for (const k of castKeys) {
+    const c = job.cast[k], spec = c.entry?.overrides ? mergeSpec(c.spec, c.entry.overrides) : c.spec;
+    figs[k] = buildFigure(spec, cfg); figs[k].name = `CAST_${k}`; scene.add(figs[k]);
+  }
   // a prop held for the whole shot brings the arm up unless the shot already has a hold action for that hand
   for (const p of job.props ?? []) {
     if (!p.hold?.who || !figs[p.hold.who]) continue;
@@ -127,6 +141,9 @@ function build(job) {
     const params = { ...(p.params ?? {}) };
     for (const k of ['screen', 'on', 'color']) if (p[k] !== undefined) params[k] = p[k];
     const g = makeProp(p.kind, params);
+    const att = typeof p.attach === 'string' ? ATTACH.exec(p.attach) : null;
+    let who = null;
+    if (p.attach && !(att && figs[att[1]])) warnings.push(`prop ${id}: attach "${p.attach}" is not <cast>.handR|handL|head|body`);
     if (p.hold?.who && figs[p.hold.who]) {
       const r = figs[p.hold.who].userData.rig;
       const arm = (p.hold.hand ?? 'R') === 'R' ? r.armR : r.armL;
@@ -134,14 +151,27 @@ function build(job) {
       if (p.kind === 'phone') { g.rotation.x = -Math.PI / 2; g.position.set(0, 0, 0.25); }
       else if (p.kind === 'flashlight') { g.rotation.x = Math.PI / 2; g.position.set(0, -0.2, 0); }
       g.scale.setScalar(p.scale ?? 1);
-      slot.add(g);
+      slot.add(g); who = p.hold.who;
+    } else if (att && figs[att[1]]) { // ride a part as it moves; the pose is the shot's own (no hold action is added)
+      const r = figs[att[1]].userData.rig, part = att[2];
+      const arm = part === 'handL' ? r.armL : r.armR;
+      const node = part === 'head' ? r.skull ?? r.head : part === 'body' ? r.torso ?? r.body : arm.userData.slot ?? arm;
+      const hand = part.startsWith('hand');
+      if (p.rot) g.rotation.set(...p.rot.map((d) => (d ?? 0) * D2R));
+      else if (hand && p.kind === 'phone') g.rotation.x = -Math.PI / 2;
+      else if (hand && p.kind === 'flashlight') g.rotation.x = Math.PI / 2;
+      g.scale.setScalar(p.scale ?? 1);
+      if (p.offset) g.position.set(...p.offset);
+      else if (hand && p.kind === 'phone') g.position.set(0, 0, 0.25);
+      else if (hand && g.userData.hand) { const gp = new THREE.Vector3(...g.userData.hand).multiplyScalar(p.scale ?? 1).applyEuler(g.rotation); g.position.copy(gp.negate()); } // its grip in the hand
+      node.add(g); who = att[1];
     } else {
       const at = point(p.pos ?? (Array.isArray(p.at) ? p.at : null) ?? [0, 0], 0, 'raw') ?? { x: 0, y: 0, z: 0 };
       g.position.set(at.x, p.y ?? at.y ?? 0, at.z); g.rotation.y = (p.facing ?? 0) * D2R; g.scale.setScalar(p.scale ?? 1);
       scene.add(g);
     }
     g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    props[id] = { g, spec: p, kind: p.kind };
+    props[id] = { g, spec: p, kind: p.kind, who };
   }
 
   // ---- camera
@@ -169,7 +199,7 @@ function build(job) {
       if (str && actors[str]) { const s = stateOf(str, t); return s ? headApprox(str, s) : null; }
       if (str && str.startsWith('prop:') && props[str.slice(5)]) {
         const pr = props[str.slice(5)];
-        if (pr.spec.hold?.who && actors[pr.spec.hold.who]) actors[pr.spec.hold.who].apply(t);
+        if (pr.who && actors[pr.who]) actors[pr.who].apply(t);
         return worldOf(pr.g);
       }
       const p = point(target, t, 'raw');
@@ -194,7 +224,7 @@ function build(job) {
     holder(kind) {
       const pr = Object.values(props).find((p) => p.kind === kind);
       if (!pr) return null;
-      const who = pr.spec.hold?.who;
+      const who = pr.who;
       const hd = () => (who && actors[who] ? worldOf(actors[who].rig.parts.head) : worldOf(pr.g).add(V(0, 1.2, 0)));
       const beam = pr.g.userData.beam;
       return {
@@ -211,7 +241,7 @@ function build(job) {
   // ---- post
   const post = job.post ?? {};
   const RD = cfg.render?.draft ?? {};
-  const night = String(lightSpec.rig).startsWith('night') || lightSpec.rig === 'neon';
+  const night = String(lightSpec.rig).startsWith('night') || lightSpec.rig === 'neon' || rig.night === true; // rig.night: a dark look under another name (laundromat off)
   const B = cfg.post?.bloom ?? {};
   let bloom = null;
   if (post.bloom !== false && !(draft && RD.bloom === false)) {

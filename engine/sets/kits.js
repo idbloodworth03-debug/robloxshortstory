@@ -25,8 +25,18 @@ function place(g, kind, params = {}, at = [0, 0], facing = 0, y = 0, name) {
 
 // ---- the room builder -------------------------------------------------------------------------------------------
 // openings: [{ wall: back|left|right|front, at: offset along the wall (x for back/front, z for left/right), w, h, y0,
-//   kind: door|window|gap, main: true (the lit space behind it), open: 0..1, color }]
+//   kind: door|window|gap, main: true (the lit space behind it), open: 0..1, color,
+//   doors only: peephole, mailSlot, knob, slats (props.door), prop: 'glassDoor' (+ leaves, swing, bell, frame) }]
+// Every door opening gives three anchors: <name> (2.2 inside the room), <name>_sill (the threshold) and <name>_out
+// (1.4 past the door, outside the room). Set params patch any kit's openings by name: `openings: { closet: { open:
+// 0.4, peephole: true } }`, and `open: { closet: 0.4, door2: 1 }` opens any named door (not only the main one).
 function room(S, P) {
+  const patch = S.params?.openings ?? {}, openMap = S.params?.open ?? {};
+  P = { ...P, openings: (P.openings ?? []).map((o) => {
+    const n = o.name ?? (o.kind === 'door' ? 'door' : 'window'), q = { ...o, ...(patch[n] ?? {}) };
+    if (typeof openMap === 'object' && openMap[n] !== undefined) q.open = openMap[n];
+    return q;
+  }) };
   const g = new THREE.Group(); g.name = 'ROOM';
   const { w, d } = P, h = P.h ?? S.cfg.set?.wallHeight ?? 9.5, t = 0.35;
   const wm = wallMat(P.wallColor ?? '#e9e4da');
@@ -58,18 +68,28 @@ function room(S, P) {
     const piece = (u0, u1, v0, v1) => { if (u1 - u0 < 1e-3 || v1 - v0 < 1e-3) return; const m = new THREE.Mesh(new THREE.BoxGeometry(...sd.size(u1 - u0, v1 - v0)), wm); m.position.set(...sd.pos(u0, v0, u1 - u0, v1 - v0)); shadowed(m); wg.add(m); };
     for (const o of ops) { piece(u, o.u0, 0, h); piece(o.u0, o.u1, o.v1, h); piece(o.u0, o.u1, 0, o.v0); u = o.u1; }
     piece(u, sd.len, 0, h);
-    // baseboard
-    const bb = new THREE.Mesh(new THREE.BoxGeometry(...sd.size(sd.len, 0.4).map((x, i) => (x === t ? 0.1 : x))), plastic(P.trim ?? '#f6f3ec', { roughness: 0.5, clearcoat: 0.2 }));
-    const bp = sd.pos(0, 0, sd.len, 0.4); bb.position.set(bp[0] + sd.normal[0] * (t / 2 + 0.05), 0.2, bp[2] + sd.normal[2] * (t / 2 + 0.05)); bb.receiveShadow = true; wg.add(bb);
+    // baseboard (broken at floor-level openings, so nobody walks through it in a doorway)
+    let b0 = 0;
+    for (const [s0, s1] of [...ops.filter((o) => o.v0 < 0.4).map((o) => [o.u0, o.u1]), [sd.len, sd.len]]) {
+      if (s0 - b0 > 1e-3) {
+        const bb = new THREE.Mesh(new THREE.BoxGeometry(...sd.size(s0 - b0, 0.4).map((x, i) => (i === (side === 'left' || side === 'right' ? 0 : 2) ? 0.1 : x))), plastic(P.trim ?? '#f6f3ec', { roughness: 0.5, clearcoat: 0.2 }));
+        const bp = sd.pos(b0, 0, s0 - b0, 0.4); bb.position.set(bp[0] + sd.normal[0] * (t / 2 + 0.05), 0.2, bp[2] + sd.normal[2] * (t / 2 + 0.05)); bb.receiveShadow = true; wg.add(bb);
+      }
+      b0 = Math.max(b0, s1);
+    }
   }
   // doors, windows and the lit spaces behind them
   for (const o of P.openings ?? []) {
     const f = frame(o.wall, o.at);
     if (o.kind === 'door') {
-      const dr = makeProp('door', { w: o.w, h: o.h, open: o.open ?? 0, color: o.color });
+      const dp = { w: o.w, h: o.h, open: o.open ?? 0, color: o.color, depth: t };
+      for (const k of ['peephole', 'mailSlot', 'knob', 'slats', 'leaves', 'swing', 'bell', 'frame']) if (o[k] !== undefined) dp[k] = o[k];
+      const dr = makeProp(o.prop ?? 'door', dp);
       dr.position.set(...f.p); dr.rotation.y = f.ry; g.add(dr); dr.userData.dynamic = true;
-      const nrm = sides[o.wall].normal;
-      anchors[o.name ?? 'door'] = [f.p[0] + nrm[0] * 2.2, 0, f.p[2] + nrm[2] * 2.2];
+      const nrm = sides[o.wall].normal, nm = o.name ?? 'door';
+      anchors[nm] = [f.p[0] + nrm[0] * 2.2, 0, f.p[2] + nrm[2] * 2.2];
+      anchors[`${nm}_sill`] = [f.p[0] - nrm[0] * t / 2, 0, f.p[2] - nrm[2] * t / 2];
+      anchors[`${nm}_out`] = [f.p[0] - nrm[0] * 1.4, 0, f.p[2] - nrm[2] * 1.4];
       if (o.main) { // the lit space behind the main door (B5), and the light strip under the door at night
         const out = new THREE.Group(); out.rotation.y = f.ry; out.position.set(...f.p); g.add(out);
         const back = new THREE.Mesh(new THREE.BoxGeometry(o.w + 6, h, 6), matte('#4a4440', 0.9, { side: THREE.BackSide })); back.position.set(0, h / 2, -3.2); out.add(back);
@@ -113,6 +133,47 @@ function ceilingFixtures(R, S, list, kind = 'ceilingLight', on = S.lights) {
   }
 }
 function glowList(p) { return p.userData.glow ?? []; }
+
+// params.doors -> room() openings (house.hallway; see the kit)
+function hallwayDoors(S, P) {
+  let mainSet = false;
+  return P.doors.map((d, i) => {
+    const kind = S.doors[d.kind] ? d.kind : 'interior', [dw, dh] = S.doors[kind];
+    const main = d.main ?? (!mainSet && kind === 'entry');
+    if (main) mainSet = true;
+    const o = { wall: d.wall ?? 'left', at: d.at ?? 0, w: d.w ?? dw, h: d.h ?? dh, kind: 'door', main, open: d.open ?? (main ? P.door ?? 0 : 0),
+      name: d.name ?? (main ? 'door' : `door${i + 1}`), color: d.color ?? (kind === 'closet' ? '#f6f4ef' : undefined),
+      slats: d.slats ?? (kind === 'closet' ? true : undefined) };
+    for (const k of ['peephole', 'mailSlot', 'knob', 'prop']) if (d[k] !== undefined) o[k] = d[k];
+    return o;
+  });
+}
+
+// the laundromat's far street view: a flat backdrop, a faint sky glow over dark building shapes (no signs, no windows)
+function streetBackdrop(night, k) {
+  const tex = canvasTexture(512, 256, (c, w, h) => {
+    const gr = c.createLinearGradient(0, 0, 0, h);
+    if (night) { gr.addColorStop(0, '#05070d'); gr.addColorStop(0.55, '#1a2236'); gr.addColorStop(1, '#0c1018'); }
+    else { gr.addColorStop(0, '#9cc4ea'); gr.addColorStop(0.6, '#dcecf8'); gr.addColorStop(1, '#c8ccd0'); }
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.fillStyle = night ? '#06080c' : '#8a8e94';
+    let x = 0, s = 5;
+    while (x < w) { s = (s * 16807) % 2147483647; const bw = 40 + (s % 60), bh = 70 + (s % 90); c.fillRect(x, h - bh, bw, bh); x += bw + 2; }
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(240, 100), new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(k, k, k), fog: false }));
+  m.name = 'STREET_BACKDROP';
+  return m;
+}
+function concreteMat(lit) {
+  const tex = canvasTexture(256, 256, (c, w, h) => {
+    c.fillStyle = '#bdbbb4'; c.fillRect(0, 0, w, h);
+    let r = 11; for (let i = 0; i < 2500; i++) { r = (r * 16807) % 2147483647; const x = r % w; r = (r * 16807) % 2147483647; const y = r % h;
+      c.fillStyle = r % 2 ? 'rgba(90,90,88,0.12)' : 'rgba(235,233,228,0.12)'; c.fillRect(x, y, 2, 2); }
+    c.fillStyle = 'rgba(70,70,66,0.5)'; c.fillRect(0, 0, w, 3); c.fillRect(0, 0, 3, h); // the slab joints
+  });
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: lit ? '#ffffff' : '#000000', emissiveMap: lit ? tex : null, emissiveIntensity: lit ? 0.12 : 0 });
+}
 
 // ---- the kits ---------------------------------------------------------------------------------------------------
 export const REGISTRY = {
@@ -183,10 +244,14 @@ export const REGISTRY = {
     Object.assign(R.anchors, { center: [0, 0, 0], fridge: [8.9, 0, -6.4], stove: [1, 3.5, -8.6], sink: [-5, 3.5, -8.6], table: [4, 3.2, 2], counter: [-2, 0, -6.6], spot_l: [-3.5, 0, 0], spot_r: [3.5, 0, 0] });
     return R;
   },
+  // params.doors replaces the default doors with a project's own layout: [{ wall: back|left|right|front, at, kind:
+  // entry|interior|closet, name, open, peephole, mailSlot, color, knob, slats, main }]. The first entry door is the main
+  // one (the lit space behind it, the light under it; `door:` opens it); closets are louvered unless slats: false.
   'house.hallway'(S, P) {
     const W = 9, Dp = 34;
+    const custom = Array.isArray(P.doors) ? hallwayDoors(S, P) : null;
     const R = room(S, { w: W, d: Dp, wallColor: P.colors?.wall ?? '#e9e4da', floorMat: floorMat('#ffffff', planksTexture([96, 62, 36], [2, 6])),
-      openings: [
+      openings: custom ?? [
         { wall: 'back', at: 0, w: S.doors.entry[0], h: S.doors.entry[1], kind: 'door', main: true, open: P.door ?? 0, name: 'door' },
         { wall: 'left', at: -8, w: S.doors.interior[0], h: S.doors.interior[1], kind: 'door', name: 'door_l1' },
         { wall: 'right', at: -5, w: S.doors.closet[0], h: S.doors.closet[1], kind: 'door', name: 'closet', color: '#f6f4ef' },
@@ -194,9 +259,10 @@ export const REGISTRY = {
         { wall: 'right', at: 8, w: S.doors.interior[0], h: S.doors.interior[1], kind: 'door', name: 'door_r2' },
       ] });
     const g = R.group;
+    const clear = (wall, z) => !(custom ?? []).some((o) => o.wall === wall && Math.abs(o.at - z) < o.w / 2 + 1.2);
     place(g, 'rug', { color: '#6a2f2f', w: 3.6, d: 26 }, [0, 0]);
-    place(g, 'picture', { w: 1.4, h: 1.8, seed: 2 }, [-4.43, 1], 90, 5.6);
-    place(g, 'picture', { w: 1.6, h: 1.2, seed: 4 }, [4.43, 1], -90, 5.8);
+    if (clear('left', 1)) place(g, 'picture', { w: 1.4, h: 1.8, seed: 2 }, [-4.43, 1], 90, 5.6);
+    if (clear('right', 1)) place(g, 'picture', { w: 1.6, h: 1.2, seed: 4 }, [4.43, 1], -90, 5.8);
     ceilingFixtures(R, S, [[0, -9], [0, 3]], 'ceilingLight', S.lights && P.ceiling !== false && !S.night);
     Object.assign(R.anchors, { center: [0, 0, 0], end: [0, 0, -14], near: [0, 0, 10], spot_l: [-1.6, 0, 0], spot_r: [1.6, 0, 0] });
     return R;
@@ -262,6 +328,87 @@ export const REGISTRY = {
     place(g, 'crate', {}, [12, 10]); place(g, 'crate', { s: 1.2 }, [12.4, 11.6]);
     ceilingFixtures(R, S, [[-9, -8], [0, -8], [9, -8], [-9, 4], [0, 4], [9, 4]], 'tubeLight', S.lights || !S.night);
     Object.assign(R.anchors, { center: [-4.5, 0, 4], aisle1: [-4.5, 0, -2], aisle2: [4.5, 0, -2], checkout: [-9, 0, 7.5], freezer: [-9, 0, -10.5], spot_l: [-7, 0, 4], spot_r: [-2, 0, 4] });
+    return R;
+  },
+  // A small, empty corner laundromat at street level that never goes dark. From the default camera (looking toward -z)
+  // you face its glass front: a glass double door with push bars and a small bell (centre) and a wide window (left)
+  // onto the street; six white front-load washers along the right wall, three stacks of two dryers along the left wall
+  // (round glass doors propped open, drums lit inside), a long white folding table down the middle with two teal
+  // plastic chairs, a plain gray breaker box on the left wall at hand height (a side lever), a ceiling of square glowing
+  // panels edge to edge, white walls, white square floor tiles. Outside the glass: a sidewalk strip lit to a clean edge,
+  // black beyond, a faint far street (`night: true` for the night street; the front wall never hides, so a camera on
+  // the sidewalk sees the shop front; give it camera params.clamp: false when it looks in).
+  // Light it with rig `laundromat` (bright, soft, near-shadowless). Lights OFF (e.g. one second of blackout): set
+  // `lights: false` (panels dead, drums dark, the strip unlit, the breaker lever down) with rig `laundromat` +
+  // params.off: true (= night.blackout): black but for the faint street glow through the glass.
+  // params: lights, door (0..1, the glass door open, outward), breaker (lever up = on; default = lights), machines
+  // (0..1 the machine doors' swing; default 1, propped open), running (default true: the top dryer of the back stack
+  // shut with clothes in it), street (x the far glow; default 0.35 lit, 1 dark), strip (the lit strip's depth, 5.4),
+  // colors: { wall, accent (the chairs) }. Props are named washer1..6, dryers1..3, table, chair1, chair2, breaker (hide:).
+  // anchors: center door door_sill door_out outside edge breaker (stand here to work it) breaker_box table (the top)
+  //   chair1 chair2 (seats) dryers washers window aisle_l aisle_r spot_l spot_r
+  laundromat(S, P) {
+    const W = 15, D = 22, H = 12, on = P.lights !== false, night = S.night;
+    const R = room(S, { w: W, d: D, h: H, wallColor: P.colors?.wall ?? '#eeece6', trim: '#d2d3d0', ceilingColor: '#e5e4df',
+      floorMat: floorMat('#ffffff', tilesTexture('#efeee9', '#ebe9e3', 4, [W / 5, D / 5], 'rgba(140,140,134,0.5)')),
+      openings: [
+        { wall: 'back', at: 0, w: 3.9, h: 8.0, kind: 'door', prop: 'glassDoor', open: P.door ?? 0, name: 'door' },
+        { wall: 'back', at: -4.8, w: 4.4, h: 7.3, y0: 1.3, kind: 'gap', name: 'window' },
+      ] });
+    const g = R.group, alu = plastic('#5d6168', { roughness: 0.32, clearcoat: 0.4, metalness: 0.5 });
+    const front = R.walls.find((w) => w.name === 'WALL_back'); // the shop front never hides (outside shots look at it)
+    R.walls.splice(R.walls.indexOf(front), 1); delete front.userData.hide;
+    // the ceiling: square glowing panels edge to edge on a light T-bar grid (hides with the ceiling)
+    const cg = new THREE.Group(); cg.name = 'CEILING_PANELS'; cg.userData.hide = R.ceiling.userData.hide; g.add(cg); R.walls.push(cg);
+    const panelMat = on ? glow('#f6f8fb', P.panelK ?? 2.4) : matte('#b9bbbe', 0.5);
+    const nx = 6, nz = 9, pw = W / nx, pd = D / nz;
+    const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(pw - 0.16, pd - 0.16), panelMat, nx * nz); inst.frustumCulled = false;
+    const mtx = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2), one = new THREE.Vector3(1, 1, 1);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) inst.setMatrixAt(i * nz + j, mtx.compose(new THREE.Vector3(-W / 2 + (i + 0.5) * pw, H - 0.03, -D / 2 + (j + 0.5) * pd), q, one));
+    cg.add(inst);
+    const tbar = plastic('#dcdcd7', { roughness: 0.4, clearcoat: 0.2 });
+    for (let i = 0; i <= nx; i++) { const b = box(0.16, 0.1, D, tbar); b.position.set(-W / 2 + i * pw, H - 0.05, 0); cg.add(b); }
+    for (let j = 0; j <= nz; j++) { const b = box(W, 0.1, 0.16, tbar); b.position.set(0, H - 0.05, -D / 2 + j * pd); cg.add(b); }
+    R.practicals.push({ name: 'panels', kind: 'panel', pos: [0, H - 0.1, 0], normal: [0, -1, 0], size: [W, D], color: '#f6f8fb', on, mats: on ? [panelMat] : [] });
+    // the wide front window: a metal frame with one mullion, clear glass, a sill
+    const glassM = new THREE.MeshPhysicalMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.08, roughness: 0.03, clearcoat: 0.4, envMapIntensity: 0.15, depthWrite: false, side: THREE.DoubleSide });
+    const wx0 = -7.0, wx1 = -2.6, wy0 = 1.3, wy1 = 8.6, zc = -D / 2 - 0.175;
+    for (const [x0, x1, y0, y1] of [[wx0, wx1, wy0, wy0 + 0.16], [wx0, wx1, wy1 - 0.16, wy1], [wx0, wx0 + 0.16, wy0, wy1], [wx1 - 0.16, wx1, wy0, wy1], [-4.87, -4.73, wy0, wy1]]) {
+      const b = rbox(x1 - x0, y1 - y0, 0.3, alu, 0.02); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, zc); g.add(b);
+    }
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(wx1 - wx0, wy1 - wy0), glassM); pane.position.set((wx0 + wx1) / 2, (wy0 + wy1) / 2, zc); g.add(pane);
+    const sill = rbox(4.7, 0.1, 0.45, plastic('#eeece6', { roughness: 0.5 }), 0.03); sill.position.set((wx0 + wx1) / 2, wy0 - 0.05, -D / 2 + 0.2); g.add(sill);
+    R.practicals.push({ name: 'window', kind: 'window', pos: [(wx0 + wx1) / 2, (wy0 + wy1) / 2, -D / 2], normal: [0, 0, 1], size: [wx1 - wx0, wy1 - wy0], color: night ? '#9fb0d8' : '#fff1d8', on: true, mats: [] },
+      { name: 'doorGlass', kind: 'window', pos: [0, 4.2, -D / 2], normal: [0, 0, 1], size: [3.9, 8.0], color: night ? '#9fb0d8' : '#fff1d8', on: true, mats: [] });
+    // outside: the shop front's gray facade, the sidewalk strip lit to a clean edge, black beyond, the far street
+    const out = new THREE.Group(); out.name = 'OUTSIDE'; g.add(out);
+    const zf = -D / 2 - 0.35, edge = zf - (P.strip ?? 5.4), curb = zf - 8;
+    const fac = matte('#8b8e93', 0.88);
+    for (const [x0, x1, y0, y1] of [[-W / 2 - 0.35, wx0, 0, H], [wx1, -2.15, 0, H], [2.15, W / 2 + 0.35, 0, H], [-2.15, 2.15, 8.22, H], [wx0, wx1, 0, wy0], [wx0, wx1, wy1, H], [-W / 2 - 0.35, W / 2 + 0.35, H, H + 9]]) {
+      const b = box(x1 - x0, y1 - y0, 0.04, fac); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, zf - 0.03); out.add(b);
+    }
+    const band = rbox(W + 0.2, 1.1, 0.12, matte('#3a3c40', 0.7), 0.03); band.position.set(0, 10.2, zf - 0.1); out.add(band); // blank, no sign
+    const sm = concreteMat(on); sm.map.repeat.set(26 / 4.5, (zf - edge) / 4.5);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(26, 0.2, zf - edge), sm); strip.position.set(0, -0.1, (zf + edge) / 2); strip.receiveShadow = true; strip.name = 'SIDEWALK_LIT'; out.add(strip);
+    const dark = matte('#0b0c0e', 0.9);
+    const rest = new THREE.Mesh(new THREE.BoxGeometry(26, 0.2, edge - curb), dark); rest.position.set(0, -0.1, (edge + curb) / 2); rest.receiveShadow = true; out.add(rest);
+    const cb = box(26, 0.4, 0.4, matte('#111214', 0.9)); cb.position.set(0, -0.2, curb - 0.2); out.add(cb);
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(260, 80), matte('#07080a', 0.9)); st.rotation.x = -Math.PI / 2; st.position.set(0, -0.4, curb - 40.4); out.add(st);
+    const far = streetBackdrop(night, P.street ?? (on ? 0.35 : 1)); far.position.set(0, 30, curb - 70); out.add(far);
+    // the machines, the table, the chairs, the breaker box
+    const mopen = P.machines ?? 1;
+    for (let i = 0; i < 6; i++) place(g, 'washer', { open: mopen, lit: on }, [W / 2 - 1.32, -7.0 + i * 2.35], -90, 0, `washer${i + 1}`);
+    [2.4, 5.15, 7.9].forEach((z, i) => {
+      const run = P.running !== false && i === 2;
+      place(g, 'dryer', { stack: 2, open: run ? [mopen, 0] : mopen, clothes: run ? [false, true] : false, lit: on }, [-W / 2 + 1.32, z], 90, 0, `dryers${i + 1}`);
+    });
+    place(g, 'foldingTable', { len: 12.6 }, [0, 3.8], 90, 0, 'table');
+    place(g, 'plasticChair', { color: P.colors?.accent ?? '#2f8a8e' }, [2.6, 1.5], -90, 0, 'chair1');
+    place(g, 'plasticChair', { color: P.colors?.accent ?? '#2f8a8e' }, [-2.6, 6.5], 90, 0, 'chair2');
+    place(g, 'breakerBox', { on: P.breaker ?? on }, [-W / 2, -3], 90, 3.5, 'breaker');
+    Object.assign(R.anchors, { center: [0, 0, -5], outside: [0, 0, zf - 2.2], edge: [0, 0, edge], breaker: [-W / 2 + 2.0, 0, -3], breaker_box: [-W / 2 + 0.3, 3.5, -3],
+      table: [0, 2.55, 6], chair1: [2.6, 2.0, 1.5], chair2: [-2.6, 2.0, 6.5], dryers: [-3.4, 0, 5.15], washers: [3.4, 0, -1.2], window: [(wx0 + wx1) / 2, (wy0 + wy1) / 2, -D / 2 + 0.5],
+      aisle_l: [-3.2, 0, 1], aisle_r: [3.2, 0, 1], spot_l: [-2.4, 0, -5], spot_r: [2.4, 0, -5] });
     return R;
   },
   street(S, P) { return outdoor(S, P, 'street'); },
@@ -414,9 +561,9 @@ export function buildSet(spec, cfg) {
   if (!make) throw new Error(`unknown set kit "${kit}" (known: ${Object.keys(REGISTRY).join(' ')})`);
   const P = { ...(spec.params ?? {}) };
   const night = spec.night ?? P.night ?? false;
-  const S = { cfg, night, lights: P.lights ?? night, doors: cfg.set?.doors ?? { entry: [3.8, 7.8], interior: [3.0, 7.2], closet: [3.0, 7.4] } };
+  const S = { cfg, night, lights: P.lights ?? night, doors: cfg.set?.doors ?? { entry: [3.8, 7.8], interior: [3.0, 7.2], closet: [3.0, 7.4] }, params: P };
   const R = make(S, P);
-  if (!R.outdoor) for (const pr of P.props ?? []) place(R.group, pr.kind, pr.params ?? {}, pr.at ?? [0, 0], pr.facing ?? 0, pr.y ?? 0);
+  if (!R.outdoor) for (const pr of P.props ?? []) place(R.group, pr.kind, pr.params ?? {}, pr.at ?? [0, 0], pr.facing ?? 0, pr.y ?? 0, pr.name);
   for (const name of P.hide ?? []) { const o = R.group.getObjectByName(name); if (o) o.visible = false; }
   R.group.name = `SET_${kit}`;
   R.merge = mergeStatic(R.group);

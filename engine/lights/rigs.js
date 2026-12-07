@@ -25,6 +25,8 @@ export const DEFAULTS = {
   'school.fluorescent': { key: '#f2f7ff', keyK: 2.2, hemiK: 1.0, sky: '#eef4f8', ground: '#a8a49a', env: 0.6, exposure: 1.0, flicker: 0.04, bg: '#d8dde0' },
   sunset: { sun: '#ff9a4a', sunK: 3.4, sky: '#8a6aa8', ground: '#5a3a3a', hemiK: 0.6, top: '#4a3a7a', horizon: '#ff9a5a', env: 0.5, exposure: 1.1, fogNear: 60, fogFar: 220 },
   neon: { a: '#ff3aa8', b: '#3ae0ff', keyK: 60, rimK: 40, hemiK: 0.14, bg: '#07040f', fog: '#120820', fogDensity: 0.018, env: 0.25, exposure: 1.2 },
+  laundromat: { sky: '#ffffff', ground: '#e6e2da', hemiK: 1.5, room: '#d4d4d0', panel: '#f6f8fb', panelK: 3.0, env: 0.9, key: '#ffffff', keyK: 0.9, exposure: 1.0, bg: '#000000' },
+  'night.blackout': { bg: '#000000', sky: '#1c2840', ground: '#040404', hemiK: 0.1, env: 0.06, color: '#8ea4d0', keyK: 40, exposure: 1.25 },
 };
 
 let rectInit = false;
@@ -367,6 +369,64 @@ export const REGISTRY = {
         rim.position.copy(head).addScaledVector(across, -5 * s).addScaledVector(side, -5).add(V(0, 1.5, 0)); rim.target.position.copy(head);
         ta.position.copy(key.position).addScaledVector(across, 1.5 * s).add(V(0, 0.5, 0)); tb.position.copy(rim.position).add(V(0, 0.5, 0));
         key.intensity = k0 * flick(t, 0.02, 5) * flareAt(t, L.params.flare, L.cfg);
+      },
+    };
+  },
+  // A bright, flat, near-shadowless room under a ceiling of glowing panels (the laundromat: "never dark"): a white
+  // hemisphere (the ceiling above, the floor's bounce below), a PMREM of the panels that the glossy plastic mirrors, and
+  // one soft top light for modelling that casts no shadow (params.shadows: true gives it a faint one). The set's 'panel'
+  // practicals follow flicker / flare. params: intensity, fill, side, key, flicker, flare, shadows, off (true: the lights
+  // are out: this is night.blackout; give the set lights: false too).
+  laundromat(L) {
+    if (L.params.off) return REGISTRY['night.blackout'](L);
+    const D = { ...DEFAULTS.laundromat, ...(L.cfg.light?.rigs?.laundromat ?? {}) };
+    L.scene.background = new THREE.Color(D.bg);
+    L.scene.fog = null;
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'laundromat', D.room, [
+      { color: D.panel, k: D.panelK, pos: [0, 9.9, 0], size: [18, 18], look: [0, 0, 0] },
+      { color: '#ffffff', k: 1.1, pos: [9.9, 5, 0], size: [10, 6] }, { color: '#ffffff', k: 1.1, pos: [-9.9, 5, 0], size: [10, 6] },
+    ]);
+    L.scene.environmentIntensity = D.env * (L.params.fill ?? 1);
+    const key = new THREE.DirectionalLight(D.key, D.keyK * (L.params.intensity ?? 1));
+    if (L.params.shadows) { shadowSetup(key, L, L.cfg.render?.shadows?.keyMapSize, -0.0006); const sc = key.shadow.camera; sc.left = sc.bottom = -16; sc.right = sc.top = 16; sc.near = 1; sc.far = 60; }
+    L.scene.add(key, key.target);
+    const mats = (L.set?.practicals ?? []).filter((p) => p.kind === 'panel' && p.on !== false).flatMap((p) => p.mats ?? []), m0 = mats.map((m) => m.emissiveIntensity);
+    const k0 = key.intensity, depth = 0.02 * (L.params.flicker ?? 0);
+    return {
+      key, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t);
+        key.position.copy(head).add(L.params.key ? V(...L.params.key) : V(3 * (L.params.side ?? 0.3), 22, 6)); key.target.position.copy(head);
+        const f = flick(t, depth, 4) * flareAt(t, L.params.flare, L.cfg);
+        key.intensity = k0 * f; mats.forEach((m, i) => (m.emissiveIntensity = m0[i] * f));
+      },
+    };
+  },
+  // Lights out (any set): no practical on. The one source is a faint cold glow from outside through the set's glass (a
+  // soft spot outside its first 'window' practical, aimed in and down, so the frames throw soft shadows on the floor),
+  // plus a very faint sourceless fill so shapes still read on a phone (B6). Give the set lights: false. params:
+  // intensity (x the glow), fill (x the fill), glow: [x, y, z] (where the glow comes from), at: [x, y, z] (where it
+  // lands), color.
+  'night.blackout'(L) {
+    const D = { ...DEFAULTS['night.blackout'], ...(L.cfg.light?.rigs?.['night.blackout'] ?? {}) };
+    L.scene.background = new THREE.Color(D.bg);
+    L.scene.fog = null;
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'blackout', '#000000', [{ color: D.color, k: 1.0, pos: [0, 3, -9.9], size: [8, 6], look: [0, 3, 0] }]);
+    L.scene.environmentIntensity = D.env * (L.params.fill ?? 1);
+    const win = findPractical(L, ['window']);
+    const key = spot(C(L.params.color ?? D.color), D.keyK * (L.params.intensity ?? 1), 0.8, 0.95, 2);
+    shadowSetup(key, L, L.cfg.render?.shadows?.keyMapSize);
+    L.scene.add(key, key.target);
+    return {
+      key, exposure: D.exposure, night: true,
+      update(t) {
+        const head = L.subject(t);
+        const n = win ? V(...win.normal) : null;
+        const from = L.params.glow ? V(...L.params.glow) : win ? V(...win.pos).addScaledVector(n, -7).add(V(0, 3, 0)) : head.clone().add(V(-8, 6, -8));
+        const to = L.params.at ? V(...L.params.at) : win ? V(...win.pos).addScaledVector(n, 6).setY(0) : head.clone().setY(0);
+        key.position.copy(from); key.target.position.copy(to);
       },
     };
   },

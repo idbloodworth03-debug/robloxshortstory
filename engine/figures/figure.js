@@ -41,15 +41,18 @@ export function buildFigure(spec, cfg) {
   const Lg = spec.legs ?? {}, Ft = spec.feet ?? {};
   const legCol = Lg.color ?? '#30343c';
   const footCols = Array.isArray(Ft.colors) ? Ft.colors : [Ft.color ?? '#f2f2f2', Ft.color ?? '#f2f2f2'];
+  // per foot [right, left]: feet.types overrides feet.type; a null / 'none' colour leaves that foot bare
+  const footType = (i) => (footCols[i] === null || footCols[i] === 'none' ? 'barefoot' : (Array.isArray(Ft.types) ? Ft.types[i] : null) ?? Ft.type ?? 'shoes');
   const legs = [-1, 1].map((s, i) => {
     const pivot = new THREE.Group(); pivot.name = s < 0 ? 'LEG_R' : 'LEG_L'; pivot.position.x = s * hipX;
-    const segs = legSegments(Lg, Ft, skin, legCol, footCols[i], legH);
+    const Fi = { ...Ft, type: footType(i) };
+    const segs = legSegments(Lg, Fi, skin, legCol, footCols[i], legH);
     let y = 0.08; // the hidden top
     segs.forEach((sg, k) => {
       const h = sg.h + (k === 0 ? 0.08 : 0);
       const m = rbox(legW, h, legD, sg.mat, R.limb); m.position.y = y - h / 2; pivot.add(m); y -= h;
     });
-    addFoot(pivot, Ft, footCols[i], legW, legD, legH, R);
+    addFoot(pivot, Fi, footCols[i], legW, legD, legH, R);
     hips.add(pivot);
     return pivot;
   });

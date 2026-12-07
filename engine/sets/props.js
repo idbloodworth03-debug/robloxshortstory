@@ -26,6 +26,66 @@ function abstractArt(w, h, palette, seed = 1) {
   return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 });
 }
 
+// door hardware (local: the face toward +z, centred on the origin)
+function doorPeephole() { // a small brass flange round a dark glass lens
+  const g = G();
+  const fl = cyl(0.11, 0.13, 0.06, metal(), 24); fl.rotation.x = Math.PI / 2; put(g, fl, 0, 0, 0.03);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.06, 20), plastic('#07090c', { roughness: 0.05, clearcoat: 1 })); put(g, lens, 0, 0, 0.062);
+  return g;
+}
+function mailSlotMesh() { // a horizontal brass plate with a dark slot and a hinged flap over it
+  const g = G();
+  put(g, rbox(1.3, 0.38, 0.05, metal(), 0.03), 0, 0, 0.025);
+  put(g, box(1.02, 0.12, 0.02, matte('#050505')), 0, 0.02, 0.055);
+  put(g, rbox(1.08, 0.13, 0.04, metal(), 0.02), 0, 0.075, 0.07).rotation.x = -0.12;
+  return g;
+}
+function doorSlats(leaf, w, h, m) { // louvered slats over a dark gap, in a frame
+  const sw = w * 0.74, top = h - 0.5, bot = 0.45, n = Math.floor((top - bot) / 0.3);
+  put(leaf, box(sw, top - bot, 0.02, matte('#0a0a0b')), 0, (top + bot) / 2, 0.112);
+  for (let i = 0; i < n; i++) put(leaf, rbox(sw, 0.2, 0.05, m, 0.02), 0, bot + 0.15 + i * ((top - bot - 0.3) / Math.max(1, n - 1)), 0.14).rotation.x = 0.55;
+  for (const sd of [-1, 1]) put(leaf, rbox(0.16, top - bot + 0.1, 0.08, m, 0.03), sd * (sw / 2 + 0.06), (top + bot) / 2, 0.14);
+}
+let steelTex = null;
+function drumSteel(lit) { // a drum's perforated steel, lit inside (no dark corner)
+  steelTex ??= canvasTexture(512, 256, (c, W, H) => {
+    c.fillStyle = '#c9ccd1'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(120,124,132,0.55)';
+    for (let y = 10; y < H; y += 22) for (let x = (y / 22) % 2 ? 6 : 17; x < W; x += 22) { c.beginPath(); c.arc(x, y, 3.2, 0, Math.PI * 2); c.fill(); }
+  });
+  return new THREE.MeshStandardMaterial({ map: steelTex, roughness: 0.42, metalness: 0.35, side: THREE.DoubleSide, emissive: lit ? '#dfe6ee' : '#000000', emissiveIntensity: lit ? 0.22 : 0 });
+}
+// a front-loading machine (washer / dryer): front +z, width along x, on y 0; a round glass door hinged on its left edge
+function frontLoader({ w, h, d, doorY, doorR, drumDepth, color = '#f3f2ee', open = 1, lit = true, clothes = false }) {
+  const g = G(), body = plastic(color, { roughness: 0.32, clearcoat: 0.5 }), fp = 0.12, dd = drumDepth, cd = d - dd - fp;
+  put(g, rbox(w, h, cd, body, 0.06), 0, h / 2, -d / 2 + cd / 2);
+  for (const s of [-1, 1]) put(g, rbox(0.08, h, dd + fp, body, 0.03), s * (w / 2 - 0.04), h / 2, d / 2 - (dd + fp) / 2);
+  for (const y of [h - 0.04, 0.04]) put(g, rbox(w, 0.08, dd + fp, body, 0.03), 0, y, d / 2 - (dd + fp) / 2);
+  const hw = w / 2, rr = 0.1, sh = new THREE.Shape();
+  sh.moveTo(-hw + rr, 0); sh.lineTo(hw - rr, 0); sh.quadraticCurveTo(hw, 0, hw, rr); sh.lineTo(hw, h - rr); sh.quadraticCurveTo(hw, h, hw - rr, h);
+  sh.lineTo(-hw + rr, h); sh.quadraticCurveTo(-hw, h, -hw, h - rr); sh.lineTo(-hw, rr); sh.quadraticCurveTo(-hw, 0, -hw + rr, 0);
+  const hole = new THREE.Path(); hole.absarc(0, doorY, doorR + 0.02, 0, Math.PI * 2, true); sh.holes.push(hole);
+  put(g, shadowed(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: fp, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2, curveSegments: 40 }), body)), 0, 0, d / 2 - fp);
+  put(g, rbox(w - 0.3, 0.42, 0.12, plastic('#e2e2de', { roughness: 0.4, clearcoat: 0.3 }), 0.04), 0, h - 0.38, d / 2 + 0.02); // a blank control strip
+  const steel = drumSteel(lit), drum = G(); put(g, drum, 0, doorY, d / 2 - fp - dd / 2);
+  const dc = new THREE.Mesh(new THREE.CylinderGeometry(doorR, doorR, dd, 40, 1, true), steel); dc.rotation.x = Math.PI / 2; drum.add(dc);
+  put(drum, new THREE.Mesh(new THREE.CircleGeometry(doorR, 40), steel), 0, 0, -dd / 2 + 0.01);
+  for (let i = 0; i < 3; i++) { const a = (i * 2 * Math.PI) / 3; const lf = put(drum, rbox(0.22, 0.16, dd * 0.9, plastic('#d5d7db', { roughness: 0.4 }), 0.05), Math.sin(a) * (doorR - 0.08), Math.cos(a) * (doorR - 0.08), 0); lf.rotation.z = -a; }
+  if (clothes) for (const [c, a] of [['#4d6a95', 0.4], ['#b8433a', 2.3], ['#e8e6e0', 4.1], ['#6d7078', 5.4]]) { const cl = put(drum, rbox(0.48, 0.32, dd * 0.55, plastic(c, { roughness: 0.85, clearcoat: 0.05 }), 0.13), Math.sin(a) * (doorR - 0.32), Math.cos(a) * (doorR - 0.32), 0); cl.rotation.z = -a - 0.4; }
+  const chrome = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 0.9, roughness: 0.22 });
+  const hinge = G(); put(g, hinge, -(doorR + 0.08), doorY, d / 2 + 0.05);
+  const door = G(); put(hinge, door, doorR + 0.08, 0, 0);
+  door.add(shadowed(new THREE.Mesh(new THREE.TorusGeometry(doorR + 0.02, 0.1, 14, 48), chrome)));
+  const R2 = doorR / Math.sin(0.9), bowl = G(); bowl.rotation.x = Math.PI / 2; bowl.scale.y = 0.5; door.add(bowl); // the glass bowl, its rim in the ring
+  const glass = new THREE.Mesh(new THREE.SphereGeometry(R2, 32, 10, 0, Math.PI * 2, 0, 0.9), new THREE.MeshPhysicalMaterial({ color: 0xe8f0f6, transparent: true, opacity: 0.22, roughness: 0.04, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide }));
+  glass.position.y = -R2 * Math.cos(0.9); bowl.add(glass);
+  put(door, rbox(0.12, 0.5, 0.12, chrome, 0.04), doorR + 0.02, 0, 0.08);
+  hinge.rotation.y = -open * 1.9; // swings out toward the viewer, about its left edge
+  g.userData.drum = drum; g.userData.glow = lit ? [steel] : [];
+  return g;
+}
+const C_ALU = '#5d6168';
+const glassPane = () => new THREE.MeshPhysicalMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.08, roughness: 0.03, clearcoat: 0.4, envMapIntensity: 0.15, depthWrite: false, side: THREE.DoubleSide });
+
 export const PROPS = {
   couch({ color = '#c9b694', cushion } = {}) {
     const g = G(), m = fabric(color, { roughness: 0.8, clearcoat: 0.05 }), cm = fabric(cushion ?? new THREE.Color(color).multiplyScalar(0.92), { roughness: 0.85, clearcoat: 0 });
@@ -268,13 +328,27 @@ export const PROPS = {
   },
   log({ color = '#7a5232' } = {}) { const g = G(); const l = rcyl(0.7, 5, plastic(color, { roughness: 0.75, clearcoat: 0.05 }), 0.2, 16); l.rotation.z = Math.PI / 2; put(g, l, 0, 0.7, 0); return g; },
   stump({ color = '#7a5232' } = {}) { const g = G(); put(g, rcyl(0.9, 1.4, plastic(color, { roughness: 0.75 }), 0.2, 16), 0, 0.7, 0); g.userData.seat = 1.4; return g; },
-  door({ w = 3.0, h = 7.2, color = '#f1ede4', open = 0, knob = 'R' } = {}) { // a hinged leaf in a trimmed frame (hinge on the left edge)
+  // a hinged leaf in a trimmed frame (hinge on the left edge). peephole: true | 'high' (a small brass peephole high on
+  // the leaf, at the height of something very tall) | 'eye' (eye height) | a height in units; mailSlot: true | a height
+  // (a horizontal brass flap, default waist height); slats: true (a louvered closet leaf). Both faces get the hardware.
+  door({ w = 3.0, h = 7.2, color = '#f1ede4', open = 0, knob = 'R', peephole = false, mailSlot = false, slats = false } = {}) {
     const g = G(), m = plastic(color, { roughness: 0.55, clearcoat: 0.25 }), trim = plastic('#f4f1ea', { roughness: 0.5 });
     const hinge = new THREE.Group(); hinge.position.set(-w / 2, 0, 0); g.add(hinge); hinge.userData.dynamic = true;
     const leaf = new THREE.Group(); leaf.position.x = w / 2; hinge.add(leaf);
     put(leaf, rbox(w - 0.08, h - 0.06, 0.22, m, 0.04), 0, h / 2, 0);
-    for (const [y, hh] of [[h * 0.72, h * 0.34], [h * 0.3, h * 0.38]]) put(leaf, rbox(w * 0.72, hh, 0.06, m, 0.03), 0, y, 0.13);
+    const panels = slats ? [] : [[h * 0.72, h * 0.34], [h * 0.3, h * 0.38]];
+    for (const [y, hh] of panels) put(leaf, rbox(w * 0.72, hh, 0.06, m, 0.03), 0, y, 0.13);
+    if (slats) doorSlats(leaf, w, h, m);
     put(leaf, sphere(0.15, metal(), 18, 12), (knob === 'R' ? 1 : -1) * (w / 2 - 0.4), h * 0.47, 0.2);
+    const onPanel = (y) => panels.some(([py, hh]) => Math.abs(y - py) < hh / 2);
+    if (peephole) {
+      const py = typeof peephole === 'number' ? peephole : peephole === 'eye' ? Math.min(h - 0.9, 4.75) : h - 0.75;
+      for (const sd of [1, -1]) { const p = doorPeephole(); p.position.set(0, py, sd * (sd > 0 && onPanel(py) ? 0.16 : 0.11)); if (sd < 0) p.rotation.y = Math.PI; leaf.add(p); }
+    }
+    if (mailSlot) {
+      const my = typeof mailSlot === 'number' ? mailSlot : Math.min(h * 0.36, 2.8);
+      for (const sd of [1, -1]) { const s = mailSlotMesh(); s.position.set(0, my, sd * (sd > 0 && onPanel(my) ? 0.16 : 0.11)); if (sd < 0) s.rotation.y = Math.PI; leaf.add(s); }
+    }
     for (const s of [-1, 1]) put(g, rbox(0.28, h + 0.3, 0.36, trim, 0.04), s * (w / 2 + 0.14), (h + 0.3) / 2, 0);
     put(g, rbox(w + 0.6, 0.28, 0.36, trim, 0.04), 0, h + 0.3, 0);
     hinge.rotation.y = -open * 1.6; // opens toward +z (into the room)
@@ -305,6 +379,98 @@ export const PROPS = {
     const g = G(); put(g, rbox(len + 0.4, 0.2, 1.2, plastic('#d8dadc'), 0.05), 0, 0.1, 0);
     const t = put(g, rbox(len, 0.12, 0.8, on ? glow(color, 2.4) : plastic('#f0f0f0'), 0.05), 0, -0.04, 0);
     g.userData.glow = on ? [t.material] : []; return g;
+  },
+  // A glass shop door in a metal frame, standing in a wall opening (origin = the wall's inner face, +z = inside):
+  // `leaves` 1|2, push bars inside, pulls outside, an optional small brass bell at the head. open: 0..1 or [left,
+  // right]; swing: 'out' (away from +z, the default for a shop) | 'in'. Room openings use it with `prop: glassDoor`.
+  glassDoor({ w = 3.9, h = 8.0, open = 0, leaves = 2, frame = C_ALU, swing = 'out', bell = true, depth = 0.35 } = {}) {
+    const g = G(), alu = plastic(frame, { roughness: 0.32, clearcoat: 0.4, metalness: 0.5 }), zc = -depth / 2, wall = depth;
+    for (const s of [-1, 1]) put(g, rbox(0.2, h + 0.2, wall + 0.06, alu, 0.03), s * (w / 2 + 0.1), (h + 0.2) / 2, zc);
+    put(g, rbox(w + 0.4, 0.22, wall + 0.06, alu, 0.03), 0, h + 0.11, zc);
+    put(g, box(w, 0.04, wall, metal('#b9bcc1')), 0, 0.02, zc);
+    const n = leaves === 1 ? 1 : 2, lw = w / n, opens = Array.isArray(open) ? open : [open, open], dir = swing === 'in' ? -1 : 1;
+    const hinges = [];
+    for (let i = 0; i < n; i++) {
+      const sx = i === 0 ? 1 : -1; // the leaf runs from its hinge toward the middle
+      const hinge = G(); put(g, hinge, i === 0 ? -w / 2 : w / 2, 0, zc); hinge.userData.dynamic = true; hinges.push(hinge);
+      const lf = G(); hinge.add(lf);
+      for (const [x0, x1, y0, y1] of [[0, 0.22, 0.04, h - 0.04], [lw - 0.22, lw - 0.02, 0.04, h - 0.04], [0, lw - 0.02, h - 0.34, h - 0.04], [0, lw - 0.02, 0.04, 0.62]])
+        put(lf, rbox(x1 - x0, y1 - y0, 0.14, alu, 0.02), sx * (x0 + x1) / 2, (y0 + y1) / 2, 0);
+      put(lf, new THREE.Mesh(new THREE.PlaneGeometry(lw - 0.46, h - 0.98), glassPane()), sx * (lw - 0.02) / 2, 0.62 + (h - 0.96) / 2, 0);
+      const bar = cyl(0.07, 0.07, lw - 0.7, alu, 14); bar.rotation.z = Math.PI / 2; put(lf, bar, sx * lw / 2, 3.6, 0.42); // the push bar (inside)
+      for (const x of [0.4, lw - 0.4]) put(lf, rbox(0.14, 0.3, 0.36, alu, 0.04), sx * x, 3.6, 0.25);
+      put(lf, cyl(0.06, 0.06, 1.4, alu, 12), sx * (lw - 0.45), 3.9, -0.3); // the pull (outside)
+      for (const y of [3.3, 4.5]) put(lf, rbox(0.1, 0.1, 0.24, alu, 0.03), sx * (lw - 0.45), y, -0.17);
+      hinge.rotation.y = sx * dir * (opens[i] ?? 0) * 1.5;
+    }
+    if (bell) { // a small brass bell on a bracket at the head, inside, on the latch side of the first leaf
+      put(g, rbox(0.06, 0.06, 0.4, alu, 0.02), (n === 1 ? w / 2 : 0) - 0.6, h - 0.2, 0.2);
+      put(g, cyl(0.07, 0.17, 0.26, metal(), 18), (n === 1 ? w / 2 : 0) - 0.6, h - 0.45, 0.38);
+      put(g, sphere(0.07, metal(), 12, 8), (n === 1 ? w / 2 : 0) - 0.6, h - 0.3, 0.38);
+    }
+    g.userData.hinge = hinges[0]; g.userData.hinges = hinges; return g;
+  },
+  // Front-loading machines with blank fronts and a round glass door (open 0..1, propped open by default; lit: the drum
+  // lit inside; clothes: a few clothes in the drum). dryer: stack (1|2) on a plinth `base` high; open/clothes may be
+  // [bottom, top] per stack level.
+  washer({ color = '#f3f2ee', open = 1, lit = true, clothes = false } = {}) {
+    return frontLoader({ w: 2.2, h: 3.1, d: 2.6, doorY: 1.72, doorR: 0.72, drumDepth: 1.55, color, open, lit, clothes });
+  },
+  dryer({ color = '#f3f2ee', open = 1, lit = true, clothes = false, stack = 1, base = 0.25 } = {}) {
+    const g = G(), H = 2.95, per = (v, i) => (Array.isArray(v) ? v[i] ?? v[0] : v);
+    for (let i = 0; i < stack; i++) put(g, frontLoader({ w: 2.6, h: H, d: 2.6, doorY: 1.5, doorR: 0.85, drumDepth: 1.95, color, open: per(open, i), lit, clothes: per(clothes, i) }), 0, base + i * (H + 0.05), 0);
+    if (base > 0) put(g, rbox(2.5, base, 2.45, plastic('#d9dad7', { roughness: 0.4 }), 0.03), 0, base / 2, -0.05);
+    g.userData.glow = []; g.traverse((o) => { if (o !== g && o.userData.glow) g.userData.glow.push(...o.userData.glow); });
+    return g;
+  },
+  foldingTable({ len = 12, w = 3.0, h = 2.55, color = '#e9e6df' } = {}) { // a long folding table along x, metal legs
+    const g = G(), steel = metal('#b6b9be', { roughness: 0.3 });
+    put(g, rbox(len, 0.16, w, plastic(color, { roughness: 0.4, clearcoat: 0.3 }), 0.06), 0, h - 0.08, 0);
+    put(g, rbox(len + 0.04, 0.08, w + 0.04, plastic('#bfc2c6', { roughness: 0.4 }), 0.03), 0, h - 0.18, 0);
+    for (const x of [-len / 2 + 1.2, 0, len / 2 - 1.2]) {
+      for (const s of [-1, 1]) put(g, cyl(0.07, 0.07, h - 0.26, steel, 10), x, (h - 0.26) / 2, s * (w / 2 - 0.25));
+      const bar = cyl(0.05, 0.05, w - 0.5, steel, 8); bar.rotation.x = Math.PI / 2; put(g, bar, x, 0.5, 0);
+    }
+    g.userData.seat = h; return g;
+  },
+  plasticChair({ color = '#2f8a8e' } = {}) { // a molded plastic chair on metal legs, seat front +z
+    const g = G(), pl = plastic(color, { roughness: 0.38, clearcoat: 0.45 }), steel = metal('#b9bcc1', { roughness: 0.3 });
+    put(g, rbox(1.6, 0.16, 1.5, pl, 0.07), 0, 1.92, 0.05).rotation.x = -0.05;
+    put(g, rbox(1.6, 1.55, 0.14, pl, 0.07), 0, 2.95, -0.72).rotation.x = -0.14;
+    for (const [x, z] of [[-0.66, -0.6], [0.66, -0.6], [-0.66, 0.62], [0.66, 0.62]]) put(g, cyl(0.055, 0.055, 1.88, steel, 10), x, 0.94, z);
+    g.userData.seat = 2.0; return g;
+  },
+  // A small plain gray metal breaker box for a wall (centred on its origin, back at z 0: place it with y = its centre
+  // height): a blank door and a side lever (on: up, off: down).
+  breakerBox({ on = true, color = '#8e9195' } = {}) {
+    const g = G(), bm = plastic(color, { roughness: 0.45, clearcoat: 0.25, metalness: 0.35 });
+    put(g, rbox(1.1, 1.5, 0.24, bm, 0.04), 0, 0, 0.12);
+    put(g, box(0.98, 1.38, 0.01, matte('#6e7175', 0.6)), 0, 0, 0.245);
+    put(g, rbox(0.92, 1.3, 0.04, bm, 0.02), 0, 0, 0.26);
+    put(g, rbox(0.08, 0.22, 0.06, bm, 0.02), 0.34, 0, 0.3);
+    const pivot = G(); put(g, pivot, 0.62, 0.05, 0.14);
+    put(pivot, cyl(0.1, 0.1, 0.12, bm, 16), 0, 0, 0).rotation.z = Math.PI / 2;
+    put(pivot, rbox(0.1, 0.62, 0.12, bm, 0.03), 0.06, 0.31, 0);
+    put(pivot, rbox(0.16, 0.24, 0.18, plastic('#202124', { roughness: 0.6 }), 0.06), 0.06, 0.62, 0);
+    pivot.rotation.x = on ? 0.4 : Math.PI - 0.4; // the handle tips up (on) or down (off), out from the wall
+    g.userData.lever = pivot; return g;
+  },
+  takeoutBox({ color = '#f4f1ea', handle = true } = {}) { // a small blank paper food box: a tapered pail, folded flaps, a wire handle
+    const g = G(), m = plastic(color, { roughness: 0.45, clearcoat: 0.4 });
+    const geo = new THREE.CylinderGeometry(0.55, 0.4, 0.7, 4, 1).toNonIndexed(); geo.computeVertexNormals();
+    const pail = put(g, shadowed(new THREE.Mesh(geo, m)), 0, 0.35, 0); pail.rotation.y = Math.PI / 4; pail.scale.set(1, 1, 0.8);
+    for (const s of [-1, 1]) put(g, rbox(0.76, 0.035, 0.34, m, 0.015), 0, 0.78, s * 0.14).rotation.x = s * 0.5;
+    for (const s of [-1, 1]) put(g, rbox(0.035, 0.16, 0.5, m, 0.015), s * 0.37, 0.76, 0);
+    if (handle) put(g, shadowed(new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.018, 6, 24, Math.PI), metal('#b9bec4', { roughness: 0.3 }))), 0, 0.72, 0);
+    g.userData.hand = [0, 1.0, 0]; return g;
+  },
+  sandal({ color = '#2fb35a', tipped = false } = {}) { // a toy slide sandal (sole + strap); tipped: lying on its side
+    const g = G(), inner = G(), m = plastic(color, { roughness: 0.5 });
+    put(inner, rbox(1.0, 0.16, 1.22, m, 0.06), 0, 0.08, 0);
+    put(inner, rbox(1.04, 0.13, 0.46, m, 0.05), 0, 0.6, 0.15);
+    for (const s of [-1, 1]) put(inner, rbox(0.13, 0.5, 0.46, m, 0.04), s * 0.455, 0.36, 0.15);
+    if (tipped) { inner.rotation.z = Math.PI / 2; inner.position.set(0.0, 0.52, 0); }
+    g.add(inner); return g;
   },
 };
 
