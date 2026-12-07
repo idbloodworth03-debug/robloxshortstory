@@ -567,6 +567,22 @@ def door_latch(rng, p):
     return saturate(x, 1.8)
 
 
+
+@sound('lights.on')
+def lights_on(rng, p):
+    """Big lights slamming back on (Part 5's breaker): a heavy contactor clunk, then the tubes' mains buzz surging in
+    (120 Hz with raspy odd harmonics and a bright ballast edge), two quick flicker dips, a 0.45 s hold and a settle; 1.0 s.
+    Sustained, so it carries loudness at a scare peak without a tall transient."""
+    dur = 1.0
+    n = n_(dur)
+    t = t_(n)
+    buzz = additive(np.full(n, 120.0), lambda k, fk: (1 / k if k % 2 else 0.3 / k), 6000, rng)
+    buzz = minphase(buzz, chain(hp(100, 2), bump(1800, 1.0, 5), lp(6000, 2)))
+    env = np.minimum(1, t / 0.004) * np.where(t < 0.45, 1.0, np.exp(-(t - 0.45) / 0.25)) * np.minimum(1, (dur - t) / 0.05)
+    env *= 1 - 0.55 * ((t > 0.05) & (t < 0.075)) - 0.4 * ((t > 0.11) & (t < 0.13))
+    clunk = lay((0, norm(click(rng, 0.006, (300, 4000))), 1.0), (0, sub_thump(70, 40, 0.03, 0.1, 0.5), 0.7))
+    return norm(saturate(lay((0, norm(clunk), 0.8), (0.004, norm(buzz * env), 1.0)), 1.6))
+
 # ============================================================================ ambience beds (stereo, unit RMS; params.dur)
 def _dur(p):
     return float(P(p, dur=10.0)['dur'])

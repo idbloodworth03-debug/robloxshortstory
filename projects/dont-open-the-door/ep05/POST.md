@@ -2,8 +2,8 @@
 
 **File:** `final/dont-open-the-door-ep05.mp4`. It's the master export:
 - 1080x1920, 30 fps, H.264 with AAC 48 kHz stereo
-- {{FRAMES}} frames = {{SECONDS}} s
-- {{BYTES}} bytes, md5 `{{MD5}}`
+- 2480 frames = 82.667 s
+- 15,468,561 bytes, md5 `082cbe897d0db7da9ca5b9dafb01b999`
 
 The runtime is over the ~75 s guide; you approved it at the rough cut. Upload this same file to TikTok and to YouTube. Never upload a TikTok download anywhere, because it carries a watermark.
 
@@ -17,10 +17,10 @@ The runtime is over the ~75 s guide; you approved it at the rough cut. Upload th
   - Check whether Part 4 reached its goal by its deadline.
   - Pick the matching status line, **A** or **B**, for both the TikTok caption and the YouTube description below.
   - If Part 4's goal was not 1K, put its real number in the line, and never round a number up.
-- [ ] **The file is the QA'd master:** {{BYTES}} bytes, md5 `{{MD5}}`. The QA report is `final/qa-report.md` and the self-check is `SELF_CHECK.md`.
+- [ ] **The file is the QA'd master:** 15,468,561 bytes, md5 `082cbe897d0db7da9ca5b9dafb01b999`. The QA report is `final/qa-report.md` and the self-check is `SELF_CHECK.md`.
   - Read the self-check's "Items I could not fix, or left as judgement calls" before posting.
   - If anything makes you re-export, run `qa` again and check the new md5 before uploading.
-- [ ] **The cover matches the video.** The cover is `final/thumb.jpg`, made by the `thumb` stage from S16, the moment the lights come back. If S16 changes, re-run `thumb`.
+- [ ] **The cover matches the video.** The cover is `thumb/thumbnail.jpg`, made by the `thumb` stage from S16, the moment the lights come back. It is a fresh render with a camera-only change (the aim raised, lens 52) and the yellow "PART 5" badge. If S16 changes, re-run `thumb`.
 
 ---
 

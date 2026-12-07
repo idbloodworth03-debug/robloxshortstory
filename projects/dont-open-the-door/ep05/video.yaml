@@ -6,8 +6,7 @@ title: 'One Second of Dark'
 part: 5
 overrides:                                   # approved finale exceptions (creator, script approval)
   endCard: { ctaWords: [6, 13] }             # the CTA is "Like and subscribe to never miss another short." (no like goal, no next part)
-  length: { seconds: [0, 84] }
-  captions: { keepMarginPx: 30 }             # finale: captions sit clearly below Brody's grin, not touching it               # measured 82.7 s with the approved words (Part 4 ran 81.7 s); flagged at the preview stop
+  length: { seconds: [0, 84] }               # measured 82.7 s with the approved words (Part 4 ran 81.7 s); flagged at the preview stop
 
 marks:
   reveal: 'L15.end'                          # "...one second of it." every sound cuts dead here
@@ -309,7 +308,7 @@ shots:
     beats: [B16]
     set: laund
     light: { rig: laundromat }
-    camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
+    camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.1, -5.5], lens: 52 } }   # Brody's face above the caption band
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
       brody: { at: [2.4, -4.2], facing: 0 }   # his one locked grin (bible)
@@ -325,7 +324,7 @@ shots:
     beats: [B17]
     set: laund
     light: { rig: laundromat }
-    camera: { preset: wide, on: guest, params: { pos: [-3.4, 8.2, 10.2], look: [0.0, 6.4, -5.6], lens: 60 } }
+    camera: { preset: wide, on: guest, params: { pos: [-3.4, 8.2, 10.2], look: [0.0, 5.75, -5.6], lens: 60 } }   # both boys' faces above the caption band
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
       guest: { at: [2.4, -7.3], facing: brody, still: true }
@@ -351,7 +350,7 @@ shots:
     to: B19
     set: laund
     light: { rig: laundromat }
-    camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
+    camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.1, -5.5], lens: 52 } }   # Brody's face above the caption band
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
       brody: { at: [2.4, -4.2], facing: 0 }   # his one locked grin (bible)
@@ -365,7 +364,7 @@ shots:
     beats: [B19]
     set: laund
     light: { rig: laundromat }
-    camera: { preset: freeze, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
+    camera: { preset: freeze, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.1, -5.5], lens: 52 } }   # Brody's face above the caption band
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
       brody: { at: [2.4, -4.2], facing: 0 }   # his one locked grin (bible)
@@ -386,8 +385,9 @@ sfx:
   - { id: womp, at: 'L10b.end+0.05' }
   - { id: pop, at: 'L12@slide', gain: -4 }
   - { id: door.latch, at: B15, gain: 0 }               # the breaker CLUNK; then total silence to the peak
-  - { id: hit.slam, at: peak, gain: 0 }                # the lights slam back: the loudest sound
-  - { id: sting.horror, at: peak, gain: 0 }            # ...with the scare hit under it, so the peak outweighs every line
+  - { id: hit.slam, at: peak, gain: -6 }               # the lights slam back: the loudest sound
+  - { id: lights.on, at: peak, gain: 4 }               # ...the tubes' buzz surging on: sustained, so the peak outweighs every line
+  - { id: sting.horror, at: 'peak+0.034', gain: -6 }    # ...with the scare hit one frame under it (its soft lead-in stays out of the silence)
   - { id: hit.thud, at: 'L18c@Broken', gain: -3, pan: 0.2 }   # the stamp
   - { id: sting.comedy, at: B19, gain: -8 }            # the freeze stinger, under the peak
 
@@ -395,7 +395,7 @@ music:
   - { mood: dread, from: B02, to: B05, level: -30, cut: hard }
   - { mood: dread, from: B06, to: 'L10b', level: -31, cut: hard }
   - { mood: goofy, from: 'L10b', to: B11, level: -27, cut: hard }   # Brody is back: about 5 s, a dead stop
-  - { mood: suspense, from: B13, to: reveal, level: -40, cut: hard }
+  - { mood: suspense, from: B13, to: reveal, level: -39.5, cut: hard }   # L15 sat 20.3 dB under (rule 15-20)
   - { mood: chill, from: B17, to: end, level: -32, cut: hard }
 
 ambience:
@@ -414,10 +414,10 @@ overlays:
   - { type: readout, text: "3:00 AM", from: B05, to: B12 }
   - { type: readout, text: "3:19 AM", from: B12, to: B19 }
   - { type: sfx_caption, text: "KNOCK.", at: B05 }
-  - { type: corner_pop, text: "MILO NO.", at: 'L07b.end' }
+  - { type: corner_pop, text: "MILO NO.", at: B08 }   # on the cut: in S07's close-up it sat on Milo's face
   - { type: name_tag, who: brody, text: "BRODY – RESCUED. SKILLS: STILL 0", from: 'L10b', to: B11 }
   - { type: sfx_caption, text: "CLUNK.", at: B15 }
-  - { type: list, style: handwritten, items: ["5. COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT."], circle: 1, from: 'L18@says', until: 'L18+4.2', top: 880 }   # mid-screen under Milo's face, clear of the clock and tally
+  - { type: list, style: handwritten, items: ["5. COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT."], circle: 1, from: 'L18@says', until: 'L18+4.2', top: 840 }   # mid-screen under Milo's face, clear of the clock and tally
   - { type: stamp, text: "RULE 5: BROKEN", at: 'L18c@Broken' }
   - { type: end_card, lines: ['LIKE +', 'SUBSCRIBE'], from: B19, to: end }
 
@@ -431,4 +431,5 @@ captions:
     L17:  { colours: { AGAIN: key } }
 
 cta: { line: L19, card: { lines: ['LIKE +', 'SUBSCRIBE'] } }
-thumb: { shot: S16, at: 0.3, hook: ['ONE SECOND', 'OF DARK'], badge: 'FINALE', ring: guest }
+thumb: { shot: S16, at: 0.3, hook: ['ONE SECOND', 'OF DARK'], badge: 'PART 5', ring: guest,
+         camera: { params: { pos: [2.4, 6.2, 10.2], look: [2.4, 8.0, -5.5], lens: 52 } } }   # camera only: the Guest's head under the hook

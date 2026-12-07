@@ -187,7 +187,7 @@ failed, anything else = crash.
 
 Registries:
 - voice fx: `cfg.voices.fx` names (wall, phone, device, + whisper/pitch where a format allows them)
-- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch room.tone hvac fridge.hum crowd.murmur birds rain`
+- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain`
 - music moods (`music[].mood`): `dread goofy sad hype chill suspense`, or a format mood from `cfg.music.moods` (its `bed` is one of these; its `level` and `stop: dead|freeze` are the defaults)
 - demos of every mood and SFX id: engine/samples/audio/ (README says what plays when)
 - overlays (`overlays[].type`): `label tally counter readout progress stamp corner_pop sfx_caption name_tag chat list tracked_text reveal end_card` (spoken captions come from the lines automatically)

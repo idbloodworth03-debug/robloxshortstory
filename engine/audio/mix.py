@@ -400,7 +400,8 @@ def run(R, build, args):
     for i, s in enumerate(spec.get('silence', [])):
         t0, t1 = float(s['from']), float(s.get('to', s.get('until', dur)))
         mx.mute(t0, t1, ['fx', 'music'])
-        sil.append({'from': round(t0, 4), 'to': round(t1, 4), 'from_src': s.get('from_src'), 'to_src': s.get('to_src')})
+        sil.append({'from': round(t0, 4), 'to': round(t1, 4), 'from_src': s.get('from_src'), 'to_src': s.get('to_src'),
+                    'i0': n_(t0), 'i1': n_(t1)})  # the exact samples muted (the rounded times can start inside the fade)
     # the end: every stem through the hard-cut fade to digital silence
     k = n_(mx.fade)
     for b in STEMS:
@@ -454,7 +455,7 @@ def run(R, build, args):
 
     # silences: exact zero on fx and music, the mix below cfg.qa.silence.mixBelowDb
     for s in sil:
-        i0, i1 = n_(s['from']), n_(s['to'])
+        i0, i1 = s.get('i0', n_(s['from'])), s.get('i1', n_(s['to']))
         z = max(float(np.abs(mx.bus['fx'][i0:i1]).max(initial=0)), float(np.abs(mx.bus['music'][i0:i1]).max(initial=0)))
         mixpk = peak_db(written[i0:i1]) if i1 > i0 else -240
         s.update(fx_music_max=z, mix_peak_dbfs=round(mixpk, 1))
