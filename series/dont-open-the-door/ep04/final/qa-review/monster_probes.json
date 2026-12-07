@@ -1,0 +1,1430 @@
+{
+ "how": {
+  "what": "Part 4 step 6: the monster rules on the scene modules that rendered the clips (built in node, nothing drawn; local three.js, not AI)",
+  "run": [
+   "cd series/dont-open-the-door/ep04/src/qa_probes",
+   "node monster_all.mjs all monster_all.json",
+   "node monster_pairs.mjs all monster_pairs.json",
+   "node s01a_flinch.mjs 15 s01a_flinch.json"
+  ],
+  "units": "px at 1080x1920 (phone px = /3; the rule: >= 60 px at 1080 = 20 px at phone size, frame 0 exempt); 3D in world units (a figure is 5.25 tall)"
+ },
+ "summary": {
+  "clip_segments": 25,
+  "monster_meshes_moved_vs_first_sighting": 0,
+  "first_sighting": "S01a@f0",
+  "distinct_poses_per_segment_max": 1,
+  "segments_with_the_monster_in_the_scene": [
+   "S01a",
+   "S02a",
+   "S02b",
+   "S04",
+   "S05a",
+   "S01b",
+   "S05b",
+   "S07"
+  ],
+  "segments_with_it_on_screen": [
+   "S01a",
+   "S02a",
+   "S02b",
+   "S04",
+   "S05a",
+   "S01b",
+   "S05b"
+  ],
+  "last_frame_with_any_vertex_on_screen": 911,
+  "rule_nothing_on_screen_from": 912,
+  "touching_3d_frames": 0,
+  "penetration_max_units": 0,
+  "feet_soles_w": [
+   -0.503,
+   0.242
+  ],
+  "feet_changes": 0,
+  "casing_front_w": 0.29,
+  "hand_gap_f0_px": 37,
+  "hand_gap_f0_phone_px": 12.3,
+  "hand_gap_frames_under_60px_after_f0": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "hand_gap_at_or_over_60px_from": 6
+ },
+ "monster_all": {
+  "how": "src/qa_probes/monster_all.mjs (step 6), every frame and render call of every clip segment; px at 1080x1920 (phone px = /3)",
+  "segments": {
+   "S01a": {
+    "frames": 52,
+    "f0": 0,
+    "calls": 72,
+    "guest_in_scene_frames": 52,
+    "guest_visible_frames": 52,
+    "max_in_frame_vertices": 23420,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 52,
+      "min_px": -48,
+      "at": {
+       "f": 0,
+       "g": "torso",
+       "b": "armR"
+      },
+      "min_px_excl_f0": -46.6,
+      "at_excl_f0": {
+       "f": 1,
+       "g": "torso",
+       "b": "armR"
+      },
+      "phone_px_excl_f0": -15.5,
+      "f0_px": -48,
+      "f0_phone_px": -16,
+      "under60_frames": 52,
+      "under60_first_last": [
+       0,
+       51
+      ]
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 0.161,
+      "at": {
+       "f": 0,
+       "g": "fingersL2",
+       "b": "head"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     0,
+     51,
+     52
+    ],
+    "secs": 1.8
+   },
+   "S02a": {
+    "frames": 85,
+    "f0": 52,
+    "calls": 85,
+    "guest_in_scene_frames": 85,
+    "guest_visible_frames": 85,
+    "max_in_frame_vertices": 8853,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 85,
+      "min_px": -138,
+      "at": {
+       "f": 109,
+       "g": "torso",
+       "b": "armR"
+      },
+      "min_px_excl_f0": -138,
+      "at_excl_f0": {
+       "f": 109,
+       "g": "torso",
+       "b": "armR"
+      },
+      "phone_px_excl_f0": -46,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 85,
+      "under60_first_last": [
+       52,
+       136
+      ]
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 0.099,
+      "at": {
+       "f": 109,
+       "g": "blazer",
+       "b": "armR"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     52,
+     136,
+     85
+    ],
+    "secs": 1.7
+   },
+   "S03a": {
+    "frames": 80,
+    "f0": 137,
+    "calls": 96,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.2
+   },
+   "S02b": {
+    "frames": 67,
+    "f0": 217,
+    "calls": 67,
+    "guest_in_scene_frames": 67,
+    "guest_visible_frames": 67,
+    "max_in_frame_vertices": 8853,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 67,
+      "min_px": -145.8,
+      "at": {
+       "f": 263,
+       "g": "torso",
+       "b": "armR"
+      },
+      "min_px_excl_f0": -145.8,
+      "at_excl_f0": {
+       "f": 263,
+       "g": "torso",
+       "b": "armR"
+      },
+      "phone_px_excl_f0": -48.6,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 67,
+      "under60_first_last": [
+       217,
+       283
+      ]
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 0.062,
+      "at": {
+       "f": 283,
+       "g": "blazer",
+       "b": "armR"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     217,
+     283,
+     67
+    ],
+    "secs": 2.4
+   },
+   "S04": {
+    "frames": 77,
+    "f0": 284,
+    "calls": 173,
+    "guest_in_scene_frames": 77,
+    "guest_visible_frames": 77,
+    "max_in_frame_vertices": 23299,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 77,
+      "min_px": 64.1,
+      "at": {
+       "f": 284,
+       "g": "armL",
+       "b": "head"
+      },
+      "min_px_excl_f0": 64.1,
+      "at_excl_f0": {
+       "f": 284,
+       "g": "armL",
+       "b": "head"
+      },
+      "phone_px_excl_f0": 21.4,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 0.307,
+      "at": {
+       "f": 357,
+       "g": "armL",
+       "b": "head"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     284,
+     360,
+     77
+    ],
+    "secs": 3.3
+   },
+   "S03b": {
+    "frames": 102,
+    "f0": 361,
+    "calls": 124,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.2
+   },
+   "S05a": {
+    "frames": 31,
+    "f0": 463,
+    "calls": 61,
+    "guest_in_scene_frames": 31,
+    "guest_visible_frames": 31,
+    "max_in_frame_vertices": 24429,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 31,
+      "min_px": 119.8,
+      "at": {
+       "f": 468,
+       "g": "armR",
+       "b": "armL"
+      },
+      "min_px_excl_f0": 119.8,
+      "at_excl_f0": {
+       "f": 468,
+       "g": "armR",
+       "b": "armL"
+      },
+      "phone_px_excl_f0": 39.9,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     },
+     "MILO": {
+      "frames": 31,
+      "min_px": 941.1,
+      "at": {
+       "f": 463,
+       "g": "legL",
+       "b": "armR"
+      },
+      "min_px_excl_f0": 941.1,
+      "at_excl_f0": {
+       "f": 463,
+       "g": "legL",
+       "b": "armR"
+      },
+      "phone_px_excl_f0": 313.7,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 1.356,
+      "at": {
+       "f": 473,
+       "g": "armR",
+       "b": "head"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     },
+     "MILO": {
+      "sep_min_units": 6.309,
+      "at": {
+       "f": 463,
+       "g": "skull",
+       "b": "armR"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     463,
+     493,
+     31
+    ],
+    "secs": 1.7
+   },
+   "S01b": {
+    "frames": 93,
+    "f0": 494,
+    "calls": 93,
+    "guest_in_scene_frames": 93,
+    "guest_visible_frames": 93,
+    "max_in_frame_vertices": 24289,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     494,
+     586,
+     93
+    ],
+    "secs": 1.3
+   },
+   "S06": {
+    "frames": 203,
+    "f0": 587,
+    "calls": 409,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.3
+   },
+   "S05b": {
+    "frames": 122,
+    "f0": 790,
+    "calls": 373,
+    "guest_in_scene_frames": 122,
+    "guest_visible_frames": 122,
+    "max_in_frame_vertices": 24247,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 122,
+      "min_px": 909.3,
+      "at": {
+       "f": 790,
+       "g": "armR",
+       "b": "armL"
+      },
+      "min_px_excl_f0": 909.3,
+      "at_excl_f0": {
+       "f": 790,
+       "g": "armR",
+       "b": "armL"
+      },
+      "phone_px_excl_f0": 303.1,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     },
+     "MILO": {
+      "frames": 122,
+      "min_px": 103.3,
+      "at": {
+       "f": 879,
+       "g": "armR",
+       "b": "armL"
+      },
+      "min_px_excl_f0": 103.3,
+      "at_excl_f0": {
+       "f": 879,
+       "g": "armR",
+       "b": "armL"
+      },
+      "phone_px_excl_f0": 34.4,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 6.118,
+      "at": {
+       "f": 790,
+       "g": "armR",
+       "b": "head"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     },
+     "MILO": {
+      "sep_min_units": 0.859,
+      "at": {
+       "f": 881,
+       "g": "armR",
+       "b": "armL"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [
+     790,
+     911,
+     122
+    ],
+    "secs": 11.6
+   },
+   "S07": {
+    "frames": 47,
+    "f0": 912,
+    "calls": 161,
+    "guest_in_scene_frames": 47,
+    "guest_visible_frames": 47,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 1,
+    "moved_meshes": 0,
+    "gap": {
+     "BRODY": {
+      "frames": 47,
+      "min_px": 507.7,
+      "at": {
+       "f": 912,
+       "g": "skull",
+       "b": "armL"
+      },
+      "min_px_excl_f0": 507.7,
+      "at_excl_f0": {
+       "f": 912,
+       "g": "skull",
+       "b": "armL"
+      },
+      "phone_px_excl_f0": 169.2,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     },
+     "MILO": {
+      "frames": 47,
+      "min_px": 165.7,
+      "at": {
+       "f": 950,
+       "g": "skull",
+       "b": "armL"
+      },
+      "min_px_excl_f0": 165.7,
+      "at_excl_f0": {
+       "f": 950,
+       "g": "skull",
+       "b": "armL"
+      },
+      "phone_px_excl_f0": 55.2,
+      "f0_px": null,
+      "f0_phone_px": null,
+      "under60_frames": 0,
+      "under60_first_last": []
+     }
+    },
+    "contact": {
+     "BRODY": {
+      "sep_min_units": 17.902,
+      "at": {
+       "f": 929,
+       "g": "blazer",
+       "b": "armR"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     },
+     "MILO": {
+      "sep_min_units": 14.583,
+      "at": {
+       "f": 950,
+       "g": "armR",
+       "b": "armL"
+      },
+      "pen_max_units": 0,
+      "touching_frames": 0,
+      "touching_first_last": []
+     }
+    },
+    "feet": {
+     "soleW": [
+      -0.503,
+      0.242
+     ],
+     "onThreshold": true
+    },
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 6
+   },
+   "S08a": {
+    "frames": 70,
+    "f0": 959,
+    "calls": 425,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 1.7
+   },
+   "S09a": {
+    "frames": 64,
+    "f0": 1029,
+    "calls": 236,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.3
+   },
+   "S10": {
+    "frames": 63,
+    "f0": 1093,
+    "calls": 158,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 2.2
+   },
+   "S11a": {
+    "frames": 118,
+    "f0": 1156,
+    "calls": 320,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.3
+   },
+   "S12": {
+    "frames": 135,
+    "f0": 1274,
+    "calls": 135,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.1
+   },
+   "S13": {
+    "frames": 126,
+    "f0": 1409,
+    "calls": 201,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.4
+   },
+   "S09b": {
+    "frames": 55,
+    "f0": 1535,
+    "calls": 55,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.2
+   },
+   "S14a": {
+    "frames": 80,
+    "f0": 1590,
+    "calls": 90,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.1
+   },
+   "S11b": {
+    "frames": 96,
+    "f0": 1670,
+    "calls": 243,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.2
+   },
+   "S14b": {
+    "frames": 84,
+    "f0": 1766,
+    "calls": 104,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.1
+   },
+   "S08b": {
+    "frames": 124,
+    "f0": 1850,
+    "calls": 124,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.2
+   },
+   "S11c": {
+    "frames": 31,
+    "f0": 1974,
+    "calls": 129,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.2
+   },
+   "S08c": {
+    "frames": 125,
+    "f0": 2005,
+    "calls": 399,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 1.3
+   },
+   "S15": {
+    "frames": 121,
+    "f0": 2160,
+    "calls": 146,
+    "guest_in_scene_frames": 0,
+    "guest_visible_frames": 0,
+    "max_in_frame_vertices": 0,
+    "distinct_poses": 0,
+    "moved_meshes": 0,
+    "gap": {},
+    "contact": {},
+    "feet": null,
+    "feet_changes": 0,
+    "on_screen": [],
+    "secs": 0.1
+   }
+  },
+  "moved": [],
+  "first_ref": "S01a@f0",
+  "moved_meshes": 0,
+  "secs": 38
+ },
+ "monster_pairs": {
+  "how": "src/qa_probes/monster_pairs.mjs (step 6); px at 1080x1920 (phone px = /3); 3D in world units",
+  "segments": {
+   "S01a": {
+    "BRODY": {
+     "hand_min_px": 37,
+     "hand_at": {
+      "f": 0,
+      "parts": "armL/head"
+     },
+     "hand_f0_px": 37,
+     "hand_min_px_excl_f0": 38.2,
+     "hand_phone_px_excl_f0": 12.7,
+     "hand_at_excl_f0": {
+      "f": 1,
+      "parts": "fingersL2/head"
+     },
+     "hand_under60_frames_excl_f0": 5,
+     "hand_under60_first_last": [
+      1,
+      5
+     ],
+     "whole_min_px": -48,
+     "pairs": {
+      "torso/armR": {
+       "d2_min_px": -48,
+       "at": 0,
+       "s3_min_units": 0.422,
+       "s3_at": 0,
+       "overlap_frames": 36,
+       "overlap_first_last": [
+        0,
+        51
+       ],
+       "front_when_overlapping": {
+        "interleaved": 48
+       }
+      },
+      "legL/armR": {
+       "d2_min_px": -25,
+       "at": 0,
+       "s3_min_units": 0.701,
+       "s3_at": 51,
+       "overlap_frames": 5,
+       "overlap_first_last": [
+        0,
+        4
+       ],
+       "front_when_overlapping": {
+        "boy in front": 13
+       }
+      },
+      "blazer/armR": {
+       "d2_min_px": -8.6,
+       "at": 0,
+       "s3_min_units": 0.326,
+       "s3_at": 0,
+       "overlap_frames": 3,
+       "overlap_first_last": [
+        0,
+        2
+       ],
+       "front_when_overlapping": {
+        "interleaved": 7
+       }
+      },
+      "torso/torso": {
+       "d2_min_px": 19.7,
+       "at": 0,
+       "s3_min_units": 0.446,
+       "s3_at": 0,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "legL/legR": {
+       "d2_min_px": 34.1,
+       "at": 0,
+       "s3_min_units": 0.51,
+       "s3_at": 4,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "legL/torso": {
+       "d2_min_px": 34.7,
+       "at": 0,
+       "s3_min_units": 0.636,
+       "s3_at": 0,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "armL/head": {
+       "d2_min_px": 37,
+       "at": 0,
+       "s3_min_units": 0.847,
+       "s3_at": 0,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "fingersL2/head": {
+       "d2_min_px": 37.5,
+       "at": 0,
+       "s3_min_units": 0.161,
+       "s3_at": 0,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "blazer/torso": {
+       "d2_min_px": 53.8,
+       "at": 0,
+       "s3_min_units": 0.366,
+       "s3_at": 0,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      }
+     }
+    }
+   },
+   "S02a": {
+    "BRODY": {
+     "hand_min_px": 74.7,
+     "hand_at": {
+      "f": 108,
+      "parts": "armL/head"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 74.7,
+     "hand_phone_px_excl_f0": 24.9,
+     "hand_at_excl_f0": {
+      "f": 108,
+      "parts": "armL/head"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": -138,
+     "pairs": {
+      "torso/armR": {
+       "d2_min_px": -138,
+       "at": 109,
+       "s3_min_units": 0.201,
+       "s3_at": 109,
+       "overlap_frames": 85,
+       "overlap_first_last": [
+        52,
+        136
+       ],
+       "front_when_overlapping": {
+        "interleaved": 85
+       }
+      },
+      "legL/armR": {
+       "d2_min_px": -80.2,
+       "at": 108,
+       "s3_min_units": 0.627,
+       "s3_at": 109,
+       "overlap_frames": 80,
+       "overlap_first_last": [
+        57,
+        136
+       ],
+       "front_when_overlapping": {
+        "boy in front": 80
+       }
+      },
+      "blazer/armR": {
+       "d2_min_px": -65.5,
+       "at": 109,
+       "s3_min_units": 0.099,
+       "s3_at": 109,
+       "overlap_frames": 65,
+       "overlap_first_last": [
+        72,
+        136
+       ],
+       "front_when_overlapping": {
+        "interleaved": 65
+       }
+      },
+      "torso/torso": {
+       "d2_min_px": 44.3,
+       "at": 108,
+       "s3_min_units": 0.43,
+       "s3_at": 109,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "legL/legR": {
+       "d2_min_px": 58.9,
+       "at": 52,
+       "s3_min_units": 0.51,
+       "s3_at": 60,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      }
+     }
+    }
+   },
+   "S02b": {
+    "BRODY": {
+     "hand_min_px": 72.7,
+     "hand_at": {
+      "f": 250,
+      "parts": "armL/head"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 72.7,
+     "hand_phone_px_excl_f0": 24.2,
+     "hand_at_excl_f0": {
+      "f": 250,
+      "parts": "armL/head"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": -145.8,
+     "pairs": {
+      "torso/armR": {
+       "d2_min_px": -145.8,
+       "at": 263,
+       "s3_min_units": 0.165,
+       "s3_at": 283,
+       "overlap_frames": 67,
+       "overlap_first_last": [
+        217,
+        283
+       ],
+       "front_when_overlapping": {
+        "interleaved": 67
+       }
+      },
+      "legL/armR": {
+       "d2_min_px": -80.2,
+       "at": 217,
+       "s3_min_units": 0.637,
+       "s3_at": 217,
+       "overlap_frames": 67,
+       "overlap_first_last": [
+        217,
+        283
+       ],
+       "front_when_overlapping": {
+        "boy in front": 67
+       }
+      },
+      "blazer/armR": {
+       "d2_min_px": -77.4,
+       "at": 269,
+       "s3_min_units": 0.062,
+       "s3_at": 283,
+       "overlap_frames": 67,
+       "overlap_first_last": [
+        217,
+        283
+       ],
+       "front_when_overlapping": {
+        "interleaved": 67
+       }
+      },
+      "torso/torso": {
+       "d2_min_px": 45.1,
+       "at": 217,
+       "s3_min_units": 0.427,
+       "s3_at": 283,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      },
+      "legL/legR": {
+       "d2_min_px": 58.9,
+       "at": 217,
+       "s3_min_units": 0.51,
+       "s3_at": 220,
+       "overlap_frames": 0,
+       "overlap_first_last": [],
+       "front_when_overlapping": {}
+      }
+     }
+    }
+   },
+   "S04": {
+    "BRODY": {
+     "hand_min_px": 64.1,
+     "hand_at": {
+      "f": 284,
+      "parts": "armL/head"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 64.1,
+     "hand_phone_px_excl_f0": 21.4,
+     "hand_at_excl_f0": {
+      "f": 284,
+      "parts": "armL/head"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 64.1,
+     "pairs": {}
+    }
+   },
+   "S05a": {
+    "BRODY": {
+     "hand_min_px": 119.8,
+     "hand_at": {
+      "f": 468,
+      "parts": "armR/armL"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 119.8,
+     "hand_phone_px_excl_f0": 39.9,
+     "hand_at_excl_f0": {
+      "f": 468,
+      "parts": "armR/armL"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 119.8,
+     "pairs": {}
+    },
+    "MILO": {
+     "hand_min_px": 1094.2,
+     "hand_at": {
+      "f": 463,
+      "parts": "fingersR2/armR"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 1094.2,
+     "hand_phone_px_excl_f0": 364.7,
+     "hand_at_excl_f0": {
+      "f": 463,
+      "parts": "fingersR2/armR"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 941.1,
+     "pairs": {}
+    }
+   },
+   "S01b": {},
+   "S05b": {
+    "BRODY": {
+     "hand_min_px": 909.3,
+     "hand_at": {
+      "f": 790,
+      "parts": "armR/armL"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 909.3,
+     "hand_phone_px_excl_f0": 303.1,
+     "hand_at_excl_f0": {
+      "f": 790,
+      "parts": "armR/armL"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 909.3,
+     "pairs": {}
+    },
+    "MILO": {
+     "hand_min_px": 103.3,
+     "hand_at": {
+      "f": 879,
+      "parts": "armR/armL"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 103.3,
+     "hand_phone_px_excl_f0": 34.4,
+     "hand_at_excl_f0": {
+      "f": 879,
+      "parts": "armR/armL"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 103.3,
+     "pairs": {}
+    }
+   },
+   "S07": {
+    "BRODY": {
+     "hand_min_px": 586.7,
+     "hand_at": {
+      "f": 958,
+      "parts": "armR/armL"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 586.7,
+     "hand_phone_px_excl_f0": 195.6,
+     "hand_at_excl_f0": {
+      "f": 958,
+      "parts": "armR/armL"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 507.7,
+     "pairs": {}
+    },
+    "MILO": {
+     "hand_min_px": 192.6,
+     "hand_at": {
+      "f": 912,
+      "parts": "armR/armL"
+     },
+     "hand_f0_px": null,
+     "hand_min_px_excl_f0": 192.6,
+     "hand_phone_px_excl_f0": 64.2,
+     "hand_at_excl_f0": {
+      "f": 912,
+      "parts": "armR/armL"
+     },
+     "hand_under60_frames_excl_f0": 0,
+     "hand_under60_first_last": [],
+     "whole_min_px": 165.7,
+     "pairs": {}
+    }
+   }
+  }
+ },
+ "s01a_flinch": {
+  "how": "src/qa_probes/s01a_flinch.mjs (step 6): its hand parts vs the whole of Brody, silgap.mjs, px at 1080x1920 (phone px = /3)",
+  "frames": [
+   {
+    "f": 0,
+    "t_s": 0,
+    "calls": 1,
+    "px_1080": 37,
+    "phone_px": 12.3,
+    "parts": "armL/head"
+   },
+   {
+    "f": 1,
+    "t_s": 0.033,
+    "calls": 3,
+    "px_1080": 38.2,
+    "phone_px": 12.7,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 2,
+    "t_s": 0.067,
+    "calls": 3,
+    "px_1080": 40.5,
+    "phone_px": 13.5,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 3,
+    "t_s": 0.1,
+    "calls": 3,
+    "px_1080": 44.9,
+    "phone_px": 15,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 4,
+    "t_s": 0.133,
+    "calls": 3,
+    "px_1080": 51.2,
+    "phone_px": 17.1,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 5,
+    "t_s": 0.167,
+    "calls": 3,
+    "px_1080": 59.3,
+    "phone_px": 19.8,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 6,
+    "t_s": 0.2,
+    "calls": 3,
+    "px_1080": 68.1,
+    "phone_px": 22.7,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 7,
+    "t_s": 0.233,
+    "calls": 3,
+    "px_1080": 76.6,
+    "phone_px": 25.5,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 8,
+    "t_s": 0.267,
+    "calls": 3,
+    "px_1080": 82.8,
+    "phone_px": 27.6,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 9,
+    "t_s": 0.3,
+    "calls": 3,
+    "px_1080": 85.8,
+    "phone_px": 28.6,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 10,
+    "t_s": 0.333,
+    "calls": 3,
+    "px_1080": 85.8,
+    "phone_px": 28.6,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 11,
+    "t_s": 0.367,
+    "calls": 1,
+    "px_1080": 85.8,
+    "phone_px": 28.6,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 12,
+    "t_s": 0.4,
+    "calls": 1,
+    "px_1080": 85.8,
+    "phone_px": 28.6,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 13,
+    "t_s": 0.433,
+    "calls": 1,
+    "px_1080": 85.7,
+    "phone_px": 28.6,
+    "parts": "fingersL2/head"
+   },
+   {
+    "f": 14,
+    "t_s": 0.467,
+    "calls": 1,
+    "px_1080": 85.7,
+    "phone_px": 28.6,
+    "parts": "fingersL2/head"
+   }
+  ],
+  "first_frame_at_or_over_60px_after_f0": 6,
+  "frames_under_60px_after_f0": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "frames": 2422,
+ "k": 4,
+ "sheets": [
+  "review_00_f0000-0188.jpg",
+  "review_01_f0192-0380.jpg",
+  "review_02_f0384-0572.jpg",
+  "review_03_f0576-0764.jpg",
+  "review_04_f0768-0956.jpg",
+  "review_05_f0960-1148.jpg",
+  "review_06_f1152-1340.jpg",
+  "review_07_f1344-1532.jpg",
+  "review_08_f1536-1724.jpg",
+  "review_09_f1728-1916.jpg",
+  "review_10_f1920-2108.jpg",
+  "review_11_f2112-2300.jpg",
+  "review_12_f2304-2421.jpg"
+ ],
+ "glitches": [],
+ "vs_master": {
+  "size": [
+   270,
+   480
+  ],
+  "mad_median": 0.832,
+  "mad_max": 1.091,
+  "mad_max_frame": 949,
+  "psnr_min_db": 44.5,
+  "psnr_min_frame": 949,
+  "psnr_median_db": 46.75,
+  "moving_frames_judged": 538,
+  "closer_to_a_neighbour": [],
+  "worst_margin": [
+   1.0135776996612549,
+   286
+  ]
+ },
+ "largest_non_cut_steps": [
+  [
+   2284,
+   29.88,
+   "FREEZE"
+  ],
+  [
+   759,
+   22.14,
+   "S06"
+  ],
+  [
+   2283,
+   15.72,
+   "FREEZE"
+  ],
+  [
+   2008,
+   12.84,
+   "S08c"
+  ],
+  [
+   2009,
+   11.55,
+   "S08c"
+  ],
+  [
+   2007,
+   11.46,
+   "S08c"
+  ],
+  [
+   2282,
+   10.77,
+   "FREEZE"
+  ],
+  [
+   999,
+   10.35,
+   "S08a"
+  ],
+  [
+   1000,
+   10.29,
+   "S08a"
+  ],
+  [
+   2010,
+   10.01,
+   "S08c"
+  ],
+  [
+   2011,
+   9.85,
+   "S08c"
+  ],
+  [
+   1001,
+   9.82,
+   "S08a"
+  ]
+ ]
+}
