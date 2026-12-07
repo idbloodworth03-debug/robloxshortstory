@@ -36,6 +36,11 @@ Precedence:
    - Slower pacing: about 14–20 beats of about 3–6 s each. The narrator runs about 2.9–3.6 words per second, no beat over 4.8 (see the pace note under Voices). The runtime is up to about 75 s, never padded.
    - Voices stay the same the whole time: one voice, one speed and one level per character. No whispering, no emotional delivery, no pitch shifts.
    - Write lines that work read flat.
+6. **Talk in the scene (the creator's note on Curfew Line Part 1).** The characters talk to each other in the moment: they
+   warn, react, argue and plan out loud ("Oh no. A Sweeper? Now?" / "Get down. We need to hide."). Most beats carry a short
+   back-and-forth. The narrator's voice-over only bridges, states the rule and gives the verdicts. Lines stay short and
+   still work read flat. Where this conflicts with the word share (A1), the narrator (A4) or the companion's line count
+   (A5), this note wins.
 
 > In the config:
 > - `length.seconds` up to 75
@@ -132,10 +137,10 @@ Precedence:
 - Up to about 75 s, never padded. The narrator runs about 2.9–3.6 words per second, no beat over 4.8 (direction 5, retuned to the narrator's voice).
 - About 14–20 beats. Spoken beats run about 3–6 s, with one new fact or event per beat. The hook pair is held to A3 and the CTA to A10.
 - **Word share (a guide):**
-  - narrator about 75%
-  - companion about 13%
-  - the patrol's broadcasts about 7%
-  - anyone else 5% at most
+  - narrator about 55–60% (voice-over and in-scene lines together)
+  - companion about 30–35%
+  - the patrol's broadcasts about 3–7%
+  - anyone else about 5%
 - **Shots:**
   - 12–20 main shots and at most 2 inserts
   - main shots 1.5–6 s, inserts 0.4–1.0 s
@@ -197,7 +202,7 @@ At most 3 speaking roles per part (narrator, companion, the patrol's broadcast v
 
 **companion** (the dry humour):
 - Personality: one oddly specific optimism or obsession (collecting useless things, rating every meal, naming every dog they see). Loyal, brave when it counts, useless at the wrong moment.
-- Lines: 3–4 per part, about 4–7 words each, and at most one catchphrase.
+- Lines: about 8–10 short lines per part (2–7 words), reacting in the moment, and at most one catchphrase (direction 6).
 - Decals: exactly one locked decal, never swapped and never blinking. All emotion goes into the body.
 - Signature colour: one warm, saturated element (a jacket or a hat) that stays the same all series.
 
