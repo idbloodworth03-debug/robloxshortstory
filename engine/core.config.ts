@@ -33,7 +33,7 @@ const core = {
     fps: 30,
     aspect: '9:16',                           // default; formats may allow '16:9' (long videos)
     sizes: { '9:16': [1080, 1920], '16:9': [1920, 1080] },
-    preview: { scale: 0.5, fps: 15, quality: 'draft', crf: 26 }, // the preview stage: 540x960 drafts; preview.mp4 x264 CRF
+    preview: { scale: 0.5, fps: 15, quality: 'draft', crf: 20 }, // the preview stage: 540x960 drafts; preview.mp4 x264 CRF
   },
 
   // runtime and pacing defaults (STORY: "Length and pace"); every format sets its own
@@ -105,7 +105,7 @@ const core = {
     intermediate: { codec: 'libx264', preset: 'medium', crf: 14, pixFmt: 'yuv420p' },
     workers: { max: 6 },                      // CPU cores - 1, at most this many
     gpu: 'auto',                              // 'auto' tries GPU WebGL first, falls back to SwiftShader
-    draft: { shadowMapSize: 1024, msaa: 0, motionBlur: false, dof: true, bloom: true }, // preview quality
+    draft: { shadowMapSize: 1024, msaa: 2, motionBlur: false, dof: true, bloom: true }, // preview quality (msaa 2: no jagged edges in look checks)
   },
 
   // B2 finishing + C4 edit effects
@@ -113,7 +113,7 @@ const core = {
     dof: { aperture: { wide: [0.0004, 0.0007], close: [0.0009, 0.0016], macro: [0.003, 0.004] }, maxblur: [0.004, 0.014] },
     bloom: { strength: [0.35, 0.55], radius: [0.45, 0.55], threshold: [0.82, 0.95], bright: { strength: [0.25, 0.35], threshold: [1.0, 1.2] } },
     vignette: { from: 0.35, alpha: [0.5, 0.6] },
-    grain: 0.06,                              // mono, ±0.06 x 255, new seed per frame (mulberry32)
+    grain: 0,                                 // animated mono grain: off (the creator: it read as TV static). A format or grade may opt in, e.g. 0.01-0.02; ±grain x 255, new seed per frame (mulberry32)
     motionBlur: { shutterDeg: 180, subframes: { hold: 1, normal: [2, 4], snap: [5, 12] } },
     grades: {},                               // per-mood colour grades (engine/post); formats may add or tune them
     grade: 'neutral',                         // default grade when a shot names none (horror-comedy: 'night')

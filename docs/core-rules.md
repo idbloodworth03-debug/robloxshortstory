@@ -130,7 +130,7 @@ Length and pace:
 ### B1. The look in one paragraph
 
 The picture is made in three.js, not by AI. This paragraph is the written spec the 3D must match. Paste it into an image prompt only if I ask for AI concept images.
-"Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, arms ending in simple square block hands, heads smooth on top, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against [the format's palette]. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field, slight film grain. Vertical 9:16 framing. Every surface, screen and prop is blank and unlabeled, and the image is clean. The only characters are smooth plastic toy figures. The mood is [the format's mood], clean and family-safe."
+"Stylized 3D animation of blocky toy-figure characters, like a polished indie video-game cutscene. Each character has a short cylindrical head with a flat printed 2D cartoon face decal (simple oval eyes, a single-line mouth, no nose), a square block torso, separate rectangular block arms and legs, arms ending in simple square block hands, heads smooth on top, and simple molded plastic hair or a cap. Smooth glossy plastic surfaces with softly rounded edges, chunky low-poly shapes, smooth plastic, not voxel. Saturated base colors on the characters against [the format's palette]. Clean CG game-engine render, cinematic lighting from one strong light source, shallow depth of field. Vertical 9:16 framing. Every surface, screen and prop is blank and unlabeled, and the image is clean. The only characters are smooth plastic toy figures. The mood is [the format's mood], clean and family-safe."
 
 > Format may override: the palette and the mood (horror-comedy: deep blue-black shadows, warm orange practicals and cold blue phone glow; spooky). Fixed in every niche: the figure style, glossy rounded plastic, one strong light source, blank surfaces, 9:16 by default (`cfg.video.aspect`; '16:9' only where a format allows it).
 
@@ -157,7 +157,7 @@ The picture is made in three.js, not by AI. This paragraph is the written spec t
   - on inserts with bright paper or a screen: strength 0.25–0.35, threshold 1.0–1.2
 - Finishing:
   - a vignette from 35% of the short side out to the corners, at 0.5–0.6 alpha
-  - animated mono film grain at 0.06 (uniform noise ±0.06×255 code values, the same on R, G and B), with a new seed every frame and per segment. Use a 32-bit integer PRNG (mulberry32 / Math.imul), never a floating-point LCG, which makes visible stripes.
+  - no animated film grain by default (`cfg.post.grain: 0`; the creator: at 0.06 it read as TV static and broke up in compression). A format or grade may opt in to a faint grain (0.01-0.02): uniform mono noise ±grain×255 code values, the same on R, G and B, a new seed every frame and per segment, from a 32-bit integer PRNG (mulberry32 / Math.imul), never a floating-point LCG, which makes visible stripes.
   - motion blur with a 180° shutter: 1 sub-frame on holds, 2–4 on normal moves, 5–12 on the fastest snaps
 - Compositing order for each frame:
   1. the rendered picture
