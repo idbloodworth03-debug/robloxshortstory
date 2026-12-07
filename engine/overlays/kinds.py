@@ -213,15 +213,26 @@ class Stamp(Base):
         super().__init__(*a)
         S = self.O['stamp']
         col = self.d.colour(self.s.get('colour', S.get('colour', 'red')))
-        t = self.d.text([(self.s['text'], col)], S['size'] * S['scale'], stroke=6, shadow=0)
         b, pad = S.get('border', 8), 26
-        w, h = int(t.w + 2 * pad + 2 * b), int(t.h + 2 * pad + 2 * b)
-        tile = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0))
-        dd = ImageDraw.Draw(tile)
-        dd.rounded_rectangle((10, 10, 10 + w, 10 + h), 16, outline=(0, 0, 0, 255), width=b + 6)
-        dd.rounded_rectangle((10, 10, 10 + w, 10 + h), 16, outline=col + (255,), width=b)
-        put(tile, t.img, 10 + w / 2 - t.ax, 10 + h / 2 - t.ay)
-        self.tile = tile.rotate(-S['tilt'], expand=True, resample=Image.BICUBIC)  # tilt -8 = rotated 8 deg clockwise
+
+        def build(size):
+            t = self.d.text([(self.s['text'], col)], size, stroke=6, shadow=0)
+            w, h = int(t.w + 2 * pad + 2 * b), int(t.h + 2 * pad + 2 * b)
+            tile = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0))
+            dd = ImageDraw.Draw(tile)
+            dd.rounded_rectangle((10, 10, 10 + w, 10 + h), 16, outline=(0, 0, 0, 255), width=b + 6)
+            dd.rounded_rectangle((10, 10, 10 + w, 10 + h), 16, outline=col + (255,), width=b)
+            put(tile, t.img, 10 + w / 2 - t.ax, 10 + h / 2 - t.ay)
+            return tile.rotate(-S['tilt'], expand=True, resample=Image.BICUBIC)  # tilt -8 = rotated 8 deg clockwise
+
+        size = S['size'] * S['scale']
+        self.tile = build(size)
+        room = self.env.safe[2] - self.env.safe[0] - 8  # Part 5: a long stamp ("RULE 5: BROKEN") shrinks to fit the safe zone
+        for _ in range(4):
+            if self.tile.width <= room:
+                break
+            size *= room / self.tile.width * 0.99
+            self.tile = build(size)
         cx, cy = S.get('centre', [500, 820])
         hw, hh = self.tile.width / 2, self.tile.height / 2
         cands = [cy, cy - 140, cy + 120, cy - 280, cy + 240]
@@ -370,6 +381,9 @@ class NameTag(Base):
         tb = (min(x, tip[0]), min(y, tip[1]), max(x + w, tip[0]), max(y + h, tip[1]))
         hit = sum(max(0, min(tb[2], k[2]) - max(tb[0], k[0])) * max(0, min(tb[3], k[3]) - max(tb[1], k[1]))
                   for k in env.keep_clear(fi))
+        if env.caption_band:  # Part 5: a tag in the caption band sits under the spoken captions, so a side there is not clear
+            b0, b1 = env.caption_band
+            hit += (tb[2] - tb[0]) * max(0, min(tb[3], b1) - max(tb[1], b0))
         return x, y, tip, hit + abs(dx) + abs(dy)  # prefer an unclamped spot clear of every face
 
     def sides(self):

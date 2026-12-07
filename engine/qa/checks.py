@@ -549,6 +549,9 @@ def locked_decals(q, p):
             for a in s.get('actions') or []:
                 if a.get('who') == k and a.get('do') in ('decal', 'blink', 'emote', 'expression'):
                     bad.append(f"{s['id']}: {k} {a['do']}")
+        spec = ((q.r.get('cast') or {}).get(k) or {}).get('spec') or {}
+        if 'decals' in spec and not spec['decals']:  # a character with `decals: []` has no face to print ('default' = none)
+            seen.discard('default')
         if q.roles.get(k) == 'threat' and seen - {'none', None}:
             bad.append(f'{k} (threat) wears a decal {sorted(map(str, seen))}')
         elif len(seen) > 1:

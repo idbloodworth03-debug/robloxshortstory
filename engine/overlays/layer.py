@@ -27,6 +27,7 @@ class Env:
         self.fps, self.W, self.H, self.N = tl['fps'], tl['w'], tl['h'], tl['frames']
         z = self.cfg['safeZone'][tl.get('aspect', '9:16')]
         self.safe = (z['x'][0], z['y'][0], z['x'][1], z['y'][1])
+        self.caption_band = tuple(z.get('captionBand') or ())  # (y0, y1): where spoken captions sit
         self.tracks, self.fx, self.carry = tracks, fx, carry or {}
         self.cast = resolved.get('cast') or {}
         self.freeze_hide = set(fx.freeze_cfg.get('hide', [])) if fx.freeze else set()

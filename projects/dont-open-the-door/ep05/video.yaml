@@ -6,7 +6,8 @@ title: 'One Second of Dark'
 part: 5
 overrides:                                   # approved finale exceptions (creator, script approval)
   endCard: { ctaWords: [6, 13] }             # the CTA is "Like and subscribe to never miss another short." (no like goal, no next part)
-  length: { seconds: [0, 84] }               # measured 82.7 s with the approved words (Part 4 ran 81.7 s); flagged at the preview stop
+  length: { seconds: [0, 84] }
+  captions: { keepMarginPx: 30 }             # finale: captions sit clearly below Brody's grin, not touching it               # measured 82.7 s with the approved words (Part 4 ran 81.7 s); flagged at the preview stop
 
 marks:
   reveal: 'L15.end'                          # "...one second of it." every sound cuts dead here
@@ -232,8 +233,8 @@ shots:
     props:
       - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
     actions:
-      - { who: brody, do: walk, to: [2.0, 3.2], at: 'L10.end', speed: 2.2 }      # stumbles out...
-      - { who: brody, do: sit, to: [2.0, 0, 3.2], seat: 0, at: 'L10.end+0.45', dur: 0.2 }   # ...and plops on the floor
+      - { who: brody, do: walk, to: [2.0, 3.2], at: 'L10.end-0.3', speed: 2.2 }  # stumbles out...
+      - { who: brody, do: sit, to: [2.0, 0, 3.2], seat: 0, at: 'L10.end+0.15', dur: 0.2 }   # ...and plops on the floor before he speaks
   - id: S11                                  # the light stays, propped on the floor; they run for the front door, toward us
     beats: [B11]
     set: apt_gb
@@ -257,7 +258,7 @@ shots:
     light: { rig: laundromat }
     camera: { preset: two-shot, on: brody, with: milo, params: { pos: [2.0, 5.2, 4.0], look: [1.9, 4.0, -6.6], lens: 50 } }
     cast:
-      brody: { at: [3.0, -6.4], facing: -40, decal: happy, overrides: { feet: { colors: ['#2f6fe0', null] } } }
+      brody: { at: [3.0, -6.4], facing: -40, overrides: { feet: { colors: ['#2f6fe0', null] } } }
       milo: { at: [0.8, -6.8], facing: 40, decal: default }
     props:
       - { kind: sandal, id: slide, hold: { who: milo, hand: R } }
@@ -311,7 +312,7 @@ shots:
     camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
-      brody: { at: [2.4, -4.2], facing: 0, decal: happy }
+      brody: { at: [2.4, -4.2], facing: 0 }   # his one locked grin (bible)
       guest: { at: [2.4, -7.3], facing: brody, still: true }
     props:
       - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
@@ -353,7 +354,7 @@ shots:
     camera: { preset: medium, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
-      brody: { at: [2.4, -4.2], facing: 0, decal: happy }
+      brody: { at: [2.4, -4.2], facing: 0 }   # his one locked grin (bible)
       guest: { at: [2.4, -7.3], facing: brody, still: true }
     props:
       - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
@@ -367,25 +368,26 @@ shots:
     camera: { preset: freeze, on: brody, params: { pos: [2.4, 6.2, 10.2], look: [2.4, 6.9, -5.5], lens: 52 } }
     post: { dof: false }                     # the Guest behind him stays sharp
     cast:
-      brody: { at: [2.4, -4.2], facing: 0, decal: happy }
+      brody: { at: [2.4, -4.2], facing: 0 }   # his one locked grin (bible)
       guest: { at: [2.4, -7.3], facing: brody, still: true }
     props:
       - { kind: takeoutBox, id: nuggets, hold: { who: brody, hand: L } }
     actions:
       - { who: guest, do: reach, target: brody, hand: R, rise: 0, short: 0.9 }
     fx:
-      - { do: freeze, at: 0.4, ring: guest }
+      - { do: freeze, at: 0.1, ring: guest }   # held 4.5 s
 
 sfx:
   - { id: door.knock, at: B05, gain: 0 }               # 3:00 AM, the front door: the TEST
   - { id: bwomp, at: 'L08c.end+0.05' }                 # comic sound just after "Obviously."
   - { id: sting.horror, at: B09, gain: -10 }           # the light finds it, frozen mid-reach
   - { id: door.creak, at: 'L10@bathroom', gain: -6 }
-  - { id: hit.thud, at: 'L10.end+0.62', gain: -6 }     # Brody plops on the floor
+  - { id: hit.thud, at: 'L10.end+0.32', gain: -6 }     # Brody plops on the floor (clear of his first word)
   - { id: womp, at: 'L10b.end+0.05' }
   - { id: pop, at: 'L12@slide', gain: -4 }
   - { id: door.latch, at: B15, gain: 0 }               # the breaker CLUNK; then total silence to the peak
   - { id: hit.slam, at: peak, gain: 0 }                # the lights slam back: the loudest sound
+  - { id: sting.horror, at: peak, gain: 0 }            # ...with the scare hit under it, so the peak outweighs every line
   - { id: hit.thud, at: 'L18c@Broken', gain: -3, pan: 0.2 }   # the stamp
   - { id: sting.comedy, at: B19, gain: -8 }            # the freeze stinger, under the peak
 
@@ -406,7 +408,7 @@ silence:
   - { from: 'B15+0.2', to: peak }            # fx and music at digital zero after the CLUNK (1.1 s)
 
 overlays:
-  - { type: label, text: "DON'T OPEN THE DOOR - PART 5", from: B02, to: B19 }
+  - { type: label, text: "DON'T OPEN THE DOOR - PART 5", from: B02, to: end }
   - { type: tally, text: "RULES BROKEN: [COUNT]", start: 4, from: B02, to: B19, steps: [ { at: 'L18c@Broken', value: '+1' } ] }
   - { type: readout, text: "6:23 PM", from: B02, to: B05 }
   - { type: readout, text: "3:00 AM", from: B05, to: B12 }
@@ -415,7 +417,7 @@ overlays:
   - { type: corner_pop, text: "MILO NO.", at: 'L07b.end' }
   - { type: name_tag, who: brody, text: "BRODY – RESCUED. SKILLS: STILL 0", from: 'L10b', to: B11 }
   - { type: sfx_caption, text: "CLUNK.", at: B15 }
-  - { type: list, style: handwritten, items: ["5. COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT."], circle: 1, from: L18, until: 'L18+4.2' }
+  - { type: list, style: handwritten, items: ["5. COUNT EVERYONE BEFORE BED. ONE EXTRA? DON'T SAY IT."], circle: 1, from: 'L18@says', until: 'L18+4.2', top: 880 }   # mid-screen under Milo's face, clear of the clock and tally
   - { type: stamp, text: "RULE 5: BROKEN", at: 'L18c@Broken' }
   - { type: end_card, lines: ['LIKE +', 'SUBSCRIBE'], from: B19, to: end }
 
