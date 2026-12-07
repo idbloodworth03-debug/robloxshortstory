@@ -24,7 +24,7 @@
 import * as THREE from 'three';
 import { makeLaundryBasket, basketOnHip, LAUND, aimLimbP4 } from '../../lib/ep04-set.js';
 import { EASE, remap } from '../../lib/anim-g4.js';
-import { P, v3, r2, laundBase, bakeL, makeBrodyL, makeMiloL, groundFig, feetY, standAt, pixels, layoutL, screenBox, wordAt, V } from '../../lib/ep04-shots-laund.js';
+import { P, v3, r2, laundBase, bakeL, makeBrodyL, makeMiloL, groundFig, feetY, plantLegs, standAt, pixels, layoutL, screenBox, wordAt, V } from '../../lib/ep04-shots-laund.js';
 import { p4State, dryerAngleAt, OPEN_P4 } from '../../lib/ep04-set.js';
 import { segOfG3, beatT, animBakeG3, snapRig, gaitFeet, poseWalk, aimArm, breathe, keysF, hermiteF, sine, smooth, overshoot, clamp01, lerp, frameOf, F, FPS, meshPoints, localBox, hitsBox, makeGait, frontWallHits, minGap } from '../../lib/ep04-anim-g3.js';
 
@@ -145,15 +145,15 @@ async function stillS08({ W, H, params, renderer }) {
 // each boy against the leaf (+ push bar, pull handle) and the front wall / jambs, the boy-boy gap, the touchdowns.
 const PI = Math.PI;
 const S08_ANIM = {
-  milo_a: {   // the grip on the pull (f0-2), round the swinging leaf, side-on (facing the glass) down the 3.36-wide gap between leaf and jamb, in on f16, the curve to the washers
-    x: [[0, 3.1], [2, 3.07], [4, 2.72], [7, 1.85], [10, 1.05], [13, 0.4], [16, -0.1], [18, -0.12], [20, -0.22], [22, -0.58], [25, -1.3], [29, -2.05], [34, -2.66], [40, -2.95], [46, -3]],
-    z: [[0, 2.7], [2, 2.72], [4, 2.68], [7, 2.45], [10, 1.95], [13, 1.1], [16, 0.1], [18, -0.65], [20, -1.38], [22, -2.1], [25, -2.5], [29, -2.6], [34, -2.42], [40, -2.2], [46, -2.1]],
-    yaw: [[0, 4.49], [3, 4.55], [7, 4.75], [10, 5], [13, 5.13], [16, 5.05], [18, 4.85], [20, 4.6], [22, 4.35], [25, 4.3], [29, 4.15], [34, 3.95], [40, 3.72], [46, 3.64]],
-    lean: [[0, -0.06], [2, -0.08], [4, 0.06], [8, 0.12], [14, 0.08], [22, 0.06], [30, 0.02], [44, 0]],
+  milo_a: {   // the grip on the pull (f0-2), round the swinging leaf, side-on (facing the glass) down the 3.36-wide gap between leaf and jamb, over the threshold ~f16; then (Fix phase, look review: he ran at the lens in ~9 frames with 5-frame steps and stepped in place after) he slows to a calm walk: three 8-10-frame steps (L f16, R f24, L f34, R f44) curving in to his spot by the washers, a closing step (L f52), still from f54
+    x: [[0, 3.1], [2, 3.07], [4, 2.72], [7, 1.85], [10, 1.05], [13, 0.4], [16, 0.1], [20, 0.02], [25, -0.1], [31, -0.7], [38, -1.65], [45, -2.5], [50, -2.9], [54, -3]],
+    z: [[0, 2.7], [2, 2.72], [4, 2.68], [7, 2.45], [10, 1.95], [13, 1.1], [16, 0.35], [20, -0.5], [25, -1.35], [31, -2.15], [38, -2.45], [45, -2.35], [50, -2.15], [54, -2.1]],
+    yaw: [[0, 4.49], [3, 4.55], [7, 4.75], [10, 5], [13, 5.13], [16, 5.05], [20, 4.8], [25, 4.45], [31, 4.2], [38, 3.95], [45, 3.75], [50, 3.66], [54, 3.64]],
+    lean: [[0, -0.06], [2, -0.08], [4, 0.06], [8, 0.12], [14, 0.08], [22, 0.05], [36, 0.03], [48, 0]],
     steps: [
       { side: 'L', up: 2, tm: 0 }, { side: 'R', up: 7, tm: 0 }, { side: 'L', down: 6, up: 12 }, { side: 'R', down: 11, up: 17 },
-      { side: 'L', down: 16, up: 22 }, { side: 'R', down: 21, up: 27 }, { side: 'L', down: 26, up: 32 }, { side: 'R', down: 31, up: 37 },
-      { side: 'L', down: 36, up: 42 }, { side: 'R', down: 41, tm: 56 }, { side: 'L', down: 46, tm: 56 }],
+      { side: 'L', down: 16, up: 26 }, { side: 'R', down: 24, up: 36 }, { side: 'L', down: 34, up: 46 },
+      { side: 'R', down: 44, tm: 56 }, { side: 'L', down: 52, tm: 56 }],
     lift: 0.3, track: 0.5,
   },
   brody_a: {   // on the strip f10-14 (S08.png), out wide of the leaf's edge with the basket, then side-on (basket hip first) through the gap, in on ~f47, the turn to the room
@@ -172,15 +172,19 @@ const S08_ANIM = {
   creep: { from: 48, to: 123, zoom: 1.07 },
   wave: { fwd: 48, from: 92, ramp: 6, c: -2.85, a: 0.18, ref: 98.58 },   // armR.z = c - a sin(2 pi (f - ref) / 13): -2.80 on f98 and f124 (the stills)
   brody_c: {
-    x: [[0, 0], [6, 0], [12, 0.05], [18, 0.15], [23, 0.7], [28, 1.35], [34, 1.9], [44, 2.3], [56, 2.45], [71, 2.42], [84, 2.4], [98, 2.25], [110, 2.15], [124, 2.08]],
-    z: [[0, -2.3], [6, -1.55], [12, -0.6], [18, 0.45], [23, 0.95], [28, 1.35], [34, 1.85], [44, 2.4], [56, 2.75], [71, 3.05], [84, 3.78], [98, 4.12], [110, 4.28], [124, 4.5]],
+    x: [[0, 0], [6, 0], [12, 0.05], [18, 0.15], [23, 0.7], [28, 1.35], [34, 1.9], [44, 2.3], [56, 2.45], [71, 2.42], [84, 2.4], [98, 2.25], [110, 1.97], [124, 1.82]],
+    z: [[0, -2.3], [6, -1.55], [12, -0.6], [18, 0.45], [23, 0.95], [28, 1.35], [34, 1.85], [44, 2.4], [56, 2.75], [71, 3.05], [84, 3.75], [98, 4.1], [110, 4.32], [124, 4.5]],
     yaw: [[0, 0], [4, -0.3], [9, -1], [14, -1.1], [19, -1.05], [24, -0.8], [29, -0.45], [35, -0.2], [44, -0.05], [60, 0], [84, -0.1], [98, -0.12], [124, -0.12]],
     lean: [[0, 0.1], [4, 0.14], [10, 0.1], [24, 0.05], [40, 0.02], [60, 0]],
     steps: [{ side: 'R', up: 6, tm: -2 }, { side: 'L', up: -4, tm: -9 }, { side: 'L', down: 4, up: 12 },
       { side: 'R', down: 11, up: 19 }, { side: 'L', down: 18, up: 26 }, { side: 'R', down: 25, up: 34 },
       { side: 'L', down: 33, up: 43 }, { side: 'R', down: 42, up: 53 }, { side: 'L', down: 52, up: 63 },
-      { side: 'R', down: 62, up: 73 }, { side: 'L', down: 71, up: 104, at: [2.8, 3.2] }, { side: 'R', down: 84, at: [1.55, 4.08] },
-      { side: 'L', down: 124, at: [2.95, 5.09] }],
+      { side: 'R', down: 62, up: 73 }, { side: 'L', down: 71, up: 109, at: [2.75, 3.2] }, { side: 'R', down: 84, up: 101, at: [1.3, 4.0] },
+      { side: 'R', down: 109, at: [0.7, 3.7] }, { side: 'L', down: 124, at: [2.95, 5.3] }],   // (Fix phase, sync review: on f124 the green slide was hidden behind the
+      // door's stile and his own right leg) once the leaf has swung back past him (f100) his path eases 0.4 to frame right
+      // and two last steps open into the approved S08-b16-end stance: the right (blue) foot out to his right (f101-109),
+      // the left (green) foot forward and out to his left (f109-124: the last slap lands on f124, the event), half its
+      // length past the light's clean edge (z 5.4), clear of the stile and the right leg; the green reads in the clear glass f118-124
     lift: 0.22, track: 0.55,
   },
   milo_c: {
@@ -226,21 +230,22 @@ async function animS08({ W, H, params, renderer }, seg) {
       const f = fr(tt);
       // Milo: the yank (f0-2 his right hand hooked on the leaf's edge, let go by f4), the hurried entry, the stop
       resetM(); const pm = gM.pose(tt);
-      poseWalk(milo, { ...pm, armK: lerp(0.5, 1.0, smooth((f - 3) / 6)) * (1 - 0.75 * smooth((f - 36) / 10)), arms: { L: true, R: true } });
+      poseWalk(milo, { ...pm, armK: lerp(0.5, 1.0, smooth((f - 3) / 6)) * (1 - 0.75 * smooth((f - 42) / 10)), arms: { L: true, R: true } });
       const hook = 1 - smooth((f - 1) / 2.5);
       if (hook > 0) aimArm(milo, mr.armR, leaf.localToWorld(edgeL.clone()), hook);
-      // f39 'corner': the shoulders drop (arms to the still's hang, a breath out); breathing from f48, 0 at f66 (S08-end)
-      const drop = smooth((f - 39) / 9);
+      // 'corner' (Fix phase: f45, as the last step settles; was f39 mid-stride): the shoulders drop (arms to the still's
+      // hang, a breath out); breathing from f50, 0 at f66 (S08-end)
+      const drop = smooth((f - 45) / 9);
       if (drop > 0) {
         const qa = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, 0, 0.02)), qb = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, 0, -0.02));
         mr.armL.quaternion.slerp(qa, drop); mr.armR.quaternion.slerp(qb, drop);
       }
       // the head: on the pull, then turned to his right (into the room) through the side-on squeeze, round to the room, down on 'corner'
-      const down = smooth((f - 39) / 12);
+      const down = smooth((f - 45) / 12);
       hs(milo, lerp(keysF([[0, 0.05], [8, -0.05], [20, -0.12]], tt), 0.12, down), lerp(keysF([[0, -0.2], [6, -0.55], [14, -0.75], [19, -0.35], [25, 0.2]], tt), 0, down), 0);
-      const sag = -0.05 * Math.sin(Math.PI * clamp01((f - 39) / 24)) ** 2;   // the breath out, back by f63
+      const sag = -0.05 * Math.sin(Math.PI * clamp01((f - 44) / 20)) ** 2;   // the breath out, back by f64
       mr.body.position.y += sag; mr.legL.position.y -= sag; mr.legR.position.y -= sag;
-      if (f >= 44) breathe(milo, tt, { amt: smooth((f - 44) / 10), anchor: F(66) });
+      if (f >= 50) breathe(milo, tt, { amt: smooth((f - 50) / 10), anchor: F(66) });
       milo.updateMatrixWorld(true);
       // Brody: out of the black, a stop on the strip (f10-17), the basket in first, the turn to the room
       resetB(); const pb = gB.pose(tt);
@@ -251,7 +256,7 @@ async function animS08({ W, H, params, renderer }, seg) {
       brody.updateMatrixWorld(true);
       focus = mr.head.getWorldPosition(V());
     };
-    subs = (t) => { const f = frameOf(t); return f <= 22 ? 4 : f <= 62 ? 3 : 1; };
+    subs = (t) => { const f = frameOf(t); return f <= 13 ? 4 : f <= 56 ? 8 : f <= 62 ? 3 : 1; };   // (Fix phase) 8 sub-frames while he walks up near the lens: the legs smear, no see-through copies
   } else if (id === 'S08b') {
     const C = A.creep;
     crop = (tt) => 1 + (C.zoom - 1) * sine((fr(tt) - C.from) / (C.to - C.from));
@@ -262,6 +267,10 @@ async function animS08({ W, H, params, renderer }, seg) {
       const f = fr(tt);
       resetB(); const pb = gB.pose(tt);
       poseWalk(brody, { ...pb, armK: 0.6 * smooth((f - 4) / 8), arms: { L: true, R: true } });
+      // (Fix phase) both soles down in the wide stances: the rigid legs left the farther planted sole 0.04-0.08 over the
+      // floor; that leg's hip pivot drops by its own error (plantLegs: hidden inside the shorts)
+      const hover = ['L', 'R'].filter((sd) => pb.feet[sd].planted && feetY(brody)[sd] > 0.002).map((sd) => (sd === 'L' ? br.legL : br.legR));
+      if (hover.length) plantLegs(brody, hover);
       // f0: both hands on the push bar (the bang), released as the door outruns them (gone by f6)
       const push = 1 - smooth((f - 1) / 5);
       if (push > 0) { aimArm(brody, br.armL, leaf.localToWorld(bar(0.75)), push); aimArm(brody, br.armR, leaf.localToWorld(bar(-0.75)), push); }
@@ -288,7 +297,7 @@ async function animS08({ W, H, params, renderer }, seg) {
       hs(milo, 0, 0, 0); milo.updateMatrixWorld(true);
       focus = V(0.3, 3.4, 1.8).lerp(br.head.getWorldPosition(V()), 0.5);
     };
-    subs = (t) => { const f = frameOf(t); return f <= 14 ? 4 : (f >= 86 && f <= 100 ? 4 : 2); };
+    subs = (t) => { const f = frameOf(t); return f <= 14 ? 8 : f >= 86 && f <= 100 ? 6 : f >= 124 ? 1 : 2; };   // (Fix phase) 8 on the bang-open step (no see-through slide copies), 6 on Milo's arm-in, the last frame before the black sharp
   }
   const setState = (tt) => { world(tt); setFigs(tt); };
   setState(0);
@@ -315,7 +324,11 @@ async function animS08({ W, H, params, renderer }, seg) {
         const fy = feetY(fig); row[nm + 'Feet'] = [fy.L, fy.R];
       }
       if (milo.visible && brody.visible && (f % 3 === 0)) row.gap = minGap(meshPoints(milo, 4), meshPoints(brody, 4));
-      if (id === 'S08c') { const h = mr.armR.localToWorld(V(0, -1.9, 0)); row.mHandPx = pixels(camera, W, H, { h }).h.slice(0, 2); row.bHeadPx = pixels(camera, W, H, { h: br.head.getWorldPosition(V()) }).h.slice(0, 2); }
+      if (id === 'S08c') { const h = mr.armR.localToWorld(V(0, -1.9, 0)); row.mHandPx = pixels(camera, W, H, { h }).h.slice(0, 2); row.bHeadPx = pixels(camera, W, H, { h: br.head.getWorldPosition(V()) }).h.slice(0, 2);
+        // the green (left) slide vs the leaf's free stile on screen, and the slide's toe/heel against the light's clean edge
+        const gs = br.legL.userData.slide, gb = new THREE.Box3().setFromObject(gs), bb = new THREE.Box3().setFromObject(br.legR.userData.slide);
+        const q = pixels(camera, W, H, { g: gb.getCenter(V()), b: bb.getCenter(V()), st0: leaf.localToWorld(V(LAUND.door.leafW, 0.2, 0)), st1: leaf.localToWorld(V(LAUND.door.leafW, 1.2, 0)) });
+        row.green = { px: q.g.slice(0, 2), z: [+gb.min.z.toFixed(2), +gb.max.z.toFixed(2)], y: +gb.min.y.toFixed(2) }; row.bluePx = q.b.slice(0, 2); row.stilePx = [q.st0.slice(0, 2), q.st1.slice(0, 2)]; }
       if (id === 'S08a') { row.mFacePx = pixels(camera, W, H, { h: mr.head.localToWorld(V(0, 0, 0.62)) }).h.slice(0, 2); row.bFacePx = pixels(camera, W, H, { h: br.head.localToWorld(V(0, 0, 0.62)) }).h.slice(0, 2); }
       out.push(row);
     }

@@ -95,9 +95,10 @@ TITLE = 'Part 4 "Never Dark" preview'
 #           lens (scene file, camera, camera): the two frames are from two cameras of that scene with the SAME position
 #           (S05.js CAMERA, fov 81, and CAMERA_B08, fov 74, re-aimed): the first frame is re-projected into the second
 #           camera (an exact homography for a camera that only turns and zooms: every depth maps alike), then compared.
-# Not here: S01b's other frames (a slow push along the lens: every pixel moves), S02b L0-L29 (the B03 raise is still
-# settling on it), S05b L9-L59 (Milo lifts the flashlight onto the TV and walks away: the light on it moves; its edges
-# are compared across the move), S03a/b, S06, S07 (it is not on screen). The boxes come from this step's temporal-
+# Not here: S01b's other frames (a slow push along the lens: every pixel moves), S02b L0-L41 (the B03 raise is still
+# settling on it: since the step-4 Fix phase the close's cheat bulb, and with it the key and fill on the hand, rises
+# over L0-L42 so the shadow slide is on screen; its edges are compared across it, L0 vs L66), S05b L9-L59 (Milo lifts
+# the flashlight onto the TV and walks away: the light on it moves; its edges are compared across the move), S03a/b, S06, S07 (it is not on screen). The boxes come from this step's temporal-
 # difference maps of each span (where the monster sits and nothing else changes: S01a's forearm box stops at x 576,
 # where the beam re-lights the wall as Brody shrinks away under the hand; the S02b box stops short of the lit door jamb
 # at x 408, whose rim changes with the raise).
@@ -107,9 +108,9 @@ MONSTER_CHECK = {
               ('S01a', 0, 51, (380, 0, 576, 560), 'raised forearm and its end'),
               ('S02a', 0, 84, (80, 60, 740, 660), 'hand and fingers'),
               ('S02a', 0, 84, (0, 80, 180, 720), 'blazer sleeve'),
-              ('S02b', 30, 66, (80, 60, 400, 320), 'palm and knuckles'),
-              ('S02b', 30, 66, (440, 180, 700, 660), 'fingers'),
-              ('S02b', 30, 66, (0, 80, 180, 720), 'blazer sleeve'),
+              ('S02b', 42, 66, (80, 60, 400, 320), 'palm and knuckles'),
+              ('S02b', 42, 66, (440, 180, 700, 660), 'fingers'),
+              ('S02b', 42, 66, (0, 80, 180, 720), 'blazer sleeve'),
               ('S04', 0, 76, (0, 120, 540, 1360), 'head, lens, blazer, legs'),
               ('S04', 0, 76, (340, 160, 880, 520), 'raised hand over Brody'),
               ('S05a', 0, 30, (460, 380, 1040, 1120), 'whole, in his doorway'),

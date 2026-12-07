@@ -1,10 +1,11 @@
 // S14 (Part 4 "Never Dark", B13 from the cut on 'If' 0:53.0, and B14 from the cut on 'It' 0:58.87): Milo, chest up, the
 // thinking shot. RE-STAGE B (step 4, approved by the creator: "raise the S14 camera"): the lens raised to 4.4 (0.4 above
 // his shoulders, about his chin's height; the old lens sat at 4.0, 3.6 away, tilted up 13 degrees from under his chin, so
-// the flat underside of his head was the biggest shape), 4.0 away, 13 degrees round from his facing toward his left (the
-// window side, the same side of the line as before), looking slightly up (1.8 degrees). His head turned 17 degrees to his
+// the flat underside of his head was the biggest shape), 4.7 away (Fix phase; 4.0 before), 13 degrees round from his
+// facing toward his left (the window side, the same side of the line as before), about level (0.9 degrees down; the
+// head kept above the caption band). His head turned 17 degrees to his
 // right and tipped back 25 degrees: his face three-quarter front to the lens, so it reads at phone size (both eyes, the
-// brows, the mouth; the near eye about 16 x 28 px at 360 x 640), his eyeline going up-left into the open frame, to the
+// brows, the mouth; the near eye about 14 x 24 px at 360 x 640, 17 x 29 at the push's end), his eyeline going up-left into the open frame, to the
 // glowing ceiling panels that fill the top third of the frame above and behind his head; the underside of his head is a
 // narrow band under the face. Lit flat from everywhere (the shadowless rig: no shadow under his chin, none in his eye
 // sockets). His hair matte black (the bible's lock; mean luminance about 32-36, < 70). A slow push-in (12.5 %).
@@ -34,9 +35,14 @@ export const MILO_S14 = { spot: [1.73, 0, -5.91], yaw: 0.3 };
 // above his head's centre, side = the aim point along the lens's right (negative: he sits right of centre, looking
 // up-left into the open frame), fov (vertical).
 export const CAM_S14 = {
-  start: { az: 0.22, dist: 4.0, y: 4.4, up: -0.129, side: -0.18, fov: 60 },   // pitch up 1.8 deg (the lens 0.4 above his shoulders)
-  end: { az: 0.22, dist: 3.5, y: 4.42, up: -0.107, side: -0.16, fov: 58 },     // the push: 12.5 % of the distance
+  start: { az: 0.22, dist: 4.7, y: 4.4, up: -0.33, side: -0.15, fov: 60 },   // (Fix phase) about level (0.9 deg down), the lens 0.4 above his shoulders
+  end: { az: 0.22, dist: 4.15, y: 4.42, up: -0.375, side: -0.12, fov: 58 },   // the push: 11.7 % of the distance
 };
+// (Fix phase, look review: the chin underside sat in the caption band, y 1204-1269, and the hair reached x 991 at the
+// push's end) the lens 0.7 further back (4.0 -> 4.7, the push 4.7 -> 4.15) and aimed 0.2-0.27 lower: his head is about
+// 15 % smaller and sits higher, so the whole head box stays in y 434-1108 (top zone < 330 and caption band 1150-1270
+// clear) and x 276-906 (side columns clear) on every frame of the push, the panels still fill the top third above and
+// behind it; the near eye 14 x 24 px at phone size at the push's start, 17 x 29 at its end.
 // his head: the S09 look-down it lifts from (S09-b13's pitch), the chin-up pitch, its yaw (toward the lens side +), and
 // the two ticks (B14): each a change of yaw / pitch / roll from the last look
 export const HEAD_S14 = { down: 0.5, downYaw: 0, tilt: -0.44, yaw: -0.3, roll: -0.05,
