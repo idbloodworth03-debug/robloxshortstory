@@ -2,6 +2,8 @@
 #   blender -b -P engine/blender/render.py -- <shot@t.glb> [out.png] [--engine cycles|eevee] [--samples 64] [--scale 1]
 #           [--gpu] [--view AgX] [--world-k 0.318] [--sun-k 1] [--spot-k 1] [--no-fog]
 #   or, with Blender's Python module (pip bpy):  python engine/blender/render.py <shot@t.glb> ...
+# An .exr output is linear light for engine/blender/composite.ts (the engine's own glow, grade, grain and vignette);
+# a .png output is a finished picture through Blender's view transform.
 # The .json sidecar next to the .glb (same name) carries what glTF cannot: the hemisphere/ambient light (made the
 # world light), the flat sky card (what the camera sees behind the set), linear fog (mixed into every material by
 # camera distance, as three.js does), the exposure and the lens. The engine posed everything; this only renders it.
@@ -219,7 +221,13 @@ else:
             notes.append('no GPU found: rendered on the CPU')
 
 scene.render.film_transparent = False
-scene.render.image_settings.file_format = 'PNG'
+if out.lower().endswith('.exr'):  # linear light, no view transform: the engine's post finishes it (composite.ts)
+    scene.render.image_settings.file_format = 'OPEN_EXR'
+    scene.render.image_settings.color_depth = '16'
+    scene.render.image_settings.exr_codec = 'ZIP'
+    scene.render.image_settings.color_mode = 'RGB'
+else:
+    scene.render.image_settings.file_format = 'PNG'
 scene.render.filepath = out
 bpy.ops.render.render(write_still=True)
 print(f'  ok   {os.path.basename(out)}  ({scene.render.engine}, {scene.render.resolution_x}x{scene.render.resolution_y})')

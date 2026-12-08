@@ -229,4 +229,8 @@ cache. Blender renders the file; the engine still owns every pose, camera and ti
 `blender -b -P engine/blender/render.py -- <shot@t.glb> [out.png] [--engine cycles|eevee] [--samples N] [--gpu]`
 (or `python engine/blender/render.py ...` with the `bpy` module) renders it: the hemisphere light becomes the world
 light, the sky card the camera background, the linear fog is mixed into every material by camera distance, the
-exposure is the engine's. Not reproduced yet: the engine's colour grade, film grain, bloom and motion blur.
+exposure is the engine's. Give it an `.exr` output to keep the linear light for the next step.
+`node engine/blender/composite.ts <project> <video> S12@2.55 ...` runs that `.exr` through the engine's own post chain
+(depth of field, bloom, ACES, lift/gamma/gain, saturation, contrast, vignette, grain): it loads the shot job and swaps
+only the beauty pass for the Blender image, so the look stays the engine's. Writes `<shot>@<t>.final.png`.
+Not reproduced yet: embers (point sprites), the environment-map fill (Blender is a little darker), motion blur.
