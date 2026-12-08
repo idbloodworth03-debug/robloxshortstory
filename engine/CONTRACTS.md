@@ -233,4 +233,12 @@ exposure is the engine's. Give it an `.exr` output to keep the linear light for 
 `node engine/blender/composite.ts <project> <video> S12@2.55 ...` runs that `.exr` through the engine's own post chain
 (depth of field, bloom, ACES, lift/gamma/gain, saturation, contrast, vignette, grain): it loads the shot job and swaps
 only the beauty pass for the Blender image, so the look stays the engine's. Writes `<shot>@<t>.final.png`.
-Not reproduced yet: embers (point sprites), the environment-map fill (Blender is a little darker), motion blur.
+Whole shots: `export.ts <project> <video> --anim S08` records every frame at the render fps (`--draft` at the preview
+fps; `--probe` only reports) and writes `<shot>.anim.glb` plus `<shot>.anim.json` with per-frame tracks: world matrices of
+everything that moves, visibility, face-decal swaps (with a hidden proxy per decal so every one is in the file), light
+strengths and colours, materials that flicker, the lens, and point sprites (dust motes) with their drift and colour.
+`render.py <shot>.anim.glb [--frames a-b] [--blur] [--blend f.blend]` keys all of it and renders
+`<shot>.anim.frames/0000.exr ...` (frames already there are kept, so a stopped render resumes); sprites become tiny
+glowing spheres the size three draws them; `--blur` turns on motion blur on the frames where the engine blurs.
+`composite.ts <project> <video> --anim S08` runs every frame through the engine's post and encodes `<shot>.blender.mp4`.
+Not reproduced yet: the environment-map fill (Blender is a little darker).

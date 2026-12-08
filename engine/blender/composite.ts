@@ -3,9 +3,11 @@
 // engine's: depth of field (from the engine's own depth of the same posed scene), glow (bloom), ACES at the shot's
 // exposure, the colour grade, vignette and grain. So a Blender frame and an engine frame differ only in the lighting.
 //   node engine/blender/composite.ts <project> <video> <shot>@<t> ...      (out/blender/<p>/<v>/<shot>@<t>.exr -> .final.png)
+//   node engine/blender/composite.ts <project> <video> --anim S08 ...       (<shot>.anim.frames/*.exr -> <shot>.anim.final/*.png -> <shot>.blender.mp4)
 // Lives outside ENGINE_3D_DIRS: it changes no render code, so the clip cache stays valid.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { loadCtx } from '../lib/project.ts';
 import { shotJob } from '../render/jobs.ts';
 import { Worker } from '../render/session.ts';
@@ -59,8 +61,10 @@ export async function compositeFrame(worker: Worker, exr: Buffer, i: number): Pr
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const [project, video, ...picks] = process.argv.slice(2);
-  if (!project || !video || !picks.length) { console.error('usage: node engine/blender/composite.ts <project> <video> <shot>@<t> ...'); process.exit(2); }
+  const args = process.argv.slice(2);
+  const ANIM = args.includes('--anim');
+  const [project, video, ...picks] = args.filter((a) => !a.startsWith('--'));
+  if (!project || !video || !picks.length) { console.error('usage: node engine/blender/composite.ts <project> <video> <shot>@<t> ...  |  --anim <shot> ...'); process.exit(2); }
   const ctx = await loadCtx(project, video);
   const dir = abs(path.join('out', 'blender', project, video));
   const worker = await Worker.open(ctx.cfg);
@@ -69,13 +73,36 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const pick of picks) {
       const [id, ts] = pick.split('@');
       const shot = (ctx.resolved.shots ?? []).find((s: any) => s.id === id);
-      const exr = path.join(dir, `${pick}.exr`);
-      if (!shot || !fs.existsSync(exr)) { console.error(`  FAIL ${pick}: ${shot ? 'no ' + path.basename(exr) : 'no such shot'}`); failed++; continue; }
+      if (!shot) { console.error(`  FAIL ${pick}: no such shot`); failed++; continue; }
       const job = shotJob(ctx, shot, 'full');
-      await worker.load({ ...job, frames: 1, t0: Number(ts), image: 'png', scale: 1 });
+      if (!ANIM) {
+        const exr = path.join(dir, `${pick}.exr`);
+        if (!fs.existsSync(exr)) { console.error(`  FAIL ${pick}: no ${path.basename(exr)}`); failed++; continue; }
+        await worker.load({ ...job, frames: 1, t0: Number(ts), image: 'png', scale: 1 });
+        await installSwap(worker);
+        fs.writeFileSync(path.join(dir, `${pick}.final.png`), await compositeFrame(worker, fs.readFileSync(exr), 0));
+        console.log(`  ok   ${pick}.final.png`);
+        continue;
+      }
+      // a whole shot: <shot>.anim.frames/0000.exr ... -> <shot>.anim.final/0000.png ... -> <shot>.blender.mp4
+      const src = path.join(dir, `${id}.anim.frames`), dst = path.join(dir, `${id}.anim.final`);
+      const have = fs.existsSync(src) ? fs.readdirSync(src).filter((f) => f.endsWith('.exr')).sort() : [];
+      if (!have.length) { console.error(`  FAIL ${id}: no frames in ${path.relative(process.cwd(), src)}`); failed++; continue; }
+      fs.mkdirSync(dst, { recursive: true });
+      await worker.load({ ...job, image: 'png', scale: 1 });
       await installSwap(worker);
-      fs.writeFileSync(path.join(dir, `${pick}.final.png`), await compositeFrame(worker, fs.readFileSync(exr), 0));
-      console.log(`  ok   ${pick}.final.png`);
+      const t0 = Date.now();
+      for (const f of have) {
+        const i = Number(f.slice(0, 4));
+        fs.writeFileSync(path.join(dst, `${f.slice(0, 4)}.png`), await compositeFrame(worker, fs.readFileSync(path.join(src, f)), i));
+      }
+      const missing = job.frames - have.length;
+      console.log(`  ok   ${id}: ${have.length} frames composited in ${((Date.now() - t0) / 1000).toFixed(0)} s${missing ? ` (${missing} not rendered yet)` : ''}`);
+      if (!missing) {
+        const mp4 = path.join(dir, `${id}.blender.mp4`);
+        const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(job.fps), '-i', path.join(dst, '%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'slow', mp4]);
+        if (r.status) { console.error(`  FAIL ${id}: ffmpeg ${r.stderr}`); failed++; } else console.log(`  ok   ${path.basename(mp4)}`);
+      }
     }
   } finally { await worker.close(); }
   process.exit(failed ? 1 : 0);
