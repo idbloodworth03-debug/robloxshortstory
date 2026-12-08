@@ -1,6 +1,6 @@
 # Render one frame exported by engine/blender/export.ts in Blender (Cycles or EEVEE).
 #   blender -b -P engine/blender/render.py -- <shot@t.glb> [out.png] [--engine cycles|eevee] [--samples 64] [--scale 1]
-#           [--gpu] [--view AgX] [--world-k 0.8] [--sun-k 1] [--spot-k 1] [--no-fog]
+#           [--gpu] [--view AgX] [--world-k 0.318] [--sun-k 1] [--spot-k 1] [--no-fog]
 #   or, with Blender's Python module (pip bpy):  python engine/blender/render.py <shot@t.glb> ...
 # The .json sidecar next to the .glb (same name) carries what glTF cannot: the hemisphere/ambient light (made the
 # world light), the flat sky card (what the camera sees behind the set), linear fog (mixed into every material by
@@ -32,7 +32,8 @@ glb = os.path.abspath(pos[0])
 engine = opt.get('engine', 'cycles').lower()
 out = os.path.abspath(pos[1]) if len(pos) > 1 else glb[:-4] + f'.{engine}.png'
 side = json.load(open(glb[:-4] + '.json'))
-K_WORLD, K_SUN, K_SPOT = float(opt.get('world-k', 0.8)), float(opt.get('sun-k', 1.0)), float(opt.get('spot-k', 1.0))
+# three.js lights a Lambert surface with irradiance/pi: a hemisphere light of intensity I equals a Blender world of I/pi
+K_WORLD, K_SUN, K_SPOT = float(opt.get('world-k', 1 / math.pi)), float(opt.get('sun-k', 1.0)), float(opt.get('spot-k', 1.0))
 notes = []
 
 
@@ -122,14 +123,20 @@ if sky_png and os.path.exists(os.path.join(os.path.dirname(glb), sky_png)):
     nt.links.new(light_bg.outputs['Background'], mix.inputs[1])
     nt.links.new(cam_bg.outputs['Background'], mix.inputs[2])
     nt.links.new(mix.outputs['Shader'], outn.inputs['Surface'])
+elif side.get('background') and side['background'] != 'texture':  # a flat colour behind the set (night)
+    cam_bg, path, mix = N('ShaderNodeBackground'), N('ShaderNodeLightPath'), N('ShaderNodeMixShader')
+    cam_bg.inputs['Color'].default_value = (*lin(side['background']), 1)
+    nt.links.new(path.outputs['Is Camera Ray'], mix.inputs['Fac'])
+    nt.links.new(light_bg.outputs['Background'], mix.inputs[1])
+    nt.links.new(cam_bg.outputs['Background'], mix.inputs[2])
+    nt.links.new(mix.outputs['Shader'], outn.inputs['Surface'])
 else:
     nt.links.new(light_bg.outputs['Background'], outn.inputs['Surface'])
-    if side.get('background') and side['background'] != 'texture':
-        notes.append('flat background colour not reproduced (no sky card)')
 
-# ---- fog: three.js linear fog, mixed into each material by distance from the camera (not on no-fog materials)
+# ---- fog: three.js fog (linear, or exp2 = 1 - e^-(density d)^2), mixed into each material by its distance from the
+# camera, as three.js does (not on no-fog materials)
 fog = side.get('fog')
-if fog and 'near' in fog and not opt.get('no-fog'):
+if fog and not opt.get('no-fog'):
     fc = lin(fog['color'])
     for m in bpy.data.materials:
         if not m.use_nodes or m.name.split('.')[0].endswith('__nofog'):
@@ -139,22 +146,39 @@ if fog and 'near' in fog and not opt.get('no-fog'):
         if mo is None or not mo.inputs['Surface'].is_linked:
             continue
         src = mo.inputs['Surface'].links[0].from_socket
-        cd, mr, em, mx = t.nodes.new('ShaderNodeCameraData'), t.nodes.new('ShaderNodeMapRange'), t.nodes.new('ShaderNodeEmission'), t.nodes.new('ShaderNodeMixShader')
-        t.links.new(cd.outputs['View Distance'], mr.inputs['Value'])
-        mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = fog['near'], fog['far']
-        mr.clamp = True
+        cd, em, mx = t.nodes.new('ShaderNodeCameraData'), t.nodes.new('ShaderNodeEmission'), t.nodes.new('ShaderNodeMixShader')
+        if 'near' in fog:
+            fac = t.nodes.new('ShaderNodeMapRange')
+            t.links.new(cd.outputs['View Distance'], fac.inputs['Value'])
+            fac.inputs['From Min'].default_value, fac.inputs['From Max'].default_value = fog['near'], fog['far']
+            fac.clamp = True
+            fac_out = fac.outputs['Result']
+        else:
+            def op(kind, a, b=None):
+                n = t.nodes.new('ShaderNodeMath'); n.operation = kind
+                for j, v in enumerate((a, b)):
+                    if v is None:
+                        continue
+                    if isinstance(v, (int, float)):
+                        n.inputs[j].default_value = v
+                    else:
+                        t.links.new(v, n.inputs[j])
+                return n.outputs[0]
+            x = op('MULTIPLY', cd.outputs['View Distance'], fog['density'])
+            fac_out = op('SUBTRACT', 1.0, op('EXPONENT', op('MULTIPLY', op('MULTIPLY', x, x), -1.0)))
         em.inputs['Color'].default_value = (*fc, 1)
-        t.links.new(mr.outputs['Result'], mx.inputs['Fac'])
+        t.links.new(fac_out, mx.inputs['Fac'])
         t.links.new(src, mx.inputs[1])
         t.links.new(em.outputs['Emission'], mx.inputs[2])
         t.links.new(mx.outputs['Shader'], mo.inputs['Surface'])
-elif fog and 'density' in fog:
-    notes.append('exponential fog not reproduced')
 
 # ---- colour: exposure as the engine's, a filmic view transform
-views = [v.identifier for v in scene.view_settings.bl_rna.properties['view_transform'].enum_items]
-want = opt.get('view', 'AgX')
-scene.view_settings.view_transform = want if want in views else ('AgX' if 'AgX' in views else 'Filmic' if 'Filmic' in views else views[0])
+for v in (opt.get('view', 'AgX'), 'AgX', 'Filmic', 'Standard'):  # the list is dynamic: try in order
+    try:
+        scene.view_settings.view_transform = v
+        break
+    except TypeError:
+        notes.append(f'view transform {v} not available')
 scene.view_settings.look = 'None'
 scene.view_settings.exposure = math.log2(side.get('exposure', 1.0))
 if side.get('grade'):

@@ -1,6 +1,6 @@
 // Export posed shot frames as glTF (.glb) for rendering in Blender (engine/blender/render.py).
 //   node engine/blender/export.ts <project> <video> S12 S10@1.5 ...   (@t = seconds from the shot start; default mid-shot)
-// Writes out/blender/<project>/<video>/<shot>@<t>.glb plus a .json sidecar with what glTF cannot carry (background,
+// Writes out/blender/<project>/<video>/<shot>@<t>.glb, the engine's own render of that frame (.engine.png) and a .json sidecar with what glTF cannot carry (background,
 // fog, hemisphere/ambient/rect-area lights, exposure, the camera's lens, the scene's emissive and unlit materials).
 // The engine poses the frame exactly as the renderer does (same job, same time); Blender only renders it. Lives outside
 // ENGINE_3D_DIRS on purpose: it changes no render code, so the clip cache stays valid.
@@ -25,7 +25,7 @@ try {
     if (!shot) { console.error(`  FAIL ${id}: no such shot`); failed++; continue; }
     const job = shotJob(ctx, shot, 'full');
     const t = ts !== undefined ? Number(ts) : +(shot.dur / 2).toFixed(2);
-    const info = await worker.load({ ...job, frames: 1, t0: t, image: 'jpeg' });
+    const info = await worker.load({ ...job, frames: 1, t0: t, image: 'png' });
     const r = await worker.page.evaluate(async () => {
       const THREE: any = await import('/three/build/three.module.js');
       const { GLTFExporter }: any = await import('/three/examples/jsm/exporters/GLTFExporter.js');
@@ -72,11 +72,12 @@ try {
       const glb: ArrayBuffer = await new GLTFExporter().parseAsync([scene, camera], { binary: true, onlyVisible: true, maxTextureSize: 2048 });
       const u8 = new Uint8Array(glb); let s = '';
       for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000) as any);
-      return { glb: btoa(s), extra };
+      return { glb: btoa(s), extra, still: f.data };
     });
     if (r.error) { console.error(`  FAIL ${id}@${t}: ${r.error}`); failed++; continue; }
     const base = path.join(outDir, `${id}@${t}`);
     fs.writeFileSync(base + '.glb', Buffer.from(r.glb, 'base64'));
+    fs.writeFileSync(base + '.engine.png', Buffer.from(r.still, 'base64')); // the engine's own render of the same frame, to compare
     if (r.extra.backgroundImage) { const u = r.extra.backgroundImage; fs.writeFileSync(base + '.sky.png', Buffer.from(u.slice(u.indexOf(',') + 1), 'base64')); r.extra.backgroundImage = path.basename(base + '.sky.png'); }
     const side = { project, video, shot: id, t, w: job.w, h: job.h, exposure: info.exposure, grade: info.grade, rig: info.rig, light: job.light, ...r.extra };
     fs.writeFileSync(base + '.json', JSON.stringify(side, null, 1));
