@@ -226,3 +226,7 @@ the engine code that makes it). Unchanged parts rebuild in seconds. The engine n
 the shot camera, sun/spot/point lights) plus a `.json` sidecar with what glTF cannot carry (hemisphere and ambient
 light, background, fog, exposure, the camera's lens). It sits outside ENGINE_3D_DIRS, so it never invalidates the clip
 cache. Blender renders the file; the engine still owns every pose, camera and timing.
+`blender -b -P engine/blender/render.py -- <shot@t.glb> [out.png] [--engine cycles|eevee] [--samples N] [--gpu]`
+(or `python engine/blender/render.py ...` with the `bpy` module) renders it: the hemisphere light becomes the world
+light, the sky card the camera background, the linear fog is mixed into every material by camera distance, the
+exposure is the engine's. Not reproduced yet: the engine's colour grade, film grain, bloom and motion blur.

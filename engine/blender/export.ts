@@ -44,6 +44,11 @@ try {
       const camera = [...cams][0];
       if (!scene || !camera) return { error: 'could not catch the scene or the camera' };
       camera.name = 'SHOT_CAMERA';
+      // glTF carries a light's direction only as its rotation: aim each directional/spot light at its target
+      const tp = new THREE.Vector3();
+      scene.traverse((o: any) => { if ((o.isDirectionalLight || o.isSpotLight) && o.target) { o.target.updateMatrixWorld(true); o.target.getWorldPosition(tp); o.lookAt(tp); o.updateMatrixWorld(true); } });
+      // materials three draws without fog (sky cards, far skyline) keep that flag in their name for Blender
+      scene.traverse((o: any) => { if (o.isMesh) for (const m of [].concat(o.material) as any[]) if (m && m.fog === false && !String(m.name).endsWith('__nofog')) m.name = (m.name || 'mat') + '__nofog'; });
       const hex = (c: any) => (c && c.isColor ? '#' + c.getHexString() : null);
       const extra: any = { lights: [], emissive: [], unlit: [], skipped: [] };
       scene.traverse((o: any) => {
@@ -60,6 +65,8 @@ try {
         }
       });
       extra.background = scene.background?.isColor ? hex(scene.background) : scene.background ? 'texture' : null;
+      const bgi = scene.background?.isTexture ? scene.background.image : null; // a flat sky card drawn behind everything
+      if (bgi && bgi.width) { const c = document.createElement('canvas'); c.width = bgi.width; c.height = bgi.height; c.getContext('2d')!.drawImage(bgi, 0, 0); extra.backgroundImage = c.toDataURL('image/png'); }
       extra.fog = scene.fog ? (scene.fog.isFogExp2 ? { color: hex(scene.fog.color), density: scene.fog.density } : { color: hex(scene.fog.color), near: scene.fog.near, far: scene.fog.far }) : null;
       extra.camera = { fov: camera.fov, aspect: camera.aspect, near: camera.near, far: camera.far, pos: camera.position.toArray(), quat: camera.quaternion.toArray() };
       const glb: ArrayBuffer = await new GLTFExporter().parseAsync([scene, camera], { binary: true, onlyVisible: true, maxTextureSize: 2048 });
@@ -70,6 +77,7 @@ try {
     if (r.error) { console.error(`  FAIL ${id}@${t}: ${r.error}`); failed++; continue; }
     const base = path.join(outDir, `${id}@${t}`);
     fs.writeFileSync(base + '.glb', Buffer.from(r.glb, 'base64'));
+    if (r.extra.backgroundImage) { const u = r.extra.backgroundImage; fs.writeFileSync(base + '.sky.png', Buffer.from(u.slice(u.indexOf(',') + 1), 'base64')); r.extra.backgroundImage = path.basename(base + '.sky.png'); }
     const side = { project, video, shot: id, t, w: job.w, h: job.h, exposure: info.exposure, grade: info.grade, rig: info.rig, light: job.light, ...r.extra };
     fs.writeFileSync(base + '.json', JSON.stringify(side, null, 1));
     console.log(`  ok   ${id}@${t}: ${(fs.statSync(base + '.glb').size / 1e6).toFixed(1)} MB${r.extra.skipped.length ? `, ${r.extra.skipped.length} shader-material meshes left out` : ''}`);
