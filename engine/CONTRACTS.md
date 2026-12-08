@@ -219,3 +219,10 @@ Registries:
 Caching: TTS lines, SFX, music beds and shot clips are cached in `cache/<kind>/<hash>.*` where the hash covers
 every input (text, voice, speed, fx / synth params / the resolved shot job, the size, the quality and the hash of
 the engine code that makes it). Unchanged parts rebuild in seconds. The engine never clears a cache.
+
+## Blender (experimental)
+`node engine/blender/export.ts <project> <video> S12 S10@1.5 ...` writes `out/blender/<project>/<video>/<shot>@<t>.glb`
+(the frame posed exactly as the renderer poses it: geometry, materials with clearcoat and emission, face-decal textures,
+the shot camera, sun/spot/point lights) plus a `.json` sidecar with what glTF cannot carry (hemisphere and ambient
+light, background, fog, exposure, the camera's lens). It sits outside ENGINE_3D_DIRS, so it never invalidates the clip
+cache. Blender renders the file; the engine still owns every pose, camera and timing.
