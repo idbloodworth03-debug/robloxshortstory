@@ -1,0 +1,17 @@
+# The Bell Run: the Marshals (hunter). No face, one cold brow lamp. Their voice is the Course's announcer, the Host.
+id: marshal
+name: Marshal
+lock: >-
+  A tall blocky toy figure in matte slate-gray armour plates over a charcoal suit, with one dark teal band round the
+  upper chest. A rounded slate helmet with a black glossy visor over the whole face and one small round pale-blue lamp
+  on the brow. No face, no marks, no insignia, no weapon. Stands at the course line; walks slowly; never runs.
+build: { height: 1.14, width: 1.08 }
+skin: '#3a3d42'
+headwear: { type: visor-helmet, color: '#585d64', visor: '#0a0b0e', glow: '#a8dcff', glowK: 2.6 }
+torso: { color: '#4e535a', material: plastic, print: { type: stripe, color: '#2f4a50', count: 1, width: 0.14, y: 0.3 } }
+arms: { sleeves: long, color: '#3c4046' }
+legs: { type: pants, color: '#2e3138' }
+feet: { type: boots, color: '#1a1c20' }
+accessories: []
+decals: []
+voice: { kokoro: bm_george, speed: 0.95, fx: device, pan: 0 }   # the Host: the Course's speakers, always the device filter

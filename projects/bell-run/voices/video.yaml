@@ -1,0 +1,29 @@
+# NEW SERIES step: the voice line-up (one line per speaking character, each at its one locked voice and speed). Not a part.
+id: voices
+title: 'The Bell Run: voice line-up'
+part: 0
+
+sets:
+  street: { kit: ruins, night: false, params: { fire: false, barrel: false, rubble: false, car: false } }
+
+beats:
+  - id: B01
+    label: setup
+    lead: 0.1
+    lines:
+      - { id: L01, who: nell, text: "Day one. Twelve of us on the line, and the first post only takes ten." }
+      - { id: L02, who: tully, text: "Smile, Nell. We're on the big screen.", pause_before: 0.6 }
+      - { id: L03, who: marshal, text: "Runners. The Course is open.", fx: device, pause_before: 0.6 }
+      - { id: L04, who: crane, text: "Stay out of my way, Saltyard.", pause_before: 0.6 }
+
+shots:
+  - id: S01
+    beats: [B01]
+    set: street
+    light: { rig: dusk.ash, params: { side: 1, key: [18, 22, 30] } }
+    camera: { preset: wide, on: nell, params: { pos: [0, 4.6, 17], look: [0, 4.0, 0], lens: 40 } }
+    cast:
+      nell:    { at: [-6.45, 0.5], facing: camera }
+      tully:   { at: [-2.15, 0.5], facing: camera }
+      marshal: { at: [2.15, 0.5], facing: camera }
+      crane:   { at: [6.45, 0.5], facing: camera }

@@ -1,0 +1,14 @@
+# The Bell Run: a background runner (Tannery). Never speaks. Schema: characters/README.md
+id: runner-a
+name: Tannery runner
+lock: A tall girl as a blocky toy figure. Light brown skin, long black hair, a brick-red jacket, dark jeans, grey boots, a green-lit race band.
+build: { height: 1.06, width: 0.96 }
+skin: '#b07a52'
+face: { eyes: { shape: oval }, brows: { style: flat }, mouth: { style: line } }
+hair: { style: long, color: '#1a1412' }
+torso: { color: '#9e3e2e', material: fabric, print: { type: pocket, color: '#8a3426' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#2e3442', denim: true }
+feet: { type: boots, color: '#55524e' }
+accessories: [{ type: wristband, color: '#58e08a', glow: '#58e08a', side: R }]
+decals: [default]

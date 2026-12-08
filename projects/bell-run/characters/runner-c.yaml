@@ -1,0 +1,14 @@
+# The Bell Run: a background runner (the Orchard). Never speaks.
+id: runner-c
+name: Orchard runner
+lock: A girl as a blocky toy figure. Dark brown skin, an afro puff, a lilac track jacket, black pants, dark sneakers, a green-lit race band.
+build: { height: 0.98, width: 0.96 }
+skin: '#5e3a26'
+face: { eyes: { shape: oval }, brows: { style: flat }, mouth: { style: line } }
+hair: { style: afro-puff, color: '#141010' }
+torso: { color: '#8e7aa8', material: fabric, print: { type: stripe, color: '#ece6f0', count: 1, width: 0.06, y: 0.5 } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#222226' }
+feet: { type: sneakers, color: '#3a3a40' }
+accessories: [{ type: wristband, color: '#58e08a', glow: '#58e08a', side: R }]
+decals: [default]

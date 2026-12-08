@@ -1,0 +1,25 @@
+# The Bell Run: the companion (dry humour). One locked decal, never blinks. Schema: characters/README.md
+id: tully
+name: Tully
+lock: >-
+  A short, round-faced boy as a blocky toy figure. Light peach skin with freckles. Messy copper hair under a bright
+  coral knit beanie. Face decal: big round eyes with catchlights, raised brows and a wide open grin (his only face). An
+  oversized sea-green rain jacket with a front pocket (Low Pier is always wet), navy shorts, faded mustard rubber
+  boots. A race band on his right wrist that glows green.
+build: { height: 0.92, width: 1.04 }
+skin: '#f0c2a0'
+face:
+  eyes: { shape: round, size: 1.15, spacing: 0.092, y: 0.45, catchlight: true }
+  brows: { style: arched, gap: 0.22, len: 0.075, lift: 0.02 }
+  mouth: { style: big-grin, width: 0.085, y: 0.72 }
+  extras: [freckles]
+hair: { style: messy, color: '#b0542c' }
+headwear: { type: beanie, color: '#ff6f5c', rib: '#e2574a' }
+torso: { color: '#3f8a78', material: fabric, print: { type: hoodie, pocket: '#35786a', drawstrings: false } }
+arms: { sleeves: long }
+legs: { type: shorts, color: '#2c3446' }
+feet: { type: boots, color: '#c79e3e' }
+accessories:
+  - { type: wristband, color: '#58e08a', glow: '#58e08a', side: R }
+decals: [default]
+voice: { kokoro: am_puck, speed: 1.0, pan: 0 }

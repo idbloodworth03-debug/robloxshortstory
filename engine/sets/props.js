@@ -574,6 +574,94 @@ export const PROPS = {
     }
     g.userData.glow = on ? [capM] : []; g.userData.light = [0, 4.5, 0]; return g;
   },
+  // ---- race-course dressing (a televised race through ruins): all blank, no marks, numbers or text ----
+  checkPost({ taps = 10, lit = 10, on = true, color = '#7dffb0', body = '#8a857c' } = {}) {
+    // a concrete pylon with a column of tap lights (lit of taps glow, the rest are dead) and a round tap pad at hand
+    // height; a runner taps a band on the pad. The lights go dark from the top down as runners tap.
+    const g = G(), bm = matte(body, 0.9), dead = plastic('#3a3c3a', { roughness: 0.35, clearcoat: 0.6 });
+    put(g, shadowed(rbox(1.5, 5.0, 1.1, bm, 0.12)), 0, 2.1, 0);
+    put(g, shadowed(rbox(1.9, 0.4, 1.5, bm, 0.1)), 0, 4.75, 0);
+    put(g, rbox(1.9, 0.5, 1.5, matte('#6e6961', 0.92), 0.1), 0, -0.15, 0);
+    const litM = on ? glow(color, 3.0) : dead, mats = [];
+    const n = Math.max(1, taps), top = 4.25, bot = 2.95, step = (top - bot) / Math.max(1, n - 1);
+    for (let i = 0; i < n; i++) { const on_i = on && i < lit; const m = put(g, rbox(0.5, Math.min(0.1, step * 0.7), 0.08, on_i ? litM : dead, 0.02), 0, bot + i * step, 0.56); if (on_i) mats.push(m.material); }
+    const pad = put(g, rcyl(0.36, 0.1, on ? glow(color, 2.2) : dead, 0.03, 24), 0, 2.15, 0.6); pad.rotation.x = Math.PI / 2;
+    if (on) mats.push(pad.material);
+    g.userData.glow = mats.length ? [...new Set(mats)] : []; g.userData.light = [0, 3.4, 1.6]; g.userData.hand = [0, 2.15, 0.7];
+    return g;
+  },
+  startGate({ w = 14, h = 9, open = 0, lamps = 3, lit = 0, color = '#ffcf7a', wall = '#77726a' } = {}) {
+    // a gate in a wall: two pillars and a lintel, a slatted shutter that rolls up (open 0..1), and a row of round
+    // countdown lamps on the lintel (lit of lamps glow)
+    const g = G(), wm = matte(wall, 0.92), sm = metal('#5c5f62', { roughness: 0.55 });
+    put(g, shadowed(rbox(2.4, h + 1.6, 2.6, wm, 0.2)), -w / 2 - 1.2, (h + 1.6) / 2, 0);
+    put(g, shadowed(rbox(2.4, h + 1.6, 2.6, wm, 0.2)), w / 2 + 1.2, (h + 1.6) / 2, 0);
+    put(g, shadowed(rbox(w + 4.8, 2.2, 2.8, wm, 0.2)), 0, h + 1.1, 0);
+    const shut = G(), sh = h * (1 - Math.min(1, Math.max(0, open)));
+    for (let y = 0.35; y < sh; y += 0.7) put(shut, shadowed(rbox(w, 0.62, 0.3, sm, 0.05)), 0, y, 0);
+    put(g, shut, 0, h - sh, -0.4);
+    const litM = glow(color, 3.2), off = plastic('#2a2826', { roughness: 0.3, clearcoat: 0.8 });
+    for (let i = 0; i < lamps; i++) { const x = (i - (lamps - 1) / 2) * 2.2; const l = put(g, rcyl(0.55, 0.25, i < lit ? litM : off, 0.06, 24), x, h + 1.1, 1.45); l.rotation.x = Math.PI / 2; }
+    g.userData.glow = lit > 0 ? [litM] : []; g.userData.light = [0, h + 1.1, 2.5];
+    return g;
+  },
+  floodTower({ h = 16, on = true, color = '#f4f0e0', steel = '#4a4e54' } = {}) {
+    // a tall steel mast with braces and a bank of six lamps facing +z, tipped down toward the course
+    const g = G(), m = metal(steel, { roughness: 0.5 });
+    for (const [x, z] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) { const leg = put(g, cyl(0.09, 0.12, h, m, 8), x * 0.8, h / 2, z * 0.8); leg.rotation.z = -x * 0.02; leg.rotation.x = z * 0.02; }
+    for (let y = 2; y < h - 1; y += 2.5) { put(g, rbox(1.2, 0.08, 0.08, m, 0.02), 0, y, 0.48); put(g, rbox(1.2, 0.08, 0.08, m, 0.02), 0, y, -0.48); put(g, rbox(0.08, 0.08, 1.2, m, 0.02), 0.48, y, 0); put(g, rbox(0.08, 0.08, 1.2, m, 0.02), -0.48, y, 0); }
+    const head = G(); put(head, rbox(3.6, 2.4, 0.5, m, 0.08), 0, 0, 0);
+    const lm = on ? glow(color, 4.5) : plastic('#c8c6be', { roughness: 0.3 });
+    for (let i = 0; i < 6; i++) { const l = put(head, rcyl(0.5, 0.3, lm, 0.06, 20), -1.15 + (i % 3) * 1.15, i < 3 ? 0.55 : -0.55, 0.3); l.rotation.x = Math.PI / 2; }
+    put(g, head, 0, h + 1.0, 0.4); head.rotation.x = 0.35;
+    g.userData.glow = on ? [lm] : []; g.userData.light = [0, h + 0.8, 1.6];
+    return g;
+  },
+  camDrone({ color = '#2c2f35', tally = true } = {}) {
+    // a small hovering camera drone: a body, four rotor rings, a dark round lens at the front and a small red tally
+    // light (on = it is broadcasting). Place it in the air with the prop's y.
+    const g = G(), bm = plastic(color, { roughness: 0.35, clearcoat: 0.7 }), rm = plastic('#5a5e66', { roughness: 0.4 });
+    put(g, rbox(0.9, 0.34, 0.9, bm, 0.12), 0, 0, 0);
+    for (const [x, z] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) {
+      const arm = put(g, rbox(0.12, 0.08, 0.9, bm, 0.03), x * 0.55, 0.05, z * 0.55); arm.rotation.y = Math.atan2(x, z);
+      put(g, cyl(0.42, 0.42, 0.05, rm, 20, true), x, 0.14, z);
+      put(g, cyl(0.06, 0.06, 0.12, rm, 8), x, 0.1, z);
+    }
+    const lens = put(g, sphere(0.2, plastic('#07090c', { roughness: 0.05, clearcoat: 1 })), 0, -0.08, 0.46); lens.scale.set(1, 1, 0.6);
+    const tl = tally ? glow('#ff3a2a', 4) : plastic('#4a1a16', { roughness: 0.4 });
+    put(g, sphere(0.07, tl, 12, 8), 0.3, 0.2, 0.36);
+    g.userData.glow = tally ? [tl] : []; g.userData.dynamic = true;
+    return g;
+  },
+  courseLine({ len = 40, w = 0.35, color = '#e6e2d6' } = {}) {
+    // the painted edge of the course: a long flat chalk-white strip along x, worn in a few places
+    const g = G(), m = matte(color, 0.85);
+    let x = -len / 2;
+    while (x < len / 2) { const seg = Math.min(len / 2 - x, 3 + ((x * 7.3) % 1 + 1) % 1 * 5); const s = put(g, plane(seg, w, m), x + seg / 2, 0.02, 0); s.rotation.x = -Math.PI / 2; s.receiveShadow = true; x += seg + 0.25; }
+    return g;
+  },
+  bellTower({ h = 42, color = '#7a756c', bell = '#a07a3a' } = {}) {
+    // the far landmark: a tall square concrete tower with an open belfry (four corner posts, a roof slab) and a big
+    // bell hanging in it. The bell rings once.
+    const g = G(), m = matte(color, 0.92);
+    put(g, rbox(7, h, 7, m, 0.3), 0, h / 2, 0);
+    for (const [x, z] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) put(g, rbox(1.2, 7, 1.2, m, 0.15), x, h + 3.5, z);
+    put(g, rbox(8.4, 1.2, 8.4, m, 0.2), 0, h + 7.6, 0);
+    put(g, rbox(5.2, 3.0, 5.2, m, 0.3), 0, h + 9.6, 0);
+    const prof = [[0.05, 0], [2.0, 0], [2.1, 0.25], [1.6, 0.9], [1.25, 2.4], [1.1, 3.6], [0.6, 4.1], [0.05, 4.2]].map(([x, y]) => new THREE.Vector2(x, y));
+    const b = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), metal(bell, { roughness: 0.35 })); put(g, b, 0, h + 1.6, 0);
+    return g;
+  },
+  bigScreen({ w = 16, h = 9, lift = 6, on = true, color = '#a9c2d8', k = 1.3, frame = '#2e3136' } = {}) {
+    // a big blank broadcast screen on two legs (lift = leg height): the city watches the race on it (never text or a
+    // picture with text)
+    const g = G(), fm = plastic(frame, { roughness: 0.45 });
+    put(g, shadowed(rbox(w + 0.8, h + 0.8, 0.6, fm, 0.15)), 0, h / 2 + lift, 0);
+    for (const x of [-w / 3, w / 3]) put(g, shadowed(rbox(0.6, lift + 0.2, 0.6, fm, 0.1)), x, lift / 2, -0.2);
+    const scr = screenMesh(w, h, on, color, k); put(g, scr, 0, h / 2 + lift, 0.31);
+    g.userData.glow = on ? [scr.material] : []; g.userData.light = [0, h / 2 + lift, 3];
+    return g;
+  },
   radio({ on = true, color = '#4a4f3a' } = {}) { // a chunky handheld radio: a body, a grille, one dial light, an antenna
     const g = G(), body = plastic(color, { roughness: 0.55 }), dark = matte('#1a1b1d', 0.8);
     put(g, rbox(0.42, 0.66, 0.2, body, 0.07), 0, 0, 0);

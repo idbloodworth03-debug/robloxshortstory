@@ -1,0 +1,23 @@
+# The Bell Run: the rival runner (other). Silent in Part 1. Schema: characters/README.md
+id: crane
+name: Crane
+lock: >-
+  A tall, lean teenage boy as a blocky toy figure. Pale olive skin. A black buzz cut. Face decal: narrow half-lidded
+  eyes, low angled brows, a flat line mouth. A soot-black zip jacket with a brick-red scarf, dark grey pants, black
+  boots. Kiln Row's runner. A race band on his right wrist that glows green.
+build: { height: 1.12, width: 0.98 }
+skin: '#d2b48e'
+face:
+  eyes: { shape: half, spacing: 0.088, y: 0.47 }
+  brows: { style: angry, gap: 0.2, len: 0.085, tilt: 0.02 }
+  mouth: { style: line, width: 0.06, y: 0.75 }
+hair: { style: buzz, color: '#121212' }
+torso: { color: '#232428', material: fabric, print: { type: collar, color: '#2e3034' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#3a3c40' }
+feet: { type: boots, color: '#141416' }
+accessories:
+  - { type: scarf, color: '#9a3a2a', side: R }
+  - { type: wristband, color: '#58e08a', glow: '#58e08a', side: R }
+decals: [default, deadpan, angry, shocked]
+voice: { kokoro: am_fenrir, speed: 0.92, pan: 0 }

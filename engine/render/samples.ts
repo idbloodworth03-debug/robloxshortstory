@@ -194,7 +194,7 @@ async function seriesSheets(w: Worker, cfg: any, project: string) {
   const spec = (k: string) => Object.fromEntries(Object.entries(findCharacter(project, py.cast[k].character)).filter(([x]) => !VISUAL_DROP.has(x)));
   const out = ensureDir(path.join(pdir, 'preview'));
   const mk = (o: any) => ({ ...job(cfg, { ...o, cast: {} }), cast: Object.fromEntries(Object.entries(o.cast ?? {}).map(([k, v]: any) =>
-    [k, { spec: spec(k), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal } }])) });
+    [k, { spec: spec(k), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal, floor: v.floor } }])) });
   const camOf = (c: any, on: string) => ({ preset: 'wide', on, params: { pos: c.pos, look: c.look, lens: c.lens } });
   const gap = 4.3, cast: any = {};
   keys.forEach((k, i) => { cast[k] = { at: [(i - (keys.length - 1) / 2) * gap, L.z ?? 0.5] }; });

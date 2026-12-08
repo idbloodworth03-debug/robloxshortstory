@@ -1,0 +1,15 @@
+# The Bell Run: a background runner (Glassworks). Never speaks.
+id: runner-b
+name: Glassworks runner
+lock: A stocky boy as a blocky toy figure. Tan skin, a grey cap, a mustard hoodie, dark shorts, white sneakers, a green-lit race band.
+build: { height: 1.02, width: 1.08 }
+skin: '#c8966a'
+face: { eyes: { shape: oval }, brows: { style: flat }, mouth: { style: line } }
+hair: { style: short, color: '#3a2a1e' }
+headwear: { type: cap, color: '#6a6e74', brim: '#5a5e64' }
+torso: { color: '#c09a3a', material: fabric, print: { type: hoodie, color: '#a8862e' } }
+arms: { sleeves: long }
+legs: { type: shorts, color: '#3a3a3e' }
+feet: { type: sneakers, color: '#e8e4dc' }
+accessories: [{ type: wristband, color: '#58e08a', glow: '#58e08a', side: L }]
+decals: [default]

@@ -1,0 +1,87 @@
+# The Bell Run: a dystopian-survival series (a televised race through ruins). Each part is projects/bell-run/<video-id>/video.yaml
+# (npm run new -- bell-run p01). The series bible is bible.md; what carries between parts is carry.yaml.
+name: The Bell Run
+format: dystopian-survival
+
+cast:                                          # project-local characters (projects/bell-run/characters/)
+  nell:     { character: nell,     role: hero }       # the narrator (voice-over and in-scene): Kokoro af_heart at a fixed 1.0
+  tully:    { character: tully,    role: companion }  # one locked grin decal: Kokoro am_puck at a fixed 1.0
+  marshal:  { character: marshal,  role: hunter }     # the Marshals; their voice is the Host on the Course speakers: bm_george 0.95 + device
+  crane:    { character: crane,    role: other }      # the rival from Kiln Row: silent in Part 1; am_fenrir 1.0 from Part 2
+  runner-a: { character: runner-a, role: other }      # background runners: never speak, never sharp in frame
+  runner-b: { character: runner-b, role: other }
+  runner-c: { character: runner-c, role: other }
+  runner-d: { character: runner-d, role: other }
+
+overrides:                                     # series rules from bible.md, over the dystopian-survival format
+  overlays:
+    text:
+      label: 'THE BELL RUN – PART [N]'
+      readout: 'DAY [N] · [TIME]'
+      counter: 'RUNNERS LEFT: [N]'             # bible 7: carry.yaml supply.count
+      nameTag: 'TULLY – TIMES ON SCREEN: [N]'  # bible 5: his running count
+
+# the race-course dressing on the ruins street (bible 8): the Start Gate across the road at x -24, the painted course
+# lines along both road edges (the gate goes in per shot, open or shut), flood towers, the big screen, camera drones, and the Bell far down the street
+course: &course
+  - { kind: courseLine, at: [20, -3.4], y: -0.39, params: { len: 88 } }
+  - { kind: courseLine, at: [20, -14.6], y: -0.39, params: { len: 88 } }
+  - { kind: floodTower, at: [-9, -20.5], facing: 10, params: { h: 15 } }
+  - { kind: floodTower, at: [16, 2.6], facing: 190, params: { h: 15 } }
+  - { kind: floodTower, at: [42, -20.5], facing: 0, params: { h: 15 } }
+  - { kind: bigScreen, at: [-12, -23.5], facing: 20, params: { w: 13, h: 7.3 } }
+  - { kind: camDrone, at: [-15, -7.5], y: 7.2, facing: -90 }
+  - { kind: camDrone, at: [3, -11], y: 8.4, facing: -110 }
+  - { kind: bellTower, at: [96, -9], anchor: bell, params: { h: 40 } }
+
+lineup:                                        # the NEW SERIES sheets: node engine/render/samples.ts series bell-run
+  set: { kit: ruins, night: false, params: { fire: false, barrel: false, rubble: false, car: false } }
+  light: { rig: dusk.ash, params: { side: 1, key: [18, 22, 30] } }
+  grade: ash
+  camera: { pos: [0, 4.4, 39], look: [0, 3.4, 0], lens: 34 }
+  views:
+    - name: set-start                          # day one at the Start Gate: the runners on the line, the lamps counting down
+      set: { kit: ruins, night: false, params: { fire: false, barrel: false, car: false, props: [
+          { kind: startGate, at: [-26, -9], facing: 90, y: -0.4, anchor: gate, params: { open: 0, lamps: 3, lit: 2 } },
+          { kind: courseLine, at: [20, -3.4], y: -0.39, params: { len: 92 } },
+          { kind: courseLine, at: [20, -14.6], y: -0.39, params: { len: 92 } },
+          { kind: floodTower, at: [-9, -20.5], facing: 10, params: { h: 15 } },
+          { kind: bigScreen, at: [-33, -9], facing: 90, params: { w: 15, h: 8.4, lift: 11, color: '#7f9cb8', k: 0.45 } },
+          { kind: floodTower, at: [-19, 2.6], facing: 160, params: { h: 15 } },
+          { kind: camDrone, at: [-14, -6.8], y: 7.4, facing: -90 } ] } }
+      light: { rig: dusk.ash, params: { side: -1 } }
+      grade: ash
+      camera: { pos: [9, 5.4, -6.6], look: [-22, 7.2, -9.4], lens: 40 }
+      cast:
+        nell:     { at: [-19.2, -9.4], facing: 95, floor: -0.4 }
+        tully:    { at: [-19.6, -7.2], facing: 80, floor: -0.4 }
+        crane:    { at: [-20.0, -11.8], facing: 100, floor: -0.4 }
+        runner-a: { at: [-21.4, -5.0], facing: 85, floor: -0.4 }
+        runner-b: { at: [-21.6, -13.8], facing: 95, floor: -0.4 }
+        runner-c: { at: [-22.2, -10.6], facing: 90, floor: -0.4 }
+        runner-d: { at: [-22.4, -6.4], facing: 90, floor: -0.4 }
+        marshal:  { at: [-12, -17.4], facing: 20 }
+    - name: set-course                         # the Course past the gate: the road between two painted lines, the Bell far off
+      set: { kit: ruins, night: false, params: { fire: false, barrel: false, car: false, props: *course } }
+      light: { rig: dusk.ash, params: { side: -1 } }
+      grade: ash
+      camera: { pos: [-33, 6.6, -8.6], look: [30, 6.2, -9], lens: 44 }
+      cast:
+        nell:     { at: [-13.0, -8.2], facing: 90, floor: -0.4 }
+        tully:    { at: [-14.2, -6.0], facing: 95, floor: -0.4 }
+        crane:    { at: [-11.6, -11.6], facing: 85, floor: -0.4 }
+        runner-c: { at: [-8.0, -12.6], facing: 90, floor: -0.4 }
+        runner-a: { at: [-6.5, -5.2], facing: 90, floor: -0.4 }
+        marshal:  { at: [4, -17], facing: -10 }
+    - name: set-night                          # the first night: a check post with two tap lights left; a Marshal's lamp out in the dark
+      set: { kit: ruins, night: true, params: { fire: false, barrel: false, car: false, props: [
+          { kind: checkPost, at: [7.2, -4.6], facing: -15, y: -0.4, anchor: post, practical: lamp, color: '#7dffb0', params: { taps: 10, lit: 2 } },
+          { kind: courseLine, at: [20, -3.4], y: -0.39, params: { len: 92 } },
+          { kind: floodTower, at: [-9, -20.5], facing: 10, params: { h: 15, on: false } } ] } }
+      light: { rig: night.practical, params: { intensity: 1.0 } }
+      grade: night
+      camera: { pos: [-1.2, 4.8, 15.5], look: [6.8, 3.4, -4.5], lens: 44 }
+      cast:
+        nell:     { at: [5.0, -2.6], facing: 60 }
+        tully:    { at: [3.0, -0.2], facing: 50 }
+        marshal:  { at: [21, -17.5], facing: -55 }

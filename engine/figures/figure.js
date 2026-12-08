@@ -8,7 +8,7 @@
 //   rig.parts: { head, face, body, hands: [meshes] } for screen tracks; rig.rest: each limb's rest rotation.
 // A spec with `special: <name>` is built by specials.js instead (non-standard figures, e.g. the series threat).
 import * as THREE from 'three';
-import { plastic, fabric, hairMat, matte, rbox, box, cyl, sphere, rcyl, roundedCylinderGeometry, canvasTexture, shadowed } from '../render/materials.js';
+import { plastic, fabric, hairMat, matte, glow, rbox, box, cyl, sphere, rcyl, roundedCylinderGeometry, canvasTexture, shadowed } from '../render/materials.js';
 import { makeFace } from './decals.js';
 import { buildSpecial } from './specials.js';
 
@@ -346,7 +346,8 @@ function addAccessories(rig, list, { HR, eyeY, eyeAng }, D, F) {
           const top = rbox(0.22, 0.06, 1.1, plastic(a.straps ?? darker(c, 0.7)), 0.03); top.position.set(s * 0.55, D.torH / 2 + 0.02, -0.02); rig.torso.add(top); }
         break;
       }
-      case 'wristband': { const wb = rbox(D.armW * 1.08, 0.22, D.armD * 1.08, fabric(c, { roughness: 0.6 }), 0.06); wb.position.y = -1.6; arm.add(wb); break; }
+      case 'wristband': { // glow: a lit band (a race band's light), else fabric
+        const wb = rbox(D.armW * 1.08, 0.22, D.armD * 1.08, a.glow ? glow(a.glow, a.glowK ?? 2.2) : fabric(c, { roughness: 0.6 }), 0.06); wb.position.y = -1.6; arm.add(wb); break; }
       case 'watch': {
         const wb = rbox(D.armW * 1.06, 0.16, D.armD * 1.06, plastic(a.strap ?? '#2a2a2a'), 0.05); wb.position.y = -1.6; arm.add(wb);
         const face = rbox(0.42, 0.28, 0.08, plastic(c, { roughness: 0.2 }), 0.03); face.position.set(0, -1.6, D.armD / 2 + 0.05); arm.add(face);

@@ -621,7 +621,14 @@ function outdoor(S, P, kind) {
     g.userData.mover = mover;
     Object.assign(anchors, { center: [0, 0, 0], spot_l: [-3, 0, 0], spot_r: [3, 0, 0] });
   }
-  for (const pr of P.props ?? []) place(g, pr.kind, pr.params ?? {}, pr.at ?? [0, 0], pr.facing ?? 0, pr.y ?? 0);
+  for (const pr of P.props ?? []) { // dressing; practical: a light kind (lamp, spill, streetlight, screen) makes it a night light source; anchor: a name
+    const p = place(g, pr.kind, pr.params ?? {}, pr.at ?? [0, 0], pr.facing ?? 0, pr.y ?? 0, pr.anchor);
+    if (pr.anchor) anchors[pr.anchor] = [pr.at?.[0] ?? 0, pr.y ?? 0, pr.at?.[1] ?? 0];
+    if (pr.practical && p.userData.light && (p.userData.glow ?? []).length) {
+      p.updateMatrixWorld(true); const wp = new THREE.Vector3(...p.userData.light).applyMatrix4(p.matrixWorld);
+      practicals.push({ name: pr.anchor ?? pr.kind, kind: pr.practical, pos: wp.toArray(), color: pr.color ?? '#ffe2b0', on: true, mats: glowList(p) });
+    }
+  }
   return { group: g, walls, ceiling: null, practicals, anchors, bounds: { x0: -60, x1: 60, z0: -60, z1: 30, h: 40 }, outdoor: true };
 }
 

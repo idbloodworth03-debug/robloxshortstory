@@ -1,0 +1,25 @@
+# The Bell Run: the hero and narrator. Schema: characters/README.md
+id: nell
+name: Nell
+lock: >-
+  A teenage girl as a slim blocky toy figure of average height. Deep brown skin. Black hair in a tight high bun. Face
+  decal: steady oval eyes, straight flat brows, a small flat mouth. A dusty ochre runner's vest with one pale
+  triangle on the chest (Saltyard's mark, no number), charcoal long sleeves and pants, worn off-white running shoes,
+  smoke-lens goggles pushed up, a small dark-teal runner's pack. A race band on her left wrist that glows green.
+build: { height: 1.0, width: 0.96 }
+skin: '#7a4a2e'
+face:
+  eyes: { shape: oval, rx: 0.029, ry: 0.1, spacing: 0.086, y: 0.47, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.08, thickness: 0.026 }
+  mouth: { style: line, width: 0.058, y: 0.74 }
+hair: { style: bun, color: '#151110' }
+torso: { color: '#b08a42', material: fabric, print: { type: shape, shape: triangle, color: '#ece6d6', size: 0.34, y: 0.4 } }
+arms: { sleeves: long, color: '#34363a' }
+legs: { type: pants, color: '#3a3b3f' }
+feet: { type: sneakers, color: '#ddd6c6', sole: '#5a5450' }
+accessories:
+  - { type: goggles, color: '#2e3236', lens: '#7a8a96' }
+  - { type: backpack, color: '#2f5a5c', straps: '#22383a' }
+  - { type: wristband, color: '#58e08a', glow: '#58e08a', side: L }
+decals: [default, blink, deadpan, scared, sad, shocked]
+voice: { kokoro: af_heart, speed: 1.15, pan: 0 }
