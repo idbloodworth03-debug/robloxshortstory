@@ -1,7 +1,7 @@
 # Egg Town: series bible
 
 Format: `in-this-town` (formats/in-this-town/rules.md). This bible adds the story's own town, cast and plan. Where it
-says nothing, the format's rules hold. Part 1 is "The Ugliest Egg" (`v01/SCRIPT.md`). If it becomes a series, what
+says nothing, the format's rules hold. Part 1 is "The Ugliest Egg" (`v01/SCRIPT-draft.md`). If it becomes a series, what
 carries between parts goes in `carry.yaml`.
 
 ## 1. The town rule

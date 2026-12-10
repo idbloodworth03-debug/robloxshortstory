@@ -1,5 +1,5 @@
 # Egg Town v01: "The Ugliest Egg" (script draft 1.2, approved). The script is law: every line word for word.
-# Cast keys come from projects/egg-town/project.yaml. Picture notes: projects/egg-town/v01/SCRIPT.md.
+# Cast keys come from projects/egg-town/project.yaml. Approved script with picture notes: projects/egg-town/v01/SCRIPT-draft.md (SCRIPT.md is generated).
 #   npm run -s video -- egg-town v01 audio | preview | render | mix | export | qa | thumb
 id: v01
 title: 'The Ugliest Egg'
