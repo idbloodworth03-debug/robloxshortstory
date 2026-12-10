@@ -250,14 +250,12 @@ sfx:
   - { id: sting.comedy, at: 'L10.end+0.05', gain: -8 }
   - { id: sting.hype, at: peak, gain: 0 }            # the win: the loudest sound in the video
 
-music:                                               # cfg.music.moods: village, fall, sad, training, wonder, race, payoff
-  - { mood: chill, from: B02, to: B08, level: -30 }
-  - { mood: goofy, from: B09, to: B10, level: -31, cut: hard }
-  - { mood: sad, from: B10, to: B13, level: -32 }
-  - { mood: hype, from: B13, to: B18, level: -33 }
-  - { mood: suspense, from: B18, to: change, level: -36, cut: hard }
-  - { mood: hype, from: B22, to: peak, level: -29, cut: hard }
-  - { mood: chill, from: B25, to: end, level: -30, cut: hard }
+music:                                               # direction 7: the creator's track under the whole video, one cue
+  - { mood: story, from: start, to: end }
+
+silence:                                             # music and fx at exact zero; the song carries on underneath
+  - { from: 'change-0.8', to: change }
+  - { from: 'peak-0.6', to: peak }
 
 ambience:
   - { id: crowd.murmur, from: start, to: B10, level: -42 }

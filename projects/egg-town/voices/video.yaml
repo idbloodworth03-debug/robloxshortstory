@@ -46,3 +46,6 @@ beats:
     lead: 0.6
     lines:
       - { id: L14, who: t175, text: "If this hits ten thousand likes, I'll tell you what Nub did next." }
+
+music:
+  - { mood: story, from: start, to: end }

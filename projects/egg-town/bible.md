@@ -35,6 +35,9 @@ Shape: the public-domain fairy-tale shapes of the ugly duckling and the outcast'
 - The crush is never mocked. Elodie is shallow, not mean. She follows whoever is winning, and the story just shows it.
 - Fast (direction 6): every voice at one fixed 1.75x speed, a new picture every 1–2.5 s, no waiting. The story keeps
   every step: the world, the fall, the low point, the training, the change, the return, the contest and the choice.
+- Direction 7: the creator's background track (`mood: story`) under the whole video at its own speed, low (20–23 dB
+  under the voices, measured on the voice sample at 22–23). The animation plays at natural speed: only the voices and the
+  cutting are fast. The 0.8 s before the reveal and the moment before the bell are silent (music and effects at zero).
 
 ## 4. Beat table (v01)
 

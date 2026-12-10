@@ -9,7 +9,7 @@ video.yaml lists (times already seconds in resolved.json):
               align: peak (the swell's loudest moment on `at`) }
   ambience: { id, from, to, level: RMS dBFS (default per id), pan, duck, fade: s (soft ends; default a dead stop) }
   music:    { mood, from, to, level: RMS dBFS, cut: hard|fade, bpm, key, intensity, seed, faint: true (un-ducked, not
-              held under the voice), snap: beat (end on the bed's nearest beat) }
+              held under the voice), snap: beat (end on the bed's nearest beat), offset: s into a recorded bed }
             mood may be a format mood (cfg.music.moods.<name>: {bed, level, stop}) or a registry mood
   silence:  { from, to }  fx and music forced to exact digital zero
 Repeated sfx ids get seeded variation (seed = occurrence, level SD cfg.sound.variation.levelSdDb). A hit-family cue
@@ -376,7 +376,8 @@ def run(R, build, args):
             soft_in = any(abs(o[5] - t0) < 0.05 and not o[6] for o in items if o[0] != i) and t0 > 0
             s0 = max(0.0, t0 - xf / 2) if soft_in else t0
             e1 = t1 if hard or t1 >= dur - 1e-6 else min(dur, t1 + xf / 2)
-            x, beats = music.render(bed, e1 - s0 + 0.02, m.get('bpm'), m.get('key'), m.get('intensity', 0.5), m.get('seed', 0), cache)
+            x, beats = music.render(bed, e1 - s0 + 0.02, m.get('bpm'), m.get('key'), m.get('intensity', 0.5), m.get('seed', 0), cache,
+                                    offset=float(m.get('offset', 0.0)) + (s0 - t0))
             if m.get('snap') == 'beat' and beats:
                 b = min(beats, key=lambda q: abs(s0 + q - t1))
                 t1 = s0 + b

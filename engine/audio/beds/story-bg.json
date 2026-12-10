@@ -1,0 +1,11 @@
+{
+  "file": "story-bg.m4a",
+  "about": "The creator's chosen background track for story videos (given 2026-12-10). The upload was a phone screen recording of a 2:29 track that its poster labelled free to use with no credit; it holds 0:03-1:16 of the track, then the video app's end-card jingle from 77.75 s, which `end` cuts off. Played at its own speed and pitch (only resampled to 48 kHz). The track repeats itself every 51.1156 s (32 bars at 150.25 BPM, waveform correlation 0.997), so it loops loopEnd -> loopStart with a short crossfade for videos longer than 76 s.",
+  "start": 0.95,
+  "end": 77.3,
+  "loopStart": 23.6244,
+  "loopEnd": 74.74,
+  "bpm": 150.248,
+  "beat0": 1.286,
+  "fadeIn": 0.3
+}

@@ -46,10 +46,16 @@ Precedence:
    every second (a new fact, event or picture every 1–2.5 s, no dead air), but the story-building stays long and
    full: a real world with its own rules and details, every main character set up, plants that pay off, a proper
    climb and return. Fast means no padding and no waiting, never fewer story steps.
+7. **One background track, never sped up; the animation at its natural speed** (December 2026): the creator's own
+   track (`file:story-bg`, see MUSIC AND SOUND) under the whole video at its own speed and pitch, kept low so the
+   voices always sit well on top. Only the voices are sped up. Moves play at their natural speed: the pace comes from
+   the cuts and the voices, never from fast-forwarded motion. When an action doesn't fit its shot, start the shot
+   with the action already under way or cut to its end, instead of speeding it up.
 
 > In the config: `length.seconds` up to 180, `pace.*`, `cuts.*`, `timing.*`, `voices.tempo`, `voices.fitSpeed: false`,
 > `voices.whisper.allowed: false`, `voices.pitchSemitones: [0, 0]`, `lightMoods` (all day), `post.grade: 'storybook'`.
-> Direction 6 replaces A1's pace, beat and shot numbers (below) and the 0.3 s pauses.
+> Direction 6 replaces A1's pace, beat and shot numbers (below) and the 0.3 s pauses. Direction 7: `music.moods.story`,
+> `sound.musicUnderVoiceDb` [20, 23] (lower than the core's 15–20), motion `speed` left at 1.
 
 ## THE FORMULA (what every video feels like)
 
@@ -254,15 +260,19 @@ Precedence:
 
 ## MUSIC AND SOUND
 
-- **Moods:** `village` (a light folk bed under the world and the return), `sad` (the low point, short), `training`
-  (hype at a low level under the climb), `wonder` (the change: a soft pad, then silence before the reveal), `race`
-  (hype under the showdown, stops dead on the win), `payoff` (the village bed again).
-- **Peak:** the winning moment (the bell) is the loudest sound; 0.4–0.8 s of near-silence before it.
+- **One bed for the whole video (direction 7):** the creator's background track, `mood: story` (recorded bed
+  `file:story-bg` in `engine/audio/beds/`), one cue from the first frame to the last. It plays at its own speed and
+  pitch and loops seamlessly past 76 s. It never changes per section, so the song never restarts. Never speed it up.
+- **Level:** low. 20–23 dB under the voice on every line (`sound.musicUnderVoiceDb`, measured by the QA check
+  `music-under-voice`), and about -33 dBFS RMS before the master between lines.
+- **Silences:** the 0.8 s before the change's reveal and the 0.4–0.8 s before the bell are `silence` spans (music and
+  effects at exact zero); the song carries on underneath and comes back in time.
+- **Peak:** the winning moment (the bell) is the loudest sound.
 - **Sound palette:** egg crack, hatch pop, critter squeaks and chirps, crowd laugh and cheer, wing flaps, wind rush,
   the big bell, birds, footsteps on grass and cobbles, comic boing and womp.
 
-> The `village` and `wonder` beds and the egg crack, crowd laugh and cheer, wing flap and bell sounds are built at the
-> audio stage as reusable engine moods and SFX (`sfxPalette.toBuild`).
+> The egg crack, crowd laugh and cheer, wing flap and bell sounds are built at the audio stage as reusable engine SFX
+> (`sfxPalette.toBuild`). The older per-section moods (`village`, `sad`, `race` ...) stay in the config but are not used.
 
 ## CAPTIONS: ROLE COLOURS (F3)
 

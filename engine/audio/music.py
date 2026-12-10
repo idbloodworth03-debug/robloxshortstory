@@ -8,9 +8,15 @@ Moods: dread (a low dark drone, a soft pulse from intensity 0.3), goofy (oom-pah
 piano chords over a soft string pad), hype (four-on-the-floor kick, claps, hats, bass, brass stabs), chill (lo-fi
 electric-piano seventh chords, a soft swung kit, vinyl crackle), suspense (a pizzicato ostinato over a low drone, a high
 tremolo from intensity 0.4). key: a note name ('A', 'F#', 'Bb'); each mood has its own default key and bpm.
+Recorded beds: mood 'file:<name>' plays engine/audio/beds/<name>.json's audio file at its own speed and pitch (only
+resampled to 48 kHz): from `start` (+ the cue's `offset`), looped loopEnd -> loopStart with a 50 ms equal-power
+crossfade while the cue needs more, faded in over `fadeIn`; beats from `bpm` and `beat0`. bpm, key, intensity and seed
+are ignored for them. A bed without loop points fades out at `end` and then stays silent.
 Cache: cache/music/<hash>.wav + .json (the key covers every parameter and this code).
 """
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -269,10 +275,93 @@ def suspense(dur, key, bpm, intensity, rng):
 MOOD_FN = {'dread': dread, 'goofy': goofy, 'sad': sad, 'hype': hype, 'chill': chill, 'suspense': suspense}
 
 
-def render(mood, dur, bpm=None, key=None, intensity=0.5, seed=0, cache_dir=None):
-    """(stereo bed at unit RMS, beat times). Unknown moods raise with the list."""
+# ----------------------------------------------------------------------------- recorded beds
+BEDS = HERE / 'beds'
+XFADE = 0.05
+
+
+def file_beds():
+    """The recorded beds (engine/audio/beds/<name>.json)."""
+    return sorted(p.stem for p in BEDS.glob('*.json'))
+
+
+def decode(path):
+    """Any audio file ffmpeg reads -> stereo float at SR, resampled with soxr (no change of speed or pitch)."""
+    p = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(path), '-vn', '-af',
+                        f'aresample={SR}:resampler=soxr:precision=28', '-ac', '2', '-f', 'f32le', '-'], capture_output=True)
+    if p.returncode:
+        raise RuntimeError(f'cannot decode {path}: {p.stderr.decode().strip()[-300:]}')
+    return np.frombuffer(p.stdout, np.float32).reshape(-1, 2).astype(float)
+
+
+def render_file(name, dur, offset=0.0, cache_dir=None):
+    """(stereo recorded bed at unit RMS, beat times) for `dur` s, starting `offset` s into the bed (see the docstring)."""
+    meta_f = BEDS / f'{name}.json'
+    if not meta_f.exists():
+        raise KeyError(f'unknown recorded bed "{name}"; beds: {" ".join(file_beds()) or "none"}')
+    meta = json.loads(meta_f.read_text())
+    src = BEDS / meta['file']
+    args = dict(bed=name, meta=meta, src=hashlib.sha1(src.read_bytes()).hexdigest(), dur=round(float(dur), 4),
+                offset=round(float(offset), 4))
+    f = None
+    if cache_dir:
+        d = Path(cache_dir) / 'music'
+        d.mkdir(parents=True, exist_ok=True)
+        f = d / f'{dsp.key_hash("music-file", CODE, args)}.wav'
+        if f.exists() and f.with_suffix('.json').exists():
+            return sf.read(str(f), dtype='float64')[0], json.loads(f.with_suffix('.json').read_text())['beats']
+    x = decode(src)
+    s, e = n_(meta.get('start', 0.0)), min(len(x), n_(meta.get('end', len(x) / SR)))
+    ls, le = meta.get('loopStart'), meta.get('loopEnd')
+    loop = ls is not None and le is not None
+    ls, le = (n_(ls), n_(le)) if loop else (s, e)
+    need, h = n_(dur), n_(XFADE / 2)
+    pos = max(s, s + n_(offset))
+    if loop and pos >= le:
+        pos = ls + (pos - ls) % (le - ls)
+    bp_ = meta.get('bpm')
+    grid = [] if not bp_ else [n_(meta.get('beat0', 0.0) + k * 60.0 / bp_) for k in range(int((e / SR) * bp_ / 60) + 2)]
+    stop = le if loop else e
+    out, beats, total, a, first = [], [], 0, pos, True
+    while total < need:
+        seg = x[a:min(stop + h, len(x)) if loop else stop].copy()
+        if not len(seg):
+            break
+        if not first:  # equal-power crossfade over the 2h samples around the seam
+            w = np.linspace(0, np.pi / 2, 2 * h)[:, None]
+            tail = out[-1][-2 * h:]
+            out[-1] = out[-1][:-2 * h]
+            total -= 2 * h
+            seg[:2 * h] = tail * np.cos(w) + seg[:2 * h] * np.sin(w)
+        lo = a if first else ls
+        beats += [round((total + b_ - a) / SR, 6) for b_ in grid if lo <= b_ < stop]
+        out.append(seg)
+        total += len(seg)
+        first = False
+        if not loop:
+            break
+        a = ls - h
+    y = np.concatenate(out) if out else np.zeros((0, 2))
+    y = y[:need] if len(y) >= need else np.concatenate([y, np.zeros((need - len(y), 2))])
+    if not loop and n_(dur) > e - pos:  # a bed that runs out: fade its last half second
+        k = min(e - pos, n_(dur))
+        y[:k] = dsp.fades(y[:k], r=0.5)
+    y = dsp.fades(y, a=meta.get('fadeIn', 0.0) if offset <= 0 else 0.002, r=0.01)
+    y = unit_rms(y)
+    beats = [b for b in beats if 0 <= b < dur]
+    if f:
+        sf.write(str(f), y.astype(np.float32), SR, subtype='FLOAT')
+        f.with_suffix('.json').write_text(json.dumps({**args, 'beats': beats}))
+    return y, beats
+
+
+def render(mood, dur, bpm=None, key=None, intensity=0.5, seed=0, cache_dir=None, offset=0.0):
+    """(stereo bed at unit RMS, beat times). Unknown moods raise with the list. 'file:<name>' plays a recorded bed."""
+    if str(mood).startswith('file:'):
+        return render_file(str(mood)[5:], dur, offset, cache_dir)
     if mood not in MOOD_FN:
-        raise KeyError(f'unknown music mood "{mood}"; moods: {" ".join(MOODS)}')
+        raise KeyError(f'unknown music mood "{mood}"; moods: {" ".join(MOODS)}; recorded: '
+                       f'{" ".join("file:" + b for b in file_beds())}')
     dk, db = DEFAULTS[mood]
     key, bpm = key or dk, float(bpm or db)
     if key not in NOTES:

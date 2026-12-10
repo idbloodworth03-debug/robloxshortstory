@@ -194,9 +194,14 @@ const format = {
     neverNight: true,
   },
 
+  // E1 (direction 7): the background track sits lower than the core's 15-20 dB under the voice.
+  sound: { musicUnderVoiceDb: [20, 23], musicPullTo: 20.5, musicLetUpTo: 22.5 },
+
   // E1: music moods (RMS before the master). `bed` is the music registry mood that plays it.
+  // Direction 7: one cue of `story` (the creator's track, a recorded bed) under the whole video; the rest are unused.
   music: {
     moods: {
+      story: { bed: 'file:story-bg', level: -33 },               // the creator's track at its own speed, kept low
       village: { bed: 'chill', level: -30 },                     // the light bed under the world and the return (a folk bed is in toBuild)
       fall: { bed: 'goofy', level: -31, stop: 'dead' },          // the laugh at the hero: short
       sad: { bed: 'sad', level: -32, maxSeconds: 12 },           // the low point
@@ -220,7 +225,7 @@ const format = {
     creature: ['squeak', 'pop', 'boing', 'jump', 'land'],
     comedy: ['boing', 'bwomp', 'womp', 'slide.whistle', 'record.scratch', 'pop', 'squeak'],
     stingers: ['sting.comedy', 'sting.sad', 'sting.hype', 'riser'],
-    toBuild: ['egg.crack', 'egg.hatch', 'crowd.laugh', 'crowd.cheer', 'crowd.gasp', 'wing.flap', 'bell.big', 'sparkle', 'music:village', 'music:wonder'],
+    toBuild: ['egg.crack', 'egg.hatch', 'crowd.laugh', 'crowd.cheer', 'crowd.gasp', 'wing.flap', 'bell.big', 'sparkle'],
   },
 
   // F6: overlays this format uses, and their text

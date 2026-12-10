@@ -98,7 +98,7 @@ shots:
       - { do: shake, at: B10, size: big }
       - { do: freeze, at: B17, flash: red, ring: brody }
 sfx:      [ { id: door.knock, at: 'L04@door', gain: 0, pan: 0 } ]   # + seed, params, duck: dB|word, room, until, level, align: peak
-music:    [ { mood: dread, from: B01, to: B10, level: -20, cut: hard } ]   # + bpm, key, intensity, seed, faint, snap: beat
+music:    [ { mood: dread, from: B01, to: B10, level: -20, cut: hard } ]   # + bpm, key, intensity, seed, faint, snap: beat, offset (recorded beds)
 ambience: [ { id: room.tone, from: start, to: end, level: -48 } ]  # + pan, duck, fade, seed (full list: engine/audio/mix.py)
 silence:  [ { from: B16, to: B17 } ]          # fx + music forced to digital zero
 overlays: [ { type: label, text: "SERIES - PART 1", from: S02, to: end } ]
@@ -200,6 +200,7 @@ Registries:
 - voice fx: `cfg.voices.fx` names (wall, phone, device, + whisper/pitch where a format allows them)
 - SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain wind.ash scanner.chirp siren.far radio.static`
 - music moods (`music[].mood`): `dread goofy sad hype chill suspense`, or a format mood from `cfg.music.moods` (its `bed` is one of these; its `level` and `stop: dead|freeze` are the defaults)
+- recorded beds (`file:<name>`, as a mood or a format mood's `bed`): `engine/audio/beds/<name>.json` + its audio file, played at their own speed and pitch, looped seamlessly (`loopStart`/`loopEnd`); `story-bg` is the creator's background track
 - demos of every mood and SFX id: engine/samples/audio/ (README says what plays when)
 - overlays (`overlays[].type`): `label tally counter readout progress stamp corner_pop sfx_caption name_tag chat list tracked_text reveal end_card` (spoken captions come from the lines automatically)
 - build-fail checks (format.config.ts `buildFail[].check`): see engine/qa/README.md
