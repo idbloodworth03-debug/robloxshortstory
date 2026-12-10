@@ -1,0 +1,276 @@
+# IN-THIS-TOWN VIDEO TEMPLATE: the skeleton a new video is written from.
+#
+#   npm run new -- <project> <video-id>             copies this file to projects/<project>/<video-id>/video.yaml
+#   npm run video -- <project> <video-id> audio     renders and measures every line, prints the beat sheet
+#   npm run video -- <project> <video-id> preview   540x960 drafts + contact sheet (the look approval)
+#   npm run video -- <project> <video-id> all       render, mix, export, qa, thumb
+#
+# How to fill it in:
+# - Replace every [BRACKETED] placeholder. Keep A2's beat order (cfg.beatMap): hook, hook2, world, fall, low, climb x3,
+#   change, return, showdown (peak), payoff, cta. 24-48 beats in all: the skeleton below has the minimum shape;
+#   repeat a slot's beat (same label) to tell more of that part.
+# - The creator's direction (formats/in-this-town/rules.md) comes first: the town rule word for word, the whole story
+#   in one video, a bright medieval-storybook day, the whole cast on screen, one voice + one speed per character.
+# - Narration: the hero, first person; the rule in the present tense, the story in the past tense; numbers as words.
+# - Every time is an anchor (engine/CONTRACTS.md, "Time anchors"), never a typed second.
+# - QA runs the core checks plus the format's buildFail list (format.config.ts): the hook starts "In this town", the
+#   last line before the CTA calls back to the hook, creatures never change face, the win is the loudest sound.
+
+id: vNN
+title: '[WORKING TITLE]'
+part: 1
+format: in-this-town                       # optional: project.yaml already names it
+overrides: {}
+
+# who: keys used below. Point each at a character id (projects/<p>/characters/ or characters/), or delete this block
+# and use the project's cast keys from project.yaml.
+cast:
+  hero:    { character: '[HERO_ID]', role: hero }        # the narrator; on camera in most of their beats
+  rival:   { character: '[RIVAL_ID]', role: rival }      # gets the best version; petty, never violent
+  crush:   { character: '[CRUSH_ID]', role: crush }      # follows the crowd; never mocked
+  kind:    { character: '[KIND_ID]', role: kind }        # never laughs at the hero; the hero chooses her
+  elder:   { character: '[ELDER_ID]', role: elder }      # runs the town's ritual
+  pet:     { character: '[HERO_CREATURE_ID]', role: creature }   # the small form (identity lock: A8)
+  beast:   { character: '[HERO_CREATURE_BIG_ID]', role: creature }  # the changed form: the same lock
+  rpet:    { character: '[RIVAL_CREATURE_ID]', role: creature }
+  # classmates and villagers: role other (at most 6 voices); their creatures: role creature
+
+sets:                                      # engine/sets/kits-village.js: one bright village, three places
+  square: { kit: village.square, params: { stage: true, market: true, bunting: true } }
+  gate:   { kit: village.gate, params: { open: 1 } }
+  meadow: { kit: village.meadow, params: { camp: true, post: true } }
+
+marks:
+  change: 'L[NN]'                          # A2: the reveal of the changed creature
+  peak: 'B[NN]'                            # A2: the winning moment (about 85%), after 0.4-0.8 s of near-silence
+
+beats:
+  # 1. HOOK (0-2%): "In this town, [the rule]." At most 3.4 s and 10 words; the narrator starts on frame 1.
+  - id: B01
+    label: hook
+    lead: 0.03
+    tail: 0.1
+    lines:
+      - { id: L01, who: hero, text: "In this town, [THE RULE]." }
+  # 2. HOOK 2 (2-5%): the line that makes it the hero's story. A new question, never a restatement.
+  - id: B02
+    label: hook2
+    lines:
+      - { id: L02, who: hero, text: "[MINE WAS DIFFERENT / I WAS THE ONLY ONE WHO ...]." }
+  # 3. WORLD (5-16%): the rule at work. Meet the rival, the crush and the kind one (one name tag each).
+  - id: B03
+    label: world
+    lines:
+      - { id: L03, who: hero, text: "[THE CEREMONY OR THE CLASS, ONE PLAIN FACT]." }
+  - id: B04
+    label: world
+    lines:
+      - { id: L04, who: hero, text: "[THE RIVAL: WHO HE IS IN ONE LINE]." }
+      - { id: L05, who: rival, text: "[A SMUG LINE, THREE TO EIGHT WORDS]." }
+  - id: B05
+    label: world
+    lines:
+      - { id: L06, who: hero, text: "[THE CRUSH, AND THE KIND ONE WHO IS A BIT ODD]." }
+  # 4. FALL (16-30%): the rival gets the best version; the hero's goes wrong in public; the town laughs.
+  - id: B06
+    label: fall
+    lines:
+      - { id: L07, who: hero, text: "[THE RIVAL'S TURN: THE BEST VERSION]." }
+  - id: B07
+    label: fall
+    lines:
+      - { id: L08, who: crush, text: "[THE CRUSH PICKS THE RIVAL]." }
+  - id: B08
+    label: fall
+    lines:
+      - { id: L09, who: hero, text: "[THE HERO'S TURN ... AND WHAT CAME OUT]." }
+  - id: B09
+    label: fall
+    lines:
+      - { id: L10, who: rival, text: "[THE NICKNAME OR THE LAUGH LINE]." }
+      - { id: L11, who: hero, text: "[THE TOWN'S VERDICT, FLAT]." }
+  # 5. LOW (30-38%): sent away, alone. The kind one is the only one who doesn't laugh (her heart line).
+  - id: B10
+    label: low
+    lines:
+      - { id: L12, who: elder, text: "[THE RULING, FORMAL AND SHORT]." }
+  - id: B11
+    label: low
+    lines:
+      - { id: L13, who: kind, text: "[THE KIND ONE'S LINE: THE HEART OF THE STORY]." }
+  - id: B12
+    label: low
+    lines:
+      - { id: L14, who: hero, text: "[ALONE OUTSIDE THE GATE, ONE PLAIN LINE]." }
+  # 6. CLIMB (38-60%): three steps: it can't do anything; a small win; a real win. Time passes on screen.
+  - id: B13
+    label: climb
+    lines:
+      - { id: L15, who: hero, text: "[STEP ONE: IT COULD NOT DO ANYTHING]." }
+  - id: B14
+    label: climb
+    lines:
+      - { id: L16, who: hero, text: "[A FAIL GAG]." }
+  - id: B15
+    label: climb
+    lines:
+      - { id: L17, who: hero, text: "[STEP TWO: A SMALL WIN]." }
+  - id: B16
+    label: climb
+    lines:
+      - { id: L18, who: hero, text: "[TIME PASSES: SEASONS, DAYS, A NUMBER IN WORDS]." }
+  - id: B17
+    label: climb
+    lines:
+      - { id: L19, who: hero, text: "[STEP THREE: A REAL WIN]." }
+  # 7. CHANGE (60-68%): the plant pays off. A soft pad, a beat of silence, the reveal from below.
+  - id: B18
+    label: change
+    lines:
+      - { id: L20, who: hero, text: "[THE MORNING IT CHANGED]." }
+  - id: B19
+    label: change
+    lines:
+      - { id: L21, who: hero, text: "[THE REVEAL LINE]." }
+  # 8. RETURN (68-76%): the same place, the same faces, the opposite reaction.
+  - id: B20
+    label: return
+    lines:
+      - { id: L22, who: hero, text: "[RIDING BACK THROUGH THE GATE]." }
+  - id: B21
+    label: return
+    lines:
+      - { id: L23, who: hero, text: "[THE SAME PEOPLE, THE OPPOSITE REACTION]." }
+  # 9. SHOWDOWN (76-88%): the challenge, a fair contest, the win (mark: peak). Nobody is hit or hurt.
+  - id: B22
+    label: showdown
+    lines:
+      - { id: L24, who: hero, text: "[THE CHALLENGE]." }
+      - { id: L25, who: rival, text: "[THE RIVAL ACCEPTS, SMUG]." }
+  - id: B23
+    label: showdown
+    lines:
+      - { id: L26, who: hero, text: "[THE CONTEST, ONE LINE]." }
+  - id: B24
+    label: showdown
+    lead: 0.6                              # near-silence before the win
+    lines:
+      - { id: L27, who: hero, text: "[THE WIN]." }
+  # 10. PAYOFF (88-96%): the praise; the crush tries; the hero chooses the kind one; the callback line.
+  - id: B25
+    label: payoff
+    lines:
+      - { id: L28, who: crush, text: "[THE CRUSH TRIES]." }
+      - { id: L29, who: hero, text: "[THE CHOICE]." }
+  - id: B26
+    label: payoff
+    lines:
+      - { id: L30, who: hero, text: "[THE CALLBACK: THE RULE, A NEW MEANING]." }
+  # 11. CTA (last 3-5 s): over the end card on the frozen happy frame.
+  - id: B27
+    label: cta
+    lead: 0.0
+    min: 4.0
+    lines:
+      - { id: L31, who: hero, text: "If this hits [GOAL IN WORDS] likes, I'll tell you what [THE CREATURE] did next." }
+
+shots:
+  # 24-48 main shots, about one per beat; up to 6 inserts (preset insert) for an egg cracking, a reaction, a step.
+  # Opening: the rule in action on frame 1 (a wide of the whole class), then a push to the hero.
+  - id: S01
+    beats: [B01]
+    set: square
+    light: { rig: day.exterior }
+    camera: { preset: wide, on: hero, params: { lens: 20, height: 4 } }
+    cast:
+      hero: { at: [0, -8], facing: camera }
+      rival: { at: [4, -9], facing: camera }
+      kind: { at: [-4, -9], facing: camera }
+  - id: S02
+    beats: [B02]
+    set: square
+    light: { rig: day.exterior }
+    camera: { preset: medium, on: hero, params: { push: 0.06 } }
+    cast:
+      hero: { at: [0, -8], facing: camera }
+  # ... one shot per world/fall beat: name tags on first sight; crowd reactions as quick groups of 3-5 figures.
+  - id: S08
+    beats: [B08]
+    set: square
+    light: { rig: day.exterior }
+    camera: { preset: insert, on: hero }   # insert: the egg cracks
+    cast:
+      hero: { at: [0, -8], facing: camera }
+    props:
+      - { kind: egg, id: egg, at: [0, -7.2], y: 0, params: { pattern: plain, crack: 1 } }
+  # LOW: the soft light mood (the same sun, grade sad).
+  - id: S12
+    beats: [B12]
+    set: gate
+    light: { rig: day.exterior }
+    camera: { preset: wide, on: hero }
+    cast:
+      hero: { at: [0, -12], facing: 0 }
+    post: { grade: sad }
+  # CHANGE: the golden light mood; the reveal from below with a wide lens so the creature towers.
+  - id: S19
+    beats: [B19]
+    set: meadow
+    light: { rig: sunset }
+    camera: { preset: low-pov, on: beast, params: { lens: 18 } }
+    cast:
+      beast: { at: [0, 0], facing: camera }
+    post: { grade: sunset }
+  # RETURN: the hero rides in (do: ride on the beast's saddle).
+  - id: S20
+    beats: [B20]
+    set: gate
+    light: { rig: day.exterior }
+    camera: { preset: wide, on: beast, params: { lens: 20 } }
+    cast:
+      beast: { at: [0, -6], facing: 0 }
+      hero: { at: [0, -6.3], facing: 0 }
+    actions:
+      - { who: hero, do: ride, seat: '[SADDLE HEIGHT]', at: 0 }
+  # FINAL: the happy frame that freezes under the end card (a soft white flash, a 6% push-in).
+  - id: S27
+    beats: [B26, B27]
+    set: square
+    light: { rig: day.exterior }
+    camera: { preset: freeze, on: hero }
+    cast:
+      hero: { at: [0, 0], facing: camera, decal: happy }
+      kind: { at: [-2.4, 0.3], facing: hero, decal: happy }
+    fx:
+      - { do: freeze, at: B27, flash: white }
+
+sfx:
+  - { id: birds, at: start, gain: -20 }
+  - { id: pop, at: 'L09.end+0.05' }                  # the hero's creature hatches: a comic sound just AFTER the line
+  - { id: sting.comedy, at: 'L10.end+0.05', gain: -8 }
+  - { id: sting.hype, at: peak, gain: 0 }            # the win: the loudest sound in the video
+
+music:                                               # cfg.music.moods: village, fall, sad, training, wonder, race, payoff
+  - { mood: chill, from: B02, to: B08, level: -30 }
+  - { mood: goofy, from: B09, to: B10, level: -31, cut: hard }
+  - { mood: sad, from: B10, to: B13, level: -32 }
+  - { mood: hype, from: B13, to: B18, level: -33 }
+  - { mood: suspense, from: B18, to: change, level: -36, cut: hard }
+  - { mood: hype, from: B22, to: peak, level: -29, cut: hard }
+  - { mood: chill, from: B25, to: end, level: -30, cut: hard }
+
+ambience:
+  - { id: crowd.murmur, from: start, to: B10, level: -42 }
+  - { id: birds, from: B13, to: B18, level: -44 }
+
+overlays:
+  - { type: label, text: "IN THIS TOWN...", from: S02, to: B27 }
+  - { type: name_tag, who: rival, text: "[NAME] – [ONE DRY FACT]", from: L04, to: B05 }
+  - { type: name_tag, who: kind, text: "[NAME] – [ONE DRY FACT]", from: L06, to: B06 }
+  - { type: stamp, text: "BANISHED.", at: 'L12.end' }
+  - { type: stamp, text: "WINNER.", at: peak }
+  - { type: sfx_caption, text: "BONG.", at: peak, size: big }
+  - { type: end_card, goal: '[GOAL]', part: '2', from: B27, to: end }
+
+cta: { line: L31, card: { goal: '[GOAL]', text: 'LIKES = PART 2' } }
+thumb: { shot: S08, at: 0.5, hook: ['[YELLOW LINE]', '[WHITE LINE]'] }

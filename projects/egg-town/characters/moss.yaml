@@ -1,0 +1,25 @@
+# Egg Town: the kind one (the weird girl who never judges). Schema: characters/README.md
+id: moss
+name: Moss
+lock: >-
+  A twelve-year-old girl as a blocky toy figure. Deep brown skin with freckles. Short black hair under a floppy
+  moss-green bucket hat. Face decal: big round eyes behind round amber glasses, soft raised brows, a small open smile.
+  An olive dress with a cream front panel and an orange sash, coral tights, one red boot and one blue boot.
+build: { height: 0.92, width: 0.94 }
+skin: '#8a5a3c'
+face:
+  eyes: { shape: round, size: 1.15, spacing: 0.09, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.22, len: 0.07, thickness: 0.022, lift: 0.01 }
+  mouth: { style: smile, width: 0.055, y: 0.74 }
+  extras: [freckles]
+hair: { style: short, color: '#1a120c' }
+headwear: { type: bucket, color: '#6a8a3a', brim: '#58752e' }
+torso: { color: '#7f8a3a', material: fabric, print: { type: dress, color: '#ece0bc', sash: '#d0783a', lace: '#7f8a3a' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#7f8a3a', skirtLength: 1.15, tights: '#d87060' }
+feet: { type: boots, colors: ['#c84a3a', '#3a6ac8'] }
+accessories:
+  - { type: glasses, color: '#e0a640', shape: round }
+  - { type: shoulder-bag, color: '#c8a04a', strap: '#7a5a2a', side: R }
+decals: [default, happy, blink]
+voice: { kokoro: af_heart, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

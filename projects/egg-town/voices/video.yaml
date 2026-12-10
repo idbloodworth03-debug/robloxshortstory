@@ -1,0 +1,48 @@
+# Voice sample (NEW SERIES step): the narrator at 1.5x, 1.75x and 2x, then every speaking character at 1.75x.
+# Audio only: npm run -s video -- egg-town voices audio  ->  build voice.wav (no picture).
+id: voices
+title: 'Egg Town voice sample'
+cast:
+  t150:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.32 } } }   # about 1.5x
+  t175:    { character: tobin, role: hero }                                          # about 1.75x (the default)
+  t200:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.76 } } }   # about 2x
+  garrick: { character: garrick, role: rival }
+  elodie:  { character: elodie, role: crush }
+  moss:    { character: moss, role: kind }
+  fenwick: { character: fenwick, role: elder }
+  pip:     { character: pip, role: other }
+  rosa:    { character: rosa, role: other }
+  odo:     { character: odo, role: other }
+  wren:    { character: wren, role: other }
+  baker:   { character: baker, role: other }
+  smith:   { character: smith, role: other }
+beats:
+  - id: B01
+    lead: 0.3
+    lines:
+      - { id: L01, who: t150, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+  - id: B02
+    lead: 1.2
+    lines:
+      - { id: L02, who: t175, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+  - id: B03
+    lead: 1.2
+    lines:
+      - { id: L03, who: t200, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+  - id: B04
+    lead: 1.2
+    lines:
+      - { id: L04, who: garrick, text: "Make way. Future legend coming through. His name is Regal. You may bow." }
+      - { id: L05, who: elodie, text: "Isn't she perfect? Garrick, that's amazing!" }
+      - { id: L06, who: moss, text: "Everyone, meet Duke! He's secretly a prince. I can tell." }
+      - { id: L07, who: fenwick, text: "Every hatchling serves the town. That thing can't. The rule is the rule." }
+      - { id: L08, who: pip, text: "Wait. Is that Tobin?" }
+      - { id: L09, who: rosa, text: "Clover, say hi!" }
+      - { id: L10, who: odo, text: "Hey!" }
+      - { id: L11, who: wren, text: "Ow! Sunny bit me!" }
+      - { id: L12, who: baker, text: "A griffin! In our town!" }
+      - { id: L13, who: smith, text: "Is that a dragon?!" }
+  - id: B05
+    lead: 0.6
+    lines:
+      - { id: L14, who: t175, text: "If this hits ten thousand likes, I'll tell you what Nub did next." }

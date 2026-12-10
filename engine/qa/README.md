@@ -69,7 +69,9 @@ threshold comes from cfg, never from the code. When a format's rule names a chec
 | `has_freeze` | `minSeconds` | a freeze fx holds at least `minSeconds` |
 | `freeze_last` | none | the freeze runs to the last frame; no line starts after the CTA line |
 | `shot_count` | `main`, `maxInserts` | Main shots inside `main` and inserts at most `maxInserts`. An insert is a shot with `camera.preset: insert` or `insert: true`. |
-| `locked_decals` | `roles`, `faceless` | Those roles never change or blink their decal: no `decal`/`blink`/`emote`/`expression` actions and one decal across their shots. The roles in `faceless` (default `['threat']`) wear none. |
+| `locked_decals` | `roles`, `faceless`, `allowBlink` | Those roles never change or blink their decal: no `decal`/`blink`/`emote`/`expression` actions and one decal across their shots. The roles in `faceless` (default `['threat']`) wear none. With `allowBlink` a `blink` action is allowed (a creature's 3D eyes). |
+| `hook_starts` | `label`, `text` | The first line of the beat labelled `label` starts with `text` (case-insensitive, commas ignored). |
+| `callback_line` | `hookLabel`, `ctaLabel`, `minWords` | The last spoken line before the CTA beat repeats at least `minWords` of the hook's content words (3+ letters, not stop words). |
 | `min_screen_gap` | `role`, `others`, `px` | The smallest on-screen gap between the role's body box and every other listed role's body box is at least `px`, through the edit-fx window. These are bounding boxes, so the gap is coarse and conservative. |
 | `threat_static` | `role`, `tolPx`, `exceptDo` | the role's body box moves at most `tolPx` within each shot (clip pixels, before the edit fx); shots where the role has an action in `exceptDo` (e.g. `walk`) are skipped |
 | `silence_before_peak` | `mark`, `seconds` | The run of mix samples below `qa.silence.mixBelowDb` before the mark lasts within `seconds` (+-0.01 s). The run ends 5 ms before the mark, which leaves the peak's own attack out. |

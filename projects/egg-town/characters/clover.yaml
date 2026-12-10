@@ -1,0 +1,8 @@
+# Egg Town: Rosa's hatchling (creature).
+id: clover
+name: Clover
+lock: A white bunny with long ears, pink inner ears, a pink nose, blush and a puff tail.
+special: critter
+params: { kind: bunny }
+decals: []
+voice: null

@@ -1,0 +1,23 @@
+# Egg Town: the elder who runs the hatching day. Schema: characters/README.md
+id: fenwick
+name: Elder Fenwick
+lock: >-
+  An old man as a tall blocky toy figure. Pale pink skin. A big white beard with a moustache. Face decal: small dot
+  eyes, bushy flat brows. A deep blue hooded robe to the floor with a gold hem, a gold belt with a brass buckle, brown
+  shoes.
+build: { height: 1.1, width: 1.02 }
+skin: '#e8c0a0'
+face:
+  eyes: { shape: dot, size: 1.1, spacing: 0.086, y: 0.45 }
+  brows: { style: flat, gap: 0.2, len: 0.09, thickness: 0.04 }
+  mouth: { style: line, width: 0.05, y: 0.76 }
+hair: { style: none }
+headwear: { type: hood, color: '#26408a' }
+torso: { color: '#26408a', material: fabric, print: { type: tunic, neck: '#d9b04a', lace: '#d9b04a', belt: '#d9a83a' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#26408a', skirtLength: 1.9, hem: '#d9b04a' }
+feet: { type: shoes, color: '#5a3a22' }
+accessories:
+  - { type: beard, color: '#eeeae4' }
+decals: [default, blink, shocked]
+voice: { kokoro: bm_george, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

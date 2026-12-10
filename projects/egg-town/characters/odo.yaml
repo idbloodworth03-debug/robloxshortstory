@@ -1,0 +1,21 @@
+# Egg Town: classmate (other). Schema: characters/README.md
+id: odo
+name: Odo
+lock: >-
+  A boy as a blocky toy figure. Dark brown skin, short black hair, square glasses. Face decal: round eyes, a flat line
+  mouth. A plum tunic with a brown belt, grey trousers, brown boots.
+build: { height: 0.98, width: 0.96 }
+skin: '#5c3a26'
+face:
+  eyes: { shape: round, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.08 }
+  mouth: { style: line, width: 0.055, y: 0.74 }
+hair: { style: short, color: '#141010' }
+torso: { color: '#6a3a7a', material: fabric, print: { type: tunic, neck: '#efe4f2', belt: '#4a3020' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#6a6a70' }
+feet: { type: boots, color: '#5a3a22' }
+accessories:
+  - { type: glasses, color: '#2a2a2a', shape: square }
+decals: [default, blink, happy, shocked, deadpan]
+voice: { kokoro: bm_fable, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

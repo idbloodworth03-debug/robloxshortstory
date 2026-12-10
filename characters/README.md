@@ -57,8 +57,9 @@ decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]   # the al
                               # missing or empty = all eight; asking for one not listed shows `default`
 special: late-guest           # optional: a non-standard figure from engine/figures/specials.js (then `params:`)
 params: {}                    # options for the special figure
-voice: { kokoro: am_adam, speed: 1.09, fx: wall, pan: 0, level: 0 }
-       # kokoro: a Kokoro v1.0 voice id; speed: base speed; fx: a named voice effect (cfg.voices.fx) or an ffmpeg
+voice: { kokoro: am_adam, speed: 1.09, tempo: 1.0, fx: wall, pan: 0, level: 0 }
+       # kokoro: a Kokoro v1.0 voice id; speed: base speed; tempo: a pitch-kept speed-up after the render (1.45 = 45%
+       # faster; for fast formats this stays clearer than a Kokoro speed over about 1.3); fx: a named voice effect (cfg.voices.fx) or an ffmpeg
        # filter string (optional); pan: -1..1; level: dB trim (optional)
 ```
 

@@ -547,7 +547,7 @@ def locked_decals(q, p):
                 continue
             seen.add(e.get('decal', 'default'))
             for a in s.get('actions') or []:
-                if a.get('who') == k and a.get('do') in ('decal', 'blink', 'emote', 'expression'):
+                if a.get('who') == k and a.get('do') in (('decal', 'emote', 'expression') if p.get('allowBlink') else ('decal', 'blink', 'emote', 'expression')):
                     bad.append(f"{s['id']}: {k} {a['do']}")
         spec = ((q.r.get('cast') or {}).get(k) or {}).get('spec') or {}
         if 'decals' in spec and not spec['decals']:  # a character with `decals: []` has no face to print ('default' = none)
@@ -557,6 +557,42 @@ def locked_decals(q, p):
         elif len(seen) > 1:
             bad.append(f'{k} changes decal across shots {sorted(map(str, seen))}')
     return not bad, '; '.join(bad) or f"{', '.join(ks)}: one decal, no changes or blinks", {}
+
+
+STOP = set('a an and the of to in on at is are was were be it its this that with for as by i my me we our you your he his she her they them their so but or not no all just'.split())
+
+
+def _content(text):
+    return [w for w in (x.lower().strip(".,!?;:'\"…-") for x in words_of(text)) if len(w) >= 3 and w not in STOP]
+
+
+def hook_starts(q, p):
+    lab = p.get('label', 'hook')
+    b = next((b for b in q.tl['beats'] if q.beat_label(b['id']) == lab), None)
+    if not b:
+        return False, f'no beat labelled {lab!r}', {}
+    ls = sorted((l for l in q.tl['lines'] if l['beat'] == b['id']), key=lambda l: l['t0'])
+    if not ls:
+        return False, f"{b['id']} has no lines", {}
+    want = ' '.join(words_of(p['text'])).lower().strip(',.')
+    got = ' '.join(words_of(ls[0]['text'])).lower()
+    ok = got.replace(',', '').startswith(want.replace(',', ''))
+    return ok, f"{ls[0]['id']}: {ls[0]['text']!r} (must start {p['text']!r})", {}
+
+
+def callback_line(q, p):
+    hb = next((b for b in q.tl['beats'] if q.beat_label(b['id']) == p.get('hookLabel', 'hook')), None)
+    cb = next((b for b in q.tl['beats'] if q.beat_label(b['id']) == p.get('ctaLabel', 'cta')), None)
+    if not hb:
+        return False, 'no hook beat', {}
+    hook = {w for l in q.tl['lines'] if l['beat'] == hb['id'] for w in _content(l['text'])}
+    rest = [l for l in q.tl['lines'] if not cb or l['beat'] != cb['id']]
+    if not rest:
+        return False, 'no lines before the CTA', {}
+    last = max(rest, key=lambda l: l['t0'])
+    shared = sorted(hook & set(_content(last['text'])))
+    n = p.get('minWords', 2)
+    return len(shared) >= n, f"{last['id']}: {last['text']!r} repeats {shared} of the hook's {sorted(hook)} (min {n})", {}
 
 
 def min_screen_gap(q, p):
@@ -741,7 +777,7 @@ CHECKS = {f.__name__: f for f in [
     runtime_range, narrator_wps, beat_count, beat_seconds, hook_seconds, narration_no_digits, has_cta, has_end_card,
     has_freeze, freeze_last, shot_count, locked_decals, min_screen_gap, threat_static, silence_before_peak, peak_loudest,
     no_whisper, label_present, tally_carries, captions_spell_script, caption_colours_max, music_under_voice,
-    one_voice_per_character]}
+    one_voice_per_character, hook_starts, callback_line]}
 
 # (id, function, rule, params): run on every video, before the format's build-fail rules
 CORE = [

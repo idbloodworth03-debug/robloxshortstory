@@ -1,0 +1,8 @@
+# Egg Town: Moss's hatchling (creature): a calm, round toad she adores.
+id: duke
+name: Duke
+lock: A round, calm moss-green toad with a pale belly and darker green spots, wide sleepy eyes.
+special: critter
+params: { kind: toad }
+decals: []
+voice: null

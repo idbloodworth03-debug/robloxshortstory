@@ -1,0 +1,12 @@
+# Egg Town: Tobin's hatchling (creature). A tiny lumpy not-an-animal. Identity lock (carries into nub-grown): the
+# mismatched googly eyes (big on its left, small on its right), the one tooth sticking up, the leaf sprout on top.
+id: nub
+name: Nub
+lock: >-
+  A tiny lumpy mint-green blob monster, knee-high to a kid, with a cream belly. Mismatched googly eyes, the left one big
+  and the right one small, looking slightly cross-eyed. One white tooth sticking up from a wide mouth, pink blush,
+  freckles, two nub arms, two stubby feet, and a single bright green leaf sprout on top.
+special: blob
+params: { color: '#78d6c6', belly: '#f4ecd6', sprout: '#5fb04a', cheek: '#f5a0a8' }
+decals: []
+voice: null

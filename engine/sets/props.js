@@ -5,6 +5,7 @@
 // Props with `screen` / `lit` parts glow (night practicals); their emissive materials are in group.userData.glow.
 import * as THREE from 'three';
 import { plastic, fabric, matte, metal, glow, rbox, box, cyl, sphere, rcyl, plane, shadowed, canvasTexture } from '../render/materials.js';
+import { VILLAGE } from './props-village.js';
 
 const G = () => new THREE.Group();
 const put = (g, m, x = 0, y = 0, z = 0, ry = 0) => { m.position.set(x, y, z); if (ry) m.rotation.y = ry; g.add(m); return m; };
@@ -677,6 +678,7 @@ export const PROPS = {
     put(g, rbox(0.23 * k, 0.2 * k, 0.36 * k, knit, 0.09 * k), 0, 0.06 * k, 0.09 * k); // the foot, toe pointing forward
     g.userData.hand = [0, 0.52 * k, 0]; return g;
   },
+  ...VILLAGE,                                    // the toy medieval village and the hatching props (props-village.js)
 };
 
 /** Build a prop by kind (unknown kinds throw with the list). */

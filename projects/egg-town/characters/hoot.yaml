@@ -1,0 +1,8 @@
+# Egg Town: Odo's hatchling (creature).
+id: hoot
+name: Hoot
+lock: A round brown owlet with a cream face, gold eye rings, ear tufts and a small orange hooked beak.
+special: critter
+params: { kind: owl }
+decals: []
+voice: null

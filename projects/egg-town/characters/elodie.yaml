@@ -1,0 +1,23 @@
+# Egg Town: the crush. Schema: characters/README.md
+id: elodie
+name: Elodie
+lock: >-
+  A twelve-year-old girl as a blocky toy figure. Light peach skin. Long auburn hair. Face decal: oval eyes with lashes,
+  arched brows, a sweet smile, rosy blush. A lavender gown with a laced white front panel and a deep violet sash, a
+  floor-length lavender skirt with a white hem, white slippers, a crown of little pink, white and yellow flowers.
+build: { height: 0.98, width: 0.94 }
+skin: '#f2d2bc'
+face:
+  eyes: { shape: oval, rx: 0.03, ry: 0.105, spacing: 0.086, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.2, len: 0.075, thickness: 0.022 }
+  mouth: { style: smile, width: 0.06, y: 0.74 }
+  extras: [lashes, blush]
+hair: { style: long, color: '#a8452a' }
+torso: { color: '#b9a0e0', material: fabric, print: { type: dress, color: '#f6f0fa', sash: '#7a5ab8', lace: '#b9a0e0' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#b9a0e0', skirtLength: 1.75, hem: '#f6f0fa' }
+feet: { type: shoes, color: '#f4eef8' }
+accessories:
+  - { type: flower-crown, colors: ['#f6b8d0', '#ffffff', '#f6d86a'], leaf: '#5f9a4a' }
+decals: [default, happy, blink, sad, shocked]
+voice: { kokoro: af_bella, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

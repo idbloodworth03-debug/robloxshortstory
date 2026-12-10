@@ -1,0 +1,22 @@
+# Egg Town: the rival. Schema: characters/README.md
+id: garrick
+name: Garrick
+lock: >-
+  A tall twelve-year-old boy as a blocky toy figure. Fair skin. Golden hair in a neat side part. Face decal: half-lidded
+  eyes, arched brows, a one-sided smirk. A royal red tunic with a gold hem band and a brass buckle, a deep red cape
+  with a gold collar and gold clasps, charcoal trousers, tall brown boots.
+build: { height: 1.06, width: 1.0 }
+skin: '#f0c8a8'
+face:
+  eyes: { shape: half, spacing: 0.088, y: 0.47 }
+  brows: { style: arched, gap: 0.2, len: 0.085, tilt: 0.02 }
+  mouth: { style: smirk, width: 0.065, y: 0.74 }
+hair: { style: side-part, color: '#e2b04a', side: R }
+torso: { color: '#b8202e', material: fabric, print: { type: tunic, neck: '#f4e6c8', lace: '#d9a83a', belt: '#3a2418', hem: '#e2b23a' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#2c2a34' }
+feet: { type: boots, color: '#6a3e1e' }
+accessories:
+  - { type: cape, color: '#8a1622', collar: '#d9a83a', lining: '#c03040', length: 0.9 }
+decals: [default, angry, shocked, sad]
+voice: { kokoro: am_fenrir, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

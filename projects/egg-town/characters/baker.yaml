@@ -1,0 +1,20 @@
+# Egg Town: villager (other). Schema: characters/README.md
+id: baker
+name: Baker Hilde
+lock: >-
+  A round, cheerful woman as a blocky toy figure. Rosy light-tan skin, grey hair in a bun. Face decal: dot eyes, a big
+  smile, blush. A mustard dress with a white apron front, a long mustard skirt, brown shoes.
+build: { height: 1.05, width: 1.1 }
+skin: '#e0b090'
+face:
+  eyes: { shape: dot, size: 1.1, spacing: 0.088, y: 0.46 }
+  brows: { style: arched, gap: 0.2, len: 0.07 }
+  mouth: { style: big-grin, width: 0.07, y: 0.74 }
+  extras: [blush]
+hair: { style: bun, color: '#b8b4ae' }
+torso: { color: '#d9a43a', material: fabric, print: { type: dress, color: '#fbf8f0', sash: '#fbf8f0' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#d9a43a', skirtLength: 1.6 }
+feet: { type: shoes, color: '#6a4228' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: { kokoro: bf_emma, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

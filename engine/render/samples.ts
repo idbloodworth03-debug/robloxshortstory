@@ -5,8 +5,8 @@
 // Every job here is built by hand with the same shape as engine/render/jobs.ts makes from a video.yaml.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readYaml, ensureDir } from '../lib/util.ts';
-import { loadCore, findCharacter } from '../lib/project.ts';
+import { ROOT, readYaml, ensureDir, deepMerge } from '../lib/util.ts';
+import { loadCore, loadFormat, findCharacter } from '../lib/project.ts';
 import { Worker } from './session.ts';
 import { pickCfg } from './jobs.ts';
 
@@ -189,14 +189,15 @@ async function setSheet(w: Worker, cfg: any, night: boolean) {
 async function seriesSheets(w: Worker, cfg: any, project: string) {
   const pdir = path.join(ROOT, 'projects', project);
   const py = readYaml(path.join(pdir, 'project.yaml'));
-  const L = py.lineup ?? {}, keys = Object.keys(py.cast ?? {});
+  if (py.format) cfg = deepMerge<any>(cfg, await loadFormat(py.format), py.overrides ?? {}); // the series' own look (format + project overrides)
+  const L = py.lineup ?? {}, keys: string[] = L.keys ?? Object.keys(py.cast ?? {}); // lineup.keys: who stands in the main line-up (default: the whole cast)
   if (!keys.length) throw new Error(`projects/${project}/project.yaml has no cast`);
-  const spec = (k: string) => Object.fromEntries(Object.entries(findCharacter(project, py.cast[k].character)).filter(([x]) => !VISUAL_DROP.has(x)));
+  const spec = (k: string, id?: string) => Object.fromEntries(Object.entries(findCharacter(project, id ?? py.cast[k].character)).filter(([x]) => !VISUAL_DROP.has(x)));
   const out = ensureDir(path.join(pdir, 'preview'));
   const mk = (o: any) => ({ ...job(cfg, { ...o, cast: {} }), cast: Object.fromEntries(Object.entries(o.cast ?? {}).map(([k, v]: any) =>
-    [k, { spec: spec(k), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal, floor: v.floor } }])) });
+    [k, { spec: spec(v.character ? '' : k, v.character), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal, floor: v.floor, emotion: v.emotion, still: v.still } }])) });
   const camOf = (c: any, on: string) => ({ preset: 'wide', on, params: { pos: c.pos, look: c.look, lens: c.lens } });
-  const gap = 4.3, cast: any = {};
+  const gap = L.gap ?? 4.3, cast: any = {}; // lineup.gap: spacing between line-up spots (small creatures stand closer)
   keys.forEach((k, i) => { cast[k] = { at: [(i - (keys.length - 1) / 2) * gap, L.z ?? 0.5] }; });
   const cam = L.camera ?? { pos: [0, 5.2, 7 + keys.length * 4], look: [0, 4.2, 0], lens: 44 };
   const j = mk({ id: 'lineup', w: 1600, h: 1000, quality: 'full', set: L.set ?? { kit: 'park', night: false }, light: L.light ?? { rig: 'day.exterior' },
@@ -208,7 +209,8 @@ async function seriesSheets(w: Worker, cfg: any, project: string) {
   fs.writeFileSync(path.join(out, 'lineup.jpg'), jpg); console.log(`wrote projects/${project}/preview/lineup.jpg`);
   for (const v of L.views ?? []) {
     const vc = v.cast ?? {}, on = Object.keys(vc)[0] ?? keys[0];
-    const vj = mk({ id: v.name, w: 1080, h: 1920, quality: 'full', set: v.set, light: v.light, camera: camOf(v.camera, on), cast: vc, post: { grade: v.grade ?? L.grade ?? 'neutral' } });
+    // a view may set w/h (default 1080x1920), actions (sit, ride, point...) and props (eggs, nests...); a cast entry may name `character:` (a second copy)
+    const vj = mk({ id: v.name, w: v.w ?? 1080, h: v.h ?? 1920, quality: 'full', set: v.set, light: v.light, camera: camOf(v.camera, on), cast: vc, actions: v.actions, props: v.props, post: { grade: v.grade ?? L.grade ?? 'neutral', dof: v.dof ?? true } });
     const [vi] = await shoot(w, vj);
     fs.writeFileSync(path.join(out, `${v.name}.jpg`), Buffer.from(vi, 'base64')); console.log(`wrote projects/${project}/preview/${v.name}.jpg`);
   }

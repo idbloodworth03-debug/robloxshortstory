@@ -1,0 +1,20 @@
+# Egg Town: classmate (other). Schema: characters/README.md
+id: rosa
+name: Rosa
+lock: >-
+  A girl as a blocky toy figure. Golden-brown skin, black hair in a high bun. Face decal: oval eyes with lashes, a
+  smile. A coral dress with a cream front panel, a coral knee skirt, brown shoes.
+build: { height: 0.95, width: 0.94 }
+skin: '#c98b62'
+face:
+  eyes: { shape: oval, spacing: 0.086, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.2, len: 0.07 }
+  mouth: { style: smile, width: 0.058, y: 0.74 }
+  extras: [lashes]
+hair: { style: bun, color: '#1a1210' }
+torso: { color: '#e8735a', material: fabric, print: { type: dress, color: '#f6ead2', sash: '#b84a3a' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#e8735a' }
+feet: { type: shoes, color: '#6a4228' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: { kokoro: af_sarah, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

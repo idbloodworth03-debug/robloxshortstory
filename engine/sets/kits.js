@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plastic, fabric, matte, metal, glow, wallMat, floorMat, rbox, box, cyl, sphere, plane, shadowed, planksTexture, tilesTexture, canvasTexture, mulberry32 } from '../render/materials.js';
 import { makeProp } from './props.js';
+import { villageScene } from './kits-village.js';
 
 const D2R = Math.PI / 180;
 
@@ -417,6 +418,9 @@ export const REGISTRY = {
   terrain(S, P) { return outdoor(S, P, 'terrain'); },
   obby(S, P) { return outdoor(S, P, 'obby'); },
   ruins(S, P) { return outdoor(S, P, 'ruins'); },
+  'village.square'(S, P) { return outdoor(S, P, 'village', 'square'); },   // the toy medieval village (kits-village.js)
+  'village.gate'(S, P) { return outdoor(S, P, 'village', 'gate'); },
+  'village.meadow'(S, P) { return outdoor(S, P, 'village', 'meadow'); },
 };
 
 // ---- outdoor kits -----------------------------------------------------------------------------------------------
@@ -486,7 +490,7 @@ function smokePlume(color = '#4a4440') {
   m.name = 'SMOKE'; return m;
 }
 
-function outdoor(S, P, kind) {
+function outdoor(S, P, kind, area) {
   const g = new THREE.Group(); g.name = kind.toUpperCase();
   const anchors = { center: [0, 0, 0], spot_l: [-3.5, 0, 0], spot_r: [3.5, 0, 0] }, practicals = [], walls = [];
   const rnd = mulberry32(P.seed ?? 7);
@@ -602,6 +606,9 @@ function outdoor(S, P, kind) {
     if (P.smoke !== false) for (const [sx, sz] of [[-38, -110], [30, -125]]) { const sm = smokePlume(night ? '#151417' : '#5a5048'); sm.position.set(sx, 40, sz); g.add(sm); }
     Object.assign(anchors, { center: [0, 0, 0.5], road: [0, -0.4, -9], across: [0, 0, -18], wreck: [-9, -0.4, -6], barrier: [11, -0.4, -9], fence: [2, 0, -19.6],
       gap: [6, 0, -19.6], barrel: [5.5, 0, 2.2], rubble: [-5, 0, 3.2], wall: [0, 0, -76], spot_l: [-3.5, 0, 0.5], spot_r: [3.5, 0, 0.5] });
+  } else if (kind === 'village') { // the bright toy medieval village: square, gate or meadow (engine/sets/kits-village.js)
+    const vb = villageScene(g, S, P, { place, anchors, practicals, walls, rnd, glowList, area });
+    if (vb?.bounds) g.userData.bounds = vb.bounds;
   } else if (kind === 'obby') { // obstacle-course platforms floating over a void
     const cols = P.colors?.platforms ?? ['#e84a4a', '#f0a030', '#f0d040', '#4ac070', '#3a9ae8', '#9a5ae8'];
     const plat = (w, d, x, y, z, ci, name) => { const p = rbox(w, 1.0, d, plastic(cols[ci % cols.length], { roughness: 0.3, clearcoat: 0.8 }), 0.3); p.position.set(x, y - 0.5, z); g.add(p); if (name) anchors[name] = [x, y, z]; return p; };
@@ -629,7 +636,7 @@ function outdoor(S, P, kind) {
       practicals.push({ name: pr.anchor ?? pr.kind, kind: pr.practical, pos: wp.toArray(), color: pr.color ?? '#ffe2b0', on: true, mats: glowList(p) });
     }
   }
-  return { group: g, walls, ceiling: null, practicals, anchors, bounds: { x0: -60, x1: 60, z0: -60, z1: 30, h: 40 }, outdoor: true };
+  return { group: g, walls, ceiling: null, practicals, anchors, bounds: g.userData.bounds ?? { x0: -60, x1: 60, z0: -60, z1: 30, h: 40 }, outdoor: true };
 }
 
 // ---- static merge: one mesh per material for everything that never moves (fewer draw calls in SwiftShader) --------
@@ -671,6 +678,7 @@ export function buildSet(spec, cfg) {
   for (const name of P.hide ?? []) { const o = R.group.getObjectByName(name); if (o) o.visible = false; }
   R.group.name = `SET_${kit}`;
   R.merge = mergeStatic(R.group);
+  for (const w of R.walls ?? []) if (w.userData?.mergeOwn) mergeStatic(w); // a big hideable group (a cottage) merges inside itself
   R.kit = kit; R.night = night;
   const hideables = [...(R.walls ?? []), ...(R.ceiling ? [R.ceiling] : [])];
   const mover = R.group.userData.mover;

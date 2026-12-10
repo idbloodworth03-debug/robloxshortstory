@@ -1,0 +1,22 @@
+# Egg Town: the hero and narrator. Schema: characters/README.md
+id: tobin
+name: Tobin
+lock: >-
+  A twelve-year-old boy as a blocky toy figure, a little short. Warm tan skin. Messy chestnut hair. Face decal: round
+  dark eyes with a catchlight, soft flat brows, a small half smile. A rust-red belted tunic with a laced cream V neck
+  and a brass buckle, cream linen sleeves, brown trousers, dark brown boots, a worn tan satchel on his left hip.
+build: { height: 0.94, width: 0.96 }
+skin: '#d9a273'
+face:
+  eyes: { shape: round, size: 1.05, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.078, thickness: 0.026 }
+  mouth: { style: smile, width: 0.06, y: 0.74 }
+hair: { style: messy, color: '#5a3418' }
+torso: { color: '#b5562e', material: fabric, print: { type: tunic, neck: '#f2e2c4', lace: '#6a2c14', belt: '#4a3020' } }
+arms: { sleeves: long, color: '#e6d3b0' }
+legs: { type: pants, color: '#6b4a30' }
+feet: { type: boots, color: '#3f2a1c' }
+accessories:
+  - { type: shoulder-bag, color: '#a07a4a', strap: '#5a3c22', side: L }
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: am_puck, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

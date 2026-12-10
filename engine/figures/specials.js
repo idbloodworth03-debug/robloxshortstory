@@ -12,7 +12,10 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { plastic, matte, metal, rbox, shadowed, roundedCylinderGeometry, canvasTexture } from '../render/materials.js';
 
-export const REGISTRY = { 'late-guest': makeLateGuest };
+import { makeCritter, makeBlob, makeBeast } from './creatures.js';
+
+// creatures.js: small hatchling animals (critter), the tiny blob monster (blob), rideable dragon / griffin (beast)
+export const REGISTRY = { 'late-guest': makeLateGuest, critter: makeCritter, blob: makeBlob, beast: makeBeast };
 
 export function buildSpecial(name, spec, cfg) {
   const make = REGISTRY[name];

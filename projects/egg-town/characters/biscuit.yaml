@@ -1,0 +1,8 @@
+# Egg Town: Pip's hatchling (creature).
+id: biscuit
+name: Biscuit
+lock: A caramel puppy with a cream muzzle, floppy brown ears, a stub tail and a pink tongue, a teal collar.
+special: critter
+params: { kind: puppy, collar: '#2f8f8a' }
+decals: []
+voice: null

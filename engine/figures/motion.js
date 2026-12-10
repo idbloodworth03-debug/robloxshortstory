@@ -296,6 +296,16 @@ export const REGISTRY = {
     s.armR = s.armR.map((x, i) => lerp(x, [-0.35, 0, 0.05][i], w)); s.armL = s.armL.map((x, i) => lerp(x, [-0.35, 0, -0.05][i], w));
     s.sitting = w;
   },
+  ride(s, t, a, E) { // straddle a beast's saddle: hips on the seat (a.seat: world y, else the entry's floor), legs down both sides, hands forward on the reins
+    const o = opts(a, E, { rise: a.dur ?? 0.01, hold: Infinity });
+    const w = envelope(t, { start: a.at, ...o, ant: 0 });
+    if (!w) return;
+    const sy = E.dims.scale?.[1] ?? 1, seat = a.seat ?? s.floor ?? 0, sp = a.spread ?? 0.75;
+    s.y = lerp(s.y, seat - (E.dims.hipY - 0.15) * sy, w);
+    s.legR = s.legR.map((x, i) => lerp(x, [-0.35, 0, -sp][i], w)); s.legL = s.legL.map((x, i) => lerp(x, [-0.35, 0, sp][i], w));
+    if (a.hands !== false) { s.armR = s.armR.map((x, i) => lerp(x, [-0.95, 0, 0.12][i], w)); s.armL = s.armL.map((x, i) => lerp(x, [-0.95, 0, -0.12][i], w)); }
+    s.sitting = w;
+  },
   stand(s, t, a, E) {
     const o = opts(a, E, { rise: a.dur ?? 0.55, hold: Infinity, big: true });
     const w = envelope(t, { start: a.at, ...o });

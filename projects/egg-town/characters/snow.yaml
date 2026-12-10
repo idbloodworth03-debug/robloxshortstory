@@ -1,0 +1,8 @@
+# Egg Town: Elodie's hatchling (creature): a white fox kit with a lavender bow.
+id: snow
+name: Snow
+lock: A white fox kit with a cream chest, dark socks, a bushy white tail and a lavender bow between its ears.
+special: critter
+params: { kind: fox, color: '#f6f4f0', color2: '#ffffff', color3: '#8a8a94', bow: '#b9a0e0' }
+decals: []
+voice: null

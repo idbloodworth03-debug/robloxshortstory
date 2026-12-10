@@ -1,0 +1,19 @@
+# Egg Town: classmate (other). Schema: characters/README.md
+id: wren
+name: Wren
+lock: >-
+  A small girl as a blocky toy figure. Pale skin, light brown curly hair. Face decal: big oval eyes, a small open smile.
+  A sky-blue dress with a white front panel, a sky-blue knee skirt, white shoes.
+build: { height: 0.9, width: 0.92 }
+skin: '#f3d5c0'
+face:
+  eyes: { shape: oval, size: 1.08, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.2, len: 0.07 }
+  mouth: { style: o, width: 0.04, y: 0.75 }
+hair: { style: curly, color: '#8a5a30' }
+torso: { color: '#6ab0e0', material: fabric, print: { type: dress, color: '#ffffff', sash: '#3a7ab8' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#6ab0e0' }
+feet: { type: shoes, color: '#f4f4f0' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: { kokoro: af_sky, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

@@ -1,0 +1,20 @@
+# Egg Town: classmate (other). Schema: characters/README.md
+id: pip
+name: Pip
+lock: >-
+  A short boy as a blocky toy figure. Light skin, spiky ginger hair. Face decal: oval eyes, a wide grin. A teal tunic
+  with a brown belt, brown trousers, black boots.
+build: { height: 0.9, width: 0.95 }
+skin: '#f1c9a5'
+face:
+  eyes: { shape: oval, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.075 }
+  mouth: { style: grin, width: 0.07, y: 0.74 }
+  extras: [freckles]
+hair: { style: spiky, color: '#c4602a' }
+torso: { color: '#2f8f8a', material: fabric, print: { type: tunic, neck: '#e8f2e8', belt: '#5a3a22' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#5a4a3a' }
+feet: { type: boots, color: '#2a2420' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: { kokoro: am_michael, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time

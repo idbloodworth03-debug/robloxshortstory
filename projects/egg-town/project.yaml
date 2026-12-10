@@ -1,0 +1,142 @@
+# Egg Town: an in-this-town story (one video, a full underdog story). The bible is bible.md; each video is
+# projects/egg-town/<video-id>/video.yaml (npm run new -- egg-town v01).
+name: Egg Town
+format: in-this-town
+
+cast:                                          # project-local characters (projects/egg-town/characters/)
+  tobin:   { character: tobin,   role: hero }       # the narrator: Kokoro am_puck at a fixed speed
+  garrick: { character: garrick, role: rival }      # am_fenrir
+  elodie:  { character: elodie,  role: crush }      # af_bella
+  moss:    { character: moss,    role: kind }       # af_heart
+  fenwick: { character: fenwick, role: elder }      # bm_george
+  pip:     { character: pip,     role: other }      # classmates (am_michael, af_sarah, bm_fable, af_sky)
+  rosa:    { character: rosa,    role: other }
+  odo:     { character: odo,     role: other }
+  wren:    { character: wren,    role: other }
+  baker:   { character: baker,   role: other }      # villagers (bf_emma, am_onyx)
+  smith:   { character: smith,   role: other }
+  nub:     { character: nub,       role: creature } # Tobin's hatchling: the tiny blob
+  nubbig:  { character: nub-grown, role: creature } # the same Nub after the change
+  regal:   { character: regal,   role: creature }   # Garrick's griffin
+  snow:    { character: snow,    role: creature }   # Elodie's white fox kit
+  duke:    { character: duke,    role: creature }   # Moss's toad
+  biscuit: { character: biscuit, role: creature }   # Pip's puppy
+  clover:  { character: clover,  role: creature }   # Rosa's bunny
+  hoot:    { character: hoot,    role: creature }   # Odo's owlet
+  sunny:   { character: sunny,   role: creature }   # Wren's duckling
+
+overrides:
+  overlays:
+    text:
+      label: 'IN THIS TOWN...'
+
+lineup:                                        # the NEW SERIES sheets: node engine/render/samples.ts series egg-town
+  keys: [tobin, nub, moss, duke, elodie, snow, garrick, fenwick]
+  set: { kit: village.square, night: false }
+  light: { rig: day.exterior }
+  grade: storybook
+  z: -5
+  gap: 3.6
+  camera: { pos: [0, 3.8, 22], look: [0, 4.2, -5], lens: 36 }   # lens = vertical field of view in degrees
+  views:
+    # 1. The whole class on hatching day, every kid with their hatchling; the elder on the stage, villagers behind.
+    - name: cast-class
+      w: 1600
+      h: 1000
+      set: { kit: village.square, night: false }
+      light: { rig: day.exterior }
+      camera: { pos: [0, 7.5, 27], look: [0, 4.6, -8], lens: 40 }
+      dof: false
+      cast:
+        tobin:   { at: [-2.6, -4], facing: camera }
+        nub:     { at: [-0.9, -2.6], facing: -20 }
+        moss:    { at: [-7, -4.6], facing: 15 }
+        duke:    { at: [-5.6, -3.2], facing: 10 }
+        elodie:  { at: [3.2, -4.4], facing: -10 }
+        snow:    { at: [4.9, -3], facing: -25 }
+        garrick: { at: [8.4, -5.2], facing: -20 }
+        regal:   { at: [13.4, -8.2], facing: -35 }
+        pip:     { at: [-11.6, -6.4], facing: 25 }
+        biscuit: { at: [-10.2, -4.8], facing: 15 }
+        rosa:    { at: [-15.8, -8.4], facing: 30 }
+        clover:  { at: [-14.4, -6.6], facing: 25 }
+        odo:     { at: [-5.2, -9.6], facing: 10 }
+        hoot:    { at: [-3.9, -8.6], facing: 0 }
+        wren:    { at: [4.2, -9.8], facing: -10 }
+        sunny:   { at: [5.5, -8.6], facing: -15 }
+        fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+        baker:   { at: [-10, -16.5], facing: 20 }
+        smith:   { at: [10.5, -16], facing: -25 }
+    # 2. The two grown beasts with their riders: Nub after the change, and Garrick's griffin.
+    - name: cast-beasts
+      w: 1600
+      h: 1000
+      set: { kit: village.meadow, night: false, params: { post: false } }
+      light: { rig: day.exterior }
+      camera: { pos: [1, 7, 22], look: [1, 6.5, -6], lens: 40 }
+      dof: false
+      cast:
+        nubbig:  { at: [-7, -6], facing: 70 }
+        tobin:   { at: [-7.28, -6.1], facing: 70 }
+        regal:   { at: [8.5, -7], facing: -70 }
+        garrick: { at: [8.78, -7.1], facing: -70 }
+        moss:    { at: [0.4, -2.5], facing: camera }
+        duke:    { at: [1.8, -1.8], facing: -10 }
+      actions:
+        - { who: tobin, do: ride, seat: 7.42, at: -1 }
+        - { who: garrick, do: ride, seat: 7.22, at: -1 }
+    # 3. The set: the village square on hatching day (nests and eggs in a row before the stage).
+    - name: set-square
+      set: { kit: village.square, night: false }
+      light: { rig: day.exterior }
+      camera: { pos: [2.5, 4.2, 13], look: [0, 6.2, -12], lens: 64 }
+      cast:
+        pip:     { at: [-7.5, -10.6], facing: camera }
+        moss:    { at: [-4.5, -11.5], facing: camera }
+        tobin:   { at: [-1.5, -12], facing: camera }
+        garrick: { at: [1.5, -12], facing: camera }
+        elodie:  { at: [4.5, -11.5], facing: camera }
+        wren:    { at: [7.5, -10.6], facing: camera }
+        fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+      props:
+        - { kind: nest, at: [-7.5, -8.2], params: { h: 1.0 } }
+        - { kind: nest, at: [-4.5, -9.1], params: { h: 1.0 } }
+        - { kind: nest, at: [-1.5, -9.6], params: { h: 1.0 } }
+        - { kind: nest, at: [1.5, -9.6], params: { h: 1.0 } }
+        - { kind: nest, at: [4.5, -9.1], params: { h: 1.0 } }
+        - { kind: nest, at: [7.5, -8.2], params: { h: 1.0 } }
+        - { kind: egg, at: [-7.5, -8.2], y: 1.25, params: { size: 0.85, color: '#f6e4c8', color2: '#e88a6a', pattern: spots, seed: 3 } }
+        - { kind: egg, at: [-4.5, -9.1], y: 1.25, params: { size: 0.85, color: '#e8f2d8', color2: '#6aa84a', pattern: zigzag, seed: 4 } }
+        - { kind: egg, at: [-1.5, -9.6], y: 1.25, params: { size: 0.85, color: '#9a8f80', color2: '#6f665a', pattern: speckle, lumpy: 0.6, seed: 5 } }
+        - { kind: egg, at: [1.5, -9.6], y: 1.25, params: { size: 0.85, color: '#f2c24a', color2: '#fff2b0', pattern: band, sheen: 1, glowColor: '#ffe08a', glowK: 0.9, seed: 6 } }
+        - { kind: egg, at: [4.5, -9.1], y: 1.25, params: { size: 0.85, color: '#efe4fa', color2: '#b9a0e0', pattern: stripes, seed: 7 } }
+        - { kind: egg, at: [7.5, -8.2], y: 1.25, params: { size: 0.85, color: '#dceefa', color2: '#6ab0e0', pattern: speckle, seed: 8 } }
+    # 4. The set: the village gate (the banishment). Tobin and Nub outside on the dirt road, the town inside.
+    - name: set-gate
+      set: { kit: village.gate, night: false, params: { open: 1 } }
+      light: { rig: day.exterior }
+      camera: { pos: [-5, 5, -30], look: [1, 5, 6], lens: 64 }
+      cast:
+        tobin:   { at: [0.5, -7], facing: camera, decal: sad }
+        nub:     { at: [-1.4, -8.6], facing: camera }
+        garrick: { at: [-1.5, 5], facing: 180 }
+        elodie:  { at: [1.5, 5.6], facing: 180 }
+        moss:    { at: [5, 4], facing: 200 }
+        duke:    { at: [6.2, 3.2], facing: 200 }
+        fenwick: { at: [0, 8.5], facing: 180 }
+        pip:     { at: [-5, 7], facing: 170 }
+        rosa:    { at: [-3.2, 9], facing: 175 }
+        smith:   { at: [-6.5, 10.5], facing: 160 }
+        baker:   { at: [4, 10.5], facing: 190 }
+      actions:
+        - { who: garrick, do: point, target: tobin, at: -1 }
+        - { who: pip, do: point, target: tobin, at: -1 }
+        - { who: moss, do: wave, at: -1 }
+    # 5. The set: the meadow camp (the training). Tobin at the fire, Nub at the training post.
+    - name: set-meadow
+      set: { kit: village.meadow, night: false, params: { camp: true, post: true, fire: true } }
+      light: { rig: day.exterior }
+      camera: { pos: [12, 6, 22], look: [-4, 4, -4], lens: 64 }
+      cast:
+        tobin: { at: [-6, 4], facing: 60 }
+        nub:   { at: [7.5, -3.5], facing: -60 }

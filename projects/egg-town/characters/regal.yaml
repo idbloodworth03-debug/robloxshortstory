@@ -1,0 +1,10 @@
+# Egg Town: Garrick's hatchling (creature): a griffin, the town's dream.
+id: regal
+name: Regal
+lock: >-
+  A tall proud griffin: a tawny lion body and tail with a tuft, a white feathered eagle head with a gold hooked beak,
+  white brows and ear tufts, bead eyes, big feathered tawny wings with white tips, a saddle on a deep red blanket.
+special: beast
+params: { kind: griffin, saddle: true, blanket: '#b8323a', wings: 0.25 }
+decals: []
+voice: null

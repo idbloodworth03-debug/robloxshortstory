@@ -1,0 +1,8 @@
+# Egg Town: Wren's hatchling (creature).
+id: sunny
+name: Sunny
+lock: A round pale-yellow duckling with an orange bill and orange feet, tiny wings.
+special: critter
+params: { kind: duckling }
+decals: []
+voice: null

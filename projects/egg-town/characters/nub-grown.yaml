@@ -1,0 +1,12 @@
+# Egg Town: Nub after the change (creature). The same identity lock as nub: the mismatched googly eyes, the one tooth,
+# the leaf sprout grown into a leaf crest; the same mint and cream colours.
+id: nub-grown
+name: Nub (grown)
+lock: >-
+  A huge friendly mint-green dragon with a cream belly and coral wing bones, tall enough to ride. Mismatched googly
+  eyes (left big, right small), one white tooth sticking up, a crest of bright green leaves down its head where the
+  sprout was, wide mint wings, a long tail. A brown leather saddle.
+special: beast
+params: { kind: dragon, saddle: true, wings: 0.25 }
+decals: []
+voice: null

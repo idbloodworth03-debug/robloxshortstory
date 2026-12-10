@@ -8,7 +8,7 @@
 //   rig.parts: { head, face, body, hands: [meshes] } for screen tracks; rig.rest: each limb's rest rotation.
 // A spec with `special: <name>` is built by specials.js instead (non-standard figures, e.g. the series threat).
 import * as THREE from 'three';
-import { plastic, fabric, hairMat, matte, glow, rbox, box, cyl, sphere, rcyl, roundedCylinderGeometry, canvasTexture, shadowed } from '../render/materials.js';
+import { plastic, fabric, hairMat, matte, glow, metal, rbox, box, cyl, sphere, rcyl, roundedCylinderGeometry, canvasTexture, shadowed } from '../render/materials.js';
 import { makeFace } from './decals.js';
 import { buildSpecial } from './specials.js';
 
@@ -57,8 +57,11 @@ export function buildFigure(spec, cfg) {
     return pivot;
   });
   if (Lg.type === 'skirt') { // a flared skirt on the hips (over the leg tops)
-    const sk = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.32, 1.0, 4, 1), plastic(Lg.skirtColor ?? legCol));
-    sk.rotation.y = Math.PI / 4; sk.scale.set(1.0, 1, 0.62); sk.position.y = -0.38; shadowed(sk); hips.add(sk);
+    const len = Lg.skirtLength ?? 1.0; // 1 = the knee skirt; up to about 1.9 = a gown to the ankles (the top stays at the hips)
+    const sk = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.32 + (len - 1) * 0.3, len, 4, 1), plastic(Lg.skirtColor ?? legCol));
+    sk.rotation.y = Math.PI / 4; sk.scale.set(1.0, 1, 0.62); sk.position.y = 0.12 - len / 2; shadowed(sk); hips.add(sk);
+    if (Lg.hem) { const hm = new THREE.Mesh(new THREE.CylinderGeometry(1.32 + (len - 1) * 0.3 + 0.03, 1.32 + (len - 1) * 0.3 + 0.05, 0.16, 4, 1), plastic(Lg.hem));
+      hm.rotation.y = Math.PI / 4; hm.scale.set(1.0, 1, 0.62); hm.position.y = 0.12 - len + 0.08; shadowed(hm); hips.add(hm); }
   }
 
   // ---- arms with block hands; each hand carries a hold slot
@@ -178,6 +181,21 @@ function addPrint(torso, T, base, { torW, torH, torD }) {
     }
     case 'cardigan': proud(0.6, torH * 0.95, 0.08, c2, 0, 0, torD / 2 - 0.01); break;
     case 'collar': for (const s of [-1, 1]) { const k = rbox(0.55, 0.12, 0.35, plastic(c2), 0.04); k.position.set(s * 0.32, torH / 2 - 0.02, torD / 2 - 0.12); k.rotation.z = s * 0.35; torso.add(k); } break;
+    case 'tunic': { // a belted tunic: a laced V at the neck, a belt with a brass buckle, an optional hem band (P.hem)
+      const neck = new THREE.Shape(); neck.moveTo(-0.32, 0); neck.lineTo(0.32, 0); neck.lineTo(0, -0.55); neck.closePath();
+      const v = new THREE.Mesh(new THREE.ShapeGeometry(neck), plastic(P.neck ?? '#f2e8d6')); v.position.set(0, torH / 2 - 0.01, torD / 2 + 0.012); torso.add(v);
+      for (const sg of [-1, 1]) { const l = rbox(0.42, 0.045, 0.03, plastic(P.lace ?? darker(base, 0.6)), 0.01); l.position.set(0, torH / 2 - 0.2 - (sg + 1) * 0.08, torD / 2 + 0.03); l.rotation.z = sg * 0.5; torso.add(l); }
+      proud(torW + 0.04, 0.3, torD + 0.04, P.belt ?? '#5a3b26', 0, -torH / 2 + 0.42, 0);
+      const bk = rbox(0.34, 0.26, 0.06, metal(P.buckle), 0.04); bk.position.set(0, -torH / 2 + 0.42, torD / 2 + 0.04); torso.add(bk);
+      if (P.hem) proud(torW + 0.03, 0.16, torD + 0.03, P.hem, 0, -torH / 2 + 0.08, 0);
+      break;
+    }
+    case 'dress': { // a bodice: a laced front panel (P.color) and a sash at the waist (P.sash); pair with legs: skirt
+      proud(0.7, torH * 0.82, 0.06, c2, 0, 0.05, torD / 2 + 0.01);
+      for (let i = 0; i < 4; i++) { const l = rbox(0.5, 0.04, 0.03, plastic(P.lace ?? darker(c2, 0.6)), 0.01); l.position.set(0, torH / 2 - 0.35 - i * 0.32, torD / 2 + 0.05); l.rotation.z = (i % 2 ? 1 : -1) * 0.4; torso.add(l); }
+      proud(torW + 0.04, 0.26, torD + 0.04, P.sash ?? darker(base, 0.8), 0, -torH / 2 + 0.2, 0);
+      break;
+    }
     case 'shape': case 'graphic': {
       const tex = canvasTexture(256, 256, (g, w, h) => drawShape(g, w, h, P.shape ?? 'circle', P.color ?? '#ffffff', P.color2));
       const p = new THREE.Mesh(new THREE.PlaneGeometry(P.size ?? 0.95, P.size ?? 0.95), new THREE.MeshPhysicalMaterial({ map: tex, transparent: true, roughness: 0.5, clearcoat: 0.4, depthWrite: false }));
@@ -376,6 +394,29 @@ function addAccessories(rig, list, { HR, eyeY, eyeAng }, D, F) {
           const glass = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), lens); glass.position.z = 0.08; g.add(glass);
         }
         const br = box(HR * Math.sin(eyeAng * 1.05) * 2 - 0.3, 0.05, 0.05, frame); br.position.set(0, y, HR * 1.06); rig.skull.add(br);
+        break;
+      }
+      case 'cape': { // a cape from the shoulders to the knees, a clasp at the collar (length: 1 = knees)
+        const len = (a.length ?? 1) * 3.6, m = fabric(c);
+        const cp = rbox(D.torW + 0.55, len, 0.14, m, 0.06); cp.position.set(0, D.torH / 2 - len / 2 + 0.05, -D.torD / 2 - 0.12); cp.rotation.x = 0.06; rig.torso.add(cp);
+        if (a.lining) { const ln = rbox(D.torW + 0.45, len - 0.1, 0.04, fabric(a.lining), 0.02); ln.position.set(0, D.torH / 2 - len / 2 + 0.05, -D.torD / 2 - 0.04); ln.rotation.x = 0.06; rig.torso.add(ln); }
+        const col = rbox(D.torW + 0.3, 0.3, D.torD + 0.3, fabric(a.collar ?? c), 0.12); col.position.set(0, D.torH / 2 + 0.02, -0.05); rig.torso.add(col);
+        for (const s of [-1, 1]) { const k = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), metal(a.clasp))); k.position.set(s * 0.5, D.torH / 2 - 0.1, D.torD / 2 + 0.06); rig.torso.add(k); }
+        break;
+      }
+      case 'beard': { // a big soft beard over the chin and the lower face, with a moustache (covers the printed mouth)
+        const m = plastic(c, { roughness: 0.55, clearcoat: 0.3 });
+        const b = rbox(HR * 1.7, 1.05, 0.5, m, 0.22); b.position.set(0, -0.62, HR * 0.72); rig.skull.add(b);
+        const tip = rbox(HR * 1.1, 0.5, 0.42, m, 0.18); tip.position.set(0, -1.2, HR * 0.78); rig.skull.add(tip);
+        for (const s of [-1, 1]) { const mo = rbox(0.42, 0.16, 0.2, m, 0.07); mo.position.set(s * 0.2, -0.12, HR + 0.08); mo.rotation.z = s * -0.25; rig.skull.add(mo); }
+        break;
+      }
+      case 'flower-crown': { // a ring of little flowers round the top of the head
+        const g = new THREE.Group(); g.position.y = (a.y ?? 0.42); rig.skull.add(g);
+        const vine = shadowed(new THREE.Mesh(new THREE.TorusGeometry(HR * 1.02, 0.05, 6, 32), plastic(a.leaf ?? '#5f9a4a'))); vine.rotation.x = Math.PI / 2; g.add(vine);
+        const cols = a.colors ?? ['#f6c8d8', '#ffffff', '#f6d86a'];
+        for (let i = 0; i < 10; i++) { const an = (i / 10) * Math.PI * 2, f = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), plastic(cols[i % cols.length], { roughness: 0.4 })));
+          f.position.set(Math.sin(an) * HR * 1.03, 0.03, Math.cos(an) * HR * 1.03); f.scale.y = 0.7; g.add(f); }
         break;
       }
       case 'lanyard': { // a cord and a blank card (no text)

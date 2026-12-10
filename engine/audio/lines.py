@@ -11,7 +11,8 @@ A line's keys (video.yaml beats[].lines[]): id, who, text, plus optional
   phonemes: <ipa> Kokoro phonemes for the whole line (rendered as one clip)
   lead: <word>    a throwaway lead word cut off at its first pause (D2)
   pan / level     override the character's voice pan / add a level trim (dB)
-The voice comes from the cast character's `voice: {kokoro, speed, fx, pan, level, pitch}`.
+The voice comes from the cast character's `voice: {kokoro, speed, tempo, fx, pan, level, pitch}` (tempo: a pitch-kept atempo
+speed-up applied after the Kokoro render; 1 = none).
 Cache: cache/tts/lines/<hash>.wav + .json; the hash covers every input, the config sections used and this code.
 """
 import json
@@ -69,7 +70,8 @@ class Lines:
         V, T = self.cfg['voices'], self.cfg['timing']
         cfgpart = {k: V.get(k) for k in ('chain', 'compressor', 'trim', 'ellipsis', 'whisper', 'speed', 'fitSpeed', 'leadWord',
                                          'limiterReleaseMs', 'sampleRate', 'lang')}
-        return dsp.key_hash('line', CODE, voice['kokoro'], voice['speed'], segs, line.get('phonemes'), line.get('lead'),
+        tempo = float(voice.get('tempo', 1) or 1)  # only a non-1 tempo enters the key (existing line caches stay valid)
+        return dsp.key_hash('line', CODE, voice['kokoro'], voice['speed'] if tempo == 1 else [voice['speed'], tempo], segs, line.get('phonemes'), line.get('lead'),
                             [list(s[:2]) for s in st], line_pan(self.R, line), float(voice.get('level', 0) or 0) + float(line.get('level', 0) or 0),
                             line.get('fit'), cfgpart, T.get('sentenceGap'), self.tts.sig)
 
@@ -94,6 +96,9 @@ class Lines:
         def seg24(i, text, speed, share=None):
             raw, _ = self.tts.say(text if not line.get('phonemes') else '', voice['kokoro'], speed,
                                   phonemes=line.get('phonemes'), lead=line.get('lead') if i == 0 else None)
+            tempo = float(voice.get('tempo', 1) or 1)
+            if tempo != 1:  # voice.tempo: a pitch-kept speed-up after the render (clearer than a high Kokoro speed)
+                raw = dsp.ffmpeg_filter(np.asarray(raw, np.float32), sr24, f'atempo={tempo:.5f}').astype(float)
             y = voicefx.apply24(st, raw, sr24, cfg, share)
             c, _ = clean.trim_clip(y, sr24, V['trim'])
             return clean.clip_fades(c, sr24, V['trim'])

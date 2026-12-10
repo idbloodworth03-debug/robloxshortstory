@@ -1,0 +1,21 @@
+# Egg Town: villager (other). Schema: characters/README.md
+id: smith
+name: Smith Bram
+lock: >-
+  A broad man as a blocky toy figure. Deep tan skin, a short black beard, a buzz cut. Face decal: oval eyes, heavy flat
+  brows. A slate-grey tunic with a leather belt, rolled short sleeves, dark trousers, black boots.
+build: { height: 1.12, width: 1.12 }
+skin: '#b07850'
+face:
+  eyes: { shape: oval, spacing: 0.088, y: 0.46 }
+  brows: { style: flat, gap: 0.2, len: 0.09, thickness: 0.04 }
+  mouth: { style: line, width: 0.06, y: 0.76 }
+hair: { style: buzz, color: '#1a1410' }
+torso: { color: '#4a4e58', material: fabric, print: { type: tunic, neck: '#d8cdb8', belt: '#6a4228' } }
+arms: { sleeves: short }
+legs: { type: pants, color: '#2e2a26' }
+feet: { type: boots, color: '#1a1614' }
+accessories:
+  - { type: beard, color: '#1a1410' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: { kokoro: am_onyx, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time
