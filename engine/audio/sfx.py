@@ -767,6 +767,383 @@ def radio_static(rng, p):
     return norm(lay((0, x, 1.0), (0, norm(click(rng, 0.002, (1500, 6000))), 0.7)))
 
 
+# ============================================================================ village and creatures
+SHELL = [(430, .016, .7), (610, .013, 1.0), (790, .011, .8), (980, .009, .6), (1190, .007, .45)]   # a big eggshell
+BELL = [(0.5, .9, .45), (1.0, .75, .5), (1.2, .65, .8), (1.5, .45, .4), (2.0, .55, 1.0), (2.5, .4, .6),  # (ratio to the
+        (2.67, .38, .6), (3.0, .32, .55), (4.0, .24, .5), (5.03, .17, .4), (5.95, .14, .3), (6.8, .11, .22),  # strike note,
+        (8.1, .08, .15)]                                                                # decay time constant s at 4.5 s, amp)
+OH = [(470, 5, 13), (850, 5, 11), (2450, 7, 5)]   # vowel formants (Hz, q, dB)
+CHEERS = {  # a shout's vowel: formants it starts on, formants it glides to, and when (fractions of the shout)
+    'yay': ([(600, 5, 14), (1850, 6, 11), (2600, 7, 7)], [(400, 5, 13), (2250, 6, 12), (2950, 7, 8)], (0.6, 0.95)),
+    'hey': ([(580, 5, 14), (1800, 6, 11), (2550, 7, 7)], [(400, 5, 13), (2200, 6, 12), (2900, 7, 8)], (0.6, 0.95)),
+    'woo': ([(360, 5, 13), (700, 5, 11), (2350, 7, 5)], [(430, 5, 14), (950, 5, 11), (2450, 7, 5)], (0.0, 0.2)),
+    'yeah': ([(450, 5, 13), (1950, 6, 11), (2700, 7, 7)], [(780, 5, 14), (1300, 5, 12), (2600, 7, 7)], (0.0, 0.3)),
+}
+
+
+def _vowel(fs, hi=4200.0):
+    """A vowel's colour: formant peaks [(Hz, q, dB)] on a voice band (100 Hz to hi)."""
+    return chain(hp(100, 2), *[bump(f, q, g) for f, q, g in fs], lp(hi, 2))
+
+
+def _glottal(f0, slope=1.0, bright=3000.0, kmax_hz=5000.0):
+    """A sawtooth-like glottal source on the pitch track f0 (zero-phase harmonics, so it buzzes in pulses), peak 1."""
+    return norm(additive(f0, lambda k, fk: k ** -slope / np.sqrt(1 + (fk / bright) ** 2), kmax_hz))
+
+
+def _crack(rng, size=1.0, dense=1.0):
+    """One crack of a big eggshell: a run of brittle micro-fractures (crackle at 1.5-7 kHz, tiny shard ticks) exciting the
+    hollow shell's fast-dying modes (400-1200 Hz); a bigger shell is lower and longer, `dense` packs more fractures."""
+    run = 0.045 * size * dense ** 0.5
+    n = n_(run + 0.12 * size)
+    t = t_(n)
+    hit = rng.random(n) < 2200 * dense / size * np.exp(-t / (0.4 * run)) * (t < run) / SR
+    train = np.zeros(n)
+    train[hit] = rng.lognormal(0, 0.8, int(hit.sum())) * rng.choice([-1.0, 1.0], int(hit.sum()))
+    train[0] = 3.0
+    sz = size ** 0.4
+    cr = minphase(train, chain(bp(1500 / sz, 7000 / sz, 2), bump(3200 / sz, 1.2, 5)))
+    body = dsp.fft_conv(train, modal([(f / size, d * size, a) for f, d, a in SHELL], 0.15 * size, rng=rng,
+                                     jitter=(.04, .15, 1)))[:n]
+    shards = [(rng.uniform(0, run), norm(modal([(f, .003, 1), (f * 1.63, .002, .5)], 0.02, tau=1e-4)), rng.uniform(.15, .35))
+              for f in rng.uniform(2500, 6500, 4) / sz]
+    x = lay((0, norm(cr), 1.0), (0, norm(body), 0.55), (0, norm(click(rng, 0.001, (1500, 8000))), 0.5), *shards)
+    return minphase(saturate(x, 2.0), lp(10000, 2))       # the low-pass keeps the clipped snaps' inter-sample peaks down
+
+
+@sound('egg.crack')
+def egg_crack(rng, p):
+    """A big egg's shell cracking (dry crackle bursts on a hollow shell); params: count (2), size (1, 0.5-1.5: bigger = lower)."""
+    q = P(p, count=2, size=1.0)
+    s = float(np.clip(q['size'], 0.5, 1.5))
+    k = max(1, int(q['count']))
+    parts, t0 = [], 0.0
+    for i in range(k):
+        t0 += rng.uniform(0.12, 0.2) if i else 0.0
+        parts.append((t0, _crack(rng, s * rng.uniform(0.93, 1.07), rng.uniform(0.8, 1.2)),
+                      1.0 if i == k - 1 else rng.uniform(0.75, 0.95)))
+    return fit(norm(lay(*parts)), t0 + 0.2 * s, 0.03)
+
+
+@sound('egg.hatch')
+def egg_hatch(rng, p):
+    """An egg bursting open: a crisp crunch, a soft round pop, falling bits, a tiny shimmer; params: gold (false: golden)."""
+    q = P(p, gold=False)
+    dur = 0.85 if q['gold'] else 0.5
+    m = n_(0.12)
+    t = t_(m)
+    pop_ = np.sin(2 * np.pi * np.cumsum(150 + 330 * smoothstep(t / 0.03)) / SR) * raised(t, 0.004) * np.exp(-t / 0.035)
+    puff = minphase(rng.standard_normal(m) * env_ad(m, 0.004, 0.03), bp(150, 1200))
+    parts = [(0, _crack(rng, 1.1, 2.2), 1.0), (0.018, _crack(rng, 0.9, 1.3), 0.6), (0.012, norm(pop_), 0.7),
+             (0.01, norm(puff), 0.25)]
+    parts += [(rng.uniform(0.12, 0.36), norm(modal([(f, .005, 1), (f * 1.7, .003, .5)], 0.03, tau=2e-4)), rng.uniform(.06, .14))
+              for f in rng.uniform(1600, 4200, 4)]
+    parts += [(rng.uniform(0.05, 0.22), norm(modal([(f, rng.uniform(.05, .1), 1)], 0.5) * raised(t_(n_(0.5)), 0.001)),
+               rng.uniform(.06, .12)) for f in rng.uniform(3500, 8000, 6)]
+    if q['gold']:
+        sh = modal(dense_modes(rng, 2600, 9500, 40, 1.0, q=4000, slope=0.3), 0.8, tau=5e-5, rng=rng)
+        tt = t_(len(sh))
+        sh = sh * raised(tt, 0.03) * (0.75 + 0.25 * np.sin(2 * np.pi * 9 * tt))
+        chime = modal([(2637.0, .25, 1.0), (3951.1, .2, .7), (5274.0, .16, .5)], 0.8, rng=rng) * raised(tt, 0.002)
+        parts += [(0.03, norm(sh), 0.35), (0.04, norm(chime), 0.3)]
+    return fit(norm(lay(*parts)), dur, 0.08)
+
+
+def _laugh_voice(rng, n, t0, f0, rate, fs):
+    """One person laughing 'ha-ha-ha': breathy 'h' onsets, short voiced 'ah's at `rate` per second (jittered), the pitch
+    falling over the run and within each syllable, getting softer; sometimes a gasp of breath and a second, smaller run."""
+    t = t_(n)
+    end = n / SR
+    fv, ev, eh = np.full(n, f0), np.zeros(n), np.zeros(n)
+    ts = t0
+    for run in range(2):
+        k = int(rng.integers(5, 10)) if run == 0 else int(rng.integers(2, 5))
+        lift = 1.12 if run == 0 else 1.04
+        for i in range(k):
+            if ts > end - 0.12:
+                break
+            a = 0.92 ** i * rng.lognormal(0, 0.15) * (0.6 if run else 1.0)
+            hd, vd = rng.uniform(0.025, 0.045), rng.uniform(0.065, 0.095) * 5 / rate
+            i0, i1 = n_(ts), min(n, n_(ts + hd + vd + 0.04))
+            tt = t[i0:i1] - ts
+            eh[i0:i1] += a * smoothstep(tt / 0.01) * (1 - smoothstep((tt - hd) / 0.025))
+            ev[i0:i1] += (a * smoothstep((tt - 0.6 * hd) / 0.015) * (1 - smoothstep((tt - hd - vd) / 0.03))
+                          * np.exp(-np.maximum(tt - hd, 0) / 0.2))
+            fv[i0:i1] = f0 * (lift - 0.25 * i / max(k - 1, 1)) * (1.05 - 0.09 * np.clip((tt - hd) / vd, 0, 1))
+            ts += (1 + 0.03 * i) / (rate * rng.lognormal(0, 0.08))
+        if run or rng.random() < 0.5 or ts > end - 0.4:
+            break
+        d = rng.uniform(0.1, 0.16)                                    # a gasp of breath, then a smaller run
+        i0, i1 = n_(ts), min(n, n_(ts + d))
+        eh[i0:i1] += 0.35 * np.sin(np.pi * np.clip((t[i0:i1] - ts) / d, 0, 1)) ** 2
+        ts += d + rng.uniform(0.03, 0.08)
+    src = _glottal(fv * (1 + 0.012 * smooth_rand(n, 30, rng)))
+    nz = minphase(rng.standard_normal(n), hp(600, 1))
+    return minphase(src * ev + nz * (0.15 * eh + 0.03 * ev), _vowel(fs))[:n]
+
+
+@sound('crowd.laugh')
+def crowd_laugh(rng, p):
+    """A village crowd laughing together (kids and adults, no words) that swells then dies away; params: dur (2.2), voices (14)."""
+    q = P(p, dur=2.2, voices=14)
+    dur = float(q['dur'])
+    n = n_(dur)
+    t = t_(n)
+    out = np.zeros((n, 2))
+    for i in range(int(q['voices'])):
+        kid = rng.random() < 0.4
+        f0 = rng.uniform(250, 380) if kid else rng.uniform(110, 220)
+        k = 1.05 if kid else 1.0
+        fs = [(rng.uniform(700, 900) * k, 5, 14), (rng.uniform(1100, 1400) * k, 6, 11), (rng.uniform(2450, 2850) * k, 7, 7)]
+        rate = rng.uniform(4.6, 6.0) if kid else rng.uniform(4.0, 5.4)
+        v = norm(_laugh_voice(rng, n, 0.0 if i == 0 else 0.3 * rng.beta(1.3, 2.2), f0, rate, fs))
+        if i >= 3:                                                    # the first three are near; the rest further off
+            v = minphase(v, lp(3200, 1))[:n]
+        out += dsp.pan_bal(v, rng.uniform(-0.85, 0.85)) * undb(rng.normal(4 if i < 3 else -4, 1.5))
+    out *= (smoothstep(t / 0.12) * np.exp(-np.maximum(t - 0.6, 0) / max((dur - 0.6) / 2.0, 0.2)))[:, None]
+    wet = dsp.fft_conv(dsp.mono(out), dsp.ir('hall'))[:n]
+    return fit(norm(out) + 0.22 * norm(wet), dur, 0.2)
+
+
+def _shout(rng, n, t0, d, f0, word):
+    """One voice cheering a held open vowel ('yay', 'hey', 'woo', 'yeah'): the pitch scoops up and holds with a little
+    vibrato, the vowel glides, then the voice falls away."""
+    a_fs, b_fs, (w0, w1) = CHEERS[word]
+    t = t_(n)
+    tt = t - t0
+    rise = rng.uniform(0.15, 0.35)
+    f = (f0 * (0.78 + 0.22 * smoothstep(tt / rise)) * (1 - 0.07 * smoothstep((tt - d + 0.2) / 0.2))
+         * (1 + 0.015 * np.sin(2 * np.pi * rng.uniform(5, 6.5) * tt) * smoothstep((tt - rise) / 0.2))
+         * (1 + 0.012 * smooth_rand(n, 20, rng)))
+    env = smoothstep(tt / 0.05) * (1 - smoothstep((tt - d + 0.18) / 0.18)) * (0.8 + 0.2 * np.exp(-np.maximum(tt, 0) / 0.25))
+    nz = minphase(rng.standard_normal(n), hp(600, 1))
+    src = _glottal(f, slope=0.8, bright=3500) * env + 0.02 * nz * env
+    if word == 'hey':
+        src = src + 0.12 * nz * smoothstep((tt + 0.04) / 0.01) * (1 - smoothstep(tt / 0.03))
+    w = smoothstep((tt / d - w0) / max(w1 - w0, 1e-3))
+    return minphase(src * (1 - w), _vowel(a_fs))[:n] + minphase(src * w, _vowel(b_fs))[:n]
+
+
+def _claps(rng, n, hands, env):
+    """Many hands clapping at their own pace (4-6 claps a second, a little loose), each hand pair its own colour, spread."""
+    dur = n / SR
+    out = np.zeros((n, 2))
+    m = n_(0.03)
+    for _ in range(hands):
+        ks = [minphase(rng.standard_normal(m) * env_ad(m, 0.0003, rng.uniform(0.004, 0.009)),
+                       chain(bp(600, 7000, 2), bump(rng.uniform(900, 2200), 2.0, 9)))[:m] for _ in range(3)]
+        tr = np.zeros((3, n))
+        rate, t0, end = rng.uniform(4.0, 6.0), rng.uniform(0.05, 0.4), dur - rng.uniform(0.1, 0.5)
+        while t0 < end:
+            tr[rng.integers(3), n_(t0)] += rng.lognormal(0, 0.25) * env[n_(t0)]
+            t0 += (1 + rng.normal(0, 0.04)) / rate
+        y = sum(dsp.fft_conv(a, b)[:n] for a, b in zip(tr, ks))
+        out += dsp.pan_bal(y, rng.uniform(-0.9, 0.9)) * undb(rng.normal(0, 2))
+    return out
+
+
+@sound('crowd.cheer')
+def crowd_cheer(rng, p):
+    """A crowd cheering (held 'yay', 'woo', 'hey' rising then held, many hands clapping); params: dur (2.5), voices (16), claps (true)."""
+    q = P(p, dur=2.5, voices=16, claps=True)
+    dur = float(q['dur'])
+    n = n_(dur)
+    t = t_(n)
+    env = smoothstep(t / 0.25) * (1 - 0.6 * smoothstep((t - dur + 0.7) / 0.7))
+    voices = np.zeros((n, 2))
+    for i in range(int(q['voices'])):
+        kid = rng.random() < 0.4
+        f0 = rng.uniform(300, 480) if kid else rng.uniform(170, 300)
+        t0 = 0.0 if i == 0 else 0.35 * rng.beta(1.2, 2.0)
+        v = np.zeros(n)
+        while t0 < dur - 0.6:
+            d = rng.uniform(0.7, 1.6)
+            v += _shout(rng, n, t0, d, f0 * rng.uniform(0.97, 1.03), rng.choice(list(CHEERS))) * rng.uniform(0.7, 1.0)
+            t0 += d + rng.uniform(0.1, 0.35) if rng.random() < 0.4 else dur
+        voices += dsp.pan_bal(norm(v), rng.uniform(-0.85, 0.85)) * undb(rng.normal(0, 2.5))
+    roar = np.stack([minphase(rng.standard_normal(n), chain(bp(220, 3800, 1), bump(650, 2, 6), bump(1500, 2, 5)))[:n]
+                     for _ in range(2)], 1) * (env * (0.85 + 0.15 * smooth_rand(n, 3, rng)))[:, None]
+    x = norm(voices) + 0.25 * norm(roar)
+    if q['claps']:
+        x = x + 0.4 * norm(_claps(rng, n, max(4, int(q['voices']) // 2), env))
+    return fit(x, dur, 0.3)
+
+
+@sound('crowd.gasp')
+def crowd_gasp(rng, p):
+    """A whole crowd's sharp gasp 'oh!' (breathy inhales rising 600 Hz -> 3 kHz, a few voiced 'oh's), 0.85 s; params: voices (14)."""
+    q = P(p, voices=14)
+    dur = 0.85
+    out = np.zeros((n_(dur), 2))
+    parts = []
+    for i in range(int(q['voices'])):
+        t0 = 0.0 if i == 0 else abs(rng.normal(0, 0.04))
+        d, sc, bw = rng.uniform(0.22, 0.36), rng.uniform(0.9, 1.2), rng.uniform(0.45, 0.65)
+
+        def mag(tt, f, d=d, sc=sc, bw=bw):
+            fc = 600 * sc * 5.0 ** (min(tt / d, 1.0) ** 0.8)
+            return np.exp(-0.5 * (np.log2(np.maximum(f, 20) / fc) / bw) ** 2) + 0.12 * hp(400)(f) * lp(5000)(f)
+        x = shaped_noise(d, rng, mag)
+        tt = t_(len(x))
+        x = x * smoothstep(tt / rng.uniform(0.02, 0.04)) * (1 - smoothstep((tt - 0.4 * d) / (0.6 * d)))
+        parts.append((t0, dsp.pan_bal(norm(x), rng.uniform(-0.85, 0.85)), float(undb(rng.normal(0, 2)))))
+        if i < max(3, int(q['voices']) // 3):                                # a few voices catch an 'oh' as they gasp
+            d2 = rng.uniform(0.35, 0.5)
+            m = n_(d2)
+            tv = t_(m)
+            f0 = rng.uniform(300, 400) if rng.random() < 0.4 else rng.uniform(170, 260)
+            src = _glottal(f0 * (1.08 - 0.15 * smoothstep(tv / d2))) + 0.04 * minphase(rng.standard_normal(m), hp(600, 1))
+            oh = minphase(src * smoothstep(tv / 0.02) * np.exp(-tv / 0.25) * (1 - smoothstep((tv - 0.5 * d2) / (0.5 * d2))),
+                          _vowel(OH))[:m]
+            parts.append((t0 + d * rng.uniform(0.6, 0.9), dsp.pan_bal(norm(oh), rng.uniform(-0.7, 0.7)), rng.uniform(0.6, 0.8)))
+    return fit(lay((0, out, 1.0), *parts), dur, 0.08)
+
+
+def _flap(rng, s):
+    """One wing beat (size s): the downstroke's air push (60-300 Hz) and a low thump, the feathers or skin fluttering fast
+    as the wing sweeps through, a soft leathery snap at the bottom, a faint upstroke."""
+    d = 0.45 * s
+    n = n_(d)
+    t = t_(n)
+    a = 0.05 * s
+    push = minphase(rng.standard_normal(n), chain(hp(60 / s ** 0.5, 2), lp(300 / s ** 0.5, 2), bump(120 / s, 1.5, 6)))[:n]
+    push = push * smoothstep(t / a) * np.exp(-np.maximum(t - a, 0) / (0.07 * s))
+    thump = np.sin(2 * np.pi * 70 / s ** 0.5 * t) * smoothstep(t / (0.6 * a)) * np.exp(-np.maximum(t - 0.6 * a, 0) / (0.07 * s))
+    fr = rng.uniform(22, 32) / s ** 0.5 * (1 + 0.15 * smooth_rand(n, 12, rng))
+    am = (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(fr) / SR)) ** 2
+    flut = minphase(rng.standard_normal(n), chain(bp(450 / s ** 0.5, 5000 / s ** 0.3, 1), bump(1400 / s ** 0.5, 1.2, 4)))[:n]
+    flut = flut * am * smoothstep((t - 0.01 * s) / (0.04 * s)) * np.exp(-np.maximum(t - 0.05 * s, 0) / (0.09 * s))
+    up = minphase(rng.standard_normal(n), bp(300, 2200))[:n] * np.sin(np.pi * np.clip((t - 0.2 * s) / (0.2 * s), 0, 1)) ** 2
+    x = lay((0, norm(push), 1.0), (0, norm(thump), 0.6), (0, norm(flut), 0.9),
+            (0.055 * s, norm(click(rng, 0.005 * s, (250, 2500))), 0.2), (0, norm(up), 0.12))
+    return saturate(x, 1.6)
+
+
+@sound('wing.flap')
+def wing_flap(rng, p):
+    """A big creature's wing beat (low air whump and a feather flutter); params: count (1), rate (2.2 beats/s), size (1: bigger = lower)."""
+    q = P(p, count=1, rate=2.2, size=1.0)
+    s = max(0.3, float(q['size']))
+    parts = [(i / q['rate'] * (1 + rng.normal(0, 0.03)) if i else 0.0, _flap(rng, s * rng.uniform(0.96, 1.04)),
+              float(undb(rng.normal(0, 0.8)))) for i in range(max(1, int(q['count'])))]
+    return fit(norm(lay(*parts)), parts[-1][0] + 0.45 * s, 0.04)
+
+
+@sound('bell.big')
+def bell_big(rng, p):
+    """A big bronze tower bell struck once, BONG (beating hum-to-nominal partials, a hard strike); params: note (220 Hz), dur (4.5)."""
+    q = P(p, note=220.0, dur=4.5)
+    f0, dur = float(q['note']), float(q['dur'])
+    n = n_(dur)
+    t = t_(n)
+    x = np.zeros(n)
+    for r, d, a in BELL:
+        f = f0 * r * (1 + rng.normal(0, 0.002))
+        if f > 0.45 * SR:
+            continue
+        beat = rng.uniform(0.4, 1.6) * (0.4 if r < 0.8 else 1.0)      # each partial is a close pair: a slow beat
+        for df, g in ((0.0, 1.0), (beat, rng.uniform(0.35, 0.6))):
+            x += a * g * np.exp(-t / (d * dur / 4.5)) * np.sin(2 * np.pi * (f + df) * t + rng.uniform(0, 2 * np.pi))
+    # Loud for its peak: the partials (random phases, so no one tall spike) are limited 6 dB, the hard strike goes on top
+    # and the whole is driven (tanh 3), so the ring stays dense; then the tower's air.
+    x = norm(dsp.true_peak_limit(norm(x * raised(t, 0.0015)), -6.0, look=0.002, release=0.12)[0])
+    strike = lay((0, norm(click(rng, 0.0012, (1500, 11000))), 1.0),
+                 (0, norm(modal(dense_modes(rng, 1800, 10000, 36, 1.0, q=250, slope=0.35), 0.4, tau=4e-5, rng=rng)), 0.8))
+    x = saturate(lay((0, x, 1.0), (0, norm(strike), 0.6), (0, sub_thump(f0 * 0.32, f0 * 0.25, 0.06, 0.3, 1.5), 0.2)), 3.0)
+    wet = dsp.fft_conv(x, dsp.ir('big'))[:n]
+    return fit(dsp.stereo(x) + 0.3 * norm(wet), dur, 0.8)
+
+
+@sound('sparkle')
+def sparkle(rng, p):
+    """A magical twinkle: a quick rising run of bright bell tinkles (2-7 kHz) moving across, a soft shimmer tail; 1 s, stereo."""
+    dur = 1.0
+    run = np.array([2093.0, 2349.3, 2637.0, 3136.0, 3520.0, 4186.0, 4698.6, 5274.0, 6271.9]) * 2 ** (rng.integers(-1, 2) / 12)
+    parts = []
+    for i, f in enumerate(run):
+        d = rng.uniform(0.12, 0.22)
+        y = modal([(f, d, 1.0), (f * 2.0, d * .4, .12), (f * 2.76, d * .3, .08)], d * 6) * raised(t_(n_(d * 6)), 0.0015)
+        u = i / (len(run) - 1)
+        parts.append((max(0.0, 0.3 * u ** 0.85 + rng.normal(0, 0.006)), dsp.pan_bal(norm(y), -0.6 + 1.2 * u + rng.normal(0, 0.1)),
+                      0.55 + 0.45 * u))
+    for _ in range(26):
+        t0 = 0.2 + rng.exponential(0.22)
+        if t0 < dur - 0.1:
+            d = rng.uniform(0.03, 0.08)
+            y = modal([(rng.uniform(3500, 9000), d, 1.0)], d * 6) * raised(t_(n_(d * 6)), 0.001)
+            parts.append((t0, dsp.pan_bal(y, rng.uniform(-0.9, 0.9)), 0.25 * np.exp(-(t0 - 0.2) / 0.35)))
+    n = n_(dur)
+    t = t_(n)
+    air = np.stack([minphase(rng.standard_normal(n), chain(hp(5000, 2), lp(12000, 1)))[:n] for _ in range(2)], 1)
+    parts.append((0, norm(air) * (np.sin(np.pi * np.clip((t - 0.1) / 0.9, 0, 1)) ** 2)[:, None], 0.06))
+    return fit(norm(lay(*parts)), dur, 0.12)
+
+
+@sound('chomp')
+def chomp(rng, p):
+    """A cartoon creature bite: a teeth clack, a crunchy crackle and a short low thock; params: count (1, about 0.22 s apart)."""
+    q = P(p, count=1)
+
+    def one():
+        m = n_(0.1)
+        cr = crackle(0.1, rng, 5000 * np.exp(-t_(m) / 0.03), (900, 6500), sigma=0.6)
+        teeth = modal([(2700, .006, 1), (4100, .004, .7), (5900, .003, .4)], 0.04, tau=1e-4, rng=rng, jitter=(.04, .1, 1))
+        thock = modal([(f * 0.75, d * 0.7, a) for f, d, a in THOCK], 0.2, tau=1.4e-3, rng=rng, jitter=(.03, .1, 1))
+        x = lay((0, norm(thock), 0.7), (0, norm(soft(rng.uniform(120, 150), 0.025, 0.15)), 0.3), (0.002, norm(cr), 1.0),
+                (0, norm(teeth), 0.45), (0, norm(click(rng, 0.001, (2000, 9000))), 0.3))
+        return minphase(saturate(x, 2.4), lp(10000, 2))
+    parts = [(i * 0.22 * (1 + rng.normal(0, 0.04)) if i else 0.0, one(), float(undb(rng.normal(0, 0.8))))
+             for i in range(max(1, int(q['count'])))]
+    return fit(norm(lay(*parts)), parts[-1][0] + 0.26, 0.03)
+
+
+@sound('sneeze')
+def sneeze(rng, p):
+    """A tiny creature's comic sneeze, no words: two rising squeaky intakes ('ah-ah'), then a sharp noisy 'tchoo'; 0.7 s."""
+    dur = 0.7
+    k = rng.uniform(0.95, 1.06)
+    parts = []
+    for t0, d, fa, fb, a in ((0.0, 0.11, 720, 1000, 0.55), (0.17, 0.14, 860, 1320, 0.8)):
+        m = n_(d)
+        tt = t_(m)
+        tone = additive(k * (fa + (fb - fa) * smoothstep(tt / d)), lambda kk, fk: 1 / kk if kk % 2 else 0.5 / kk, 9000, rng)
+        tone = minphase(tone, chain(bump(1800 * k, 2.5, 8), bump(3000 * k, 3, 5), lp(7000)))[:m]
+        breath = minphase(rng.standard_normal(m), chain(bp(1200, 6000, 1), bump(2500, 2, 6)))[:m]
+        env = smoothstep(tt / (0.4 * d)) ** 1.5 * (1 - smoothstep((tt - 0.75 * d) / (0.25 * d)))
+        parts.append((t0, (norm(tone) + 0.35 * norm(breath)) * env, a))
+    m = n_(0.3)
+    tt = t_(m)
+    ch = minphase(rng.standard_normal(m), chain(hp(1800, 2), bump(3800 * k, 2, 8), lp(9000, 1)))[:m] * env_ad(m, 0.003, 0.045)
+    blast = minphase(rng.standard_normal(m), chain(bp(500, 7000, 1), bump(1200, 1.5, 4)))[:m]
+    blast = blast * smoothstep(tt / 0.01) * np.exp(-tt / 0.08)
+    sq = additive(k * (1750 - 600 * smoothstep(tt / 0.16)), lambda kk, fk: 1 / kk if kk % 2 else 0.5 / kk, 8000, rng)
+    sq = minphase(sq, chain(bump(1500, 2, 6), lp(4500, 2)))[:m]
+    sq = sq * smoothstep((tt - 0.015) / 0.015) * np.exp(-np.maximum(tt - 0.04, 0) / 0.07)
+    parts += [(0.4, norm(click(rng, 0.0008, (2000, 9000))), 0.6), (0.4, norm(ch), 0.9), (0.41, norm(blast), 0.7),
+              (0.412, norm(sq), 0.65)]
+    return fit(norm(lay(*parts)), dur, 0.06)
+
+
+@sound('fire.catch')
+def fire_catch(rng, p):
+    """A campfire catching: a soft low whoomp as it lights, the flame's breath settling, crackles and pops going on; 1.2 s."""
+    dur = 1.2
+    n = n_(dur)
+    t = t_(n)
+    low = minphase(rng.standard_normal(n), chain(hp(40, 2), lp(320, 2), bump(110, 1.2, 5)))[:n]
+    low = low * smoothstep(t / 0.07) * np.exp(-np.maximum(t - 0.07, 0) / 0.16)
+    flame_env = (0.25 * smoothstep(t / 0.05) * np.exp(-t / 0.25) + 0.22 * smoothstep((t - 0.05) / 0.25)
+                 * (0.8 + 0.2 * smooth_rand(n, 7, rng)) * (1 - 0.5 * smoothstep((t - 0.7) / 0.5)))
+    flame = minphase(rng.standard_normal(n), chain(bp(180, 2200, 1), bump(600, 1.2, 3)))[:n] * flame_env
+    cr = crackle(dur, rng, 45 * smoothstep((t - 0.06) / 0.15) * (1 - 0.5 * t / dur), (1200, 7000), sigma=1.1)
+    pops = [(rng.uniform(0.15, 1.05), norm(lay((0, norm(modal([(f, .008, 1), (f * 1.9, .005, .5)], 0.05, tau=1.5e-4, rng=rng)), 1.0),
+                                              (0, norm(click(rng, 0.0015, (800, 6000))), 0.8))), rng.uniform(0.25, 0.5))
+            for f in rng.uniform(900, 2600, 4)]
+    x = lay((0, norm(low), 1.0), (0, sub_thump(95, 55, 0.08, 0.18, dur, drive=1.3, attack=0.04), 0.5), (0, norm(flame), 0.5),
+            (0, norm(cr), 0.45), *pops)
+    return fit(norm(x), dur, 0.15)
+
+
 IDS = list(REGISTRY)
 # Swells build up to their peak: `at` is where they start (or, with `align: peak` in video.yaml, where they peak);
 # the mixer's first-audible-sample check (E2) skips them.

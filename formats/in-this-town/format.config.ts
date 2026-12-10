@@ -202,7 +202,7 @@ const format = {
   music: {
     moods: {
       story: { bed: 'file:story-bg', level: -33 },               // the creator's track at its own speed, kept low
-      village: { bed: 'chill', level: -30 },                     // the light bed under the world and the return (a folk bed is in toBuild)
+      village: { bed: 'chill', level: -30 },                     // the light bed under the world and the return (a folk bed is still to build)
       fall: { bed: 'goofy', level: -31, stop: 'dead' },          // the laugh at the hero: short
       sad: { bed: 'sad', level: -32, maxSeconds: 12 },           // the low point
       training: { bed: 'hype', level: -33 },                     // under the climb, low
@@ -221,11 +221,12 @@ const format = {
 
   // E2: the sound palette (SFX library ids from engine/CONTRACTS.md)
   sfxPalette: {
-    village: ['birds', 'crowd.murmur', 'step.grass', 'step.concrete', 'step.wood', 'swish', 'whoosh.short', 'whoosh.long'],
-    creature: ['squeak', 'pop', 'boing', 'jump', 'land'],
+    village: ['birds', 'crowd.murmur', 'crowd.laugh', 'crowd.cheer', 'crowd.gasp', 'bell.big', 'fire.catch', 'step.grass',
+      'step.concrete', 'step.wood', 'swish', 'whoosh.short', 'whoosh.long'],    // bell.big: the winning moment (the peak)
+    creature: ['egg.crack', 'egg.hatch', 'wing.flap', 'chomp', 'sneeze', 'sparkle', 'squeak', 'pop', 'boing', 'jump', 'land'],
     comedy: ['boing', 'bwomp', 'womp', 'slide.whistle', 'record.scratch', 'pop', 'squeak'],
     stingers: ['sting.comedy', 'sting.sad', 'sting.hype', 'riser'],
-    toBuild: ['egg.crack', 'egg.hatch', 'crowd.laugh', 'crowd.cheer', 'crowd.gasp', 'wing.flap', 'bell.big', 'sparkle'],
+    toBuild: [],                              // SFX ids still to build: none (all of the above are in engine/audio/sfx.py)
   },
 
   // F6: overlays this format uses, and their text
@@ -262,7 +263,7 @@ const format = {
   buildFail: [
     ...core.buildFail,
     { id: 'runtime', check: 'runtime_range', params: { range: 'cfg.length.seconds' }, message: 'A1: one full story, up to 180 s, never padded.' },
-    { id: 'narrator-pace', check: 'narrator_wps', params: { range: 'cfg.pace.narratorWps', maxBeat: 'cfg.pace.maxWps', roles: ['hero', 'narrator'], except: ['cta'] }, message: 'Direction 6: the narrator runs about 4.5-7.6 words per second (1.5-2x), no beat over 8.2.' },
+    { id: 'narrator-pace', check: 'narrator_wps', params: { range: 'cfg.pace.narratorWps', maxBeat: 'cfg.pace.maxWps', roles: ['hero', 'narrator'], except: ['cta'] }, message: 'Direction 6: the narrator runs about 4.2-7.6 words per second (about 1.3x by default, up to 2x), no beat over 8.2.' },
     { id: 'beat-count', check: 'beat_count', params: { range: 'cfg.pace.beats' }, message: 'Direction 6: 40-70 beats.' },
     { id: 'beat-length', check: 'beat_seconds', params: { range: 'cfg.pace.beatSeconds', except: ['hook', 'hook2', 'cta', 'peak'] }, message: 'Direction 6: spoken beats 1.2-5 s (the hook pair is held to A3, the CTA to A10).' },
     { id: 'hook', check: 'hook_seconds', params: { label: 'hook', maxSeconds: 'cfg.hook.maxSeconds', maxWords: 'cfg.hook.maxWords' }, message: 'A3: the hook is at most 2.4 s and 10 words.' },

@@ -23,7 +23,7 @@ about 6 s of each music mood (default key and tempo, intensity 0.5, seed 0), 0.5
 
 ## sfx-library.m4a
 
-every SFX id in registry order: cues peak-matched to -3 dBFS and 0.6 s apart after their tail, ambience beds 3 s each. 71.1 s, -15.5 LUFS integrated before encoding.
+every SFX id in registry order: cues peak-matched to -3 dBFS and 0.6 s apart after their tail, ambience beds 3 s each. 104.9 s, -15.0 LUFS integrated before encoding.
 
 | from (s) | to (s) | sound |
 |---:|---:|---|
@@ -63,9 +63,25 @@ every SFX id in registry order: cues peak-matched to -3 dBFS and 0.6 s apart aft
 | 45.59 | 46.89 | door.creak (cue): A door creaking open on its hinges (stick-slip through the knob and slab modes, a slow squeal); params: dur (1.3). |
 | 47.49 | 48.69 | door.slam (cue): A door slammed shut: the slab hitting the frame hard (layered hit), the latch snapping, a rattle and a sub. |
 | 49.29 | 49.54 | door.latch (cue): A door latch: the brass tongue snapping into the strike plate, the slab's knock, a small second tick. |
-| 50.14 | 53.14 | room.tone (bed): A quiet room: very soft broadband air, decorrelated left/right. |
-| 53.74 | 56.74 | hvac (bed): A building's HVAC: a low duct rumble, the blower's faint tone, air hiss. |
-| 57.34 | 60.34 | fridge.hum (bed): A fridge compressor: 60 Hz mains hum and harmonics (120 Hz strongest), a 120 Hz buzz rattle, the fan; slow drift. |
-| 60.94 | 63.94 | crowd.murmur (bed): A room of people talking, no words: many voice-band noises with syllable-rate envelopes and moving formants. |
-| 64.54 | 67.54 | birds (bed): Birds outside: short chirps and trills at random over soft air, spread across the stereo field. |
-| 68.14 | 71.14 | rain (bed): Steady rain: dense droplet crackle, a soft hiss and a low rumble; decorrelated left/right. |
+| 50.14 | 51.14 | lights.on (cue): Big lights slamming back on (Part 5's breaker): a heavy contactor clunk, then the tubes' mains buzz surging in |
+| 51.74 | 54.74 | room.tone (bed): A quiet room: very soft broadband air, decorrelated left/right. |
+| 55.34 | 58.34 | hvac (bed): A building's HVAC: a low duct rumble, the blower's faint tone, air hiss. |
+| 58.94 | 61.94 | fridge.hum (bed): A fridge compressor: 60 Hz mains hum and harmonics (120 Hz strongest), a 120 Hz buzz rattle, the fan; slow drift. |
+| 62.54 | 65.54 | crowd.murmur (bed): A room of people talking, no words: many voice-band noises with syllable-rate envelopes and moving formants. |
+| 66.14 | 69.14 | birds (bed): Birds outside: short chirps and trills at random over soft air, spread across the stereo field. |
+| 69.74 | 72.74 | rain (bed): Steady rain: dense droplet crackle, a soft hiss and a low rumble; decorrelated left/right. |
+| 73.34 | 76.34 | wind.ash (bed): Open-ground wind: a soft roar (90-900 Hz) and a whistle band that rises and brightens with slow gusts; no sub-bass. |
+| 76.94 | 77.42 | scanner.chirp (cue): A patrol scanner: a cold two-tone chirp (up a fourth, each tone gliding up) with a short ring-out. |
+| 78.02 | 82.52 | siren.far (cue): A curfew siren far off: a slow rising and falling wail (two horns a little apart in pitch and place), low-passed |
+| 83.12 | 83.72 | radio.static (cue): A hand radio's static burst: band-limited hiss (300-3500 Hz) with crackle and a fast flutter, a click as it keys on. |
+| 84.32 | 84.71 | egg.crack (cue): A big egg's shell cracking (dry crackle bursts on a hollow shell); params: count (2), size (1, 0.5-1.5: bigger = lower). |
+| 85.31 | 85.81 | egg.hatch (cue): An egg bursting open: a crisp crunch, a soft round pop, falling bits, a tiny shimmer; params: gold (false: golden). |
+| 86.41 | 88.61 | crowd.laugh (cue): A village crowd laughing together (kids and adults, no words) that swells then dies away; params: dur (2.2), voices (14). |
+| 89.21 | 91.71 | crowd.cheer (cue): A crowd cheering (held 'yay', 'woo', 'hey' rising then held, many hands clapping); params: dur (2.5), voices (16), claps (true). |
+| 92.31 | 93.16 | crowd.gasp (cue): A whole crowd's sharp gasp 'oh!' (breathy inhales rising 600 Hz -> 3 kHz, a few voiced 'oh's), 0.85 s; params: voices (14). |
+| 93.76 | 94.21 | wing.flap (cue): A big creature's wing beat (low air whump and a feather flutter); params: count (1), rate (2.2 beats/s), size (1: bigger = lower). |
+| 94.81 | 99.31 | bell.big (cue): A big bronze tower bell struck once, BONG (beating hum-to-nominal partials, a hard strike); params: note (220 Hz), dur (4.5). |
+| 99.91 | 100.91 | sparkle (cue): A magical twinkle: a quick rising run of bright bell tinkles (2-7 kHz) moving across, a soft shimmer tail; 1 s, stereo. |
+| 101.51 | 101.77 | chomp (cue): A cartoon creature bite: a teeth clack, a crunchy crackle and a short low thock; params: count (1, about 0.22 s apart). |
+| 102.37 | 103.07 | sneeze (cue): A tiny creature's comic sneeze, no words: two rising squeaky intakes ('ah-ah'), then a sharp noisy 'tchoo'; 0.7 s. |
+| 103.67 | 104.87 | fire.catch (cue): A campfire catching: a soft low whoomp as it lights, the flame's breath settling, crackles and pops going on; 1.2 s. |

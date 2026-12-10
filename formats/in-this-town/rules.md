@@ -273,8 +273,8 @@ Precedence:
 - **Sound palette:** egg crack, hatch pop, critter squeaks and chirps, crowd laugh and cheer, wing flaps, wind rush,
   the big bell, birds, footsteps on grass and cobbles, comic boing and womp.
 
-> The egg crack, crowd laugh and cheer, wing flap and bell sounds are built at the audio stage as reusable engine SFX
-> (`sfxPalette.toBuild`). The older per-section moods (`village`, `sad`, `race` ...) stay in the config but are not used.
+> The egg crack, hatch, crowd laugh, cheer and gasp, wing flap, big bell, sparkle, chomp, sneeze and fire-catch sounds
+> are reusable engine SFX (in `sfxPalette`). The older per-section moods (`village`, `sad`, `race` ...) stay in the config but are not used.
 
 ## CAPTIONS: ROLE COLOURS (F3)
 
