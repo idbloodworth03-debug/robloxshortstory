@@ -4,7 +4,7 @@ name: Egg Town
 format: in-this-town
 
 cast:                                          # project-local characters (projects/egg-town/characters/)
-  tobin:   { character: tobin,   role: hero }       # the narrator: Kokoro am_puck at a fixed speed
+  tobin:   { character: tobin,   role: hero }       # the narrator: Kokoro am_adam at a fixed speed (about 1.3x)
   garrick: { character: garrick, role: rival }      # am_fenrir
   elodie:  { character: elodie,  role: crush }      # af_bella
   moss:    { character: moss,    role: kind }       # af_heart

@@ -1,12 +1,10 @@
-# Voice sample: the narrator at about 1.2x, 1.3x and 1.4x, then every speaking character at the default (about 1.3x).
-# (Was 1.5x / 1.75x / 2x; the creator: "too fast, slow it down more".)
+# Voice sample: the narrator (Tobin, Kokoro am_adam) at about 1.3x, then every speaking character at about 1.3x.
+# (1.5x / 1.75x / 2x were too fast; 1.3x was approved; the creator picked am_adam for the narrator.)
 # Audio only: npm run -s video -- egg-town voices audio  ->  build voice.wav (no picture).
 id: voices
 title: 'Egg Town voice sample'
 cast:
-  t120:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.06 } } }   # about 1.2x
-  t130:    { character: tobin, role: hero }                                          # about 1.3x (the default)
-  t140:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.23 } } }   # about 1.4x
+  tobin:   { character: tobin, role: hero }                                          # am_adam, about 1.3x
   garrick: { character: garrick, role: rival }
   elodie:  { character: elodie, role: crush }
   moss:    { character: moss, role: kind }
@@ -21,15 +19,15 @@ beats:
   - id: B01
     lead: 0.3
     lines:
-      - { id: L01, who: t120, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+      - { id: L01, who: tobin, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open. Whatever comes out decides your whole life." }
   - id: B02
-    lead: 1.2
+    lead: 0.6
     lines:
-      - { id: L02, who: t130, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+      - { id: L02, who: tobin, text: "My egg cracked... and out came... this. Not a dog. Not a bird. Not anything. It had one tooth, two different eyes, and a tiny leaf on its head." }
   - id: B03
-    lead: 1.2
+    lead: 0.6
     lines:
-      - { id: L03, who: t140, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+      - { id: L03, who: tobin, text: "So I didn't pick the girl who cheered for the winner. I picked the girl who stayed." }
   - id: B04
     lead: 1.2
     lines:
@@ -46,7 +44,7 @@ beats:
   - id: B05
     lead: 0.6
     lines:
-      - { id: L14, who: t130, text: "If this hits ten thousand likes, I'll tell you what Nub did next." }
+      - { id: L14, who: tobin, text: "If this hits ten thousand likes, I'll tell you what Nub did next." }
 
 music:
   - { mood: story, from: start, to: end }

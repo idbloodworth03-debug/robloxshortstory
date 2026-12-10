@@ -47,62 +47,63 @@ measurement of these lines. The audio stage measures them; the beat sheet replac
 | # | Beat | Slot | Target start (s) | Spoken words | Job |
 |---|---|---|---|---|---|
 | B01 | In this town, everyone is born with an egg. | hook | 0.0 | 9 | The rule, in one line |
-| B02 | Mine was the ugliest egg anyone had ever seen. | hook2 | 2.0 | 9 | The twist: the hero is the exception |
-| B03 | You carry it for twelve years. Then, on Hatching Day, the whole town watches it open. Whatever comes out decides your whole life. | world | 4.0 | 23 | The town law and Hatching Day |
-| B04 | Pip got a puppy. Rosa got a bunny. / Clover, say hi! | world | 8.8 | 11 | The class hatches; meet the cast |
-| B05 | Odo got an owl that was smarter than him. / Hey! | world | 11.5 | 10 | The class hatches; meet the cast |
-| B06 | Wren got a duckling. / Ow! Sunny bit me! | world | 14.0 | 8 | The class hatches; meet the cast |
-| B07 | Then there was Garrick. / Make way. Future legend coming through. | world | 16.4 | 10 | Meet the rival |
-| B08 | His egg was gold. It glowed. He'd been polishing it since he was four. | world | 19.1 | 14 | The gold egg (plant: polished since four) |
-| B09 | Then Elodie. I'd had a crush on her since we were six. | world | 22.1 | 12 | Meet the crush |
-| B10 | She hatched a snow-white fox. / Isn't she perfect? | world | 24.7 | 9 | The class hatches; meet the cast |
-| B11 | I said yes. To the fox. I panicked. | world | 27.1 | 8 | Laugh: Tobin panics |
-| B12 | And then there was Moss. / Everyone, meet Duke! | world | 28.8 | 8 | Meet the kind one |
-| B13 | Duke was a toad. / He's secretly a prince. I can tell. | world | 31.0 | 11 | Laugh: the toad prince |
-| B14 | Garrick. Step forward. / His egg didn't crack. It exploded. | fall | 33.9 | 9 | The rival rises, the hero falls |
-| B15 | A griffin. A real, actual griffin. / A griffin! In our town! | fall | 36.4 | 11 | The rival rises, the hero falls |
-| B16 | His name is Regal. You may bow. | fall | 39.3 | 7 | Plant: "You may bow." |
-| B17 | Garrick, that's amazing! / She took his arm. Just like that. | fall | 41.3 | 10 | The crush picks the rival |
-| B18 | Tobin. Your turn. / The whole town went quiet. | fall | 43.9 | 8 | The rival rises, the hero falls |
-| B19 | My egg cracked... and out came... this. Not a dog. Not a bird. Not anything. | fall | 46.2 | 15 | The reveal of Nub |
-| B20 | It had one tooth, two different eyes, and a tiny leaf on its head. | fall | 50.0 | 14 | Plant 1: the leaf sprout; the identity lock |
-| B21 | It sneezed, fell over, and tried to eat my shoe. | fall | 53.0 | 10 | Laugh: the useless monster |
-| B22 | What is that? A nub with teeth? / Everyone laughed. Even Elodie. | fall | 55.2 | 11 | The rival rises, the hero falls |
-| B23 | Hey, Nub boy! Nice pet! / And that's how Nub got his name. | fall | 58.1 | 12 | Plant: the name "Nub" |
-| B24 | Every hatchling serves the town. That thing can't. The rule is the rule. | low | 61.1 | 13 | The law falls on Tobin (stamp: BANISHED) |
-| B25 | By sunset, they walked me to the gate. / Bye, Nub boy! / Elodie didn't even look. | low | 65.3 | 15 | Banished; the kind one stays |
-| B26 | Only one person followed me out. / I think he's cute. / She meant Nub. Probably. | low | 69.0 | 14 | Banished; the kind one stays |
-| B27 | Small things just have more room to grow. / Then the gate shut. | low | 72.5 | 12 | Plant: the kind one's line |
-| B28 | So we trained. Day one, I said fetch. He fetched nothing. | climb | 75.7 | 11 | Training: fails, then small wins |
-| B29 | Day five, I said fly. He rolled down a hill. Twice. | climb | 78.1 | 11 | Plant 2: rolling down the hill |
-| B30 | Day twelve, he ate my only pair of socks. | climb | 80.5 | 9 | Training: fails, then small wins |
-| B31 | But every week, Moss came by with bread and Duke. / How's our little prince? / Still little. | climb | 82.5 | 16 | Training: fails, then small wins |
-| B32 | Day forty, he jumped higher than the fence. | climb | 86.4 | 8 | Training: fails, then small wins |
-| B33 | Day sixty, he sneezed a tiny spark. It lit our campfire. | climb | 88.2 | 11 | Training: fails, then small wins |
-| B34 | Weeks turned into months. He got stronger. So did I. | climb | 90.6 | 10 | Training: fails, then small wins |
-| B35 | And that little leaf on his head kept growing. | climb | 92.8 | 9 | Plant 1 again: the leaf grows |
-| B36 | Then one morning, the leaf started glowing. Petals of light wrapped him up like a cocoon. | change | 94.8 | 16 | The leaf glows; the cocoon of light petals |
-| B37 | (silence) When it opened, Nub was enormous. | change | 98.2 | 6 | Mark: change (the reveal from below) |
-| B38 | Same goofy eyes. Same one tooth. But now he had wings. | change | 100.4 | 11 | The identity lock carries over |
-| B39 | I climbed on. And we flew. Straight back to the village. | change | 102.8 | 11 | The change |
-| B40 | Is that a dragon?! / The whole town ran outside. | return | 105.2 | 9 | The ride home |
-| B41 | Wait. Is that Tobin? / Nub boy?! | return | 107.4 | 6 | The ride home |
-| B42 | The same people who laughed at us... were cheering. / Lucky hatch. Regal's still faster. | return | 109.6 | 14 | The town flips; the rival pushes back |
-| B43 | So I challenged him. First to ring the tower bell wins. / Riders ready... go! | showdown | 113.4 | 14 | The contest and its rule |
-| B44 | Regal shot ahead. Garrick looked back and laughed. | showdown | 117.1 | 8 | The contest |
-| B45 | Then Nub tucked his wings and rolled. Just like down that hill. We spun right past them... | showdown | 118.9 | 17 | Payoff 2: the hill roll becomes the barrel roll |
-| B46 | ...and rang the bell. | showdown | 122.8 | 4 | Mark: peak (the bell; stamp: WINNER) |
-| B47 | Okay. That was fair. / Garrick shrugged. And Regal bowed. | showdown | 125.3 | 9 | Payoff: Regal bows |
-| B48 | The town was wrong about you, Tobin. Welcome home. | payoff | 127.6 | 9 | Payoff: the town and the elder |
-| B49 | They threw a feast. For Nub. He ate the table. | payoff | 130.6 | 10 | Laugh: he ate the table |
-| B50 | Tobin! I always believed in you! / She hadn't. | payoff | 132.8 | 8 | The crush flips; Tobin sees it |
-| B51 | Moss was at the back, holding Duke. Same as always. / Told you he'd grow. | payoff | 135.2 | 14 | Payoff: the kind one's line answered |
-| B52 | So I didn't pick the girl who cheered for the winner. I picked the girl who stayed. | payoff | 138.6 | 17 | The choice |
-| B53 | Want a ride? / Only if Duke can come. | payoff | 142.2 | 8 | The happy ending |
-| B54 | Turns out the ugliest egg in town had the best thing inside. | payoff | 144.5 | 12 | Callback to the hook |
-| B55 | If this hits ten thousand likes, I'll tell you what Nub did next. | cta | 147.1 | 13 | The CTA over the end card |
+| B02 | Mine was the ugliest egg anyone had ever seen. | hook2 | 2.2 | 9 | The twist: the hero is the exception |
+| B03 | You carry it for twelve years. Then, on Hatching Day, the whole town watches it open. | world | 4.4 | 16 | Hatching Day |
+| B04 | Whatever comes out decides your whole life. | world | 8.1 | 7 | The town law: what hatches decides your life |
+| B05 | Pip got a puppy. Rosa got a bunny. / Clover, say hi! | world | 9.9 | 11 | The class hatches; meet the cast |
+| B06 | Odo got an owl that was smarter than him. / Hey! | world | 12.8 | 10 | The class hatches; meet the cast |
+| B07 | Wren got a duckling. / Ow! Sunny bit me! | world | 15.4 | 8 | The class hatches; meet the cast |
+| B08 | Then there was Garrick. / Make way. Future legend coming through. | world | 17.9 | 10 | Meet the rival |
+| B09 | His egg was gold. It glowed. He'd been polishing it since he was four. | world | 20.7 | 14 | The gold egg (plant: polished since four) |
+| B10 | Then Elodie. I'd had a crush on her since we were six. | world | 24.0 | 12 | Meet the crush |
+| B11 | She hatched a snow-white fox. / Isn't she perfect? | world | 26.8 | 9 | The class hatches; meet the cast |
+| B12 | I said yes. To the fox. I panicked. | world | 29.3 | 8 | Laugh: Tobin panics |
+| B13 | And then there was Moss. / Everyone, meet Duke! | world | 31.3 | 8 | Meet the kind one |
+| B14 | Duke was a toad. / He's secretly a prince. I can tell. | world | 33.5 | 11 | Laugh: the toad prince |
+| B15 | Garrick. Step forward. / His egg didn't crack. It exploded. | fall | 36.6 | 9 | The rival rises, the hero falls |
+| B16 | A griffin. A real, actual griffin. / A griffin! In our town! | fall | 39.1 | 11 | The rival rises, the hero falls |
+| B17 | His name is Regal. You may bow. | fall | 42.2 | 7 | Plant: "You may bow." |
+| B18 | Garrick, that's amazing! / She took his arm. Just like that. | fall | 44.2 | 10 | The crush picks the rival |
+| B19 | Tobin. Your turn. / The whole town went quiet. | fall | 47.0 | 8 | The rival rises, the hero falls |
+| B20 | My egg cracked... and out came... this. Not a dog. Not a bird. Not anything. | fall | 49.3 | 15 | The reveal of Nub |
+| B21 | It had one tooth, two different eyes, and a tiny leaf on its head. | fall | 53.4 | 14 | Plant 1: the leaf sprout; the identity lock |
+| B22 | It sneezed, fell over, and tried to eat my shoe. | fall | 56.7 | 10 | Laugh: the useless monster |
+| B23 | What is that? A nub with teeth? / Everyone laughed. Even Elodie. | fall | 59.1 | 11 | The rival rises, the hero falls |
+| B24 | Hey, Nub boy! Nice pet! / And that's how Nub got his name. | fall | 62.2 | 12 | Plant: the name "Nub" |
+| B25 | Every hatchling serves the town. That thing can't. The rule is the rule. | low | 65.4 | 13 | The law falls on Tobin (stamp: BANISHED) |
+| B26 | By sunset, they walked me to the gate. / Bye, Nub boy! / Elodie didn't even look. | low | 69.5 | 15 | Banished; the kind one stays |
+| B27 | Only one person followed me out. / I think he's cute. / She meant Nub. Probably. | low | 73.4 | 14 | Banished; the kind one stays |
+| B28 | Small things just have more room to grow. / Then the gate shut. | low | 77.2 | 12 | Plant: the kind one's line |
+| B29 | So we trained. Day one, I said fetch. He fetched nothing. | climb | 80.5 | 11 | Training: fails, then small wins |
+| B30 | Day five, I said fly. He rolled down a hill. Twice. | climb | 83.1 | 11 | Plant 2: rolling down the hill |
+| B31 | Day twelve, he ate my only pair of socks. | climb | 85.8 | 9 | Training: fails, then small wins |
+| B32 | But every week, Moss came by with bread and Duke. / How's our little prince? / Still little. | climb | 88.0 | 16 | Training: fails, then small wins |
+| B33 | Day forty, he jumped higher than the fence. | climb | 92.1 | 8 | Training: fails, then small wins |
+| B34 | Day sixty, he sneezed a tiny spark. It lit our campfire. | climb | 94.1 | 11 | Training: fails, then small wins |
+| B35 | Weeks turned into months. He got stronger. So did I. | climb | 96.7 | 10 | Training: fails, then small wins |
+| B36 | And that little leaf on his head kept growing. | climb | 99.1 | 9 | Plant 1 again: the leaf grows |
+| B37 | Then one morning, the leaf started glowing. Petals of light wrapped him up like a cocoon. | change | 101.3 | 16 | The leaf glows; the cocoon of light petals |
+| B38 | (silence) When it opened, Nub was enormous. | change | 105.1 | 6 | Mark: change (the reveal from below) |
+| B39 | Same goofy eyes. Same one tooth. But now he had wings. | change | 107.4 | 11 | The identity lock carries over |
+| B40 | I climbed on. And we flew. Straight back to the village. | change | 110.0 | 11 | The change |
+| B41 | Is that a dragon?! / The whole town ran outside. | return | 112.6 | 9 | The ride home |
+| B42 | Wait. Is that Tobin? / Nub boy?! | return | 115.0 | 6 | The ride home |
+| B43 | The same people who laughed at us... were cheering. / Lucky hatch. Regal's still faster. | return | 117.2 | 14 | The town flips; the rival pushes back |
+| B44 | So I challenged him. First to ring the tower bell wins. / Riders ready... go! | showdown | 121.1 | 14 | The contest and its rule |
+| B45 | Regal shot ahead. Garrick looked back and laughed. | showdown | 125.1 | 8 | The contest |
+| B46 | Then Nub tucked his wings and rolled. Just like down that hill. We spun right past them... | showdown | 127.0 | 17 | Payoff 2: the hill roll becomes the barrel roll |
+| B47 | ...and rang the bell. | showdown | 131.3 | 4 | Mark: peak (the bell; stamp: WINNER) |
+| B48 | Okay. That was fair. / Garrick shrugged. And Regal bowed. | showdown | 133.8 | 9 | Payoff: Regal bows |
+| B49 | The town was wrong about you, Tobin. Welcome home. | payoff | 136.3 | 9 | Payoff: the town and the elder |
+| B50 | They threw a feast. For Nub. He ate the table. | payoff | 139.2 | 10 | Laugh: he ate the table |
+| B51 | Tobin! I always believed in you! / She hadn't. | payoff | 141.6 | 8 | The crush flips; Tobin sees it |
+| B52 | Moss was at the back, holding Duke. Same as always. / Told you he'd grow. | payoff | 144.1 | 14 | Payoff: the kind one's line answered |
+| B53 | So I didn't pick the girl who cheered for the winner. I picked the girl who stayed. | payoff | 147.7 | 17 | The choice |
+| B54 | Want a ride? / Only if Duke can come. | payoff | 151.7 | 8 | The happy ending |
+| B55 | Turns out the ugliest egg in town had the best thing inside. | payoff | 154.0 | 12 | Callback to the hook |
+| B56 | If this hits ten thousand likes, I'll tell you what Nub did next. | cta | 156.8 | 13 | The CTA over the end card |
 
-Totals: 55 beats, 604 spoken words, about 149.9 s of story, then the end card held 4 s (about 154 s in all). The change lands at about 99 s and the peak (the bell) at about 124 s.
+Totals: 56 beats, 604 spoken words, about 159.9 s of story, then the end card held 4 s (about 164 s in all). The change lands at about 106 s and the peak (the bell) at about 132 s.
 
 ## 5. Narrator and voice cast
 
@@ -111,7 +112,7 @@ pitch-keeping time stretch (`voice.tempo`). One fixed speed for the whole video,
 
 | Character | Kokoro voice | Speed | Level | Used for |
 |---|---|---|---|---|
-| Tobin | am_puck | 1.2 x tempo 1.14 (about 1.3x) | dialogue level (no per-voice gain) | The narrator (first person) and his lines in scenes |
+| Tobin | am_adam (the creator's pick) | 1.2 x tempo 1.14 (about 1.3x) | dialogue level (no per-voice gain) | The narrator (first person) and his lines in scenes |
 | Garrick | am_fenrir | same | same | The rival |
 | Elodie | af_bella | same | same | The crush |
 | Moss | af_heart | same | same | The kind one |
@@ -123,9 +124,10 @@ pitch-keeping time stretch (`voice.tempo`). One fixed speed for the whole video,
 | Baker Hilde | bf_emma | same | same | Villager |
 | Smith Bram | am_onyx | same | same | Villager |
 
-Measured on the voice samples (out/build/egg-town/voices): the narration passage ran at 4.60 / 4.92 / 5.30 words
-per second at about 1.2x / 1.3x / 1.4x (tempo 1.06 / 1.14 / 1.23); the first sample's 1.5x / 1.75x / 2x ran at 5.67 /
-6.58 / 7.43 and the creator found 1.75x too fast. The format allows 4.2–7.6. If you pick another speed, only `tempo`
+Measured on the voice samples (out/build/egg-town/voices): with am_puck the narration passage ran at 4.60 / 4.92 /
+5.30 words per second at about 1.2x / 1.3x / 1.4x (tempo 1.06 / 1.14 / 1.23); the first sample's 1.5x / 1.75x / 2x ran
+at 5.67 / 6.58 / 7.43 and the creator found 1.75x too fast and approved 1.3x. The creator then picked Kokoro am_adam for
+the narrator: at 1.3x it runs 4.41 words per second on the same passage (4.49 over the whole sample). The format allows 4.2–7.6. If you pick another speed, only `tempo`
 changes, in every character file at once.
 
 The narrator never reads another character's line. The creatures never speak: they make sounds only.
@@ -208,23 +210,23 @@ owlet (Odo). Sunny, a duckling (Wren). Pets stay pet-sized for the whole video.
 **Sets (engine kits, `engine/sets/kits-village.js`):**
 - `village.square`: the cobbled plaza ringed by timber-frame cottages; the wooden stage (anchor `stage`, floor 2.2),
   the well, three market stalls, bunting and two big flags; the castle on its hill and the watchtower behind.
-  Hatching Day (B01–B23), the return (B40–B42), the race start (B43) and the feast (B48–B53).
+  Hatching Day (B01–B24), the return (B41–B43), the race start (B44) and the feast (B49–B54).
 - `village.gate` (param `open` 0–1): the palisade and gate; the street and cottages inside, the dirt road out.
-  The banishment (B25–B27).
+  The banishment (B26–B28).
 - `village.meadow`: the wilds: hills, the big tree, the pond, the camp (tent, campfire, log), the straw training post,
-  the watchtower on its hill. Training (B28–B35), the change (B36–B39), the race (B44–B47).
+  the watchtower on its hill. Training (B29–B36), the change (B37–B40), the race (B45–B48).
 
 **Landmarks used as plants:** the stage (where the law is spoken), the gate (shut on Tobin, then flown over), the
-watchtower and its brass bell (seen behind the square on Hatching Day, so the race finish is known before B43), the
+watchtower and its brass bell (seen behind the square on Hatching Day, so the race finish is known before B44), the
 training post (Nub fails it, then clears it on day forty), the hill (the roll on day five, paid off in the race).
 
 **Continuity:**
-- Hatching Day: bright day (`lightMood: day`). The gate: sunset ("By sunset", `golden`), the gate shuts at B27 and stays
-  shut until Tobin flies over it. Training: day, months pass; the campfire is unlit until day sixty (B33), lit after.
+- Hatching Day: bright day (`lightMood: day`). The gate: sunset ("By sunset", `golden`), the gate shuts at B28 and stays
+  shut until Tobin flies over it. Training: day, months pass; the campfire is unlit until day sixty (B34), lit after.
 - The change: early morning (`soft`). The return and the race: day. The feast and the ending: golden.
 - Garrick's egg is gold and glows; Tobin's is lumpy grey with dark speckles. The shells stay in the nests after the
   hatch. Garrick's cape and Elodie's flower crown never come off.
-- Nub's sprout: one leaf at the hatch, three leaves by B35, a crest after the change.
+- Nub's sprout: one leaf at the hatch, three leaves by B36, a crest after the change.
 
 **Set locks:** the cottages, roofs and the stage stay where the kit puts them (seeded); no readable signs anywhere; the
 bunting colours are the kit's six. The square and the gate are never at night in this part.
@@ -249,19 +251,19 @@ like one; he sits on her hat at the end). Odo's owl is smarter than Odo.
 **Plants and payoffs:**
 | Plant | Where | Payoff | Where |
 |---|---|---|---|
-| The leaf sprout | B20, B35 | It glows and starts the change | B36 |
-| Rolling down the hill | B29 | The barrel roll that wins the race | B45 |
-| "You may bow." | B16 | Regal bows to Nub | B47 |
-| The name "Nub" (an insult) | B23 | The town cheers "Nub!" | B41, B48 |
-| "Small things just have more room to grow." | B27 | "Told you he'd grow." | B51 |
-| The crowd laughs, Elodie too | B22 | The same crowd cheers; Elodie "always believed" | B42, B50 |
-| The hook: the ugliest egg | B02 | "The ugliest egg in town had the best thing inside." | B54 |
+| The leaf sprout | B21, B36 | It glows and starts the change | B37 |
+| Rolling down the hill | B30 | The barrel roll that wins the race | B46 |
+| "You may bow." | B17 | Regal bows to Nub | B48 |
+| The name "Nub" (an insult) | B24 | The town cheers "Nub!" | B42, B49 |
+| "Small things just have more room to grow." | B28 | "Told you he'd grow." | B52 |
+| The crowd laughs, Elodie too | B23 | The same crowd cheers; Elodie "always believed" | B43, B51 |
+| The hook: the ugliest egg | B02 | "The ugliest egg in town had the best thing inside." | B55 |
 
 **Quotable lines (A8, 3–4):** "You may bow." / "A nub with teeth?" / "Small things just have more room to grow." /
 "I picked the girl who stayed."
 
-**Laughs (A7, 4–8):** B05 (the owl), B06 (Sunny bites), B11 (I panicked), B13 (the toad prince), B21 (sneeze, fall,
-shoe), B30 (the socks), B49 (he ate the table). B26 ("She meant Nub. Probably.") sits in the low point as a soft smile
+**Laughs (A7, 4–8):** B06 (the owl), B07 (Sunny bites), B12 (I panicked), B14 (the toad prince), B22 (sneeze, fall,
+shoe), B31 (the socks), B50 (he ate the table). B27 ("She meant Nub. Probably.") sits in the low point as a soft smile
 with no comic sound; see the judgement calls in the approval note.
 
 ## 11. The do-not-copy list (A9)
@@ -274,7 +276,7 @@ every name and line. Public-domain shapes used: the ugly duckling and the outcas
 
 ## 12. If it becomes a series
 
-The like goal (B55): "If this hits ten thousand likes, I'll tell you what Nub did next." The end card shows the goal.
+The like goal (B56): "If this hits ten thousand likes, I'll tell you what Nub did next." The end card shows the goal.
 What would carry in `carry.yaml`: Nub's form (grown) and the leaf crest; the town's opinion (now proud); Garrick (lost
 fairly, rival still); Elodie (turned down); Moss and Duke (with Tobin); the open thread: where Nub's kind came from
 (no other egg like it in the town's records). The next part's outline is written only after this part is final.
