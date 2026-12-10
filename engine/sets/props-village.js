@@ -289,7 +289,7 @@ export const VILLAGE = {
   villageGate({ w = 9, h = 11, open = 0, color = '#7a4b2a', roof = '#c8553d' } = {}) {
     // the village gate: two square timber towers, a beam with a little roof over the opening, two plank doors that
     // swing inward (toward +z) as open goes 0 -> 1. The opening is w wide and h tall at x 0.
-    const g = G(), tm = wood('#6a4228'), dm = wood(color);
+    const g = G(), tm = wood('#6a4228'), dm = wood(color), hinges = [];
     for (const s of [-1, 1]) { put(g, rbox(2.4, h + 3.6, 2.4, tm, 0.15), s * (w / 2 + 1.2), (h + 3.6) / 2, 0);
       put(g, shadowed(new THREE.Mesh(new THREE.ConeGeometry(2.2, 2.6, 4), toy(roof))), s * (w / 2 + 1.2), h + 3.6 + 1.3, 0).rotation.y = Math.PI / 4; }
     put(g, rbox(w + 4.8, 1.0, 1.4, tm, 0.15), 0, h + 0.5, 0);
@@ -299,8 +299,9 @@ export const VILLAGE = {
       const leaf = put(hinge, rbox(w / 2 - 0.1, h - 0.3, 0.45, dm, 0.08), -s * (w / 4), (h - 0.3) / 2, 0);
       for (const y of [-h / 3, 0, h / 3]) put(leaf, rbox(w / 2 - 0.3, 0.35, 0.12, tm, 0.04), 0, y, 0.26);
       put(leaf, sphere(0.22, metal('#4a4a4a', { roughness: 0.4 }), 12, 8), s * (w / 4 - 0.6), 0, 0.36);
-      hinge.rotation.y = -s * open * 100 * D2R;
+      hinge.rotation.y = -s * open * 100 * D2R; hinges.push([hinge, s]);
     }
+    g.userData.pose = ({ open: o = open } = {}) => { for (const [hg, sd] of hinges) hg.rotation.y = -sd * o * 100 * D2R; }; // keys: pose.open
     return g;
   },
   watchtower({ h = 26, color = '#d8d0c2', roof = '#4f6d8f', bell = '#c59a42' } = {}) {
@@ -314,7 +315,9 @@ export const VILLAGE = {
     put(g, shadowed(new THREE.Mesh(new THREE.ConeGeometry(5.4, 6.5, 28), toy(roof))), 0, h + 7.4 + 3.2, 0);
     put(g, flagPole(4, '#e8504a'), 0, h + 13.8, 0);
     const prof = [[0.05, 0], [1.6, 0], [1.7, 0.2], [1.3, 0.75], [1.0, 2.0], [0.9, 2.9], [0.5, 3.3], [0.05, 3.4]].map(([x, y]) => new THREE.Vector2(x, y));
-    put(g, shadowed(new THREE.Mesh(new THREE.LatheGeometry(prof, 32), metal(bell, { roughness: 0.3 }))), 0, h + 3.4, 0);
+    const bp = G(); put(g, bp, 0, h + 6.8, 0); // the bell hangs from the loft beam: pose({ swing }) rings it
+    put(bp, shadowed(new THREE.Mesh(new THREE.LatheGeometry(prof, 32), metal(bell, { roughness: 0.3 }))), 0, -3.4, 0);
+    g.userData.pose = ({ swing = 0 } = {}) => { bp.rotation.x = swing; };
     for (let k = 0; k < 6; k++) { const wy = 6 + k * ((h - 10) / 5), a = k * 1.3, rr = 5.0 - (0.8 * wy) / h + 0.04; const sl = put(g, rbox(0.9, 1.8, 0.4, matte('#2b2a33', 0.6), 0.1), Math.sin(a) * rr, wy, Math.cos(a) * rr, a); sl.castShadow = false; }
     g.userData.bell = [0, h + 3.4, 0];
     return g;
@@ -375,9 +378,11 @@ export const VILLAGE = {
     const g = G(), sm = plastic('#8a8580', { roughness: 0.8, clearcoat: 0.05 });
     for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; put(g, rbox(0.7, 0.5, 0.6, sm, 0.2), Math.cos(a) * 1.2, 0.25, Math.sin(a) * 1.2, a); }
     for (let i = 0; i < 3; i++) { const l = put(g, cyl(0.18, 0.18, 1.8, wood('#6a4228'), 8), 0, 0.5, 0); l.rotation.z = Math.PI / 2 - 0.4; l.rotation.y = (i / 3) * Math.PI * 2; }
-    const fm = on ? glow('#ff9a3a', 3.2) : matte('#3a3530', 0.9);
-    if (on) { put(g, shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.5, 8), fm), false, false), 0, 1.2, 0); put(g, shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.0, 8), glow('#ffd27a', 4)), false, false), 0.25, 1.0, 0.1); }
+    const fm = glow('#ff9a3a', 3.2), flames = G(); put(g, flames, 0, 0.45, 0);
+    put(flames, shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.5, 8), fm), false, false), 0, 0.75, 0); put(flames, shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.0, 8), glow('#ffd27a', 4)), false, false), 0.25, 0.55, 0.1);
     g.userData.glow = on ? [fm] : []; g.userData.light = [0, 1.4, 0];
+    g.userData.pose = ({ on: k = on ? 1 : 0 } = {}) => { const v = Number(k); flames.visible = v > 0.02; flames.scale.set(0.6 + 0.4 * v, v * (1 + 0.25 * Math.max(0, 1 - v) * 4), 0.6 + 0.4 * v); };
+    g.userData.pose({ on: on ? 1 : 0 });
     return g;
   },
   trainingPost({ color = '#d9ad4e', ring = '#e8504a' } = {}) {
@@ -452,6 +457,148 @@ export const VILLAGE = {
     };
     g.userData.pose({ crack, open, tip });
     g.userData.glow = glowColor ? [mat] : [];
+    return g;
+  },
+  // ---- set pieces for hatching, training and the change (each has userData.pose for keys: in a shot) ------------
+  cocoon({ color = '#ffe7a0', color2 = '#fff8e0', size = 1, close = 1, open = 0, glow = 1, n = 9 } = {}) {
+    // petals of warm light that fold up round something (close 0 flat on the ground .. 1 shut into a bud) and burst
+    // open (open 0..1: the petals fall back out and fade); glow scales the light. About 3 units across at size 1.
+    const g = G(), body = G(); g.add(body); body.scale.setScalar(size);
+    const pm = new THREE.MeshPhysicalMaterial({ color: color2, emissive: new THREE.Color(color), emissiveIntensity: 1.4, roughness: 0.3, clearcoat: 0.6, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+    const geo = new THREE.SphereGeometry(1, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2); // a half-dome leaf, scaled thin and long
+    const petals = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, piv = G(); piv.rotation.y = a; body.add(piv);
+      const hinge = G(); hinge.position.z = 0.55; piv.add(hinge);
+      const leaf = new THREE.Mesh(geo, pm); leaf.scale.set(0.62, 0.12, 1.45); leaf.rotation.x = Math.PI / 2; leaf.position.set(0, 1.45, 0); hinge.add(leaf);
+      petals.push(hinge);
+    }
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.9, 24, 16), new THREE.MeshBasicMaterial({ color: '#fff6d0', transparent: true, opacity: 0.0, depthWrite: false }));
+    core.position.y = 1.4; body.add(core);
+    g.userData.pose = ({ close: c = close, open: o = open, glow: gl = glow } = {}) => {
+      const shut = c * (1 - o);
+      for (const h of petals) { h.rotation.x = -Math.PI / 2 + (Math.PI / 2 - 0.18) * shut - 0.35 * o; }  // flat -> upright -> splayed
+      pm.opacity = 0.92 * (1 - o * o); pm.emissiveIntensity = 1.4 * gl; core.material.opacity = 0.55 * gl * shut;
+      g.visible = pm.opacity > 0.01;
+    };
+    g.userData.pose({ close, open, glow });
+    g.userData.glow = [pm];
+    return g;
+  },
+  shards({ color = '#f2e4c4', color2 = '#d97a5a', n = 14, burst = 0, r = 3.4, h = 2.6, size = 1, seed = 1, sheen = 0, y0 = 1.3 } = {}) {
+    // egg-shell pieces flying out of a hatch: burst 0 (together, hidden) .. 1 (landed in a ring of radius r); they arc up
+    // to h, spin and come to rest on the ground. Curved shell chips, two colours.
+    const g = G(), rnd = mulberry32(seed), pieces = [];
+    const mats = [color, color2].map((c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: sheen ? 0.25 : 0.4, metalness: sheen * 0.55, clearcoat: 0.9, side: THREE.DoubleSide }));
+    for (let i = 0; i < n; i++) {
+      const w = (0.35 + rnd() * 0.35) * size, geo = new THREE.SphereGeometry(w, 8, 6, 0, 1.4 + rnd(), 0, 1.2 + rnd() * 0.6);
+      const m = shadowed(new THREE.Mesh(geo, mats[i % 3 === 0 ? 1 : 0])); g.add(m);
+      const a = (i / n) * Math.PI * 2 + rnd() * 0.5, rr = r * (0.55 + rnd() * 0.45);
+      pieces.push({ m, a, rr, hh: h * (0.6 + rnd() * 0.6), sp: [(rnd() - 0.5) * 14, (rnd() - 0.5) * 14, (rnd() - 0.5) * 14], rest: [rnd() * 3, rnd() * 3, rnd() * 3] });
+    }
+    g.userData.pose = ({ burst: b = burst } = {}) => {
+      g.visible = b > 0.001;
+      const u = Math.min(1, b), land = Math.min(1, u / 0.8);
+      for (const p of pieces) {
+        const d = p.rr * (1 - Math.pow(1 - land, 2));
+        const y = land < 1 ? y0 + (p.hh) * 4 * land * (1 - land) - y0 * land * land : 0.12;
+        p.m.position.set(Math.sin(p.a) * d, Math.max(0.12, y), Math.cos(p.a) * d);
+        p.m.rotation.set(p.rest[0] + p.sp[0] * land, p.rest[1] + p.sp[1] * land, p.rest[2] + p.sp[2] * land);
+      }
+    };
+    g.userData.pose({ burst });
+    return g;
+  },
+  glowBurst({ color = '#fff2c0', k = 0, r = 2.2, rays = 10 } = {}) {
+    // a soft flare of light (a hatch, a reveal): a glowing core and thin rays; k 0 (off) .. 1 (full) .. back to 0
+    const g = G(), c = new THREE.Color(color);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    g.add(core);
+    const rayM = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const rs = [];
+    for (let i = 0; i < rays; i++) { const ry = new THREE.Mesh(new THREE.PlaneGeometry(0.22 * r, 3.2 * r), rayM); ry.rotation.z = (i / rays) * Math.PI * 2; ry.position.z = 0.01 * i; g.add(ry); rs.push(ry); }
+    g.userData.pose = ({ k: kk = k } = {}) => {
+      g.visible = kk > 0.002; core.material.opacity = 0.75 * kk; rayM.opacity = 0.45 * kk;
+      core.scale.setScalar(0.6 + 0.6 * kk); for (const ry of rs) ry.scale.set(1, 0.5 + kk, 1);
+    };
+    g.userData.pose({ k });
+    g.userData.billboard = true;
+    return g;
+  },
+  feastTable({ len = 18, cloth = '#f6ecd8', cloth2 = '#d8453a', eaten = 0, seed = 6 } = {}) {
+    // a long trestle table for a feast (along x), a cloth with a runner, plates of food and round loaves, cups. eaten
+    // 0..1 bites it away from the +x end: whole sections and their food go, the last bitten edge left jagged.
+    const g = G(), rnd = mulberry32(seed), segs = [], N = Math.max(4, Math.round(len / 2));
+    const sw = len / N;
+    for (let i = 0; i < N; i++) {
+      const s = G(); g.add(s); s.position.x = -len / 2 + sw * (i + 0.5);
+      put(s, rbox(sw + 0.02, 0.35, 3.4, wood('#8a5a34'), 0.06), 0, 2.6, 0);
+      put(s, rbox(sw + 0.04, 0.06, 3.6, fabric(cloth), 0.02), 0, 2.8, 0);
+      put(s, rbox(sw + 0.05, 0.07, 1.1, fabric(cloth2), 0.02), 0, 2.82, 0);
+      if (i % 2 === 0) for (const z of [-1.1, 1.1]) put(s, rbox(0.35, 2.4, 0.35, wood('#6a4228'), 0.06), 0, 1.2, z);
+      for (const z of [-1.0, 1.0]) {
+        put(s, cyl(0.5, 0.45, 0.08, toy('#f4f0e6'), 20), (rnd() - 0.5) * 0.4, 2.9, z);
+        const kind = Math.floor(rnd() * 4);
+        if (kind === 0) put(s, sphere(0.42, toy('#d8a35a'), 16, 12), (rnd() - 0.5) * 0.3, 3.15, z).scale.y = 0.7;           // a round loaf
+        else if (kind === 1) { put(s, sphere(0.26, toy('#d8362e'), 14, 10), -0.15, 3.12, z); put(s, sphere(0.26, toy('#7ab83a'), 14, 10), 0.2, 3.12, z + 0.1); } // apples
+        else if (kind === 2) put(s, rbox(0.7, 0.35, 0.5, toy('#f2c87a'), 0.15), 0, 3.1, z);                                   // a pie
+        else put(s, cyl(0.2, 0.17, 0.5, toy('#c8553d'), 14), 0, 3.15, z);                                                   // a cup
+      }
+      segs.push(s);
+    }
+    g.userData.pose = ({ eaten: e = eaten } = {}) => {
+      const gone = e * N;
+      segs.forEach((s, i) => { const k = N - 1 - i; s.visible = k >= Math.floor(gone); s.scale.x = k === Math.floor(gone) ? 1 - (gone % 1) * 0.6 : 1; });
+    };
+    g.userData.pose({ eaten });
+    return g;
+  },
+  clothesline({ len = 7, h = 4.2, colors = ['#c8453a', '#4a7ac8', '#f2c23e', '#6ab04a'], eaten = 0 } = {}) {
+    // two posts and a line with a pair of socks pegged on it (along x); eaten 0..1 takes them off from the +x end
+    const g = G(), socks = [];
+    for (const x of [-len / 2, len / 2]) put(g, rbox(0.3, h, 0.3, wood('#6a4228'), 0.06), x, h / 2, 0);
+    const ln = put(g, cyl(0.03, 0.03, len, matte('#e8e0cc', 0.8), 6), 0, h - 0.2, 0); ln.rotation.z = Math.PI / 2;
+    colors.forEach((c, i) => {
+      const s = G(), x = -len / 2 + (len * (i + 1)) / (colors.length + 1); put(g, s, x, h - 0.25, 0);
+      put(s, rbox(0.55, 1.1, 0.25, fabric(c), 0.12), 0, -0.6, 0);
+      put(s, rbox(0.85, 0.42, 0.27, fabric(c), 0.15), 0.18, -1.1, 0);
+      put(s, rbox(0.6, 0.22, 0.28, fabric('#f4efe4'), 0.08), 0, -0.08, 0);
+      put(s, rbox(0.12, 0.3, 0.3, wood('#c8a878'), 0.03), 0, 0.05, 0);
+      socks.push(s);
+    });
+    g.userData.pose = ({ eaten: e = eaten } = {}) => { const gone = Math.round(e * socks.length); socks.forEach((s, i) => { s.visible = socks.length - 1 - i >= gone; }); };
+    g.userData.pose({ eaten });
+    return g;
+  },
+  stick({ len = 2.6, color = '#8a5a34' } = {}) {
+    // a plain throwing stick (along x) with a little side twig; lies on the ground at y 0
+    const g = G(), m = wood(color);
+    const a = put(g, cyl(0.09, 0.11, len, m, 8), 0, 0.11, 0); a.rotation.z = Math.PI / 2;
+    const b = put(g, cyl(0.05, 0.06, 0.7, m, 6), len * 0.18, 0.3, 0.1); b.rotation.z = Math.PI / 2 - 0.9;
+    g.userData.hand = [0, 0.11, 0];
+    return g;
+  },
+  basket({ bread = true, color = '#c89048' } = {}) {
+    // a round woven basket with a handle and round loaves (a gift of bread); its handle is the grip
+    const g = G(), m = cmat('basket', () => texMat(rep(strawTexture(), [3, 1]), { roughness: 0.9, clearcoat: 0 }));
+    put(g, cyl(0.75, 0.6, 0.65, m, 18), 0, 0.33, 0);
+    const hd = put(g, new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 6, 20, Math.PI), m), 0, 0.62, 0);
+    if (bread) for (const [x, z] of [[-0.25, 0.1], [0.25, -0.05], [0, 0.3]]) put(g, sphere(0.3, toy(color), 14, 10), x, 0.72, z).scale.y = 0.7;
+    hd.castShadow = true;
+    g.userData.hand = [0, 1.22, 0];
+    return g;
+  },
+  bell({ color = '#c59a42', swing = 0, frame = true } = {}) {
+    // a big brass bell hung from a beam between two posts (a close-up of the tower's bell): swing in radians about
+    // the beam (key it back and forth for a ring); the bell mouth is about 3.4 across, the beam at y 7.6
+    const g = G(), pivot = G(); pivot.position.y = 7.6; g.add(pivot);
+    const prof = [[0.05, 0], [1.6, 0], [1.7, 0.2], [1.3, 0.75], [1.0, 2.0], [0.9, 2.9], [0.5, 3.3], [0.05, 3.4]].map(([x, y]) => new THREE.Vector2(x, y));
+    put(pivot, shadowed(new THREE.Mesh(new THREE.LatheGeometry(prof, 40), metal(color, { roughness: 0.28 }))), 0, -4.0, 0);
+    put(pivot, sphere(0.32, metal('#8a6a2a', { roughness: 0.4 }), 14, 10), 0, -3.7, 0);
+    put(pivot, rbox(0.4, 0.6, 0.4, wood('#5a3b26'), 0.06), 0, -0.4, 0);
+    if (frame) { put(g, rbox(6.4, 0.6, 0.6, wood('#5a3b26'), 0.1), 0, 7.6, 0); for (const x of [-3, 3]) put(g, rbox(0.6, 7.6, 0.6, wood('#5a3b26'), 0.1), x, 3.8, 0); }
+    g.userData.pose = ({ swing: w = swing } = {}) => { pivot.rotation.x = w; };
+    g.userData.pose({ swing });
     return g;
   },
 };

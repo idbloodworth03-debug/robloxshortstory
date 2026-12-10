@@ -1,0 +1,1612 @@
+# Egg Town v01: "The Ugliest Egg" (script draft 1.2, approved). The script is law: every line word for word.
+# Cast keys come from projects/egg-town/project.yaml. Picture notes: projects/egg-town/v01/SCRIPT.md.
+#   npm run -s video -- egg-town v01 audio | preview | render | mix | export | qa | thumb
+id: v01
+title: 'The Ugliest Egg'
+part: 1
+format: in-this-town
+overrides: {}
+
+# shared values (YAML anchors only; the engine ignores this key)
+x-parts:
+  day: &day { rig: day.exterior }
+  gold: &gold { rig: sunset }
+  egg_rosa: &egg_rosa { size: 0.85, color: '#fbe2ec', color2: '#f08ab0', pattern: band, seed: 9 }
+  egg_pip: &egg_pip { size: 0.85, color: '#f6e4c8', color2: '#e88a6a', pattern: spots, seed: 3 }
+  egg_moss: &egg_moss { size: 0.85, color: '#e8f2d8', color2: '#6aa84a', pattern: zigzag, seed: 4 }
+  egg_tobin: &egg_tobin { size: 0.85, color: '#9a8f80', color2: '#6f665a', pattern: speckle, lumpy: 0.6, seed: 5 }
+  egg_garrick: &egg_garrick { size: 0.85, color: '#f2c24a', color2: '#fff2b0', pattern: band, sheen: 1, glowColor: '#ffe08a', glowK: 0.9, seed: 6 }
+  egg_elodie: &egg_elodie { size: 0.85, color: '#efe4fa', color2: '#b9a0e0', pattern: stripes, seed: 7 }
+  egg_wren: &egg_wren { size: 0.85, color: '#dceefa', color2: '#6ab0e0', pattern: speckle, seed: 8 }
+  egg_odo: &egg_odo { size: 0.85, color: '#efe6d0', color2: '#8a6a42', pattern: stripes, seed: 10 }
+  hug_r: &hug_r [-58, 0, 22]
+  hug_l: &hug_l [-58, 0, -22]
+
+sets:
+  square: { kit: village.square, params: { stage: true, market: true, bunting: true } }
+  gate:   { kit: village.gate, params: { open: 1 } }
+  gate2:  { kit: village.gate, params: { open: 1, hide: [gate] } }          # the gate is a keyed prop (it shuts)
+  meadow: { kit: village.meadow, params: { camp: true, post: true } }
+  meadowFire: { kit: village.meadow, params: { camp: true, post: true, fire: true } }
+  meadowKeyFire: { kit: village.meadow, params: { camp: true, post: true, hide: [campfire] } }
+  sky:    { kit: village.meadow, params: { camp: false, post: false, tower: false } }
+
+marks:
+  change: 'L58'                 # A2: the reveal of the changed Nub
+  peak: 'B47+0.6'               # A2: the bell, after 0.6 s of near-silence
+
+beats:
+  - { id: B01, label: hook, lead: 0.03, tail: 0.1, lines: [ { id: L01, who: tobin, text: "In this town, everyone is born with an egg." } ] }
+  - { id: B02, label: hook2, lines: [ { id: L02, who: tobin, text: "Mine was the ugliest egg anyone had ever seen." } ] }
+  - { id: B03, label: world, lines: [ { id: L03, who: tobin, text: "You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." } ] }
+  - { id: B04, label: world, lines: [ { id: L04, who: tobin, text: "Whatever comes out decides your whole life." } ] }
+  - id: B05
+    label: world
+    lines:
+      - { id: L05, who: tobin, text: "Pip got a puppy. Rosa got a bunny." }
+      - { id: L06, who: rosa, text: "Clover, say hi!" }
+  - id: B06
+    label: world
+    lines:
+      - { id: L07, who: tobin, text: "Odo got an owl that was smarter than him." }
+      - { id: L08, who: odo, text: "Hey!" }
+  - id: B07
+    label: world
+    lines:
+      - { id: L09, who: tobin, text: "Wren got a duckling." }
+      - { id: L10, who: wren, text: "Ow! Sunny bit me!" }
+  - id: B08
+    label: world
+    lines:
+      - { id: L11, who: tobin, text: "Then there was Garrick." }
+      - { id: L12, who: garrick, text: "Make way. Future legend coming through." }
+  - { id: B09, label: world, lines: [ { id: L13, who: tobin, text: "His egg was gold. It glowed. He'd been polishing it since he was four." } ] }
+  - { id: B10, label: world, lines: [ { id: L14, who: tobin, text: "Then Elodie. I'd had a crush on her since we were six." } ] }
+  - id: B11
+    label: world
+    lines:
+      - { id: L15, who: tobin, text: "She hatched a snow-white fox." }
+      - { id: L16, who: elodie, text: "Isn't she perfect?" }
+  - { id: B12, label: world, lines: [ { id: L17, who: tobin, text: "I said yes. To the fox. I panicked." } ] }
+  - id: B13
+    label: world
+    lines:
+      - { id: L18, who: tobin, text: "And then there was Moss." }
+      - { id: L19, who: moss, text: "Everyone, meet Duke!" }
+  - id: B14
+    label: world
+    lines:
+      - { id: L20, who: tobin, text: "Duke was a toad." }
+      - { id: L21, who: moss, text: "He's secretly a prince. I can tell." }
+  - id: B15
+    label: fall
+    lines:
+      - { id: L22, who: fenwick, text: "Garrick. Step forward." }
+      - { id: L23, who: tobin, text: "His egg didn't crack. It exploded." }
+  - id: B16
+    label: fall
+    lines:
+      - { id: L24, who: tobin, text: "A griffin. A real, actual griffin." }
+      - { id: L25, who: baker, text: "A griffin! In our town!" }
+  - { id: B17, label: fall, lines: [ { id: L26, who: garrick, text: "His name is Regal. You may bow." } ] }
+  - id: B18
+    label: fall
+    lines:
+      - { id: L27, who: elodie, text: "Garrick, that's amazing!" }
+      - { id: L28, who: tobin, text: "She took his arm. Just like that." }
+  - id: B19
+    label: fall
+    lines:
+      - { id: L29, who: fenwick, text: "Tobin. Your turn." }
+      - { id: L30, who: tobin, text: "The whole town went quiet." }
+  - { id: B20, label: fall, lines: [ { id: L31, who: tobin, text: "My egg cracked... and out came... this. Not a dog. Not a bird. Not anything." } ] }
+  - { id: B21, label: fall, lines: [ { id: L32, who: tobin, text: "It had one tooth, two different eyes, and a tiny leaf on its head." } ] }
+  - { id: B22, label: fall, lines: [ { id: L33, who: tobin, text: "It sneezed, fell over, and tried to eat my shoe." } ] }
+  - id: B23
+    label: fall
+    lines:
+      - { id: L34, who: garrick, text: "What is that? A nub with teeth?" }
+      - { id: L35, who: tobin, text: "Everyone laughed. Even Elodie." }
+  - id: B24
+    label: fall
+    lines:
+      - { id: L36, who: garrick, text: "Hey, Nub boy! Nice pet!" }
+      - { id: L37, who: tobin, text: "And that's how Nub got his name." }
+  - { id: B25, label: low, lines: [ { id: L38, who: fenwick, text: "Every hatchling serves the town. That thing can't. The rule is the rule." } ] }
+  - id: B26
+    label: low
+    lines:
+      - { id: L39, who: tobin, text: "By sunset, they walked me to the gate." }
+      - { id: L40, who: garrick, text: "Bye, Nub boy!" }
+      - { id: L41, who: tobin, text: "Elodie didn't even look." }
+  - id: B27
+    label: low
+    lines:
+      - { id: L42, who: tobin, text: "Only one person followed me out." }
+      - { id: L43, who: moss, text: "I think he's cute." }
+      - { id: L44, who: tobin, text: "She meant Nub. Probably." }
+  - id: B28
+    label: low
+    lines:
+      - { id: L45, who: moss, text: "Small things just have more room to grow." }
+      - { id: L46, who: tobin, text: "Then the gate shut." }
+  - { id: B29, label: climb, lines: [ { id: L47, who: tobin, text: "So we trained. Day one, I said fetch. He fetched nothing." } ] }
+  - { id: B30, label: climb, lines: [ { id: L48, who: tobin, text: "Day five, I said fly. He rolled down a hill. Twice." } ] }
+  - { id: B31, label: climb, lines: [ { id: L49, who: tobin, text: "Day twelve, he ate my only pair of socks." } ] }
+  - id: B32
+    label: climb
+    lines:
+      - { id: L50, who: tobin, text: "But every week, Moss came by with bread and Duke." }
+      - { id: L51, who: moss, text: "How's our little prince?" }
+      - { id: L52, who: tobin, text: "Still little." }
+  - { id: B33, label: climb, lines: [ { id: L53, who: tobin, text: "Day forty, he jumped higher than the fence." } ] }
+  - { id: B34, label: climb, lines: [ { id: L54, who: tobin, text: "Day sixty, he sneezed a tiny spark. It lit our campfire." } ] }
+  - { id: B35, label: climb, lines: [ { id: L55, who: tobin, text: "Weeks turned into months. He got stronger. So did I." } ] }
+  - { id: B36, label: climb, lines: [ { id: L56, who: tobin, text: "And that little leaf on his head kept growing." } ] }
+  - { id: B37, label: change, lines: [ { id: L57, who: tobin, text: "Then one morning, the leaf started glowing. Petals of light wrapped him up like a cocoon." } ] }
+  - { id: B38, label: change, lead: 0.8, lines: [ { id: L58, who: tobin, text: "When it opened, Nub was enormous." } ] }
+  - { id: B39, label: change, lines: [ { id: L59, who: tobin, text: "Same goofy eyes. Same one tooth. But now he had wings." } ] }
+  - { id: B40, label: change, lines: [ { id: L60, who: tobin, text: "I climbed on. And we flew. Straight back to the village." } ] }
+  - id: B41
+    label: return
+    lines:
+      - { id: L61, who: smith, text: "Is that a dragon?!" }
+      - { id: L62, who: tobin, text: "The whole town ran outside." }
+  - id: B42
+    label: return
+    lines:
+      - { id: L63, who: pip, text: "Wait. Is that Tobin?" }
+      - { id: L64, who: baker, text: "Nub boy?!" }
+  - id: B43
+    label: return
+    lines:
+      - { id: L65, who: tobin, text: "The same people who laughed at us... were cheering." }
+      - { id: L66, who: garrick, text: "Lucky hatch. Regal's still faster." }
+  - id: B44
+    label: showdown
+    lines:
+      - { id: L67, who: tobin, text: "So I challenged him. First to ring the tower bell wins." }
+      - { id: L68, who: fenwick, text: "Riders ready... go!" }
+  - { id: B45, label: showdown, lines: [ { id: L69, who: tobin, text: "Regal shot ahead. Garrick looked back and laughed." } ] }
+  - { id: B46, label: showdown, lines: [ { id: L70, who: tobin, text: "Then Nub tucked his wings and rolled. Just like down that hill. We spun right past them..." } ] }
+  - { id: B47, label: showdown, lead: 1.1, lines: [ { id: L71, who: tobin, text: "...and rang the bell." } ] }   # 0.6 s near-silence, the bell (peak), then the line
+  - id: B48
+    label: showdown
+    lines:
+      - { id: L72, who: garrick, text: "Okay. That was fair." }
+      - { id: L73, who: tobin, text: "Garrick shrugged. And Regal bowed." }
+  - { id: B49, label: payoff, lines: [ { id: L74, who: fenwick, text: "The town was wrong about you, Tobin. Welcome home." } ] }
+  - { id: B50, label: payoff, lines: [ { id: L75, who: tobin, text: "They threw a feast. For Nub. He ate the table." } ] }
+  - id: B51
+    label: payoff
+    lines:
+      - { id: L76, who: elodie, text: "Tobin! I always believed in you!" }
+      - { id: L77, who: tobin, text: "She hadn't." }
+  - id: B52
+    label: payoff
+    lines:
+      - { id: L78, who: tobin, text: "Moss was at the back, holding Duke. Same as always." }
+      - { id: L79, who: moss, text: "Told you he'd grow." }
+  - { id: B53, label: payoff, lines: [ { id: L80, who: tobin, text: "So I didn't pick the girl who cheered for the winner. I picked the girl who stayed." } ] }
+  - id: B54
+    label: payoff
+    lines:
+      - { id: L81, who: tobin, text: "Want a ride?" }
+      - { id: L82, who: moss, text: "Only if Duke can come." }
+  - { id: B55, label: payoff, lines: [ { id: L83, who: tobin, text: "Turns out the ugliest egg in town had the best thing inside." } ] }
+  - { id: B56, label: cta, lead: 0.0, min: 4.0, lines: [ { id: L84, who: tobin, text: "If this hits ten thousand likes, I'll tell you what Nub did next." } ] }
+
+shots:
+  # ================================================================ HATCHING DAY (the square, bright day)
+  # S01 B01: the rule in action on frame 1: the whole class, every kid hugging an egg.
+  - id: S01
+    from: start
+    set: square
+    light: *day
+    camera: { preset: wide, on: tobin, params: { pos: [0, 6.2, 10], look: [0, 3.9, -11], lens: 56, push: 0.06 } }
+    cast:
+      rosa:    { at: [-10.5, -9.4], facing: camera, decal: happy }
+      pip:     { at: [-7.5, -10.6], facing: camera, decal: happy }
+      moss:    { at: [-4.5, -11.5], facing: camera, decal: happy }
+      tobin:   { at: [-1.5, -12], facing: camera }
+      garrick: { at: [1.5, -12], facing: camera }
+      elodie:  { at: [4.5, -11.5], facing: camera, decal: happy }
+      wren:    { at: [7.5, -10.6], facing: camera }
+      odo:     { at: [10.5, -9.4], facing: camera }
+      fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+    actions:
+      - { who: rosa, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: pip, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: moss, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: tobin, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: garrick, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: elodie, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: wren, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: odo, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+    props:
+      - { kind: egg, id: e_rosa, attach: rosa.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_rosa }
+      - { kind: egg, id: e_pip, attach: pip.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_pip }
+      - { kind: egg, id: e_moss, attach: moss.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_moss }
+      - { kind: egg, id: e_tobin, attach: tobin.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_tobin }
+      - { kind: egg, id: e_garrick, attach: garrick.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_garrick }
+      - { kind: egg, id: e_elodie, attach: elodie.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_elodie }
+      - { kind: egg, id: e_wren, attach: wren.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_wren }
+      - { kind: egg, id: e_odo, attach: odo.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_odo }
+  # S02 B02: push in on Tobin's lumpy grey egg; Garrick, next to him, leans away from it.
+  - id: S02
+    from: B02
+    set: square
+    light: *day
+    camera: { preset: medium, on: tobin, params: { side: -0.15, push: 0.14, screenY: 0.12 } }
+    cast:
+      tobin:   { at: [-1.5, -12], facing: camera }
+      garrick: { at: [1.4, -12.2], facing: -20 }
+      moss:    { at: [-4.5, -11.5], facing: camera }
+    actions:
+      - { who: tobin, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: moss, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: garrick, do: pose, armR: *hug_r, armL: *hug_l, roll: 10, lean: -6, at: 0.3, rise: 0.5 }
+      - { who: garrick, do: look, target: 'prop:e_tobin', at: 0.1, dur: 0.4 }
+    props:
+      - { kind: egg, id: e_tobin, attach: tobin.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_tobin }
+      - { kind: egg, id: e_garrick, attach: garrick.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_garrick }
+      - { kind: egg, id: e_moss, attach: moss.body, offset: [0, 1.7, 1.05], scale: 0.5, params: *egg_moss }
+  # S03 B03: Hatching Day: the eggs on their nests in a row before the stage, the elder, the bunting, the crowd.
+  - id: S03
+    from: B03
+    set: square
+    light: *day
+    camera: { preset: wide, on: fenwick, params: { pos: [3.5, 5.0, 8.5], look: [0, 4.4, -12], lens: 60, push: 0.08 } }
+    cast:
+      baker:   { at: [-3.2, 3.2], facing: 175 }
+      smith:   { at: [6.2, 2.6], facing: 190 }
+      pip:     { at: [-7.5, -10.6], facing: camera }
+      moss:    { at: [-4.5, -11.5], facing: camera }
+      tobin:   { at: [-1.5, -12], facing: camera }
+      garrick: { at: [1.5, -12], facing: camera }
+      elodie:  { at: [4.5, -11.5], facing: camera }
+      wren:    { at: [7.5, -10.6], facing: camera }
+      fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+    actions:
+      - { who: fenwick, do: wave, at: 0.6, dur: 1.2 }
+    props:
+      - { kind: nest, at: [-7.5, -8.2], params: { h: 1.0 } }
+      - { kind: nest, at: [-4.5, -9.1], params: { h: 1.0 } }
+      - { kind: nest, at: [-1.5, -9.6], params: { h: 1.0 } }
+      - { kind: nest, at: [1.5, -9.6], params: { h: 1.0 } }
+      - { kind: nest, at: [4.5, -9.1], params: { h: 1.0 } }
+      - { kind: nest, at: [7.5, -8.2], params: { h: 1.0 } }
+      - { kind: egg, at: [-7.5, -8.2], y: 1.25, params: *egg_pip }
+      - { kind: egg, at: [-4.5, -9.1], y: 1.25, params: *egg_moss }
+      - { kind: egg, at: [-1.5, -9.6], y: 1.25, params: *egg_tobin }
+      - { kind: egg, at: [1.5, -9.6], y: 1.25, params: *egg_garrick }
+      - { kind: egg, at: [4.5, -9.1], y: 1.25, params: *egg_elodie }
+      - { kind: egg, at: [7.5, -8.2], y: 1.25, params: *egg_wren }
+  # S04a/b B04: the town at work: the baker at her bread stall, the smith at the well.
+  - id: S04a
+    from: B04
+    set: square
+    light: *day
+    camera: { preset: medium, on: baker, params: { side: 0.2, push: 0.1 } }
+    cast:
+      baker: { at: [-15.2, 10.6], facing: -70, decal: happy }
+    actions:
+      - { who: baker, do: wave, at: 0.1, dur: 0.6 }
+  - id: S04b
+    from: 'L04@decides'
+    set: square
+    light: *day
+    camera: { preset: medium, on: smith, params: { side: -0.25, push: 0.1 } }
+    cast:
+      smith: { at: [-11.8, -8.4], facing: 30 }
+    actions:
+      - { who: smith, do: look, target: camera, at: 0.1, dur: 0.3 }
+  # S05 B05: Pip's egg pops -> a puppy; Rosa's egg pops -> a bunny that waves an ear.
+  - id: S05
+    from: B05
+    set: square
+    light: *day
+    camera: { preset: medium, on: pip, params: { pos: [-8.6, 4.4, 3.6], look: [-9.0, 2.9, -8.4], lens: 50, push: 0.05 } }
+    cast:
+      rosa:    { at: [-10.5, -9.4], facing: camera }
+      pip:     { at: [-7.5, -10.6], facing: camera }
+      biscuit: { at: [-7.5, -8.2], facing: camera, floor: 1.3 }
+      clover:  { at: [-10.5, -7.0], facing: camera, floor: 1.3 }
+    actions:
+      - { who: biscuit, do: appear, at: 'L05@puppy' }
+      - { who: clover, do: appear, at: 'L05@bunny' }
+      - { who: pip, do: emote, emotion: excitement, at: 'L05@puppy+0.1', dur: 0.8 }
+      - { who: pip, do: decal, name: happy, at: 'L05@puppy+0.1' }
+      - { who: rosa, do: decal, name: happy, at: 'L05@bunny+0.1' }
+      - { who: rosa, do: point, target: clover, at: L06, dur: 0.8 }
+      - { who: clover, do: look, target: rosa, at: 'L06+0.2', dur: 0.3 }
+      - { who: clover, do: wave, at: 'L06+0.4', dur: 0.6 }
+    props:
+      - { kind: nest, at: [-7.5, -8.2], params: { h: 1.0 } }
+      - { kind: nest, at: [-10.5, -7.0], params: { h: 1.0 } }
+      - kind: egg
+        id: e_pip
+        at: [-7.5, -8.2]
+        y: 1.25
+        params: *egg_pip
+        keys:
+          - { at: 'L05@puppy-0.36', dur: 0.08, pose: { tip: 0.14 } }
+          - { at: 'L05@puppy-0.28', dur: 0.08, pose: { tip: -0.14 } }
+          - { at: 'L05@puppy-0.2', dur: 0.1, pose: { tip: 0, crack: 1 } }
+          - { at: 'L05@puppy', dur: 0.18, ease: out, pose: { open: 1 } }
+      - kind: egg
+        id: e_rosa
+        at: [-10.5, -7.0]
+        y: 1.25
+        params: *egg_rosa
+        keys:
+          - { at: 'L05@bunny-0.36', dur: 0.08, pose: { tip: -0.14 } }
+          - { at: 'L05@bunny-0.28', dur: 0.08, pose: { tip: 0.14 } }
+          - { at: 'L05@bunny-0.2', dur: 0.1, pose: { tip: 0, crack: 1 } }
+          - { at: 'L05@bunny', dur: 0.18, ease: out, pose: { open: 1 } }
+      - { kind: glowBurst, id: g1, pos: [-7.5, 2.6, -8.2], params: { r: 1.1 }, keys: [ { at: 'L05@puppy', dur: 0.08, pose: { k: 1 } }, { at: 'L05@puppy+0.1', dur: 0.3, pose: { k: 0 } } ] }
+      - { kind: glowBurst, id: g2, pos: [-10.5, 2.6, -7.0], params: { r: 1.1 }, keys: [ { at: 'L05@bunny', dur: 0.08, pose: { k: 1 } }, { at: 'L05@bunny+0.1', dur: 0.3, pose: { k: 0 } } ] }
+  # S06 B06: Odo's owlet hatches and turns its head to him; "Hey!"
+  - id: S06
+    from: B06
+    set: square
+    light: *day
+    camera: { preset: medium, on: odo, params: { side: -0.35, push: 0.06 } }
+    cast:
+      odo:  { at: [10.5, -9.4], facing: camera }
+      hoot: { at: [10.5, -7.0], facing: camera, floor: 1.3 }
+    actions:
+      - { who: hoot, do: appear, at: 'L07@owl' }
+      - { who: hoot, do: look, target: odo, at: 'L07@smarter', dur: 0.25 }
+      - { who: odo, do: look, target: hoot, at: 'L07@owl+0.2', dur: 0.3 }
+      - { who: odo, do: decal, name: shocked, at: L08 }
+      - { who: odo, do: startle, at: L08 }
+    props:
+      - { kind: nest, at: [10.5, -7.0], params: { h: 1.0 } }
+      - kind: egg
+        id: e_odo
+        at: [10.5, -7.0]
+        y: 1.25
+        params: *egg_odo
+        keys:
+          - { at: 'L07@owl-0.3', dur: 0.08, pose: { tip: 0.12 } }
+          - { at: 'L07@owl-0.2', dur: 0.1, pose: { tip: 0, crack: 1 } }
+          - { at: 'L07@owl', dur: 0.18, ease: out, pose: { open: 1 } }
+  # S07 B07: Wren's duckling hatches; Wren reaches to pet it; it nips her finger.
+  - id: S07
+    from: B07
+    set: square
+    light: *day
+    camera: { preset: medium, on: wren, params: { side: 0.3, push: 0.06 } }
+    cast:
+      wren:  { at: [7.5, -10.6], facing: camera }
+      sunny: { at: [7.5, -8.2], facing: 180, floor: 1.3 }
+    actions:
+      - { who: sunny, do: appear, at: 'L09@duckling' }
+      - { who: wren, do: decal, name: happy, at: 'L09@duckling+0.1' }
+      - { who: wren, do: reach, target: sunny, hand: R, at: 'L09.end', rise: 0.35, short: 0.3, dur: 0.3 }
+      - { who: sunny, do: jump, at: 'L10-0.12', height: 0.4, air: 0.2 }
+      - { who: wren, do: startle, at: L10 }
+      - { who: wren, do: decal, name: shocked, at: L10 }
+    props:
+      - { kind: nest, at: [7.5, -8.2], params: { h: 1.0 } }
+      - kind: egg
+        id: e_wren
+        at: [7.5, -8.2]
+        y: 1.25
+        params: *egg_wren
+        keys:
+          - { at: 'L09@duckling-0.3', dur: 0.08, pose: { tip: -0.12 } }
+          - { at: 'L09@duckling-0.2', dur: 0.1, pose: { tip: 0, crack: 1 } }
+          - { at: 'L09@duckling', dur: 0.18, ease: out, pose: { open: 1 } }
+  # S08 B08: low angle: Garrick, cape out, walks through the class toward the lens; the kids lean out of his way.
+  - id: S08
+    from: B08
+    set: square
+    light: *day
+    camera: { preset: low-pov, on: garrick, params: { pos: [1.2, 1.0, -3.2], look: [0.8, 4.6, -11], lens: 62 } }
+    cast:
+      garrick: { at: [0.2, -16.5], facing: camera }
+      moss:    { at: [-3.4, -11.2], facing: 60 }
+      elodie:  { at: [3.8, -11.4], facing: -60, decal: happy }
+      pip:     { at: [-6.6, -10.6], facing: 45 }
+      wren:    { at: [6.8, -10.4], facing: -45 }
+    actions:
+      - { who: garrick, do: walk, to: [1.0, -9.4], at: 0.15, speed: 2.6 }
+      - { who: moss, do: pose, lean: -8, roll: -8, at: L12, rise: 0.3 }
+      - { who: pip, do: pose, lean: -8, roll: -8, at: 'L12+0.2', rise: 0.3 }
+      - { who: elodie, do: look, target: garrick, at: 0.2, dur: 0.4 }
+  # S09 B09: the gold egg gleams on its nest; Garrick buffs it with his sleeve.
+  - id: S09
+    from: B09
+    set: square
+    light: *day
+    camera: { preset: medium, on: garrick, params: { pos: [3.2, 3.4, -3.6], look: [1.4, 2.9, -10.2], lens: 40, push: 0.08 } }
+    cast:
+      garrick: { at: [1.5, -12], facing: camera }
+    actions:
+      - { who: garrick, do: reach, target: 'prop:e_gold', hand: R, at: 0.1, rise: 0.4, short: 0.2 }
+      - { who: garrick, do: pose, body: [12, 0, 6], at: 'L13@polishing', rise: 0.2, dur: 0.2 }
+      - { who: garrick, do: pose, body: [12, 0, -6], at: 'L13@polishing+0.4', rise: 0.2, dur: 0.2 }
+    props:
+      - { kind: nest, at: [1.5, -9.6], params: { h: 1.0 } }
+      - { kind: egg, id: e_gold, at: [1.5, -9.6], y: 1.25, params: *egg_garrick }
+      - { kind: glowBurst, id: glint, pos: [2.0, 3.0, -9.0], params: { r: 0.35, color: '#fff6c8' }, keys: [ { at: 'L13@glowed', dur: 0.1, pose: { k: 1 } }, { at: 'L13@glowed+0.15', dur: 0.4, pose: { k: 0 } } ] }
+  # S10a/b B10: Elodie in the sun, flower crown; Tobin's happy face.
+  - id: S10a
+    from: B10
+    set: square
+    light: *day
+    camera: { preset: mcu, on: elodie, params: { side: 0.2, push: 0.08 } }
+    cast:
+      elodie: { at: [4.5, -11.5], facing: -15, decal: happy }
+    actions:
+      - { who: elodie, do: look, target: camera, at: 0.4, dur: 0.4 }
+  - id: S10b
+    from: 'L14#3'
+    set: square
+    light: *day
+    camera: { preset: mcu, on: tobin, params: { side: -0.2, push: 0.06 } }
+    cast:
+      tobin: { at: [-1.5, -12], facing: 25, decal: happy }
+  # S11 B11: Elodie's egg hatches a white fox kit; she holds it up to Tobin.
+  - id: S11
+    from: B11
+    set: square
+    light: *day
+    camera: { preset: two-shot, on: elodie, with: tobin, params: { pos: [3.4, 4.0, -3.2], look: [3.6, 3.4, -10.6], lens: 50 } }
+    cast:
+      elodie: { at: [4.5, -11.5], facing: -40, decal: happy }
+      tobin:  { at: [1.2, -11.2], facing: 55 }
+      snow:   { at: [4.5, -9.1], facing: camera, floor: 1.3 }
+    actions:
+      - { who: snow, do: appear, at: 'L15@hatched+0.1' }
+      - { who: elodie, do: pose, armR: [-70, 0, 10], armL: [-70, 0, -10], at: L16, rise: 0.3 }
+      - { who: snow, do: jump, to: [3.4, -10.7], at: 'L16-0.15', height: 0.8, air: 0.3 }
+      - { who: tobin, do: decal, name: happy, at: L16 }
+    props:
+      - { kind: nest, at: [4.5, -9.1], params: { h: 1.0 } }
+      - kind: egg
+        id: e_elodie
+        at: [4.5, -9.1]
+        y: 1.25
+        params: *egg_elodie
+        keys:
+          - { at: 'L15@hatched-0.2', dur: 0.1, pose: { crack: 1 } }
+          - { at: 'L15@hatched+0.1', dur: 0.18, ease: out, pose: { open: 1 } }
+  # S12 B12: Tobin, deadpan, nods.
+  - id: S12
+    from: B12
+    set: square
+    light: *day
+    camera: { preset: mcu, on: tobin, params: { side: 0.15 } }
+    cast:
+      tobin: { at: [1.2, -11.2], facing: 30, decal: deadpan }
+    actions:
+      - { who: tobin, do: pose, head: [14, 0, 0], at: 'L17@yes', rise: 0.12, dur: 0.1 }
+      - { who: tobin, do: decal, name: shocked, at: 'L17@panicked' }
+  # S13 B13: Moss holds her toad up high to the class; nobody claps.
+  - id: S13
+    from: B13
+    set: square
+    light: *day
+    camera: { preset: medium, on: moss, params: { side: 0.25, push: 0.05 } }
+    cast:
+      moss: { at: [-4.5, -11.5], facing: camera, decal: happy }
+      duke: { at: [-4.5, -10.6], facing: camera }
+      pip:  { at: [-7.6, -10.4], facing: 40, decal: deadpan }
+    actions:
+      - { who: duke, do: ride, on: moss, offset: [0, 6.0, 0.2], pose: false, at: 0 }
+      - { who: moss, do: pose, armR: [-170, 0, -8], armL: [-170, 0, 8], at: 0, rise: 0 }
+  # S14a/b B14: close on Duke blinking; then Moss beaming.
+  - id: S14a
+    from: B14
+    set: square
+    light: *day
+    camera: { preset: cu, on: duke, params: { pos: [-4.5, 2.2, -5.2], look: [-4.5, 1.9, -9.1], lens: 36 } }
+    cast:
+      duke: { at: [-4.5, -9.1], facing: camera, floor: 1.3 }
+    actions:
+      - { who: duke, do: blink, at: 'L20@toad' }
+    props:
+      - { kind: nest, at: [-4.5, -9.1], params: { h: 1.0 } }
+  - id: S14b
+    from: L21
+    set: square
+    light: *day
+    camera: { preset: mcu, on: moss, params: { side: -0.2, push: 0.06 } }
+    cast:
+      moss: { at: [-4.5, -11.5], facing: camera, decal: happy }
+    actions:
+      - { who: moss, do: pose, head: [0, 0, 10], at: 0.2, rise: 0.3 }
+  # S15a/b B15: the elder on the stage calls Garrick; then the gold egg explodes in a flash.
+  - id: S15a
+    from: B15
+    set: square
+    light: *day
+    camera: { preset: low-pov, on: fenwick, params: { pos: [1.2, 1.6, -9.5], look: [0, 6.6, -18.4], lens: 50 } }
+    cast:
+      fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+    actions:
+      - { who: fenwick, do: point, target: [1.5, 3, -12], at: 0.2, dur: 1.0 }
+  - id: S15b
+    from: L23
+    set: square
+    light: *day
+    camera: { preset: medium, on: garrick, params: { pos: [2.2, 3.4, -1.5], look: [1.5, 3.2, -10.5], lens: 50, handheld: 0.4 } }
+    cast:
+      garrick: { at: [1.5, -12.4], facing: camera }
+    actions:
+      - { who: garrick, do: startle, at: 'L23@exploded' }
+    props:
+      - { kind: nest, at: [1.5, -9.6], params: { h: 1.0 } }
+      - kind: egg
+        id: e_gold
+        at: [1.5, -9.6]
+        y: 1.25
+        params: *egg_garrick
+        keys:
+          - { at: 'L23@crack-0.1', dur: 0.06, pose: { tip: 0.1 } }
+          - { at: 'L23@crack', dur: 0.06, pose: { tip: -0.1, crack: 1 } }
+          - { at: 'L23@exploded', show: false }
+      - { kind: shards, id: sh, pos: [1.5, 0, -9.6], params: { color: '#f2c24a', color2: '#fff2b0', sheen: 1, n: 16, r: 4.6, h: 3.2, y0: 2.1 }, keys: [ { at: 'L23@exploded', dur: 0.9, ease: linear, pose: { burst: 1 } } ] }
+      - { kind: glowBurst, id: flash, pos: [1.5, 2.6, -9.6], params: { r: 2.4, color: '#ffe08a' }, keys: [ { at: 'L23@exploded', dur: 0.06, pose: { k: 1 } }, { at: 'L23@exploded+0.25', dur: 0.5, pose: { k: 0.15 } } ] }
+    fx:
+      - { do: punch, at: 'L23@exploded', scale: 1.08, frames: 4 }
+  # S16a/b B16: low wide: Regal unfolds his wings where the egg was; the crowd gasps, then cheers.
+  - id: S16a
+    from: B16
+    set: square
+    light: *day
+    camera: { preset: low-pov, on: regal, params: { pos: [6.5, 1.2, 6.5], look: [1.0, 6.8, -10], lens: 62 } }
+    cast:
+      regal:   { at: [1.0, -10.5], facing: 15 }
+      garrick: { at: [-2.6, -9.0], facing: 60 }
+    actions:
+      - { who: regal, do: wings, to: 1, at: 0.15, dur: 0.6 }
+      - { who: regal, do: look, target: camera, at: 0.5, dur: 0.4 }
+      - { who: garrick, do: emote, emotion: excitement, at: 0.4, dur: 1.2 }
+    props:
+      - { kind: shards, pos: [1.5, 0, -9.6], params: { color: '#f2c24a', color2: '#fff2b0', sheen: 1, n: 16, r: 4.6, burst: 1 } }
+  - id: S16b
+    from: L25
+    set: square
+    light: *day
+    camera: { preset: medium, on: baker, params: { side: 0.3, push: 0.05 } }
+    cast:
+      baker: { at: [-3.2, 3.2], facing: 185, decal: shocked }
+      smith: { at: [-0.4, 3.6], facing: 200, decal: happy }
+    actions:
+      - { who: baker, do: startle, at: 0 }
+      - { who: baker, do: decal, name: happy, at: 'L25@town' }
+      - { who: baker, do: emote, emotion: excitement, at: 'L25@town', dur: 1.0 }
+      - { who: smith, do: emote, emotion: excitement, at: 0.2, dur: 1.4 }
+  # S17 B17: Garrick poses with Regal; the villagers bow.
+  - id: S17
+    from: B17
+    set: square
+    light: *day
+    camera: { preset: wide, on: garrick, params: { pos: [-2.5, 3.6, 9.5], look: [0.5, 5.2, -9], lens: 56 } }
+    cast:
+      regal:   { at: [2.0, -10.8], facing: 10 }
+      garrick: { at: [-1.4, -8.8], facing: camera }
+      baker:   { at: [-4.6, 2.0], facing: 175 }
+      smith:   { at: [2.6, 2.4], facing: 185 }
+      pip:     { at: [-7.0, -3.5], facing: 165 }
+      rosa:    { at: [5.6, -3.0], facing: 200 }
+    actions:
+      - { who: garrick, do: emote, emotion: smugness, at: 0, dur: 2.0 }
+      - { who: regal, do: wings, to: 1, at: 0, dur: 0.01 }
+      - { who: baker, do: pose, lean: 35, head: [20, 0, 0], at: 'L26@bow', rise: 0.35 }
+      - { who: smith, do: pose, lean: 35, head: [20, 0, 0], at: 'L26@bow+0.1', rise: 0.35 }
+      - { who: pip, do: pose, lean: 35, head: [20, 0, 0], at: 'L26@bow+0.15', rise: 0.35 }
+      - { who: rosa, do: pose, lean: 35, head: [20, 0, 0], at: 'L26@bow+0.05', rise: 0.35 }
+  # S18a/b B18: Elodie hooks Garrick's arm; Tobin's sad face.
+  - id: S18a
+    from: B18
+    set: square
+    light: *day
+    camera: { preset: two-shot, on: garrick, with: elodie, params: { side: 0.1 } }
+    cast:
+      garrick: { at: [-1.2, -8.6], facing: 30 }
+      elodie:  { at: [2.6, -8.0], facing: -80, decal: happy }
+    actions:
+      - { who: elodie, do: walk, to: [0.4, -8.2], at: 0, speed: 3.2, face: garrick }
+      - { who: elodie, do: reach, target: 'garrick.handL', hand: R, at: 'L27.end-0.2', rise: 0.3, short: 0.1 }
+      - { who: garrick, do: look, target: elodie, at: 0.3, dur: 0.3 }
+  - id: S18b
+    from: L28
+    set: square
+    light: *day
+    camera: { preset: mcu, on: tobin, params: { side: -0.25, push: 0.08 } }
+    cast:
+      tobin: { at: [-5.5, -11.6], facing: 30, decal: sad }
+    actions:
+      - { who: tobin, do: emote, emotion: sadness, at: 0, dur: 2 }
+  # S19 B19: the elder calls Tobin; the square goes still; every head turns to him.
+  - id: S19
+    from: B19
+    set: square
+    light: *day
+    camera: { preset: wide, on: tobin, params: { pos: [-1.5, 6.4, 6.5], look: [-1.2, 3.8, -11], lens: 56, push: 0.06 } }
+    cast:
+      tobin:   { at: [-1.5, -12], facing: camera }
+      pip:     { at: [-7.5, -10.6], facing: camera }
+      moss:    { at: [-4.5, -11.5], facing: camera }
+      garrick: { at: [2.4, -12.2], facing: camera }
+      elodie:  { at: [5.0, -11.5], facing: camera }
+      wren:    { at: [7.5, -10.6], facing: camera }
+      fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+    actions:
+      - { who: fenwick, do: point, target: tobin, at: 0.1, dur: 1.0 }
+      - { who: pip, do: look, target: tobin, at: 'L30', dur: 0.3 }
+      - { who: moss, do: look, target: tobin, at: 'L30+0.08', dur: 0.3 }
+      - { who: garrick, do: look, target: tobin, at: 'L30+0.15', dur: 0.3 }
+      - { who: elodie, do: look, target: tobin, at: 'L30+0.2', dur: 0.3 }
+      - { who: wren, do: look, target: tobin, at: 'L30+0.25', dur: 0.3 }
+      - { who: tobin, do: decal, name: scared, at: 'L30' }
+    props:
+      - { kind: nest, at: [-1.5, -9.6], params: { h: 1.0 } }
+      - { kind: egg, at: [-1.5, -9.6], y: 1.25, params: *egg_tobin }
+  # S20a/b B20: the ugly egg cracks; then Nub sits in the shell and blinks.
+  - id: S20a
+    from: B20
+    set: square
+    light: *day
+    camera: { preset: cu, on: tobin, params: { pos: [-1.2, 2.5, -5.4], look: [-1.5, 2.2, -9.6], lens: 34, handheld: 0.3 } }
+    cast:
+      tobin: { at: [-1.5, -12], facing: camera, decal: scared }
+    props:
+      - { kind: nest, at: [-1.5, -9.6], params: { h: 1.0 } }
+      - kind: egg
+        id: e_tobin
+        at: [-1.5, -9.6]
+        y: 1.25
+        params: *egg_tobin
+        keys:
+          - { at: 'L31@cracked-0.3', dur: 0.08, pose: { tip: 0.08 } }
+          - { at: 'L31@cracked-0.18', dur: 0.08, pose: { tip: -0.08 } }
+          - { at: 'L31@cracked', dur: 0.12, pose: { tip: 0, crack: 1 } }
+  - id: S20b
+    from: 'L31@this-0.25'
+    set: square
+    light: *day
+    camera: { preset: cu, on: nub, params: { pos: [-1.3, 2.9, -4.6], look: [-1.5, 2.3, -9.6], lens: 40, push: 0.05 } }
+    cast:
+      nub: { at: [-1.5, -9.6], facing: camera, floor: 1.15, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: nub, do: appear, at: 'L31@this-0.05', dur: 0.25 }
+      - { who: nub, do: blink, at: 'L31@dog' }
+      - { who: nub, do: blink, at: 'L31@anything+0.1' }
+      - { who: nub, do: look, target: [-0.8, 2.6, -5], at: 'L31@bird', dur: 0.3 }
+    props:
+      - { kind: nest, at: [-1.5, -9.6], params: { h: 1.0 } }
+      - { kind: egg, id: e_tobin, at: [-1.5, -9.6], y: 1.25, params: *egg_tobin, keys: [ { at: 0, pose: { crack: 1 } }, { at: 'L31@this-0.15', dur: 0.15, ease: out, pose: { open: 1 } } ] }
+  # S21 B21: close on Nub: the tooth, the mismatched eyes, the one tiny leaf (plant 1).
+  - id: S21
+    from: B21
+    set: square
+    light: *day
+    camera: { preset: cu, on: nub, params: { pos: [-1.5, 2.4, -7.2], look: [-1.5, 2.2, -9.6], lens: 44, keys: [ { at: 'L32@leaf-0.3', dur: 0.5, look: [-1.5, 2.6, -9.6] } ] } }
+    cast:
+      nub: { at: [-1.5, -9.6], facing: camera, floor: 1.15, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: nub, do: blink, at: 'L32@eyes' }
+    props:
+      - { kind: nest, at: [-1.5, -9.6], params: { h: 1.0 } }
+      - { kind: egg, at: [-1.5, -9.6], y: 1.25, params: *egg_tobin, keys: [ { at: 0, pose: { crack: 1, open: 1 } } ] }
+  # S22 B22: Nub sneezes, tips over against Tobin's boot and tries to chew it.
+  - id: S22
+    from: B22
+    set: square
+    light: *day
+    camera: { preset: medium, on: nub, params: { pos: [-0.6, 1.6, -5.8], look: [-1.6, 1.0, -11.2], lens: 44 } }
+    cast:
+      tobin: { at: [-1.4, -12.6], facing: camera, decal: shocked }
+      nub:   { at: [-2.4, -10.6], facing: 20, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: nub, do: startle, at: 'L33@sneezed', amount: 1.4 }
+      - { who: nub, do: fall, dir: left, at: 'L33@fell', dur: 0.35 }
+      - { who: tobin, do: look, target: nub, at: 0, dur: 0.3 }
+      - { who: tobin, do: startle, at: 'L33@eat+0.1', amount: 0.5 }
+  # S23a/b B23: Garrick points and sneers; then the whole crowd laughs, Elodie too.
+  - id: S23a
+    from: B23
+    set: square
+    light: *day
+    camera: { preset: mcu, on: garrick, params: { side: 0.25 } }
+    cast:
+      garrick: { at: [2.4, -12.0], facing: -35 }
+    actions:
+      - { who: garrick, do: point, target: [-1.5, 1, -10], at: 0.1, dur: 1.4 }
+      - { who: garrick, do: emote, emotion: smugness, at: 0.2, dur: 1.4 }
+  - id: S23b
+    from: L35
+    set: square
+    light: *day
+    camera: { preset: wide, on: elodie, params: { pos: [-1.0, 5.2, 7.0], look: [0.5, 4.0, -6], lens: 58 } }
+    cast:
+      baker:   { at: [-5.2, -1.4], facing: 160, decal: happy }
+      smith:   { at: [4.6, -1.0], facing: 200, decal: happy }
+      pip:     { at: [-7.6, -5.0], facing: 140, decal: happy }
+      rosa:    { at: [-2.8, -4.4], facing: 170, decal: happy }
+      odo:     { at: [2.2, -4.6], facing: 190, decal: happy }
+      wren:    { at: [7.4, -4.8], facing: 215, decal: happy }
+      elodie:  { at: [4.4, -7.4], facing: 200, decal: happy }
+      garrick: { at: [1.2, -8.6], facing: 180 }
+    actions:
+      - { who: baker, do: emote, emotion: excitement, at: 0, dur: 2 }
+      - { who: smith, do: emote, emotion: excitement, at: 0.1, dur: 2 }
+      - { who: pip, do: emote, emotion: excitement, at: 0.05, dur: 2 }
+      - { who: rosa, do: emote, emotion: excitement, at: 0.15, dur: 2 }
+      - { who: odo, do: emote, emotion: excitement, at: 0.1, dur: 2 }
+      - { who: wren, do: emote, emotion: excitement, at: 0.2, dur: 2 }
+      - { who: elodie, do: pose, head: [-10, 0, 8], armR: [-40, 0, 20], at: 'L35@Elodie', rise: 0.2 }
+      - { who: garrick, do: emote, emotion: smugness, at: 0, dur: 2 }
+  # S24a/b B24: "Nub boy!"; then Nub, and his name tag.
+  - id: S24a
+    from: B24
+    set: square
+    light: *day
+    camera: { preset: medium, on: garrick, params: { side: -0.2, push: 0.06 } }
+    cast:
+      garrick: { at: [2.0, -9.6], facing: -30 }
+      regal:   { at: [6.4, -12.0], facing: -20 }
+    actions:
+      - { who: garrick, do: point, target: [-1.5, 1, -10.6], at: 0.05, dur: 1.2 }
+  - id: S24b
+    from: L37
+    set: square
+    light: *day
+    camera: { preset: cu, on: nub, params: { pos: [-2.0, 1.4, -6.8], look: [-2.3, 1.15, -10.6], lens: 38, push: 0.06 } }
+    cast:
+      nub: { at: [-2.3, -10.6], facing: camera, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: nub, do: blink, at: 0.5 }
+  # S25a/b B25: the elder, stern: the law; then Tobin and Nub as it lands. Stamp: BANISHED.
+  - id: S25a
+    from: B25
+    set: square
+    light: *day
+    camera: { preset: low-pov, on: fenwick, params: { pos: [0.8, 1.8, -11.5], look: [0, 6.6, -18.4], lens: 46, push: 0.08 } }
+    cast:
+      fenwick: { at: [0, -18.4], facing: camera, floor: 2.2 }
+  - id: S25b
+    from: 'L38#6'
+    set: square
+    light: *day
+    camera: { preset: medium, on: tobin, params: { side: 0.15, push: 0.08 } }
+    cast:
+      tobin: { at: [-1.5, -12], facing: camera, decal: sad }
+      nub:   { at: [-0.1, -11.0], facing: -20, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: tobin, do: emote, emotion: sadness, at: 0.2, dur: 3 }
+      - { who: nub, do: look, target: tobin, at: 0.3, dur: 0.4 }
+    post: { grade: sad }
+
+  # ================================================================ THE GATE (by sunset: golden light, soft grade)
+  # S26a/b/c B26: Tobin and Nub walk out through the gate; Garrick waves; Elodie turned away with her fox.
+  - id: S26a
+    from: B26
+    set: gate
+    light: *gold
+    camera: { preset: wide, on: tobin, params: { pos: [-2.8, 4.4, -17], look: [0.4, 3.6, 2], lens: 50 } }
+    cast:
+      tobin:   { at: [0.6, -0.5], facing: 180, decal: sad }
+      nub:     { at: [-1.0, -1.0], facing: 180, overrides: { params: { scale: 0.62 } } }
+      garrick: { at: [-1.6, 5.0], facing: 180 }
+      elodie:  { at: [1.9, 5.6], facing: 0 }
+      fenwick: { at: [0.2, 8.5], facing: 180 }
+      pip:     { at: [-5.0, 7.0], facing: 170 }
+      rosa:    { at: [-3.2, 9.0], facing: 175 }
+      smith:   { at: [-6.5, 10.5], facing: 160 }
+      baker:   { at: [4.0, 10.5], facing: 190 }
+    actions:
+      - { who: tobin, do: walk, to: [0.6, -5.2], at: 0, speed: 2.4 }
+      - { who: nub, do: walk, to: [-1.0, -5.4], at: 0.05, speed: 2.4 }
+      - { who: tobin, do: emote, emotion: sadness, at: 0, dur: 3 }
+    post: { grade: sad }
+  - id: S26b
+    from: L40
+    set: gate
+    light: *gold
+    camera: { preset: mcu, on: garrick, params: { side: 0.15 } }
+    cast:
+      garrick: { at: [-1.6, 5.0], facing: 180 }
+    actions:
+      - { who: garrick, do: wave, at: 0, dur: 0.9 }
+    post: { grade: sad }
+  - id: S26c
+    from: L41
+    set: gate
+    light: *gold
+    camera: { preset: medium, on: elodie, params: { az: 205, push: 0.05 } }
+    cast:
+      elodie: { at: [1.9, 5.6], facing: 15, decal: happy }
+      snow:   { at: [1.9, 6.4], facing: 195 }
+    actions:
+      - { who: snow, do: ride, on: elodie, offset: [0, 2.3, 0.75], pose: false, at: 0 }
+      - { who: elodie, do: pose, armR: [-55, 0, 25], armL: [-50, 0, -20], head: [18, 0, 0], at: 0, rise: 0 }
+    post: { grade: sad }
+  # S27a/b/c B27: Moss runs out after them, Duke on her hat; she smiles at Nub; Tobin, deadpan.
+  - id: S27a
+    from: B27
+    set: gate
+    light: *gold
+    camera: { preset: wide, on: moss, params: { pos: [-3.6, 4.0, -16.5], look: [0.8, 3.4, -2], lens: 48 } }
+    cast:
+      tobin: { at: [0.6, -6.0], facing: 10, decal: sad }
+      nub:   { at: [-1.2, -6.4], facing: 10, overrides: { params: { scale: 0.62 } } }
+      moss:  { at: [2.8, 3.0], facing: 190, decal: happy }
+      duke:  { at: [2.8, 3.0], facing: 190 }
+    actions:
+      - { who: moss, do: run, to: [2.0, -4.0], at: 0, speed: 5.5 }
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+      - { who: tobin, do: decal, name: shocked, at: 0.6 }
+    post: { grade: sad }
+  - id: S27b
+    from: L43
+    set: gate
+    light: *gold
+    camera: { preset: mcu, on: moss, params: { side: 0.2 } }
+    cast:
+      moss: { at: [2.0, -4.0], facing: 200, decal: happy }
+      duke: { at: [2.0, -4.0], facing: 200 }
+      nub:  { at: [0.2, -6.6], facing: 30, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+      - { who: moss, do: look, target: nub, at: 0, dur: 0.3 }
+    post: { grade: sad }
+  - id: S27c
+    from: L44
+    set: gate
+    light: *gold
+    camera: { preset: mcu, on: tobin, params: { side: -0.2 } }
+    cast:
+      tobin: { at: [0.6, -6.0], facing: 20, decal: deadpan }
+    post: { grade: sad }
+  # S28a/b B28: Moss's line; then the gate swings shut behind the three of them.
+  - id: S28a
+    from: B28
+    set: gate
+    light: *gold
+    camera: { preset: cu, on: moss, params: { side: 0.25, push: 0.05 } }
+    cast:
+      moss: { at: [2.0, -4.0], facing: 220, decal: happy }
+      duke: { at: [2.0, -4.0], facing: 220 }
+    actions:
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+      - { who: moss, do: pose, head: [16, 0, 6], at: 0.2, rise: 0.4 }
+    post: { grade: sad }
+  - id: S28b
+    from: L46
+    set: gate2
+    light: *gold
+    camera: { preset: wide, on: tobin, params: { pos: [3.0, 3.4, -24], look: [0, 4.8, 0], lens: 44 } }
+    cast:
+      tobin: { at: [0.4, -6.2], facing: 0 }
+      moss:  { at: [2.6, -5.6], facing: 0 }
+      duke:  { at: [2.6, -5.6], facing: 0 }
+      nub:   { at: [-1.4, -6.6], facing: 0, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+    props:
+      - { kind: villageGate, id: gatedoors, at: [0, 0], params: { open: 1 }, keys: [ { at: 0.15, dur: 0.7, ease: in, pose: { open: 0 } } ] }
+    post: { grade: sad }
+
+  # ================================================================ TRAINING (the meadow, day; months pass)
+  # S29 B29: day one: Tobin throws a stick; Nub doesn't move.
+  - id: S29
+    from: B29
+    set: meadow
+    light: *day
+    camera: { preset: wide, on: tobin, params: { pos: [1.0, 4.0, 19], look: [0.5, 2.6, 4], lens: 50 } }
+    cast:
+      tobin: { at: [-2.4, 5.6], facing: 60 }
+      nub:   { at: [1.6, 5.0], facing: camera, still: true, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: tobin, do: pose, armR: [-170, 0, 0], at: 'L47@fetch-0.35', rise: 0.25, dur: 0.05 }
+      - { who: tobin, do: pose, armR: [-70, 0, 0], at: 'L47@fetch', rise: 0.12, dur: 0.4 }
+      - { who: nub, do: blink, at: 'L47@nothing' }
+      - { who: tobin, do: decal, name: deadpan, at: 'L47@nothing' }
+    props:
+      - { kind: stick, id: st0, attach: tobin.handR, rot: [0, 0, 90], until: 'L47@fetch+0.05' }
+      - { kind: stick, id: st1, pos: [-1.6, 4.4, 5.6], from: 'L47@fetch+0.05', keys: [ { at: 'L47@fetch+0.05', dur: 0.9, ease: linear, pos: [14, 0, -6], arc: 5, spin: [0, 0, 720] } ] }
+  # S30 B30: day five: "fly": Nub flaps, hops, then rolls down a hill. Twice. (plant 2)
+  - id: S30
+    from: B30
+    set: meadow
+    light: *day
+    camera: { preset: wide, on: nub, params: { pos: [12, 3.8, 14], look: [12, 1.8, -6], lens: 56 } }
+    cast:
+      nub: { at: [7.0, -6.0], facing: camera, floor: 2.98, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: nub, do: wings, flap: 4, at: 'L48@fly', dur: 0.7 }
+      - { who: nub, do: jump, at: 'L48@fly+0.2', height: 0.5, air: 0.35 }
+      - { who: nub, do: fly, path: [[9, 2.86, -6], [11, 2.6, -6], [13, 2.14, -6], [14, 1.8, -6], [15, 1.31, -6], [15.5, 0.94, -6], [16.2, 0, -6], [17.4, 0, -6]], at: 'L48@rolled', dur: 1.3, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: nub, do: roll, at: 'L48@rolled', dur: 1.3, turns: 2, ease: in, centre: 0.75 }
+    props:
+      - { kind: hill, at: [6, -6], y: -0.02, params: { r: 10, h: 3, color: '#86c45e' } }
+  # S31 B31: day twelve: Nub eats the socks off the line.
+  - id: S31
+    from: B31
+    set: meadow
+    light: *day
+    camera: { preset: medium, on: nub, params: { pos: [-3.4, 3.2, 11.2], look: [-4.0, 2.4, 2], lens: 50 } }
+    cast:
+      nub: { at: [-3.2, 2.6], facing: 0, overrides: { params: { scale: 0.62 } } }
+    actions:
+      - { who: nub, do: jump, at: 'L49@ate-0.15', height: 1.4, air: 0.35 }
+      - { who: nub, do: jump, at: 'L49@socks-0.1', height: 1.4, air: 0.35 }
+      - { who: nub, do: turn, to: camera, at: 'L49@socks+0.3', dur: 0.3 }
+    props:
+      - { kind: clothesline, id: line, at: [-4.0, 1.6], params: { len: 6 }, keys: [ { at: 'L49@ate', dur: 0.01, pose: { eaten: 0.5 } }, { at: 'L49@socks', dur: 0.01, pose: { eaten: 1 } } ] }
+  # S32a/b B32: Moss visits every week with bread and Duke; then Nub next to Duke: the same size.
+  - id: S32a
+    from: B32
+    set: meadow
+    light: *day
+    camera: { preset: wide, on: moss, params: { pos: [1.2, 4.4, 22], look: [-4.6, 3.0, 8], lens: 48 } }
+    cast:
+      tobin: { at: [-9.5, 10.4], facing: 90 }
+      nub:   { at: [-6.6, 8.2], facing: 60, overrides: { params: { scale: 0.62 } } }
+      moss:  { at: [4.0, 9.0], facing: -90, decal: happy }
+      duke:  { at: [4.0, 9.0], facing: -90 }
+    actions:
+      - { who: tobin, do: sit, seat: 1.3, at: 0, rise: 0 }
+      - { who: moss, do: walk, to: [-3.4, 8.8], at: 0, speed: 3.0, face: nub }
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+      - { who: tobin, do: wave, at: 0.4, dur: 0.8 }
+    props:
+      - { kind: basket, id: bread, hold: { who: moss, hand: R, pose: low } }
+  - id: S32b
+    from: L52
+    set: meadow
+    light: *day
+    camera: { preset: cu, on: nub, params: { pos: [-4.6, 1.0, 13.4], look: [-4.9, 1.0, 8.4], lens: 40 } }
+    cast:
+      nub:  { at: [-4.1, 8.0], facing: camera, overrides: { params: { scale: 0.62 } } }
+      duke: { at: [-5.6, 9.6], facing: 20 }
+    actions:
+      - { who: nub, do: look, target: duke, at: 0.1, dur: 0.3 }
+      - { who: duke, do: blink, at: 0.5 }
+  # S33 B33: day forty: Nub jumps clean over the training post.
+  - id: S33
+    from: B33
+    set: meadow
+    light: *day
+    camera: { preset: low-pov, on: nub, params: { pos: [8.6, 1.4, 9], look: [9.4, 4.6, -5], lens: 62 } }
+    cast:
+      nub: { at: [6.0, -2.6], facing: -150, overrides: { params: { scale: 0.75 } } }
+    actions:
+      - { who: nub, do: jump, to: [12.2, -7.6], at: 'L53@jumped-0.1', height: 6.8, air: 0.85 }
+  # S34 B34: day sixty: Nub sneezes a spark; the campfire catches; Tobin cheers.
+  - id: S34
+    from: B34
+    set: meadowKeyFire
+    light: *day
+    camera: { preset: medium, on: nub, params: { pos: [-6.0, 3.8, 18], look: [-9.2, 2.2, 7.6], lens: 46 } }
+    cast:
+      nub:   { at: [-7.2, 7.8], facing: -95, overrides: { params: { scale: 0.85 } } }
+      tobin: { at: [-12.2, 9.6], facing: 70 }
+    actions:
+      - { who: nub, do: startle, at: 'L54@sneezed', amount: 1.3 }
+      - { who: tobin, do: emote, emotion: excitement, at: 'L54@lit+0.2', dur: 1.2 }
+      - { who: tobin, do: decal, name: happy, at: 'L54@lit+0.2' }
+    props:
+      - { kind: campfire, id: fire, at: [-9.5, 7], params: { on: false }, keys: [ { at: 'L54@lit', dur: 0.45, ease: backOut, pose: { on: 1 } } ] }
+      - { kind: glowBurst, id: spark, pos: [-8.6, 1.6, 7.6], params: { r: 0.35, color: '#ffc46a' }, keys: [ { at: 'L54@sneezed', dur: 0.05, pose: { k: 1 } }, { at: 'L54@sneezed+0.1', dur: 0.3, pose: { k: 0 } } ] }
+  # S35a/b B35: months pass: a sunrise over the camp with Nub bigger; then Tobin training beside a bigger Nub.
+  - id: S35a
+    from: B35
+    set: meadowFire
+    light: *gold
+    camera: { preset: wide, on: nub, params: { pos: [6, 5.2, 26], look: [-6, 4.5, 2], lens: 52, push: 0.05 } }
+    cast:
+      nub:   { at: [-5.0, 6.0], facing: 60, overrides: { params: { scale: 1.25, leaves: 2 } } }
+      tobin: { at: [-8.2, 8.6], facing: 60 }
+    actions:
+      - { who: nub, do: wings, flap: 3, at: 0.1, dur: 1.2 }
+      - { who: tobin, do: jump, at: 0.25, height: 1.0, air: 0.4 }
+    post: { grade: sunset }
+  - id: S35b
+    from: 'L55@So'
+    set: meadowFire
+    light: *day
+    camera: { preset: medium, on: tobin, params: { side: 0.35 } }
+    cast:
+      tobin: { at: [-2.0, 4.0], facing: camera, decal: happy }
+      nub:   { at: [1.4, 3.2], facing: camera, overrides: { params: { scale: 1.6, leaves: 3 } } }
+    actions:
+      - { who: tobin, do: jump, at: 0.05, height: 1.4, air: 0.45 }
+      - { who: nub, do: jump, at: 0.12, height: 1.2, air: 0.45 }
+  # S36 B36: close on the sprout, three leaves now (plant 1 again).
+  - id: S36
+    from: B36
+    set: meadowFire
+    light: *day
+    camera: { preset: cu, on: nub, params: { pos: [1.0, 4.2, 6.2], look: [0, 3.6, 0], lens: 38, push: 0.1 } }
+    cast:
+      nub: { at: [0, 0], facing: camera, overrides: { params: { scale: 1.6, leaves: 3 } } }
+    actions:
+      - { who: nub, do: blink, at: 0.9 }
+
+  # ================================================================ THE CHANGE (golden morning)
+  # S37a/b B37: the leaf glows; petals of light fold up around Nub; Tobin steps back.
+  - id: S37a
+    from: B37
+    set: meadowFire
+    light: *gold
+    camera: { preset: cu, on: nub, params: { pos: [0.9, 4.6, 5.0], look: [0, 4.0, 0], lens: 40 } }
+    cast:
+      nub: { at: [0, 0], facing: camera, overrides: { params: { scale: 1.6, leaves: 3 } } }
+    props:
+      - { kind: glowBurst, id: leafglow, pos: [0.15, 4.25, 0.0], params: { r: 0.55, color: '#fff2a8' }, keys: [ { at: 'L57@glowing-0.2', dur: 0.6, pose: { k: 1 } } ] }
+    post: { grade: sunset }
+  - id: S37b
+    from: 'L57@Petals'
+    set: meadowFire
+    light: *gold
+    camera: { preset: wide, on: nub, params: { pos: [3.8, 4.2, 15], look: [-0.6, 3.0, 0], lens: 50 } }
+    cast:
+      nub:   { at: [0, 0], facing: camera, overrides: { params: { scale: 1.6, leaves: 3 } } }
+      tobin: { at: [-4.4, 2.4], facing: 110 }
+    actions:
+      - { who: tobin, do: startle, at: 0.15 }
+      - { who: tobin, do: decal, name: shocked, at: 0.15 }
+      - { who: nub, do: vanish, at: 'L57@cocoon', dur: 0 }
+    props:
+      - { kind: cocoon, id: coc, at: [0, 0], params: { size: 1.6, close: 0, glow: 1 }, keys: [ { at: 0, dur: 1.2, ease: inOut, pose: { close: 1 } } ] }
+    post: { grade: sunset }
+  # S38a/b B38: the cocoon pulses in the near-silence; then it opens: the dragon towers (mark: change).
+  - id: S38a
+    from: B38
+    set: meadowFire
+    light: *gold
+    camera: { preset: wide, on: tobin, params: { pos: [2.6, 3.6, 13], look: [0, 3.2, 0], lens: 48, push: 0.04 } }
+    cast:
+      tobin: { at: [-4.4, 2.4], facing: 110, decal: shocked }
+    props:
+      - { kind: cocoon, id: coc, at: [0, 0], params: { size: 1.6, close: 1, glow: 1 }, keys: [ { at: 0.2, dur: 0.25, pose: { glow: 1.8 } }, { at: 0.45, dur: 0.25, pose: { glow: 1 } } ] }
+    post: { grade: sunset }
+  - id: S38b
+    from: change
+    set: meadowFire
+    light: *gold
+    camera: { preset: low-pov, on: nubbig, params: { pos: [4.0, 0.8, 17], look: [0, 7.4, 0], lens: 64 } }
+    cast:
+      nubbig: { at: [0, 0], facing: camera }
+      tobin:  { at: [-4.8, 4.0], facing: 130, decal: shocked }
+    actions:
+      - { who: nubbig, do: appear, at: 0.02, dur: 0.45 }
+    props:
+      - { kind: cocoon, id: coc, at: [0, 0], params: { size: 4.2, close: 1, glow: 1 }, keys: [ { at: 0, dur: 0.7, ease: out, pose: { open: 1 } } ] }
+      - { kind: glowBurst, id: burst, pos: [0, 6, 0], params: { r: 5, color: '#fff2c0' }, keys: [ { at: 0, dur: 0.05, pose: { k: 1 } }, { at: 0.1, dur: 0.7, pose: { k: 0 } } ] }
+    post: { grade: sunset }
+  # S39a/b B39: close on the same goofy eyes and the one tooth; then the wings spread.
+  - id: S39a
+    from: B39
+    set: meadowFire
+    light: *gold
+    camera: { preset: cu, on: nubbig, params: { pos: [1.4, 10.4, 12.5], look: [0, 10.0, 4.3], lens: 38, push: 0.06 } }
+    cast:
+      nubbig: { at: [0, 0], facing: camera }
+    actions:
+      - { who: nubbig, do: blink, at: 'L59@tooth' }
+    post: { grade: sunset }
+  - id: S39b
+    from: 'L59@But'
+    set: meadowFire
+    light: *gold
+    camera: { preset: wide, on: nubbig, params: { pos: [2.0, 5.5, 30], look: [0, 7.0, 0], lens: 50 } }
+    cast:
+      nubbig: { at: [0, 0], facing: camera }
+      tobin:  { at: [-5.2, 4.4], facing: 140, decal: happy }
+    actions:
+      - { who: nubbig, do: wings, to: 1, at: 'L59@wings-0.15', dur: 0.5 }
+    post: { grade: sunset }
+  # S40a/b B40: Tobin in the saddle; take-off; then flying over the meadow toward the village.
+  - id: S40a
+    from: B40
+    set: meadowFire
+    light: *gold
+    camera: { preset: wide, on: nubbig, params: { pos: [12, 4.4, 24], look: [0, 7.5, 0], lens: 56, keys: [ { at: 'L60@flew', dur: 1.0, look: [0, 15, -8] } ] } }
+    cast:
+      nubbig: { at: [0, 0], facing: -20 }
+      tobin:  { at: [0, 0], facing: -20, decal: happy }
+    actions:
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: nubbig, do: fly, to: [-4, 18, -22], at: 'L60@flew-0.1', dur: 1.4, ease: in, flap: 2.6 }
+    post: { grade: sunset }
+  - id: S40b
+    from: 'L60@Straight'
+    set: sky
+    light: *gold
+    camera: { preset: follow, on: nubbig, params: { offset: [14, 4, 18], aim: [-6, -2, -12], lens: 55 } }
+    cast:
+      nubbig: { at: [20, 0], facing: -150 }
+      tobin:  { at: [20, 0], facing: -150, decal: happy }
+    actions:
+      - { who: nubbig, do: fly, path: [[20, 28, 0], [6, 30, -24], [-10, 31, -48]], at: 0, dur: 1.8, ease: linear, flap: 2.4 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+    post: { grade: sunset }
+
+  # ================================================================ THE RETURN (the square, day)
+  # S41a/b B41: the smith points at the sky; the whole town runs out into the square.
+  - id: S41a
+    from: B41
+    set: square
+    light: *day
+    camera: { preset: mcu, on: smith, params: { side: -0.2, height: -1.6, push: 0.06 } }
+    cast:
+      smith: { at: [8.0, 2.0], facing: 200, decal: shocked }
+    actions:
+      - { who: smith, do: point, target: [2, 40, -30], at: 0.05, dur: 1.4 }
+      - { who: smith, do: look, target: [2, 40, -30], at: 0, dur: 0.2 }
+  - id: S41b
+    from: L62
+    set: square
+    light: *day
+    camera: { preset: wide, on: pip, params: { pos: [0, 9.5, 16], look: [0, 2.6, -6], lens: 58 } }
+    cast:
+      pip:     { at: [-14, 4], facing: 90 }
+      rosa:    { at: [-16, -2], facing: 80 }
+      odo:     { at: [15, 4], facing: -90 }
+      wren:    { at: [16, -3], facing: -80 }
+      baker:   { at: [-12, 10], facing: 120 }
+      elodie:  { at: [12, 10], facing: -120 }
+      fenwick: { at: [0, -14], facing: camera }
+    actions:
+      - { who: pip, do: run, to: [-4.5, -2.5], at: 0, speed: 6 }
+      - { who: rosa, do: run, to: [-6.5, -5.0], at: 0.1, speed: 6 }
+      - { who: odo, do: run, to: [4.5, -2.0], at: 0.05, speed: 6 }
+      - { who: wren, do: run, to: [6.6, -5.0], at: 0.15, speed: 6 }
+      - { who: baker, do: run, to: [-2.6, 1.0], at: 0.1, speed: 5 }
+      - { who: elodie, do: run, to: [2.6, 1.2], at: 0.2, speed: 5 }
+      - { who: fenwick, do: walk, to: [0, -9], at: 0, speed: 2.4 }
+  # S42 B42: the dragon lands in the square in front of them.
+  - id: S42
+    from: B42
+    set: square
+    light: *day
+    camera: { preset: low-pov, on: nubbig, params: { pos: [3.0, 2.0, 12], look: [0, 7.5, -8], lens: 64 } }
+    cast:
+      nubbig: { at: [0, -8], facing: camera }
+      tobin:  { at: [0, -8], facing: camera, decal: happy }
+      pip:    { at: [-3.2, 4.2], facing: 170, decal: shocked }
+      baker:  { at: [3.4, 4.6], facing: 190, decal: shocked }
+    actions:
+      - { who: nubbig, do: fly, path: [[0, 26, -38], [0, 0, -8]], at: 0, dur: 1.1, ease: out, flap: 2.6 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: pip, do: look, target: nubbig, at: 0, dur: 0.3 }
+      - { who: baker, do: look, target: nubbig, at: 0.1, dur: 0.3 }
+  # S43a/b B43: the same crowd in the same spots as the laugh, now cheering; Garrick climbs onto Regal.
+  - id: S43a
+    from: B43
+    set: square
+    light: *day
+    camera: { preset: wide, on: elodie, params: { pos: [-1.0, 5.2, 7.0], look: [0.5, 4.0, -6], lens: 58 } }
+    cast:
+      baker:   { at: [-5.2, -1.4], facing: 160, decal: happy }
+      smith:   { at: [4.6, -1.0], facing: 200, decal: happy }
+      pip:     { at: [-7.6, -5.0], facing: 140, decal: happy }
+      rosa:    { at: [-2.8, -4.4], facing: 170, decal: happy }
+      odo:     { at: [2.2, -4.6], facing: 190, decal: happy }
+      wren:    { at: [7.4, -4.8], facing: 215, decal: happy }
+      elodie:  { at: [4.4, -7.4], facing: 200, decal: happy }
+    actions:
+      - { who: baker, do: emote, emotion: excitement, at: 0, dur: 3 }
+      - { who: smith, do: jump, at: 0.2, height: 1.2, air: 0.4 }
+      - { who: pip, do: emote, emotion: excitement, at: 0.05, dur: 3 }
+      - { who: rosa, do: jump, at: 0.4, height: 1.2, air: 0.4 }
+      - { who: odo, do: emote, emotion: excitement, at: 0.1, dur: 3 }
+      - { who: wren, do: emote, emotion: excitement, at: 0.2, dur: 3 }
+      - { who: elodie, do: emote, emotion: excitement, at: 0.3, dur: 3 }
+  - id: S43b
+    from: L66
+    set: square
+    light: *day
+    camera: { preset: medium, on: regal, params: { pos: [10, 7.5, 6], look: [5.5, 7.4, -9], lens: 50 } }
+    cast:
+      regal:   { at: [6.0, -10.0], facing: -40 }
+      garrick: { at: [6.0, -10.0], facing: -40 }
+    actions:
+      - { who: garrick, do: ride, on: regal, at: 0, rise: 0.01 }
+      - { who: garrick, do: look, target: camera, at: 0.3, dur: 0.3 }
+      - { who: regal, do: wings, to: 0.6, at: 0.2, dur: 0.5 }
+
+  # ================================================================ THE RACE
+  # S44a/b/c B44: the challenge; the tower and its bell far off; "Riders ready... go!" and both take off.
+  - id: S44a
+    from: B44
+    set: square
+    light: *day
+    camera: { preset: wide, on: nubbig, params: { pos: [0, 6.0, 16], look: [0, 7.0, -8], lens: 60 } }
+    cast:
+      nubbig:  { at: [-6.5, -8], facing: 70 }
+      tobin:   { at: [-6.5, -8], facing: 70, decal: angry }
+      regal:   { at: [6.5, -8.5], facing: -70 }
+      garrick: { at: [6.5, -8.5], facing: -70 }
+    actions:
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: garrick, do: ride, on: regal, at: 0 }
+      - { who: tobin, do: point, target: garrick, at: 0.2, dur: 0.9 }
+  - id: S44b
+    from: 'L67@First'
+    set: square
+    light: *day
+    camera: { preset: wide, on: nubbig, params: { pos: [-4, 9, 4], look: [-75, 40, -170], lens: 13, push: 0.05 } }
+    cast:
+      nubbig: { at: [40, 40], facing: 0 }
+  - id: S44c
+    from: L68
+    set: square
+    light: *day
+    camera: { preset: wide, on: fenwick, params: { pos: [0, 5.6, 14], look: [0, 7.6, -10], lens: 64 } }
+    cast:
+      fenwick: { at: [0.4, 3.6], facing: camera }
+      nubbig:  { at: [-6.5, -9], facing: 200 }
+      tobin:   { at: [-6.5, -9], facing: 200 }
+      regal:   { at: [6.5, -9.5], facing: 160 }
+      garrick: { at: [6.5, -9.5], facing: 160 }
+    actions:
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: garrick, do: ride, on: regal, at: 0 }
+      - { who: fenwick, do: pose, armR: [-175, 0, -10], at: 0, rise: 0.2 }
+      - { who: fenwick, do: pose, armR: [-60, 0, -10], at: 'L68@go', rise: 0.12 }
+      - { who: nubbig, do: fly, to: [-9, 22, -40], at: 'L68@go+0.05', dur: 1.2, ease: in, flap: 2.8 }
+      - { who: regal, do: fly, to: [9, 22, -40], at: 'L68@go-0.05', dur: 1.1, ease: in, flap: 2.8 }
+  # S45 B45: the chase: Regal shoots ahead; Garrick looks back and laughs.
+  - id: S45
+    from: B45
+    set: sky
+    light: *day
+    camera: { preset: follow, on: nubbig, params: { offset: [-7, 5, 16], aim: [3, -1, -10], lens: 52 } }
+    cast:
+      nubbig:  { at: [-3, 10], facing: 180 }
+      tobin:   { at: [-3, 10], facing: 180, decal: angry }
+      regal:   { at: [3, 4], facing: 180 }
+      garrick: { at: [3, 4], facing: 180 }
+    actions:
+      - { who: nubbig, do: fly, path: [[-3, 30, 10], [-3, 30.5, -14]], at: 0, dur: 2.4, ease: linear, flap: 2.6 }
+      - { who: regal, do: fly, path: [[3, 31, 2], [3, 31.5, -30]], at: 0, dur: 2.4, ease: linear, flap: 2.8 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: garrick, do: ride, on: regal, at: 0 }
+      - { who: garrick, do: look, target: tobin, at: 'L69@looked', dur: 0.3 }
+  # S46a/b B46: Nub tucks his wings and barrel-rolls (the hill, paid off); then he passes Regal.
+  - id: S46a
+    from: B46
+    set: sky
+    light: *day
+    camera: { preset: follow, on: nubbig, params: { offset: [-9, 3, 12], aim: [0, 0, 0], lens: 50 } }
+    cast:
+      nubbig:  { at: [-3, 0], facing: 180 }
+      tobin:   { at: [-3, 0], facing: 180, decal: angry }
+    actions:
+      - { who: nubbig, do: fly, path: [[-3, 30, 0], [-3, 29, -40]], at: 0, dur: 2.3, ease: linear, flap: 2.6 }
+      - { who: nubbig, do: wings, to: 0.05, flap: 0, at: 'L70@tucked', dur: 0.25, hold: 3 }
+      - { who: nubbig, do: roll, at: 'L70@rolled', dur: 0.9, turns: 1 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+  - id: S46b
+    from: 'L70@We'
+    set: sky
+    light: *day
+    camera: { preset: follow, on: nubbig, params: { offset: [11, 1, 0], aim: [0, 0, 0], lens: 50 } }
+    cast:
+      nubbig:  { at: [-3, 0], facing: 180 }
+      tobin:   { at: [-3, 0], facing: 180, decal: happy }
+      regal:   { at: [-1, -2], facing: 180 }
+      garrick: { at: [-1, -2], facing: 180, decal: shocked }
+    actions:
+      - { who: nubbig, do: fly, path: [[-1.5, 30, 4], [-1.5, 30, -24]], at: 0, dur: 1.4, ease: linear, flap: 3 }
+      - { who: regal, do: fly, path: [[1.5, 30.5, -3], [1.5, 30.5, -14]], at: 0, dur: 1.4, ease: linear, flap: 2.6 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: garrick, do: ride, on: regal, at: 0 }
+      - { who: garrick, do: look, target: tobin, at: 0.2, dur: 0.3 }
+  # S47 B47: near-silence; the bell (mark: peak): Nub sweeps past the tower top and the bell swings. WINNER.
+  - id: S47
+    from: B47
+    set: sky
+    light: *day
+    camera: { preset: wide, on: nubbig, params: { pos: [53, 45.5, -62], look: [40, 44, -80], lens: 46 } }
+    cast:
+      nubbig: { at: [20, -60], facing: 90 }
+      tobin:  { at: [20, -60], facing: 90, decal: happy }
+    actions:
+      - { who: nubbig, do: fly, path: [[22, 44, -70], [36.5, 45, -77], [56, 47, -86]], at: 0, dur: 1.4, ease: linear, flap: 2.4 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+    props:
+      - { kind: hill, at: [40, -80], y: -0.5, params: { r: 36, h: 14, color: '#8ccc66' } }
+      - kind: watchtower
+        id: tower
+        at: [40, -80]
+        y: 13.2
+        facing: -20
+        keys:
+          - { at: peak, dur: 0.18, ease: out, pose: { swing: 0.55 } }
+          - { at: 'peak+0.18', dur: 0.35, pose: { swing: -0.4 } }
+          - { at: 'peak+0.53', dur: 0.4, pose: { swing: 0.25 } }
+          - { at: 'peak+0.93', dur: 0.5, pose: { swing: -0.1 } }
+    fx:
+      - { do: shake, at: peak, size: big }
+      - { do: punch, at: peak, scale: 1.1, frames: 5 }
+  # S48a/b B48: back in the square: Garrick, landed: "That was fair"; Regal bows to Nub (the bow, paid off).
+  - id: S48a
+    from: B48
+    set: square
+    light: *day
+    camera: { preset: medium, on: regal, params: { pos: [8.4, 8.0, 7.5], look: [5.6, 7.2, -8.4], lens: 46 } }
+    cast:
+      regal:   { at: [5.6, -8.4], facing: -60 }
+      garrick: { at: [5.6, -8.4], facing: -60 }
+    actions:
+      - { who: garrick, do: ride, on: regal, at: 0 }
+      - { who: garrick, do: shrug, at: 'L73@shrugged' }
+  - id: S48b
+    from: 'L73@And'
+    set: square
+    light: *day
+    camera: { preset: wide, on: regal, params: { pos: [1.0, 6.0, 20], look: [0, 6.0, -8], lens: 54 } }
+    cast:
+      nubbig:  { at: [-6.5, -8], facing: 80 }
+      tobin:   { at: [-6.5, -8], facing: 80, decal: happy }
+      regal:   { at: [6.5, -8.5], facing: -80 }
+      garrick: { at: [7.6, -5.4], facing: -100 }
+    actions:
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: regal, do: pose, lean: 24, head: [30, 0, 0], at: 0.1, rise: 0.5 }
+
+  # ================================================================ THE PAYOFF (the square, golden afternoon)
+  # S49 B49: the elder bows his head to Tobin; the crowd behind him cheers.
+  - id: S49
+    from: B49
+    set: square
+    light: *gold
+    camera: { preset: ots, on: fenwick, over: tobin, params: { side: 0.1 } }
+    cast:
+      tobin:   { at: [0, 0.5], facing: 180 }
+      fenwick: { at: [0, -3.6], facing: camera }
+      pip:     { at: [-4.4, -8.0], facing: 20, decal: happy }
+      rosa:    { at: [-1.8, -9.0], facing: 5, decal: happy }
+      odo:     { at: [3.6, -8.4], facing: -20, decal: happy }
+      baker:   { at: [5.6, -6.4], facing: -40, decal: happy }
+    actions:
+      - { who: fenwick, do: pose, head: [28, 0, 0], lean: 10, at: 'L74@wrong', rise: 0.4, dur: 0.6 }
+      - { who: pip, do: emote, emotion: excitement, at: 'L74@home', dur: 2 }
+      - { who: rosa, do: emote, emotion: excitement, at: 'L74@home+0.1', dur: 2 }
+      - { who: odo, do: emote, emotion: excitement, at: 'L74@home', dur: 2 }
+      - { who: baker, do: emote, emotion: excitement, at: 'L74@home+0.05', dur: 2 }
+    post: { grade: sunset }
+  # S50 B50: the feast: a long table; Nub eats the end of it.
+  - id: S50
+    from: B50
+    set: square
+    light: *gold
+    camera: { preset: wide, on: nubbig, params: { pos: [-6, 7.5, 22], look: [3, 4.0, 0], lens: 52 } }
+    cast:
+      nubbig: { at: [13.5, 1.0], facing: -90 }
+      pip:    { at: [-5.0, -1.6], facing: 0, decal: happy }
+      wren:   { at: [-1.0, -1.6], facing: 0, decal: happy }
+      baker:  { at: [3.0, -1.6], facing: 0, decal: happy }
+      tobin:  { at: [-8.2, 2.8], facing: 90, decal: happy }
+    actions:
+      - { who: nubbig, do: pose, lean: 26, head: [24, 0, 0], at: 'L75@ate-0.35', rise: 0.3, dur: 0.4 }
+      - { who: pip, do: startle, at: 'L75@ate+0.1' }
+      - { who: baker, do: startle, at: 'L75@ate+0.15' }
+    props:
+      - { kind: feastTable, id: table, at: [0, 1.0], params: { len: 18 }, keys: [ { at: 'L75@ate', dur: 0.06, pose: { eaten: 0.25 } } ] }
+    post: { grade: sunset }
+  # S51a/b B51: Elodie runs up to Tobin; Tobin, deadpan.
+  - id: S51a
+    from: B51
+    set: square
+    light: *gold
+    camera: { preset: two-shot, on: elodie, with: tobin, params: { side: 0.2 } }
+    cast:
+      tobin:  { at: [-1.6, 0.0], facing: 80 }
+      elodie: { at: [4.2, -1.2], facing: -100, decal: happy }
+      snow:   { at: [4.2, -1.2], facing: -100 }
+    actions:
+      - { who: elodie, do: run, to: [0.8, -0.4], at: 0, speed: 5, face: tobin }
+      - { who: snow, do: ride, on: elodie, offset: [0, 2.3, 0.75], pose: false, at: 0 }
+      - { who: elodie, do: pose, armR: [-55, 0, 25], armL: [-50, 0, -20], at: 0, rise: 0 }
+    post: { grade: sunset }
+  - id: S51b
+    from: L77
+    set: square
+    light: *gold
+    camera: { preset: mcu, on: tobin, params: { side: -0.2 } }
+    cast:
+      tobin: { at: [-1.6, 0.0], facing: 80, decal: deadpan }
+    post: { grade: sunset }
+  # S52a/b B52: Moss at the back of the crowd, holding Duke, same as always; then her line.
+  - id: S52a
+    from: B52
+    set: square
+    light: *gold
+    camera: { preset: wide, on: moss, params: { pos: [2.0, 5.0, 12], look: [-2.0, 3.6, -8], lens: 50, push: 0.08 } }
+    cast:
+      pip:   { at: [-0.6, 1.8], facing: 180, decal: happy }
+      rosa:  { at: [2.4, 2.4], facing: 190, decal: happy }
+      odo:   { at: [-3.6, 2.6], facing: 170, decal: happy }
+      wren:  { at: [4.8, 1.2], facing: 200, decal: happy }
+      moss:  { at: [-2.2, -7.5], facing: camera, decal: happy }
+      duke:  { at: [-2.2, -7.5], facing: camera }
+    actions:
+      - { who: duke, do: ride, on: moss, offset: [0, 2.5, 0.85], pose: false, at: 0 }
+      - { who: moss, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+      - { who: pip, do: emote, emotion: excitement, at: 0, dur: 3 }
+      - { who: rosa, do: emote, emotion: excitement, at: 0.1, dur: 3 }
+      - { who: odo, do: emote, emotion: excitement, at: 0.15, dur: 3 }
+      - { who: wren, do: emote, emotion: excitement, at: 0.05, dur: 3 }
+    post: { grade: sunset }
+  - id: S52b
+    from: L79
+    set: square
+    light: *gold
+    camera: { preset: mcu, on: moss, params: { side: 0.2 } }
+    cast:
+      moss: { at: [-2.2, -7.5], facing: camera, decal: happy }
+      duke: { at: [-2.2, -7.5], facing: camera }
+    actions:
+      - { who: duke, do: ride, on: moss, offset: [0, 2.5, 0.85], pose: false, at: 0 }
+      - { who: moss, do: pose, armR: *hug_r, armL: *hug_l, at: 0, rise: 0 }
+    post: { grade: sunset }
+  # S53a/b B53: Tobin walks past Elodie to Moss.
+  - id: S53a
+    from: B53
+    set: square
+    light: *gold
+    camera: { preset: medium, on: tobin, params: { pos: [3.0, 4.2, 8], look: [-0.2, 3.4, -3], lens: 52 } }
+    cast:
+      tobin:  { at: [3.2, -1.0], facing: -120, decal: happy }
+      elodie: { at: [1.8, 0.6], facing: -150, decal: happy }
+    actions:
+      - { who: tobin, do: walk, to: [-3.6, -4.6], at: 0, speed: 2.8 }
+      - { who: elodie, do: reach, target: tobin, hand: R, at: 0.2, rise: 0.5, short: 0.8 }
+      - { who: elodie, do: decal, name: shocked, at: 'L80@winner' }
+      - { who: elodie, do: look, target: tobin, at: 0.3, dur: 0.4 }
+    post: { grade: sunset }
+  - id: S53b
+    from: 'L80@picked-0.1'
+    set: square
+    light: *gold
+    camera: { preset: two-shot, on: tobin, with: moss, params: { side: 0.1, push: 0.05 } }
+    cast:
+      tobin: { at: [-0.8, -5.6], facing: -70, decal: happy }
+      moss:  { at: [-3.4, -6.4], facing: 70, decal: happy }
+      duke:  { at: [-3.4, -6.4], facing: 70 }
+    actions:
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+    post: { grade: sunset }
+  # S54 B54: "Want a ride?" Moss climbs up behind Tobin, Duke on her hat.
+  - id: S54
+    from: B54
+    set: square
+    light: *gold
+    camera: { preset: medium, on: nubbig, params: { pos: [11, 7.4, 13], look: [0, 7.2, -6], lens: 48 } }
+    cast:
+      nubbig: { at: [0, -6], facing: 70 }
+      tobin:  { at: [0, -6], facing: 70, decal: happy }
+      moss:   { at: [2.6, -3.6], facing: -30, decal: happy }
+      duke:   { at: [2.6, -3.6], facing: -30 }
+    actions:
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: tobin, do: look, target: moss, at: 0, dur: 0.3 }
+      - { who: moss, do: ride, on: nubbig, offset: [0, 0.15, -1.4], at: 'L82@come', rise: 0.5 }
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+    post: { grade: sunset }
+  # S55 B55: they fly off over the village (the callback line).
+  - id: S55
+    from: B55
+    set: square
+    light: *gold
+    camera: { preset: wide, on: nubbig, params: { pos: [6, 3.0, 22], look: [0, 10, -6], lens: 62, keys: [ { at: 0.3, dur: 2.4, look: [-8, 22, -30] } ] } }
+    cast:
+      nubbig: { at: [0, -6], facing: 180 }
+      tobin:  { at: [0, -6], facing: 180, decal: happy }
+      moss:   { at: [0, -6], facing: 180, decal: happy }
+      duke:   { at: [0, -6], facing: 180 }
+      pip:    { at: [-3.4, 8.4], facing: 190, decal: happy }
+      rosa:   { at: [3.0, 9.2], facing: 170, decal: happy }
+    actions:
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: moss, do: ride, on: nubbig, offset: [0, 0.15, -1.4], at: 0 }
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+      - { who: nubbig, do: fly, path: [[0, 12, -18], [-10, 26, -40]], at: 0.15, dur: 2.6, ease: in, flap: 2.6 }
+      - { who: pip, do: wave, at: 0.2, dur: 2.0 }
+      - { who: rosa, do: wave, at: 0.3, dur: 2.0 }
+    post: { grade: sunset }
+  # S56 B56: the happy frame (Tobin, Moss and Duke on Nub over the village) freezes under the end card.
+  - id: S56
+    from: B56
+    set: sky
+    light: *gold
+    camera: { preset: follow, on: nubbig, params: { offset: [9, 2.5, 10], aim: [0, 0.5, 0], lens: 44 } }
+    cast:
+      nubbig: { at: [0, 0], facing: 160 }
+      tobin:  { at: [0, 0], facing: 160, decal: happy }
+      moss:   { at: [0, 0], facing: 160, decal: happy }
+      duke:   { at: [0, 0], facing: 160 }
+    actions:
+      - { who: nubbig, do: fly, path: [[0, 34, 0], [-2, 34.5, -8]], at: 0, dur: 4, ease: linear, flap: 2.2 }
+      - { who: tobin, do: ride, on: nubbig, at: 0 }
+      - { who: moss, do: ride, on: nubbig, offset: [0, 0.15, -1.4], at: 0 }
+      - { who: duke, do: ride, on: moss.head, offset: [0, 1.5, 0], pose: false, at: 0 }
+    fx:
+      - { do: freeze, at: B56, flash: white }
+    post: { grade: sunset }
+
+sfx:
+  - { id: egg.crack, at: 'L05@puppy-0.22', gain: -6 }
+  - { id: egg.hatch, at: 'L05@puppy', gain: -6 }
+  - { id: egg.hatch, at: 'L05@bunny', gain: -6, seed: 1 }
+  - { id: egg.hatch, at: 'L07@owl', gain: -7, seed: 2 }
+  - { id: egg.hatch, at: 'L09@duckling', gain: -7, seed: 3 }
+  - { id: squeak, at: 'L10-0.05', gain: -8 }
+  - { id: sparkle, at: 'L13@glowed', gain: -10 }
+  - { id: egg.hatch, at: 'L15@hatched+0.1', gain: -7, seed: 4 }
+  - { id: egg.crack, at: 'L23@crack', gain: -6, params: { size: 1.3 } }
+  - { id: egg.hatch, at: 'L23@exploded', gain: -2, params: { gold: true } }
+  - { id: crowd.gasp, at: 'L23@exploded+0.15', gain: -8 }
+  - { id: wing.flap, at: 'B16+0.15', gain: -6, params: { size: 1.4 } }
+  - { id: crowd.cheer, at: 'L25.end', gain: -10 }
+  - { id: egg.crack, at: 'L31@cracked', gain: -4, params: { count: 3 } }
+  - { id: pop, at: 'L31@this-0.05', gain: -6 }
+  - { id: sneeze, at: 'L33@sneezed', gain: -6 }
+  - { id: bwomp, at: 'L33@fell+0.3', gain: -10 }
+  - { id: chomp, at: 'L33@eat', gain: -8 }
+  - { id: crowd.laugh, at: L35, gain: -6 }
+  - { id: sting.sad, at: 'L38.end', gain: -12 }
+  - { id: step.grass, at: 'B29+0.1', gain: -24 }
+  - { id: whoosh.short, at: 'L47@fetch+0.05', gain: -14 }
+  - { id: slide.whistle, at: 'L48@rolled', gain: -10 }
+  - { id: chomp, at: 'L49@ate', gain: -8, params: { count: 2 } }
+  - { id: jump, at: 'L53@jumped-0.1', gain: -10 }
+  - { id: sneeze, at: 'L54@sneezed', gain: -8, seed: 1 }
+  - { id: fire.catch, at: 'L54@lit', gain: -8 }
+  - { id: sparkle, at: 'L57@glowing-0.2', gain: -8 }
+  - { id: whoosh.long, at: 'L57@Petals', gain: -14 }
+  - { id: sparkle, at: 'change', gain: -4, seed: 2 }
+  - { id: wing.flap, at: 'L59@wings-0.15', gain: -4, params: { size: 1.8 } }
+  - { id: wing.flap, at: 'L60@flew-0.1', gain: -6, params: { count: 3, size: 1.8 } }
+  - { id: crowd.gasp, at: 'L61.end', gain: -10 }
+  - { id: wing.flap, at: 'B42', gain: -6, params: { count: 2, size: 1.8 } }
+  - { id: crowd.cheer, at: 'B43', gain: -6 }
+  - { id: wing.flap, at: 'L68@go', gain: -6, params: { count: 3, size: 1.8 } }
+  - { id: whoosh.long, at: 'B45', gain: -14 }
+  - { id: whoosh.long, at: 'L70@rolled', gain: -8 }
+  - { id: bell.big, at: peak, gain: 0 }
+  - { id: crowd.cheer, at: 'L74@home', gain: -8 }
+  - { id: chomp, at: 'L75@ate', gain: -6, seed: 2 }
+  - { id: wing.flap, at: 'B55+0.15', gain: -8, params: { count: 3, size: 1.8 } }
+
+music:
+  - { mood: story, from: start, to: end }
+
+silence:
+  - { from: 'change-0.8', to: change }
+  - { from: 'peak-0.6', to: peak }
+
+ambience:
+  - { id: crowd.murmur, from: start, to: B26, level: -44 }
+  - { id: birds, from: B26, to: B41, level: -44 }
+  - { id: crowd.murmur, from: B41, to: B45, level: -44 }
+  - { id: wind.ash, from: B45, to: B48, level: -46 }
+  - { id: crowd.murmur, from: B48, to: B56, level: -44 }
+
+overlays:
+  - { type: label, text: "IN THIS TOWN...", from: S02, to: B56 }
+  - { type: name_tag, who: garrick, text: "GARRICK – POLISHES HIS EGG", from: L11, to: B09.end }
+  - { type: name_tag, who: elodie, text: "ELODIE – MY CRUSH", from: L14, to: 'L14.end+0.3' }
+  - { type: name_tag, who: moss, text: "MOSS – TALKS TO TOADS", from: L18, to: B13.end }
+  - { type: name_tag, who: nub, text: "NUB – NOT AN ANIMAL", from: 'L37@Nub', to: B24.end }
+  - { type: corner_pop, text: "WHAT.", at: 'L31@this+0.2' }
+  - { type: sfx_caption, text: "CRACK.", at: 'L31@cracked' }
+  - { type: stamp, text: "BANISHED.", at: 'L38.end' }
+  - { type: stamp, text: "WINNER.", at: peak }
+  - { type: sfx_caption, text: "BONG.", at: peak, size: big }
+  - { type: end_card, goal: '10K', part: '2', from: B56, to: end }
+
+cta: { line: L84, card: { goal: '10K', text: 'LIKES = PART 2' } }
+thumb: { shot: S20b, at: 0.8, hook: ['UGLIEST EGG', 'IN TOWN'] }

@@ -83,6 +83,15 @@ function finish(o, t, C, P, extra = {}) {
   }
   if (P.pos) o.pos = V(...P.pos);
   if (P.look) o.look = V(...P.look);
+  if (P.keys?.length) { // camera keys: [{ at, dur, ease, pos, look, lens }] ease from the framing before each key to its values
+    let pos = o.pos.clone(), look = o.look.clone(), fov = o.fov;
+    for (const k of [...P.keys].sort((a, b) => (a.at ?? 0) - (b.at ?? 0))) {
+      const at = k.at ?? 0; if (t < at) break;
+      const u = k.dur ? Math.min(1, (t - at) / k.dur) : 1, w = (EASE[k.ease ?? 'inOut'] ?? EASE.inOut)(u);
+      if (k.pos) pos.lerp(V(...k.pos), w); if (k.look) look.lerp(V(...k.look), w); if (k.lens) fov += (k.lens - fov) * w;
+    }
+    o.pos = pos; o.look = look; o.fov = fov;
+  }
   o.roll = (P.dutch ?? 0) * D2R;
   o.up = o.up ?? V(0, 1, 0);
   return Object.assign(o, extra);
@@ -209,12 +218,16 @@ export const REGISTRY = {
       return finish({ pos: V(g.x, g.y + h + (P.height ?? 0), g.z + 0.001), look: g.clone(), fov, focus: s.head.clone(), up: up.clone() }, t, C, P);
     };
   },
-  follow(spec, C) { // behind the subject, travelling with it
+  follow(spec, C) { // behind the subject, travelling with it; params.offset [x, y, z] (world) rides alongside instead
     const b = base(spec, C, 'follow'), P = b.P;
     const s0 = subj(C, b.on, 0);
     const H = b.F.H * s0.scale * b.scaleD, d = dist(H, b.fov);
     return (t) => {
       const s = subj(C, b.on, t);
+      if (P.offset) { // a chase camera locked at a fixed world offset from the subject (flying, racing); aim at its head
+        const look = V(s.head.x, s.head.y - b.F.k * H, s.head.z).add(V(...(P.aim ?? [0, 0, 0])));
+        return finish({ pos: s.ground.clone().add(V(...P.offset)), look, fov: b.fov, focus: s.head.clone() }, t, C, { ...P, push: 0 });
+      }
       const yaw = smoothYaw(C, b.on, t) + Math.PI + (P.side ?? 0) * 60 * D2R;
       const dir = yawVec(yaw);
       const look = V(s.head.x, s.head.y - b.F.k * H, s.head.z);

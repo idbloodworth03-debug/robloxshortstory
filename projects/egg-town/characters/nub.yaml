@@ -7,6 +7,6 @@ lock: >-
   and the right one small, looking slightly cross-eyed. One white tooth sticking up from a wide mouth, pink blush,
   freckles, two nub arms, two stubby feet, and a single bright green leaf sprout on top.
 special: blob
-params: { color: '#78d6c6', belly: '#f4ecd6', sprout: '#5fb04a', cheek: '#f5a0a8' }
+params: { color: '#78d6c6', belly: '#f4ecd6', sprout: '#5fb04a', cheek: '#f5a0a8', leaves: 1 }   # one leaf at the hatch (bible 8); three by B36 (shot override)
 decals: []
 voice: null

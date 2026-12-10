@@ -32,6 +32,43 @@ function mergeSpec(a, b) {
 // props: [{ attach: '<cast>.handR|handL|head|body' }] rides that part without posing the arm (hold: raises it)
 const ATTACH = /^([\w-]+)\.(handR|handL|hand|head|body)$/;
 
+/**
+ * A prop that changes over the shot: `from` / `until` (seconds) show it only in that span; `keys` move it and re-pose it:
+ *   keys: [{ at, dur (0 = a cut), ease, pos: [x, y, z], y, rot: [deg x, y, z], facing, scale, show: true|false, arc: h,
+ *            spin: [deg x, y, z per second], pose: { crack, open, tip, ... } }]   (pose keys go to the prop's own pose())
+ * Each key eases from the values before it to its own over [at, at + dur]; `arc` lifts it on a parabola on the way
+ * (a throw), `spin` turns it while that key runs. Held / attached props take keys relative to their hand or part.
+ */
+function propAnimator(g, p) {
+  const keys = (p.keys ?? []).map((k) => ({ ...k, at: k.at ?? 0 })).sort((a, b) => a.at - b.at);
+  if (!keys.length && p.from === undefined && p.until === undefined) return null;
+  const E = { linear: (k) => k, smooth: (k) => k * k * (3 - 2 * k), inOut: (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
+    out: (k) => 1 - Math.pow(1 - k, 3), in: (k) => k * k * k, snap: (k) => 1 - Math.pow(1 - k, 6),
+    backOut: (k) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); } };
+  const base = { pos: g.position.toArray(), rot: [g.rotation.x, g.rotation.y, g.rotation.z], scale: g.scale.x, pose: { ...(p.params ?? {}) } };
+  const L = (a, b, k) => a + (b - a) * k;
+  return (t) => {
+    const pos = [...base.pos], rot = [...base.rot], pose = { ...base.pose }; let scale = base.scale, show = true;
+    for (const k of keys) {
+      if (t < k.at) break;
+      const u = k.dur ? Math.min(1, (t - k.at) / k.dur) : 1, w = (E[k.ease ?? 'smooth'] ?? E.smooth)(u);
+      const tgt = k.pos ?? (k.y !== undefined ? [pos[0], k.y, pos[2]] : null);
+      if (tgt) for (let i = 0; i < 3; i++) pos[i] = L(pos[i], tgt[i] ?? pos[i], w);
+      if (k.arc) pos[1] += k.arc * 4 * u * (1 - u);
+      if (k.rot) for (let i = 0; i < 3; i++) rot[i] = L(rot[i], (k.rot[i] ?? 0) * D2R, w);
+      if (k.facing !== undefined) rot[1] = L(rot[1], k.facing * D2R, w);
+      if (k.spin) { const d = Math.min(t - k.at, k.dur ?? Infinity); for (let i = 0; i < 3; i++) rot[i] += (k.spin[i] ?? 0) * D2R * d; }
+      if (k.scale !== undefined) scale = L(scale, k.scale, w);
+      if (k.pose) for (const [n, v] of Object.entries(k.pose)) pose[n] = typeof v === 'number' && typeof pose[n] === 'number' ? L(pose[n], v, w) : u >= 1 ? v : pose[n] ?? v;
+      if (k.show !== undefined) show = k.show;
+    }
+    if (p.from !== undefined && t < p.from) show = false;
+    if (p.until !== undefined && t >= p.until) show = false;
+    g.position.set(...pos); g.rotation.set(...rot); g.scale.setScalar(Math.max(1e-4, scale)); g.visible = show && scale > 1e-3;
+    if (g.userData.pose) g.userData.pose(pose);
+  };
+}
+
 let S = null; // the built shot
 
 function build(job) {
@@ -100,6 +137,14 @@ function build(job) {
     if (typeof spec === 'object') return { x: spec.x ?? 0, y: spec.y ?? 0, z: spec.z ?? 0 };
     const str = String(spec);
     if (str === 'camera') return camPos0 ? { x: camPos0.x, y: camPos0.y, z: camPos0.z } : { x: 0, y: 5, z: 20 };
+    const sm = /^([\w-]+)\.saddle$/.exec(str);
+    if (sm && actors[sm[1]]) { // a mount's saddle from its pure state (yaw only; the rider's apply then matches it exactly)
+      const r = actors[sm[1]].rig, s = stateOf(sm[1], t);
+      if (!s) return baseXZ(sm[1]);
+      const sc = (r.dims.scale?.[1] ?? 1) * (s.size ?? 1), seat = r.saddle?.position ?? V(0, 2.05, -0.3);
+      const ly = ((r.restPos?.bodyY ?? 0) + s.bob + seat.y) * sc, lz = seat.z * sc;
+      return { x: s.x + Math.sin(s.yaw) * lz, y: s.y + ly, z: s.z + Math.cos(s.yaw) * lz, yaw: s.yaw };
+    }
     if (actors[str]) {
       const s = stateOf(str, t);
       if (!s) return baseXZ(str);
@@ -124,7 +169,17 @@ function build(job) {
     if (!p) return undefined;
     return Math.atan2(p.x - s.x, p.z - s.z);
   }
-  const env = { cfg, fps: job.fps, point, facing };
+  const _mq = new THREE.Quaternion(), _ms = new THREE.Vector3();
+  function mountFrame(on, t) { // where a rider's hips go: the mount's saddle (or root, or '<key>.head') at t, scale dropped
+    const [k, part] = String(on).split('.');
+    if (!actors[k]) return null;
+    actors[k].apply(t);
+    const node = part === 'head' ? actors[k].rig.head : actors[k].rig.saddle ?? figs[k];
+    node.updateWorldMatrix(true, false);
+    const pos = V(); node.matrixWorld.decompose(pos, _mq, _ms);
+    return { pos, quat: _mq.clone() };
+  }
+  const env = { cfg, fps: job.fps, point, facing, mountFrame };
   for (const k of castKeys) {
     const entry = { ...(job.cast[k].entry ?? {}) };
     if (typeof entry.spot === 'string' && set.anchors[entry.spot]) {
@@ -171,7 +226,7 @@ function build(job) {
       scene.add(g);
     }
     g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    props[id] = { g, spec: p, kind: p.kind, who };
+    props[id] = { g, spec: p, kind: p.kind, who, animate: propAnimator(g, p) };
   }
 
   // ---- camera
@@ -284,15 +339,19 @@ function build(job) {
     const fov = Math.min(cfg.camera?.clampMaxFov ?? 70, (2 * Math.atan(Math.tan((o.fov * Math.PI) / 360) / s) * 180) / Math.PI);
     return { ...o, pos: L.clone().lerp(P, s), fov };
   }
+  const riders = new Set(actions.filter((a) => a.do === 'ride' && a.on).map((a) => a.who));
+  const applyOrder = [...castKeys.filter((k) => !riders.has(k)), ...castKeys.filter((k) => riders.has(k))];
   function setTime(t) {
     const o = keepInside(cam(t));
     const te = o.freezeAt ?? t;
-    for (const k of castKeys) actors[k].apply(te);
+    for (const k of applyOrder) actors[k].apply(te);
+    for (const pr of Object.values(props)) if (pr.animate) pr.animate(te);
     camera.position.copy(o.pos); camera.up.copy(o.up ?? V(0, 1, 0)); camera.fov = o.fov; camera.aspect = aspect;
     camera.lookAt(o.look); if (o.roll) camera.rotateZ(o.roll);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
     const fwd = V(); camera.getWorldDirection(fwd);
     focusDist = Math.max(0.2, V().subVectors(o.focus ?? o.look, camera.position).dot(fwd));
+    for (const pr of Object.values(props)) if (pr.g.userData.billboard && pr.g.visible) pr.g.quaternion.copy(camera.quaternion); // flares face the lens
     set.update(te, camera);
     rig.update(te);
     curT = t;
@@ -331,10 +390,11 @@ function build(job) {
     const out = {};
     for (const k of castKeys) {
       const p = actors[k].rig.parts ?? {};
+      if (!figs[k].visible) { for (const n of ['head', 'face', 'features', 'body', 'hands']) out[`${k}.${n}`] = null; continue; }
       out[`${k}.head`] = boxOf([p.head]); out[`${k}.face`] = boxOf([p.face]); out[`${k}.features`] = boxOf([p.features ?? p.face]); out[`${k}.body`] = boxOf([figs[k]]);
       out[`${k}.hands`] = boxOf(p.hands ?? []);
     }
-    for (const [id, pr] of Object.entries(props)) out[`prop:${id}`] = boxOf([pr.g]);
+    for (const [id, pr] of Object.entries(props)) out[`prop:${id}`] = pr.g.visible ? boxOf([pr.g]) : null;
     for (const [n, xyz] of Object.entries(set.anchors)) out[`anchor:${n}`] = pointOf(xyz);
     return out;
   }

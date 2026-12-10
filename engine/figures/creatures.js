@@ -5,7 +5,7 @@
 // decal); rig.blink(k) closes the bead eyes. Glossy toy plastic, rounded shapes, bead eyes; never a real species'
 // branded design, never a catalog creature.
 //   critter: { kind: puppy|kitten|bunny|fox|owl|duckling|piglet|toad|lamb, color, color2, color3, scale }
-//   blob:    { color, belly, sprout, cheek, scale }    a knee-high lumpy blob: mismatched googly eyes, one tooth, a sprout
+//   blob:    { color, belly, sprout, cheek, scale, leaves (2|3) }    a knee-high lumpy blob: mismatched googly eyes, one tooth, a sprout
 //   beast:   { kind: dragon|griffin, color, color2, accent, wing, scale, wings (0 folded .. 1 open), saddle, blanket,
 //              eyes: 'googly'|'bead', tooth, crest }   about twice a figure's height; rig.saddle is the seat for a rider
 import * as THREE from 'three';
@@ -138,7 +138,7 @@ export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, 
 }
 
 // ---- the blob: a tiny lumpy not-an-animal monster -----------------------------------------------------------------
-export function makeBlob({ color = '#78d6c6', belly = '#f4ecd6', sprout = '#5fb04a', cheek = '#f5a0a8', tooth = '#fbfbf2', scale = 1 } = {}) {
+export function makeBlob({ color = '#78d6c6', belly = '#f4ecd6', sprout = '#5fb04a', cheek = '#f5a0a8', tooth = '#fbfbf2', scale = 1, leaves = 2 } = {}) {
   const root = G(); root.name = 'BLOB'; root.rotation.order = 'YXZ';
   const L = 0.42;
   const body = G(); body.name = 'BODY'; body.position.y = L + 0.82; root.add(body);
@@ -155,7 +155,9 @@ export function makeBlob({ color = '#78d6c6', belly = '#f4ecd6', sprout = '#5fb0
   for (const [x, y] of [[0.68, -0.05], [0.75, 0.08], [-0.7, 0.02]]) put(head, ball(0.035, '#4aa898'), x, y, 0.58);
   const sp = G(); sp.position.set(-0.05, 0.84, 0); head.add(sp); sp.name = 'SPROUT';
   const stem = put(sp, cyl(0.045, 0.06, 0.5, toy(sprout), 8), 0, 0.22, 0); stem.rotation.z = 0.15;
-  for (const s of [-1, 1]) { const lf = put(sp, ball(1, sprout, 0.26, 0.07, 0.14), s * 0.2 - 0.04, 0.48, 0); lf.rotation.z = -s * 0.5; }
+  if (leaves === 1) { const lf = put(sp, ball(1, sprout, 0.28, 0.07, 0.15), 0.16, 0.5, 0); lf.rotation.z = -0.45; } // one tiny leaf (a new hatchling)
+  else for (const s of [-1, 1]) { const lf = put(sp, ball(1, sprout, 0.26, 0.07, 0.14), s * 0.2 - 0.04, 0.48, 0); lf.rotation.z = -s * 0.5; }
+  if (leaves >= 3) { const lf = put(sp, ball(1, sprout, 0.22, 0.07, 0.13), 0.06, 0.62, -0.02); lf.rotation.z = 0.1; lf.rotation.x = -0.3; } // a third leaf: the sprout grew
   const nub = (s) => { const a = G(); a.position.set(s * 0.9, -0.05, 0.08); body.add(a); const m = put(a, ball(1, color, 0.17, 0.24, 0.17), s * 0.05, -0.16, 0); m.rotation.z = s * 0.4; return a; };
   const armR = nub(-1), armL = nub(1);
   const foot = (s) => { const p = G(); p.position.set(s * 0.42, L, 0); root.add(p); put(p, cyl(0.24, 0.27, L, toy(color), 14), 0, -L / 2, 0); put(p, ball(1, color, 0.3, 0.14, 0.38), 0, -L + 0.08, 0.1); return p; };
@@ -265,6 +267,7 @@ export function makeBeast({ kind = 'dragon', color, color2, accent, wingColor, c
   const rig = finishRig(root, { body, head, armR, armL, legR, legL, eyes, legLen: L, hipY: L, headY: L + 1.9 + (dragon ? 5.4 : 3.8), height: dragon ? 13 : 10.5, legD: 1.15, scale,
     extra: { wings: [wR, wL], tail, saddle: seat, kind } });
   rig.userData.rig.setWings = (k) => { wR.userData.spread(k); wL.userData.spread(k); };
+  rig.userData.rig.wingsRest = wings; // the built spread: fly and wings return to it
   return rig;
 }
 function metal_() { return plastic('#c29a45', { roughness: 0.3, clearcoat: 0.8 }); }

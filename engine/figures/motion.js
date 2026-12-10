@@ -296,15 +296,92 @@ export const REGISTRY = {
     s.armR = s.armR.map((x, i) => lerp(x, [-0.35, 0, 0.05][i], w)); s.armL = s.armL.map((x, i) => lerp(x, [-0.35, 0, -0.05][i], w));
     s.sitting = w;
   },
-  ride(s, t, a, E) { // straddle a beast's saddle: hips on the seat (a.seat: world y, else the entry's floor), legs down both sides, hands forward on the reins
-    const o = opts(a, E, { rise: a.dur ?? 0.01, hold: Infinity });
+  // straddle a beast's saddle: hips on the seat (a.seat: world y, else the entry's floor), legs down both sides, hands
+  // forward on the reins. on: <cast key> rides that cast member's saddle wherever it goes (flying, rolling): the rider
+  // follows it exactly every frame; offset [x, y, z] in the saddle's frame (a second rider sits behind: [0, 0, -1.2]),
+  // yaw (degrees) turns the rider on the seat; rise (s) climbs on from where the rider stands.
+  ride(s, t, a, E) {
+    const o = opts(a, E, { rise: a.dur ?? a.rise ?? 0.01, hold: Infinity });
     const w = envelope(t, { start: a.at, ...o, ant: 0 });
     if (!w) return;
-    const sy = E.dims.scale?.[1] ?? 1, seat = a.seat ?? s.floor ?? 0, sp = a.spread ?? 0.75;
-    s.y = lerp(s.y, seat - (E.dims.hipY - 0.15) * sy, w);
+    const sy = E.dims.scale?.[1] ?? 1, sp = a.spread ?? 0.75;
+    if (a.on) { // on: '<key>' (its saddle, else its root) or '<key>.head' (a pet riding on someone's head)
+      const [mk, part] = String(a.on).split('.');
+      const p = part === 'head' ? E.point(mk, t, 'head') : E.point(`${mk}.saddle`, t, 'raw');
+      if (p) { s.x = lerp(s.x, p.x, w); s.z = lerp(s.z, p.z, w); s.y = lerp(s.y, p.y - (E.dims.hipY - 0.15) * sy, w); if (p.yaw !== undefined) s.yaw = lerpAngle(s.yaw, p.yaw + (a.yaw ?? 0) * D2R, w); }
+      s.mount = a.on; s.mountW = w; s.mountOff = a.offset ?? null; s.mountYaw = (a.yaw ?? 0) * D2R; s.mountSit = a.pose !== false;
+    } else s.y = lerp(s.y, (a.seat ?? s.floor ?? 0) - (E.dims.hipY - 0.15) * sy, w);
+    if (a.pose === false) return; // a creature carried along keeps its own pose
     s.legR = s.legR.map((x, i) => lerp(x, [-0.35, 0, -sp][i], w)); s.legL = s.legL.map((x, i) => lerp(x, [-0.35, 0, sp][i], w));
     if (a.hands !== false) { s.armR = s.armR.map((x, i) => lerp(x, [-0.95, 0, 0.12][i], w)); s.armL = s.armL.map((x, i) => lerp(x, [-0.95, 0, -0.12][i], w)); }
     s.sitting = w;
+  },
+  /** Pop into the shot at `at` (scale 0 -> 1 with a bounce over dur, default 0.28 s); hidden before it. */
+  appear(s, t, a) {
+    if (t < a.at) { s.hidden = true; s.size = 0; return; }
+    const u = clamp01((t - a.at) / (a.dur ?? 0.28));
+    s.hidden = false; s.size *= a.bounce === false ? EASE.out(u) : EASE.backOut(u);
+  },
+  /** Shrink away (or cut away with dur 0) at `at`; hidden after it. */
+  vanish(s, t, a) {
+    if (t < a.at) return;
+    const d = a.dur ?? 0.2, u = d > 0 ? clamp01((t - a.at) / d) : 1;
+    if (u >= 1) { s.hidden = true; s.size = 0; return; }
+    s.size *= 1 - EASE.in(u);
+  },
+  /** Grow or shrink to `to` x the built size over dur (persistent), e.g. a creature growing up. */
+  grow(s, t, a, E) {
+    const o = opts(a, E, { rise: a.dur ?? 0.6, hold: Infinity });
+    o.ease = a.ease ?? 'backOut';
+    const w = envelope(t, { start: a.at, ...o, ant: 0 });
+    if (w) s.size *= lerp(1, a.to ?? 1, w);
+  },
+  /** Open (1) or fold (0) a beast's wings over dur (persistent); flap: beats/s (0 = hold still) for `hold` s (default dur). */
+  wings(s, t, a, E) {
+    const o = opts(a, E, { rise: a.dur ?? 0.5, hold: Infinity });
+    o.ease = a.ease ?? 'backOut';
+    const w = envelope(t, { start: a.at, ...o, ant: 0 });
+    if (!w) return;
+    if (a.to !== undefined) s.wings = lerp(s.wings ?? E.rig?.wingsRest ?? 0.25, a.to, w);
+    if (a.flap !== undefined && t >= a.at && t < a.at + (a.hold ?? a.dur ?? Infinity)) { s.flap = a.flap; s.flapAmp = a.amp ?? s.flapAmp; } // flap 0 = glide / tuck
+  },
+  /**
+   * Fly: travel from where it is to `to` ([x, y, z] or a point) over dur (or at `speed` units/s), wings open and beating
+   * (flap beats/s, default 2.4; amp radians), the body facing along the path (face: false keeps the facing; bank tilts
+   * into turns). It keeps hovering and flapping where it ends while it is off the ground; a later fly to y 0 lands it.
+   * path: [[x, y, z], ...] flies through every point. lift: an arc height added mid-flight. Works on any rig: beasts beat
+   * their wings, birds and blobs their arms.
+   */
+  fly(s, t, a, E) {
+    const lt = t - a.at;
+    if (lt < 0) return;
+    const pts = [{ x: s.x, y: s.y, z: s.z }];
+    for (const q of a.path ?? [a.to]) { const p = Array.isArray(q) ? { x: q[0], y: q[1] ?? 0, z: q[2] ?? 0 } : E.point(q, t, 'raw'); if (p) pts.push(p); }
+    const segs = []; let total = 0;
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y, pts[i].z - pts[i - 1].z); segs.push(d); total += d; }
+    const T = a.dur ?? (total / (a.speed ?? 8));
+    const u = T > 0 ? clamp01(lt / T) : 1, k = EASE[a.ease ?? 'inOut'](u);
+    let d = k * total, i = 0;
+    while (i < segs.length - 1 && d > segs[i]) { d -= segs[i]; i++; }
+    const A = pts[i], B = pts[i + 1] ?? A, f = segs[i] ? clamp01(d / segs[i]) : 1;
+    const px = lerp(A.x, B.x, f), pz = lerp(A.z, B.z, f), py = lerp(A.y, B.y, f) + (a.lift ?? 0) * 4 * u * (1 - u);
+    if (a.face !== false && Math.hypot(B.x - A.x, B.z - A.z) > 0.05) {
+      const yaw = Math.atan2(B.x - A.x, B.z - A.z), prev = s.yaw;
+      s.yaw = lerpAngle(s.yaw, yaw, EASE.sine(clamp01(lt / 0.35)));
+      if (a.bank !== false) s.rollRoot += Math.max(-0.5, Math.min(0.5, -(yaw - prev) * 0.6)) * Math.sin(Math.PI * u);
+    }
+    s.x = px; s.z = pz; s.y = py;
+    s.pitch += (a.pitch ?? -0.12) * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0); // nose a little down while it travels
+    if (lt < T || s.y > 0.25) { s.flap = a.flap ?? 2.4; s.flapAmp = a.amp ?? 0.55; s.wings = lerp(s.wings ?? E.rig?.wingsRest ?? 0.25, a.wings ?? 1, EASE.out(clamp01(lt / 0.3))); }
+    else { s.flap = 0; s.wings = lerp(a.wings ?? 1, E.rig?.wingsRest ?? 0.25, EASE.sine(clamp01((lt - T) / 0.5))); }
+    s.legR[0] = lerp(s.legR[0], 0.5, 0.6); s.legL[0] = lerp(s.legL[0], 0.5, 0.6); // legs trail back in the air
+  },
+  /** A barrel roll: turns (default 1) whole turns about the body's forward axis over dur, about the body's centre. */
+  roll(s, t, a, E) {
+    if (t < a.at) return;
+    const u = clamp01((t - a.at) / (a.dur ?? 0.8));
+    s.rollRoot += (a.dir === 'left' ? 1 : -1) * 2 * Math.PI * (a.turns ?? 1) * EASE[a.ease ?? 'inOut'](u);
+    s.rollC = a.centre ?? ((E.dims.hipY ?? 2) + 1.9) * (E.dims.scale?.[1] ?? 1);
   },
   stand(s, t, a, E) {
     const o = opts(a, E, { rise: a.dur ?? 0.55, hold: Infinity, big: true });
@@ -476,7 +553,8 @@ function baseState(entry, E) {
   const s = { x: p.x, y: floor, z: p.z, floor, yaw: 0, pitch: 0, rollRoot: 0, lean: 0, twist: 0, roll: 0, bob: 0, dx: 0,
     head: [0, 0, 0], armR: [0, 0, 0], armL: [0, 0, 0], legR: [0, 0, 0], legL: [0, 0, 0], shR: 0, shL: 0,
     decal: entry.decal ?? 'default', blink: false, tremble: 0, life: entry.still ? 0 : 1, breath: 'calm', breathPeriod: 0, breathAmp: 1,
-    holds: {}, sitting: 0, elbowR: 0, elbowL: 0, curlR: null, curlL: null };
+    holds: {}, sitting: 0, elbowR: 0, elbowL: 0, curlR: null, curlL: null,
+    size: 1, hidden: false, wings: null, flap: 0, flapAmp: 0.55, rollC: 0, mount: null, mountW: 0, mountOff: null, mountYaw: 0, mountSit: true };
   const f = E.facing(entry.facing ?? 0, 0, s);
   if (f !== undefined) s.yaw = f;
   return s;
@@ -521,11 +599,18 @@ export function makeActor(key, fig, entry, actions, env) {
     return s;
   }
 
+  const baseScale = fig.scale.clone();
   function apply(t) {
     const s = state(t);
     const R = rig.rest;
     fig.position.set(s.x + s.dx * Math.cos(s.yaw), s.y, s.z - s.dx * Math.sin(s.yaw));
     fig.rotation.set(s.pitch, s.yaw, s.rollRoot, 'YXZ');
+    if (s.rollC && s.rollRoot) { // a barrel roll turns about the body's centre, not the feet
+      const th = s.rollRoot, c = s.rollC;
+      fig.position.x += c * Math.sin(th) * Math.cos(s.yaw); fig.position.z -= c * Math.sin(th) * Math.sin(s.yaw); fig.position.y += c * (1 - Math.cos(th));
+    }
+    fig.scale.copy(baseScale).multiplyScalar(Math.max(1e-4, s.size));
+    fig.visible = !s.hidden && s.size > 1e-3;
     rig.body.rotation.set(R.body[0] + s.lean, R.body[1] + s.twist, R.body[2] + s.roll);
     rig.body.position.y = (rig.restPos.bodyY ?? 0) + s.bob;
     rig.head.rotation.set(R.head[0] + s.head[0], R.head[1] + s.head[1], R.head[2] + s.head[2]);
@@ -535,8 +620,24 @@ export function makeActor(key, fig, entry, actions, env) {
       const el = rig[`arm${sd}`].userData?.elbow; if (el) el.rotation.x = s[`elbow${sd}`];
       const fs = rig[`fingers${sd}`]; if (fs) { const c = s[`curl${sd}`] ?? rig.curl ?? 0; for (const f of fs) for (const j of f) j.rotation.x = c; }
     }
+    // wings: a beast's spread (0 folded .. 1 open) plus the beat; rigs without wings beat their arms
+    const beat = s.flap ? s.flapAmp * Math.sin(2 * Math.PI * s.flap * t + seed) : 0;
+    if (rig.wings && rig.setWings) {
+      if (s.wings !== null || beat) rig.setWings(s.wings ?? rig.wingsRest ?? 0.25);
+      if (beat) { rig.wings[0].rotation.z -= beat; rig.wings[1].rotation.z += beat; rig.body.position.y -= 0.25 * beat; }
+    } else if (s.flap) { rig.armR.rotation.z -= 0.9 + beat * 1.4; rig.armL.rotation.z += 0.9 + beat * 1.4; }
     if (rig.face) rig.face.set(s.blink && rig.face.materials.blink ? 'blink' : s.decal);
     else if (rig.blink) rig.blink(s.blink ? 1 : 0);
+    if (s.mount && E.mountFrame) { // ride a moving mount: hips on its saddle, exactly, whatever it does
+      const m = E.mountFrame(s.mount, t);
+      if (m) {
+        const sy = E.dims.scale?.[1] ?? 1, off = s.mountOff ?? [0, 0, 0];
+        const hip = new THREE.Vector3(off[0], (off[1] ?? 0) - (s.mountSit === false ? 0 : (E.dims.hipY - 0.15) * sy), off[2] ?? 0).applyQuaternion(m.quat).add(m.pos);
+        const q = m.quat.clone().multiply(new THREE.Quaternion().setFromAxisAngle(_Y, s.mountYaw));
+        const k = s.mountW;
+        fig.position.lerp(hip, k); fig.quaternion.slerp(q, k);
+      }
+    }
     fig.updateMatrixWorld(true);
     return s;
   }
