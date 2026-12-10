@@ -270,7 +270,8 @@ export const REGISTRY = {
     add(s, { lean: 0.14, armR: [-0.5, 0, -0.5], armL: [-0.5, 0, 0.5], head: [0.1, 0, 0], legR: [-0.18, 0, 0], legL: [0.18, 0, 0] }, Math.max(0, k));
     s.y -= 0.07 * Math.max(0, k);
   },
-  /** Fall over (dir: back|forward|left|right) about the feet over `dur`, landing flat with a small bounce. Persistent. */
+  /** Fall over (dir: back|forward|left|right) about the feet over `dur`, landing flat with a small bounce. Persistent.
+   *  lift: how far the root rises as it tips (default half the leg depth), so a round or wide body lands on the ground, not in it. */
   fall(s, t, a, E) {
     if (t < a.at) return;
     const dur = a.dur ?? 0.5, u = clamp01((t - a.at) / dur);
@@ -279,7 +280,7 @@ export const REGISTRY = {
     const ang = (Math.PI / 2) * k - bounce;
     const dir = a.dir ?? 'back';
     if (dir === 'back' || dir === 'forward') s.pitch = dir === 'back' ? -ang : ang; else s.rollRoot = dir === 'left' ? ang : -ang;
-    s.y += (E.dims.legD ?? 1) * 0.5 * Math.sin(ang) * (E.dims.scale?.[1] ?? 1);
+    s.y += (a.lift ?? (E.dims.legD ?? 1) * 0.5 * (E.dims.scale?.[1] ?? 1)) * Math.sin(ang);
     add(s, { armR: [-0.4, 0, -0.9], armL: [-0.4, 0, 0.9] }, EASE.out(clamp01(u * 2)));
   },
   /** Sit (on `seat` height, default an anchor's y or the floor) over `dur`; persistent. stand reverses it. */

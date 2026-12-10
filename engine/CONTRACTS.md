@@ -159,7 +159,7 @@ function of the frame index (local time `t = i / fps`), returning the encoded fr
 
 Registries (names used in video.yaml; each module exports a `REGISTRY` object keyed by these names):
 - figures/decals: `default blink happy sad angry scared deadpan shocked`
-- figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand ride wave point facepalm shrug dance emote decal pose reach hold appear vanish grow wings fly roll`
+- figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand ride wave point facepalm shrug dance emote decal pose reach hold appear vanish grow wings fly roll` (fall: dir, dur, lift = how far the root rises as it tips, so a round body lands on the ground, not in it)
   (ride: `on: <cast>` sits in that cast member's saddle (a beast) or on its root, `on: <cast>.head` rides its head (a pet on a hat);
   + offset [x,y,z] in the mount's frame, yaw (deg), `pose: false` keeps a carried creature's own pose. Riders follow their
   mount through fly and roll. appear: pops in at `at` (scale 0 -> 1, dur 0.28, hidden before). vanish: shrinks away (dur 0 =
