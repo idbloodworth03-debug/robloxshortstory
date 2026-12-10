@@ -16,4 +16,4 @@ arms: { sleeves: short }
 legs: { type: skirt, color: '#6ab0e0' }
 feet: { type: shoes, color: '#f4f4f0' }
 decals: [default, blink, happy, shocked, deadpan]
-voice: { kokoro: af_sky, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time
+voice: { kokoro: af_sky, speed: 1.2, tempo: 1.14, pan: 0 }   # about 1.3x real time (creator: "too fast, slow it down more")

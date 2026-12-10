@@ -18,4 +18,4 @@ feet: { type: boots, color: '#5a3a22' }
 accessories:
   - { type: glasses, color: '#2a2a2a', shape: square }
 decals: [default, blink, happy, shocked, deadpan]
-voice: { kokoro: bm_fable, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time
+voice: { kokoro: bm_fable, speed: 1.2, tempo: 1.14, pan: 0 }   # about 1.3x real time (creator: "too fast, slow it down more")

@@ -18,4 +18,4 @@ feet: { type: boots, color: '#1a1614' }
 accessories:
   - { type: beard, color: '#1a1410' }
 decals: [default, blink, happy, shocked, deadpan]
-voice: { kokoro: am_onyx, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time
+voice: { kokoro: am_onyx, speed: 1.2, tempo: 1.14, pan: 0 }   # about 1.3x real time (creator: "too fast, slow it down more")

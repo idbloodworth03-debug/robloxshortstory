@@ -42,7 +42,8 @@ Precedence:
      gives the verdicts.
    - One clear story line; every cause and effect is said or shown plainly.
    - No paid services, no cloud TTS, no AI images or video.
-6. **Fast-paced, for short attention spans** (December 2026): every voice at a fixed 1.5–2x speed, the story moving
+6. **Fast-paced, for short attention spans** (December 2026): every voice at one fixed speed-up (first 1.5–2x; then, after hearing it, the creator: "too fast, slow it
+   down more", so about 1.3x), the story moving
    every second (a new fact, event or picture every 1–2.5 s, no dead air), but the story-building stays long and
    full: a real world with its own rules and details, every main character set up, plants that pay off, a proper
    climb and return. Fast means no padding and no waiting, never fewer story steps.
@@ -90,7 +91,7 @@ Precedence:
 
 **The build fails if any of these is true:**
 - the runtime is over 180 s
-- the narrator is outside 4.5–7.6 words per second overall, or any beat is over 8.2 (direction 6)
+- the narrator is outside 4.2–7.6 words per second overall, or any beat is over 8.2 (direction 6)
 - there are fewer than 40 or more than 70 beats, or a spoken beat (not the hook pair or the CTA) is outside 1.2–5 s
 - the narration contains digits
 - the first line doesn't start "In this town", or the hook is longer than 2.4 s or 10 words
@@ -121,10 +122,11 @@ Precedence:
 ### A1. Length and pace
 
 - One complete story per video: up to 180 s (the Shorts ceiling); a twist-only story can be 50–90 s. Never padded.
-- Direction 6: every voice renders at Kokoro speed 1.2 and then a fixed `voice.tempo` (a pitch-kept speed-up): 1.32 is
-  about 1.5x, 1.54 about 1.75x, 1.76 about 2x real time. The same factor for the whole cast, chosen at the voice
-  sample. Measured on the sample: the narrator runs 5.7 words per second at 1.5x, 6.6 at 1.75x, 7.4 at 2x; the
-  build fails outside 4.5–7.6 or on any beat over 8.2.
+- Direction 6: every voice renders at Kokoro speed 1.2 and then a fixed `voice.tempo` (a pitch-kept speed-up): 1.06 is
+  about 1.2x, 1.14 about 1.3x (the default since the creator's "too fast"), 1.23 about 1.4x, 1.32 about 1.5x, 1.54
+  about 1.75x, 1.76 about 2x real time. The same factor for the whole cast, chosen at the voice sample. Measured on
+  the samples: the narrator runs 4.6 words per second at 1.2x, 4.9 at 1.3x, 5.3 at 1.4x, 5.7 at 1.5x, 6.6 at 1.75x,
+  7.4 at 2x; the build fails outside 4.2–7.6 or on any beat over 8.2.
 - 40–70 beats of 1.2–5 s each; one new fact or event per beat.
 - 50–110 main shots of 0.8–4 s (a cut every 1–2.5 s); up to 14 inserts of 0.4–1.0 s (an egg cracking, a reaction).
 - Pauses: 0.08 s before a beat, 0.1–0.12 s between lines and sentences. Silence only where it is the point (the

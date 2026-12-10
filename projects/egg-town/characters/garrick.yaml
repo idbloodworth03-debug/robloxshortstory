@@ -19,4 +19,4 @@ feet: { type: boots, color: '#6a3e1e' }
 accessories:
   - { type: cape, color: '#8a1622', collar: '#d9a83a', lining: '#c03040', length: 0.9 }
 decals: [default, angry, shocked, sad]
-voice: { kokoro: am_fenrir, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time
+voice: { kokoro: am_fenrir, speed: 1.2, tempo: 1.14, pan: 0 }   # about 1.3x real time (creator: "too fast, slow it down more")

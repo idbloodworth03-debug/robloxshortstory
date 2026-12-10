@@ -19,4 +19,4 @@ feet: { type: boots, color: '#3f2a1c' }
 accessories:
   - { type: shoulder-bag, color: '#a07a4a', strap: '#5a3c22', side: L }
 decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
-voice: { kokoro: am_puck, speed: 1.2, tempo: 1.54, pan: 0 }   # direction 6: about 1.75x real time
+voice: { kokoro: am_puck, speed: 1.2, tempo: 1.14, pan: 0 }   # about 1.3x real time (creator: "too fast, slow it down more")

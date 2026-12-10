@@ -8,13 +8,13 @@ const format = {
   name: 'in-this-town',
   description: 'Narrated "In this town ..." story shorts: a town rule as the hook, the one kid it goes wrong for, a rival who gets the best of it, a fall, a climb, a return and a fair win, in a bright storybook village.',
 
-  // direction 2 + 6 + A1: one full story per video, told fast (voices at 1.5-2x, a cut every 1-2.5 s)
+  // direction 2 + 6 + A1: one full story per video, told fast (voices at about 1.3x, a cut every 1-2.5 s)
   length: {
     kind: 'short',
     seconds: [50, 180],                       // up to the Shorts ceiling; a twist-only story can run 50-90 s
   },
   pace: {
-    narratorWps: [4.5, 7.6],                  // direction 6: measured on the voice sample (am_puck, Kokoro 1.2): 5.7 w/s at tempo 1.32 (~1.5x), 6.6 at 1.54 (~1.75x), 7.4 at 1.76 (~2x)
+    narratorWps: [4.2, 7.6],                  // direction 6: measured on the voice samples (am_puck, Kokoro 1.2): 4.6 w/s at tempo 1.06 (~1.2x), 4.9 at 1.14 (~1.3x, the default), 5.3 at 1.23 (~1.4x), 5.7 at 1.32 (~1.5x), 6.6 at 1.54 (~1.75x), 7.4 at 1.76 (~2x)
     maxWps: 8.2,
     beats: [40, 70],
     beatSeconds: [1.2, 5.0],
@@ -33,7 +33,7 @@ const format = {
   // direction 5: voices stay the same the whole time
   voices: {
     fitSpeed: false,
-    tempo: { base: 1.2, factor: [1.32, 1.76] }, // direction 6: every character renders at Kokoro speed 1.2, then voice.tempo (pitch kept): 1.32 = about 1.5x, 1.54 = 1.75x, 1.76 = 2x real time
+    tempo: { base: 1.2, factor: [1.06, 1.76] }, // direction 6: every character renders at Kokoro speed 1.2, then voice.tempo (pitch kept): 1.14 = about 1.3x (the default after the creator's "too fast"), 1.32 = 1.5x, 1.76 = 2x real time
     pitchSemitones: [0, 0],
     whisper: { allowed: false },
     allowedFx: ['far'],                       // only for a real source far away (a shout across the meadow)

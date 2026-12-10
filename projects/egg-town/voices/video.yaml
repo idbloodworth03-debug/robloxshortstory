@@ -1,11 +1,12 @@
-# Voice sample (NEW SERIES step): the narrator at 1.5x, 1.75x and 2x, then every speaking character at 1.75x.
+# Voice sample: the narrator at about 1.2x, 1.3x and 1.4x, then every speaking character at the default (about 1.3x).
+# (Was 1.5x / 1.75x / 2x; the creator: "too fast, slow it down more".)
 # Audio only: npm run -s video -- egg-town voices audio  ->  build voice.wav (no picture).
 id: voices
 title: 'Egg Town voice sample'
 cast:
-  t150:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.32 } } }   # about 1.5x
-  t175:    { character: tobin, role: hero }                                          # about 1.75x (the default)
-  t200:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.76 } } }   # about 2x
+  t120:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.06 } } }   # about 1.2x
+  t130:    { character: tobin, role: hero }                                          # about 1.3x (the default)
+  t140:    { character: tobin, role: hero, overrides: { voice: { tempo: 1.23 } } }   # about 1.4x
   garrick: { character: garrick, role: rival }
   elodie:  { character: elodie, role: crush }
   moss:    { character: moss, role: kind }
@@ -20,15 +21,15 @@ beats:
   - id: B01
     lead: 0.3
     lines:
-      - { id: L01, who: t150, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+      - { id: L01, who: t120, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
   - id: B02
     lead: 1.2
     lines:
-      - { id: L02, who: t175, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+      - { id: L02, who: t130, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
   - id: B03
     lead: 1.2
     lines:
-      - { id: L03, who: t200, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
+      - { id: L03, who: t140, text: "In this town, everyone is born with an egg. Mine was the ugliest egg anyone had ever seen. You carry it for twelve years. Then, on Hatching Day, the whole town watches it open." }
   - id: B04
     lead: 1.2
     lines:
@@ -45,7 +46,7 @@ beats:
   - id: B05
     lead: 0.6
     lines:
-      - { id: L14, who: t175, text: "If this hits ten thousand likes, I'll tell you what Nub did next." }
+      - { id: L14, who: t130, text: "If this hits ten thousand likes, I'll tell you what Nub did next." }
 
 music:
   - { mood: story, from: start, to: end }
