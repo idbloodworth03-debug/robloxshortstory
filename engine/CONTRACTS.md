@@ -159,9 +159,15 @@ function of the frame index (local time `t = i / fps`), returning the encoded fr
 
 Registries (names used in video.yaml; each module exports a `REGISTRY` object keyed by these names):
 - figures/decals: `default blink happy sad angry scared deadpan shocked`
-- figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand wave point facepalm shrug dance emote decal pose reach hold`
+- figures/motion (`do:` in actions): `idle breathe tremble blink look turn startle walk run jump fall sit stand ride wave point facepalm shrug dance emote decal pose reach hold appear vanish grow wings fly roll`
+  (ride: `on: <cast>` sits in that cast member's saddle (a beast) or on its root, `on: <cast>.head` rides its head (a pet on a hat);
+  + offset [x,y,z] in the mount's frame, yaw (deg), `pose: false` keeps a carried creature's own pose. Riders follow their
+  mount through fly and roll. appear: pops in at `at` (scale 0 -> 1, dur 0.28, hidden before). vanish: shrinks away (dur 0 =
+  cut). grow: `to` scale over dur. wings: `to` spread 0..1, `flap` beats/s (0 = hold), hold. fly: `to` or `path: [[x,y,z]...]`
+  from where it is now (set the cast `floor` to start in the air), dur or speed, ease, face, bank, pitch, flap, lift. roll:
+  a barrel roll, turns, dur, dir, centre)
   (dance takes `name: loop1|loop2|loop3`; emote takes `emotion: fear|excitement|sadness|anger|smugness|neutral`; every move takes `ease`, `anticipation`, `overshoot`)
-- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby ruins` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
+- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby ruins village.square village.gate village.meadow` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
   - every room kit: `props: [{ kind, at: [x, z], facing, y, params, name }]` (a name is a `hide:` key), `hide: [names]`,
     `open: { <door name>: 0..1 }`, `openings: { <door name>: { peephole, mailSlot, color, ... } }`. Each door named N
     gives anchors `N` (2.2 inside), `N_sill`, `N_out` (1.4 outside).
@@ -179,6 +185,12 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   (stack), foldingTable, plasticChair, breakerBox (`on`), takeoutBox, sandal (`color`, `tipped`), phone (`screen`), barrier (`len`), chainFence (`len`, `h`,
   `torn`), deadTree (`scale`, `seed`), rubble (`scale`, `seed`, `n`, `r`), fireBarrel (`on`), wreck (`color`), lampRing
   (`r`, `n`, `on`, `gap`: a ring of lamp posts and cable, a safe zone), radio (`on`: a hand radio with an amber dial; `hold:`), sock (`color`, `cuff`, `size`: one toy sock that dangles from a `hold:`), ...
+- village props (sets/props-village.js): egg (`crack open tip` keyable), nest, hill, watchtower (bell `swing`), villageGate (`open`),
+  campfire (`on` 0..1), cocoon (`close open glow`), shards (`burst`; place on the ground, `y0` = where they start), glowBurst
+  (`k`, faces the lens), feastTable (`eaten`), clothesline (`eaten`), stick, basket, bell (`swing`).
+- shot props take `keys: [{ at, dur, ease, pos, y, rot, facing, scale, show, arc, spin, pose: {...} }]` (applied in order;
+  numbers in `pose` blend, others switch when the key ends) and `from` / `until` (shown only between). Camera params take
+  `keys: [{ at, dur, ease, pos, look, lens }]`; `follow` takes `offset: [x,y,z]` (world) and `aim: [x,y,z]` (from the subject).
 - lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
   (`dusk.ash`: a low amber sun about 60 deg off the lens through haze fog, a grey-teal sky fill and a warm rim; params
   intensity, side (+1/-1), haze, fill, key [x,y,z])
