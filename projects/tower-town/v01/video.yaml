@@ -1,0 +1,1791 @@
+# The Tower v01: "Nobody Climbs Alone" (script draft 1, approved). The script is law: every line word for word.
+# Only the narrator (Rook) speaks; everyone else acts on screen. Cast keys come from projects/tower-town/project.yaml.
+# Approved script with picture notes: projects/tower-town/v01/SCRIPT-draft.md (SCRIPT.md is generated).
+#   npm run -s video -- tower-town v01 audio | preview | render | mix | export | qa | thumb
+id: v01
+title: 'Nobody Climbs Alone'
+part: 1
+format: in-this-town
+overrides: {}
+
+# shared values (YAML anchors only; the engine ignores this key)
+x-parts:
+  day: &day { rig: day.exterior, params: { key: [-30, 50, 40] } }
+  sq: &sq { rig: day.exterior }
+  gran: &granlight { rig: day.exterior, params: { key: [18, 40, -26] } }
+  inside: &inside { rig: day.interior }
+  gold: &gold { rig: sunset, params: { fill: 1.8, intensity: 1.15 } }
+  up_r: &up_r [-20, 0, -160]
+  up_l: &up_l [-20, 0, 160]
+  rocket_on: &rocket_on { who: rocket, do: ride, on: juni.head, offset: [0.9, -0.12, -0.05], pose: false, at: -1 }
+  # the climbers' flags, left of the door (pole i at x -8.5 - 2.7(i-1), z 6 + 0.6(i-1)):
+  # 1 Rook green, 2 Juni purple, 3 Brann red, 4 Tess orange, 5 Hugo blue, 6 Bea pink, 7 Pell teal, 8 Nell cream, 9 Wick navy
+  flags0: &flags0
+    - { color: '#4aa84a', raise: 0.03 }
+    - { color: '#9a6ad8', raise: 0.03 }
+    - { color: '#d8453a', raise: 0.03 }
+    - { color: '#f0a030', raise: 0.03 }
+    - { color: '#3a8ad8', raise: 0.03 }
+    - { color: '#f28ab0', raise: 0.03 }
+    - { color: '#2a9a94', raise: 0.03 }
+    - { color: '#f2ead8', raise: 0.03 }
+    - { color: '#2e3c78', raise: 0.03 }
+  flagsB17: &flagsB17
+    - { color: '#4aa84a', raise: 0.03 }
+    - { color: '#9a6ad8', raise: 0.05 }
+    - { color: '#d8453a', raise: 0.5 }
+    - { color: '#f0a030', raise: 0.06 }
+    - { color: '#3a8ad8', raise: 0.06 }
+    - { color: '#f28ab0', raise: 0.06 }
+    - { color: '#2a9a94', raise: 0.08 }
+    - { color: '#f2ead8', raise: 0.07 }
+    - { color: '#2e3c78', raise: 0.08 }
+  flagsB20: &flagsB20
+    - { color: '#4aa84a', raise: 0.0 }
+    - { color: '#9a6ad8', raise: 0.1 }
+    - { color: '#d8453a', raise: 0.62 }
+    - { color: '#f0a030', raise: 0.0 }
+    - { color: '#3a8ad8', raise: 0.0 }
+    - { color: '#f28ab0', raise: 0.0 }
+    - { color: '#2a9a94', raise: 0.1 }
+    - { color: '#f2ead8', raise: 0.09 }
+    - { color: '#2e3c78', raise: 0.1 }
+  flagsB33: &flagsB33
+    - { color: '#4aa84a', raise: 0.5 }
+    - { color: '#9a6ad8', raise: 0.45 }
+    - { color: '#d8453a', raise: 0.9 }
+    - { color: '#f0a030', raise: 0.0 }
+    - { color: '#3a8ad8', raise: 0.0 }
+    - { color: '#f28ab0', raise: 0.0 }
+    - { color: '#2a9a94', raise: 0.0 }
+    - { color: '#f2ead8', raise: 0.0 }
+    - { color: '#2e3c78', raise: 0.0 }
+  flagsB34: &flagsB34
+    - { color: '#4aa84a', raise: 0.7 }
+    - { color: '#9a6ad8', raise: 0.66 }
+    - { color: '#d8453a', raise: 0.9 }
+    - { color: '#f0a030', raise: 0.0 }
+    - { color: '#3a8ad8', raise: 0.0 }
+    - { color: '#f28ab0', raise: 0.0 }
+    - { color: '#2a9a94', raise: 0.0 }
+    - { color: '#f2ead8', raise: 0.0 }
+    - { color: '#2e3c78', raise: 0.0 }
+  flagsHigh: &flagsHigh
+    - { color: '#4aa84a', raise: 0.8 }
+    - { color: '#9a6ad8', raise: 0.8 }
+    - { color: '#d8453a', raise: 0.93 }
+    - { color: '#f0a030', raise: 0.0 }
+    - { color: '#3a8ad8', raise: 0.0 }
+    - { color: '#f28ab0', raise: 0.0 }
+    - { color: '#2a9a94', raise: 0.0 }
+    - { color: '#f2ead8', raise: 0.0 }
+    - { color: '#2e3c78', raise: 0.0 }
+  flagsEnd: &flagsEnd
+    - { color: '#4aa84a', raise: 1.0 }
+    - { color: '#9a6ad8', raise: 1.0 }
+    - { color: '#d8453a', raise: 0.95 }
+    - { color: '#f0a030', raise: 0.0 }
+    - { color: '#3a8ad8', raise: 0.0 }
+    - { color: '#f28ab0', raise: 0.0 }
+    - { color: '#2a9a94', raise: 0.0 }
+    - { color: '#f2ead8', raise: 0.0 }
+    - { color: '#2e3c78', raise: 0.0 }
+  # keyed copies of kit objects (same place and size as the kit's own, which the set hides)
+  logs: &logprops
+    - { kind: swingLog, id: log1, at: [0, 4.147], params: { len: 4.2, r: 0.75, drop: 3.2, hang: 7.95, swing: 0.7 }, keys: [ { at: 0, dur: 0.9, pose: { swing: -0.7 } }, { at: 0.9, dur: 0.9, pose: { swing: 0.7 } }, { at: 1.8, dur: 0.9, pose: { swing: -0.7 } }, { at: 2.7, dur: 0.9, pose: { swing: 0.7 } } ] }
+    - { kind: swingLog, id: log2, at: [0, -4.147], params: { len: 4.2, r: 0.75, drop: 3.2, hang: 7.95, swing: -0.7 }, keys: [ { at: 0, dur: 0.9, pose: { swing: 0.7 } }, { at: 0.9, dur: 0.9, pose: { swing: -0.7 } }, { at: 1.8, dur: 0.9, pose: { swing: 0.7 } }, { at: 2.7, dur: 0.9, pose: { swing: -0.7 } } ] }
+  cottage: &granhouse
+    - { kind: cottage, at: [-6, 20], facing: 180, params: { w: 13, d: 11, storeys: 2, wall: '#f4e3b0', roof: '#5f8a4a', shutter: '#5a86b8', door: '#7a4b2a', seed: 4 } }
+    - { kind: doorCarving, at: [-6, 14.16], y: 5.7, facing: 180, params: { size: 0.95 } }
+    - { kind: woodBench, at: [-8.8, 13.4], facing: 180 }
+    - { kind: notchMarks, at: [-7.25, 14.18], y: 4.2, facing: 180, params: { n: 30, w: 0.7 } }
+
+sets:
+  hill:      { kit: village.tower, params: { flags: *flags0, poleMark: 0.62 } }
+  hillDoor:  { kit: village.tower, params: { flags: *flags0, poleMark: 0.62, hide: [greatTower] } }        # the tower is a keyed prop (its doors open)
+  hillOpen:  { kit: village.tower, params: { flags: *flags0, poleMark: 0.62, open: 0.85 } }
+  hillB16:   { kit: village.tower, params: { flags: *flags0, poleMark: 0.62, open: 0.85, hide: [flag_3] } }  # Brann's flag is keyed
+  hillB17:   { kit: village.tower, params: { flags: *flagsB17, poleMark: 0.62, open: 0.85 } }
+  hillB20:   { kit: village.tower, params: { flags: *flagsB20, poleMark: 0.62, open: 0.85, hide: [flag_1] } } # Rook's flag is keyed
+  hillB20s:  { kit: village.tower, params: { flags: *flagsB20, poleMark: 0.62, open: 0.85 } }
+  hillB33:   { kit: village.tower, params: { flags: *flagsB33, poleMark: 0.62, open: 0.85, hide: [flag_1, flag_2] } }
+  hillB34:   { kit: village.tower, params: { flags: *flagsB34, poleMark: 0.62, open: 0.85, hide: [flag_1] } }
+  hillB34s:  { kit: village.tower, params: { flags: *flagsB34, poleMark: 0.62, open: 0.85 } }
+  hillHigh:  { kit: village.tower, params: { flags: *flagsHigh, poleMark: 0.62, open: 0.85 } }
+  hillGold:  { kit: village.tower, params: { flags: *flagsHigh, poleMark: 0.62, open: 0.85 } }
+  hillLit:   { kit: village.tower, params: { flags: *flagsEnd, poleMark: 0.62, open: 0.85, beacon: 1 } }
+  square:    { kit: village.square, params: { stage: true, market: true, statue: true, greatTower: true } }
+  squareLit: { kit: village.square, params: { stage: true, market: true, statue: true, greatTower: true, beacon: 1 } }
+  doors:     { kit: village.square, params: { houses: false, market: false } }
+  stairs:    { kit: tower.floor, params: { trap: stairs, rail: true } }
+  tip:       { kit: tower.floor, params: { trap: tip, hide: [tipFloor] } }
+  fold:      { kit: tower.floor, params: { trap: fold, hide: [foldStairs] } }
+  ladder:    { kit: tower.floor, params: { trap: ladder, rail: true } }
+  ladderKey: { kit: tower.floor, params: { trap: ladder, hide: [ladder], rail: true } }
+  ladderUp:  { kit: tower.floor, params: { trap: ladder, up: 1, rail: true } }
+  ivy:       { kit: tower.floor, params: { trap: ivy, ivy: 1 } }
+  ivyKey:    { kit: tower.floor, params: { trap: ivy, hide: [ivyWall] } }
+  ivyOff:    { kit: tower.floor, params: { trap: ivy, ivy: 0 } }
+  logs:      { kit: tower.floor, params: { trap: logs, hide: [log1, log2] } }
+  bridge:    { kit: tower.floor, params: { trap: bridge, hide: [bridge] } }
+  door:      { kit: tower.floor, params: { trap: door } }
+  doorKey:   { kit: tower.floor, params: { trap: door, hide: [roundDoor] } }
+  chamber:   { kit: tower.floor, params: { trap: chamber, lit: 0 } }
+  chamberKey: { kit: tower.floor, params: { trap: chamber, hide: [beacon] } }
+  chamberLit: { kit: tower.floor, params: { trap: chamber, lit: 1 } }
+
+marks:
+  change: 'L42'                 # the reveal: Gran's warning was the instructions (after 0.8 s of near-silence)
+  peak: 'B49+0.6'               # the beacon roars up, after 0.6 s of near-silence, before "Down in the town"
+
+beats:
+  - { id: B01, label: hook, lead: 0.03, tail: 0.1, lines: [ { id: L01, who: rook, text: "In this town, every kid climbs the Tower at twelve." } ] }
+  - { id: B02, label: hook2, lines: [ { id: L02, who: rook, text: "I used to get dizzy standing on a chair." } ] }
+  - { id: B03, label: world, lines: [ { id: L03, who: rook, text: "The Tower is older than the town. Stairs, ropes and traps, all the way up into the clouds." } ] }
+  - { id: B04, label: world, lines: [ { id: L04, who: rook, text: "Fall, and a chute drops you in the hay outside. In front of everyone." } ] }
+  - { id: B05, label: world, lines: [ { id: L05, who: rook, text: "Every door in town is marked with how high you got." } ] }
+  - { id: B06, label: world, lines: [ { id: L06, who: rook, text: "The baker made floor four. The blacksmith made floor twenty." } ] }
+  - { id: B07, label: world, lines: [ { id: L07, who: rook, text: "The Warden made floor forty-one. She brings it up a lot." } ] }
+  - { id: B08, label: world, lines: [ { id: L08, who: rook, text: "Nobody has reached the top in sixty years. The last two who did never said what's up there." } ] }
+  - { id: B09, label: world, lines: [ { id: L09, who: rook, text: "One of them was my gran. She only ever told me one thing. Don't climb it alone." } ] }
+  - { id: B10, label: world, lines: [ { id: L10, who: rook, text: "Then there was Brann. He'd climbed every roof in town by the age of seven." } ] }
+  - { id: B11, label: world, lines: [ { id: L11, who: rook, text: "He called me Wobbles. After that, so did everyone." } ] }
+  - { id: B12, label: world, lines: [ { id: L12, who: rook, text: "Everyone except Juni. She was climbing with her snail." } ] }
+  - { id: B13, label: world, lines: [ { id: L13, who: rook, text: "His name was Rocket. He was not fast." } ] }
+  - { id: B14, label: fall, lines: [ { id: L14, who: rook, text: "Climbing Day. The Warden blew the horn, and the Tower doors swung open." } ] }
+  - { id: B15, label: fall, lines: [ { id: L15, who: rook, text: "Outside, every climber has a flag on a pole. It rises as you climb. You have until sunset." } ] }
+  - { id: B16, label: fall, lines: [ { id: L16, who: rook, text: "Brann's flag shot up like a firework." } ] }
+  - { id: B17, label: fall, lines: [ { id: L17, who: rook, text: "Mine didn't move. I was still on the first step, holding the rail." } ] }
+  - { id: B18, label: fall, lines: [ { id: L18, who: rook, text: "Floor two tipped sideways. Tess, Hugo and Bea went straight down the chute." } ] }
+  - { id: B19, label: fall, lines: [ { id: L19, who: rook, text: "On floor nine, the stairs folded flat into a slide. I went down two floors on my face." } ] }
+  - { id: B20, label: fall, lines: [ { id: L20, who: rook, text: "Outside, my flag dropped. The whole town laughed." } ] }
+  - { id: B21, label: fall, lines: [ { id: L21, who: rook, text: "Brann leaned over a rail far above me and waved. Bye, Wobbles." } ] }
+  - { id: B22, label: fall, lines: [ { id: L22, who: rook, text: "Then he pulled the rope ladder up behind him, so nobody else could use it." } ] }
+  - { id: B23, label: low, lines: [ { id: L23, who: rook, text: "That ladder was the only way up. One by one, the others gave up." } ] }
+  - { id: B24, label: low, lines: [ { id: L24, who: rook, text: "Every floor has a quit rope. Pull it, and you slide home. I had my hand on it." } ] }
+  - { id: B25, label: low, lines: [ { id: L25, who: rook, text: "Then Juni sat down next to me, with Rocket on her shoulder." } ] }
+  - { id: B26, label: low, lines: [ { id: L26, who: rook, text: "She said slow still gets there. And she pulled the ivy off the wall." } ] }
+  - { id: B27, label: low, lines: [ { id: L27, who: rook, text: "Underneath were old handholds, worn smooth. Two sets of them, side by side." } ] }
+  - { id: B28, label: climb, lines: [ { id: L28, who: rook, text: "So we climbed the slow way. Juni on the left. Me on the right." } ] }
+  - { id: B29, label: climb, lines: [ { id: L29, who: rook, text: "Floor twenty: swinging logs. I jumped too late and hung there by one hand." } ] }
+  - { id: B30, label: climb, lines: [ { id: L30, who: rook, text: "Juni grabbed my wrist and didn't let go. Rocket just watched." } ] }
+  - { id: B31, label: climb, lines: [ { id: L31, who: rook, text: "Floor thirty: a plank bridge that fell apart behind you as you crossed." } ] }
+  - { id: B32, label: climb, lines: [ { id: L32, who: rook, text: "We went slow. One plank, then the next. Each one we left dropped away." } ] }
+  - { id: B33, label: climb, lines: [ { id: L33, who: rook, text: "Outside, my flag finally moved. Then it kept climbing. Nobody was laughing now." } ] }
+  - { id: B34, label: climb, lines: [ { id: L34, who: rook, text: "Floor forty-four. Higher than the Warden ever got. She dropped her tea." } ] }
+  - { id: B35, label: climb, lines: [ { id: L35, who: rook, text: "Then came the outside ledge. Wind, no rail, and the whole town below us." } ] }
+  - { id: B36, label: climb, lines: [ { id: L36, who: rook, text: "Halfway along, Juni slipped. I'd never looked down in my life." } ] }
+  - { id: B37, label: climb, lines: [ { id: L37, who: rook, text: "I looked down. And I caught her hand." } ] }
+  - { id: B38, label: climb, lines: [ { id: L38, who: rook, text: "Rocket was fine. He was always fine." } ] }
+  - { id: B39, label: change, lines: [ { id: L39, who: rook, text: "At sunset, we reached the top floor. Brann was already there." } ] }
+  - { id: B40, label: change, lines: [ { id: L40, who: rook, text: "He'd been pushing on one giant door for hours. It wouldn't budge." } ] }
+  - { id: B41, label: change, lines: [ { id: L41, who: rook, text: "It had two handles. Too far apart for one person to turn." } ] }
+  - { id: B42, label: change, lead: 0.8, lines: [ { id: L42, who: rook, text: "Don't climb it alone. Gran wasn't giving advice. She was giving instructions." } ] }
+  - { id: B43, label: showdown, lines: [ { id: L43, who: rook, text: "The sun was going down. Juni took one handle. I took the other." } ] }
+  - { id: B44, label: showdown, lines: [ { id: L44, who: rook, text: "We turned. Nothing. We turned harder, and Brann just watched." } ] }
+  - { id: B45, label: showdown, lines: [ { id: L45, who: rook, text: "Something clicked deep in the wall, and the door rolled open." } ] }
+  - { id: B46, label: showdown, lines: [ { id: L46, who: rook, text: "Inside, the walls were covered in names. Every pair who ever made it." } ] }
+  - { id: B47, label: showdown, lines: [ { id: L47, who: rook, text: "The last two were my gran and my grandpa." } ] }
+  - { id: B48, label: showdown, lines: [ { id: L48, who: rook, text: "In the middle sat an old beacon, cold for sixty years. Juni and I lit it together." } ] }
+  - { id: B49, label: showdown, lead: 1.1, lines: [ { id: L49, who: rook, text: "Down in the town, every head turned up. The Tower was shining." } ] }   # 0.6 s near-silence, the beacon (peak), then the line
+  - { id: B50, label: showdown, lines: [ { id: L50, who: rook, text: "And they started chanting my name. Well, Wobbles. But they meant it nicely." } ] }
+  - { id: B51, label: payoff, lines: [ { id: L51, who: rook, text: "Brann came in last. He looked at the names for a long time, then nodded. Fair." } ] }
+  - { id: B52, label: payoff, lines: [ { id: L52, who: rook, text: "We carved ours under Gran's. Juni added Rocket's." } ] }
+  - { id: B53, label: payoff, lines: [ { id: L53, who: rook, text: "There was a second door, too. That one, I'm not allowed to talk about." } ] }
+  - { id: B54, label: payoff, lines: [ { id: L54, who: rook, text: "Juni was right. Slow still gets there. Especially when you're not alone." } ] }
+  - { id: B55, label: payoff, lines: [ { id: L55, who: rook, text: "Every kid in this town climbs the Tower at twelve. Nobody climbs it alone." } ] }
+  - { id: B56, label: cta, lead: 0.0, min: 4.0, lines: [ { id: L56, who: rook, text: "If this hits ten thousand likes, I'll break the rule and tell you what's behind it." } ] }
+
+
+shots:
+  # ================================================================ THE RULE (the hill, the square, bright day)
+  # S01 B01: frame 1: the Great Tower on its hill, tall as a cloud; the class at its doors, looking up.
+  - id: S01
+    from: start
+    set: hill
+    light: *day
+    camera: { preset: wide, on: rook, params: { pos: [14, 3.5, 74], look: [0, 46, -12], lens: 66, push: 0.06 } }
+    cast:
+      rook:  { at: [-1.2, 5.5], facing: 180 }
+      juni:  { at: [1.2, 5.8], facing: 180 }
+      brann: { at: [3.6, 5.2], facing: 180 }
+      tess:  { at: [-3.6, 6.0], facing: 180 }
+      hugo:  { at: [-6.0, 6.6], facing: 180 }
+      bea:   { at: [6.0, 6.2], facing: 180 }
+      pell:  { at: [-6.6, 8.8], facing: 180 }
+      nell:  { at: [8.4, 7.0], facing: 180 }
+      wick:  { at: [10.8, 7.6], facing: 180 }
+    actions:
+      - { who: rook, do: look, target: top, at: 0.2, dur: 0.9 }
+      - { who: juni, do: look, target: top, at: 0.35, dur: 0.9 }
+      - { who: tess, do: look, target: top, at: 0.1, dur: 0.9 }
+      - { who: hugo, do: look, target: top, at: 0.5, dur: 0.9 }
+      - { who: bea, do: look, target: top, at: 0.25, dur: 0.9 }
+      - { who: nell, do: look, target: top, at: 0.4, dur: 0.9 }
+  # S02 B02: Rook on a stool at the apple stall, reaching for a hanging basket; he wobbles and grabs the post.
+  - id: S02
+    from: B02
+    set: square
+    light: *sq
+    camera: { preset: medium, on: rook, params: { pos: [-17.6, 5.6, 9.4], look: [-16.4, 5.0, 0.4], lens: 50 } }
+    cast:
+      rook: { at: [-15.43, 0.27], facing: -64, floor: 1.7 }
+    actions:
+      - { who: rook, do: reach, target: [-18.1, 6.0, 0.17], hand: R, at: 0, rise: 0.35, lean: 8 }
+      - { who: rook, do: decal, name: scared, at: 'L02@dizzy' }
+      - { who: rook, do: pose, roll: 14, armL: [-10, 0, 70], at: 'L02@dizzy', rise: 0.14, dur: 0.18 }
+      - { who: rook, do: pose, roll: -12, at: 'L02@dizzy+0.32', rise: 0.14, dur: 0.18 }
+      - { who: rook, do: reach, target: [-16.45, 4.5, -0.94], hand: L, at: 'L02@chair-0.25', rise: 0.2 }
+      - { who: rook, do: tremble, at: 'L02@dizzy', dur: 1.2 }
+    props:
+      - { kind: stool, at: [-15.43, 0.27], params: { h: 1.7 } }
+      - { kind: basket, at: [-18.1, 0.17], y: 5.55 }
+  # S03a B03: the Tower, older than the town, over the square's rooftops.
+  - id: S03a
+    from: B03
+    set: square
+    light: *sq
+    camera: { preset: wide, params: { pos: [2, 4.5, 12], look: [24, 42, -190], lens: 34, push: 0.05 } }
+    cast: {}
+  # S03b: inside: swinging logs over the shaft ("stairs, ropes and traps").
+  - id: S03b
+    from: 'L03@Stairs'
+    set: logs
+    light: *inside
+    camera: { preset: wide, params: { pos: [5.5, 6.5, 13], look: [0, 3, 0], lens: 58 } }
+    cast: {}
+    props: *logprops
+  # S03c: tilt up the Tower's wall into the cloud collar and beyond.
+  - id: S03c
+    from: 'L03@all'
+    set: hill
+    light: *day
+    camera: { preset: wide, params: { pos: [24, 6, 44], look: [0, 14, -12], lens: 52, keys: [ { at: 0, dur: 1.8, ease: inOut, look: [0, 96, -12] } ] } }
+    cast: {}
+  # S04a B04: a kid shoots out of a chute in the Tower wall into the hay pile.
+  - id: S04a
+    from: B04
+    set: hill
+    light: *day
+    camera: { preset: wide, on: wick, params: { pos: [27, 5.5, 15], look: [15, 3.5, -4], lens: 56 } }
+    cast:
+      wick:  { at: [9.8, -6.8], facing: 62, floor: 6.6 }
+      baker: { at: [21.4, 1.4], facing: 235 }
+    actions:
+      - { who: wick, do: appear, at: 'L04@chute-0.15', dur: 0.1, bounce: false }
+      - { who: wick, do: fly, path: [[17.75, 1.9, -2.6], [19.4, 2.0, -1.7]], at: 'L04@chute', dur: 0.85, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: wick, do: pose, legR: [-80, 0, 0], legL: [-80, 0, 0], armR: *up_r, armL: *up_l, at: 'L04@chute+0.01', rise: 0.1 }
+      - { who: wick, do: decal, name: shocked, at: 'L04@chute' }
+      - { who: baker, do: look, target: [19, 2, -1.6], at: 'L04@chute+0.3', dur: 0.4 }
+  # S04b: "In front of everyone": the villagers point and laugh.
+  - id: S04b
+    from: 'L04@In'
+    set: hill
+    light: *day
+    camera: { preset: two-shot, on: baker, with: smith, params: { pos: [17.5, 4.6, 0.5], look: [23.0, 4.0, 8.6], lens: 50 } }
+    cast:
+      baker: { at: [21.5, 8.5], facing: 215, decal: happy }
+      smith: { at: [24.6, 7.2], facing: 225, decal: happy }
+    actions:
+      - { who: baker, do: point, target: [19.4, 2, -1.7], hand: R, at: 0.05, dur: 1.0 }
+      - { who: smith, do: emote, emotion: excitement, at: 0.1, dur: 1.0 }
+  # S05 B05: push in on a cottage door marked with a column of notches.
+  - id: S05
+    from: B05
+    set: doors
+    light: *sq
+    camera: { preset: wide, params: { pos: [9.4, 4.8, 0.5], look: [9.2, 4.6, 14.2], lens: 44, push: 0.18 } }
+    cast: {}
+    props:
+      - { kind: cottage, at: [8, 20], facing: 180, params: { w: 12, d: 11, storeys: 2, wall: '#efd9c0', roof: '#a8553a', shutter: '#4a8a5a', door: '#6a4228', seed: 21 } }
+      - { kind: notchMarks, at: [9.6, 14.18], y: 4.3, facing: 180, params: { n: 12, w: 0.8 } }
+  # S06a B06: the baker at her door: four notches.
+  - id: S06a
+    from: B06
+    set: doors
+    light: *sq
+    camera: { preset: medium, on: baker, params: { pos: [14.2, 4.4, 5.4], look: [10.4, 3.9, 13.4], lens: 50 } }
+    cast:
+      baker: { at: [11.2, 12.4], facing: 200, decal: happy }
+    actions:
+      - { who: baker, do: point, target: [9.6, 4.3, 14.18], hand: L, at: 0.15, dur: 1.2 }
+    props:
+      - { kind: cottage, at: [8, 20], facing: 180, params: { w: 12, d: 11, storeys: 2, wall: '#f6e6c4', roof: '#c8803a', shutter: '#b8584a', door: '#8a5a34', seed: 22 } }
+      - { kind: notchMarks, at: [9.6, 14.18], y: 4.3, facing: 180, params: { n: 4, w: 0.8 } }
+  # S06b: the blacksmith at his door: twenty notches.
+  - id: S06b
+    from: 'L06@blacksmith'
+    set: doors
+    light: *sq
+    camera: { preset: medium, on: smith, params: { pos: [14.2, 4.6, 5.2], look: [10.4, 4.2, 13.4], lens: 50 } }
+    cast:
+      smith: { at: [11.3, 12.4], facing: 200, decal: happy }
+    actions:
+      - { who: smith, do: emote, emotion: smugness, at: 0.1 }
+    props:
+      - { kind: cottage, at: [8, 20], facing: 180, params: { w: 12, d: 11, storeys: 2, wall: '#d8d0c4', roof: '#5a5a66', shutter: '#3a3a44', door: '#4a3a2e', seed: 23 } }
+      - { kind: notchMarks, at: [9.6, 14.18], y: 4.8, facing: 180, params: { n: 20, w: 0.8 } }
+  # S07a B07: the Warden on the stage, tapping her notched staff.
+  - id: S07a
+    from: B07
+    set: square
+    light: *sq
+    camera: { preset: low-pov, on: warden, params: { pos: [1.0, 2.0, -10.5], look: [0, 6.5, -18.4], lens: 52 } }
+    cast:
+      warden: { at: [0, -18.4], facing: camera, floor: 2.2 }
+    actions:
+      - { who: warden, do: pose, armR: [-40, 0, 8], at: 0.3, rise: 0.12, dur: 0.12 }
+      - { who: warden, do: pose, armR: [-40, 0, 8], at: 0.75, rise: 0.12, dur: 0.12 }
+      - { who: warden, do: look, target: camera, at: 0.1, dur: 0.4 }
+    props:
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+  # S07b: the villagers, deadpan; they've heard it before.
+  - id: S07b
+    from: 'L07@She'
+    set: square
+    light: *sq
+    camera: { preset: two-shot, on: baker, with: smith, params: { pos: [0.3, 4.6, -20.5], look: [0.0, 4.4, -8.8], lens: 44 } }
+    cast:
+      baker: { at: [-1.8, -8.6], facing: 180, decal: deadpan }
+      smith: { at: [1.9, -9.0], facing: 175, decal: deadpan }
+    actions:
+      - { who: baker, do: look, target: [-1.8, 14, -12], at: 0.15, dur: 0.35 }
+      - { who: smith, do: look, target: [1.9, 14, -12], at: 0.3, dur: 0.35 }
+  # S08a B08: the Tower's top, lost in the cloud.
+  - id: S08a
+    from: B08
+    set: hill
+    light: *day
+    camera: { preset: wide, params: { pos: [30, 72, 40], look: [0, 98, -12], lens: 46, push: 0.05 } }
+    cast: {}
+  # S08b: the founders' statue: two stone kids, one hand each on a round door (the plant).
+  - id: S08b
+    from: 'L08@last'
+    set: square
+    light: *sq
+    camera: { preset: wide, params: { pos: [1.0, 6.0, 5.3], look: [9.5, 5.6, -10.5], lens: 60, push: 0.1 } }
+    cast: {}
+  # S09a B09: Gran on her bench outside her cottage; Rook beside her.
+  - id: S09a
+    from: B09
+    set: doors
+    light: *granlight
+    camera: { preset: two-shot, on: gran, with: rook, params: { pos: [-7.4, 4.8, 1.5], look: [-7.2, 4.5, 14], lens: 52 } }
+    cast:
+      gran: { at: [-8.8, 12.9], facing: 175, decal: happy }
+      rook: { at: [-5.3, 11.2], facing: 240 }
+    actions:
+      - { who: gran, do: sit, seat: 1.9, at: -1 }
+    props: *granhouse
+  # S09b: insert: carved on her door, two hands on one round door.
+  - id: S09b
+    from: 'L09@She'
+    set: doors
+    light: *granlight
+    camera: { preset: insert, target: [-6, 5.6, 14.16], params: { pos: [-6, 5.5, 5.5], look: [-6, 5.6, 14.16], lens: 36, push: 0.08 } }
+    cast: {}
+    props: *granhouse
+  # S09c: "Don't climb it alone." Gran wags a finger.
+  - id: S09c
+    from: 'L09@Dont'
+    set: doors
+    light: *granlight
+    camera: { preset: mcu, on: gran, params: { pos: [-8.4, 4.7, 8.2], look: [-8.8, 4.1, 12.9], lens: 44 } }
+    cast:
+      gran: { at: [-8.8, 12.9], facing: 175 }
+    actions:
+      - { who: gran, do: sit, seat: 1.9, at: -1 }
+      - { who: gran, do: point, target: [-8.5, 5.4, 8.6], hand: R, at: 0.1, dur: 1.2 }
+      - { who: gran, do: look, target: [-9.6, 4.6, 8.4], at: 0.35, dur: 0.18 }
+      - { who: gran, do: look, target: [-7.6, 4.6, 8.4], at: 0.6, dur: 0.18 }
+      - { who: gran, do: look, target: camera, at: 0.85, dur: 0.2 }
+    props: *granhouse
+  # S10 B10: Brann scales the well and stands on its roof; the kids cheer.
+  - id: S10
+    from: B10
+    set: square
+    light: *sq
+    camera: { preset: wide, on: brann, params: { pos: [-8.0, 3.2, 4.0], look: [-14, 7.4, -12], lens: 56, push: 0.06 } }
+    cast:
+      brann: { at: [-11.4, -10.0], facing: -125 }
+      tess:  { at: [-9.4, -6.4], facing: -150, decal: happy }
+      hugo:  { at: [-12.4, -5.4], facing: 175, decal: happy }
+      bea:   { at: [-16.6, -6.0], facing: 150, decal: happy }
+      pell:  { at: [-18.8, -8.4], facing: 115, decal: happy }
+    actions:
+      - { who: brann, do: fly, path: [[-12.6, 4.6, -11.0], [-13.6, 9.4, -11.8]], at: 0.25, dur: 1.3, ease: inOut, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: brann, do: pose, armR: *up_r, armL: [-60, 0, 30], at: 0.26, rise: 0.15, dur: 0.3 }
+      - { who: brann, do: pose, armL: *up_l, armR: [-60, 0, -30], at: 0.7, rise: 0.15, dur: 0.3 }
+      - { who: brann, do: turn, to: 30, at: 1.6, dur: 0.4 }
+      - { who: brann, do: pose, armR: *up_r, armL: *up_l, at: 1.9, rise: 0.25 }
+      - { who: tess, do: wave, at: 1.9, dur: 1.0 }
+      - { who: hugo, do: emote, emotion: excitement, at: 2.0, dur: 1.2 }
+      - { who: bea, do: wave, hand: L, at: 2.1, dur: 1.0 }
+      - { who: pell, do: emote, emotion: excitement, at: 2.0, dur: 1.2 }
+  # S11a B11: Rook wobbles on the stage step.
+  - id: S11a
+    from: B11
+    set: square
+    light: *sq
+    camera: { preset: medium, on: rook, params: { pos: [-0.6, 4.6, -6.5], look: [-1.0, 4.0, -15.6], lens: 50 } }
+    cast:
+      rook: { at: [-1.0, -15.6], facing: 0, floor: 1.1, decal: scared }
+    actions:
+      - { who: rook, do: pose, roll: 14, armR: [0, 0, -80], armL: [0, 0, 80], at: 0.1, rise: 0.15, dur: 0.2 }
+      - { who: rook, do: pose, roll: -14, at: 0.45, rise: 0.15, dur: 0.2 }
+      - { who: rook, do: pose, roll: 10, at: 0.8, rise: 0.15, dur: 0.2 }
+  # S11b: from the step: Brann points; the kids laugh. Juni, at the back, doesn't.
+  - id: S11b
+    from: 'L11@After'
+    set: square
+    light: *sq
+    camera: { preset: wide, on: brann, params: { pos: [0.0, 8.6, -24.0], look: [0.3, 4.0, -9.5], lens: 42 } }
+    cast:
+      brann: { at: [0.2, -10.8], facing: 182 }
+      tess:  { at: [-1.4, -9.9], facing: 172, decal: happy }
+      hugo:  { at: [0.9, -7.9], facing: 182, decal: happy }
+      bea:   { at: [1.8, -9.9], facing: 190, decal: happy }
+      pell:  { at: [-2.7, -8.7], facing: 168, decal: happy }
+      nell:  { at: [3.0, -8.6], facing: 195, decal: happy }
+    actions:
+      - { who: brann, do: point, target: [-1.0, 5.6, -15.6], hand: R, at: 0.05, dur: 1.2 }
+      - { who: tess, do: emote, emotion: excitement, at: 0.1, dur: 1.2 }
+      - { who: hugo, do: emote, emotion: excitement, at: 0.15, dur: 1.2 }
+      - { who: bea, do: emote, emotion: excitement, at: 0.05, dur: 1.2 }
+      - { who: pell, do: emote, emotion: excitement, at: 0.2, dur: 1.2 }
+      - { who: nell, do: emote, emotion: excitement, at: 0.1, dur: 1.2 }
+  # S12 B12: Juni, the only one not laughing, with her snail on her shoulder.
+  - id: S12
+    from: B12
+    set: square
+    light: *sq
+    camera: { preset: medium, on: juni, params: { pos: [-3.7, 5.2, 6.0], look: [-4.4, 4.6, -2.0], lens: 44, push: 0.06 } }
+    cast:
+      juni:   { at: [-4.5, -2.0], facing: camera }
+      rocket: { at: [-3.6, -2.0], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: reach, target: rocket, hand: L, at: 0.4, rise: 0.5 }
+      - { who: juni, do: decal, name: happy, at: 'L12@snail' }
+  # S13 B13: close on Rocket: one slow blink.
+  - id: S13
+    from: B13
+    set: square
+    light: *sq
+    camera: { preset: cu, on: rocket, params: { pos: [-0.9, 4.9, 0.2], look: [-3.6, 4.35, -2.0], lens: 34, push: 0.05 } }
+    cast:
+      juni:   { at: [-4.5, -2.0], facing: 0 }
+      rocket: { at: [-3.6, -2.0], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rocket, do: blink, at: 'L13@not', dur: 0.45 }
+
+  # ================================================================ CLIMBING DAY (the hill; inside, sunbeams)
+  # S14a B14: Climbing Day: the class lined up at the great doors, the Warden, the crowd, the flagpoles.
+  - id: S14a
+    from: B14
+    set: hillDoor
+    light: *day
+    camera: { preset: wide, on: warden, params: { pos: [9, 5.2, 30], look: [-4, 9, 0], lens: 62 } }
+    cast:
+      warden: { at: [4.2, 3.6], facing: 200 }
+      rook:   { at: [-1.6, 8.2], facing: 180, decal: scared }
+      juni:   { at: [0.8, 8.6], facing: 185 }
+      brann:  { at: [-4.4, 7.0], facing: 165 }
+      tess:   { at: [3.2, 9.4], facing: 190 }
+      hugo:   { at: [-6.6, 9.6], facing: 170 }
+      bea:    { at: [5.4, 10.6], facing: 195 }
+      pell:   { at: [-3.2, 10.8], facing: 175 }
+      nell:   { at: [2.0, 11.6], facing: 185 }
+      wick:   { at: [-0.4, 12.4], facing: 180 }
+      baker:  { at: [11, 14], facing: 220 }
+      smith:  { at: [14, 11], facing: 235 }
+      gran:   { at: [12.6, 16.6], facing: 215 }
+      rocket: { at: [1.7, 8.6], facing: 0 }
+    actions:
+      - *rocket_on
+    props:
+      - { kind: greatTower, id: gt, at: [0, -12], params: { h: 110, clouds: 0.72, open: 0 } }
+      - { kind: horn, id: horn, hold: { who: warden, hand: L } }
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+  # S14b: the Warden blows the long horn.
+  - id: S14b
+    from: 'L14@Warden'
+    set: hillDoor
+    light: *day
+    camera: { preset: low-pov, on: warden, params: { pos: [2.5, 1.5, -0.3], look: [4.0, 4.6, 3.6], lens: 66 } }
+    cast:
+      warden: { at: [4.2, 3.6], facing: 200 }
+    actions:
+      - { who: warden, do: reach, target: [3.9, 4.6, 2.75], hand: L, at: 0, rise: 0.25 }
+      - { who: warden, do: pose, lean: -8, head: [-12, 0, 0], at: 0.2, rise: 0.3 }
+    props:
+      - { kind: greatTower, id: gt, at: [0, -12], params: { h: 110, clouds: 0.72, open: 0 } }
+      - { kind: horn, id: horn, hold: { who: warden, hand: L } }
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+  # S14c: the great doors swing open; the kids run in (Brann first; Rook last).
+  - id: S14c
+    from: 'L14@doors'
+    set: hillDoor
+    light: *day
+    camera: { preset: wide, on: rook, params: { pos: [3, 6.5, 24], look: [0, 7, -2], lens: 60 } }
+    cast:
+      rook:   { at: [-1.6, 8.2], facing: 180, decal: scared }
+      juni:   { at: [0.8, 8.6], facing: 185 }
+      brann:  { at: [-4.4, 7.0], facing: 165 }
+      tess:   { at: [3.2, 9.4], facing: 190 }
+      hugo:   { at: [-6.6, 9.6], facing: 170 }
+      bea:    { at: [5.4, 10.6], facing: 195 }
+      pell:   { at: [-3.2, 10.8], facing: 175 }
+      nell:   { at: [2.0, 11.6], facing: 185 }
+      wick:   { at: [-0.4, 12.4], facing: 180 }
+      rocket: { at: [1.7, 8.6], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: brann, do: run, to: [-1.0, -2.0], at: 0.25 }
+      - { who: brann, do: vanish, at: 1.25, dur: 0 }
+      - { who: tess, do: run, to: [1.2, -2.0], at: 0.45 }
+      - { who: hugo, do: run, to: [-2.2, -2.0], at: 0.5 }
+      - { who: bea, do: run, to: [2.4, -2.0], at: 0.55 }
+      - { who: pell, do: run, to: [-1.6, -2.0], at: 0.6 }
+      - { who: nell, do: run, to: [0.8, -2.0], at: 0.65 }
+      - { who: wick, do: run, to: [0.0, -2.0], at: 0.7 }
+      - { who: juni, do: walk, to: [0.6, 3.6], at: 0.7 }
+      - { who: rook, do: walk, to: [-1.2, 5.2], at: 0.9, speed: 1.6 }
+    props:
+      - { kind: greatTower, id: gt, at: [0, -12], params: { h: 110, clouds: 0.72, open: 0 }, keys: [ { at: 0.05, dur: 0.9, ease: out, pose: { open: 0.85 } } ] }
+  # S15a B15: the row of flagpoles at the Tower's foot, one flag per climber, all at the bottom.
+  - id: S15a
+    from: B15
+    set: hillOpen
+    light: *day
+    camera: { preset: wide, params: { pos: [-3.5, 4.5, 22], look: [-19, 8.5, 8], lens: 52, push: 0.06 } }
+    cast: {}
+  # S15b: "You have until sunset": the town gathers on the hill.
+  - id: S15b
+    from: 'L15@You'
+    set: hillOpen
+    light: *day
+    camera: { preset: wide, on: warden, params: { pos: [24, 6.5, 28], look: [7, 4.5, 8], lens: 58 } }
+    cast:
+      warden: { at: [4.2, 3.6], facing: 200 }
+      baker:  { at: [10.5, 11.0], facing: 215 }
+      smith:  { at: [13.6, 9.2], facing: 230 }
+      gran:   { at: [8.2, 13.6], facing: 200 }
+    props:
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+  # S16a B16: Brann takes the spiral stair two steps at a time.
+  - id: S16a
+    from: B16
+    set: stairs
+    light: *inside
+    camera: { preset: wide, on: brann, params: { pos: [3.5, 6.5, 5.5], look: [-9.5, 6.8, 0], lens: 70 } }
+    cast:
+      brann: { at: [-7.06, -8.63], facing: -40, floor: 1.24 }
+    actions:
+      - { who: brann, do: fly, path: [[-8.80, 1.86, -6.85], [-10.10, 2.48, -4.71], [-10.89, 3.10, -2.36], [-11.15, 3.72, 0.14], [-10.84, 4.34, 2.62], [-9.99, 4.96, 4.96], [-8.63, 5.58, 7.06]], at: 0.05, dur: 0.95, ease: linear, flap: 0, bank: false, pitch: 0 }
+      - { who: brann, do: pose, armR: [-50, 0, 0], armL: [40, 0, 0], lean: 14, at: 0.05, rise: 0.1 }
+  # S16b: outside, his red flag rockets up its pole.
+  - id: S16b
+    from: 'L16@like'
+    set: hillB16
+    light: *day
+    camera: { preset: wide, params: { pos: [-9.0, 2.2, 19], look: [-14, 9.5, 7], lens: 48 } }
+    cast: {}
+    props:
+      - { kind: flagpole, id: f3, at: [-13.9, 7.2], facing: 20, params: { h: 16, color: '#d8453a', raise: 0.03, mark: 0.62 }, keys: [ { at: 0.05, dur: 0.5, ease: out, pose: { raise: 0.5 } } ] }
+      - { kind: glowBurst, id: pop, pos: [-12.7, 9.6, 7.6], params: { r: 0.9, color: '#ffe08a' }, keys: [ { at: 0.5, dur: 0.06, pose: { k: 1 } }, { at: 0.6, dur: 0.35, pose: { k: 0 } } ] }
+  # S17a B17: outside, Rook's green flag still at the bottom; Brann's high above.
+  - id: S17a
+    from: B17
+    set: hillB17
+    light: *day
+    camera: { preset: wide, params: { pos: [-5.5, 1.8, 14.0], look: [-10.5, 5.6, 6.4], lens: 52, push: 0.05 } }
+    cast: {}
+  # S17b: Rook frozen on the first step, gripping the rail with both hands.
+  - id: S17b
+    from: 'L17@I'
+    set: stairs
+    light: *inside
+    camera: { preset: medium, on: rook, params: { pos: [-1.2, 5.0, -2.4], look: [-4.4, 3.4, -9.2], lens: 48, push: 0.06 } }
+    cast:
+      rook: { at: [-4.72, -9.49], facing: 26, floor: 0.62, decal: scared }
+    actions:
+      - { who: rook, do: reach, target: [-5.0, 3.46, -8.19], hand: R, at: -1, rise: 0, curl: 1 }
+      - { who: rook, do: reach, target: [-3.5, 2.98, -8.94], hand: L, at: -1, rise: 0, curl: 1 }
+      - { who: rook, do: pose, lean: -6, at: 0, rise: 0.2 }
+      - { who: rook, do: tremble, at: 0, dur: 2.0 }
+  # S18a B18: floor two tips sideways; Tess, Hugo and Bea slide off into the dark.
+  - id: S18a
+    from: B18
+    set: tip
+    light: *inside
+    camera: { preset: wide, on: hugo, params: { pos: [-3.5, 9.5, 15], look: [3.0, 0.5, 0], lens: 58 } }
+    cast:
+      tess: { at: [0.6, -0.8], facing: 20 }
+      hugo: { at: [3.2, 1.8], facing: -10 }
+      bea:  { at: [5.0, -1.2], facing: 30 }
+      rook: { at: [-6.4, 5.0], facing: 100 }
+      juni: { at: [-7.6, 2.8], facing: 95 }
+    actions:
+      - { who: tess, do: decal, name: shocked, at: 'L18@tipped' }
+      - { who: hugo, do: decal, name: shocked, at: 'L18@tipped' }
+      - { who: bea, do: decal, name: shocked, at: 'L18@tipped' }
+      - { who: tess, do: pose, armR: *up_r, armL: *up_l, at: 'L18@tipped', rise: 0.15 }
+      - { who: hugo, do: pose, armR: *up_r, armL: *up_l, at: 'L18@tipped', rise: 0.15 }
+      - { who: bea, do: pose, armR: *up_r, armL: *up_l, at: 'L18@tipped', rise: 0.15 }
+      - { who: tess, do: fly, path: [[7.0, -0.6, -0.8], [7.8, -6.5, -0.8]], at: 'L18@tipped+0.15', dur: 0.65, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: hugo, do: fly, path: [[7.0, -0.6, 1.8], [7.8, -6.5, 1.8]], at: 'L18@tipped+0.1', dur: 0.55, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: bea, do: fly, path: [[7.0, -0.6, -1.2], [7.8, -6.5, -1.2]], at: 'L18@tipped+0.05', dur: 0.4, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: tess, do: vanish, at: 'L18@tipped+0.8', dur: 0 }
+      - { who: hugo, do: vanish, at: 'L18@tipped+0.65', dur: 0 }
+      - { who: bea, do: vanish, at: 'L18@tipped+0.45', dur: 0 }
+      - { who: rook, do: decal, name: shocked, at: 'L18@tipped+0.1' }
+      - { who: rook, do: startle, at: 'L18@tipped+0.1' }
+    props:
+      - { kind: tipFloor, id: tipf, at: [2.4, 0.5], params: { w: 9, d: 7, tip: 0 }, keys: [ { at: 'L18@tipped', dur: 0.3, ease: in, pose: { tip: -0.6 } } ] }
+  # S18b: outside, three kids pop out of the chute into the hay, one after another.
+  - id: S18b
+    from: 'L18@went'
+    set: hillB17
+    light: *day
+    camera: { preset: wide, on: hugo, params: { pos: [27, 5.5, 15], look: [15, 3.5, -4], lens: 56 } }
+    cast:
+      tess:  { at: [9.8, -6.8], facing: 62, floor: 6.6 }
+      hugo:  { at: [9.8, -6.8], facing: 62, floor: 6.6 }
+      bea:   { at: [9.8, -6.8], facing: 62, floor: 6.6 }
+      baker: { at: [21.4, 1.4], facing: 235, decal: happy }
+    actions:
+      - { who: bea, do: appear, at: 0.0, dur: 0.08, bounce: false }
+      - { who: bea, do: fly, path: [[17.75, 1.9, -2.6], [19.6, 2.3, -0.7]], at: 0.05, dur: 0.6, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: hugo, do: appear, at: 0.3, dur: 0.08, bounce: false }
+      - { who: hugo, do: fly, path: [[17.75, 1.9, -2.6], [20.4, 2.1, -1.6]], at: 0.35, dur: 0.6, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: tess, do: appear, at: 0.6, dur: 0.08, bounce: false }
+      - { who: tess, do: fly, path: [[17.75, 1.9, -2.6], [18.8, 2.0, -2.4]], at: 0.65, dur: 0.6, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: bea, do: pose, legR: [-80, 0, 0], legL: [-80, 0, 0], armR: *up_r, armL: *up_l, at: 0.06, rise: 0.1 }
+      - { who: hugo, do: pose, legR: [-80, 0, 0], legL: [-80, 0, 0], armR: *up_r, armL: *up_l, at: 0.36, rise: 0.1 }
+      - { who: tess, do: pose, legR: [-80, 0, 0], legL: [-80, 0, 0], armR: *up_r, armL: *up_l, at: 0.66, rise: 0.1 }
+      - { who: baker, do: emote, emotion: excitement, at: 0.5, dur: 1.0 }
+  # S19a B19: floor nine: the stair folds flat into a slide under Rook; down he goes, on his face.
+  - id: S19a
+    from: B19
+    set: fold
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [10.5, 6.8, 3.5], look: [0, 5.8, 0.0], lens: 58, keys: [ { at: 'L19@slide', dur: 1.3, look: [0, 2.6, 5.5] } ] } }
+    cast:
+      rook: { at: [0, -0.3], facing: 180, floor: 4.2 }
+    actions:
+      - { who: rook, do: decal, name: shocked, at: 'L19@folded' }
+      - { who: rook, do: fall, dir: forward, angle: 55, at: 'L19@folded+0.05', dur: 0.3 }
+      - { who: rook, do: fly, path: [[0, 0.75, 5.8], [0, 0.6, 8.6]], at: 'L19@slide', dur: 1.3, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+    props:
+      - { kind: foldStairs, id: fs, at: [0, 5.2], params: { n: 9, run: 0.85, rise: 0.6, w: 3.6, fold: 0 }, keys: [ { at: 'L19@folded', dur: 0.35, ease: in, pose: { fold: 1 } } ] }
+  # S19b: low at the stair foot: he slides in face first and stops.
+  - id: S19b
+    from: 'L19@I'
+    set: fold
+    light: *inside
+    camera: { preset: low-pov, on: rook, params: { pos: [6.5, 3.0, 2.0], look: [0, 1.2, 8.0], lens: 52 } }
+    cast:
+      rook: { at: [0, 2.0], facing: 180, floor: 2.3, decal: shocked }
+    actions:
+      - { who: rook, do: fall, dir: forward, angle: 55, at: -1, dur: 0.3 }
+      - { who: rook, do: fly, path: [[0, 0.6, 5.8], [0, 0.5, 8.8]], at: 0, dur: 0.9, ease: out, flap: 0, face: false, bank: false, pitch: 0 }
+    props:
+      - { kind: foldStairs, id: fs, at: [0, 5.2], params: { n: 9, run: 0.85, rise: 0.6, w: 3.6, fold: 1 } }
+  # S20a B20: outside, Rook's green flag sinks to the bottom.
+  - id: S20a
+    from: B20
+    set: hillB20
+    light: *day
+    camera: { preset: wide, params: { pos: [-4.5, 3.0, 16], look: [-9.5, 5.6, 6.0], lens: 48 } }
+    cast: {}
+    props:
+      - { kind: flagpole, id: f1, at: [-8.5, 6.0], facing: 20, params: { h: 16, color: '#4aa84a', raise: 0.12, mark: 0.62 }, keys: [ { at: 'L20@dropped', dur: 0.5, ease: in, pose: { raise: 0.0 } } ] }
+  # S20b: the whole town laughs (all but Gran).
+  - id: S20b
+    from: 'L20@The'
+    set: hillB20s
+    light: *day
+    camera: { preset: wide, on: baker, params: { pos: [4.5, 4.8, 9.5], look: [12, 4.2, 13], lens: 52 } }
+    cast:
+      baker:  { at: [10.6, 11.6], facing: -100, decal: happy }
+      smith:  { at: [13.2, 13.6], facing: -105, decal: happy }
+      warden: { at: [11.8, 15.6], facing: -100, decal: happy }
+      tess:   { at: [9.0, 14.4], facing: -95, decal: happy }
+      hugo:   { at: [14.8, 10.6], facing: -110, decal: happy }
+      bea:    { at: [12.2, 9.2], facing: -95, decal: happy }
+      gran:   { at: [16.0, 15.2], facing: -100 }
+    actions:
+      - { who: baker, do: emote, emotion: excitement, at: 0.05, dur: 1.2 }
+      - { who: smith, do: emote, emotion: excitement, at: 0.1, dur: 1.2 }
+      - { who: tess, do: emote, emotion: excitement, at: 0.0, dur: 1.2 }
+      - { who: hugo, do: point, target: [-8.5, 3, 6], hand: R, at: 0.1, dur: 1.0 }
+      - { who: bea, do: emote, emotion: excitement, at: 0.15, dur: 1.2 }
+      - { who: warden, do: emote, emotion: smugness, at: 0.1 }
+    props:
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+  # S21a B21: Brann leans over the high ledge and waves down.
+  - id: S21a
+    from: B21
+    set: ladder
+    light: *inside
+    camera: { preset: low-pov, on: brann, params: { pos: [5.2, 2.6, 6.5], look: [2.2, 10.5, -5.0], lens: 55 } }
+    cast:
+      brann: { at: [2.2, -5.0], facing: 0, floor: 8 }
+    actions:
+      - { who: brann, do: pose, lean: 22, at: 0, rise: 0.3 }
+      - { who: brann, do: wave, hand: R, at: 'L21@waved-0.2', dur: 1.4 }
+  # S21b: "Bye, Wobbles." From Brann's ledge: Rook far below, looking up.
+  - id: S21b
+    from: 'L21@Bye'
+    set: ladder
+    light: *inside
+    camera: { preset: overhead, on: rook, params: { pos: [0.4, 13.0, -4.6], look: [1.5, 0.5, 4.0], lens: 50 } }
+    cast:
+      rook: { at: [1.5, 4.2], facing: 180, decal: sad }
+      juni: { at: [3.8, 5.4], facing: 185 }
+      pell: { at: [-3.0, 3.6], facing: 170 }
+      nell: { at: [-1.0, 6.6], facing: 175 }
+      wick: { at: [5.2, 2.6], facing: 195 }
+      rocket: { at: [4.7, 5.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: look, target: [0.6, 13, -5], at: -1, dur: 0.3 }
+      - { who: juni, do: look, target: [0.6, 13, -5], at: -1, dur: 0.3 }
+      - { who: pell, do: look, target: [0.6, 13, -5], at: -1, dur: 0.3 }
+      - { who: nell, do: look, target: [0.6, 13, -5], at: -1, dur: 0.3 }
+      - { who: wick, do: look, target: [0.6, 13, -5], at: -1, dur: 0.3 }
+  # S22 B22: Brann hauls the rope ladder up over the ledge; the kids below are stuck.
+  - id: S22
+    from: B22
+    set: ladderKey
+    light: *inside
+    camera: { preset: wide, on: brann, params: { pos: [2.5, 7.6, 15.5], look: [0, 7.0, -4.0], lens: 64 } }
+    cast:
+      brann: { at: [0.6, -5.6], facing: 0, floor: 8 }
+      rook:  { at: [1.6, 4.4], facing: 180 }
+      juni:  { at: [4.0, 5.4], facing: 190 }
+      pell:  { at: [-3.0, 3.6], facing: 170 }
+      nell:  { at: [-1.0, 6.6], facing: 175 }
+      wick:  { at: [5.6, 2.4], facing: 200 }
+      rocket: { at: [4.9, 5.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: brann, do: reach, target: [-0.3, 7.4, -4.3], hand: L, at: 0, rise: 0.3, lean: 25 }
+      - { who: brann, do: reach, target: [0.5, 7.4, -4.3], hand: R, at: 0, rise: 0.3 }
+      - { who: brann, do: pose, armR: [-150, 0, 0], armL: [-150, 0, 0], lean: -6, at: 'L22@pulled+0.5', rise: 0.4 }
+      - { who: rook, do: look, target: brann, at: 0.2, dur: 0.4 }
+      - { who: juni, do: look, target: brann, at: 0.3, dur: 0.4 }
+      - { who: pell, do: look, target: brann, at: 0.1, dur: 0.4 }
+      - { who: nell, do: look, target: brann, at: 0.25, dur: 0.4 }
+      - { who: wick, do: look, target: brann, at: 0.15, dur: 0.4 }
+      - { who: rook, do: decal, name: sad, at: 'L22@nobody' }
+    props:
+      - { kind: ropeLadder, id: lad, at: [0, -4.3], params: { len: 7.8, up: 0 }, keys: [ { at: 'L22@pulled', dur: 1.3, ease: inOut, pose: { up: 1 } } ] }
+
+  # ================================================================ THE LOW POINT (soft grade)
+  # S23a B23: the ladder bundled at the top of the empty ledge; Rook looks up at it.
+  - id: S23a
+    from: B23
+    set: ladderUp
+    light: *inside
+    camera: { preset: low-pov, on: rook, params: { pos: [6.6, 3.2, 9.4], look: [0.5, 7.8, -4.5], lens: 56 } }
+    cast:
+      rook: { at: [3.7, 4.5], facing: 195, decal: sad }
+    actions:
+      - { who: rook, do: look, target: [0, 9, -4.5], at: -1, dur: 0.3 }
+    post: { grade: sad }
+  # S23b: one by one, the others pull the quit rope and slide away; Rook sits and watches.
+  - id: S23b
+    from: 'L23@One'
+    set: ladderUp
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [-6.0, 7.5, 12.0], look: [6.5, 3.0, 4.5], lens: 58 } }
+    cast:
+      rook: { at: [2.0, 5.5], facing: 55, decal: sad }
+      pell: { at: [9.35, 5.4], facing: 60 }
+      nell: { at: [8.0, 3.9], facing: 65 }
+      wick: { at: [6.7, 2.5], facing: 65 }
+    actions:
+      - { who: rook, do: sit, seat: 0.35, at: -1 }
+      - { who: pell, do: reach, target: [10.6, 2.6, 6.1], hand: R, at: 0.0, rise: 0.25 }
+      - { who: pell, do: vanish, at: 0.35, dur: 0.12 }
+      - { who: nell, do: walk, to: [9.35, 5.4], at: 0.25, dur: 0.3 }
+      - { who: nell, do: reach, target: [10.6, 2.6, 6.1], hand: R, at: 0.55, rise: 0.2 }
+      - { who: nell, do: vanish, at: 0.8, dur: 0.12 }
+      - { who: wick, do: walk, to: [9.35, 5.4], at: 0.7, dur: 0.35 }
+      - { who: wick, do: reach, target: [10.6, 2.6, 6.1], hand: R, at: 1.0, rise: 0.2 }
+      - { who: wick, do: vanish, at: 1.25, dur: 0.12 }
+    post: { grade: sad }
+  # S24a B24: the quit rope on the wall; Rook walks to it.
+  - id: S24a
+    from: B24
+    set: ivy
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [0.5, 5.5, 3.5], look: [6.4, 3.4, -8.0], lens: 52 } }
+    cast:
+      rook: { at: [3.8, -4.2], facing: 150, decal: sad }
+    actions:
+      - { who: rook, do: walk, to: [6.9, -8.2], at: 0.3, speed: 1.6, face: 140 }
+    post: { grade: sad }
+  # S24b: insert: his hand closes on the red quit rope.
+  - id: S24b
+    from: 'L24@I'
+    set: ivy
+    light: *inside
+    camera: { preset: insert, target: [7.85, 2.35, -9.35], params: { pos: [9.2, 2.9, -8.4], look: [7.85, 2.4, -9.35], lens: 40 } }
+    cast:
+      rook: { at: [6.9, -8.2], facing: 140, decal: sad }
+    actions:
+      - { who: rook, do: reach, target: [7.85, 2.35, -9.35], hand: R, at: 0.05, rise: 0.5, curl: 1 }
+    post: { grade: sad }
+  # S25 B25: Juni sits down next to him, Rocket on her shoulder.
+  - id: S25
+    from: B25
+    set: ivy
+    light: *inside
+    camera: { preset: two-shot, on: juni, with: rook, params: { pos: [3.0, 4.2, -1.0], look: [5.0, 2.4, -8.0], lens: 50 } }
+    cast:
+      rook:   { at: [6.1, -7.5], facing: -30, decal: sad }
+      juni:   { at: [0.2, -6.0], facing: 100 }
+      rocket: { at: [1.1, -6.0], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: sit, seat: 0.35, at: -1 }
+      - { who: juni, do: walk, to: [3.8, -8.3], at: 0.2, speed: 2.4, face: 10 }
+      - { who: juni, do: sit, seat: 0.35, at: 2.2, dur: 0.5 }
+      - { who: rook, do: look, target: juni, at: 1.4, dur: 0.5 }
+    post: { grade: sad }
+  # S26a B26: "Slow still gets there." Juni, smiling.
+  - id: S26a
+    from: B26
+    set: ivy
+    light: *inside
+    camera: { preset: mcu, on: juni, params: { pos: [5.6, 4.2, -5.6], look: [3.8, 3.8, -8.3], lens: 46 } }
+    cast:
+      rook:   { at: [6.1, -7.5], facing: -30, decal: sad }
+      juni:   { at: [3.8, -8.3], facing: 10, decal: happy }
+      rocket: { at: [4.7, -8.3], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: sit, seat: 0.35, at: -1 }
+      - { who: juni, do: sit, seat: 0.35, at: -1 }
+      - { who: juni, do: look, target: rook, at: 0.2, dur: 0.4 }
+    post: { grade: sad }
+  # S26b: she stands and pulls the ivy curtain off the wall.
+  - id: S26b
+    from: 'L26@And'
+    set: ivyKey
+    light: *inside
+    camera: { preset: wide, on: juni, params: { pos: [2.0, 5.5, 2.0], look: [0.5, 5.0, -10.5], lens: 58 } }
+    cast:
+      rook:   { at: [4.4, -8.0], facing: 200 }
+      juni:   { at: [1.4, -9.4], facing: 180 }
+      rocket: { at: [2.3, -9.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: sit, seat: 0.35, at: -1 }
+      - { who: rook, do: look, target: juni, at: -1, dur: 0.3 }
+      - { who: juni, do: reach, target: [1.0, 5.4, -11.0], hand: R, at: 0, rise: 0.35 }
+      - { who: juni, do: pose, lean: -14, armR: [-120, 0, -20], at: 'L26@pulled', rise: 0.35 }
+      - { who: rook, do: decal, name: shocked, at: 'L26@pulled+0.4' }
+    props:
+      - { kind: handholdWall, id: ivyw, at: [0, -11.5], params: { w: 7, h: 16.4, ivy: 1 }, keys: [ { at: 'L26@pulled', dur: 0.7, ease: out, pose: { ivy: 0 } } ] }
+    post: { grade: sad }
+  # S27 B27: the bare wall: two columns of worn handholds, side by side, going up out of frame.
+  - id: S27
+    from: B27
+    set: ivyOff
+    light: *inside
+    camera: { preset: wide, on: juni, params: { pos: [0.3, 3.2, -1.0], look: [0, 5.5, -11.5], lens: 50, keys: [ { at: 0.6, dur: 2.6, ease: inOut, look: [0, 13.5, -11.5] } ] } }
+    cast:
+      juni:   { at: [-2.0, -7.8], facing: 180 }
+      rook:   { at: [2.0, -7.8], facing: 180 }
+      rocket: { at: [-1.1, -7.8], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: look, target: [-1.1, 12, -11], at: 0.4, dur: 0.8 }
+      - { who: rook, do: look, target: [1.1, 12, -11], at: 0.6, dur: 0.8 }
+    post: { grade: sad }
+
+  # ================================================================ THE CLIMB (three trials)
+  # S28a B28: they climb the slow way, Juni on the left, Rook on the right; a sunbeam through a slit.
+  - id: S28a
+    from: B28
+    set: ivyOff
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [3.5, 2.2, -1.0], look: [0, 5.5, -11], lens: 56 } }
+    cast:
+      juni:   { at: [-1.1, -10.6], facing: 180 }
+      rook:   { at: [1.1, -10.6], facing: 180 }
+      rocket: { at: [-0.2, -10.6], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: fly, path: [[-1.1, 3.4, -10.6]], at: 0.1, dur: 3.0, ease: linear, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: rook, do: fly, path: [[1.1, 3.0, -10.6]], at: 0.25, dur: 3.0, ease: linear, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: juni, do: pose, armR: [-170, 0, -10], armL: [-110, 0, 10], at: 0.11, rise: 0.25 }
+      - { who: juni, do: pose, armL: [-170, 0, 10], armR: [-110, 0, -10], at: 0.7, rise: 0.25 }
+      - { who: juni, do: pose, armR: [-170, 0, -10], armL: [-110, 0, 10], at: 1.3, rise: 0.25 }
+      - { who: rook, do: pose, armL: [-170, 0, 10], armR: [-110, 0, -10], at: 0.26, rise: 0.25 }
+      - { who: rook, do: pose, armR: [-170, 0, -10], armL: [-110, 0, 10], at: 0.9, rise: 0.25 }
+      - { who: rook, do: pose, armL: [-170, 0, 10], armR: [-110, 0, -10], at: 1.5, rise: 0.25 }
+  # S28b: from above, looking down: the two of them, side by side, climbing.
+  - id: S28b
+    from: 'L28@Juni'
+    set: ivyOff
+    light: *inside
+    camera: { preset: overhead, on: rook, params: { pos: [0.6, 19.5, -3.0], look: [0, 5.0, -10.8], lens: 46 } }
+    cast:
+      juni:   { at: [-1.1, -10.6], facing: 180, floor: 2.4 }
+      rook:   { at: [1.1, -10.6], facing: 180, floor: 2.0 }
+      rocket: { at: [-0.2, -10.6], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: fly, path: [[-1.1, 4.6, -10.6]], at: 0, dur: 1.6, ease: linear, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: rook, do: fly, path: [[1.1, 4.2, -10.6]], at: 0, dur: 1.6, ease: linear, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: juni, do: pose, armR: [-170, 0, -10], armL: [-110, 0, 10], at: 0, rise: 0.01 }
+      - { who: juni, do: pose, armL: [-170, 0, 10], armR: [-110, 0, -10], at: 0.6, rise: 0.25 }
+      - { who: rook, do: pose, armL: [-170, 0, 10], armR: [-110, 0, -10], at: 0, rise: 0.01 }
+      - { who: rook, do: pose, armR: [-170, 0, -10], armL: [-110, 0, 10], at: 0.75, rise: 0.25 }
+  # S29a B29: floor twenty: swinging logs across the shaft; Rook and Juni at the edge.
+  - id: S29a
+    from: B29
+    set: logs
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [3, 8.5, 21], look: [0, 2.5, -2], lens: 60 } }
+    cast:
+      rook:   { at: [-0.6, 9.4], facing: 180, decal: scared }
+      juni:   { at: [1.2, 10.2], facing: 185 }
+      rocket: { at: [2.1, 10.2], facing: 0 }
+    actions:
+      - *rocket_on
+    props: *logprops
+  # S29b: he jumps from the pillar too late; the log is gone; he drops and catches the far edge.
+  - id: S29b
+    from: 'L29@jumped'
+    set: logs
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [12.0, 4.0, -1.0], look: [0, 1.5, -5.0], lens: 62 } }
+    cast:
+      rook: { at: [0, 0], facing: 180 }
+    actions:
+      - { who: rook, do: fly, path: [[0, 2.2, -3.6], [0, 0.4, -6.6], [0, -6.4, -7.1]], at: 0.15, dur: 0.75, ease: linear, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: rook, do: pose, armR: *up_r, armL: *up_l, at: 0.16, rise: 0.15 }
+      - { who: rook, do: decal, name: scared, at: 0.5 }
+      - { who: rook, do: reach, target: [0.2, 0.25, -7.6], hand: R, at: 0.8, rise: 0.08 }
+    props:
+      - { kind: swingLog, id: log1, at: [0, 4.147], params: { len: 4.2, r: 0.75, drop: 3.2, hang: 7.95, swing: 0.5 }, keys: [ { at: 0, dur: 0.9, pose: { swing: -0.7 } } ] }
+      - { kind: swingLog, id: log2, at: [0, -4.147], params: { len: 4.2, r: 0.75, drop: 3.2, hang: 7.95, swing: 0.1 }, keys: [ { at: 0, dur: 0.5, ease: out, pose: { swing: -0.9 } }, { at: 0.5, dur: 0.9, pose: { swing: 0.6 } } ] }
+  # S29c: from below: Rook hangs by one hand from the far edge over the deep shaft.
+  - id: S29c
+    from: 'L29@hung'
+    set: logs
+    light: *inside
+    camera: { preset: low-pov, on: rook, params: { pos: [2.8, -12.5, -2.0], look: [0, -3.0, -7.3], lens: 58 } }
+    cast:
+      rook: { at: [0, -7.1], facing: 180, floor: -6.4, decal: scared }
+    actions:
+      - { who: rook, do: reach, target: [0.2, 0.25, -7.6], hand: R, at: -1, rise: 0 }
+      - { who: rook, do: pose, armL: [10, 0, 20], legR: [8, 0, 0], legL: [-6, 0, 0], at: -1, rise: 0.01 }
+      - { who: rook, do: tremble, at: 0, dur: 2.0 }
+  # S30a B30: Juni grabs his wrist and hauls him up.
+  - id: S30a
+    from: B30
+    set: logs
+    light: *inside
+    camera: { preset: wide, on: juni, params: { pos: [2.4, -1.2, -1.2], look: [0.1, -0.6, -8.0], lens: 62 } }
+    cast:
+      rook:   { at: [0, -7.1], facing: 180, floor: -6.4, decal: scared }
+      juni:   { at: [0.3, -9.4], facing: 0 }
+      rocket: { at: [1.2, -9.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: reach, target: [0.2, 0.25, -7.6], hand: R, at: -1, rise: 0 }
+      - { who: juni, do: pose, lean: 40, at: 0, rise: 0.25 }
+      - { who: juni, do: reach, target: [0.2, 0.3, -7.4], hand: R, at: 0.1, rise: 0.3 }
+      - { who: rook, do: fly, path: [[0, -1.6, -7.4], [0, 0.0, -8.4]], at: 'L30@let', dur: 0.8, ease: inOut, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: rook, do: decal, name: happy, at: 'L30@let+0.8' }
+  # S30b: Rocket just watches. One blink.
+  - id: S30b
+    from: 'L30@Rocket'
+    set: logs
+    light: *inside
+    camera: { preset: cu, on: rocket, params: { pos: [3.9, 4.8, -7.2], look: [1.2, 4.3, -9.4], lens: 34 } }
+    cast:
+      juni:   { at: [0.3, -9.4], facing: 0 }
+      rocket: { at: [1.2, -9.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rocket, do: blink, at: 0.45, dur: 0.35 }
+  # S31 B31: floor thirty: a plank bridge over a deep shaft, lit by a sunbeam.
+  - id: S31
+    from: B31
+    set: bridge
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [7, 9, 17], look: [0, -1, -2], lens: 60, push: 0.05 } }
+    cast:
+      rook:   { at: [-0.4, 9.6], facing: 180 }
+      juni:   { at: [0.9, 10.2], facing: 180 }
+      rocket: { at: [1.8, 10.2], facing: 0 }
+    actions:
+      - *rocket_on
+    props:
+      - { kind: plankBridge, id: br, at: [0, 0], params: { len: 16.28, w: 2.8, n: 16, gone: 0 } }
+  # S32a B32: insert: their feet, one plank, then the next.
+  - id: S32a
+    from: B32
+    set: bridge
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [12.0, 3.0, 3.5], look: [0, 2.0, 4.0], lens: 50 } }
+    cast:
+      juni:   { at: [0, 6.2], facing: 180 }
+      rook:   { at: [0, 8.2], facing: 180 }
+      rocket: { at: [0.9, 6.2], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: walk, to: [0, 1.6], at: 0, speed: 2.2 }
+      - { who: rook, do: walk, to: [0, 3.6], at: 0.1, speed: 2.2 }
+    props:
+      - { kind: plankBridge, id: br, at: [0, 0], params: { len: 16.28, w: 2.8, n: 16, gone: 0 }, keys: [ { at: 0.4, dur: 1.5, ease: linear, pose: { gone: 0.2 } } ] }
+  # S32b: looking back along the bridge: each plank they leave drops away into the shaft.
+  - id: S32b
+    from: 'L32@Each'
+    set: bridge
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [0.6, 4.6, -12.0], look: [0, 0, 3.0], lens: 55 } }
+    cast:
+      juni:   { at: [0, 1.4], facing: 180 }
+      rook:   { at: [0, 3.4], facing: 180 }
+      rocket: { at: [0.9, 1.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: walk, to: [0, -3.4], at: 0, speed: 2.2 }
+      - { who: rook, do: walk, to: [0, -1.4], at: 0, speed: 2.2 }
+    props:
+      - { kind: plankBridge, id: br, at: [0, 0], params: { len: 16.28, w: 2.8, n: 16, gone: 0.22 }, keys: [ { at: 0, dur: 1.4, ease: linear, pose: { gone: 0.4 } } ] }
+  # S33a B33: outside, Rook's flag finally moves, then keeps climbing, Juni's beside it.
+  - id: S33a
+    from: B33
+    set: hillB33
+    light: *day
+    camera: { preset: wide, params: { pos: [-2.5, 2.5, 17], look: [-8.4, 8.5, 6.0], lens: 50 } }
+    cast: {}
+    props:
+      - { kind: flagpole, id: f1, at: [-8.5, 6.0], facing: 20, params: { h: 16, color: '#4aa84a', raise: 0.02, mark: 0.62 }, keys: [ { at: 'L33@moved', dur: 0.6, ease: out, pose: { raise: 0.22 } }, { at: 'L33@climbing', dur: 1.0, pose: { raise: 0.5 } } ] }
+      - { kind: flagpole, id: f2, at: [-11.2, 6.6], facing: 20, params: { h: 16, color: '#9a6ad8', raise: 0.08, mark: 0.62 }, keys: [ { at: 'L33@moved+0.2', dur: 0.6, ease: out, pose: { raise: 0.2 } }, { at: 'L33@climbing+0.1', dur: 1.0, pose: { raise: 0.45 } } ] }
+  # S33b: the town's smirks turn to open mouths; Gran smiles.
+  - id: S33b
+    from: 'L33@Nobody'
+    set: hillB34s
+    light: *day
+    camera: { preset: wide, on: baker, params: { pos: [4.5, 4.8, 9.5], look: [12, 4.2, 13], lens: 52 } }
+    cast:
+      baker:  { at: [10.6, 11.6], facing: -100, decal: shocked }
+      smith:  { at: [13.2, 13.6], facing: -105, decal: shocked }
+      warden: { at: [11.8, 15.6], facing: -100, decal: shocked }
+      tess:   { at: [9.0, 14.4], facing: -95, decal: shocked }
+      hugo:   { at: [14.8, 10.6], facing: -110, decal: shocked }
+      bea:    { at: [12.2, 9.2], facing: -95, decal: shocked }
+      gran:   { at: [16.0, 15.2], facing: -100, decal: happy }
+    actions:
+      - { who: baker, do: startle, at: 0.05, amount: 0.6 }
+      - { who: hugo, do: startle, at: 0.15, amount: 0.6 }
+      - { who: tess, do: look, target: [-9, 14, 6], at: 0.1, dur: 0.4 }
+      - { who: bea, do: look, target: [-9, 14, 6], at: 0.2, dur: 0.4 }
+    props:
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+  # S34a B34: floor forty-four: Rook's flag rises past the gold ring that marks the Warden's record.
+  - id: S34a
+    from: B34
+    set: hillB34
+    light: *day
+    camera: { preset: cu, params: { pos: [-5.6, 9.6, 12.8], look: [-8.4, 10.2, 6.2], lens: 36 } }
+    cast: {}
+    props:
+      - { kind: flagpole, id: f1, at: [-8.5, 6.0], facing: 20, params: { h: 16, color: '#4aa84a', raise: 0.54, mark: 0.62 }, keys: [ { at: 'L34@Higher', dur: 0.9, ease: inOut, pose: { raise: 0.7 } } ] }
+  # S34b: the Warden drops her tea.
+  - id: S34b
+    from: 'L34@She'
+    set: hillB34s
+    light: *day
+    camera: { preset: medium, on: warden, params: { pos: [1.4, 4.8, 6.2], look: [6.2, 4.0, 9.6], lens: 46 } }
+    cast:
+      warden: { at: [6.5, 9.5], facing: -105 }
+      gran:   { at: [9.4, 12.4], facing: -110, decal: happy }
+    actions:
+      - { who: warden, do: look, target: [-8.5, 14, 6], at: -1, dur: 0.3 }
+      - { who: warden, do: decal, name: shocked, at: 'L34@dropped-0.1' }
+      - { who: warden, do: startle, at: 'L34@dropped-0.1', amount: 0.7 }
+    props:
+      - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+      - { kind: cup, id: tea, scale: 1.8, hold: { who: warden, hand: L }, until: 'L34@dropped' }
+      - { kind: cup, id: tea2, scale: 1.8, pos: [5.0, 3.0, 10.1], from: 'L34@dropped', keys: [ { at: 'L34@dropped', dur: 0.45, ease: in, pos: [4.9, 0.05, 10.3], spin: 2 } ] }
+
+  # ================================================================ THE LEDGE (outside, high over the town)
+  # S35a B35: the outside ledge: two tiny climbers high on the Tower's wall, the town far below.
+  - id: S35a
+    from: B35
+    set: hillHigh
+    light: *day
+    camera: { preset: wide, on: rook, params: { pos: [14, 66, 8], look: [0.5, 63, -2], lens: 50 } }
+    cast:
+      juni:   { at: [-0.8, -1.4], facing: 90, floor: 61.6 }
+      rook:   { at: [1.6, -1.35], facing: 90, floor: 61.6 }
+      rocket: { at: [-0.8, -1.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: walk, to: [3.4, -1.6], at: 0.2, speed: 1.0 }
+      - { who: juni, do: walk, to: [0.8, -1.4], at: 0.4, speed: 1.0 }
+    # floors: the ledge top is y 61.6
+  # S35b: high above them, looking down past the ledge to the hill far below. Wind.
+  - id: S35b
+    from: 'L35@Wind'
+    set: hillHigh
+    light: *day
+    camera: { preset: wide, on: rook, params: { pos: [3.5, 71.5, 8.5], look: [0.8, 57.5, -3.0], lens: 62 } }
+    cast:
+      juni:   { at: [-1.9, -1.5], facing: 95, floor: 61.6 }
+      rook:   { at: [1.4, -1.3], facing: 85, floor: 61.6, decal: scared }
+      rocket: { at: [-1.0, -1.5], facing: 0 }
+      tess:   { at: [-2.2, 4.6], facing: 180 }
+      hugo:   { at: [0.9, 5.4], facing: 185 }
+      bea:    { at: [3.6, 4.4], facing: 175 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: walk, to: [2.6, -1.45], at: 0.1, speed: 0.9 }
+      - { who: juni, do: walk, to: [-0.8, -1.4], at: 0.2, speed: 0.9 }
+  # S36a B36: halfway along, Juni's foot slides off the edge.
+  - id: S36a
+    from: B36
+    set: hillHigh
+    light: *day
+    camera: { preset: wide, on: juni, params: { pos: [7.5, 63.5, 13.0], look: [-0.2, 60.8, -1.2], lens: 52 } }
+    cast:
+      juni:   { at: [-1.6, -1.4], facing: 90, floor: 61.6 }
+      rook:   { at: [1.8, -1.45], facing: 90, floor: 61.6 }
+      rocket: { at: [-0.7, -1.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: walk, to: [2.6, -1.6], at: 0.0, speed: 0.9 }
+      - { who: juni, do: walk, to: [-0.9, -1.35], at: 0.0, speed: 0.9 }
+      - { who: juni, do: fly, path: [[-0.9, 61.4, -0.2], [-0.9, 55.8, 0.1]], at: 'L36@slipped', dur: 0.5, ease: in, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: juni, do: reach, target: [-0.9, 61.6, -0.5], hand: R, at: 'L36@slipped+0.4', rise: 0.1 }
+      - { who: rook, do: turn, to: -100, at: 'L36@slipped+0.1', dur: 0.3 }
+  # S36b: Rook's face. He has never looked down in his life.
+  - id: S36b
+    from: 'L36@Id'
+    set: hillHigh
+    light: *day
+    camera: { preset: mcu, on: rook, params: { pos: [-1.8, 66.6, -1.0], look: [2.4, 66.0, -1.55], lens: 44 } }
+    cast:
+      rook: { at: [2.4, -1.55], facing: -100, floor: 61.6, decal: scared }
+    actions:
+      - { who: rook, do: tremble, at: 0, dur: 1.6 }
+      - { who: rook, do: look, target: [-0.9, 58, 0.2], at: 0.7, dur: 0.6 }
+  # S37a B37: his view straight down: Juni hanging by one hand, the hill and the crowd tiny below.
+  - id: S37a
+    from: B37
+    set: hillHigh
+    light: *day
+    camera: { preset: wide, on: juni, params: { pos: [-0.7, 66.5, -0.8], look: [-0.9, 40, 2.0], lens: 58 } }
+    cast:
+      juni:   { at: [-0.9, 0.1], facing: 180, floor: 55.8 }
+      rocket: { at: [0.0, 0.1], facing: 0 }
+      baker:  { at: [11, 14], facing: 200 }
+      smith:  { at: [14, 11], facing: 215 }
+      gran:   { at: [12.6, 16.6], facing: 195 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: reach, target: [-0.9, 61.6, -0.5], hand: R, at: -1, rise: 0 }
+  # S37b: he catches her hand and pulls her back up.
+  - id: S37b
+    from: 'L37@caught'
+    set: hillHigh
+    light: *day
+    camera: { preset: wide, on: rook, params: { pos: [7.5, 61.5, 9.0], look: [-0.3, 60.0, -0.6], lens: 50 } }
+    cast:
+      juni:   { at: [-0.9, 0.1], facing: 180, floor: 55.8 }
+      rocket: { at: [0.0, 0.1], facing: 0 }
+      rook:   { at: [0.2, -1.4], facing: 0, floor: 61.6, decal: scared }
+    actions:
+      - *rocket_on
+      - { who: juni, do: reach, target: [-0.8, 61.6, -0.3], hand: R, at: -1, rise: 0 }
+      - { who: rook, do: pose, lean: 45, at: -1, rise: 0.01 }
+      - { who: rook, do: reach, target: [-0.8, 61.2, 0.0], hand: R, at: -1, rise: 0 }
+      - { who: juni, do: fly, path: [[-0.9, 61.6, -1.0]], at: 0.3, dur: 0.75, ease: out, flap: 0, face: false, bank: false, pitch: 0 }
+      - { who: rook, do: pose, lean: -8, at: 0.6, rise: 0.4 }
+      - { who: rook, do: decal, name: happy, at: 1.1 }
+  # S38 B38: Rocket was fine. Still stuck to Juni's shoulder, perfectly calm.
+  - id: S38
+    from: B38
+    set: hillHigh
+    light: *day
+    camera: { preset: cu, on: rocket, params: { pos: [-3.6, 66.7, 2.2], look: [-1.4, 65.95, -0.5], lens: 34, push: 0.05 } }
+    cast:
+      juni:   { at: [-1.4, -1.4], facing: -90, floor: 61.6 }
+      rocket: { at: [-1.4, -0.5], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rocket, do: blink, at: 1.1, dur: 0.4 }
+
+  # ================================================================ THE TOP (sunset)
+  # S39 B39: the top landing at sunset; Brann is already there, his back to them.
+  - id: S39
+    from: B39
+    set: door
+    light: *inside
+    camera: { preset: wide, on: brann, params: { pos: [4.0, 6.5, 12.0], look: [0, 4.5, -4.5], lens: 64 } }
+    cast:
+      brann:  { at: [0.3, -3.8], facing: 180 }
+      rook:   { at: [-2.4, 4.6], facing: 180 }
+      juni:   { at: [1.4, 5.0], facing: 180 }
+      rocket: { at: [2.3, 5.0], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: walk, to: [-2.0, 3.0], at: 0.2, speed: 1.4 }
+      - { who: juni, do: walk, to: [1.8, 3.4], at: 0.3, speed: 1.4 }
+      - { who: brann, do: pose, lean: 18, armR: [-85, 0, 0], armL: [-85, 0, 0], at: 0, rise: 0.2 }
+    post: { grade: sunset }
+  # S40 B40: Brann shoving the giant round door with everything he has; it doesn't move.
+  - id: S40
+    from: B40
+    set: door
+    light: *inside
+    camera: { preset: medium, on: brann, params: { pos: [10.5, 5.0, -2.0], look: [0.6, 4.4, -4.8], lens: 50 } }
+    cast:
+      brann: { at: [0.4, -4.0], facing: 180, decal: angry }
+    actions:
+      - { who: brann, do: pose, lean: 24, at: 0, rise: 0.2 }
+      - { who: brann, do: reach, target: [-0.4, 4.4, -5.55], hand: L, at: 0, rise: 0.15 }
+      - { who: brann, do: reach, target: [1.2, 4.4, -5.55], hand: R, at: 0, rise: 0.15 }
+      - { who: brann, do: pose, lean: 32, at: 'L40@pushing', rise: 0.2, dur: 0.3 }
+      - { who: brann, do: pose, lean: 32, at: 'L40@budge-0.2', rise: 0.2, dur: 0.3 }
+      - { who: brann, do: tremble, at: 0, dur: 3.0 }
+    post: { grade: sunset }
+  # S41 B41: wide: two wheel handles, one at each edge, too far apart for one person.
+  - id: S41
+    from: B41
+    set: door
+    light: *inside
+    camera: { preset: wide, on: brann, params: { pos: [0, 7.5, 12.5], look: [0, 5.0, -6.5], lens: 80 } }
+    cast:
+      brann:  { at: [-5.2, -3.6], facing: 180 }
+      rook:   { at: [2.4, 2.8], facing: 190 }
+      juni:   { at: [-0.6, 3.2], facing: 185 }
+      rocket: { at: [0.3, 3.2], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: brann, do: reach, target: [-7.2, 3.6, -5.0], hand: L, at: 0, rise: 0.3 }
+      - { who: brann, do: reach, target: [-2.4, 3.8, -5.0], hand: R, at: 0.4, rise: 0.6, lean: 12 }
+    post: { grade: sunset }
+  # S42a B42 (after 0.8 s of near-silence): Gran's carving: two hands on one door.
+  - id: S42a
+    from: B42
+    set: doors
+    light: *granlight
+    camera: { preset: insert, target: [-6, 5.6, 14.16], params: { pos: [-6, 5.5, 5.5], look: [-6, 5.6, 14.16], lens: 36, push: 0.1 } }
+    cast: {}
+    props: *granhouse
+  # S42b: the real door: the same two hands.
+  - id: S42b
+    from: 'L42@Gran'
+    set: door
+    light: *inside
+    camera: { preset: insert, target: [0, 5.0, -5.6], params: { pos: [0, 5.0, 6.5], look: [0, 5.0, -5.6], lens: 48, push: 0.08 } }
+    cast: {}
+    post: { grade: sunset }
+  # S42c: Rook's face lights up.
+  - id: S42c
+    from: 'L42@She'
+    set: door
+    light: *inside
+    camera: { preset: mcu, on: rook, params: { pos: [1.1, 5.0, -0.8], look: [2.4, 4.5, 2.8], lens: 44 } }
+    cast:
+      rook: { at: [2.4, 2.8], facing: 200, decal: shocked }
+    actions:
+      - { who: rook, do: decal, name: happy, at: 0.5 }
+      - { who: rook, do: emote, emotion: excitement, at: 0.6, dur: 0.8 }
+    post: { grade: sunset }
+  # S43a B43: outside, the sun going down behind the Tower.
+  - id: S43a
+    from: B43
+    set: hillGold
+    light: *gold
+    camera: { preset: wide, params: { pos: [-40, 12, 70], look: [0, 60, -12], lens: 50 } }
+    cast: {}
+    post: { grade: sunset }
+  # S43b: Juni runs to one wheel.
+  - id: S43b
+    from: 'L43@Juni'
+    set: door
+    light: *inside
+    camera: { preset: wide, on: juni, params: { pos: [0, 7.0, 11.5], look: [0, 4.5, -5.0], lens: 78 } }
+    cast:
+      juni:   { at: [-0.6, 3.2], facing: 185 }
+      rook:   { at: [2.4, 2.8], facing: 190 }
+      rocket: { at: [0.3, 3.2], facing: 0 }
+      brann:  { at: [0.6, 1.0], facing: 200 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: run, to: [-7.2, -3.9], at: 0.05, face: 180 }
+      - { who: rook, do: run, to: [5.0, -2.0], at: 0.6 }
+    post: { grade: sunset }
+  # S43c: Rook takes the other.
+  - id: S43c
+    from: 'L43@I'
+    set: door
+    light: *inside
+    camera: { preset: medium, on: rook, params: { pos: [3.5, 5.0, 1.0], look: [7.0, 3.8, -4.5], lens: 50 } }
+    cast:
+      rook: { at: [6.4, -2.6], facing: 170 }
+    actions:
+      - { who: rook, do: walk, to: [7.2, -3.9], at: 0, dur: 0.35, face: 180 }
+      - { who: rook, do: reach, target: [6.6, 3.9, -5.0], hand: L, at: 0.3, rise: 0.3 }
+      - { who: rook, do: reach, target: [7.8, 3.9, -5.0], hand: R, at: 0.3, rise: 0.3 }
+    post: { grade: sunset }
+  # S44a B44: both straining at the wheels: nothing; then harder.
+  - id: S44a
+    from: B44
+    set: doorKey
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [0, 6.2, 12.2], look: [0, 4.4, -5.0], lens: 80 } }
+    cast:
+      juni:   { at: [-7.2, -3.9], facing: 180 }
+      rook:   { at: [7.2, -3.9], facing: 180 }
+      rocket: { at: [-6.3, -3.9], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: reach, target: [-7.8, 3.9, -5.0], hand: L, at: -1, rise: 0 }
+      - { who: juni, do: reach, target: [-6.6, 3.9, -5.0], hand: R, at: -1, rise: 0 }
+      - { who: rook, do: reach, target: [6.6, 3.9, -5.0], hand: L, at: -1, rise: 0 }
+      - { who: rook, do: reach, target: [7.8, 3.9, -5.0], hand: R, at: -1, rise: 0 }
+      - { who: juni, do: pose, lean: -12, at: 'L44@turned', rise: 0.3 }
+      - { who: rook, do: pose, lean: -12, at: 'L44@turned', rise: 0.3 }
+      - { who: juni, do: tremble, at: 'L44@harder', dur: 1.5 }
+      - { who: rook, do: tremble, at: 'L44@harder', dur: 1.5 }
+    props:
+      - { kind: roundDoor, id: rd, at: [0, -6.5], params: { r: 5, wallW: 30, wallH: 14, turn: 0 }, keys: [ { at: 'L44@turned', dur: 0.4, pose: { turn: 0.04 } }, { at: 'L44@harder', dur: 0.9, pose: { turn: 0.3 } } ] }
+    post: { grade: sunset }
+  # S44b: Brann, arms crossed, just watching.
+  - id: S44b
+    from: 'L44@Brann'
+    set: doorKey
+    light: *inside
+    camera: { preset: mcu, on: brann, params: { pos: [0.2, 5.0, -2.5], look: [0.6, 4.4, 1.5], lens: 44 } }
+    cast:
+      brann: { at: [0.6, 1.5], facing: 185 }
+    actions:
+      - { who: brann, do: pose, armR: [-80, 0, 40], armL: [-80, 0, -40], at: -1, rise: 0.01 }
+    props:
+      - { kind: roundDoor, id: rd, at: [0, -6.5], params: { r: 5, wallW: 30, wallH: 14, turn: 0.3 } }
+    post: { grade: sunset }
+  # S45 B45: near-silence, a deep click in the wall; the door rolls aside and warm light pours out.
+  - id: S45
+    from: B45
+    set: doorKey
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [0, 7.0, 12.0], look: [0, 5.0, -6.5], lens: 80 } }
+    cast:
+      juni:   { at: [-7.2, -3.9], facing: 180 }
+      rook:   { at: [7.2, -3.9], facing: 180 }
+      rocket: { at: [-6.3, -3.9], facing: 0 }
+      brann:  { at: [0.6, 1.5], facing: 185 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: reach, target: [-7.8, 3.9, -5.0], hand: L, at: -1, rise: 0, dur: 1.2 }
+      - { who: juni, do: reach, target: [-6.6, 3.9, -5.0], hand: R, at: -1, rise: 0, dur: 1.2 }
+      - { who: rook, do: reach, target: [6.6, 3.9, -5.0], hand: L, at: -1, rise: 0, dur: 1.2 }
+      - { who: rook, do: reach, target: [7.8, 3.9, -5.0], hand: R, at: -1, rise: 0, dur: 1.2 }
+      - { who: juni, do: turn, to: 120, at: 'L45@rolled+0.3', dur: 0.4 }
+      - { who: rook, do: turn, to: -120, at: 'L45@rolled+0.3', dur: 0.4 }
+      - { who: rook, do: decal, name: happy, at: 'L45@rolled+0.4' }
+      - { who: brann, do: decal, name: shocked, at: 'L45@clicked' }
+      - { who: brann, do: pose, armR: [-80, 0, 40], armL: [-80, 0, -40], at: -1, rise: 0.01, dur: 0.6 }
+    props:
+      - { kind: roundDoor, id: rd, at: [0, -6.5], params: { r: 5, wallW: 30, wallH: 14, turn: 0.3 }, keys: [ { at: 0, dur: 0.9, pose: { turn: 1.4 } }, { at: 'L45@rolled', dur: 1.0, ease: inOut, pose: { open: 1 } } ] }
+      - { kind: glowBurst, id: glow, pos: [0, 5.0, -7.6], params: { r: 4.0, color: '#ffd890' }, keys: [ { at: 0, pose: { k: 0 } }, { at: 'L45@rolled+0.2', dur: 0.8, pose: { k: 0.7 } } ] }
+    fx:
+      - { do: punch, at: 'L45@clicked', scale: 1.04, frames: 3 }
+    post: { grade: sunset }
+  # S46a B46: inside: a round chamber, the walls covered in carved marks in pairs.
+  - id: S46a
+    from: B46
+    set: chamber
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [0, 9.0, 6.9], look: [0, 3.0, -5.0], lens: 66 } }
+    cast:
+      rook:   { at: [-1.5, 3.5], facing: 180 }
+      juni:   { at: [1.5, 3.7], facing: 180 }
+      rocket: { at: [2.4, 3.7], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: walk, to: [-2.8, -0.8], at: 0, speed: 1.6 }
+      - { who: juni, do: walk, to: [2.6, -1.0], at: 0.1, speed: 1.6 }
+      - { who: rook, do: look, target: names, at: 1.6, dur: 0.6 }
+      - { who: juni, do: look, target: [10, 5, -6], at: 1.7, dur: 0.6 }
+    post: { grade: sunset }
+  # S46b: insert along the wall of names: every pair who ever made it.
+  - id: S46b
+    from: 'L46@Every'
+    set: chamber
+    light: *inside
+    camera: { preset: insert, target: [-10.5, 4.6, -7.5], params: { pos: [-5.0, 5.0, -2.0], look: [-10.5, 4.6, -7.5], lens: 34, keys: [ { at: 0, dur: 1.2, ease: inOut, look: [-7.5, 4.6, -10.5] } ] } }
+    cast: {}
+    post: { grade: sunset }
+  # S47 B47: Rook's hand on the last two carvings; his face.
+  - id: S47
+    from: B47
+    set: chamber
+    light: *inside
+    camera: { preset: medium, on: rook, params: { pos: [-11.4, 4.6, -4.1], look: [-9.3, 4.0, -7.5], lens: 50 } }
+    cast:
+      rook: { at: [-8.86, -7.17], facing: -39 }
+    actions:
+      - { who: rook, do: reach, target: [-9.95, 3.5, -8.05], hand: R, at: 0, rise: 0.4 }
+      - { who: rook, do: decal, name: happy, at: 'L47@gran' }
+      - { who: rook, do: look, target: [-9.95, 3.5, -8.05], at: 0, dur: 0.4 }
+      - { who: rook, do: look, target: [-12.0, 4.8, -3.4], at: 'L47@gran', dur: 0.4 }
+    post: { grade: sunset }
+  # S48a B48: the old iron beacon in the middle, cold for sixty years; they bring one torch.
+  - id: S48a
+    from: B48
+    set: chamberKey
+    light: *inside
+    camera: { preset: wide, on: rook, params: { pos: [5.0, 7.5, 4.5], look: [0, 3.5, -5], lens: 64 } }
+    cast:
+      rook:   { at: [-2.0, 1.0], facing: 160 }
+      juni:   { at: [2.0, 0.8], facing: 200 }
+      rocket: { at: [2.9, 0.8], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: walk, to: [-1.3, -1.9], at: 0.2, speed: 1.4, face: 152 }
+      - { who: juni, do: walk, to: [1.3, -2.0], at: 0.3, speed: 1.4, face: -152 }
+    props:
+      - { kind: beacon, id: bc, at: [0, -4.5], params: { r: 1.9, lit: 0 } }
+      - { kind: torch, id: torch, hold: { who: rook, hand: R } }
+    post: { grade: sunset }
+  # S48b: "Juni and I lit it together": two hands on one torch; the fire catches.
+  - id: S48b
+    from: 'L48@Juni'
+    set: chamberKey
+    light: *inside
+    camera: { preset: two-shot, on: rook, with: juni, params: { pos: [0, 5.2, 3.8], look: [0, 4.0, -3.5], lens: 50 } }
+    cast:
+      rook:   { at: [-1.3, -1.9], facing: 152 }
+      juni:   { at: [1.3, -2.0], facing: -152 }
+      rocket: { at: [2.2, -2.0], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: reach, target: [-0.3, 4.0, -3.6], hand: R, at: 0, rise: 0.4 }
+      - { who: juni, do: reach, target: 'prop:torch', hand: L, at: 0.1, rise: 0.4 }
+    props:
+      - { kind: beacon, id: bc, at: [0, -4.5], params: { r: 1.9, lit: 0 }, keys: [ { at: 'L48@lit', dur: 0.3, ease: out, pose: { lit: 0.3 } } ] }
+      - { kind: torch, id: torch, hold: { who: rook, hand: R } }
+    post: { grade: sunset }
+  # S48c (B49's lead: 0.6 s of near-silence, then the peak): the beacon roars up; they lean back from the blaze.
+  - id: S48c
+    from: B49
+    set: chamberKey
+    light: *inside
+    camera: { preset: low-pov, on: rook, params: { pos: [3.6, 2.0, 6.5], look: [0, 6.5, -4.5], lens: 64 } }
+    cast:
+      rook:   { at: [-1.3, -1.9], facing: 152 }
+      juni:   { at: [1.3, -2.0], facing: -152 }
+      rocket: { at: [2.2, -2.0], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: reach, target: [-0.3, 4.0, -3.6], hand: R, at: -1, rise: 0, dur: 0.6 }
+      - { who: juni, do: reach, target: 'prop:torch', hand: L, at: -1, rise: 0, dur: 0.6 }
+      - { who: rook, do: startle, at: peak }
+      - { who: juni, do: startle, at: peak }
+      - { who: rook, do: decal, name: happy, at: 'peak+0.3' }
+      - { who: juni, do: decal, name: happy, at: 'peak+0.3' }
+    props:
+      - { kind: beacon, id: bc, at: [0, -4.5], params: { r: 1.9, lit: 0.3 }, keys: [ { at: peak, dur: 0.25, ease: out, pose: { lit: 1 } } ] }
+      - { kind: torch, id: torch, hold: { who: rook, hand: R } }
+      - { kind: glowBurst, id: whoomph, pos: [0, 6.0, -4.5], params: { r: 3.2, color: '#ffb050' }, keys: [ { at: peak, dur: 0.06, pose: { k: 1 } }, { at: 'peak+0.1', dur: 0.5, pose: { k: 0.25 } } ] }
+    fx:
+      - { do: punch, at: peak, scale: 1.08, frames: 4 }
+    post: { grade: sunset }
+  # S49a B49 line: down in the town, every head turns up.
+  - id: S49a
+    from: L49
+    set: squareLit
+    light: *gold
+    camera: { preset: wide, on: baker, params: { pos: [0.5, 3.4, 5.5], look: [9.0, 40.0, -120], lens: 56 } }
+    cast:
+      baker: { at: [-3.0, -3.6], facing: 170 }
+      smith: { at: [2.6, -2.6], facing: 190 }
+      gran:  { at: [-0.4, 0.4], facing: 175 }
+    actions:
+      - { who: baker, do: look, target: [28, 137, -190], at: 0.1, dur: 0.6 }
+      - { who: smith, do: look, target: [28, 137, -190], at: 0.3, dur: 0.6 }
+      - { who: gran, do: look, target: [28, 137, -190], at: 0.5, dur: 0.6 }
+      - { who: gran, do: decal, name: happy, at: 1.0 }
+      - { who: baker, do: decal, name: shocked, at: 0.6 }
+      - { who: smith, do: decal, name: happy, at: 0.8 }
+    post: { grade: sunset }
+  # S49b: "The Tower was shining": the beacon blazing on top of the Tower at sunset.
+  - id: S49b
+    from: 'L49@Tower'
+    set: hillLit
+    light: *gold
+    camera: { preset: wide, params: { pos: [45, 25, 110], look: [0, 70, -12], lens: 52, push: 0.05 } }
+    cast: {}
+    post: { grade: sunset }
+  # S50a B50: the crowd at the Tower's foot cheering and waving up.
+  - id: S50a
+    from: B50
+    set: hillLit
+    light: *gold
+    camera: { preset: low-pov, on: hugo, params: { pos: [9, 2.0, 30], look: [0, 20, -12], lens: 64 } }
+    cast:
+      tess:  { at: [-2.0, 9.0], facing: 180, decal: happy }
+      hugo:  { at: [1.0, 10.2], facing: 185, decal: happy }
+      bea:   { at: [4.2, 9.4], facing: 190, decal: happy }
+      pell:  { at: [-4.6, 11.4], facing: 175, decal: happy }
+      nell:  { at: [7.0, 11.8], facing: 195, decal: happy }
+      wick:  { at: [2.4, 13.0], facing: 185, decal: happy }
+      baker: { at: [10.0, 13.0], facing: 210, decal: happy }
+      smith: { at: [12.6, 11.0], facing: 220, decal: happy }
+    actions:
+      - { who: tess, do: wave, at: 0.1, dur: 2.5 }
+      - { who: hugo, do: wave, hand: L, at: 0.2, dur: 2.5 }
+      - { who: bea, do: emote, emotion: excitement, at: 0.1, dur: 2.5 }
+      - { who: pell, do: wave, at: 0.3, dur: 2.5 }
+      - { who: nell, do: wave, hand: L, at: 0.15, dur: 2.5 }
+      - { who: wick, do: emote, emotion: excitement, at: 0.2, dur: 2.5 }
+      - { who: baker, do: wave, at: 0.25, dur: 2.5 }
+      - { who: smith, do: wave, hand: L, at: 0.35, dur: 2.5 }
+    post: { grade: sunset }
+  # S50b: "Well, Wobbles": the Warden claps; Gran beams.
+  - id: S50b
+    from: 'L50@Well'
+    set: hillLit
+    light: *gold
+    camera: { preset: medium, on: warden, params: { pos: [3.2, 4.6, 2.6], look: [4.2, 4.8, 8.0], lens: 48 } }
+    cast:
+      warden: { at: [4.0, 8.0], facing: 180, decal: happy }
+      gran:   { at: [6.8, 9.2], facing: 190, decal: happy }
+      baker:  { at: [1.2, 10.4], facing: 175, decal: happy }
+    actions:
+      - { who: warden, do: look, target: [0, 110, -12], at: -1, dur: 0.3 }
+      - { who: gran, do: look, target: [0, 110, -12], at: -1, dur: 0.3 }
+      - { who: warden, do: pose, armR: [-70, 0, 30], armL: [-70, 0, -30], at: 0.0, rise: 0.12, dur: 0.1 }
+      - { who: warden, do: pose, armR: [-70, 0, 30], armL: [-70, 0, -30], at: 0.4, rise: 0.12, dur: 0.1 }
+      - { who: warden, do: pose, armR: [-70, 0, 30], armL: [-70, 0, -30], at: 0.8, rise: 0.12, dur: 0.1 }
+      - { who: warden, do: pose, armR: [-70, 0, 30], armL: [-70, 0, -30], at: 1.2, rise: 0.12, dur: 0.1 }
+      - { who: baker, do: wave, at: 0.1, dur: 1.8 }
+    post: { grade: sunset }
+
+  # ================================================================ THE PAYOFF
+  # S51a B51: Brann comes in last; he looks at the names for a long time.
+  - id: S51a
+    from: B51
+    set: chamberLit
+    light: *inside
+    camera: { preset: wide, on: brann, params: { pos: [3.0, 5.6, 6.6], look: [0, 4.6, -3.0], lens: 60 } }
+    cast:
+      brann:  { at: [0, 5.4], facing: 180 }
+      rook:   { at: [-2.8, -1.4], facing: 20, decal: happy }
+      juni:   { at: [2.9, -1.2], facing: -20 }
+      rocket: { at: [3.8, -1.2], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: brann, do: walk, to: [0.6, 2.2], at: 0.1, dur: 1.4, face: 200 }
+      - { who: brann, do: look, target: names, at: 1.3, dur: 0.8 }
+      - { who: brann, do: look, target: [10, 4, -6], at: 2.3, dur: 0.8 }
+    post: { grade: sunset }
+  # S51b: a small nod. "Fair."
+  - id: S51b
+    from: 'L51@nodded'
+    set: chamberLit
+    light: *inside
+    camera: { preset: mcu, on: brann, params: { pos: [0.0, 5.1, -1.6], look: [0.6, 4.6, 2.2], lens: 44 } }
+    cast:
+      brann: { at: [0.6, 2.2], facing: 190 }
+    actions:
+      - { who: brann, do: pose, head: [14, 0, 0], at: 0.05, rise: 0.15, dur: 0.15 }
+      - { who: brann, do: pose, head: [12, 0, 0], at: 0.55, rise: 0.15, dur: 0.15 }
+    post: { grade: sunset }
+  # S52 B52: they carve their marks under Gran's; Juni adds a tiny one for Rocket.
+  - id: S52
+    from: B52
+    set: chamberLit
+    light: *inside
+    camera: { preset: two-shot, on: rook, with: juni, params: { pos: [-4.6, 5.0, -3.6], look: [-9.2, 3.6, -8.6], lens: 48 } }
+    cast:
+      rook:   { at: [-8.86, -7.17], facing: -129, decal: happy }
+      juni:   { at: [-7.3, -8.9], facing: -140, decal: happy }
+      rocket: { at: [-6.4, -8.9], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: reach, target: [-9.95, 3.0, -8.05], hand: R, at: 0, rise: 0.3, dur: 0.6 }
+      - { who: rook, do: reach, target: [-9.9, 2.6, -8.2], hand: R, at: 0.9, rise: 0.3 }
+      - { who: juni, do: reach, target: [-8.4, 2.4, -10.0], hand: R, at: 'L52@Juni', rise: 0.3 }
+    post: { grade: sunset }
+  # S53 B53: a small door at the back of the chamber, a faint glow under it (the hook for Part 2).
+  - id: S53
+    from: B53
+    set: chamberLit
+    light: *inside
+    camera: { preset: wide, params: { pos: [2.0, 3.6, -7.6], look: [0, 2.6, -12.0], lens: 50, push: 0.15 } }
+    cast: {}
+    post: { grade: sunset }
+  # S54a B54: on the Tower's top, the beacon blazing behind them: Rook and Juni.
+  - id: S54a
+    from: B54
+    set: hillLit
+    light: *gold
+    camera: { preset: two-shot, on: rook, with: juni, params: { pos: [0, 114.2, 7.5], look: [0, 114.0, -6.0], lens: 48 } }
+    cast:
+      rook:   { at: [1.4, -4.4], facing: 0, floor: 111.6, decal: happy }
+      juni:   { at: [-1.4, -4.4], facing: 0, floor: 111.6, decal: happy }
+      rocket: { at: [-0.5, -4.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: juni, do: look, target: rook, at: 0.6, dur: 0.5 }
+      - { who: rook, do: look, target: juni, at: 0.9, dur: 0.5 }
+    post: { grade: sunset }
+  # S54b: from behind them: the town gold far below.
+  - id: S54b
+    from: 'L54@Especially'
+    set: hillLit
+    light: *gold
+    camera: { preset: wide, on: rook, params: { pos: [3.5, 118.5, -10.0], look: [0, 58, 62], lens: 58 } }
+    cast:
+      rook:   { at: [1.4, -4.4], facing: 0, floor: 111.6 }
+      juni:   { at: [-1.4, -4.4], facing: 0, floor: 111.6 }
+      rocket: { at: [-0.5, -4.4], facing: 0 }
+    actions:
+      - *rocket_on
+    post: { grade: sunset }
+  # S55a B55: wide: the Tower and its beacon at sunset.
+  - id: S55a
+    from: B55
+    set: hillLit
+    light: *gold
+    camera: { preset: wide, params: { pos: [-50, 20, 115], look: [0, 62, -12], lens: 50 } }
+    cast: {}
+    post: { grade: sunset }
+  # S55b: "Nobody climbs it alone": two flags at the very top of their poles, side by side.
+  - id: S55b
+    from: 'L55@Nobody'
+    set: hillLit
+    light: *gold
+    camera: { preset: wide, params: { pos: [-3.0, 4.0, 24.0], look: [-11.0, 14.5, 7.0], lens: 42, push: 0.05 } }
+    cast: {}
+    post: { grade: sunset }
+  # S56 B56 (CTA): the happy frame on the Tower's top freezes; end card.
+  - id: S56
+    from: B56
+    set: hillLit
+    light: *gold
+    camera: { preset: two-shot, on: rook, with: juni, params: { pos: [0, 114.4, 6.5], look: [0, 114.2, -6.0], lens: 46 } }
+    cast:
+      rook:   { at: [1.4, -4.4], facing: 0, floor: 111.6, decal: happy }
+      juni:   { at: [-1.4, -4.4], facing: 0, floor: 111.6, decal: happy }
+      rocket: { at: [-0.5, -4.4], facing: 0 }
+    actions:
+      - *rocket_on
+      - { who: rook, do: pose, armR: [-15, 0, -150], at: -1, rise: 0.01 }
+      - { who: juni, do: pose, armL: [-15, 0, 150], at: -1, rise: 0.01 }
+    fx:
+      - { do: freeze, at: B56, flash: white }
+    post: { grade: sunset }
+
+sfx:
+  - { id: boing, at: 'L02@dizzy', gain: -14 }
+  - { id: whoosh.short, at: 'L03@Stairs+0.2', gain: -16 }
+  - { id: whoosh.short, at: 'L03@traps', gain: -16, seed: 1 }
+  - { id: slide.whistle, at: 'L04@chute', gain: -10 }
+  - { id: hit.thud, at: 'L04@chute+0.85', gain: -12 }
+  - { id: crowd.laugh, at: 'L04@In', gain: -8 }
+  - { id: hit.light, at: 'B07+0.3', gain: -14 }
+  - { id: hit.light, at: 'B07+0.75', gain: -14, seed: 1 }
+  - { id: crowd.cheer, at: 'L10@seven', gain: -10 }
+  - { id: crowd.laugh, at: 'L11@Wobbles+0.2', gain: -8 }
+  - { id: horn, at: 'L14@blew', gain: -6 }
+  - { id: door.creak, at: 'L14@doors', gain: -8 }
+  - { id: crowd.cheer, at: 'L14@open', gain: -12 }
+  - { id: whoosh.short, at: 'B16+0.05', gain: -12 }
+  - { id: whoosh.long, at: 'L16@like', gain: -10 }
+  - { id: sparkle, at: 'L16@firework', gain: -8 }
+  - { id: heartbeat, at: 'L17@I', gain: -14 }
+  - { id: hit.heavy, at: 'L18@tipped', gain: -8 }
+  - { id: slide.whistle, at: 'L18@Tess', gain: -10, seed: 1 }
+  - { id: hit.thud, at: 'L18@went+0.65', gain: -12 }
+  - { id: hit.thud, at: 'L18@went+0.95', gain: -12, seed: 1 }
+  - { id: hit.thud, at: 'L18@went+1.25', gain: -12, seed: 2 }
+  - { id: crowd.laugh, at: 'L18@chute', gain: -10, seed: 1 }
+  - { id: hit.heavy, at: 'L19@folded', gain: -8, seed: 1 }
+  - { id: slide.whistle, at: 'L19@slide', gain: -8, seed: 2 }
+  - { id: hit.thud, at: 'L19@face', gain: -6, seed: 3 }
+  - { id: bwomp, at: 'L20@dropped', gain: -10 }
+  - { id: crowd.laugh, at: 'L20@laughed-0.3', gain: -6, seed: 2 }
+  - { id: swish, at: 'L22@pulled', gain: -12 }
+  - { id: whoosh.short, at: 'L23@One+0.35', gain: -14, seed: 2 }
+  - { id: whoosh.short, at: 'L23@One+0.8', gain: -14, seed: 3 }
+  - { id: whoosh.short, at: 'L23@One+1.25', gain: -14, seed: 4 }
+  - { id: swish, at: 'L26@pulled', gain: -10, seed: 1 }
+  - { id: sparkle, at: 'L27@Two', gain: -14, seed: 1 }
+  - { id: whoosh.short, at: 'L29@jumped+0.15', gain: -10, seed: 5 }
+  - { id: hit.light, at: 'L29@jumped+0.95', gain: -10, seed: 2 }
+  - { id: hit.light, at: 'L30@grabbed', gain: -12, seed: 3 }
+  - { id: whoosh.short, at: 'L32@Each+0.4', gain: -16, seed: 6 }
+  - { id: whoosh.long, at: 'L33@moved', gain: -14, seed: 1 }
+  - { id: crowd.gasp, at: 'L33@Nobody', gain: -8 }
+  - { id: hit.light, at: 'L34@dropped+0.45', gain: -10, seed: 4 }
+  - { id: whoosh.short, at: 'L36@slipped', gain: -8, seed: 7 }
+  - { id: heartbeat, at: 'L36@Id', gain: -10, seed: 1 }
+  - { id: hit.light, at: 'L37@caught', gain: -8, seed: 5 }
+  - { id: hit.thud, at: 'L40@pushing', gain: -12, seed: 4 }
+  - { id: hit.thud, at: 'L40@budge-0.2', gain: -12, seed: 5 }
+  - { id: riser, at: 'L43@Juni', gain: -14 }
+  - { id: door.creak, at: 'L44@harder', gain: -14, seed: 1 }
+  - { id: door.latch, at: 'L45@clicked', gain: -2 }
+  - { id: whoosh.long, at: 'L45@rolled', gain: -10, seed: 2 }
+  - { id: sparkle, at: 'L45@open', gain: -10, seed: 2 }
+  - { id: fire.catch, at: 'L48@lit', gain: -10 }
+  - { id: fire.catch, at: peak, gain: 0, seed: 1 }
+  - { id: sting.hype, at: peak, gain: -6 }
+  - { id: crowd.cheer, at: 'L49@Tower', gain: -6, seed: 1 }
+  - { id: crowd.cheer, at: 'L50@chanting', gain: -6, seed: 2 }
+  - { id: hit.light, at: 'L52@carved', gain: -16, seed: 6 }
+  - { id: hit.light, at: 'L52@carved+0.3', gain: -16, seed: 7 }
+  - { id: sparkle, at: 'L53@second', gain: -12, seed: 3 }
+
+music:
+  - { mood: story, from: start, to: end }
+
+silence:
+  - { from: 'change-0.8', to: change }
+  - { from: 'L45@clicked-0.45', to: 'L45@clicked' }
+  - { from: 'peak-0.6', to: peak }
+
+ambience:
+  - { id: birds, from: start, to: B14, level: -44 }
+  - { id: crowd.murmur, from: B14, to: B16, level: -44 }
+  - { id: room.tone, from: B16, to: B35, level: -48 }
+  - { id: wind.ash, from: B35, to: B39, level: -44 }
+  - { id: room.tone, from: B39, to: L49, level: -48 }
+  - { id: crowd.murmur, from: L49, to: B51, level: -44 }
+  - { id: room.tone, from: B51, to: B54, level: -48 }
+  - { id: wind.ash, from: B54, to: B56, level: -48 }
+
+overlays:
+  - { type: label, text: "IN THIS TOWN...", from: S02, to: B56 }
+  - { type: name_tag, who: warden, text: "THE WARDEN – FLOOR FORTY-ONE", from: L07, to: 'L07@She' }
+  - { type: name_tag, who: gran, text: "GRAN – MADE THE TOP", from: L09, to: 'L09@She' }
+  - { type: name_tag, who: brann, text: "BRANN – CLIMBS EVERYTHING", from: L10, to: B10.end }
+  - { type: corner_pop, text: "WOBBLES.", at: 'L11@Wobbles' }
+  - { type: name_tag, who: juni, text: "JUNI – CLIMBS WITH A SNAIL", from: 'L12@Juni', to: B12.end }
+  - { type: name_tag, who: rocket, text: "ROCKET – NOT FAST", from: L13, to: B13.end }
+  - { type: corner_pop, text: "UNTIL SUNSET.", at: 'L15@sunset' }
+  - { type: sfx_caption, text: "CLICK.", at: 'L45@clicked' }
+  - { type: sfx_caption, text: "WHOOMPH.", at: peak, size: big }
+  - { type: end_card, goal: '10K', part: '2', from: B56, to: end }
+
+cta: { line: L56, card: { goal: '10K', text: 'LIKES = PART 2' } }
+thumb: { shot: S35b, at: 0.8, hook: ['EVERY KID CLIMBS', 'AT TWELVE'] }

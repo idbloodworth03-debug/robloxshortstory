@@ -198,7 +198,7 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - tower props (sets/props-tower.js): greatTower (`open lit`), flagpole (`raise`), hayPile, founderStatue, roundDoor (`open
   turn`; wheels at x +-(r + 2.2)), doorCarving, notchMarks (`n`), beacon (`lit`), swingLog (`swing`; `drop` = log centre
   height, `hang` = rope length), plankBridge (`gone`), handholdWall (`ivy`), ropeLadder (`up`), quitRope, tipFloor (`tip`),
-  foldStairs (`fold`), chuteMouth, smallDoor (`glow`), sunbeam, staff and horn (`hold:`), stool, woodBench (seat 1.9).
+  foldStairs (`fold`), chuteMouth, smallDoor (`glow`), sunbeam, staff, horn and torch (`lit`; `hold:`), stool, woodBench (seat 1.9).
 - critters (`special: critter`, params.kind): the existing kinds plus `snail` (eye stalks, a spiral shell; colors
   color/color2 shell/color3 spiral). Hair styles add `pigtails`.
 - shot props take `keys: [{ at, dur, ease, pos, y, rot, facing, scale, show, arc, spin, pose: {...} }]` (applied in order;
@@ -223,7 +223,7 @@ failed, anything else = crash.
 
 Registries:
 - voice fx: `cfg.voices.fx` names (wall, phone, device, + whisper/pitch where a format allows them)
-- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain wind.ash scanner.chirp siren.far radio.static egg.crack egg.hatch crowd.laugh crowd.cheer crowd.gasp wing.flap bell.big sparkle chomp sneeze fire.catch`
+- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain wind.ash scanner.chirp siren.far radio.static egg.crack egg.hatch crowd.laugh crowd.cheer crowd.gasp wing.flap bell.big sparkle chomp sneeze fire.catch horn`
 - music moods (`music[].mood`): `dread goofy sad hype chill suspense`, or a format mood from `cfg.music.moods` (its `bed` is one of these; its `level` and `stop: dead|freeze` are the defaults)
 - recorded beds (`file:<name>`, as a mood or a format mood's `bed`): `engine/audio/beds/<name>.json` + its audio file, played at their own speed and pitch, looped seamlessly (`loopStart`/`loopEnd`); `story-bg` is the creator's background track
 - demos of every mood and SFX id: engine/samples/audio/ (README says what plays when)

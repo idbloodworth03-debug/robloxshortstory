@@ -1,0 +1,19 @@
+# The Tower: background classmate (silent; one of the climbers who give up at the quit rope). Schema: characters/README.md
+id: nell
+name: Nell
+lock: >-
+  A twelve-year-old girl as a blocky toy figure. Dark brown skin. Black hair in two puffs. Face decal: oval eyes, arched
+  brows, a smile. A cream dress with a sage-green front, a cream skirt, brown boots.
+build: { height: 0.92, width: 0.92 }
+skin: '#6a4430'
+face:
+  eyes: { shape: oval, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.2, len: 0.068 }
+  mouth: { style: smile, width: 0.055, y: 0.74 }
+hair: { style: afro-puff, color: '#16120f' }
+torso: { color: '#f2ead8', material: fabric, print: { type: dress, color: '#8ab08a', sash: '#5a7a5a' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#f2ead8', skirtLength: 1.1 }
+feet: { type: boots, color: '#5a3a22' }
+decals: [default, blink, happy, shocked]
+voice: null

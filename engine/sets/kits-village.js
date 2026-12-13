@@ -5,7 +5,8 @@
 //                   dirt road out into the green hills outside (-z); the castle hill behind the village
 //   village.tower   the Great Tower on a broad hill (door toward +z), the climbers' flagpoles, chutes to hay, a path
 //                   down; the town far below on the low land (y -hill). Params: hill (30), towerH (110), open (door
-//                   0..1), beacon (0..1), clouds, flags: [{ color, raise }], poleH
+//                   0..1), beacon (0..1), clouds, flags: [{ color, raise, mark }], poleH, poleMark (a gold record ring on
+//                   every pole, 0..1 up it)
 //   (village.square also takes statue: true, the founders' statue, and greatTower: true, the Great Tower on its
 //   hill in the backdrop instead of the old watchtower, with beacon 0..1)
 //   village.meadow  the wilds outside town: rolling hills, a big old tree, a pond, rocks and flowers, a little camp
@@ -172,7 +173,7 @@ export function villageScene(g, S, P, ctx) {
     if ((P.beacon ?? 0) > 0.05) practicals.push({ name: 'beacon', kind: 'fire', pos: [0, U.light[1], TZ], color: '#ff9a3a', on: true, mats: U.glow ?? [] });
     const path = new THREE.Mesh(new THREE.PlaneGeometry(6, 46), dirt()); flat(path, 0.03); path.position.set(0, 0.03, TZ + U.radius + 3 + 23); g.add(path);
     const flags = P.flags ?? [{ color: '#4aa84a' }, { color: '#d8453a' }, { color: '#9a6ad8' }, { color: '#f0a030' }, { color: '#3a8ad8' }, { color: '#f28ab0' }];
-    flags.forEach((f, i) => { const x = -8.5 - i * 2.7, z = 6 + i * 0.6; place(g, 'flagpole', { h: P.poleH ?? 16, color: f.color, raise: f.raise ?? 0 }, [x, z], 20, 0, `flag_${i + 1}`); anchors[`flag_${i + 1}`] = [x, 0, z]; });
+    flags.forEach((f, i) => { const x = -8.5 - i * 2.7, z = 6 + i * 0.6; place(g, 'flagpole', { h: P.poleH ?? 16, color: f.color, raise: f.raise ?? 0, mark: f.mark ?? P.poleMark ?? null }, [x, z], 20, 0, `flag_${i + 1}`); anchors[`flag_${i + 1}`] = [x, 0, z]; });
     for (const s of [-1, 1]) place(g, 'flag', { h: 10, color: s < 0 ? '#e8504a' : '#4aa3df', color2: '#f6c23e' }, [s * 7.5, TZ + U.radius + 4.5], 0, 0);
     place(g, 'bunting', { len: 15, sag: 1.4, colors: BUNT }, [0, TZ + U.radius + 4.5], 0, 9.4);
     for (let i = 0; i < 12; i++) place(g, 'flowers', { n: 10, r: 1.8, seed: i + 70 }, [(rnd() - 0.5) * 50, 4 + rnd() * 26], 0);

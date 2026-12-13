@@ -336,7 +336,10 @@ export const TOWER = {
       const tread = G(); tread.position.set(0, rise, -0.0); pv.add(tread);
       put(tread, rbox(w, 0.22, run + 0.05, m, 0.05), 0, -0.11, -run / 2);
       steps.push([pv, riser, tread]); }
-    put(g, rbox(w, n * rise, n * run, stoneMat(shade(color, 0.8), [1, 2], 52), 0.05), 0, (n * rise) / 2 - 0.3, -(n * run) / 2).scale.y = 0.98; // the mass under the stair
+    // the mass under the stair: a wedge whose slope runs through every step's front edge (the slide's surface when folded)
+    const wsh = new THREE.Shape(); wsh.moveTo(0, -0.3); wsh.lineTo(n * run, -0.3); wsh.lineTo(n * run, n * rise - 0.02); wsh.lineTo(0, -0.02); wsh.closePath();
+    const wedge = shadowed(new THREE.Mesh(new THREE.ExtrudeGeometry(wsh, { depth: w - 0.02, bevelEnabled: false }), stoneMat(shade(color, 0.8), [1, 2], 52)));
+    wedge.rotation.y = Math.PI / 2; wedge.position.set(-(w - 0.02) / 2, 0, 0); g.add(wedge);
     g.userData.pose = ({ fold: k = fold } = {}) => { for (const [, riser, tread] of steps) { riser.scale.y = Math.max(0.02, 1 - k); riser.position.y = (rise * (1 - k)) / 2;
       tread.position.y = rise * (1 - k); tread.rotation.x = k * ang; tread.scale.z = 1 + k * (L / run - 1); } };
     g.userData.pose({ fold });
@@ -384,6 +387,15 @@ export const TOWER = {
     bell.position.copy(pts[3]).add(new THREE.Vector3(-0.05, 0.25, 0.15)); bell.rotation.x = 0.6; g.add(bell);
     for (const t of [0.2, 0.55]) { const p = curve.getPointAt(t); put(g, new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 6, 14), metal(band, { roughness: 0.3 })), p.x, p.y, p.z).rotation.x = Math.PI / 2; }
     g.userData.hand = [0, 0.3, -0.2]; return g;
+  },
+  torch({ lit = 1, len = 2.6, color = '#7a5232' } = {}) {
+    // a hand torch: a wooden handle with a wrapped head and a small fire (hand prop: the grip is the origin); pose lit 0..1
+    const g = G(); put(g, shadowed(cyl(0.11, 0.14, len, wood(color), 10)), 0, len * 0.3, 0);
+    put(g, cyl(0.22, 0.18, 0.5, matte('#5a3a22', 0.9), 12), 0, len * 0.8, 0);
+    const F = fire(0.42, lit); put(g, F.g, 0, len * 0.8 + 0.15, 0);
+    g.userData.glow = F.mats; g.userData.hand = [0, 0, 0];
+    g.userData.pose = ({ lit: k = lit } = {}) => { F.g.scale.setScalar(Math.max(0.001, k)); F.g.visible = k > 0.01; };
+    return g;
   },
   stool({ color = '#8a5a34', h = 1.7 } = {}) {
     // a little three-legged wooden stool (the seat at y h)

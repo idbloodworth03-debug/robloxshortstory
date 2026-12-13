@@ -271,13 +271,14 @@ export const REGISTRY = {
     s.y -= 0.07 * Math.max(0, k);
   },
   /** Fall over (dir: back|forward|left|right) about the feet over `dur`, landing flat with a small bounce. Persistent.
-   *  lift: how far the root rises as it tips (default half the leg depth), so a round or wide body lands on the ground, not in it. */
+   *  lift: how far the root rises as it tips (default half the leg depth), so a round or wide body lands on the ground, not in it.
+   *  angle: how far it tips in degrees (default 90 = flat; less lands it along a slope, e.g. 55 face down on a 35-degree ramp). */
   fall(s, t, a, E) {
     if (t < a.at) return;
     const dur = a.dur ?? 0.5, u = clamp01((t - a.at) / dur);
     const k = u < 1 ? EASE.in(u) : 1;
     const bounce = u >= 1 ? 0.06 * Math.exp(-(t - a.at - dur) * 9) * Math.sin((t - a.at - dur) * 30) : 0;
-    const ang = (Math.PI / 2) * k - bounce;
+    const ang = (a.angle ?? 90) * D2R * k - bounce;
     const dir = a.dir ?? 'back';
     if (dir === 'back' || dir === 'forward') s.pitch = dir === 'back' ? -ang : ang; else s.rollRoot = dir === 'left' ? ang : -ang;
     s.y += (a.lift ?? (E.dims.legD ?? 1) * 0.5 * (E.dims.scale?.[1] ?? 1)) * Math.sin(ang);

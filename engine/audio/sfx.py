@@ -1144,6 +1144,32 @@ def fire_catch(rng, p):
     return fit(norm(x), dur, 0.15)
 
 
+
+@sound('horn')
+def horn(rng, p):
+    """A long medieval signal horn from a tower, HOOO-HOOOO (two brassy notes that scoop up into pitch, a lip buzz, open air);
+    params: notes ([147, 220] Hz), lens ([0.55, 1.1] s), gap (0.08)."""
+    q = P(p, notes=[147.0, 220.0], lens=[0.55, 1.1], gap=0.08)
+    notes, lens = [float(f) for f in q['notes']], [float(d) for d in q['lens']]
+    parts, t0 = [], 0.0
+    for i, (f0, d) in enumerate(zip(notes, lens)):
+        m = n_(d)
+        t = t_(m)
+        f = f0 * 2 ** ((-1.2 * np.exp(-t / 0.05)) / 12) * (1 + 0.004 * smooth_rand(m, 5, rng)
+                                                         + 0.006 * np.sin(2 * np.pi * 5.2 * t) * smoothstep((t - 0.25) / 0.3))
+        swell = smoothstep(t / 0.09) * (0.82 + 0.18 * smoothstep((t - 0.1) / (0.5 * d))) * (1 - smoothstep((t - d + 0.16) / 0.16))
+        fc = 380 + 1500 * swell ** 1.6
+        tone = brassy(f, fc, rng, 6000, slope=0.55)
+        buzz = minphase(rng.standard_normal(m), chain(bp(300, 3000, 1), bump(f0 * 4, 2, 4)))[:m] * (0.25 + 0.75 * np.exp(-t / 0.06))
+        parts.append((t0, (norm(tone) + 0.12 * norm(buzz)) * swell, 1.0 if i else 0.85))
+        t0 += d + float(q['gap'])
+    x = norm(lay(*parts))
+    dur = t0 + 1.2
+    x = fit(x, dur, 0.02)
+    wet = dsp.fft_conv(x, dsp.ir('big'))[:n_(dur)]
+    return fit(dsp.stereo(x) + 0.35 * norm(wet), dur, 0.3)
+
+
 IDS = list(REGISTRY)
 # Swells build up to their peak: `at` is where they start (or, with `align: peak` in video.yaml, where they peak);
 # the mixer's first-audible-sample check (E2) skips them.

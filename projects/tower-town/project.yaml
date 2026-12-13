@@ -15,6 +15,9 @@ cast:                                          # project-local characters (proje
   baker:  { character: baker,  role: other }   # villagers
   smith:  { character: smith,  role: other }
   rocket: { character: rocket, role: creature } # Juni's snail
+  pell:   { character: pell,   role: other }   # background classmates (silent): the climbers who give up at the quit rope
+  nell:   { character: nell,   role: other }
+  wick:   { character: wick,   role: other }
 
 overrides:
   overlays:

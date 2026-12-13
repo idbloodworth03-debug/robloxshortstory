@@ -1,0 +1,20 @@
+# The Tower: background classmate (silent; one of the climbers who give up at the quit rope). Schema: characters/README.md
+id: pell
+name: Pell
+lock: >-
+  A twelve-year-old boy as a blocky toy figure. Light olive skin. Short ginger hair. Face decal: round eyes, flat brows,
+  a small smile, freckles. A teal tunic with a cream neck and a brown belt, tan trousers, brown boots.
+build: { height: 0.95, width: 0.96 }
+skin: '#e2b98e'
+face:
+  eyes: { shape: round, size: 1.0, spacing: 0.088, y: 0.46 }
+  brows: { style: flat, gap: 0.2, len: 0.07 }
+  mouth: { style: smile, width: 0.05, y: 0.75 }
+  extras: [freckles]
+hair: { style: short, color: '#c0602a' }
+torso: { color: '#2a9a94', material: fabric, print: { type: tunic, neck: '#f4e6c8', lace: '#1c6a66', belt: '#6a4228' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#b89a72' }
+feet: { type: boots, color: '#5a3a22' }
+decals: [default, blink, happy, shocked]
+voice: null

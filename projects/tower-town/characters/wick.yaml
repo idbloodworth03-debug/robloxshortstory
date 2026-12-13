@@ -1,0 +1,19 @@
+# The Tower: background classmate (silent; the kid who shoots out of the chute in the world beat, later gives up). Schema: characters/README.md
+id: wick
+name: Wick
+lock: >-
+  A twelve-year-old boy as a blocky toy figure. Medium tan skin. Spiky dark-brown hair. Face decal: round eyes, angled
+  brows, an open grin. A navy tunic with a cream neck and a brown belt, grey trousers, black boots.
+build: { height: 0.97, width: 1.0 }
+skin: '#c89a74'
+face:
+  eyes: { shape: round, size: 1.0, spacing: 0.088, y: 0.46 }
+  brows: { style: flat, gap: 0.2, len: 0.075 }
+  mouth: { style: open, width: 0.055, y: 0.75 }
+hair: { style: spiky, color: '#3a2618' }
+torso: { color: '#2e3c78', material: fabric, print: { type: tunic, neck: '#f4e6c8', lace: '#1c2650', belt: '#6a4228' } }
+arms: { sleeves: long }
+legs: { type: pants, color: '#6e6e74' }
+feet: { type: boots, color: '#22201e' }
+decals: [default, blink, happy, shocked]
+voice: null

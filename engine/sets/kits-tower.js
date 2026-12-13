@@ -3,16 +3,16 @@
 // stone-flag floor, a spiral stair hugging the wall up through a wooden ceiling, arrow-slit windows with soft
 // sunbeams, a red quit rope and a chute mouth, and one trap set by `trap`:
 //   stairs   just the room and its stair (the first steps, the race up)
-//   tip      a wooden floor on a centre hinge (params.tip, radians) next to a chute
+//   tip      a wooden floor on a centre hinge over a dark pit (params.tip, radians; < 0 tips toward the +x chute)
 //   fold     a straight stone stair up to a back landing that folds flat into a slide (params.fold 0..1)
-//   ladder   a high back ledge (y 8) with a rope ladder (params.up 0..1 = hauled up)
+//   ladder   a high back ledge (y 8) with a rope ladder (params.up 0..1 = hauled up; params.rail: a rail along its edge)
 //   ivy      the back wall: two columns of old handholds under an ivy curtain (params.ivy 1 covered .. 0 pulled away)
 //   logs     a deep shaft with a stone pillar in it; swinging logs over the gaps (params.swing radians, one per log)
 //   bridge   a deep shaft crossed by a plank bridge along z (params.gone 0..1 drops planks from the +z end)
 //   door     the top landing: the round two-wheel door in a wall across the back (params.open, params.turn)
 //   chamber  the top room behind the door: walls of carved paired marks, the beacon (params.lit), a small second
 //            door at the back (params.glow), the rolled-open round door at the front
-// Params: r (13), h (13; ivy 17), trap, stairs ('up' | 'down' | 'none'), sun (degrees round from +z where the slits
+// Params: r (13), h (13; ivy 17), trap, stairs ('up' | 'down' | 'none'), rail (false: a handrail on the stair), sun (degrees round from +z where the slits
 // light comes from, default 110), colors.{ wall, floor }. Anchors: center, stair_foot, stair_top, quit, chute,
 // window, plus the trap's own (see the end of towerFloor). Units: figures are 5.25 tall; facing 0 = +z.
 import * as THREE from 'three';
@@ -42,6 +42,8 @@ export function towerFloor(S, P) {
     h.moveTo(Math.sin(a0) * r0, zs * Math.cos(a0) * r0); for (let k = 0; k <= 12; k++) { const a = a0 + ((a1 - a0) * k) / 12; h.lineTo(Math.sin(a) * r1, zs * Math.cos(a) * r1); }
     for (let k = 12; k >= 0; k--) { const a = a0 + ((a1 - a0) * k) / 12; h.lineTo(Math.sin(a) * r0, zs * Math.cos(a) * r0); } h.closePath(); return h; };
   if (stairs === 'down') floorShape.holes.push(bandHole(stairA0 + stairSpan - 100 * D2R, stairA0 + stairSpan + 4 * D2R));
+  const tipX = 2.4, tipZ = 0.5, tipW = 9.2, tipD = 7.2; // the tipping floor sits in a pit (shape coords: x, -z)
+  if (trap === 'tip') { const h = new THREE.Path(); h.moveTo(tipX - tipW / 2, -(tipZ - tipD / 2)); h.lineTo(tipX - tipW / 2, -(tipZ + tipD / 2)); h.lineTo(tipX + tipW / 2, -(tipZ + tipD / 2)); h.lineTo(tipX + tipW / 2, -(tipZ - tipD / 2)); h.closePath(); floorShape.holes.push(h); }
   const floor = new THREE.Mesh(new THREE.ShapeGeometry(floorShape, 48), fm);
   { const uv = floor.geometry.attributes.uv, pos = floor.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 6, pos.getY(i) / 6); }
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.name = 'FLOOR'; g.add(floor);
@@ -78,6 +80,25 @@ export function towerFloor(S, P) {
       const [x, z] = at(a, R - 1.85);
       const st = shadowed(rbox(1.75, 0.5, 3.6, stm, 0.08)); st.position.set(x, y - 0.25, z); st.rotation.y = a; segOf(a).add(st);
       if (stairs === 'up' && k === 0) anchors.stair_foot = [...(() => { const [fx, fz] = at(a - dA * 1.5, R - 2.2); return [fx, 0, fz]; })()];
+    }
+    // optional handrail (params.rail): iron posts on the stair's inner edge and a wooden rail 2.6 above the treads,
+    // in pieces per step so it hides with its wall segment (a figure on the stair can grip it: see anchors.rail_<k>)
+    if (P.rail) {
+      const rr = R - 3.4, hR = 2.6, iron = matte('#3b3a3e', 0.6), wd = plastic('#7a5232', { roughness: 0.55, clearcoat: 0.2 });
+      const top = (k) => (stairs === 'up' ? (k + 1) * 0.62 : -(steps - k - 1) * 0.62);
+      const helixY = (u) => top(0) + hR + (u - 0.5) * 0.62;
+      const pt = (u) => { const a = stairA0 + u * dA, [x, z] = at(a, rr); return new THREE.Vector3(x, helixY(u), z); };
+      const bar = (pa, pb, r, m) => { const d = new THREE.Vector3().subVectors(pb, pa), c = cyl(r, r, d.length(), m, 10);
+        c.position.copy(pa).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return c; };
+      for (let k = 0; k < steps; k++) {
+        const u0 = k === 0 ? 0.1 : k, u1 = k + 1, mid = stairA0 + (k + 0.5) * dA;
+        segOf(mid).add(bar(pt(u0), pt(u1), 0.13, wd));
+        if (k % 2 === 0) { const a = stairA0 + (k + 0.5) * dA, [x, z] = at(a, rr), yT = top(k);
+          const post = cyl(0.08, 0.08, helixY(k + 0.5) - yT, iron, 8); post.position.set(x, (helixY(k + 0.5) + yT) / 2, z); segOf(a).add(post);
+          anchors['rail_' + k] = [x, helixY(k + 0.5), z]; }
+      }
+      const a0 = stairA0 + 0.1 * dA, [nx, nz] = at(a0, rr), newel = cyl(0.14, 0.16, helixY(0.1) + 0.15 - top(0) + 0.5, iron, 10);
+      newel.position.set(nx, top(0) - 0.5 + (helixY(0.1) + 0.15 - top(0) + 0.5) / 2, nz); segOf(a0).add(newel);
     }
     const aTop = stairA0 + stairSpan - dA * 0.5, [tx, tz] = at(aTop, R - 1.85);
     anchors.stair_top = stairs === 'up' ? [tx, H, tz] : [tx, 0, tz];
@@ -124,7 +145,9 @@ export function towerFloor(S, P) {
   // ---- the trap
   const dyn = (p, name) => { p.name = name; p.userData.dynamic = true; g.add(p); return p; };
   if (trap === 'tip') {
-    dyn(place('tipFloor', { w: 9, d: 7, tip: P.tip ?? 0 }, 2.4, 0.5, 90), 'tipFloor'); anchors.tip = [2.4, 0.4, 0.5];
+    // the floor tips about its long hinge (along z): params.tip < 0 drops the +x side toward the chute wall
+    dyn(place('tipFloor', { w: 9, d: 7, tip: P.tip ?? 0 }, tipX, tipZ, 0), 'tipFloor'); anchors.tip = [tipX, 0.4, tipZ];
+    const pit = new THREE.Mesh(new THREE.BoxGeometry(tipW, 9, tipD), new THREE.MeshBasicMaterial({ color: '#17120e', side: THREE.BackSide })); pit.position.set(tipX, -4.5, tipZ); g.add(pit);
   } else if (trap === 'fold') {
     dyn(place('foldStairs', { n: 9, run: 0.85, rise: 0.6, w: 3.6, fold: P.fold ?? 0 }, 0, 5.2, 0), 'foldStairs');
     const land = shadowed(rbox(11, 5.4, 6.8, stoneMat('#bdb4a6', [3, 2], 79), 0.1)); land.position.set(0, 2.7, -5.9); g.add(land);
@@ -132,6 +155,14 @@ export function towerFloor(S, P) {
   } else if (trap === 'ladder') {
     const ledge = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.1, R - 0.1, 0.8, 40, 1, false, Math.PI / 2, Math.PI), stoneMat('#bdb4a6', [4, 1], 80)); ledge.position.set(0, 7.6, -R * 0.35); ledge.scale.z = 0.62; g.add(ledge);
     for (const x of [-6, 0, 6]) { const c = shadowed(rbox(1.2, 7.6, 1.2, stoneMat('#b0a796', [1, 2], 81), 0.1)); c.position.set(x, 3.8, -R * 0.35 - 0.6); g.add(c); }
+    if (P.rail) { // params.rail: a wooden rail along the ledge's front edge on iron posts, with a gap for the ladder head
+      const iron = matte('#3b3a3e', 0.6), wd = plastic('#7a5232', { roughness: 0.55, clearcoat: 0.2 }), zR = -R * 0.35 - 0.2;
+      for (const s of [-1, 1]) {
+        const x0 = s * 1.1, x1 = s * (R - 1.2), len = Math.abs(x1 - x0), n = Math.round(len / 2.2);
+        const bar = cyl(0.13, 0.13, len, wd, 10); bar.rotation.z = Math.PI / 2; bar.position.set((x0 + x1) / 2, 10.6, zR); g.add(bar);
+        for (let k = 0; k <= n; k++) { const p = cyl(0.08, 0.08, 2.6, iron, 8); p.position.set(x0 + ((x1 - x0) * k) / n, 9.3, zR); g.add(p); }
+      }
+    }
     dyn(place('ropeLadder', { len: 7.8, up: P.up ?? 0 }, 0, -R * 0.35 + 0.25, 0), 'ladder');
     anchors.ladder_foot = [0, 0, -R * 0.35 + 1.6]; anchors.ladder_top = [0, 8, -R * 0.35 - 1.5];
   } else if (trap === 'ivy') {
