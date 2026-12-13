@@ -884,8 +884,9 @@ def _laugh_voice(rng, n, t0, f0, rate, fs):
 
 @sound('crowd.laugh')
 def crowd_laugh(rng, p):
-    """A village crowd laughing together (kids and adults, no words) that swells then dies away; params: dur (2.2), voices (14)."""
-    q = P(p, dur=2.2, voices=14)
+    """A village crowd laughing together (kids and adults, no words) that swells then dies away; params: dur (2.2), voices (14),
+    attack (0.12: seconds of fade-in; ~0.03 lands the laugh on its cue frame)."""
+    q = P(p, dur=2.2, voices=14, attack=0.12)
     dur = float(q['dur'])
     n = n_(dur)
     t = t_(n)
@@ -900,7 +901,7 @@ def crowd_laugh(rng, p):
         if i >= 3:                                                    # the first three are near; the rest further off
             v = minphase(v, lp(3200, 1))[:n]
         out += dsp.pan_bal(v, rng.uniform(-0.85, 0.85)) * undb(rng.normal(4 if i < 3 else -4, 1.5))
-    out *= (smoothstep(t / 0.12) * np.exp(-np.maximum(t - 0.6, 0) / max((dur - 0.6) / 2.0, 0.2)))[:, None]
+    out *= (smoothstep(t / max(float(q['attack']), 0.005)) * np.exp(-np.maximum(t - 0.6, 0) / max((dur - 0.6) / 2.0, 0.2)))[:, None]
     wet = dsp.fft_conv(dsp.mono(out), dsp.ir('hall'))[:n]
     return fit(norm(out) + 0.22 * norm(wet), dur, 0.2)
 

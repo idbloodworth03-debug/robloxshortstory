@@ -1705,7 +1705,7 @@ sfx:
   - { id: hit.light, at: 'B07+0.3', gain: -14 }
   - { id: hit.light, at: 'B07+0.75', gain: -14, seed: 1 }
   - { id: crowd.cheer, at: 'L10@seven', gain: -10 }
-  - { id: crowd.laugh, at: 'L11@Wobbles+0.2', gain: -8 }
+  - { id: crowd.laugh, at: 'L11@Wobbles+0.2', gain: -8, params: { attack: 0.025 } }
   - { id: horn, at: 'L14@blew', gain: -6 }
   - { id: door.creak, at: 'L14@doors', gain: -8 }
   - { id: crowd.cheer, at: 'L14@open', gain: -12 }
@@ -1718,12 +1718,12 @@ sfx:
   - { id: hit.thud, at: 'L18@went+0.65', gain: -12 }
   - { id: hit.thud, at: 'L18@went+0.95', gain: -12, seed: 1 }
   - { id: hit.thud, at: 'L18@went+1.25', gain: -12, seed: 2 }
-  - { id: crowd.laugh, at: 'L18@chute', gain: -10, seed: 1 }
+  - { id: crowd.laugh, at: 'L18@chute', gain: -10, seed: 1, params: { attack: 0.025 } }
   - { id: hit.heavy, at: 'L19@folded', gain: -8, seed: 1 }
   - { id: slide.whistle, at: 'L19@slide', gain: -8, seed: 2 }
   - { id: hit.thud, at: 'L19@face', gain: -6, seed: 3 }
   - { id: bwomp, at: 'L20@dropped', gain: -10 }
-  - { id: crowd.laugh, at: 'L20@laughed-0.3', gain: -6, seed: 2 }
+  - { id: crowd.laugh, at: 'L20@laughed-0.3', gain: -6, seed: 2, params: { attack: 0.025 } }
   - { id: swish, at: 'L22@pulled', gain: -12 }
   - { id: whoosh.short, at: 'L23@One+0.35', gain: -14, seed: 2 }
   - { id: whoosh.short, at: 'L23@One+0.8', gain: -14, seed: 3 }
@@ -1787,5 +1787,15 @@ overlays:
   - { type: sfx_caption, text: "WHOOMPH.", at: peak, size: big }
   - { type: end_card, goal: '10K', part: '2', from: B56, to: end }
 
+captions:
+  marks:                        # regrouped so every chunk holds >= 8 frames (F4)
+    L01: { chunks: ['IN THIS TOWN,', 'EVERY KID', 'CLIMBS', 'THE TOWER', 'AT 12'] }
+    L02: { chunks: ['I USED TO', 'GET DIZZY', 'STANDING', 'ON A CHAIR'] }
+    L12: { chunks: ['EVERYONE', 'EXCEPT JUNI', 'SHE WAS', 'CLIMBING WITH', 'HER SNAIL'] }
+    L24: { chunks: ['EVERY FLOOR', 'HAS A QUIT', 'ROPE', 'PULL IT,', 'AND YOU', 'SLIDE HOME', 'I HAD MY', 'HAND ON IT'] }
+    L28: { chunks: ['SO WE CLIMBED', 'THE SLOW WAY', 'JUNI ON THE', 'LEFT', 'ME ON THE', 'RIGHT'] }
+    L49: { chunks: ['DOWN IN THE', 'TOWN,', 'EVERY HEAD', 'TURNED UP', 'THE TOWER', 'WAS SHINING'] }
+    L50: { chunks: ['AND THEY', 'STARTED', 'CHANTING MY', 'NAME', 'WELL, WOBBLES', 'BUT THEY MEANT', 'IT NICELY'] }
+    L53: { chunks: ['THERE', 'WAS A SECOND', 'DOOR,', 'TOO', "THAT ONE, I'M", 'NOT ALLOWED', 'TO TALK ABOUT'] }
 cta: { line: L56, card: { goal: '10K', text: 'LIKES = PART 2' } }
 thumb: { shot: S35b, at: 0.8, hook: ['EVERY KID CLIMBS', 'AT TWELVE'] }
