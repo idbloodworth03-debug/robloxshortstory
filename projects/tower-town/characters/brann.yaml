@@ -1,0 +1,23 @@
+# The Tower: the rival (silent on screen; the narrator reports what he says). Schema: characters/README.md
+id: brann
+name: Brann
+lock: >-
+  A tall, broad twelve-year-old boy as a blocky toy figure. Fair skin. Spiky sandy hair. Face decal: half-lidded eyes,
+  arched brows, a one-sided smirk. A crimson tunic with a black V neck, a black hem band and a black belt, long black
+  sleeves, brown leather wrist wraps on both wrists, charcoal trousers, black boots.
+build: { height: 1.08, width: 1.08 }
+skin: '#f2cfae'
+face:
+  eyes: { shape: half, spacing: 0.088, y: 0.47 }
+  brows: { style: arched, gap: 0.2, len: 0.085, tilt: 0.02 }
+  mouth: { style: smirk, width: 0.065, y: 0.74 }
+hair: { style: spiky, color: '#d6a95e' }
+torso: { color: '#a8242c', material: fabric, print: { type: tunic, neck: '#1e1c20', lace: '#1e1c20', belt: '#1e1c20', hem: '#1e1c20' } }
+arms: { sleeves: long, color: '#26242a' }
+legs: { type: pants, color: '#3a3840' }
+feet: { type: boots, color: '#1c1a1a' }
+accessories:
+  - { type: wristband, color: '#8a5a34', side: R }
+  - { type: wristband, color: '#8a5a34', side: L }
+decals: [default, angry, shocked, sad]
+voice: null   # silent: only the narrator speaks in this story

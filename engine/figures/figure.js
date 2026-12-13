@@ -266,6 +266,10 @@ function addHair(skull, hair, headwear, { HR, HH }, F) {
   } else if (st === 'side-part') {
     band(0.34);
     const sw = rbox(0.95, 0.3, 0.8, m, 0.14); sw.position.set(hair.side === 'L' ? 0.2 : -0.2, HH / 2 + 0.1, 0.25); sw.rotation.set(-0.2, 0, hair.side === 'L' ? -0.25 : 0.25); skull.add(sw);
+  } else if (st === 'pigtails') { // two puffy bunches low at the sides (braids), a short top
+    band(0.32);
+    for (const s of [-1, 1]) { const p = sphere(0.36, m, 18, 12); p.position.set(s * (HR + 0.16), HH / 2 - 0.3, -0.14); p.scale.set(0.85, 1.2, 0.9); skull.add(p);
+      const tie = sphere(0.12, m, 10, 8); tie.position.set(s * (HR + 0.02), HH / 2 - 0.05, -0.12); skull.add(tie); }
   } else if (st === 'afro-puff') {
     band(0.3);
     if (!hidden) { const p = sphere(0.58, m, 24, 16); p.position.set(0, HH / 2 + 0.38, -0.12); p.scale.set(1, 0.85, 1); skull.add(p); }

@@ -1,0 +1,20 @@
+# The Tower: the elder who runs Climbing Day (silent). Schema: characters/README.md
+id: warden
+name: The Warden
+lock: >-
+  A tall older woman as a blocky toy figure. Warm tan skin. Grey hair in a high bun. Face decal: dot eyes, high arched
+  brows, a small proud line mouth. A deep-blue robe to the floor with a silver neck and hem and a silver belt, long
+  sleeves, brown shoes. Carries a tall notched staff and a curved horn on Climbing Day.
+build: { height: 1.1, width: 1.0 }
+skin: '#d8a07a'
+face:
+  eyes: { shape: dot, size: 1.05, spacing: 0.086, y: 0.45 }
+  brows: { style: arched, gap: 0.2, len: 0.08, thickness: 0.03, lift: 0.015 }
+  mouth: { style: line, width: 0.045, y: 0.76 }
+hair: { style: bun, color: '#b8b4ae' }
+torso: { color: '#24407a', material: fabric, print: { type: tunic, neck: '#d8dce4', lace: '#d8dce4', belt: '#c8ccd4' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#24407a', skirtLength: 1.9, hem: '#d8dce4' }
+feet: { type: shoes, color: '#5a3a22' }
+decals: [default, blink, shocked, happy]
+voice: null   # silent: only the narrator speaks in this story

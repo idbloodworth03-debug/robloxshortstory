@@ -1,0 +1,22 @@
+# The Tower: villager, the baker (floor four). Silent. Schema: characters/README.md
+id: baker
+name: Baker Marta
+lock: >-
+  A round, cheerful woman as a blocky toy figure. Light tan skin. Chestnut hair in a bun under a white kerchief band.
+  Face decal: dot eyes, arched brows, a big smile, blush. A sage-green dress with a white apron front, a long sage skirt,
+  brown shoes.
+build: { height: 1.04, width: 1.1 }
+skin: '#e2b48e'
+face:
+  eyes: { shape: dot, size: 1.1, spacing: 0.088, y: 0.46 }
+  brows: { style: arched, gap: 0.2, len: 0.07 }
+  mouth: { style: big-grin, width: 0.07, y: 0.74 }
+  extras: [blush]
+hair: { style: bun, color: '#7a4a2a' }
+headwear: { type: headband, color: '#f6f2ea' }
+torso: { color: '#8aa878', material: fabric, print: { type: dress, color: '#fbf8f0', sash: '#fbf8f0' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#8aa878', skirtLength: 1.6 }
+feet: { type: shoes, color: '#6a4228' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: null

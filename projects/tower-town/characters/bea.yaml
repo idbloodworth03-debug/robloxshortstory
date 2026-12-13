@@ -1,0 +1,20 @@
+# The Tower: classmate (silent). Schema: characters/README.md
+id: bea
+name: Bea
+lock: >-
+  A twelve-year-old girl as a blocky toy figure. Golden-brown skin. Honey-blonde hair in a bun. Face decal: round eyes,
+  arched brows, a smile, blush. A rose-pink dress with a white front, a pink skirt, white tights, red shoes.
+build: { height: 0.9, width: 0.92 }
+skin: '#c8905c'
+face:
+  eyes: { shape: round, size: 1.05, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.2, len: 0.068 }
+  mouth: { style: smile, width: 0.055, y: 0.74 }
+  extras: [blush]
+hair: { style: bun, color: '#d9aa5a' }
+torso: { color: '#e08aaa', material: fabric, print: { type: dress, color: '#fbf6f0', sash: '#c25a80' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#e08aaa', skirtLength: 1.1, tights: '#fbf6f0' }
+feet: { type: shoes, color: '#c0403a' }
+decals: [default, blink, happy, shocked]
+voice: null

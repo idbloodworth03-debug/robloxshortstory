@@ -1,0 +1,23 @@
+# The Tower: the kind one (silent on screen; the narrator reports her line). Schema: characters/README.md
+id: juni
+name: Juni
+lock: >-
+  A twelve-year-old girl as a blocky toy figure. Peach skin with freckles. Dark auburn hair in two puffy low bunches.
+  Face decal: big round eyes with a catchlight, soft raised brows, a small calm smile. A lilac dress with a cream front
+  panel and a plum sash, cream tights, brown boots, a mustard satchel on her right hip.
+build: { height: 0.93, width: 0.94 }
+skin: '#e8b48a'
+face:
+  eyes: { shape: round, size: 1.15, spacing: 0.09, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.22, len: 0.07, thickness: 0.022, lift: 0.01 }
+  mouth: { style: smile, width: 0.05, y: 0.74 }
+  extras: [freckles]
+hair: { style: pigtails, color: '#6a2a1a' }
+torso: { color: '#a98ad8', material: fabric, print: { type: dress, color: '#f2e6d0', sash: '#6a3a7a', lace: '#a98ad8' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#a98ad8', skirtLength: 1.15, tights: '#f2e6d0' }
+feet: { type: boots, color: '#6a4228' }
+accessories:
+  - { type: shoulder-bag, color: '#d9a43a', strap: '#7a5a2a', side: R }
+decals: [default, happy, blink]
+voice: null   # silent: only the narrator speaks in this story

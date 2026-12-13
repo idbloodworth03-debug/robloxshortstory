@@ -1,0 +1,162 @@
+// The Great Tower's inside (kits.js 'tower.floor'): one round stone floor of the climb, bright storybook day.
+// A ring of stone wall (hidden segment by segment when the camera stands outside it, so wide shots can look in), a
+// stone-flag floor, a spiral stair hugging the wall up through a wooden ceiling, arrow-slit windows with soft
+// sunbeams, a red quit rope and a chute mouth, and one trap set by `trap`:
+//   stairs   just the room and its stair (the first steps, the race up)
+//   tip      a wooden floor on a centre hinge (params.tip, radians) next to a chute
+//   fold     a straight stone stair up to a back landing that folds flat into a slide (params.fold 0..1)
+//   ladder   a high back ledge (y 8) with a rope ladder (params.up 0..1 = hauled up)
+//   ivy      the back wall: two columns of old handholds under an ivy curtain (params.ivy 1 covered .. 0 pulled away)
+//   logs     a deep shaft with a stone pillar in it; swinging logs over the gaps (params.swing radians, one per log)
+//   bridge   a deep shaft crossed by a plank bridge along z (params.gone 0..1 drops planks from the +z end)
+//   door     the top landing: the round two-wheel door in a wall across the back (params.open, params.turn)
+//   chamber  the top room behind the door: walls of carved paired marks, the beacon (params.lit), a small second
+//            door at the back (params.glow), the rolled-open round door at the front
+// Params: r (13), h (13; ivy 17), trap, stairs ('up' | 'down' | 'none'), sun (degrees round from +z where the slits
+// light comes from, default 110), colors.{ wall, floor }. Anchors: center, stair_foot, stair_top, quit, chute,
+// window, plus the trap's own (see the end of towerFloor). Units: figures are 5.25 tall; facing 0 = +z.
+import * as THREE from 'three';
+import { plastic, matte, glow, rbox, cyl, shadowed, mulberry32 } from '../render/materials.js';
+import { makeProp } from './props.js';
+import { stoneMat, namesTexture } from './props-tower.js';
+
+const D2R = Math.PI / 180;
+const at = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];
+
+export function towerFloor(S, P) {
+  const g = new THREE.Group(); g.name = 'TOWER_FLOOR';
+  const trap = P.trap ?? 'stairs';
+  const R = P.r ?? 13, H = P.h ?? (trap === 'ivy' ? 17 : 13);
+  const anchors = { center: [0, 0, 0], spot_l: [-3.5, 0, 2], spot_r: [3.5, 0, 2] }, practicals = [], walls = [];
+  const place = (kind, params, x, z, facing = 0, y = 0, name) => { const p = makeProp(kind, params); p.position.set(x, y, z); p.rotation.y = facing * D2R; if (name) p.name = name; return p; };
+  const wallCol = P.colors?.wall ?? '#cfc6b6';
+  const shaft = trap === 'logs' || trap === 'bridge', shaftR = R * 0.58;
+  const stairs = P.stairs ?? (trap === 'door' || trap === 'chamber' ? 'down' : trap === 'fold' || trap === 'ladder' || trap === 'ivy' ? 'none' : 'up');
+
+  // ---- the floor (a ring around the shaft, or solid), with a stairwell gap when the stair goes down
+  const fm = stoneMat(P.colors?.floor ?? '#bfb6a6', [R / 3, R / 3], 71);
+  const floorShape = new THREE.Shape(); floorShape.absarc(0, 0, R + 0.4, 0, Math.PI * 2, false);
+  if (shaft) { const h = new THREE.Path(); h.absarc(0, 0, shaftR, 0, Math.PI * 2, true); floorShape.holes.push(h); }
+  const stairA0 = (P.stairStart ?? 200) * D2R, stairSpan = 270 * D2R, steps = Math.ceil(H / 0.62), dA = stairSpan / steps;
+  const bandHole = (a0, a1, zs = -1) => { const h = new THREE.Path(), r0 = R - 3.7, r1 = R + 0.1; // an annular sector (shape coords: x, zs * z)
+    h.moveTo(Math.sin(a0) * r0, zs * Math.cos(a0) * r0); for (let k = 0; k <= 12; k++) { const a = a0 + ((a1 - a0) * k) / 12; h.lineTo(Math.sin(a) * r1, zs * Math.cos(a) * r1); }
+    for (let k = 12; k >= 0; k--) { const a = a0 + ((a1 - a0) * k) / 12; h.lineTo(Math.sin(a) * r0, zs * Math.cos(a) * r0); } h.closePath(); return h; };
+  if (stairs === 'down') floorShape.holes.push(bandHole(stairA0 + stairSpan - 100 * D2R, stairA0 + stairSpan + 4 * D2R));
+  const floor = new THREE.Mesh(new THREE.ShapeGeometry(floorShape, 48), fm);
+  { const uv = floor.geometry.attributes.uv, pos = floor.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 6, pos.getY(i) / 6); }
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.name = 'FLOOR'; g.add(floor);
+  if (shaft) { // the shaft: a dark stone well down, its far bottom catching a little light
+    const sw = new THREE.Mesh(new THREE.CylinderGeometry(shaftR, shaftR, 46, 40, 1, true), stoneMat('#8f877c', [8, 8], 72, THREE.BackSide)); sw.position.y = -23; g.add(sw);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(shaftR, 0.35, 8, 48), stoneMat('#a89f90', [10, 1], 73)); lip.rotation.x = Math.PI / 2; lip.position.y = -0.1; g.add(lip);
+    const bot = new THREE.Mesh(new THREE.CircleGeometry(shaftR, 40), matte('#3a342e', 0.95)); bot.rotation.x = -Math.PI / 2; bot.position.y = -45; g.add(bot);
+    const fog = new THREE.Mesh(new THREE.CircleGeometry(shaftR - 0.2, 40), new THREE.MeshBasicMaterial({ color: '#20242c', transparent: true, opacity: 0.55, depthWrite: false })); fog.rotation.x = -Math.PI / 2; fog.position.y = -9; g.add(fog);
+  }
+
+  // ---- the wall: segments of an inside-facing stone ring, each with its own stair steps and windows
+  const N = 20, wm = trap === 'chamber' ? (() => { const t = namesTexture(P.seed ?? 7); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, (H + 1.2) / 4.1); return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.85, clearcoat: 0.05, side: THREE.BackSide }); })()
+    : stoneMat(wallCol, [3, (H + 1) / 5], 74, THREE.BackSide);
+  const segs = [];
+  for (let i = 0; i < N; i++) {
+    const a0 = (i / N) * Math.PI * 2, am = a0 + Math.PI / N, sg = new THREE.Group(); sg.name = `WALL_${i}`;
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H + 1.2, 4, 1, true, a0, (Math.PI * 2) / N + 0.004), wm); m.position.y = (H + 1.2) / 2 - 0.1; m.receiveShadow = true; sg.add(m);
+    const ob = new THREE.Mesh(new THREE.CylinderGeometry(R + 1.2, R + 1.2, H + 1.2, 4, 1, true, a0, (Math.PI * 2) / N + 0.004), stoneMat(wallCol, [3, (H + 1) / 5], 75)); ob.position.y = m.position.y; sg.add(ob); // the outer face
+    const [nx, nz] = [-Math.sin(am), -Math.cos(am)], [lx, lz] = at(am, R);
+    sg.userData.hide = { normal: [nx, 0, nz], line: [lx, 0, lz] }; sg.userData.mergeOwn = true;
+    g.add(sg); walls.push(sg); segs.push(sg);
+  }
+  const segOf = (a) => segs[Math.floor((((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / ((Math.PI * 2) / N)) % N];
+  // stone courses on the inside, every 4.5 (a slightly darker ring band), part of each segment
+  const sm = stoneMat('#bdb4a4', [1, 1], 76);
+  for (let y = 4.5; y < H; y += 4.5) for (let i = 0; i < N; i++) { const am = ((i + 0.5) / N) * Math.PI * 2, [x, z] = at(am, R - 0.15);
+    const b = rbox((2 * Math.PI * R) / N + 0.1, 0.45, 0.35, sm, 0.05); b.position.set(x, y, z); b.rotation.y = am; segs[i].add(b); }
+
+  // ---- the spiral stair (cantilevered steps along the wall), up through the ceiling or down through the floor
+  if (stairs !== 'none') {
+    const stm = stoneMat('#c9c0b0', [1, 1], 77);
+    for (let k = 0; k < steps; k++) {
+      const a = stairA0 + (k + 0.5) * dA, y = stairs === 'up' ? (k + 1) * 0.62 : -(steps - k - 1) * 0.62;
+      const [x, z] = at(a, R - 1.85);
+      const st = shadowed(rbox(1.75, 0.5, 3.6, stm, 0.08)); st.position.set(x, y - 0.25, z); st.rotation.y = a; segOf(a).add(st);
+      if (stairs === 'up' && k === 0) anchors.stair_foot = [...(() => { const [fx, fz] = at(a - dA * 1.5, R - 2.2); return [fx, 0, fz]; })()];
+    }
+    const aTop = stairA0 + stairSpan - dA * 0.5, [tx, tz] = at(aTop, R - 1.85);
+    anchors.stair_top = stairs === 'up' ? [tx, H, tz] : [tx, 0, tz];
+    if (stairs === 'down') { const [bx, bz] = at(stairA0 + stairSpan + 10 * D2R, R - 2.6); anchors.stair_foot = [bx, 0, bz]; }
+  }
+
+  // ---- the ceiling (the next floor's planks) with the stairwell gap; the chamber gets a beamed roof with an oculus
+  let ceiling = null;
+  if (P.ceiling !== false) {
+    const cs = new THREE.Shape(); cs.absarc(0, 0, R + 0.2, 0, Math.PI * 2, false);
+    if (stairs === 'up') cs.holes.push(bandHole(stairA0 + stairSpan - 100 * D2R, stairA0 + stairSpan + 4 * D2R, 1));
+    if (trap === 'chamber') { const o = new THREE.Path(); o.absarc(0, 0, 3.4, 0, Math.PI * 2, true); cs.holes.push(o); }
+    if (shaft) { const o = new THREE.Path(); o.absarc(0, 0, shaftR * 0.85, 0, Math.PI * 2, true); cs.holes.push(o); }
+    const cg = new THREE.ShapeGeometry(cs, 48);
+    ceiling = new THREE.Mesh(cg, plastic('#8a6038', { roughness: 0.7, clearcoat: 0.1, side: THREE.DoubleSide })); ceiling.rotation.x = Math.PI / 2; ceiling.position.y = H + (trap === 'chamber' ? 1 : 0); ceiling.name = 'CEILING';
+    for (let x = -R + 4; x <= R - 4; x += 3.2) { const len = 2 * Math.sqrt(Math.max(0, (R - 3.9) ** 2 - x * x)); if (len < 2) continue; const bm = rbox(0.7, 0.7, len, plastic('#5a3b26', { roughness: 0.7, clearcoat: 0.1 }), 0.06); bm.position.set(x, 0, 0.35); bm.rotation.x = -Math.PI / 2; ceiling.add(bm); }
+    if (trap !== 'chamber') { // the floor above, dark through the stairwell (and shaft) gaps instead of showing sky (local -z = up)
+      const dark = new THREE.MeshBasicMaterial({ color: '#17120e', side: THREE.DoubleSide });
+      const well = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.2, R + 0.2, 6, 40, 1, true), dark); well.rotation.x = Math.PI / 2; well.position.z = -3; ceiling.add(well);
+      const cap = new THREE.Mesh(new THREE.CircleGeometry(R + 0.2, 40), dark); cap.position.z = -6; ceiling.add(cap);
+    }
+    ceiling.userData.hide = { normal: [0, -1, 0], line: [0, ceiling.position.y, 0] }; g.add(ceiling);
+    if (trap === 'chamber') { const sky = new THREE.Mesh(new THREE.CircleGeometry(3.6, 32), glow('#ffb47a', 1.2)); sky.rotation.x = Math.PI / 2; sky.position.y = H + 3; g.add(sky); }
+  }
+
+  // ---- arrow-slit windows on the sun side, each with a soft sunbeam into the room (and a window practical)
+  const sun = (P.sun ?? 110) * D2R, warm = trap === 'door' || trap === 'chamber' || P.sunset;
+  const paneCol = warm ? '#ffcf8a' : '#fff4d8';
+  for (const [da, y] of [[-34, 6.2], [0, 7.4], [34, 6.0]].map(([d, y]) => [d * D2R, Math.min(y, H - 3)])) {
+    const a = sun + da, [x, z] = at(a, R - 0.05), seg = segOf(a);
+    const fr = rbox(1.6, 3.6, 0.5, stoneMat('#a89f90', [1, 1], 78), 0.1); fr.position.set(x, y, z); fr.rotation.y = a; seg.add(fr);
+    const pane = rbox(0.9, 2.8, 0.3, glow(paneCol, 1.8), 0.08); const [px, pz] = at(a, R - 0.25); pane.position.set(px, y, pz); pane.rotation.y = a; seg.add(pane);
+    const beam = place('sunbeam', { len: R * 1.9, w: 2.4, tilt: 52, color: paneCol, k: warm ? 0.1 : 0.11 }, px, pz, a / D2R + 180, y + 0.6); g.add(beam);
+    practicals.push({ name: 'window', kind: 'window', pos: [x, y, z], normal: [-Math.sin(a), 0, -Math.cos(a)], size: [0.9, 2.8], color: paneCol, on: true, mats: [pane.material] });
+    if (da === 0) anchors.window = [px * 0.9, y, pz * 0.9];
+  }
+
+  // ---- the quit rope and a chute mouth (every floor has both)
+  const qa = (P.quitAt ?? (trap === 'ivy' ? 140 : 60)) * D2R, [qx, qz] = at(qa, R - 0.6);
+  segOf(qa).add(place('quitRope', { len: 5.5 }, qx, qz, qa / D2R + 180, 0, 'quit')); { const [ax, az] = at(qa, R - 2.2); anchors.quit = [ax, 0, az]; }
+  if (trap !== 'door' && trap !== 'chamber') { const ca = (P.chuteAt ?? (trap === 'tip' ? 90 : 300)) * D2R, [cx, cz] = at(ca, R - 0.35);
+    segOf(ca).add(place('chuteMouth', {}, cx, cz, ca / D2R + 180, 0, 'chute')); const [ax, az] = at(ca, R - 2.6); anchors.chute = [ax, 0, az]; }
+
+  // ---- the trap
+  const dyn = (p, name) => { p.name = name; p.userData.dynamic = true; g.add(p); return p; };
+  if (trap === 'tip') {
+    dyn(place('tipFloor', { w: 9, d: 7, tip: P.tip ?? 0 }, 2.4, 0.5, 90), 'tipFloor'); anchors.tip = [2.4, 0.4, 0.5];
+  } else if (trap === 'fold') {
+    dyn(place('foldStairs', { n: 9, run: 0.85, rise: 0.6, w: 3.6, fold: P.fold ?? 0 }, 0, 5.2, 0), 'foldStairs');
+    const land = shadowed(rbox(11, 5.4, 6.8, stoneMat('#bdb4a6', [3, 2], 79), 0.1)); land.position.set(0, 2.7, -5.9); g.add(land);
+    anchors.fold_foot = [0, 0, 6.4]; anchors.fold_top = [0, 5.4, -3.6];
+  } else if (trap === 'ladder') {
+    const ledge = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.1, R - 0.1, 0.8, 40, 1, false, Math.PI / 2, Math.PI), stoneMat('#bdb4a6', [4, 1], 80)); ledge.position.set(0, 7.6, -R * 0.35); ledge.scale.z = 0.62; g.add(ledge);
+    for (const x of [-6, 0, 6]) { const c = shadowed(rbox(1.2, 7.6, 1.2, stoneMat('#b0a796', [1, 2], 81), 0.1)); c.position.set(x, 3.8, -R * 0.35 - 0.6); g.add(c); }
+    dyn(place('ropeLadder', { len: 7.8, up: P.up ?? 0 }, 0, -R * 0.35 + 0.25, 0), 'ladder');
+    anchors.ladder_foot = [0, 0, -R * 0.35 + 1.6]; anchors.ladder_top = [0, 8, -R * 0.35 - 1.5];
+  } else if (trap === 'ivy') {
+    dyn(place('handholdWall', { w: 7, h: H - 0.6, ivy: P.ivy ?? 1 }, 0, -R + 1.5, 0), 'ivyWall');
+    anchors.wall_foot = [0, 0, -R + 4]; anchors.wall_l = [-1.1, 0, -R + 2.4]; anchors.wall_r = [1.1, 0, -R + 2.4];
+  } else if (trap === 'logs') {
+    const pil = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.6, 46, 20), stoneMat('#b8af9f', [2, 10], 82))); pil.position.y = -23; g.add(pil);
+    const top = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.5, 24), stoneMat('#c9c0b0', [1, 1], 83))); top.position.y = -0.25; g.add(top);
+    const sw = [].concat(P.swing ?? [0.5, -0.4]);
+    // each log hangs at body height (centre y 3.2) over a gap, on long ropes from a beam just under the ceiling
+    [shaftR * 0.55, -shaftR * 0.55].forEach((z, i) => dyn(place('swingLog', { len: 4.2, r: 0.75, drop: 3.2, hang: H - 1.1 - 3.2 - 0.75, swing: sw[i] ?? 0 }, 0, z, 0, 0), `log${i + 1}`));
+    anchors.log_start = [0, 0, shaftR + 1.6]; anchors.pillar = [0, 0, 0]; anchors.log_far = [0, 0, -shaftR - 1.4];
+  } else if (trap === 'bridge') {
+    dyn(place('plankBridge', { len: shaftR * 2 + 1.2, w: 2.8, n: 16, gone: P.gone ?? 0 }, 0, 0, 0), 'bridge');
+    anchors.bridge_a = [0, 0, shaftR + 1.6]; anchors.bridge_mid = [0, 0, 0]; anchors.bridge_b = [0, 0, -shaftR - 1.6];
+  } else if (trap === 'door') {
+    const dz = -R * 0.5; dyn(place('roundDoor', { r: 5, open: P.open ?? 0, turn: P.turn ?? 0, wallW: 2 * R + 4, wallH: H + 1 }, 0, dz, 0), 'roundDoor');
+    anchors.door = [0, 0, dz + 3]; anchors.wheel_l = [-7.2, 0, dz + 2.6]; anchors.wheel_r = [7.2, 0, dz + 2.6]; anchors.landing = [0, 0, R * 0.35];
+  } else if (trap === 'chamber') {
+    const bc = dyn(place('beacon', { lit: P.lit ?? 0, r: 1.9 }, 0, -4.5, 0), 'beacon');
+    practicals.push({ name: 'beacon', kind: 'fire', pos: [0, 4, -4.5], color: '#ff9a3a', on: (P.lit ?? 0) > 0.05, mats: bc.userData.glow ?? [] });
+    dyn(place('smallDoor', { glow: P.glow ?? 1 }, 0, -R + 0.9, 0), 'door2');
+    dyn(place('roundDoor', { r: 5, open: 1, wallW: 2 * R + 4, wallH: H + 1 }, 0, R * 0.55, 180), 'roundDoor');
+    anchors.beacon = [0, 0, -4.5]; anchors.door2 = [0, 0, -R + 3]; anchors.names = [-R * 0.6, 3, -R * 0.55]; anchors.doorway = [0, 0, R * 0.55 - 2.5];
+  }
+  const B = R + 18;
+  return { group: g, walls, ceiling, practicals, anchors, bounds: { x0: -B, x1: B, z0: -B, z1: B, h: H + 24 } };
+}

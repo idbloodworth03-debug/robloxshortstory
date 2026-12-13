@@ -13,6 +13,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { plastic, fabric, matte, metal, glow, wallMat, floorMat, rbox, box, cyl, sphere, plane, shadowed, planksTexture, tilesTexture, canvasTexture, mulberry32 } from '../render/materials.js';
 import { makeProp } from './props.js';
 import { villageScene } from './kits-village.js';
+import { towerFloor } from './kits-tower.js';
 
 const D2R = Math.PI / 180;
 
@@ -421,6 +422,8 @@ export const REGISTRY = {
   'village.square'(S, P) { return outdoor(S, P, 'village', 'square'); },   // the toy medieval village (kits-village.js)
   'village.gate'(S, P) { return outdoor(S, P, 'village', 'gate'); },
   'village.meadow'(S, P) { return outdoor(S, P, 'village', 'meadow'); },
+  'village.tower'(S, P) { return outdoor(S, P, 'village', 'tower'); },     // the Great Tower on its hill above the village (kits-village.js)
+  'tower.floor'(S, P) { return towerFloor(S, P); },                       // one round floor inside the Great Tower, with a trap (kits-tower.js)
 };
 
 // ---- outdoor kits -----------------------------------------------------------------------------------------------

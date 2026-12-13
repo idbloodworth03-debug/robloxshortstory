@@ -1,0 +1,20 @@
+# The Tower: the hero and narrator (the only voice in the video). Schema: characters/README.md
+id: rook
+name: Rook
+lock: >-
+  A small, wiry twelve-year-old boy as a blocky toy figure. Light brown skin. Messy dark-brown hair. Face decal: round
+  dark eyes with a catchlight, soft worried brows, a small line mouth. A moss-green belted tunic with a laced cream V
+  neck and a brown belt, tan trousers, dark brown boots.
+build: { height: 0.92, width: 0.94 }
+skin: '#b97a50'
+face:
+  eyes: { shape: round, size: 1.05, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: worried, gap: 0.2, len: 0.075, thickness: 0.026 }
+  mouth: { style: line, width: 0.05, y: 0.75 }
+hair: { style: messy, color: '#3a2414' }
+torso: { color: '#5f8a3a', material: fabric, print: { type: tunic, neck: '#f0e2c4', lace: '#3e5a24', belt: '#5a3a22' } }
+arms: { sleeves: long, color: '#5f8a3a', cuffs: '#4a6e2c' }
+legs: { type: pants, color: '#a88a62' }
+feet: { type: boots, color: '#3f2a1c' }
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: am_adam, speed: 1.2, tempo: 1.14, pan: 0 }   # the narrator: Kokoro am_adam at about 1.3x (the creator's pick, as in Egg Town)

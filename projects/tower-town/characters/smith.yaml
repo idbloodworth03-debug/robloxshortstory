@@ -1,0 +1,21 @@
+# The Tower: villager, the blacksmith (floor twenty). Silent. Schema: characters/README.md
+id: smith
+name: Smith Odran
+lock: >-
+  A broad man as a blocky toy figure. Warm brown skin, a bald head and a big ginger beard. Face decal: oval eyes,
+  heavy flat brows. A rust-brown tunic under a dark leather apron, rolled short sleeves, dark trousers, black boots.
+build: { height: 1.12, width: 1.14 }
+skin: '#a8704a'
+face:
+  eyes: { shape: oval, spacing: 0.088, y: 0.46 }
+  brows: { style: flat, gap: 0.2, len: 0.09, thickness: 0.04 }
+  mouth: { style: line, width: 0.06, y: 0.76 }
+hair: { style: none }
+torso: { color: '#8a4a2a', material: fabric, print: { type: dress, color: '#3a2a20', sash: '#3a2a20' } }
+arms: { sleeves: short }
+legs: { type: pants, color: '#2e2a26' }
+feet: { type: boots, color: '#1a1614' }
+accessories:
+  - { type: beard, color: '#c8642a' }
+decals: [default, blink, happy, shocked, deadpan]
+voice: null

@@ -4,7 +4,7 @@
 // back legs) so every motion works on it: walk/run (a trot), jump, look, turn, emote. rig.face is null (no printed
 // decal); rig.blink(k) closes the bead eyes. Glossy toy plastic, rounded shapes, bead eyes; never a real species'
 // branded design, never a catalog creature.
-//   critter: { kind: puppy|kitten|bunny|fox|owl|duckling|piglet|toad|lamb, color, color2, color3, scale }
+//   critter: { kind: puppy|kitten|bunny|fox|owl|duckling|piglet|toad|lamb|snail, color, color2, color3, scale }
 //   blob:    { color, belly, sprout, cheek, scale, leaves (2|3) }    a knee-high lumpy blob: mismatched googly eyes, one tooth, a sprout
 //   beast:   { kind: dragon|griffin, color, color2, accent, wing, scale, wings (0 folded .. 1 open), saddle, blanket,
 //              eyes: 'googly'|'bead', tooth, crest }   about twice a figure's height; rig.saddle is the seat for a rider
@@ -56,6 +56,7 @@ const CRITTERS = {
   piglet: { color: '#f2a8b8', color2: '#e88aa0', color3: '#d67088', legLen: 0.55, body: [1.4, 1.15, 1.9], head: [1.25, 1.1, 1.0], ears: 'flaps', tail: 'curl', snout: true },
   toad: { color: '#7a9a4a', color2: '#d8d8a0', color3: '#5a7a34', legLen: 0.35, body: [1.7, 0.8, 1.5], head: null, toad: true },
   lamb: { color: '#f6f4ee', color2: '#3a3634', color3: '#f2b8c0', legLen: 0.7, body: [1.4, 1.2, 1.8], head: [0.95, 1.0, 1.0], ears: 'side', tail: 'puff', fluffy: true, darkFace: true },
+  snail: { color: '#c8b49a', color2: '#3fb3a8', color3: '#f4ead2', legLen: 0.12, body: [1.1, 0.7, 2.2], head: null, snail: true }, // color = the soft body, color2 = the shell, color3 = its spiral
 };
 
 export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, collar = null, bow = null } = {}) {
@@ -70,7 +71,21 @@ export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, 
     return p; };
   const eyes = [];
   let head, armR, armL, legR, legL;
-  if (K.toad) {
+  if (K.snail) { // a glossy toy snail: a long soft foot, a raised head with two eye stalks, a round shell with a spiral
+    put(body, ball(1, K.color, bw / 2, bh / 2, bl / 2, 28), 0, -0.05, 0.1);
+    head = G(); head.name = 'HEAD'; head.position.set(0, 0.32, bl / 2 - 0.15); body.add(head);
+    put(head, ball(0.4, K.color, 1, 1.05, 1.1), 0, 0, 0);
+    for (const s of [-1, 1]) { const st = G(); st.position.set(s * 0.16, 0.25, 0.05); st.rotation.set(-0.35, 0, -s * 0.28); head.add(st);
+      put(st, cyl(0.06, 0.075, 0.62, toy(K.color), 8), 0, 0.31, 0); const e = eye(0.15); put(st, e, 0, 0.66, 0.02); eyes.push(e); }
+    const mouth = put(head, rbox(0.22, 0.04, 0.04, matte('#3a2a20', 0.6), 0.015), 0, -0.1, 0.4); mouth.rotation.x = 0.2;
+    const shell = G(); shell.position.set(0, bh / 2 + 0.5, -0.25); body.add(shell);
+    put(shell, ball(0.72, K.color2, 0.66, 1, 1, 28));
+    for (const s of [-1, 1]) [[0.52, 0, 0], [0.34, 0.05, 0.06], [0.18, 0.09, 0.1]].forEach(([rr, dy, dz]) => {
+      const t = put(shell, new THREE.Mesh(new THREE.TorusGeometry(rr, 0.055, 8, 28), toy(K.color3)), s * (0.4 + (0.52 - rr) * 0.22), dy, dz); t.rotation.y = Math.PI / 2; shadowed(t); });
+    for (const s of [-1, 1]) put(shell, ball(0.07, K.color3), s * 0.53, 0.11, 0.12);
+    legR = G(); legR.position.set(-0.25, L, -0.5); legL = G(); legL.position.set(0.25, L, -0.5); root.add(legR, legL);
+    armR = G(); armR.position.set(-0.25, -bh / 2 + 0.05, 0.6); armL = G(); armL.position.set(0.25, -bh / 2 + 0.05, 0.6); body.add(armR, armL);
+  } else if (K.toad) {
     put(body, ball(1, K.color, bw / 2, bh / 2, bl / 2, 28));
     put(body, ball(1, K.color2, bw / 2.3, bh / 2.6, bl / 2.3, 24), 0, -0.12, 0.1);
     for (const [x, z, r] of [[0.4, -0.2, 0.16], [-0.45, 0.05, 0.12], [0.1, 0.35, 0.1], [-0.2, -0.45, 0.14]]) put(body, ball(r, K.color3, 1, 0.4, 1), x, bh / 2 - 0.08, z);
@@ -133,7 +148,7 @@ export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, 
     if (collar) put(head, new THREE.Mesh(new THREE.TorusGeometry(hw * 0.42, 0.07, 8, 24), toy(collar)), 0, 0.05, 0).rotation.x = Math.PI / 2;
     if (bow) { for (const s of [-1, 1]) { const b = put(head, cone(0.2, 0.34, bow, 4), s * 0.18, hh + 0.05, -0.1); b.rotation.z = s * Math.PI / 2; } put(head, ball(0.1, bow), 0, hh + 0.05, -0.1); }
   }
-  const height = L + bh + (K.head ? K.head[1] * 0.6 : 0.4) + (K.ears === 'long' ? 1.2 : 0);
+  const height = K.snail ? L + bh + 1.0 : L + bh + (K.head ? K.head[1] * 0.6 : 0.4) + (K.ears === 'long' ? 1.2 : 0);
   return finishRig(root, { body, head, armR, armL, legR, legL, eyes, legLen: L, hipY: L, headY: L + bh / 2 + bh * 0.42 + (K.head ? K.head[1] * 0.45 : 0.3), height, legD: 0.4, scale });
 }
 

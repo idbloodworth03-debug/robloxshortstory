@@ -1,0 +1,19 @@
+# The Tower: classmate (silent; goes down the chute on floor two). Schema: characters/README.md
+id: tess
+name: Tess
+lock: >-
+  A twelve-year-old girl as a blocky toy figure. Deep brown skin. Long red-brown hair. Face decal: oval eyes, arched
+  brows, a big grin. An orange tunic dress with a cream neck, an orange skirt, brown boots.
+build: { height: 0.94, width: 0.94 }
+skin: '#8a5a3c'
+face:
+  eyes: { shape: oval, spacing: 0.088, y: 0.46 }
+  brows: { style: arched, gap: 0.2, len: 0.07 }
+  mouth: { style: grin, width: 0.06, y: 0.74 }
+hair: { style: long, color: '#7a3020' }
+torso: { color: '#e0803a', material: fabric, print: { type: tunic, neck: '#f4e6c8', lace: '#b05a24', belt: '#6a4228' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#e0803a', skirtLength: 1.1 }
+feet: { type: boots, color: '#5a3a22' }
+decals: [default, blink, happy, shocked]
+voice: null

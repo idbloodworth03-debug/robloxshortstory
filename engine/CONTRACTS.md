@@ -167,7 +167,7 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   from where it is now (set the cast `floor` to start in the air), dur or speed, ease, face, bank, pitch, flap, lift. roll:
   a barrel roll, turns, dur, dir, centre)
   (dance takes `name: loop1|loop2|loop3`; emote takes `emotion: fear|excitement|sadness|anger|smugness|neutral`; every move takes `ease`, `anticipation`, `overshoot`)
-- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby ruins village.square village.gate village.meadow` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
+- sets (`kit:`): `house.living house.bedroom house.kitchen house.hallway school.classroom school.hallway school.cafeteria store laundromat street park forest terrain obby ruins village.square village.gate village.meadow village.tower tower.floor` (each takes `night: true|false` and `params`; the params of each kit are in the comment above it in sets/kits.js)
   - every room kit: `props: [{ kind, at: [x, z], facing, y, params, name }]` (a name is a `hide:` key), `hide: [names]`,
     `open: { <door name>: 0..1 }`, `openings: { <door name>: { peephole, mailSlot, color, ... } }`. Each door named N
     gives anchors `N` (2.2 inside), `N_sill`, `N_out` (1.4 outside).
@@ -178,6 +178,13 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
     `car` `fence` `wall` `smoke` `barrel` `rubble` (false = leave out), `fire` (default: on at night; a 'fire' practical),
     `ring` (true | [x, z]: a lampRing safe zone, with `ringR` `ringOn` `ringGap`; its 'lamp' practical sits at the camera-side
     lamp). Anchors `center road across wreck barrier fence gap barrel rubble wall spot_l spot_r` (+ `ring`).
+  - `village.tower` (outdoor): the Great Tower on its hill (params towerH, open, beacon, clouds, flags, hill), six flagpoles,
+    chutes into hay, the town far below. Anchors `tower door warden path crowd flags flag_0..5 ledge ledge_y top center
+    spot_l spot_r chute_l chute_r town`. `village.square` params.statue (the founders' statue) and params.greatTower.
+  - `tower.floor` (indoor): one round floor inside the Great Tower; params r, h, trap (`stairs tip fold ladder ivy logs
+    bridge door chamber`, each with its own params: tip, fold, up, ivy, swing [..], gone, open, turn, lit, glow), stairs
+    (`up down none`), sun, quitAt, chuteAt. Anchors `center stair_foot stair_top quit chute window` plus the trap's
+    (e.g. `wheel_l wheel_r door landing`, `beacon door2 names doorway`, `log_start pillar log_far`, `bridge_a bridge_mid bridge_b`).
   - `laundromat`: params lights (false = all off), door, breaker, machines, running, street, strip, lampK, colors. Anchors
     `center door door_sill door_out outside edge breaker breaker_box table chair1 chair2 dryers washers window aisle_l
     aisle_r spot_l spot_r`; dressing names washer1..6 dryers1..3 table chair1 chair2 breaker.
@@ -188,6 +195,12 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - village props (sets/props-village.js): egg (`crack open tip` keyable), nest, hill, watchtower (bell `swing`), villageGate (`open`),
   campfire (`on` 0..1), cocoon (`close open glow`), shards (`burst`; place on the ground, `y0` = where they start), glowBurst
   (`k`, faces the lens), feastTable (`eaten`), clothesline (`eaten`), stick, basket, bell (`swing`).
+- tower props (sets/props-tower.js): greatTower (`open lit`), flagpole (`raise`), hayPile, founderStatue, roundDoor (`open
+  turn`; wheels at x +-(r + 2.2)), doorCarving, notchMarks (`n`), beacon (`lit`), swingLog (`swing`; `drop` = log centre
+  height, `hang` = rope length), plankBridge (`gone`), handholdWall (`ivy`), ropeLadder (`up`), quitRope, tipFloor (`tip`),
+  foldStairs (`fold`), chuteMouth, smallDoor (`glow`), sunbeam, staff and horn (`hold:`), stool, woodBench (seat 1.9).
+- critters (`special: critter`, params.kind): the existing kinds plus `snail` (eye stalks, a spiral shell; colors
+  color/color2 shell/color3 spiral). Hair styles add `pigtails`.
 - shot props take `keys: [{ at, dur, ease, pos, y, rot, facing, scale, show, arc, spin, pose: {...} }]` (applied in order;
   numbers in `pose` blend, others switch when the key ends) and `from` / `until` (shown only between). Camera params take
   `keys: [{ at, dur, ease, pos, look, lens }]`; `follow` takes `offset: [x,y,z]` (world) and `aim: [x,y,z]` (from the subject).

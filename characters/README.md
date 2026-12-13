@@ -31,7 +31,7 @@ face:                         # the printed decal (engine/figures/decals.js); fr
   extras: [blush, freckles, lashes, tired]
   colors: { blush, freckles, tongue, mouth }
   ink: '#111111'
-hair: { style: messy|short|spiky|curly|bun|long|buzz|side-part|afro-puff|none, color: '#141414', side: L|R }  # side: side-part
+hair: { style: messy|short|spiky|curly|bun|long|buzz|side-part|afro-puff|pigtails|none, color: '#141414', side: L|R }  # side: side-part
 headwear: { type: beanie|cap|backwards-cap|bucket|hood|headband|headphones|visor-helmet|none, color: '#d04030',
             rib: '#...', brim: '#...', cups: '#...',            # rib: beanie ribs, brim: cap brim, cups: headphones
             visor: '#0b0c0f', glow: '#8ff3ff', glowK: 3 }        # visor-helmet: a matte shell, a black glossy visor over the

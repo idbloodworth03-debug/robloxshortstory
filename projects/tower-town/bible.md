@@ -62,7 +62,7 @@ fire catch).
 
 ## 5. Characters (the looks are proposals and get locked at the cast line-up)
 
-- **Rook (hero, 12):** small, wiry, messy dark-brown hair, a moss-green tunic with a patched elbow, brown boots. Kind,
+- **Rook (hero, 12):** small, wiry, messy dark-brown hair, a moss-green tunic, tan trousers, brown boots. Kind,
   stubborn, scared of heights. All eight decals. His flag is green.
 - **Brann (rival, 12):** tall and broad, swept sandy hair, a red-and-black tunic, wrist wraps. Showy and petty. He
   calls Rook "Wobbles". Smug default face, plus angry, shocked and sad. His flag is red.

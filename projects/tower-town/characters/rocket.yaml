@@ -1,0 +1,10 @@
+# The Tower: Juni's snail (creature). Palm-sized; rides on her shoulder the whole climb. Never speaks.
+id: rocket
+name: Rocket
+lock: >-
+  A palm-sized glossy toy snail: a soft beige body, a round teal shell with a cream spiral on each side, two short eye
+  stalks with black bead eyes and a slow sleepy blink.
+special: critter
+params: { kind: snail, color: '#c8b49a', color2: '#3fb3a8', color3: '#f4ead2', scale: 0.4 }
+decals: []
+voice: null

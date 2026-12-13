@@ -1,0 +1,24 @@
+# The Tower: Rook's gran, who reached the top sixty years ago (silent). Schema: characters/README.md
+id: gran
+name: Gran
+lock: >-
+  A tiny old woman as a blocky toy figure. Rosy light skin. White hair in a bun. Face decal: small dot eyes behind round
+  grey wire glasses, soft brows, a warm smile, blush. A dusty-blue dress with a cream apron front, a coral shawl over her
+  shoulders, brown shoes.
+build: { height: 0.86, width: 0.96 }
+skin: '#ecc4a4'
+face:
+  eyes: { shape: dot, size: 1.0, spacing: 0.086, y: 0.46 }
+  brows: { style: flat, gap: 0.21, len: 0.06, thickness: 0.022 }
+  mouth: { style: smile, width: 0.055, y: 0.74 }
+  extras: [blush]
+hair: { style: bun, color: '#f2f0ea' }
+torso: { color: '#6a80a8', material: fabric, print: { type: dress, color: '#f4ecdc', sash: '#f4ecdc' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#6a80a8', skirtLength: 1.7 }
+feet: { type: shoes, color: '#6a4228' }
+accessories:
+  - { type: glasses, color: '#6e6a74', shape: round }
+  - { type: scarf, color: '#d8705a' }
+decals: [default, blink, happy]
+voice: null

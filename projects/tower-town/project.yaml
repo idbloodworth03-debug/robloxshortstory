@@ -1,0 +1,167 @@
+# The Tower: an in-this-town story (one video, an adventure climb). The bible is bible.md; each video is
+# projects/tower-town/<video-id>/video.yaml. Only the narrator (Rook) speaks; everyone else is silent on screen.
+name: The Tower
+format: in-this-town
+
+cast:                                          # project-local characters (projects/tower-town/characters/)
+  rook:   { character: rook,   role: hero }    # the narrator: Kokoro am_adam at about 1.3x (the only voice)
+  brann:  { character: brann,  role: rival }
+  juni:   { character: juni,   role: kind }
+  warden: { character: warden, role: elder }
+  gran:   { character: gran,   role: other }
+  tess:   { character: tess,   role: other }   # classmates
+  hugo:   { character: hugo,   role: other }
+  bea:    { character: bea,    role: other }
+  baker:  { character: baker,  role: other }   # villagers
+  smith:  { character: smith,  role: other }
+  rocket: { character: rocket, role: creature } # Juni's snail
+
+overrides:
+  overlays:
+    text:
+      label: 'IN THIS TOWN...'
+
+lineup:                                        # the NEW SERIES sheets: node engine/render/samples.ts series tower-town
+  keys: [rook, juni, brann, warden, gran, tess, hugo, bea, baker, smith]   # Rocket is shown on Juni's shoulder (cast-rocket)
+  set: { kit: village.square, night: false, params: { statue: true, greatTower: true, market: false } }
+  light: { rig: day.exterior }
+  grade: storybook
+  z: 10                                        # in front of the lantern posts (z 8)
+  gap: 3.0
+  camera: { pos: [0, 4.6, 43], look: [0, 3.8, 10], lens: 34 }   # lens = vertical field of view in degrees
+  views:
+    # 1. Juni with Rocket riding on her shoulder, Rook beside her.
+    - name: cast-rocket
+      w: 1080
+      h: 1350
+      set: { kit: village.square, night: false, params: { statue: true } }
+      light: { rig: day.exterior }
+      camera: { pos: [-0.8, 5.5, 9.5], look: [-1.0, 4.5, 0], lens: 34 }
+      cast:
+        juni:   { at: [0, 0], facing: camera }
+        rocket: { at: [0.9, 0], facing: 0 }
+        rook:   { at: [-3.1, 0.4], facing: 25, decal: happy }
+      actions:
+        - { who: rocket, do: ride, on: juni.head, offset: [0.9, -0.12, -0.05], pose: false, at: -1 }
+    # 2. The square: the founders' statue (two kids, one hand each on a round door), the Great Tower on its hill behind.
+    - name: set-square
+      set: { kit: village.square, night: false, params: { statue: true, greatTower: true } }
+      light: { rig: day.exterior }
+      camera: { pos: [2, 4.2, 12], look: [7, 9, -10], lens: 60 }
+      cast:
+        rook:  { at: [4.6, -4.6], facing: 160 }
+        juni:  { at: [7.0, -4.0], facing: 175 }
+        brann: { at: [12.4, -5.6], facing: 200 }
+        tess:  { at: [1.0, -7.5], facing: 150 }
+        hugo:  { at: [14.6, -3.2], facing: 215 }
+    # 3. Gran on her bench outside her cottage; carved on her door, two hands on one round door (the hint).
+    - name: set-gran
+      set: { kit: village.square, night: false, params: { houses: false, market: false } }
+      light: { rig: day.exterior, params: { key: [18, 40, -26] } }
+      camera: { pos: [-7.4, 4.8, 1.5], look: [-7.2, 4.5, 14], lens: 52 }
+      cast:
+        gran: { at: [-8.8, 12.9], facing: 175 }
+        rook: { at: [-5.3, 11.2], facing: 240 }
+      actions:
+        - { who: gran, do: sit, seat: 1.9, at: -1 }
+      props:
+        - { kind: cottage, at: [-6, 20], facing: 180, params: { w: 13, d: 11, storeys: 2, wall: '#f4e3b0', roof: '#5f8a4a', shutter: '#5a86b8', door: '#7a4b2a', seed: 4 } }
+        - { kind: doorCarving, at: [-6, 14.16], y: 5.7, facing: 180, params: { size: 0.95 } }
+        - { kind: woodBench, at: [-8.8, 13.4], facing: 180 }
+        - { kind: notchMarks, at: [-7.25, 14.18], y: 3.4, facing: 180, params: { n: 7, w: 0.7 } }
+    # 4. The hook frame: the Great Tower on its hill, the town below, the kids at its doors.
+    - name: set-tower
+      set: { kit: village.tower, night: false }
+      light: { rig: day.exterior, params: { key: [-30, 60, 40] } }
+      camera: { pos: [14, 3.5, 74], look: [0, 46, -12], lens: 66 }
+      cast:
+        rook:  { at: [-1.2, 5.5], facing: 180 }
+        juni:  { at: [1.2, 5.8], facing: 180 }
+        brann: { at: [3.6, 5.2], facing: 180 }
+        tess:  { at: [-3.6, 6.0], facing: 180 }
+        hugo:  { at: [-6.0, 6.6], facing: 180 }
+        bea:   { at: [6.0, 6.2], facing: 180 }
+    # 5. Climbing Day at the door: the Warden with horn and staff, the class, the climbers' flagpoles, a chute and hay.
+    - name: set-tower-door
+      set: { kit: village.tower, night: false, params: { open: 0.85 } }
+      light: { rig: day.exterior, params: { key: [-30, 50, 40] } }
+      camera: { pos: [9, 5.2, 30], look: [-4, 9, 0], lens: 62 }
+      cast:
+        warden: { at: [4.2, 3.6], facing: 200 }
+        rook:   { at: [-1.6, 8.2], facing: 180, decal: scared }
+        juni:   { at: [0.8, 8.6], facing: 185 }
+        brann:  { at: [-4.4, 7.0], facing: 165 }
+        tess:   { at: [3.2, 9.4], facing: 190 }
+        hugo:   { at: [-6.6, 9.6], facing: 170 }
+        bea:    { at: [5.4, 10.6], facing: 195 }
+        baker:  { at: [11, 14], facing: 220 }
+        smith:  { at: [14, 11], facing: 235 }
+      props:
+        - { kind: horn, id: horn, hold: { who: warden, hand: L } }
+        - { kind: staff, id: staff, hold: { who: warden, hand: R } }
+    # 6. The outside ledge, high up: no rail, the Tower wall plunging to the tiny class at the door far below.
+    - name: set-ledge
+      set: { kit: village.tower, night: false }
+      light: { rig: day.exterior, params: { key: [-30, 50, 40] } }
+      camera: { pos: [2.5, 76, 13], look: [0, 52, -2], lens: 60 }
+      cast:
+        juni:   { at: [-1.9, -1.5], facing: 95, floor: 61.6 }
+        rook:   { at: [1.4, -1.3], facing: 5, floor: 61.6, decal: scared }
+        rocket: { at: [-1.2, -1.5], facing: 0, floor: 61.6 }
+        tess:   { at: [-2.2, 4.6], facing: 180 }
+        hugo:   { at: [0.9, 5.4], facing: 185 }
+        bea:    { at: [3.6, 4.4], facing: 175 }
+      actions:
+        - { who: rocket, do: ride, on: juni.head, offset: [0.9, -0.12, -0.05], pose: false, at: -1 }
+    # 7. Inside, floor one: the spiral stair round the wall, sunbeams through the slits, a quit rope, a chute.
+    - name: set-stairs
+      set: { kit: tower.floor, night: false, params: { trap: stairs } }
+      light: { rig: day.interior }
+      camera: { pos: [1, 6.5, 21], look: [-1, 5, -4], lens: 70 }
+      cast:
+        brann: { at: [-10.9, -2.3], facing: 0, floor: 3.1 }
+        rook:  { at: [-4.6, -7.2], facing: 200, decal: scared }
+        juni:  { at: [-1.6, -5.4], facing: 190 }
+        hugo:  { at: [2.4, -3.8], facing: 210 }
+    # 8. The low point's wall: two columns of old handholds, the ivy pulled half away.
+    - name: set-ivy
+      set: { kit: tower.floor, night: false, params: { trap: ivy, ivy: 0.3 } }
+      light: { rig: day.interior }
+      camera: { pos: [1.5, 6.5, 13], look: [0, 7.5, -10], lens: 64 }
+      cast:
+        juni: { at: [-2.4, -6.4], facing: 170 }
+        rook: { at: [2.2, -6.0], facing: 195 }
+    # 9. Floor twenty: swinging logs over the shaft, a stone pillar in the middle.
+    - name: set-logs
+      set: { kit: tower.floor, night: false, params: { trap: logs, swing: [0.55, -0.35] } }
+      light: { rig: day.interior }
+      camera: { pos: [3, 8.5, 21], look: [0, 2.5, -2], lens: 60 }
+      cast:
+        rook: { at: [-0.6, 9.4], facing: 180, decal: scared }
+        juni: { at: [1.2, 10.2], facing: 185 }
+    # 10. Floor thirty: the plank bridge over the shaft, the first planks already gone.
+    - name: set-bridge
+      set: { kit: tower.floor, night: false, params: { trap: bridge, gone: 0.22 } }
+      light: { rig: day.interior }
+      camera: { pos: [5, 8, 20], look: [0, 0.5, -3], lens: 60 }
+      cast:
+        rook: { at: [0, 0.6], facing: 180 }
+        juni: { at: [0, -1.6], facing: 180 }
+    # 11. The top landing at sunset: the round door (the two-hands emblem) with a wheel at each side, too far apart for one.
+    - name: set-door
+      set: { kit: tower.floor, night: false, params: { trap: door } }
+      light: { rig: day.interior }
+      grade: sunset
+      camera: { pos: [0, 7.5, 12.5], look: [0, 5.0, -6.5], lens: 80 }
+      cast:
+        rook:  { at: [-3.0, 0.4], facing: 200 }
+        juni:  { at: [3.0, 0.4], facing: 160 }
+    # 12. Behind the door: the names chamber, the beacon lit, the small second door.
+    - name: set-chamber
+      set: { kit: tower.floor, night: false, params: { trap: chamber, lit: 1 } }
+      light: { rig: day.interior }
+      grade: sunset
+      camera: { pos: [5.5, 8.8, 5.0], look: [0, 4.2, -8], lens: 74 }
+      cast:
+        rook: { at: [-2.6, -1.0], facing: 165, decal: happy }
+        juni: { at: [2.6, -1.2], facing: 195 }
