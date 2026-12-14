@@ -1,0 +1,31 @@
+# What carries across parts of The Tower. State after Part 1 ("Nobody Climbs Alone").
+# Sources: bible.md, v01/video.yaml, v01/POST.md and v02/OUTLINE.md. Read by the writer for the next part.
+after_part: 1
+next_part: 2
+status: ongoing
+
+like_goal:                                   # Part J: real, with a deadline; likes on either platform count
+  current: '10K'                             # Part 1's end card "10K LIKES = PART 2" and L56 (from the approved script)
+  words: ten thousand
+  deadline_hours: 72
+  history: { 1: '10K' }
+  part1_likes_at_48h: null                   # fill in from both platforms at 48 h; it sets Part 2's goal (x 1.25, rounded down to a tier, <= 2x Part 1's total)
+
+promise:                                     # what Part 2 must open on
+  line: "If this hits ten thousand likes, I'll break the rule and tell you what's behind it."   # L56
+  rule: "What's behind the second door, you keep to yourself."   # Gran's second instruction (v02/OUTLINE.md)
+  if_missed: "You didn't hit ten thousand. I'm telling you anyway. Gran, sorry."
+
+state:                                       # true at the end of Part 1
+  names_carved: [rook, juni, rocket]         # under Gran and Grandpa's marks (L52)
+  beacon: lit                                # L48-L49; the whole town saw it
+  top_door: open                             # bible: stays open once opened
+  second_door: unopened                      # L53; small, at the back of the names chamber, a faint glow under it
+  nickname: Wobbles                          # the town chants it "nicely" now (L50)
+  brann: 'made the top; nodded, "Fair." (L51); petty, never cruel'
+  warden_record: 41                          # beaten by Rook and Juni at floor forty-four (L34)
+
+voices:                                      # one voice, one speed, the whole series (bible 4; your rule)
+  NARRATOR: { who: rook, kokoro: am_adam, speed: 1.2, tempo: 1.14 }   # about 1.3x, pitch kept (as in Egg Town)
+
+name_tags_used: [gran, brann, juni, rocket]  # the format allows 4 per video; the Warden has not had one yet

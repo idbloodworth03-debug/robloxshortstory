@@ -1145,6 +1145,28 @@ def fire_catch(rng, p):
     return fit(norm(x), dur, 0.15)
 
 
+@sound('fire.roar')
+def fire_roar(rng, p):
+    """A big fire flaring up (a beacon, a bonfire): a hard WHOOMPH that blooms into a bright, sustained roaring rush with a
+    low rumble under it and crackle all through, then settles; params: dur (2.2), hold (0.9: seconds at full roar)."""
+    q = P(p, dur=2.2, hold=0.9)
+    dur, hold = float(q['dur']), float(q['hold'])
+    n = n_(dur)
+    t = t_(n)
+    flutter = 0.82 + 0.12 * smooth_rand(n, 9, rng) + 0.06 * smooth_rand(n, 3, rng)
+    body_env = (smoothstep(t / 0.012) * (0.55 + 0.45 * smoothstep((t - 0.02) / 0.1))
+                * (1 - 0.75 * smoothstep((t - hold) / max(dur - hold - 0.2, 0.3))) * flutter)
+    roar = minphase(rng.standard_normal(n), chain(bp(160, 5200, 1), bump(520, 1.0, 4), bump(1800, 1.5, 2)))[:n] * body_env
+    roar = np.tanh(2.5 * roar / (np.abs(roar).max() + 1e-12))       # soft-clipped: a dense roar, not a spiky hiss
+    rumble = minphase(rng.standard_normal(n), chain(hp(35, 2), lp(260, 2), bump(90, 1.2, 4)))[:n]
+    rumble *= smoothstep(t / 0.015) * (1 - 0.8 * smoothstep((t - hold) / max(dur - hold, 0.3))) * (0.85 + 0.15 * smooth_rand(n, 5, rng))
+    cr = crackle(dur, rng, 70 * smoothstep(t / 0.08) * (1 - 0.6 * t / dur), (1300, 7500), sigma=1.1)
+    x = lay((0, norm(roar), 1.0), (0, norm(rumble), 0.55), (0, sub_thump(85, 45, 0.06, 0.25, dur, drive=1.4, attack=0.006), 0.45),
+            (0, norm(cr), 0.35))
+    wet = dsp.fft_conv(dsp.mono(x), dsp.ir('big'))[:n]
+    return fit(norm(np.stack([x, x], 1)) + 0.18 * norm(wet), dur, 0.25)
+
+
 
 @sound('horn')
 def horn(rng, p):
