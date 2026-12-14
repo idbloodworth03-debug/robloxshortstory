@@ -623,9 +623,9 @@ shots:
     light: *inside
     camera: { preset: wide, on: hugo, params: { pos: [-3.5, 9.5, 15], look: [3.0, 0.5, 0], lens: 58 } }
     cast:
-      tess: { at: [0.6, -0.8], facing: 20 }
-      hugo: { at: [3.2, 1.8], facing: -10 }
-      bea:  { at: [5.0, -1.2], facing: 30 }
+      tess: { at: [0.6, -0.8], facing: 20, floor: 0.4 }    # on the tipping board (its top is the kit's tip anchor, y 0.4)
+      hugo: { at: [3.2, 1.8], facing: -10, floor: 0.4 }
+      bea:  { at: [5.0, -1.2], facing: 30, floor: 0.4 }
       rook: { at: [-6.4, 5.0], facing: 100 }
       juni: { at: [-7.6, 2.8], facing: 95 }
     actions:
