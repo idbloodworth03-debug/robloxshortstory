@@ -35,6 +35,7 @@ threshold comes from cfg, never from the code. When a format's rule names a chec
 | `mix/mix.wav`, `mix/stems/{voice,fx,music}.wav`, `mix/cues.json` | mix |
 | `audio/measured.json` | audio |
 | `clips/<shot>.tracks.json` | render |
+| `probe/ground.json` | `npm run probe` |
 | `carry.json` | qa.ts / export.ts |
 
 ## Core checks (every video)
@@ -53,6 +54,7 @@ threshold comes from cfg, never from the code. When a format's rule names a chec
 | `captions` | edit/captions.json | Every chunk is up for at least `captions.minFrames` frames, unless the freeze cut it. No two spoken chunks are up at once. At most `earlyFrames` early and `max(pushFrames, lateFrames)` late. Within `captions.chunk` maxWords/maxChars. Every line is captioned, except `reveal` lines and lines with `marks.<line>.off`. The captioner reported no problems. | `captions.*` |
 | `layout` | edit/layout.json, per frame, for every box past its pop-in (`settled`). The freeze ring and in-world tracked text are exempt from the first two rules. Face boxes come from `clips/<shot>.tracks.json`, mapped through the same edit-fx window (punch, shake, freeze) the export used. | Every box is inside `safeZone` (+-`qa.layoutTolPx`). No two boxes of different groups overlap; the end card's parts are one group. No caption, sound caption or overlay overlaps a face, or any part named in `captions.keepClear` / `overlays.keepClear`. | `safeZone`, `qa.layoutTolPx`, `*.keepClear` |
 | `music-under-voice` | Per line: voice-stem mean power minus music-stem mean power over the line, on the pre-master stems. Lines with no music, or only faint beds under them, are left out. | every difference inside the range (+-0.05 dB) | `sound.musicUnderVoiceDb` |
+| `grounded` | `probe/ground.json` from `npm run probe`: per cast member, every `step` frames, the gap from the bottom of the legs to the first solid, visible surface straight below (other figures and sprites ignored). Each shot's entry carries its render-cache key. | No float over `qa.grounded.tol` for two samples or more unless the member is in a fly, ride or jump, or marked `air: true`. No sink deeper than `qa.grounded.sinkTol` lasting `qa.grounded.sinkSeconds`. Every shot probed, and its clip in `clips/` is the cache file the probe's key names (otherwise: stale, re-run the probe). | `qa.grounded` |
 
 ## Build-fail checks (named by `cfg.buildFail` rules)
 

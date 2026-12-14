@@ -426,6 +426,8 @@ const core = {
     mp4LufsTol: 0.5,                          // Parts 2-4: the MP4's integrated loudness within 0.5 LU of cfg.mix.lufs (the AAC moves it a little)
     audioKbpsTol: 0.1,                        // Parts 2-4: the AAC's measured rate within 10% of cfg.export.audio.bitrate (ABR encoder)
     peakWindow: [0.1, 0.45],                  // E2 (check_sound.py): the scare's loudness is read 0.1-0.45 s after its mark
+
+    grounded: { tol: 0.25, sinkTol: 0.5, sinkSeconds: 0.4 }, // qa `grounded` + npm run probe: feet within 0.25 of the surface below (unless fly/jump/ride/air); no sink deeper than 0.5 for 0.4 s
   },
 
   // I: thumbnail and cover (1080x1920)

@@ -10,7 +10,8 @@
     "video": "node engine/cli.ts",
     "smoke": "node engine/smoke.ts",
     "new": "node engine/new.ts",
-    "stills": "node engine/stills.ts"
+    "stills": "node engine/stills.ts",
+    "probe": "node engine/probe.ts"
   },
   "dependencies": {
     "yaml": "2.6.1"

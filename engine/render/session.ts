@@ -47,6 +47,13 @@ export class Worker {
     return f;
   }
 
+  /** Pose frames without drawing them: [{ t, tracks, ground: { <cast>: { gap, air } | null } }] (runtime.js __probe). */
+  async probe(frames: number[]): Promise<any[]> {
+    const r = await this.page.evaluate((fs: number[]) => (window as any).__probe(fs), frames);
+    if (r?.error) throw new Error(r.error);
+    return r;
+  }
+
   /** A labelled contact sheet (see runtime.js __sheet); returns JPEG bytes. Works on any loaded page. */
   async sheet(spec: any): Promise<Buffer> {
     if (!this.page) {

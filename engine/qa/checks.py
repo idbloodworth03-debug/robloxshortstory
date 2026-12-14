@@ -7,6 +7,7 @@ silence windows) pass and say so in `measured`. Every threshold comes from cfg (
 """
 import json
 import math
+import os
 import re
 from functools import cached_property
 from pathlib import Path
@@ -773,6 +774,60 @@ def one_voice_per_character(q, p):
     return not bad, '; '.join(bad) or ', '.join(f'{w} {next(iter(v))}' for w, v in voices.items()), {}
 
 
+def grounded_check(q, p):
+    """Everyone stands on something: probe/ground.json (npm run probe) measured, for every cast member every few
+    frames, the gap from the bottom of the legs to the first solid surface below. Fails on a float over `tol` (two
+    samples or more) that no fly/jump/ride/`air: true` explains, on a sink deeper than `sinkTol` lasting `sinkSeconds`,
+    and on a shot whose rendered clip changed after it was probed (its render-cache key no longer matches)."""
+    g = {**(q.Qc.get('grounded') or {}), **(p or {})}
+    tol, sink_tol, sink_s = float(g.get('tol', 0.25)), float(g.get('sinkTol', 0.5)), float(g.get('sinkSeconds', 0.4))
+    rep = q.json('probe/ground.json', 'floor probe report (npm run probe -- <project> <video>)')
+    step = int(rep.get('step') or 3)
+    cache = Path(q.paths['cache']) / 'shots'
+    stale, floats, sinks, worst_f, worst_s = [], [], [], 0.0, 0.0
+    if float(rep.get('tol', tol)) > tol:
+        stale.append(f"report made at tol {rep.get('tol')} (> {tol})")
+    for sh in q.tl['shots']:
+        sid, r = sh['id'], rep.get('shots', {}).get(sh['id'])
+        clip = q.build / 'clips' / f'{sid}.mp4'
+        if r is None:
+            stale.append(f'{sid} not probed')
+            continue
+        key = cache / f"{r.get('hash')}.mp4"
+        if not clip.exists() or not key.exists() or not os.path.samefile(clip, key):
+            stale.append(f'{sid} changed since probed')
+            continue
+        for who, pts in (r.get('gaps') or {}).items():
+            runs, cur = [], None
+            for pt in pts:
+                gap = pt.get('gap')
+                kind = None if gap is None or pt.get('air') else 'float' if gap > tol else 'sink' if gap < -sink_tol else None
+                if kind and cur and cur[0] == kind:
+                    cur[2], cur[3], cur[4] = pt['f'], cur[3] + 1, (max if kind == 'float' else min)(cur[4], gap)
+                    continue
+                if cur:
+                    runs.append(cur)
+                cur = [kind, pt['f'], pt['f'], 1, gap] if kind else None
+            if cur:
+                runs.append(cur)
+            for kind, f0, f1, n, w in runs:
+                secs = (f1 - f0 + step) / q.fps
+                txt = f"{sid} {who} {'nothing below' if w >= 999 else f'{abs(w):.2f}'} f{f0}-{f1}"
+                if kind == 'float' and n >= 2:
+                    floats.append(txt)
+                    worst_f = max(worst_f, w)
+                elif kind == 'sink' and secs >= sink_s - 1e-6:
+                    sinks.append(txt)
+                    worst_s = min(worst_s, w)
+    ok = not (stale or floats or sinks)
+    probed = sum(1 for sh in q.tl['shots'] if sh['id'] in rep.get('shots', {}))
+    msg = (f"{probed}/{len(q.tl['shots'])} shots probed every {step} frames; {len(floats)} unexplained float(s) over {tol}"
+           f"{f' (worst {worst_f:.2f}: ' + '; '.join(floats[:4]) + ')' if floats else ''}, {len(sinks)} sink(s) deeper than "
+           f"{sink_tol} for {sink_s} s{f' (worst {abs(worst_s):.2f}: ' + '; '.join(sinks[:4]) + ')' if sinks else ''}"
+           + (f"; STALE, re-run npm run probe: {'; '.join(stale[:6])}{' ...' if len(stale) > 6 else ''}" if stale else ''))
+    return ok, msg, {'floats': floats, 'sinks': sinks, 'stale': stale, 'tol': tol, 'sinkTol': sink_tol, 'sinkSeconds': sink_s}
+
+
 CHECKS = {f.__name__: f for f in [
     runtime_range, narrator_wps, beat_count, beat_seconds, hook_seconds, narration_no_digits, has_cta, has_end_card,
     has_freeze, freeze_last, shot_count, locked_decals, min_screen_gap, threat_static, silence_before_peak, peak_loudest,
@@ -792,5 +847,6 @@ CORE = [
     ('sfx-sync', sfx_sync_check, 'H1/E2: every sound effect starts within cfg.qa.syncFrames of its placement', {}),
     ('captions', captions_check, 'F2-F4: caption timing (8-frame minimum, never two at once, early/late limits), sizes, coverage', {}),
     ('layout', layout_check, 'F1/F6: every caption and overlay inside the safe zone, no overlaps, clear of faces', {}),
+    ('grounded', grounded_check, 'Core: nobody floats without a reason (fly, jump, ride, air) or sinks into the floor; from probe/ground.json (npm run probe)', {}),
     ('music-under-voice', music_under_voice, 'E1/H1: music 15-20 dB under the voice on every line', {'range': 'cfg.sound.musicUnderVoiceDb'}),
 ]

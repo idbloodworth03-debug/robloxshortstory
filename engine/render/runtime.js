@@ -186,6 +186,16 @@ function build(job) {
       const [x, y, z] = set.anchors[entry.spot]; entry.at = [x, z];
       if (entry.floor === undefined && y) entry.floor = y;            // stand on the anchor's floor (e.g. the street's road)
     }
+    // a set with params.ground (uneven ground: a hill) stands everyone without a floor of their own on it
+    if (entry.floor === undefined && job.set?.params?.ground && Array.isArray(entry.at)) entry.floor = 'ground';
+    if (entry.floor === 'ground') { // stand on the first solid surface below `at`, looking down from groundFrom (default 10)
+      set.group.updateMatrixWorld(true);
+      const [x, z] = Array.isArray(entry.at) ? entry.at : [0, 0], rc = new THREE.Raycaster(V(x, entry.groundFrom ?? 10, z), V(0, -1, 0), 0, 400);
+      rc.camera = new THREE.PerspectiveCamera(); // sprites (flares) need one; solidHit skips them anyway
+      const hit = rc.intersectObject(set.group, true).find((h) => solidHit(h, null));
+      entry.floor = hit ? Math.round(hit.point.y * 1000) / 1000 : 0;
+      if (!hit) warnings.push(`${k}: floor: ground found nothing under [${x}, ${z}]`);
+    }
     actors[k] = makeActor(k, figs[k], entry, actions, env);
     if (actors[k].unknown.length) warnings.push(`${k}: unknown moves ${actors[k].unknown.join(', ')}`);
   }
@@ -386,6 +396,52 @@ function build(job) {
     if (Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) return null;
     return [Math.round(((_v.x + 1) / 2) * EW * 10) / 10, Math.round(((1 - _v.y) / 2) * EH * 10) / 10];
   }
+  // ---- ground contact (QA "grounded", engine/probe.ts): per cast member, the gap in world units between the lowest
+  // point of its legs and the first visible, solid surface straight below (the set and free props; never another figure). Five
+  // rays per leg (centre and four corners of its footprint); the smallest gap wins, so a foot half over a step edge
+  // still stands. > 0 floats, < 0 sinks; 999 = nothing below at all; null = hidden. `air` names why a member is off
+  // the ground on purpose at that moment (fly, jump, ride, or a shot cast entry's / action's `air: true`).
+  const _rc = new THREE.Raycaster(), _gb = new THREE.Box3(), _down = V(0, -1, 0), _o = V();
+  const airSpans = {};
+  for (const a of actions) {
+    if (!a.who) continue;
+    const air = a.do === 'jump' ? a.air ?? a.dur ?? cfg.acting?.jump?.air ?? 0.55 : null;
+    const span = a.do === 'fly' ? [a.at, Infinity, 'fly'] : a.do === 'ride' ? [a.at, Infinity, 'ride'] : air !== null ? [a.at, a.at + air, 'jump']
+      : a.air === true ? [a.at ?? 0, a.at + (a.dur ?? Infinity), 'air'] : null;
+    if (span) (airSpans[a.who] ??= []).push(span);
+  }
+  for (const k of castKeys) if (job.cast[k].entry?.air === true) (airSpans[k] ??= []).push([-Infinity, Infinity, 'air']);
+  function solidHit(h, self) {
+    if (!h.object.isMesh || h.object.isSprite) return false; // flares, dust points, lines are not floors
+    const m = Array.isArray(h.object.material) ? h.object.material[h.face?.materialIndex ?? 0] : h.object.material;
+    if (!m || m.visible === false || (m.transparent && (m.opacity ?? 1) < 0.5)) return false;
+    for (let p = h.object; p; p = p.parent) if (!p.visible || p === self || p.userData?.noGround) return false;
+    return true;
+  }
+  function ground(t) {
+    scene.updateMatrixWorld(true); // a probe never renders, so nothing else has placed the moved parts yet
+    const out = {}, targets = [set.group, ...Object.values(props).filter((p) => p.g.parent === scene && p.g.visible).map((p) => p.g)]; // not other figures: riders are exempt anyway
+    for (const k of castKeys) {
+      const f = figs[k];
+      if (!f.visible) { out[k] = null; continue; }
+      const r = actors[k].rig, legs = [r.legR, r.legL].filter(Boolean);
+      let best = Infinity;
+      for (const part of legs.length ? legs : [f]) {
+        _gb.setFromObject(part);
+        if (_gb.isEmpty()) continue;
+        const y = _gb.min.y, cx = (_gb.min.x + _gb.max.x) / 2, cz = (_gb.min.z + _gb.max.z) / 2;
+        const hx = (_gb.max.x - _gb.min.x) * 0.35, hz = (_gb.max.z - _gb.min.z) * 0.35;
+        for (const [dx, dz] of [[0, 0], [hx, hz], [-hx, hz], [hx, -hz], [-hx, -hz]]) {
+          _rc.set(_o.set(cx + dx, y + 0.6, cz + dz), _down); _rc.far = 400; _rc.camera = camera;
+          const h = _rc.intersectObjects(targets, true).find((x) => solidHit(x, f));
+          if (h) best = Math.min(best, y - h.point.y);
+        }
+      }
+      const why = (airSpans[k] ?? []).find(([a, b]) => t >= a && t < b)?.[2] ?? null;
+      out[k] = { gap: best === Infinity ? 999 : Math.round(best * 100) / 100, air: why };
+    }
+    return out;
+  }
   function tracks() {
     const out = {};
     for (const k of castKeys) {
@@ -409,7 +465,13 @@ function build(job) {
   }
   const info = { renderer: rendererName, w, h, internal: fx.size, frames: job.frames, msaa, dof: !!dof, bloom: !!bloom, grade: grade.name,
     exposure: renderer.toneMappingExposure, warnings, anchors: Object.keys(set.anchors), cast: castKeys, merge: set.merge, rig: rig.name };
-  return { job, frameAt, info };
+  /** The frame's pose, tracks and ground contact without drawing it (engine/probe.ts). */
+  function probeAt(t) {
+    setTime(t);
+    const pos = Object.fromEntries(castKeys.map((k) => [k, figs[k].getWorldPosition(V()).toArray().map((v) => Math.round(v * 100) / 100)]));
+    return { t, tracks: tracks(), ground: ground(t), pos };
+  }
+  return { job, frameAt, probeAt, info };
 }
 
 window.__load = async (job) => {
@@ -417,6 +479,10 @@ window.__load = async (job) => {
 };
 window.__frame = (i) => {
   try { return S.frameAt((S.job.t0 ?? 0) + i / S.job.fps, i); } catch (e) { return { error: String(e && e.stack || e) }; }
+};
+/** Pose frame i (or each frame in a list) and return { t, tracks, ground } without rendering pixels. */
+window.__probe = (is) => {
+  try { return (Array.isArray(is) ? is : [is]).map((i) => S.probeAt((S.job.t0 ?? 0) + i / S.job.fps)); } catch (e) { return { error: String(e && e.stack || e) }; }
 };
 
 /** A labelled contact sheet: { cells: [{ src: base64 jpeg|png, label: [lines], mime }], cols, cellW, cellH, title, quality }. */

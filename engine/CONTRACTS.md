@@ -80,6 +80,11 @@ shots:
       # overrides: deep-merged into this character's spec for this shot only (null clears a key), e.g. one foot bare:
       #   brody: { at: [0, 0], overrides: { feet: { colors: ['#2f6fe0', null] } } }   # feet.colors = [right, left]
       # still: true = no idle life (a frozen figure; pair with a `reach` / `pose` at 0)
+      # floor: <y> stands the figure at that height; floor: ground drops it onto the first solid surface straight below
+      #   (a ray from y = groundFrom, default 10, down through the set). A set with params.ground: true does this for
+      #   every cast member given by `at` (outdoor hills, roofs, steps); an explicit floor number still wins.
+      # air: true = off the ground on purpose for the whole shot (hanging, dangling); npm run probe and qa `grounded`
+      #   then accept it. Any action can carry air: true for its own span; fly, ride and jump count by themselves.
     actions:                  # `at` is seconds from the shot start, or any anchor; `dur` in seconds
       - { who: brody, do: look, target: milo, at: L01, dur: 0.4 }
       - { who: milo, do: startle, at: 'L01@around' }
@@ -181,7 +186,9 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   - `village.tower` (outdoor): the Great Tower on its hill (params towerH, open, beacon, clouds, flags, hill), six flagpoles,
     chutes into hay, the town far below. Anchors `tower door warden path crowd flags flag_0..5 ledge ledge_y top center
     spot_l spot_r chute_l chute_r town`. `village.square` params.statue (the founders' statue) and params.greatTower.
-  - `tower.floor` (indoor): one round floor inside the Great Tower; params r, h, trap (`stairs tip fold ladder ivy logs
+  - `tower.floor` (indoor): one round floor inside the Great Tower; params r (17, chamber 13), h (34, chamber 26: open
+    to the dark above, with course bands and upper slit windows), play (13: where trap pieces stand, independent of r),
+    wallH (ivy wall height), beamY (logs beam height), trap (`stairs tip fold ladder ivy logs
     bridge door chamber`, each with its own params: tip, fold, up, ivy, swing [..], gone, open, turn, lit, glow), stairs
     (`up down none`), sun, quitAt, chuteAt. Anchors `center stair_foot stair_top quit chute window` plus the trap's
     (e.g. `wheel_l wheel_r door landing`, `beacon door2 names doorway`, `log_start pillar log_far`, `bridge_a bridge_mid bridge_b`).
@@ -240,6 +247,7 @@ Registries:
 | mix | voices + SFX + music + ambience, ducking, silences, master | audio, cues | mix/ |
 | export | join clips, 2D edit fx (punch, shake, freeze), overlays, captions, encode with the mix (Part G) | clips, mix | edit/, final/ |
 | qa | core checks + the format's build-fail rules, report | everything | qa/, final/qa-report.md |
+| probe (`npm run probe`) | not a stage: poses every shot (each 3rd frame) without drawing and measures each cast member's gap to the solid surface below; floats with no fly/jump/ride/air reason and sinks are listed. Run it after the last shot change, before qa (`grounded` fails on a stale report). `--only` merges into the report | timeline | probe/ground.json |
 | thumb | a 3D still from `thumb:` + hook text, badge, ring + feed-size previews | thumb | thumb/ |
 
 Caching: TTS lines, SFX, music beds and shot clips are cached in `cache/<kind>/<hash>.*` where the hash covers

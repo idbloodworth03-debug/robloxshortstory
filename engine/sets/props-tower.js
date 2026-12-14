@@ -119,8 +119,11 @@ export const TOWER = {
       const sl = put(g, rbox(0.9, 2.6, 0.5, dark(), 0.12), Math.sin(a) * rr, y, Math.cos(a) * rr, a); sl.castShadow = false; }
     // the outside ledge: a narrow stone ring on corbels, no rail, with a window onto it (front)
     const yL = ledge * h, rL = rAt(yL);
-    put(g, shadowed(new THREE.Mesh(new THREE.CylinderGeometry(rL + 1.9, rL + 1.9, 0.55, 48), sd)), 0, yL - 0.275, 0);
-    for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; put(g, rbox(0.8, 1.2, 1.6, sd, 0.1), Math.sin(a) * (rL + 0.8), yL - 1.1, Math.cos(a) * (rL + 0.8), a); }
+    // a thick slab of darker stone (it must read as solid ground from below and above), a rim band, deep corbels
+    const sl = stoneMat(shade(color, 0.74), [12, 1]), rim = stoneMat(shade(color, 0.6), [14, 1]);
+    put(g, shadowed(new THREE.Mesh(new THREE.CylinderGeometry(rL + 1.9, rL + 1.9, 0.95, 48), sl)), 0, yL - 0.475, 0);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(rL + 1.96, rL + 1.96, 0.4, 48, 1, true), rim), 0, yL - 0.25, 0);
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2; put(g, shadowed(rbox(0.9, 1.7, 1.9, sd, 0.12)), Math.sin(a) * (rL + 0.85), yL - 1.75, Math.cos(a) * (rL + 0.85), a); }
     put(g, rbox(2.8, 4.4, 1.0, dark(), 0.2), 0, yL + 2.2, rL - 0.1);
     // the top: a parapet with merlons and the beacon in the middle
     put(g, shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r1 + 0.7, r1 + 0.7, 1.6, 44), sd)), 0, h + 0.8, 0);
