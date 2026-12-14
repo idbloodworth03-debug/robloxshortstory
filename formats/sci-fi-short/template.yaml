@@ -1,0 +1,197 @@
+# SCI-FI-SHORT VIDEO TEMPLATE: the skeleton a new video is written from.
+#
+#   npm run new -- <project> <video-id>             copies this file to projects/<project>/<video-id>/video.yaml
+#   npm run video -- <project> <video-id> audio     renders and measures every line, prints the beat sheet
+#   npm run video -- <project> <video-id> preview   540x960 drafts + contact sheet (the look approval)
+#   npm run video -- <project> <video-id> all       render, mix, export, qa, thumb
+#   npm run probe -- <project> <video-id>           ground contact for every shot (before qa: the `grounded` check)
+#
+# How to fill it in:
+# - Replace every [BRACKETED] placeholder. Keep A2's beat order (cfg.beatMap): hook, hook2, anomaly, clue, decode,
+#   stakes, plan, climax (peak), twist, cta. 22-40 beats in all: repeat a slot's beat (same label) to tell more of it.
+# - The creator's direction (formats/sci-fi-short/rules.md) comes first: 55-95 s in all, a real sci-fi plot, ONLY the
+#   narrator speaks (everyone else acts; quotes are read by the narrator), am_adam at tempo 1.14, the creator's track.
+# - Narration: the hero, first person, past tense, short flat sentences; numbers as words; code letters as "F. A. L."
+# - Every time is an anchor (engine/CONTRACTS.md, "Time anchors"), never a typed second.
+# - A line that names a thing gets a shot of that thing (direction 6).
+
+id: vNN
+title: '[WORKING TITLE]'
+part: 1
+format: sci-fi-short                       # optional: project.yaml already names it
+overrides: {}
+
+cast:
+  hero:      { character: '[HERO_ID]', role: hero }            # the narrator; the only voice
+  ally:      { character: '[ALLY_ID]', role: ally }            # believes the hero at once; no lines
+  authority: { character: '[AUTHORITY_ID]', role: authority }  # calm, then wrong, then helps; no lines
+  mentor:    { character: '[MENTOR_ID]', role: mentor }        # where the plant came from; no lines
+  visitor:   { character: '[VISITOR_ID]', role: visitor }      # comes out of the impossible thing; no lines
+  # townsfolk: role other (no lines); pets: role creature
+
+sets:                                      # the in-this-town village at night (lit windows and lantern posts)
+  square: { kit: village.square, night: true, params: { stage: false, market: true, bunting: false } }
+  edge:   { kit: village.gate, night: true, params: { open: 1 } }
+  field:  { kit: village.meadow, night: true, params: { camp: false, post: false } }
+
+marks:
+  reveal: 'L[NN]'                          # A2: the danger said plainly
+  peak: 'B[NN]'                            # A2: it lands or turns (about 80%), after 0.4-0.8 s of near-silence
+
+beats:
+  # 1. HOOK (0-3%): "In this town, [the normal fact]." At most 2.4 s and 10 words; the narrator starts on frame 1.
+  - id: B01
+    label: hook
+    lead: 0.03
+    tail: 0.1
+    lines:
+      - { id: L01, who: hero, text: "In this town, [THE NORMAL FACT]." }
+  # 2. HOOK 2 (3-7%): the impossible thing arrives, as a picture.
+  - id: B02
+    label: hook2
+    lines:
+      - { id: L02, who: hero, text: "[THEN ONE NIGHT, THE IMPOSSIBLE THING]." }
+  # 3. ANOMALY (7-18%): it grows or repeats; the grown-ups explain it away, then hide.
+  - id: B03
+    label: anomaly
+    lines:
+      - { id: L03, who: hero, text: "[IT GROWS / IT REPEATS]." }
+  - id: B04
+    label: anomaly
+    lines:
+      - { id: L04, who: hero, text: "[THE AUTHORITY EXPLAINS IT AWAY, THEN HIDES]." }
+  # 4. CLUE (18-32%): only the hero notices the pattern; the plant, shown.
+  - id: B05
+    label: clue
+    lines:
+      - { id: L05, who: hero, text: "[ONLY I NOTICED: THE PATTERN]." }
+  - id: B06
+    label: clue
+    lines:
+      - { id: L06, who: hero, text: "[THE PLANT: WHO TAUGHT ME / WHAT I HAVE]." }
+  # 5. DECODE (32-42%): the clue decoded on screen, step by step; the danger said plainly (mark: reveal).
+  - id: B07
+    label: decode
+    lines:
+      - { id: L07, who: hero, text: "[THE LETTERS, ONE BY ONE: F. A. L. L.]" }
+  - id: B08
+    label: decode
+    lines:
+      - { id: L08, who: hero, text: "[WHAT IT REALLY IS, AND WHAT IT WILL DO]." }
+  # 6. STAKES (42-52%): nobody listens but the ally; the clock.
+  - id: B09
+    label: stakes
+    lines:
+      - { id: L09, who: hero, text: "[NOBODY LISTENS. THE ALLY DOES]." }
+  # 7. PLAN (52-70%): the plan with what the town has; the town joins one by one.
+  - id: B10
+    label: plan
+    lines:
+      - { id: L10, who: hero, text: "[THE PLAN, ONE LINE]." }
+  - id: B11
+    label: plan
+    lines:
+      - { id: L11, who: hero, text: "[THE TOWN JOINS: THEN THIS ONE, THEN THAT ONE, THEN EVEN THE AUTHORITY]." }
+  # 8. CLIMAX (70-84%): it arrives; the plant pays off at the last second.
+  - id: B12
+    label: climax
+    lines:
+      - { id: L12, who: hero, text: "[IT ARRIVES: SOUND, SHAKE]." }
+  - id: B13
+    label: climax
+    lines:
+      - { id: L13, who: hero, text: "[THE PLANT PAYS OFF]." }
+  - id: B14
+    label: peak
+    lead: 0.6                              # near-silence before the peak
+    lines:
+      - { id: L14, who: hero, text: "[IT LANDS / IT TURNS]." }
+  # 9. TWIST (84-95%): the reveal; one quoted line from the visitor, read by the narrator.
+  - id: B15
+    label: twist
+    lead: 0.4
+    lines:
+      - { id: L15, who: hero, text: "[THE REVEAL]." }
+  - id: B16
+    label: twist
+    lines:
+      - { id: L16, who: hero, text: "[HE SAID, '...']" }
+  # 10. CTA (last 3-5 s): over the end card on the frozen twist frame.
+  - id: B17
+    label: cta
+    lead: 0.0
+    min: 4.0
+    lines:
+      - { id: L17, who: hero, text: "If this hits [GOAL IN WORDS] likes, I'll tell you [THE TWIST'S QUESTION]." }
+
+shots:
+  # 28-70 main shots, about two per beat; up to 10 inserts (preset insert) for a hand writing, a lantern lit.
+  # Opening: the town under its sky on frame 1, held for the hook.
+  - id: S01
+    beats: [B01]
+    set: square
+    light: { rig: night.exterior }
+    camera: { preset: wide, on: hero, params: { lens: 62, height: 3, look: [0, 18, -40] } }   # lens = vertical fov in degrees
+    cast:
+      hero: { at: [0, -6], facing: 180 }
+    props:
+      - { kind: skyMoon, id: moon1, at: [-60, -260], y: 120, params: { r: 16 } }
+  # The impossible thing: a second sky prop, keyed bigger shot by shot (never smaller).
+  - id: S02
+    beats: [B02]
+    set: square
+    light: { rig: night.exterior }
+    camera: { preset: low-pov, on: hero, params: { lens: 58 } }
+    cast:
+      hero: { at: [0, -6], facing: 180, decal: shocked }
+    props:
+      - { kind: skyMoon, id: moon1, at: [-60, -260], y: 120, params: { r: 16 } }
+      - { kind: skyMoon, id: moon2, at: [70, -260], y: 150, params: { r: 6, color: '#dff4ff', glow: 1.4 } }
+  # ... two shots per beat; the decode as inserts of the hero's notebook, one letter per flash.
+  # CLIMAX: a low wide with the thing, the town and the hero in one frame (light mood glow).
+  - id: S20
+    beats: [B14]
+    set: field
+    light: { rig: night.exterior }
+    camera: { preset: low-pov, on: hero, params: { lens: 66 } }
+    cast:
+      hero: { at: [0, 0], facing: 180 }
+    post: { grade: glow }
+  # FINAL: the twist frame that freezes under the end card (a cool white flash, a 6% push-in).
+  - id: S24
+    beats: [B16, B17]
+    set: field
+    light: { rig: night.exterior }
+    camera: { preset: freeze, on: hero }
+    cast:
+      hero: { at: [0, 0], facing: visitor, decal: shocked }
+      visitor: { at: [0, -4], facing: hero }
+    post: { grade: glow }
+    fx:
+      - { do: freeze, at: B17, flash: white }
+
+sfx:
+  - { id: signal.blip, at: 'L05@[WORD]' }           # one on every flash of the code
+  - { id: rumble, at: 'B12', gain: -6 }
+  - { id: hit.slam, at: peak, gain: 0 }             # the landing: the loudest sound in the video
+  - { id: hatch.hiss, at: 'L15-0.3', gain: -8 }
+
+music:                                               # direction 4: the creator's track under the whole video, one cue
+  - { mood: story, from: start, to: end }
+
+silence:                                             # music and fx at exact zero; the song carries on underneath
+  - { from: 'peak-0.6', to: peak }
+
+ambience:
+  - { id: crickets, from: start, to: B12, level: -40 }
+  - { id: ship.hum, from: B03, to: peak, level: -38 }
+
+overlays:
+  - { type: label, text: "IN THIS TOWN...", from: S02, to: B17 }
+  - { type: name_tag, who: ally, text: "[NAME] – [ONE DRY FACT]", from: L09, to: B09 }
+  - { type: stamp, text: "[DECODED WORD].", at: 'L07.end' }
+  - { type: sfx_caption, text: "BOOM.", at: peak, size: big }
+  - { type: end_card, goal: '[GOAL]', part: '2', from: B17, to: end }
+
+cta: { line: L17, card: { goal: '[GOAL]', text: 'LIKES = PART 2' } }
+thumb: { shot: S02, at: 0.5, hook: ['[YELLOW LINE]', '[WHITE LINE]'] }

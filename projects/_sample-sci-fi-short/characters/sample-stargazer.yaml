@@ -1,0 +1,23 @@
+# Format sample: the narrator kid (hero role) for the sci-fi-short look test. Schema: characters/README.md
+# Proposed as the Second Moon hero; promoted into projects/second-moon/ at the NEW SERIES step if approved.
+id: sample-stargazer
+name: Arlo
+lock: >-
+  A small eleven-year-old boy as a blocky toy figure. Medium brown skin. Short dark curly hair. Face decal: round dark
+  eyes with a catchlight, flat brows, a small line mouth. A deep-teal hooded jacket over a cream shirt, a mustard scarf
+  (his grandad's), navy trousers, brown boots.
+build: { height: 0.92, width: 0.94 }
+skin: '#9a6440'
+face:
+  eyes: { shape: round, size: 1.05, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.075, thickness: 0.026 }
+  mouth: { style: line, width: 0.05, y: 0.75 }
+hair: { style: curly, color: '#1e1410' }
+torso: { color: '#2f6f73', material: fabric, print: { type: hoodie, strings: '#e8dcc0' } }
+arms: { sleeves: long, color: '#2f6f73', cuffs: '#245a5e' }
+legs: { type: pants, color: '#2c3550' }
+feet: { type: boots, color: '#5a3a24' }
+accessories:
+  - { type: scarf, color: '#d9a43a', side: R }
+decals: [default, blink, happy, sad, scared, deadpan, shocked]
+voice: { kokoro: am_adam, speed: 1.2, tempo: 1.14, pan: 0 }   # the narrator: Kokoro am_adam at about 1.3x, as in the last two series

@@ -85,6 +85,7 @@ threshold comes from cfg, never from the code. When a format's rule names a chec
 | `caption_colours_max` | `max` | At most `max` spoken-caption colours are on screen on any frame. Sound captions (F5) are not spoken captions and are not counted. |
 | `music_under_voice` | `range` | as the core check |
 | `one_voice_per_character` | none | Each speaker's lines use one Kokoro voice, from audio/measured.json. When `voices.fitSpeed` is false they also use one speed. |
+| `only_roles_speak` | `roles` | every line in the timeline belongs to a cast member with one of those roles (a narrator-only format) |
 
 To add a check, write `fn(q, params) -> (ok, measured, details)` in `checks.py`, add it to `CHECKS`, and name it in a
 `buildFail` rule (`{ id, check: '<fn name>', params: {...}, message }`). `q` (class `Q`) loads each input lazily

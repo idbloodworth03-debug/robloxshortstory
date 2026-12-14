@@ -758,6 +758,16 @@ def music_under_voice(q, p):
         f"; outside: {', '.join(bad)}" if bad else '') + ' [mean power, pre-master stems]', {'lines': rows}
 
 
+def only_roles_speak(q, p):
+    """Only the listed roles have lines (a narrator-only format: everyone else acts). params.roles: the allowed roles."""
+    allowed = set(p.get('roles') or [])
+    lines = q.tl['lines']
+    bad = [f"{l['id']} ({l['who']}: {q.roles.get(l['who'])})" for l in lines if q.roles.get(l['who']) not in allowed]
+    if bad:
+        return False, f"{len(bad)} of {len(lines)} lines by other roles: " + ', '.join(bad[:6]), {'bad': bad}
+    return True, f"all {len(lines)} lines by {', '.join(sorted(allowed))}", {}
+
+
 def one_voice_per_character(q, p):
     m = q.json('audio/measured.json', 'audio/measured.json')['lines']
     who = {l['id']: l['who'] for l in q.tl['lines']}
@@ -832,7 +842,7 @@ CHECKS = {f.__name__: f for f in [
     runtime_range, narrator_wps, beat_count, beat_seconds, hook_seconds, narration_no_digits, has_cta, has_end_card,
     has_freeze, freeze_last, shot_count, locked_decals, min_screen_gap, threat_static, silence_before_peak, peak_loudest,
     no_whisper, label_present, tally_carries, captions_spell_script, caption_colours_max, music_under_voice,
-    one_voice_per_character, hook_starts, callback_line]}
+    one_voice_per_character, hook_starts, callback_line, only_roles_speak]}
 
 # (id, function, rule, params): run on every video, before the format's build-fail rules
 CORE = [

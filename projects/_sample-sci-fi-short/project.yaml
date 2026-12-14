@@ -1,0 +1,10 @@
+# Format sample, not a real series: the sci-fi-short look and voice test (step 0, NEW FORMAT).
+# The real series (The Second Moon) cast, sets and voices are built at the NEW SERIES step in projects/second-moon/.
+name: Sci-fi short format sample
+format: sci-fi-short
+cast:
+  arlo: { character: sample-stargazer, role: hero }
+overrides:
+  overlays:
+    text:
+      label: 'IN THIS TOWN...'

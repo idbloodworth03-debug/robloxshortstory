@@ -1,0 +1,67 @@
+# Format sample (step 0, NEW FORMAT): one still and one voice sample for the sci-fi-short look. Not a video.
+# The hook of The Second Moon: the village at night, the old moon and the new one, the narrator with his lantern.
+id: s01
+title: 'Format sample: the second moon'
+part: 1
+
+sets:
+  square: { kit: village.square, night: true, params: { stage: false, market: true, bunting: false } }
+
+beats:
+  - id: B01
+    label: hook
+    lead: 0.03
+    lines:
+      - { id: L01, who: arlo, text: "In this town, there was one moon." }
+  - id: B02
+    label: hook2
+    lines:
+      - { id: L02, who: arlo, text: "Then one night, there were two." }
+  - id: B03
+    label: anomaly
+    lines:
+      - { id: L03, who: arlo, text: "The new one was smaller. And every night, it got bigger." }
+  - id: B04
+    label: clue
+    lines:
+      - { id: L04, who: arlo, text: "I couldn't stop watching it. Because it blinked." }
+
+shots:
+  # the wonder shot: Arlo from behind on the cobbles, his lantern lit, head tipped up at the two moons over the roofs
+  - id: S01
+    beats: [B01, B02]
+    set: square
+    light: { rig: night.exterior }
+    camera: { preset: wide, on: arlo, params: { pos: [10.2, 1.7, 8.6], look: [-14, 16, -40], lens: 64 } }
+    cast:
+      arlo: { at: [5.9, -2.5], facing: 212 }
+    actions:
+      - { who: arlo, do: look, target: 'prop:moon2', at: 0, dur: 0.8 }
+    props:
+      - { kind: skyMoon, id: moon1, at: [-177, -216], y: 129, params: { r: 17 } }
+      - { kind: skyMoon, id: moon2, at: [-100, -263], y: 188, params: { r: 7, color: '#e4f6ff', glow: 0.9, seed: 8 } }
+      - { kind: handLantern, id: lantern, attach: arlo.handR }
+    post: { grade: moonlit }
+  # the face check: Arlo lit by his own lantern and the moon, looking up (B04: the new moon blinks)
+  - id: S02
+    beats: [B03, B04]
+    set: square
+    light: { rig: night.exterior }
+    camera: { preset: mcu, on: arlo, params: { az: 250, height: -0.5, screenY: 0.06, distance: 1.15 } }
+    cast:
+      arlo: { at: [7.5, -3.3], facing: 222 }
+    actions:
+      - { who: arlo, do: look, target: 'prop:moon2', at: 0, dur: 0.01 }
+    props:
+      - { kind: skyMoon, id: moon1, at: [-177, -216], y: 129, params: { r: 17 } }
+      - { kind: skyMoon, id: moon2, at: [-100, -263], y: 188, params: { r: 7, color: '#e4f6ff', glow: 0.9, seed: 8 } }
+      - { kind: handLantern, id: lantern, attach: arlo.handR }
+    post: { grade: moonlit }
+
+music:
+  - { mood: story, from: start, to: end }
+
+overlays:
+  - { type: label, text: "IN THIS TOWN...", from: B02, to: end }
+
+thumb: { shot: S01, at: 0.5, hook: ['ONE NIGHT', 'THERE WERE TWO'], hookColours: ['white', 'yellow'], badge: 'PART 1' }

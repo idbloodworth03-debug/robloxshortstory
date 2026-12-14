@@ -102,10 +102,14 @@ function pitchedRoof(w, d, rh, color, o = 0.9, t = 0.45) {
   return g;
 }
 
-function windowUnit({ w = 2.2, h = 2.6, shutter = '#7aa36b', frame = '#f4efe4', glass = '#5f8fb8', box: flowerBox = null, seed = 1 }) {
+const litPane = () => cmat('litpane', () => glow('#ffc46a', 1.5));
+function windowUnit({ w = 2.2, h = 2.6, shutter = '#7aa36b', frame = '#f4efe4', glass = '#5f8fb8', box: flowerBox = null, seed = 1, lit = false }) {
+  // lit: a warm lamp-lit pane at night (its material goes in userData.glow)
   const g = G(), fm = toy(frame);
   put(g, rbox(w + 0.4, h + 0.4, 0.3, fm, 0.08), 0, 0, 0.05);
-  put(g, rbox(w, h, 0.2, plastic(glass, { roughness: 0.08, clearcoat: 1 }), 0.04), 0, 0, 0.14);
+  const gm = lit ? litPane() : plastic(glass, { roughness: 0.08, clearcoat: 1 });
+  put(g, rbox(w, h, 0.2, gm, 0.04), 0, 0, 0.14);
+  g.userData.glow = lit ? [gm] : [];
   put(g, rbox(0.14, h, 0.12, fm, 0.03), 0, 0, 0.27); put(g, rbox(w, 0.14, 0.12, fm, 0.03), 0, 0.1, 0.27);
   if (shutter) for (const s of [-1, 1]) { const sh = put(g, rbox(w * 0.52, h + 0.3, 0.18, toy(shutter), 0.06), s * (w / 2 + w * 0.3), 0, 0.16);
     for (const y of [-h / 4, h / 4]) put(sh, rbox(w * 0.4, 0.08, 0.06, toy(new THREE.Color(shutter).multiplyScalar(0.8).getStyle()), 0.02), 0, y, 0.1); }
@@ -121,7 +125,7 @@ function windowUnit({ w = 2.2, h = 2.6, shutter = '#7aa36b', frame = '#f4efe4', 
 
 export const VILLAGE = {
   cottage({ w = 13, d = 11, storeys = 2, wall = '#f3e6cc', beam = '#5a3b26', roof = '#c8553d', door = '#7a4b2a', shutter = '#7aa36b',
-    flowers = ['#f06a8a', '#ffd34a', '#ffffff'], chimney = 1, thatch = false, seed = 1, sideBeams = true } = {}) {
+    flowers = ['#f06a8a', '#ffd34a', '#ffffff'], chimney = 1, thatch = false, seed = 1, sideBeams = true, lit = 0 } = {}) {
     // a timber-frame cottage: a stone plinth, a plaster ground floor with dark beams, an overhanging upper floor with
     // cross braces, a steep tiled (or thatched) roof, shuttered windows with flower boxes, a plank door, a stone chimney
     const g = G(), r = mulberry32(seed);
@@ -171,8 +175,13 @@ export const VILLAGE = {
     for (let i = -1; i <= 1; i++) put(dr, rbox(0.06, dh - 0.4, 0.06, wood(new THREE.Color(door).multiplyScalar(0.75).getStyle()), 0.02), i * dw / 3.4, 0, 0.17);
     put(dr, sphere(0.16, metal(), 12, 8), dw / 2 - 0.5, -0.2, 0.22);
     const wx = Math.max(4.05, w * 0.31);
-    for (const s of [-1, 1]) { const wu = windowUnit({ w: 1.8, h: 2.4, shutter, box: null, seed: seed + s }); put(g, wu, s * wx, plinth + 4.4, d / 2 + 0.02); }
-    if (h2) for (const s of [-1, 1]) { const wu = windowUnit({ w: 1.9, h: 2.2, shutter, box: flowers, seed: seed * 7 + s }); put(g, wu, s * (w / 6 + (w / 2 + jet - w / 6) / 2), y1 + 0.3 + h2 / 2 + 0.2, d / 2 + jet + 0.02); }
+    // lit (0..1, night): that share of the front windows glow warm, picked by the seed (never all dark when lit > 0)
+    const lr = mulberry32(seed * 31 + 7); let nl = 0;
+    const on = () => { const v = lit > 0 && (lr() < lit || nl === 0); if (v) nl++; return v; };
+    const glowM = [];
+    for (const s of [-1, 1]) { const wu = windowUnit({ w: 1.8, h: 2.4, shutter, box: null, seed: seed + s, lit: on() }); glowM.push(...wu.userData.glow); put(g, wu, s * wx, plinth + 4.4, d / 2 + 0.02); }
+    if (h2) for (const s of [-1, 1]) { const wu = windowUnit({ w: 1.9, h: 2.2, shutter, box: flowers, seed: seed * 7 + s, lit: on() }); glowM.push(...wu.userData.glow); put(g, wu, s * (w / 6 + (w / 2 + jet - w / 6) / 2), y1 + 0.3 + h2 / 2 + 0.2, d / 2 + jet + 0.02); }
+    g.userData.glow = [...new Set(glowM)];
     g.userData.size = [w, top + rh, d];
     return g;
   },

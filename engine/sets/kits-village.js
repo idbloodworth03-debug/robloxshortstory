@@ -39,6 +39,7 @@ function grass(size, color) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
   m.rotation.x = -Math.PI / 2; m.receiveShadow = true; m.name = 'GROUND'; return m;
 }
+const skip = () => null; // keeps the seeded rnd() sequence when a dressing pass is switched off
 function flat(mesh, y = 0.02) { mesh.rotation.x = -Math.PI / 2; mesh.position.y = y; mesh.receiveShadow = true; return mesh; }
 function cobbleMat(rep) { const t = cobbleTexture(5).clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, envMapIntensity: 0.4 }); }
 const dirt = (c = '#cdb183') => matte(c, 0.95);
@@ -48,7 +49,7 @@ function cottageAt(ctx, x, z, facingDeg, k, extra = {}) {
   const { g, place, walls, rnd } = ctx;
   const w = 12 + Math.floor(rnd() * 3), d = 10 + Math.floor(rnd() * 2);
   const c = place(g, 'cottage', { w, d, storeys: rnd() < 0.78 ? 2 : 1, wall: WALLS[k % WALLS.length], roof: ROOFS[(k * 3) % ROOFS.length], shutter: SHUTTERS[(k * 2) % SHUTTERS.length],
-    door: DOORS[k % DOORS.length], chimney: rnd() < 0.7 ? (rnd() < 0.5 ? -1 : 1) : 0, thatch: rnd() < 0.15, seed: k + 1, ...extra }, [x, z], facingDeg, 0);
+    door: DOORS[k % DOORS.length], chimney: rnd() < 0.7 ? (rnd() < 0.5 ? -1 : 1) : 0, thatch: rnd() < 0.15, seed: k + 1, lit: ctx.lit ?? 0, ...extra }, [x, z], facingDeg, 0);
   const a = (facingDeg * Math.PI) / 180, n = [Math.sin(a), 0, Math.cos(a)];
   c.userData.hide = { normal: n, line: [x + n[0] * (d / 2 + 0.6), 0, z + n[2] * (d / 2 + 0.6)] }; c.userData.mergeOwn = true;
   walls.push(c);
@@ -65,7 +66,7 @@ function backdrop(ctx, { castle = [60, -215], tower = [-75, -170], great = null,
   if (tower) { place(g, 'hill', { r: 36, h: 14, color: '#8ccc66' }, tower, 0, -0.5); place(g, 'watchtower', {}, tower, 0, 13.2); anchors.tower = [tower[0], 13.2, tower[1]]; anchors.bell = [tower[0], 13.2 + 26 + 3.4, tower[1]]; }
   if (great) { place(g, 'hill', { r: 70, h: 26, color: '#8ccc66' }, great, 0, -0.5); const gt = place(g, 'greatTower', ctx.greatParams ?? {}, great, 0, 25.2, 'greatTower');
     anchors.tower = [great[0], 25.2, great[1]]; anchors.tower_top = [great[0], 25.2 + gt.userData.top[1], great[1]]; }
-  if (clouds) for (let i = 0; i < 9; i++) place(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-200 + i * 50 + (rnd() - 0.5) * 30, -200 - rnd() * 60], rnd() * 360, 55 + rnd() * 35);
+  for (let i = 0; i < 9; i++) (clouds ? place : skip)(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-200 + i * 50 + (rnd() - 0.5) * 30, -200 - rnd() * 60], rnd() * 360, 55 + rnd() * 35);
   for (let i = 0; i < 40; i++) { const a = rnd() * Math.PI * 2, r = 70 + rnd() * 50; const x = Math.cos(a) * r, z = Math.sin(a) * r - 20;
     place(g, rnd() < 0.3 ? 'pine' : 'tree', { scale: 1.3 + rnd() * 0.8, leaf: ['#4f9a45', '#5aa64a', '#3e8a3a', '#6ab055'][i % 4], seed: i }, [x, z], rnd() * 360); }
 }
@@ -73,7 +74,7 @@ function backdrop(ctx, { castle = [60, -215], tower = [-75, -170], great = null,
 export function villageScene(g, S, P, ctx) {
   const { place, anchors, practicals, walls, rnd, glowList } = ctx;
   const area = ctx.area ?? 'square';
-  const C = { g, place, walls, rnd, anchors };
+  const C = { g, place, walls, rnd, anchors, lit: S.night && S.lights ? (P.lit ?? 0.7) : 0 }; // lit: the share of cottage windows lamp-lit at night
   const ground = grass(700, P.colors?.grass ?? '#86c45e'); g.add(ground);
   if (area === 'tower') ground.position.y = -(P.hill ?? 30); // the hilltop is y 0; the land and the village lie below
   const night = S.night, lights = S.lights;
@@ -109,8 +110,8 @@ export function villageScene(g, S, P, ctx) {
       if (night && lights) practicals.push({ name: 'lantern', kind: 'lamp', pos: [x, 6.4, z], color: '#ffd08a', on: true, mats: glowList(lp) }); }
     for (let i = 0; i < 10; i++) { const a = rnd() * Math.PI * 2, r = 19 + rnd() * 5; place(g, 'flowers', { n: 10, r: 1.6, seed: i + 3 }, [Math.cos(a) * r, Math.sin(a) * r - 4], 0); }
     if (P.statue) { place(g, 'founderStatue', {}, [9.5, -10.5], -28, 0, 'statue'); anchors.statue = [8.2, 0, -7.6]; }
-    if (P.greatTower) { C.greatParams = { lit: P.beacon ?? 0, clouds: 0.72 }; backdrop(C, { tower: null, great: [28, -190], castle: [-100, -225] }); }
-    else backdrop(C, {});
+    if (P.greatTower) { C.greatParams = { lit: P.beacon ?? 0, clouds: 0.72 }; backdrop(C, { tower: null, great: [28, -190], castle: [-100, -225], clouds: P.clouds ?? !night }); }
+    else backdrop(C, { clouds: P.clouds ?? !night }); // daytime puffs off at night (they read as white blobs on the star sky)
     Object.assign(anchors, { center: [0, 0, -2], plaza: [0, 0, -4], road_east: [26, 0, -4], spot_l: [-3.5, 0, -2], spot_r: [3.5, 0, -2] });
   } else if (area === 'gate') {
     const open = P.open ?? 0;
@@ -140,7 +141,7 @@ export function villageScene(g, S, P, ctx) {
     for (const [x, z, r, h, c] of [[-100, 170, 80, 24, '#8cc866'], [110, 190, 90, 26, '#93cf6c']]) place(g, 'hill', { r, h, color: c }, [x, z], 0, -0.5);
     place(g, 'hill', { r: 62, h: 26, color: '#86c460' }, [20, 200], 0, -0.5); place(g, 'castle', {}, [20, 196], 10, 24.5); anchors.castle = [20, 40, 200];
     place(g, 'hill', { r: 36, h: 14, color: '#8ccc66' }, [-70, -130], 0, -0.5); place(g, 'watchtower', {}, [-70, -130], 0, 13.2); anchors.tower = [-70, 13.2, -130];
-    for (let i = 0; i < 12; i++) place(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-220 + i * 40 + (rnd() - 0.5) * 30, (i % 2 ? -1 : 1) * (190 + rnd() * 60)], rnd() * 360, 55 + rnd() * 35);
+    for (let i = 0; i < 12; i++) (P.clouds ?? !night ? place : skip)(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-220 + i * 40 + (rnd() - 0.5) * 30, (i % 2 ? -1 : 1) * (190 + rnd() * 60)], rnd() * 360, 55 + rnd() * 35);
     Object.assign(anchors, { gate: [0, 0, 0], inside: [0, 0, 8], outside: [0, 0, -8], road_out: [0, 0, -30], crowd: [0, 0, 14], center: [0, 0, 6], spot_l: [-3.5, 0, 8], spot_r: [3.5, 0, 8] });
   } else if (area === 'meadow') {
     for (const [x, z, r, h, c] of [[-40, -40, 30, 7, '#8ccc66'], [45, -30, 26, 6, '#93cf6c'], [-60, 20, 28, 8, '#86c460'], [55, 30, 24, 6, '#90cb6a'], [0, -95, 50, 12, '#7cbd58']]) place(g, 'hill', { r, h, color: c }, [x, z], 0, -0.3);
@@ -157,11 +158,11 @@ export function villageScene(g, S, P, ctx) {
     for (let i = 0; i < 30; i++) { const a = rnd() * Math.PI * 2, r = 40 + rnd() * 50; place(g, rnd() < 0.4 ? 'pine' : 'tree', { scale: 1.1 + rnd() * 0.8, seed: i + 9, leaf: ['#4f9a45', '#5aa64a', '#3e8a3a'][i % 3] }, [Math.cos(a) * r, Math.sin(a) * r - 10], rnd() * 360); }
     if (P.far !== false) { // the village far off on its hill: a few cottages round the castle
       place(g, 'hill', { r: 70, h: 18, color: '#86c460' }, [-90, -190], 0, -0.5);
-      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI - Math.PI, r = 30 + rnd() * 10; place(g, 'cottage', { w: 12, d: 10, storeys: 2, wall: WALLS[i % 7], roof: ROOFS[i % 7], seed: i, sideBeams: false }, [-90 + Math.cos(a) * r, -175 + Math.sin(a) * r * 0.5], rnd() * 360, 16); }
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI - Math.PI, r = 30 + rnd() * 10; place(g, 'cottage', { w: 12, d: 10, storeys: 2, wall: WALLS[i % 7], roof: ROOFS[i % 7], seed: i, sideBeams: false, lit: C.lit }, [-90 + Math.cos(a) * r, -175 + Math.sin(a) * r * 0.5], rnd() * 360, 16); }
       place(g, 'castle', {}, [-95, -205], 20, 17.5); anchors.village = [-90, 20, -190];
     }
     if (P.tower !== false) { place(g, 'hill', { r: 36, h: 14, color: '#8ccc66' }, [40, -80], 0, -0.5); place(g, 'watchtower', {}, [40, -80], -20, 13.2); anchors.tower = [40, 13.2, -80]; anchors.bell = [40, 13.2 + 29.4, -80]; }
-    for (let i = 0; i < 10; i++) place(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-220 + i * 45 + (rnd() - 0.5) * 30, -170 - rnd() * 70], rnd() * 360, 55 + rnd() * 35);
+    for (let i = 0; i < 10; i++) (P.clouds ?? !night ? place : skip)(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-220 + i * 45 + (rnd() - 0.5) * 30, -170 - rnd() * 70], rnd() * 360, 55 + rnd() * 35);
     Object.assign(anchors, { center: [0, 0, 0], spot_l: [-3.5, 0, 0], spot_r: [3.5, 0, 0], tree: [-13, 0, -9], pond: [16, 0, -11] });
   } else if (area === 'tower') {
     // the hilltop: the Great Tower (door toward +z) on a broad grassy hill; the climbers' flagpoles in a row left of
@@ -182,11 +183,11 @@ export function villageScene(g, S, P, ctx) {
       place(g, rnd() < 0.35 ? 'pine' : 'tree', { scale: 1.1 + rnd() * 0.7, seed: i + 40, leaf: ['#4f9a45', '#5aa64a', '#3e8a3a', '#6ab055'][i % 4] }, [x, z], rnd() * 360, yAt(d) - 0.3); }
     let k = 40;
     for (let i = 0; i < 26; i++) { const a = (rnd() - 0.5) * 1.6, d = 165 + rnd() * 60; const x = Math.sin(a) * d, z = Math.cos(a) * d;
-      place(g, 'cottage', { w: 12, d: 10, storeys: rnd() < 0.7 ? 2 : 1, wall: WALLS[k % 7], roof: ROOFS[(k * 3) % 7], shutter: SHUTTERS[k % 5], door: DOORS[k % 5], seed: k++, sideBeams: false }, [x, z], 180 + a / 0.01745 + (rnd() - 0.5) * 30, -HH); }
+      place(g, 'cottage', { w: 12, d: 10, storeys: rnd() < 0.7 ? 2 : 1, wall: WALLS[k % 7], roof: ROOFS[(k * 3) % 7], shutter: SHUTTERS[k % 5], door: DOORS[k % 5], seed: k++, sideBeams: false, lit: C.lit }, [x, z], 180 + a / 0.01745 + (rnd() - 0.5) * 30, -HH); }
     place(g, 'hill', { r: 62, h: 26, color: '#86c460' }, [90, 260], 0, -HH - 0.5); place(g, 'castle', {}, [90, 256], 200, -HH + 24.5); anchors.castle = [90, -HH + 40, 260];
     for (let i = 0; i < 30; i++) { const x = (rnd() - 0.5) * 420, z = 150 + rnd() * 160; place(g, rnd() < 0.3 ? 'pine' : 'tree', { scale: 1.2 + rnd() * 0.8, seed: i + 90, leaf: '#5aa64a' }, [x, z], rnd() * 360, -HH); }
     for (const [x, z, r, h, c] of [[-220, 150, 90, 30, '#8cc866'], [240, 120, 80, 26, '#93cf6c'], [-160, -200, 110, 40, '#7cbd58'], [180, -220, 100, 36, '#86c460']]) place(g, 'hill', { r, h, color: c }, [x, z], 0, -HH - 0.5);
-    for (let i = 0; i < 12; i++) place(g, 'cloud', { scale: 1.8 + rnd() * 1.8, seed: i + 1 }, [-240 + i * 44 + (rnd() - 0.5) * 30, (i % 2 ? -1 : 1) * (150 + rnd() * 80)], rnd() * 360, 50 + rnd() * 40);
+    for (let i = 0; i < 12; i++) (P.clouds ?? !night ? place : skip)(g, 'cloud', { scale: 1.8 + rnd() * 1.8, seed: i + 1 }, [-240 + i * 44 + (rnd() - 0.5) * 30, (i % 2 ? -1 : 1) * (150 + rnd() * 80)], rnd() * 360, 50 + rnd() * 40);
     const door = [0, 0, TZ + U.door[2]];
     Object.assign(anchors, { tower: [0, 0, TZ], door, warden: [3.6, 0, door[2] + 1.5], path: [0, 0, door[2] + 10], crowd: [10, 0, door[2] + 9], flags: [-15, 0, 9],
       ledge: [0, U.ledgeY, TZ + U.ledgeR], ledge_y: [0, U.ledgeY, 0], top: [0, U.top[1], TZ], center: [0, 0, door[2] + 6], spot_l: [-3.5, 0, door[2] + 5], spot_r: [3.5, 0, door[2] + 5],

@@ -27,6 +27,7 @@ export const DEFAULTS = {
   neon: { a: '#ff3aa8', b: '#3ae0ff', keyK: 60, rimK: 40, hemiK: 0.14, bg: '#07040f', fog: '#120820', fogDensity: 0.018, env: 0.25, exposure: 1.2 },
   laundromat: { sky: '#ffffff', ground: '#e2ddd4', hemiK: 0.75, room: '#b8b8b4', panel: '#f6f8fb', panelK: 2.2, env: 0.55, key: '#ffffff', keyK: 0.55, exposure: 0.95, bg: '#000000' },
   'dusk.ash': { sun: '#ffbe8a', sunK: 3.4, sky: '#9fb0b6', ground: '#4a4038', hemiK: 1.25, top: '#56626d', horizon: '#d39467', low: '#93806e', fog: '#a8968a', env: 0.7, exposure: 1.18, fogNear: 30, fogFar: 210, rim: '#ffd0a0', rimK: 1.8 },
+  'night.exterior': { moon: '#bcd4ff', moonK: 1.5, sky: '#4a6aa8', ground: '#1a2238', hemiK: 1.05, top: '#0b1430', mid: '#172a55', horizon: '#2c4672', stars: 900, env: 0.55, exposure: 1.12, fogNear: 110, fogFar: 380, fillK: 0.45, lampK: 40, fireK: 60, lanternK: 22, maxPracticals: 6 },
   'night.blackout': { bg: '#000000', sky: '#1c2840', ground: '#040404', hemiK: 0.2, env: 0.14, color: '#8ea4d0', keyK: 200, exposure: 1.25 },
 };
 
@@ -428,6 +429,64 @@ export const REGISTRY = {
         key.position.copy(head).add(L.params.key ? V(...L.params.key) : V(3 * (L.params.side ?? 0.3), 22, 6)); key.target.position.copy(head);
         const f = flick(t, depth, 4) * flareAt(t, L.params.flare, L.cfg);
         key.intensity = k0 * f; mats.forEach((m, i) => (m.emissiveIntensity = m0[i] * f));
+      },
+    };
+  },
+  // night.exterior (sci-fi-short: the storybook night outdoors): a deep-blue star sky that turns with the camera, cool
+  // moonlight as the key (soft shadows), a blue hemisphere fill strong enough that faces read on a phone, fog the
+  // colour of the horizon, and warm point lights at the set's lit practicals (lantern posts, fires) and at any carried
+  // light (a prop with userData.light, e.g. handLantern; it dims with the prop's lit pose). Sky moons are props
+  // (skyMoon). params: intensity (x the moon), key: [x, y, z] (where the moonlight comes from, relative to the
+  // subject; default high, behind-left), side (-1..1), fill (x the fills), warm (x the practical lights), stars (count),
+  // haze (x the fog density), flare: [t, ...].
+  'night.exterior'(L) {
+    const D = { ...DEFAULTS['night.exterior'], ...(L.cfg.light?.rigs?.['night.exterior'] ?? {}) };
+    const nStars = L.params.stars ?? D.stars, fogC = D.fog ?? D.horizon;
+    const sky = canvasTexture(2048, 1024, (g, w, h) => { // equirectangular: row 0 is straight up, h/2 the horizon
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, D.top); gr.addColorStop(0.36, D.mid ?? D.top); gr.addColorStop(0.5, D.horizon); gr.addColorStop(1, D.ground);
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      let s = 12345; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < nStars; i++) {
+        const y = Math.acos(1 - r() * 0.92) / Math.PI * h; // uniform over the upper sky, thinning to the horizon
+        if (y > h * 0.47) continue;
+        const x = r() * w, big = r() < 0.06, a = (0.35 + r() * 0.65) * Math.min(1, (h * 0.5 - y) / (h * 0.12));
+        g.fillStyle = `rgba(${r() < 0.2 ? '255,236,200' : '230,240,255'},${a.toFixed(3)})`;
+        const sz = big ? 2.6 : 1.2 + r() * 0.8; g.fillRect(x, y, sz, sz * (y < h * 0.15 ? 0.5 : 1));
+      }
+    });
+    sky.mapping = THREE.EquirectangularReflectionMapping;
+    L.scene.background = sky;
+    const hz = L.params.haze ?? 1;
+    L.scene.fog = L.noFog ? null : new THREE.Fog(fogC, D.fogNear / hz, D.fogFar / hz);
+    L.scene.add(new THREE.HemisphereLight(D.sky, D.ground, D.hemiK * (L.params.fill ?? 1)));
+    L.scene.environment = roomEnv(L.renderer, 'night.ext', '#0a1226', [{ color: D.sky, k: 1.0, pos: [0, 9.9, 0], size: [20, 20], look: [0, 0, 0] }, { color: D.moon, k: 3, pos: [-8, 8, -6], size: [3, 3] }, { color: '#ffb060', k: 0.8, pos: [8, 1.5, 6], size: [4, 1.5] }]);
+    L.scene.environmentIntensity = D.env;
+    const moon = new THREE.DirectionalLight(D.moon, D.moonK * (L.params.intensity ?? 1));
+    shadowSetup(moon, L, L.cfg.render?.shadows?.keyMapSize, -0.0006);
+    const sc = moon.shadow.camera; sc.left = sc.bottom = -24; sc.right = sc.top = 24; sc.near = 1; sc.far = 140;
+    const fill = new THREE.DirectionalLight(D.sky, (D.fillK ?? 0.45) * (L.params.fill ?? 1)); // the cool camera-side cheat
+    L.scene.add(moon, moon.target, fill, fill.target);
+    // warm pools: the set's lit practicals (nearest the middle first) and carried lights
+    const warmK = L.params.warm ?? 1, maxPrac = D.maxPracticals ?? 6;
+    const pracs = (L.set?.practicals ?? []).filter((p) => p.on !== false && ['lamp', 'fire', 'streetlight'].includes(p.kind))
+      .sort((a, b) => Math.hypot(a.pos[0], a.pos[2]) - Math.hypot(b.pos[0], b.pos[2])).slice(0, maxPrac);
+    for (const p of pracs) { const pl = new THREE.PointLight(p.color ?? '#ffc070', (p.kind === 'fire' ? D.fireK ?? 60 : D.lampK ?? 40) * warmK, 26, 2); pl.position.set(...p.pos); L.scene.add(pl); }
+    const carried = [];
+    for (const o of L.scene.children) {
+      if (o === L.set?.group) continue;
+      o.traverse((n) => { if (n.userData.light && n.userData.lightColor) { const pl = new THREE.PointLight(n.userData.lightColor, (D.lanternK ?? 22) * warmK, 18, 2); L.scene.add(pl); carried.push({ n, pl, k: pl.intensity }); } });
+    }
+    const flares = L.params.flare;
+    return {
+      key: moon, exposure: D.exposure,
+      update(t) {
+        const head = L.subject(t), cam = L.camera(t);
+        const off = L.params.key ? V(...L.params.key) : V(-26 * (L.params.side ?? 1), 46, -30);
+        moon.position.copy(head).add(off); moon.target.position.copy(head);
+        moon.intensity = D.moonK * (L.params.intensity ?? 1) * flareAt(t, flares, L.cfg);
+        fill.position.copy(cam).add(V(0, 6, 0)); fill.target.position.copy(head);
+        for (const c of carried) { c.n.updateWorldMatrix(true, false); c.pl.position.copy(c.n.localToWorld(V(...c.n.userData.light))); c.pl.intensity = c.k * (c.n.userData.lit ?? 1) * (c.n.visible ? 1 : 0); }
       },
     };
   },

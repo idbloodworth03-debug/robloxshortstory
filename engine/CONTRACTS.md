@@ -206,12 +206,19 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   turn`; wheels at x +-(r + 2.2)), doorCarving, notchMarks (`n`), beacon (`lit`), swingLog (`swing`; `drop` = log centre
   height, `hang` = rope length), plankBridge (`gone`), handholdWall (`ivy`), ropeLadder (`up`), quitRope, tipFloor (`tip`),
   foldStairs (`fold`), chuteMouth, smallDoor (`glow`), sunbeam, staff, horn and torch (`lit`; `hold:`), stool, woodBench (seat 1.9).
+- sci-fi props (sets/props-scifi.js): skyMoon (`r color halo glow lit craters seed`; faces the lens, ignores fog: place it
+  200-320 out and high; key `lit` 1 -> 0.15 -> 1 for a blink), handLantern (`on color k lit`; a light source under
+  night.exterior; `attach: <cast>.handR`).
 - critters (`special: critter`, params.kind): the existing kinds plus `snail` (eye stalks, a spiral shell; colors
   color/color2 shell/color3 spiral). Hair styles add `pigtails`.
 - shot props take `keys: [{ at, dur, ease, pos, y, rot, facing, scale, show, arc, spin, pose: {...} }]` (applied in order;
   numbers in `pose` blend, others switch when the key ends) and `from` / `until` (shown only between). Camera params take
   `keys: [{ at, dur, ease, pos, look, lens }]`; `follow` takes `offset: [x,y,z]` (world) and `aim: [x,y,z]` (from the subject).
-- lights (`rig:`): `night.phone night.flashlight night.practical night.moon day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
+- lights (`rig:`): `night.phone night.flashlight night.practical night.moon night.exterior day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
+  (`night.exterior`: the storybook night outdoors: a star sky that turns with the camera, cool moonlight as the key, a blue
+  fill so faces read, horizon-coloured fog, warm point lights at the set's lit practicals and at carried lights such as
+  handLantern; params intensity, key [x,y,z], side, fill, warm, stars, haze, flare. Village kits at night light 70% of
+  the cottage windows (`params.lit` 0..1) and drop the daytime clouds (`params.clouds: true` keeps them))
   (`dusk.ash`: a low amber sun about 60 deg off the lens through haze fog, a grey-teal sky fill and a warm rim; params
   intensity, side (+1/-1), haze, fill, key [x,y,z])
   (`laundromat` + params.off: true = `night.blackout`: black but a faint cold glow through the set's glass; params
