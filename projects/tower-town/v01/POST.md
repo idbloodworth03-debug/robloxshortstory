@@ -3,7 +3,7 @@
 **File:** `final/tower-town-v01.mp4`, the master export:
 - 1080x1920, 30 fps, H.264 with AAC 48 kHz stereo
 - 5178 frames = 172.600 s
-- 52,374,059 bytes, md5 `731f627599ee58cbca48a53d45c5873b`
+- 54,995,503 bytes, md5 `ca2e45ce6a3ac2c31d7d79d840e23556`
 
 The runtime is inside the format's 50–180 s range, and you approved it at the rough cut. Upload this same file to
 TikTok and YouTube. Never upload a TikTok download anywhere, because it carries a watermark.
@@ -17,7 +17,7 @@ its first line says honestly whether the goal was hit (see `../v02/OUTLINE.md`).
 
 ## 0. Gate: don't post until these are true
 
-- [ ] **The file is the QA'd master:** 52,374,059 bytes, md5 `731f627599ee58cbca48a53d45c5873b`. The QA report is `final/qa-report.md` and the
+- [ ] **The file is the QA'd master:** 54,995,503 bytes, md5 `ca2e45ce6a3ac2c31d7d79d840e23556`. The QA report is `final/qa-report.md` and the
   self-check is `SELF_CHECK.md`.
   - Read the self-check's "Items I could not fix, or left as judgement calls" before posting.
   - If anything makes you re-export, run `qa` again and check the new md5 before uploading.

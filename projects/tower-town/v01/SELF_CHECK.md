@@ -2,9 +2,11 @@
 
 **File:** `final/tower-town-v01.mp4`.
 - 172.600 s, 1080x1920, 30 fps, 5178 frames.
-- Video: H.264 High, yuv420p, 2,089 kb/s.
-- Audio: AAC LC, 48 kHz stereo, asked at 320 kb/s. The file averages 329.8 kb/s and the busiest second is 370 kb/s (item 1).
-- 52,374,059 bytes (52.37 MB), md5 `731f627599ee58cbca48a53d45c5873b`.
+- Video: H.264 High, yuv420p, 2,211 kb/s.
+- Audio: AAC LC, 48 kHz stereo, asked at 320 kb/s. The file averages 329.3 kb/s and the busiest second is 370 kb/s (item 1).
+- 54,995,503 bytes (55.00 MB), md5 `ca2e45ce6a3ac2c31d7d79d840e23556`.
+- This is the re-render with the bigger tower interiors and the floor fixes (item 12). It replaces the first final
+  (52,374,059 bytes, md5 `731f627599ee58cbca48a53d45c5873b`).
 
 **Sources:**
 - **Picture:** local three.js 3D animation and a local edit, not AI video.
@@ -13,8 +15,9 @@
 - **Music:** your own uploaded track (`story-bg`) under the whole video, unchanged in speed and kept low.
 - **Sound effects and ambience:** synthesized locally, not AI.
 
-**Checks:** `npm run -s video -- tower-town v01 qa` gives **30 pass, 2 fail** of 32 (`final/qa-report.md`).
-The fails are items 1 and 2 below.
+**Checks:** `npm run -s video -- tower-town v01 qa` gives **31 pass, 2 fail** of 33 (`final/qa-report.md`).
+The fails are items 1 and 2 below, the same two as the first final.
+- The new `grounded` check (item 12) passes: 100/100 shots, 0 unexplained floats, 0 sinks past the limit.
 - The rough cut you approved failed 6 checks: encode, silence, sfx-sync, layout, peak and label.
 - Silence, layout, peak and label are fixed in this build (see ✅F).
 
@@ -38,7 +41,7 @@ The fails are items 1 and 2 below.
 | 7 (S07a–S07b, 16.20–18.80) | ✅ L07 | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | The Warden on the stage, tapping her notched staff. ⚠️ The Warden has no name tag: the format allows 4 and they went to Gran, Brann, Juni and Rocket (item 6). |
 | 8 (S08a–S08b, 18.80–22.70) | ✅ L08 | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | The Tower's top, lost in the cloud. |
 | 9 (S09a–S09c, 22.70–26.67) | ✅ L09 | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | Gran on her bench outside her cottage; Rook beside her. Gran's name tag. |
-| 10 (S10, 26.67–30.07) | ✅ L10 | ✅ V.O. | ✅ | ✅ | ✅ | ⚠️ | ✅ | Brann scales the well and stands on its roof; the kids cheer. ✅F Re-blocked: Brann starts partway up the well wall, so his face never crosses the captions. His name tag appears once he stands on the roof ("every"). ⚠️ Crowd cheer +47 ms in the MP4 (fx stem +13; item 2). |
+| 10 (S10, 26.67–30.07) | ✅ L10 | ✅ V.O. | ✅ | ✅ | ✅ | ⚠️ | ✅ | Brann pulls himself up onto a cottage roof ridge and throws his arms up; the kids cheer below. ✅F Re-staged in the floor fix (item 12): he used to jump in open sky. His name tag appears once he stands on the ridge ("every"); `layout` passes. ⚠️ Crowd cheer +47 ms in the MP4 (fx stem +13; item 2). |
 | 11 (S11a–S11b, 30.07–32.53) | ✅ L11 | ✅ V.O. | ✅ | ✅ | ✅ | ⚠️ | ✅ | Rook wobbles on the stage step. ✅F The crowd laugh started 34–39 ms late (its fade-in); the new attack option (0.025 s) fixed it. ⚠️ +53 ms in the MP4 (fx stem +32; item 2). |
 | 12 (S12, 32.53–35.07) | ✅ L12 | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | Juni, the only one not laughing, with her snail on her shoulder. Juni's name tag on "Juni". ✅F Caption chunks regrouped (L12). |
 | 13 (S13, 35.07–37.17) | ✅ L13 | ✅ V.O. | ✅ | ✅ | ✅ | ✅ | ✅ | Close on Rocket: one slow blink. Rocket's name tag. |
@@ -206,7 +209,34 @@ The fails are items 1 and 2 below.
    blocking changes in `video.yaml`; only those shots re-rendered:
    - S10, S13, S14c, S15b, S30a, S30b, S36b
    - S37b, S38, S39, S42c, S46a, S48a, S49a
-   - S10's climb now starts partway up the well wall instead of on the ground.
+   - S10 was re-staged again in the floor fix: Brann now stands on a cottage roof instead of in open sky (item 12).
 10. **Caption regrouping.** Eight lines' captions are regrouped in `video.yaml` so no chunk holds fewer than 8 frames:
     L01, L02, L12, L24, L28, L49, L50 and L53. The words and their order are unchanged.
 11. **The runtime is 172.6 s,** inside the format's 50–180 s range. You approved it at the rough cut.
+12. **Tower interior scale and floating figures (your notes on the first final).**
+    - **Interior scale:** each inside floor was a room of radius 13 (26 across, about five figures) under a beamed
+      ceiling at 13. It is now radius 17 (34 across) and open to 34 high, with stone course bands and rows of slit
+      windows going up. The stairs, ropes, ladder, logs, bridge and doors keep their places relative to the cameras, so
+      the shots keep their framing; S16a, S17b, S24a and S24b were moved onto the new staircase step for step.
+    - **Judgement call:** the top chamber stays radius 13 (the tower narrows at the top), so the names-wall shots are
+      unchanged.
+    - **Judgement call:** close shots look much as before. The bigger room shows in the backgrounds and the wide shots.
+    - **The outside ledge** is a thicker, darker slab with a rim and 26 stone corbels underneath.
+    - **Floating:** a new probe (`npm run probe`) measures, every 3 frames of every shot, the gap from each
+      character's feet to the solid surface below. In the first final it found:
+      - S10: Brann about 1.7 above the ground. He now stands on a cottage roof.
+      - The hill crowds: 0.3–0.7 above the slope.
+      - The floor sits: 0.35 up.
+      - S11a/S11b: feet in the stage.
+      - S18a: three kids 0.4 inside the tipping floor.
+      - S19a: Rook in the slide.
+    - **Now:** 0 unexplained floats. The only people off the ground are flying, falling or riding, or marked as hanging on
+      purpose: Rook on the rope (S29c, S30a) and Juni dangling (S37a, S37b).
+    - **Judgement call (left as is):** 28 short foot dips of 0.26–0.60 below the floor remain in 12 shots. They come
+      from the walk cycle: a box leg swings from the hip and its toe corner dips for a few frames per step. The deepest
+      is S50a (a far crowd member, 0.60 for 0.13 s); the longest is S32a (Rook on the bridge, 0.39 for 0.4 s). S19a has
+      a 4-frame dip as Rook tips into the slide. None reaches the QA limit (deeper than 0.5 for 0.4 s).
+    - **Not fixed:** the sunlight beams make figures look a little see-through in S24a and S25.
+    - **New QA check `grounded`:** it reads the probe report and fails on an unexplained float, a sink past the limit,
+      or a report older than the rendered clips. All 100 shots re-rendered (3,016.6 s); export, `grounded` and the rest
+      of QA re-ran on this build.
