@@ -48,9 +48,9 @@ beats:
   - { id: B01, label: hook, lead: 0.03, tail: 0.1, lines: [ { id: L01, who: teo, text: "In this town, we had nine hours left." } ] }
   - { id: B02, label: hook2, lines: [ { id: L02, who: teo, text: "It started at noon, with a new star." } ] }
   - { id: B03, label: hook2, lines: [ { id: L02b, who: teo, text: "In daylight." } ] }
-  - { id: B04, label: anomaly, lines: [ { id: L03, who: teo, text: "Nobody worried. It was pretty." } ] }
-  - { id: B05, label: anomaly, min: 1.3, lines: [ { id: L04, who: teo, text: "Then the birds left." } ] }
-  - { id: B06, label: anomaly, lines: [ { id: L04b, who: teo, text: "All of them, at once." } ] }
+  - { id: B04, label: anomaly, tail: 0.05, lines: [ { id: L03, who: teo, text: "Nobody worried. It was pretty." } ] }
+  - { id: B05, label: anomaly, min: 1.2, lines: [ { id: L04, who: teo, text: "Then the birds left." } ] }
+  - { id: B06, label: anomaly, min: 1.2, lines: [ { id: L04b, who: teo, text: "All of them, at once." } ] }
   - { id: B07, label: anomaly, lines: [ { id: L05, who: teo, text: "The goats wouldn't leave the barn." } ] }
   - { id: B08, label: anomaly, lines: [ { id: L05b, who: teo, text: "The dogs barked at the sky." } ] }
   - { id: B09, label: clue, lines: [ { id: L06, who: teo, text: "The water in the well came up warm." } ] }
@@ -83,7 +83,7 @@ shots:
     cast:
       teo: { at: [-12.2, -8.4], facing: 200 }
       pip: { at: [-7.6, -4.6], facing: 150 }
-      biscuit: { at: [-6.4, -3.4], facing: 240 }
+      biscuit: { at: [-8.9, -3.4], facing: 215 }
     props:
       - *star
     life: { people: 18, chickens: 6, goats: 2, dogs: 1, seed: 1 }
@@ -165,12 +165,12 @@ shots:
     from: B07
     set: barn
     light: *noon
-    camera: { preset: wide, on: farmer, params: { pos: [13, 5, 9], look: [0, 3, -4], lens: 60 } }
+    camera: { preset: wide, on: farmer, params: { pos: [13, 5, 9], look: [0, 2, -4], lens: 60 } }
     cast:
       farmer: { at: [0.6, 1.2], facing: 180 }
       goatA: { at: [-1.2, -5.0], facing: 0 }
       goatB: { at: [1.4, -5.6], facing: 20 }
-      patch: { at: [5.0, 0.6], facing: 210 }
+      patch: { at: [3.2, -2.2], facing: 210 }
     actions:
       - { who: farmer, do: reach, target: [-0.4, 2.6, -2.0], hand: R, at: 0, rise: 0.01, lean: -14 }
       - { who: farmer, do: reach, target: [0.2, 2.6, -2.0], hand: L, at: 0, rise: 0.01 }
@@ -186,7 +186,7 @@ shots:
     from: B08
     set: barn
     light: *noon
-    camera: { preset: wide, on: patch, params: { pos: [9.5, 1.8, 7.5], look: [3.2, 3.6, -2], lens: 62 } }
+    camera: { preset: wide, on: patch, params: { pos: [12, 2.2, 11.5], look: [3.5, 1.6, -2], lens: 62 } }
     cast:
       patch: { at: [5.0, 0.6], facing: 60 }
       farmer: { at: [0.6, 1.2], facing: 180 }
@@ -255,9 +255,9 @@ shots:
     light: *three
     camera: { preset: wide, on: astronomer, params: { pos: [6, 108, -158], look: [-18, 98, -196], lens: 62 } }
     cast:
-      astronomer: { at: [-13, -187], facing: 40, floor: ground, groundFrom: 100, decal: scared }
+      astronomer: { at: [-13, -187], facing: 160, floor: ground, groundFrom: 100, decal: scared }
     actions:
-      - { who: astronomer, do: run, to: [-9.5, -181], at: 0.15 }
+      - { who: astronomer, do: run, to: [-11, -193], at: 0.15 }   # along the rim of the flat top (off its edge he'd float)
     props:
       - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 11 } }
     post: *day
@@ -268,7 +268,7 @@ shots:
     light: *three
     camera: { preset: wide, on: astronomer, params: { pos: [-2, 18, -36], look: [-18, 30, -190], lens: 60 } }
     cast:
-      astronomer: { at: [-19, -84], facing: 10, decal: scared }
+      astronomer: { at: [-18.5, -77], facing: 10, floor: 0.08, decal: scared }   # past the mountain's foot; floor clears one small rise
     actions:
       - { who: astronomer, do: run, to: [-14, -40], at: 0 }
     props:
@@ -342,13 +342,8 @@ shots:
     to: peak
     set: square
     light: *three
-    camera: { preset: wide, on: teo, params: { pos: [4, 5, 18], look: [-4, 6, -10], lens: 62, keys: [ { at: 0.1, dur: 1.9, ease: inOut, look: [-6, 40, -150] } ] } }
-    cast:
-      teo: { at: [1.6, 9.5], facing: 195 }
-      pip: { at: [0.2, 10.2], facing: 190 }
-    actions:
-      - { who: teo, do: look, target: 'prop:star', at: 0, dur: 0.8 }
-      - { who: pip, do: look, target: 'prop:star', at: 0.2, dur: 0.8 }
+    camera: { preset: wide, params: { pos: [4, 5, 18], look: [-4, 6, -10], lens: 62, keys: [ { at: 0.1, dur: 1.9, ease: inOut, look: [-6, 40, -150] } ] } }
+    cast: {}   # the crowd only: Teo and Pip come back in S16b (their faces crossed the caption band during the tilt)
     props:
       - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 14 } }
     life:
@@ -534,7 +529,7 @@ shots:
     light: *five
     camera: { preset: wide, on: teo, params: { pos: [14, 3, -31], look: [2, 28, 60], lens: 62 } }
     cast:
-      teo: { at: [10.2, -19.2], facing: 345 }
+      teo: { at: [9.6, -17.6], facing: 345 }
       pip: { at: [11.8, -17.8], facing: 340 }
     actions:
       - { who: teo, do: look, target: 'prop:meteor', at: 0.1, dur: 0.8 }
@@ -569,27 +564,25 @@ shots:
 sfx:
   - { id: sparkle, at: 'L02@star', gain: -18 }
   - { id: flock.takeoff, at: 'B05+0.1', gain: -4 }
-  - { id: flock.takeoff, at: 'B06', gain: -10, seed: 1 }
   - { id: goat.bleat, at: 'L05@goats', gain: -10 }
-  - { id: goat.bleat, at: 'L05@barn', gain: -12, seed: 1, params: { pitch: 340 } }
   - { id: dog.bark, at: 'L05b@dogs', gain: -8 }
   - { id: dog.bark, at: 'L05b@sky', gain: -10, seed: 1, params: { count: 3, size: 0.8 } }
   - { id: rumble, at: 'L07@cups-0.4', gain: -12, params: { dur: 2.4 } }
-  - { id: cups.rattle, at: 'L07@started-0.1', gain: -8 }
+  - { id: cups.rattle, at: 'L07@started', gain: -8 }
   - { id: whoosh.short, at: 'L08@from', gain: -16 }
   - { id: heartbeat, at: 'L09@white', gain: -14 }
-  - { id: bell.big, at: 'L10@rang', gain: -8 }
+  - { id: bell.big, at: 'L10@rang', gain: -10 }
   - { id: crowd.gasp, at: 'L10@whole', gain: -14 }
   - { id: riser, at: 'L11', gain: -16 }
   - { id: hit.slam, at: peak, gain: 0 }
-  - { id: rumble, at: peak, gain: -4, params: { dur: 3.2, swell: 0.05 } }
-  - { id: crowd.gasp, at: 'L12@meteor', gain: -10, seed: 1 }
+  - { id: rumble, at: peak, gain: 0, params: { dur: 3.2, swell: 0.05 } }
+  - { id: fire.roar, at: peak, gain: 5, params: { hold: 0.1, dur: 0.45 } }   # a short burst, gone before L12
   - { id: rumble, at: 'L12b@nine', gain: -14, seed: 1, params: { dur: 2.5 } }
   - { id: goat.bleat, at: 'L14@goats', gain: -12, seed: 2 }
-  - { id: chicken.cluck, at: 'L14@cart', gain: -14 }
+  - { id: chicken.cluck, at: 'L14@cart-0.02', gain: -14 }
   - { id: wood.crack, at: 'L15b@wheel', gain: -3 }
   - { id: chomp, at: 'L15b@ate', gain: -14 }
-  - { id: goat.bleat, at: 'L15b@hay', gain: -14, seed: 3, params: { pitch: 420 } }
+  - { id: goat.bleat, at: 'L15b@goats', gain: -14, seed: 3, params: { pitch: 420 } }
   - { id: rumble, at: 'L16@nine-0.6', gain: -14, seed: 2, params: { dur: 2.4 } }
 
 music:                                               # direction 4: the creator's track under the whole video, one cue
@@ -599,7 +592,7 @@ silence:                                             # music and fx at exact zer
   - { from: 'peak-0.6', to: peak }
 
 ambience:
-  - { id: birds, from: start, to: 'B05+0.3', level: -42 }     # the birds go quiet when the flock leaves
+  - { id: birds, from: start, to: 'B05+0.3', level: -45 }     # the birds go quiet when the flock leaves
   - { id: crowd.murmur, from: start, to: B07, level: -46 }
   - { id: wind.ash, from: B07, to: B09, level: -48 }
   - { id: crowd.murmur, from: B09, to: 'L07@cups', level: -46 }
@@ -609,11 +602,12 @@ ambience:
   - { id: crowd.murmur, from: B16, to: end, level: -44 }
 
 overlays:
-  - { type: label, text: "IN THIS TOWN...", from: S02, to: B23 }
+  - { type: label, text: "IN THIS TOWN...", from: S02, to: end }
   - { type: name_tag, who: astronomer, text: "THE STAR MAN – NEVER RUNS", from: 'L08@from', to: B11.end }
   - { type: name_tag, who: mayor, text: "THE MAYOR – NEVER WORRIED", from: B12, to: 'L09@and' }
   - { type: stamp, text: "METEOR.", at: 'L12@meteor' }
   - { type: end_card, goal: '10K', part: '2', from: B23, to: end }
 
 cta: { line: CTA, card: { goal: '10K', text: 'LIKES = PART 2' } }
-thumb: { shot: S15, at: 0.5, hook: ['9 HOURS', 'LEFT.'], hookColours: ['yellow', 'white'], badge: 'PART 1' }
+thumb: { shot: S15, at: 0.5, hook: ['9 HOURS', 'LEFT.'], hookColours: ['yellow', 'white'], badge: 'PART 1',
+         camera: { params: { pos: [2, 4.5, 19], look: [-25, 65, -139], lens: 62, push: 0 } } }   # camera only (Part I): raised, pulled back, aim raised and left so the meteor sits right of the badge, clear of the hook
