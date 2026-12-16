@@ -265,7 +265,8 @@ export const REGISTRY = {
     L.scene.environmentIntensity = D.env;
     const sun = new THREE.DirectionalLight(D.sun, D.sunK * (L.params.intensity ?? 1));
     shadowSetup(sun, L, L.cfg.render?.shadows?.keyMapSize, -0.0005);
-    const sc = sun.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 1; sc.far = 120;
+    const SR = L.params.shadow ?? 22; // params.shadow: half-size of the sun's shadow area round the subject (wide shots with background life: 40-60)
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -SR; sc.right = sc.top = SR; sc.near = 1; sc.far = 120 + 2 * Math.max(0, SR - 22);
     L.scene.add(sun, sun.target);
     return {
       key: sun, exposure: D.exposure,
@@ -361,7 +362,8 @@ export const REGISTRY = {
     L.scene.environmentIntensity = D.env;
     const sun = new THREE.DirectionalLight(D.sun, D.sunK * (L.params.intensity ?? 1));
     shadowSetup(sun, L, L.cfg.render?.shadows?.keyMapSize, -0.0005);
-    const sc = sun.shadow.camera; sc.left = sc.bottom = -22; sc.right = sc.top = 22; sc.near = 1; sc.far = 140;
+    const SR = L.params.shadow ?? 22; // params.shadow: as day.exterior
+    const sc = sun.shadow.camera; sc.left = sc.bottom = -SR; sc.right = sc.top = SR; sc.near = 1; sc.far = 140 + 2 * Math.max(0, SR - 22);
     L.scene.add(sun, sun.target);
     return {
       key: sun, exposure: D.exposure,

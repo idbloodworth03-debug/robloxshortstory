@@ -1,0 +1,619 @@
+# Nine Hours, Part 1: "The Star at Noon" (script v2, approved; split into parts per PARTS.md, approved with a 40 s
+# minimum). The script is law: L01-L16 word for word, plus the approved Part 1 CTA. Longer lines are split into two
+# beats (same words) to meet the format's 22-40 beats. Only the narrator (Teo) speaks; everyone else acts.
+# Direction 7: wides by default (lens 58-80), a character at most a third of the frame height, background life in
+# every outdoor shot. Cast keys come from projects/nine-hours/project.yaml.
+#   npm run -s video -- nine-hours v01 audio | preview | render | mix | export | qa | thumb
+id: v01
+title: 'The Star at Noon'
+part: 1
+format: sci-fi-short
+overrides: {}
+
+# shared values (YAML anchors only; the engine ignores this key)
+x-parts:
+  noon: &noon { rig: day.exterior, params: { shadow: 45 } }
+  three: &three { rig: day.exterior, params: { shadow: 45, key: [-34, 24, 30] } }    # a lower sun: longer shadows
+  five: &five { rig: sunset, params: { shadow: 45, fill: 2.0, intensity: 1.3 } }
+  inside: &inside { rig: day.interior }
+  day: &day { grade: daylight }
+  dusk: &dusk { grade: sunset }
+  star: &star { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 12 } }
+  meteorSq: &meteorSq { kind: meteor, id: meteor, at: [-10, -300], y: 150, params: { r: 14, heat: 1.0, glow: 0.8, tail: 1.3, dir: [0.8, -0.5, 0.3] } }
+  meteorGate: &meteorGate { kind: meteor, id: meteor, at: [-30, 300], y: 150, params: { r: 18, heat: 1.0, glow: 0.9, tail: 1.3, dir: [0.8, -0.5, -0.3] } }
+  cartBroken: &cartBroken { kind: cart, id: cart1, at: [0.2, -27.6], y: 2.66, facing: 172, params: { load: crates, wheelOff: true } }
+  cartHay: &cartHay { kind: cart, id: cart2, at: [-0.4, -11.5], facing: 176, params: { load: hay, eaten: 0.35 } }
+  cartSacks: &cartSacks { kind: cart, id: cart3, at: [0.8, 0.5], facing: 182, params: { load: sacks, color: '#7a4e2e' } }
+  jam: &jam
+    step: 3.6
+    seed: 5
+    crowds:
+      - { kind: queue, from: [0, 7], to: [0, -18], n: 30, width: 5.2, goats: 4, chickens: 3 }
+      - { kind: queue, from: [0, -21], to: [0, -34], n: 4, width: 2.0 }
+    goats: 2
+    dogs: 1
+
+sets:
+  square:  { kit: village.square, params: { stage: false, market: true, bunting: false, mountain: { at: [-20, -195], r: 115, aim: [169, 32] } } }
+  barn:    { kit: village.meadow, params: { camp: false, post: false, tower: false, far: false } }
+  kitchen: { kit: house.kitchen, params: {} }
+  gate:    { kit: village.gate, params: { open: 1, river: { z: -28, w: 12 }, mountain: { at: [10, 210], r: 115 } } }
+
+marks:
+  reveal: 'L12'                 # A2: the danger said plainly ("It was a meteor.")
+  peak: 'B15+0.6'               # the reveal hit, after 0.6 s of near-silence (Part 1's turn)
+
+beats:
+  # NOON: signs only (direction: build-up before the reveal)
+  - { id: B01, label: hook, lead: 0.03, tail: 0.1, lines: [ { id: L01, who: teo, text: "In this town, we had nine hours left." } ] }
+  - { id: B02, label: hook2, lines: [ { id: L02, who: teo, text: "It started at noon, with a new star." } ] }
+  - { id: B03, label: hook2, lines: [ { id: L02b, who: teo, text: "In daylight." } ] }
+  - { id: B04, label: anomaly, lines: [ { id: L03, who: teo, text: "Nobody worried. It was pretty." } ] }
+  - { id: B05, label: anomaly, min: 1.3, lines: [ { id: L04, who: teo, text: "Then the birds left." } ] }
+  - { id: B06, label: anomaly, lines: [ { id: L04b, who: teo, text: "All of them, at once." } ] }
+  - { id: B07, label: anomaly, lines: [ { id: L05, who: teo, text: "The goats wouldn't leave the barn." } ] }
+  - { id: B08, label: anomaly, lines: [ { id: L05b, who: teo, text: "The dogs barked at the sky." } ] }
+  - { id: B09, label: clue, lines: [ { id: L06, who: teo, text: "The water in the well came up warm." } ] }
+  # THREE O'CLOCK
+  - { id: B10, label: clue, lines: [ { id: L07, who: teo, text: "At three o'clock, the cups on the bakery shelf started to rattle." } ] }
+  - { id: B11, label: clue, lines: [ { id: L08, who: teo, text: "Then a man came running down from the observatory on the mountain." } ] }
+  - { id: B12, label: clue, lines: [ { id: L09, who: teo, text: "He whispered something to the Mayor, and the Mayor went white." } ] }
+  - { id: B13, label: clue, lines: [ { id: L10, who: teo, text: "She rang the bell, and the whole town came to the square." } ] }
+  - { id: B14, label: decode, lines: [ { id: L11, who: teo, text: "That new star wasn't a star." } ] }
+  - { id: B15, label: peak, lead: 0.9, lines: [ { id: L12, who: teo, text: "It was a meteor." } ] }   # 0.6 s near-silence, the hit (peak), then the line
+  - { id: B16, label: decode, lines: [ { id: L12b, who: teo, text: "And it would hit our valley at nine o'clock tonight." } ] }
+  # THE WAY OUT
+  - { id: B17, label: stakes, lines: [ { id: L13, who: teo, text: "There was one road out of town." } ] }
+  - { id: B18, label: stakes, min: 1.3, lines: [ { id: L13b, who: teo, text: "One bridge." } ] }
+  - { id: B19, label: stakes, lines: [ { id: L14, who: teo, text: "A thousand people, three hundred goats, and every cart we owned." } ] }
+  # FIVE O'CLOCK
+  - { id: B20, label: stakes, lines: [ { id: L15, who: teo, text: "By five, nobody had crossed." } ] }
+  - { id: B21, label: stakes, lines: [ { id: L15b, who: teo, text: "A cart lost a wheel, and the goats ate the hay off the next one." } ] }
+  - { id: B22, label: stakes, lines: [ { id: L16, who: teo, text: "At that speed, half of us would still be on that bridge at nine." } ] }
+  - { id: B23, label: cta, lead: 0.0, min: 4.0, lines: [ { id: CTA, who: teo, text: "If this hits ten thousand likes, I'll tell you what we did next." } ] }
+
+shots:
+  # ================================================================ NOON (signs only)
+  # S01 B01: frame 1: the square at noon, busy and normal; Teo at the well; the mountain and its observatory behind.
+  - id: S01
+    from: start
+    set: square
+    light: *noon
+    camera: { preset: wide, on: teo, params: { pos: [16, 9, 24], look: [-10, 8, -30], lens: 64, push: 0.04 } }
+    cast:
+      teo: { at: [-12.2, -8.4], facing: 200 }
+      pip: { at: [-7.6, -4.6], facing: 150 }
+      biscuit: { at: [-6.4, -3.4], facing: 240 }
+    props:
+      - *star
+    life: { people: 18, chickens: 6, goats: 2, dogs: 1, seed: 1 }
+    post: *day
+  # S02 B02: people stop and look up: one tiny bright point in the blue sky over the mountain.
+  - id: S02
+    from: B02
+    set: square
+    light: *noon
+    camera: { preset: wide, on: teo, params: { pos: [9, 6, 30], look: [-6, 44, -150], lens: 64 } }
+    cast:
+      teo: { at: [1.6, 10.6], facing: 195 }
+      pip: { at: [-0.4, 11.4], facing: 185 }
+    actions:
+      - { who: teo, do: look, target: 'prop:star', at: 'L02@new-0.3', dur: 0.6 }
+      - { who: pip, do: look, target: 'prop:star', at: 'L02@new', dur: 0.6 }
+    props:
+      - *star
+    life: { people: 16, chickens: 5, goats: 2, seed: 2, near: 18, cues: [ { at: 'L02@new-0.2', do: look, target: 'prop:star' } ] }
+    post: *day
+  # S03 B03: "In daylight.": the point of light over the observatory on the peak, blue sky; birds circling round.
+  - id: S03
+    from: B03
+    set: square
+    light: *noon
+    camera: { preset: wide, params: { pos: [4, 24, 30], look: [-14, 88, -200], lens: 58, push: 0.03 } }
+    cast: {}
+    props:
+      - *star
+      - { kind: birdFlock, id: birds, at: [-10, -60], y: 40, params: { n: 16, r: 14, size: 0.9, seed: 3 } }
+    post: *day
+  # S04 B04: nobody worried: Pip waves at the star with Biscuit; Teo beside her; the market busy again behind them.
+  - id: S04
+    from: B04
+    set: square
+    light: *noon
+    camera: { preset: wide, on: pip, params: { pos: [7, 3.6, -16], look: [-0.5, 4.2, 4], lens: 62 } }
+    cast:
+      pip: { at: [-1.6, -1.6], facing: 205 }
+      teo: { at: [1.6, -0.6], facing: 190 }
+      biscuit: { at: [-3.4, -0.4], facing: 150 }
+    actions:
+      - { who: pip, do: look, target: 'prop:star', at: 0, dur: 0.01 }
+      - { who: pip, do: wave, at: 'L03@pretty', dur: 0.9 }
+      - { who: pip, do: decal, name: happy, at: 'L03@pretty' }
+      - { who: teo, do: look, target: 'prop:star', at: 0, dur: 0.01 }
+      - { who: teo, do: shrug, at: 'L03@worried' }
+    props:
+      - *star
+    life: { people: 16, chickens: 6, goats: 1, dogs: 1, seed: 4 }
+    post: *day
+  # S05 B05: then the birds left: every roof empties, a whole flock lifts off at once.
+  - id: S05
+    from: B05
+    set: square
+    light: *noon
+    camera: { preset: wide, params: { pos: [10, 5, 8], look: [-4, 16, -40], lens: 64 } }
+    cast: {}
+    props:
+      - *star
+      - { kind: birdFlock, id: flock1, at: [-2, -30], y: 16, params: { n: 26, r: 14, size: 0.8, leaveAt: 0.15, dir: 160, seed: 5 } }
+      - { kind: birdFlock, id: flock2, at: [14, -34], y: 20, params: { n: 14, r: 9, size: 0.8, leaveAt: 0.35, dir: 175, seed: 6 } }
+    life: { people: 12, chickens: 5, seed: 5, cues: [ { at: 0.3, do: look, target: 'prop:flock1' } ] }
+    post: *day
+  # S06 B06: all of them, at once: the flock streaming away over the town toward the hills; the square looking up.
+  - id: S06
+    from: B06
+    set: square
+    light: *noon
+    camera: { preset: wide, params: { pos: [0, 10, 26], look: [-8, 24, -150], lens: 62 } }
+    cast: {}
+    props:
+      - *star
+      - { kind: birdFlock, id: flock1, at: [-4, -40], y: 26, params: { n: 40, r: 16, size: 0.9, leaveAt: 0.05, dir: 180, seed: 7 } }
+    life: { people: 16, chickens: 4, seed: 6, cues: [ { at: 0, do: look, target: [-10, 60, -150] } ] }
+    post: *day
+  # S07 B07: the goats won't leave the barn: the farmer hauls on a rope, two goats planted in the doorway.
+  - id: S07
+    from: B07
+    set: barn
+    light: *noon
+    camera: { preset: wide, on: farmer, params: { pos: [13, 5, 9], look: [0, 3, -4], lens: 60 } }
+    cast:
+      farmer: { at: [0.6, 1.2], facing: 180 }
+      goatA: { at: [-1.2, -5.0], facing: 0 }
+      goatB: { at: [1.4, -5.6], facing: 20 }
+      patch: { at: [5.0, 0.6], facing: 210 }
+    actions:
+      - { who: farmer, do: reach, target: [-0.4, 2.6, -2.0], hand: R, at: 0, rise: 0.01, lean: -14 }
+      - { who: farmer, do: reach, target: [0.2, 2.6, -2.0], hand: L, at: 0, rise: 0.01 }
+      - { who: farmer, do: pose, lean: -16, at: 'L05@leave', rise: 0.2, dur: 0.4 }
+      - { who: patch, do: look, target: [-20, 60, -120], at: 0, dur: 0.01 }
+    props:
+      - { kind: barn, id: barn, at: [0, -12], facing: 0 }
+      - { kind: rope, id: rope, at: [0, 0], params: { from: [0.0, 2.75, -0.5], to: [-1.2, 1.3, -4.4], sag: 0.15 } }
+    life: { people: 3, chickens: 8, seed: 7 }
+    post: *day
+  # S08 B08: the dogs barked at the sky: Patch, low and close-ish, barking straight up; the barn and farmer behind.
+  - id: S08
+    from: B08
+    set: barn
+    light: *noon
+    camera: { preset: wide, on: patch, params: { pos: [9.5, 1.8, 7.5], look: [3.2, 3.6, -2], lens: 62 } }
+    cast:
+      patch: { at: [5.0, 0.6], facing: 60 }
+      farmer: { at: [0.6, 1.2], facing: 180 }
+    actions:
+      - { who: patch, do: look, target: [14, 40, 30], at: 0, dur: 0.01 }
+      - { who: farmer, do: reach, target: [-0.4, 2.6, -2.0], hand: R, at: 0, rise: 0.01, lean: -14 }
+      - { who: farmer, do: look, target: [14, 40, 30], at: 'L05b@sky', dur: 0.6 }
+    props:
+      - { kind: barn, id: barn, at: [0, -12], facing: 0 }
+    life: { people: 3, chickens: 6, dogs: 2, seed: 8, cues: [ { at: 0, do: look, target: [14, 40, 30] } ] }
+    post: *day
+  # S09a B09: Teo hauls the bucket up onto the well's lip and reaches in.
+  - id: S09a
+    from: B09
+    set: square
+    light: *noon
+    camera: { preset: wide, on: teo, params: { pos: [-4.5, 4.8, -13.5], look: [-12.6, 3.8, -9.6], lens: 60 } }
+    cast:
+      teo: { at: [-12.0, -8.5], facing: 200 }
+    actions:
+      - { who: teo, do: reach, target: 'prop:bucket', hand: R, at: 0.1, rise: 0.6 }
+    props:
+      - { kind: bucket, id: bucket, at: [-12.9, -10.1], y: 2.92, params: { steam: 0.35 } }
+    life: { people: 12, chickens: 5, goats: 1, seed: 9 }
+    post: *day
+  # S09b (insert) "came up warm": the bucket on the lip, a thin steam off the water; Teo's hand snaps back.
+  - id: S09b
+    from: 'L06@came+0.04'
+    set: square
+    light: *noon
+    camera: { preset: insert, on: teo, params: { pos: [-10.4, 4.4, -12.6], look: [-12.9, 3.3, -10.1], lens: 50 } }
+    cast:
+      teo: { at: [-12.0, -8.5], facing: 200 }
+    actions:
+      - { who: teo, do: reach, target: 'prop:bucket', hand: R, at: 0, rise: 0.01, dur: 0.25 }
+      - { who: teo, do: startle, at: 'L06@warm', amount: 0.6 }
+    props:
+      - { kind: bucket, id: bucket, at: [-12.9, -10.1], y: 2.92, params: { steam: 1 } }
+    post: *day
+  # ================================================================ THREE O'CLOCK
+  # S10a B10: three o'clock: the square under a lower sun, long shadows, people at their stalls.
+  - id: S10a
+    from: B10
+    set: square
+    light: *three
+    camera: { preset: wide, params: { pos: [-18, 7, 20], look: [6, 6, -20], lens: 66 } }
+    cast: {}
+    props:
+      - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 11 } }
+    life: { people: 18, chickens: 6, goats: 2, dogs: 1, seed: 10 }
+    post: *day
+  # S10b "the cups on the bakery shelf": a bakery wall shelf, cups and plates chattering and hopping.
+  - id: S10b
+    from: 'L07@cups'
+    set: kitchen
+    light: *inside
+    camera: { preset: medium, params: { pos: [5.0, 4.8, 4.0], look: [11.8, 4.4, 4.0], lens: 52 } }
+    cast: {}
+    props:
+      - { kind: cupShelf, id: shelf, at: [11.85, 4.0], y: 2.6, facing: -90, params: { cups: 7, shake: 0.25 }, keys: [ { at: 'L07@started', dur: 0.4, pose: { shake: 1 } } ] }
+    post: *day
+  # S11a B11: the observatory on the peak: the man bursts out of his door and runs.
+  - id: S11a
+    from: B11
+    set: square
+    light: *three
+    camera: { preset: wide, on: astronomer, params: { pos: [6, 108, -158], look: [-18, 98, -196], lens: 62 } }
+    cast:
+      astronomer: { at: [-13, -187], facing: 40, floor: ground, groundFrom: 100, decal: scared }
+    actions:
+      - { who: astronomer, do: run, to: [-9.5, -181], at: 0.15 }
+    props:
+      - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 11 } }
+    post: *day
+  # S11b "from the observatory on the mountain": a tiny figure running down the zigzag path toward the town.
+  - id: S11b
+    from: 'L08@from'
+    set: square
+    light: *three
+    camera: { preset: wide, on: astronomer, params: { pos: [-2, 18, -36], look: [-18, 30, -190], lens: 60 } }
+    cast:
+      astronomer: { at: [-19, -84], facing: 10, decal: scared }
+    actions:
+      - { who: astronomer, do: run, to: [-14, -40], at: 0 }
+    props:
+      - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 11 } }
+    life: { people: 8, chickens: 5, goats: 4, near: 14, far: 90, seed: 11 }
+    post: *day
+  # S12a B12: by the well, the out-of-breath man leans in and whispers to the Mayor; the crowd edges closer.
+  - id: S12a
+    from: B12
+    set: square
+    light: *three
+    camera: { preset: wide, on: mayor, params: { pos: [-1, 4.8, 7], look: [-11.5, 4.4, -7], lens: 58 } }
+    cast:
+      mayor: { at: [-12.4, -7.4], facing: 128 }
+      astronomer: { at: [-11.0, -8.5], facing: 308 }
+    actions:
+      - { who: astronomer, do: pose, lean: 14, head: [10, 0, 8], at: 0, rise: 0.4 }
+      - { who: astronomer, do: reach, target: mayor, hand: L, at: 0.1, rise: 0.4, short: 0.8 }
+      - { who: mayor, do: look, target: astronomer, at: 0, dur: 0.5 }
+    life:
+      seed: 12
+      crowds: [ { kind: gather, at: [-11.5, -6.6], n: 14, r0: 5, r1: 10, arc: 150, turn: 180, face: [-11.5, -6.6] } ]
+      chickens: 3
+    post: *day
+  # S12b "and the Mayor went white": the Mayor, pale, eyes wide; the crowd round her goes still.
+  - id: S12b
+    from: 'L09@and'
+    set: square
+    light: *three
+    camera: { preset: wide, on: mayor, params: { pos: [-5.2, 4.9, 4.2], look: [-12.4, 4.6, -7.4], lens: 58 } }
+    cast:
+      mayor: { at: [-12.4, -7.4], facing: 75, overrides: { skin: '#f4eee8' } }
+      astronomer: { at: [-11.0, -8.5], facing: 308 }
+    actions:
+      - { who: mayor, do: decal, name: shocked, at: 'L09@went' }
+      - { who: mayor, do: startle, at: 'L09@white', amount: 0.5 }
+      - { who: astronomer, do: pose, lean: 6, at: 0, rise: 0.01 }
+    life:
+      seed: 13
+      crowds: [ { kind: gather, at: [-12, -7], n: 12, r0: 5, r1: 10, arc: 150, turn: 180, face: [-12.4, -7.4] } ]
+    post: *day
+  # S13a B13: she rang the bell: the Mayor hauls the big bell in its frame by the well; it swings.
+  - id: S13a
+    from: B13
+    set: square
+    light: *three
+    camera: { preset: wide, on: mayor, params: { pos: [-6.8, 5, 4], look: [-6.8, 5.5, -13.5], lens: 60 } }
+    cast:
+      mayor: { at: [-4.4, -13.8], facing: 270, overrides: { skin: '#f4eee8' } }
+    actions:
+      - { who: mayor, do: reach, target: [-6.4, 4.2, -13.6], hand: R, at: 0, rise: 0.3 }
+      - { who: mayor, do: reach, target: [-6.4, 3.9, -13.4], hand: L, at: 0.05, rise: 0.3 }
+    props:
+      - { kind: bell, id: bell, at: [-8, -13.5], facing: 20, keys: [ { at: 'L10@rang-0.2', dur: 0.3, pose: { swing: 0.5 } }, { at: 'L10@rang+0.1', dur: 0.5, pose: { swing: -0.4 } }, { at: 'L10@rang+0.6', dur: 0.5, pose: { swing: 0.3 } } ] }
+    life: { people: 10, chickens: 4, seed: 14, cues: [ { at: 'L10@rang', do: look, target: 'prop:bell' } ] }
+    post: *day
+  # S13b "and the whole town came to the square": high wide: people pouring in from every street.
+  - id: S13b
+    from: 'L10@and'
+    set: square
+    light: *three
+    camera: { preset: wide, params: { pos: [20, 22, 30], look: [-2, 0, -6], lens: 64 } }
+    cast: {}
+    props:
+      - { kind: bell, id: bell, at: [-8, -13.5], facing: 20 }
+    life: { people: 28, chickens: 6, goats: 3, dogs: 2, seed: 15, near: 12, far: 70, cues: [ { at: 0, do: run, target: [-4, -6], spread: 7 } ] }
+    post: *day
+  # S14 B14 (+ the silence before the peak): slow tilt up from the gathered crowd to the point of light.
+  - id: S14
+    from: B14
+    to: peak
+    set: square
+    light: *three
+    camera: { preset: wide, on: teo, params: { pos: [4, 5, 18], look: [-4, 6, -10], lens: 62, keys: [ { at: 0.1, dur: 1.9, ease: inOut, look: [-6, 40, -150] } ] } }
+    cast:
+      teo: { at: [1.6, 9.5], facing: 195 }
+      pip: { at: [0.2, 10.2], facing: 190 }
+    actions:
+      - { who: teo, do: look, target: 'prop:star', at: 0, dur: 0.8 }
+      - { who: pip, do: look, target: 'prop:star', at: 0.2, dur: 0.8 }
+    props:
+      - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 14 } }
+    life:
+      seed: 16
+      crowds: [ { kind: gather, at: [-2, -6], n: 22, r0: 4, r1: 13, face: [-6, -40], look: 6 } ]
+      cues: [ { at: 0, do: look, target: 'prop:star' } ]
+    post: *day
+  # S15 peak "It was a meteor.": the hit: now we see it clearly, a glowing rock with a tail over the mountain.
+  - id: S15
+    from: peak
+    set: square
+    light: *three
+    camera: { preset: wide, params: { pos: [2, 2.4, 12], look: [-6, 45, -150], lens: 62, push: 0.05 } }
+    cast: {}
+    props:
+      - *meteorSq
+    life:
+      seed: 17
+      crowds: [ { kind: gather, at: [-2, -6], n: 22, r0: 4, r1: 13, arc: 160, turn: 180, face: [-6, -40], look: 6 } ]
+      cues: [ { at: 0, do: look, target: 'prop:meteor' } ]
+    post: *day
+  # S16a B16: high wide of the whole valley: the town, the mountain, the meteor hanging over it.
+  - id: S16a
+    from: B16
+    set: square
+    light: *three
+    camera: { preset: wide, params: { pos: [24, 34, 46], look: [-8, 18, -120], lens: 62, push: 0.03 } }
+    cast: {}
+    props:
+      - *meteorSq
+    life:
+      seed: 18
+      crowds: [ { kind: gather, at: [-2, -6], n: 26, r0: 4, r1: 14, face: [-6, -40] } ]
+    post: *day
+  # S16b "at nine o'clock tonight": Teo and Pip in the crowd, looking up; Pip grabs his sleeve.
+  - id: S16b
+    from: 'L12b@nine'
+    set: square
+    light: *three
+    camera: { preset: wide, on: teo, params: { pos: [6.5, 3.2, 21], look: [-4, 30, -150], lens: 62 } }
+    cast:
+      teo: { at: [1.6, 9.5], facing: 195, decal: scared }
+      pip: { at: [0.2, 10.2], facing: 190, decal: scared }
+    actions:
+      - { who: teo, do: look, target: 'prop:meteor', at: 0, dur: 0.01 }
+      - { who: pip, do: look, target: teo, at: 0.1, dur: 0.4 }
+      - { who: pip, do: reach, target: teo, hand: L, at: 0.15, rise: 0.4, short: 0.3 }
+    props:
+      - *meteorSq
+    life:
+      seed: 19
+      crowds: [ { kind: gather, at: [-2, -6], n: 20, r0: 4, r1: 12, arc: 160, turn: 180, face: [-6, -40], look: 6 } ]
+    post: *day
+  # ================================================================ THE WAY OUT
+  # S17 B17: high wide: the one road out of the gate, across the river, away into the hills.
+  - id: S17
+    from: B17
+    set: gate
+    light: *three
+    camera: { preset: wide, params: { pos: [26, 42, 34], look: [0, 0, -36], lens: 60, push: 0.03 } }
+    cast: {}
+    life: { people: 14, goats: 3, chickens: 3, seed: 20, near: 20, far: 90 }
+    post: *day
+  # S18 B18: one bridge: the narrow stone bridge, nobody on it yet; people heading for it.
+  - id: S18
+    from: B18
+    set: gate
+    light: *three
+    camera: { preset: wide, params: { pos: [16, 8, -14], look: [0, 1.5, -28], lens: 60 } }
+    cast: {}
+    life: { people: 8, goats: 2, seed: 21, near: 14, far: 44, cues: [ { at: 0, do: walk, target: [0, -14], spread: 5 } ] }
+    post: *day
+  # S19a B19: the whole town in the street inside the gate: carts, bundles, goats; Gran (with her whistle), Teo, Pip.
+  - id: S19a
+    from: B19
+    set: gate
+    light: *three
+    camera: { preset: wide, on: teo, params: { pos: [10, 9, 36], look: [0, 2, 8], lens: 64 } }
+    cast:
+      gran: { at: [3.4, 15.0], facing: 185 }
+      teo: { at: [2.2, 17.2], facing: 185 }
+      pip: { at: [1.2, 17.8], facing: 185 }
+      biscuit: { at: [0.4, 18.6], facing: 185 }
+    props:
+      - { kind: cart, id: cartA, at: [-0.6, 22], facing: 180, params: { load: hay } }
+      - { kind: cart, id: cartB, at: [0.4, 9], facing: 180, params: { load: sacks, color: '#7a4e2e' } }
+    life:
+      seed: 22
+      crowds: [ { kind: queue, from: [0, 40], to: [0, 2], n: 34, width: 6, goats: 6, chickens: 4, carry: 0.4 } ]
+    post: *day
+  # S19b "and every cart we owned": outside the gate: carts and people pushing out onto the road toward the river.
+  - id: S19b
+    from: 'L14@and'
+    set: gate
+    light: *three
+    camera: { preset: wide, params: { pos: [10, 8, -30], look: [0, 2, -2], lens: 62 } }
+    cast: {}
+    props:
+      - { kind: cart, id: cartC, at: [0.2, -4], facing: 178, params: { load: crates } }
+      - { kind: cart, id: cartD, at: [-0.3, 5], facing: 182, params: { load: hay } }
+    life:
+      seed: 23
+      crowds: [ { kind: queue, from: [0, 14], to: [0, -13], n: 26, width: 5.5, goats: 4, chickens: 2 } ]
+    post: *day
+  # ================================================================ FIVE O'CLOCK
+  # S20 B20: by five, nobody had crossed: the jam at sunset, from above the river.
+  - id: S20
+    from: B20
+    set: gate
+    light: *five
+    camera: { preset: wide, params: { pos: [-22, 22, -52], look: [0, 2, -16], lens: 60 } }
+    cast: {}
+    props:
+      - *cartBroken
+      - *cartHay
+      - *cartSacks
+    life: *jam
+    post: *dusk
+  # S21a B21: a cart lost a wheel: the crates cart on the bridge drops onto its side, wheel off; people at it.
+  - id: S21a
+    from: B21
+    set: gate
+    light: *five
+    camera: { preset: wide, on: farmer, params: { pos: [9, 6, -40], look: [0.6, 2.6, -26.5], lens: 58 } }
+    cast:
+      farmer: { at: [1.9, -24.2], facing: 190, floor: ground, groundFrom: 6 }
+    actions:
+      - { who: farmer, do: startle, at: 'L15b@wheel', amount: 0.7 }
+      - { who: farmer, do: decal, name: shocked, at: 'L15b@wheel' }
+    props:
+      - { kind: cart, id: cartOk, at: [0.2, -27.6], y: 2.66, facing: 172, params: { load: crates }, until: 'L15b@wheel' }
+      - { kind: cart, id: cart1, at: [0.2, -27.6], y: 2.66, facing: 172, params: { load: crates, wheelOff: true }, from: 'L15b@wheel' }
+    life:
+      step: 3.6
+      seed: 5
+      crowds: [ { kind: queue, from: [0, 7], to: [0, -17], n: 30, width: 5.2, goats: 4, chickens: 3 } ]
+      goats: 2
+    fx:
+      - { do: shake, at: 'L15b@wheel', size: small }
+    post: *dusk
+  # S21b "and the goats ate the hay off the next one": three goats round the hay cart, the hay going down.
+  - id: S21b
+    from: 'L15b@and'
+    set: gate
+    light: *five
+    camera: { preset: wide, on: goatA, params: { pos: [7.5, 5, -3], look: [-0.4, 2.2, -12], lens: 58 } }
+    cast:
+      goatA: { at: [-2.6, -10.6], facing: 90 }
+      goatB: { at: [1.8, -12.6], facing: 270 }
+      goatC: { at: [-2.4, -13.2], facing: 80 }
+    actions:
+      - { who: goatA, do: look, target: [-0.4, 2.2, -10.8], at: 0, dur: 0.01 }
+      - { who: goatB, do: look, target: [-0.4, 2.2, -12.4], at: 0, dur: 0.01 }
+      - { who: goatC, do: look, target: [-0.4, 2.2, -13.0], at: 0, dur: 0.01 }
+    props:
+      - { kind: cart, id: cart2, at: [-0.4, -11.5], facing: 176, params: { load: hay, eaten: 0.2 }, keys: [ { at: 0.1, dur: 1.4, ease: linear, pose: { eaten: 0.6 } } ] }
+      - *cartSacks
+    life:
+      seed: 24
+      crowds: [ { kind: queue, from: [0, 7], to: [0, -6], n: 14, width: 5.2 } ]
+    post: *dusk
+  # S22a B22: Teo on the riverbank, looking along the jam to the stuck bridge; Pip and Biscuit with him.
+  - id: S22a
+    from: B22
+    set: gate
+    light: *five
+    camera: { preset: wide, on: teo, params: { pos: [26, 6, -30], look: [5, 4, -23], lens: 64 } }
+    cast:
+      teo: { at: [10.2, -19.2], facing: 255 }
+      pip: { at: [11.8, -17.8], facing: 250 }
+      biscuit: { at: [12.8, -19.4], facing: 230 }
+    actions:
+      - { who: teo, do: look, target: 'prop:cart1', at: 0, dur: 0.01 }
+    props:
+      - *cartBroken
+      - *cartHay
+    life: *jam
+    post: *dusk
+  # S22b "on that bridge at nine": Teo turns from the jam up to the sky: the meteor over the mountain and the town.
+  - id: S22b
+    from: 'L16@still'
+    set: gate
+    light: *five
+    camera: { preset: wide, on: teo, params: { pos: [14, 3, -31], look: [2, 28, 60], lens: 62 } }
+    cast:
+      teo: { at: [10.2, -19.2], facing: 345 }
+      pip: { at: [11.8, -17.8], facing: 340 }
+    actions:
+      - { who: teo, do: look, target: 'prop:meteor', at: 0.1, dur: 0.8 }
+      - { who: pip, do: look, target: 'prop:meteor', at: 0.3, dur: 0.8 }
+    props:
+      - *meteorGate
+    life: { people: 10, goats: 2, seed: 25 }
+    post: *dusk
+  # S23 B23 (CTA): the whole of it in one frame: the jammed bridge, the town, the meteor over the mountain; Teo small on
+  # the bank looking up. Freezes under the end card.
+  - id: S23
+    from: B23
+    set: gate
+    light: *five
+    camera: { preset: wide, on: teo, params: { pos: [14, 11, -37], look: [2, 12.5, 0], lens: 64 } }
+    cast:
+      teo: { at: [10.2, -19.2], facing: 345 }
+      pip: { at: [11.8, -17.8], facing: 340 }
+    actions:
+      - { who: teo, do: look, target: 'prop:meteor', at: 0, dur: 0.01 }
+      - { who: pip, do: look, target: 'prop:meteor', at: 0, dur: 0.01 }
+    props:
+      - *meteorGate
+      - *cartBroken
+      - *cartHay
+      - *cartSacks
+    life: *jam
+    fx:
+      - { do: freeze, at: B23, flash: white }
+    post: *dusk
+
+sfx:
+  - { id: sparkle, at: 'L02@star', gain: -18 }
+  - { id: flock.takeoff, at: 'B05+0.1', gain: -4 }
+  - { id: flock.takeoff, at: 'B06', gain: -10, seed: 1 }
+  - { id: goat.bleat, at: 'L05@goats', gain: -10 }
+  - { id: goat.bleat, at: 'L05@barn', gain: -12, seed: 1, params: { pitch: 340 } }
+  - { id: dog.bark, at: 'L05b@dogs', gain: -8 }
+  - { id: dog.bark, at: 'L05b@sky', gain: -10, seed: 1, params: { count: 3, size: 0.8 } }
+  - { id: rumble, at: 'L07@cups-0.4', gain: -12, params: { dur: 2.4 } }
+  - { id: cups.rattle, at: 'L07@started-0.1', gain: -8 }
+  - { id: whoosh.short, at: 'L08@from', gain: -16 }
+  - { id: heartbeat, at: 'L09@white', gain: -14 }
+  - { id: bell.big, at: 'L10@rang', gain: -8 }
+  - { id: crowd.gasp, at: 'L10@whole', gain: -14 }
+  - { id: riser, at: 'L11', gain: -16 }
+  - { id: hit.slam, at: peak, gain: 0 }
+  - { id: rumble, at: peak, gain: -4, params: { dur: 3.2, swell: 0.05 } }
+  - { id: crowd.gasp, at: 'L12@meteor', gain: -10, seed: 1 }
+  - { id: rumble, at: 'L12b@nine', gain: -14, seed: 1, params: { dur: 2.5 } }
+  - { id: goat.bleat, at: 'L14@goats', gain: -12, seed: 2 }
+  - { id: chicken.cluck, at: 'L14@cart', gain: -14 }
+  - { id: wood.crack, at: 'L15b@wheel', gain: -3 }
+  - { id: chomp, at: 'L15b@ate', gain: -14 }
+  - { id: goat.bleat, at: 'L15b@hay', gain: -14, seed: 3, params: { pitch: 420 } }
+  - { id: rumble, at: 'L16@nine-0.6', gain: -14, seed: 2, params: { dur: 2.4 } }
+
+music:                                               # direction 4: the creator's track under the whole video, one cue
+  - { mood: story, from: start, to: end }
+
+silence:                                             # music and fx at exact zero before the reveal hit
+  - { from: 'peak-0.6', to: peak }
+
+ambience:
+  - { id: birds, from: start, to: 'B05+0.3', level: -42 }     # the birds go quiet when the flock leaves
+  - { id: crowd.murmur, from: start, to: B07, level: -46 }
+  - { id: wind.ash, from: B07, to: B09, level: -48 }
+  - { id: crowd.murmur, from: B09, to: 'L07@cups', level: -46 }
+  - { id: room.tone, from: 'L07@cups', to: B11, level: -48 }
+  - { id: wind.ash, from: B11, to: B12, level: -46 }
+  - { id: crowd.murmur, from: B12, to: 'peak-0.6', level: -44 }
+  - { id: crowd.murmur, from: B16, to: end, level: -44 }
+
+overlays:
+  - { type: label, text: "IN THIS TOWN...", from: S02, to: B23 }
+  - { type: name_tag, who: astronomer, text: "THE STAR MAN – NEVER RUNS", from: 'L08@from', to: B11.end }
+  - { type: name_tag, who: mayor, text: "THE MAYOR – NEVER WORRIED", from: B12, to: 'L09@and' }
+  - { type: stamp, text: "METEOR.", at: 'L12@meteor' }
+  - { type: end_card, goal: '10K', part: '2', from: B23, to: end }
+
+cta: { line: CTA, card: { goal: '10K', text: 'LIKES = PART 2' } }
+thumb: { shot: S15, at: 0.5, hook: ['9 HOURS', 'LEFT.'], hookColours: ['yellow', 'white'], badge: 'PART 1' }

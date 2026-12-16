@@ -80,7 +80,7 @@ function resolveVideo(v: any, tl: Timeline, problems: string[]): any {
   out.shots = (v.shots ?? []).map((s: any, i: number) => {
     const ts = tl.shots[i];
     const r: any = { ...s, start: ts.start, end: ts.end, f0: ts.f0, f1: ts.f1, frames: ts.frames, dur: ts.end - ts.start, beats: ts.beats };
-    for (const k of ['actions', 'fx', 'props', 'camera', 'light', 'set', 'cast']) if (s[k] !== undefined) r[k] = safe(`${s.id}.${k}`, () => resolveLocal(s[k], tl, ts.start), s[k]);
+    for (const k of ['actions', 'fx', 'props', 'camera', 'light', 'set', 'cast', 'life']) if (s[k] !== undefined) r[k] = safe(`${s.id}.${k}`, () => resolveLocal(s[k], tl, ts.start), s[k]);
     return r;
   });
   for (const k of ['overlays', 'sfx', 'music', 'ambience', 'silence']) out[k] = (v[k] ?? []).map((x: any, i: number) => safe(`${k}[${i}]`, () => resolveGlobal(x, tl), x));

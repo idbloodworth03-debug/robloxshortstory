@@ -1193,6 +1193,158 @@ def horn(rng, p):
     return fit(dsp.stereo(x) + 0.35 * norm(wet), dur, 0.3)
 
 
+# ============================================================================ impact stories and farm animals (Nine Hours)
+CUP = [(2150, .022, 1.0), (3380, .016, .75), (4950, .011, .45), (6900, .007, .25)]   # a small ceramic cup on a shelf
+CART = [(95, .06, .7), (140, .055, 1.0), (205, .045, .85), (290, .035, .7), (410, .026, .5), (590, .019, .3)]  # a loaded cart
+
+
+@sound('rumble')
+def rumble(rng, p):
+    """A deep earth rumble (a quake far off, something huge coming): a 22-140 Hz roll that swells and fades in slow pulses,
+    a 120-600 Hz body so a phone speaker carries it, a faint grit of things rattling; params: dur (2.5), swell (0.4: share of
+    dur to full), grit (0.3)."""
+    q = P(p, dur=2.5, swell=0.4, grit=0.3)
+    dur = float(q['dur'])
+    n = n_(dur)
+    t = t_(n)
+    env = (smoothstep(t / max(float(q['swell']) * dur, 0.05)) * (1 - smoothstep((t - 0.65 * dur) / (0.35 * dur)))
+           * (0.72 + 0.28 * smooth_rand(n, 2.5, rng)))
+    roll = minphase(rng.standard_normal(n), chain(hp(22, 2), lp(140, 3), bump(55, 1.0, 6)))[:n]
+    body = minphase(rng.standard_normal(n), bp(120, 600, 1))[:n] * (0.6 + 0.4 * smooth_rand(n, 6, rng))
+    grit = crackle(dur, rng, 45 * env, (900, 4200), sigma=1.0)[:n]
+    x = saturate(norm(norm(roll) * env + 0.7 * norm(body) * env + 0.35 * float(q['grit']) * norm(grit)), 1.6)
+    return fit(np.stack([x, np.roll(x, n_(0.011))], 1), dur, 0.2)
+
+
+@sound('cups.rattle')
+def cups_rattle(rng, p):
+    """Cups chattering on a wooden shelf as the ground shakes: fast, uneven ceramic ticks (2-7 kHz rings) from each cup, soft
+    wood knocks under them, swelling and fading; stereo; params: dur (1.6), cups (5), rate (30 ticks a second in all)."""
+    q = P(p, dur=1.6, cups=5, rate=30.0)
+    dur, k = float(q['dur']), max(1, int(q['cups']))
+    n = n_(dur)
+    t = t_(n)
+    env = (smoothstep(t / (0.3 * dur)) * (1 - smoothstep((t - 0.62 * dur) / (0.38 * dur)))
+           * (0.55 + 0.45 * np.abs(smooth_rand(n, 6, rng))))
+    out = np.zeros((n, 2))
+    for _ in range(k):
+        sc = rng.uniform(0.82, 1.25)
+        ring = norm(modal([(f * sc, d, a) for f, d, a in CUP], 0.08, tau=9e-5, rng=rng, jitter=(.03, .1, .3)))
+        tr = np.zeros(n)
+        hit = rng.random(n) < float(q['rate']) / k * 2.0 * env / SR
+        tr[hit] = rng.lognormal(0, 0.5, int(hit.sum()))
+        if hit.any():
+            out += dsp.pan_bal(norm(dsp.fft_conv(tr, ring)[:n]), rng.uniform(-0.6, 0.6)) * undb(rng.normal(0, 2))
+    wood = crackle(dur, rng, 9 * env, (200, 1400), sigma=0.6)[:n]
+    x = lay((0, norm(out), 1.0), (0, norm(wood), 0.25))
+    return fit(x, dur, 0.1)
+
+
+def _bleat_voice(f, env, fs, rng, breath=0.05, hi=4500.0):
+    """A voiced animal call on the pitch track f (array) through vowel formants fs, with a little breath noise."""
+    n = len(f)
+    src = _glottal(f, slope=0.75, bright=3200, kmax_hz=hi) + breath * minphase(rng.standard_normal(n), hp(800, 1))
+    return minphase(src * env, _vowel(fs, hi))[:n]
+
+
+@sound('goat.bleat')
+def goat_bleat(rng, p):
+    """A goat's bleat, mehh-eh-eh: a nasal 'm' opening into a quavering 'eh' (the pitch and loudness wobble 7-9 times a
+    second), falling away at the end; params: pitch (380 Hz; a kid goat is higher), dur (0.75)."""
+    q = P(p, pitch=380.0, dur=0.75)
+    dur, f0 = float(q['dur']), float(q['pitch'])
+    n = n_(dur)
+    t = t_(n)
+    wob = rng.uniform(7, 9)
+    f = (f0 * (0.92 + 0.1 * smoothstep(t / 0.08)) * (1 - 0.12 * smoothstep((t - 0.55 * dur) / (0.45 * dur)))
+         * (1 + 0.05 * np.sin(2 * np.pi * wob * t)) * (1 + 0.01 * smooth_rand(n, 25, rng)))
+    am = (0.62 + 0.38 * np.sin(2 * np.pi * wob * t + 0.6)) * smoothstep(t / 0.03) * (1 - smoothstep((t - dur + 0.12) / 0.12))
+    m = smoothstep(t / 0.09)                                                             # the 'm' opens into the vowel
+    eh = _bleat_voice(f, am * m, [(560, 5, 13), (1750, 6, 11), (2550, 7, 7)], rng, breath=0.08)
+    hum = _bleat_voice(f, am * (1 - m), [(260, 4, 10), (2200, 6, 2)], rng, breath=0.0, hi=1500)
+    return fit(saturate(lay((0, norm(eh), 1.0), (0, norm(hum), 0.35)), 1.4), dur, 0.05)
+
+
+@sound('chicken.cluck')
+def chicken_cluck(rng, p):
+    """A hen clucking, bok bok bok... b'gawk: short rough clucks at uneven gaps, the last one a longer rising squawk;
+    params: count (4), squawk (true)."""
+    q = P(p, count=4, squawk=True)
+    parts, t0 = [], 0.0
+    for i in range(max(1, int(q['count']))):
+        last = bool(q['squawk']) and i == int(q['count']) - 1 and i > 0
+        d = rng.uniform(0.28, 0.36) if last else rng.uniform(0.055, 0.08)
+        m = n_(d)
+        t = t_(m)
+        f0 = rng.uniform(420, 520)
+        f = f0 * ((1.0 + 0.55 * smoothstep((t - 0.06) / 0.08) - 0.25 * smoothstep((t - 0.18) / 0.1)) if last
+                  else (1.12 - 0.25 * t / d)) * (1 + 0.04 * smooth_rand(m, 60, rng))
+        env = smoothstep(t / 0.008) * (1 - smoothstep((t - d + 0.03) / 0.03))
+        v = _bleat_voice(f, env, [(850, 4, 12), (1650, 5, 9), (3100, 6, 6)], rng, breath=0.25)
+        parts.append((t0, norm(saturate(v, 2.5)), 1.0 if last else rng.uniform(0.6, 0.85)))
+        t0 += d + rng.uniform(0.12, 0.3)
+    return fit(norm(lay(*parts)), t0 + 0.05, 0.03)
+
+
+@sound('dog.bark')
+def dog_bark(rng, p):
+    """A dog barking, ruff ruff: each bark a harsh, breathy burst whose pitch drops fast, through a big open mouth;
+    params: count (2), size (1: bigger = lower and longer), gap (0.28)."""
+    q = P(p, count=2, size=1.0, gap=0.28)
+    s = max(0.5, float(q['size']))
+    parts, t0 = [], 0.0
+    for i in range(max(1, int(q['count']))):
+        d = rng.uniform(0.13, 0.17) * s ** 0.5
+        m = n_(d)
+        t = t_(m)
+        f = rng.uniform(420, 500) / s ** 0.6 * (0.55 + 0.45 * np.exp(-t / (0.04 * s))) * (1 + 0.05 * smooth_rand(m, 80, rng))
+        env = smoothstep(t / 0.006) * np.exp(-np.maximum(t - 0.03, 0) / (0.06 * s))
+        v = _bleat_voice(f, env, [(620 / s ** 0.3, 3, 12), (1350 / s ** 0.3, 4, 9), (2500 / s ** 0.3, 5, 5)], rng, breath=0.35)
+        parts.append((t0, norm(saturate(v, 3.0)), 1.0 if i == 0 else rng.uniform(0.8, 0.95)))
+        t0 += d + float(q['gap']) * rng.uniform(0.85, 1.15)
+    x = norm(lay(*parts))
+    wet = dsp.fft_conv(x, dsp.ir('big'))[:len(x)]
+    return fit(dsp.stereo(x) + 0.12 * norm(wet), t0 + 0.15, 0.05)
+
+
+@sound('flock.takeoff')
+def flock_takeoff(rng, p):
+    """A whole flock lifting off at once: dozens of small wings beating fast (8-13 beats a second) at their own moments,
+    spread across, thinning as they climb away; stereo; params: birds (24), dur (2.2)."""
+    q = P(p, birds=24, dur=2.2)
+    dur = float(q['dur'])
+    parts = []
+    for _ in range(max(1, int(q['birds']))):
+        s, rate = rng.uniform(0.16, 0.26), rng.uniform(8, 13)
+        t0 = 0.6 * rng.beta(1.3, 2.5)
+        pan = rng.uniform(-0.9, 0.9)
+        beats = int(rng.uniform(0.6, 1.4) * rate)
+        for b in range(beats):
+            tb = t0 + b / rate * (1 + rng.normal(0, 0.03))
+            if tb > dur - 0.1:
+                break
+            g = float(undb(rng.normal(0, 1.5))) * max(0.0, 1 - tb / dur) ** 1.3
+            parts.append((tb, dsp.pan_bal(_flap(rng, s), pan), g))
+    return fit(norm(lay(*parts)), dur, 0.3)
+
+
+@sound('wood.crack')
+def wood_crack(rng, p):
+    """A loaded cart's wheel snapping off: a sharp splintering crack, the cart's corner slamming down a beat later (a heavy
+    wooden thud with a sub), loose bits rattling after; params: drop (0.14 s from the crack to the slam)."""
+    q = P(p, drop=0.14)
+    tr = np.zeros(n_(0.09))
+    hit = rng.random(len(tr)) < 2600 * np.exp(-t_(len(tr)) / 0.025) / SR
+    tr[hit] = rng.lognormal(0, 0.8, int(hit.sum())) * rng.choice([-1.0, 1.0], int(hit.sum()))
+    tr[0] = 4.0
+    snap = minphase(tr, chain(bp(700, 7500, 2), bump(2600, 1.2, 6)))
+    snap = lay((0, norm(snap), 1.0), (0, norm(modal(dense_modes(rng, 600, 6000, 30, 0.2, q=40), 0.15, tau=1e-4)), 0.6))
+    slam = layered_hit(rng, CART, 1.2e-3, thock_w=1.2, drive=3.0, sub=(58, 38, 0.06, 0.22, 0.9, 2.2), rattles=4)
+    bits = crackle(0.6, rng, 30 * np.exp(-t_(n_(0.6)) / 0.2), (800, 5000), sigma=0.9)
+    dt = float(q['drop'])
+    return fit(norm(lay((0, saturate(snap, 2.0), 0.9), (dt, slam, 1.0), (dt + 0.05, norm(bits), 0.25))), dt + 0.9, 0.1)
+
+
 IDS = list(REGISTRY)
 # Swells build up to their peak: `at` is where they start (or, with `align: peak` in video.yaml, where they peak);
 # the mixer's first-audible-sample check (E2) skips them.

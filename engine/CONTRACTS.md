@@ -216,12 +216,15 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   200-320 out and high; key `lit` 1 -> 0.15 -> 1 for a blink), handLantern (`on color k lit`; a light source under
   night.exterior; `attach: <cast>.handR`).
 - impact props (sets/props-impact.js): newStar (`r color rays twinkle`; key `lit`, `r`; faces the lens), meteor (`r heat
-  glow tail dir spin color fire seed`; keys `heat glow tail`: a lumpy rock with lit cracks, a halo and a tail), birdFlock
+  glow tail dir spin color fire seed fog`; keys `heat glow tail`: a lumpy rock with lit cracks, a halo and a tail), birdFlock
   (`n r color size speed rise leaveAt dir seed`: circling birds that all fly off at `leaveAt` seconds), observatory (`r h wall
   dome trim door slit scope lit aim: [az, el]`), mountain (`r h top color rock snow path pathColor haze hazeColor seed`: a
   big green mountain with a zigzag path toward +z, matte and fog-free with its own baked haze), river (`len w color bank
   bankW`; marked water: nothing stands in it), stoneBridge (`len w rise span color cap wall`), cart (`color wheel load:
-  hay|crates|sacks|none wheelOff`; key `eaten`).
+  hay|crates|sacks|none wheelOff`; key `eaten`), barn (`w d h wall trim roof open hay`; key `open`; doorway toward +z,
+  `userData.door`), bucket (`color water steam`; key `steam`: wisps rise off the water), cupShelf (`cups wood shake`; key
+  `shake`: every cup chatters and hops; back at z 0, faces +z, shelves at y 1.0 and 2.3), rope (`from to sag r color`:
+  world points; place at [0, 0], facing 0).
 - a prop may set `userData.tick(t)` (t = shot seconds); the runtime calls it every frame (twinkle, spin, flocks). Groups
   marked `userData.dynamic = true` stay out of the static set merge (keeps vertex colours and moving parts).
 - `village.square` / `village.gate` params.mountain: true | { at: [x, z], r, h, top, snow, lit, aim } (the observatory
@@ -234,6 +237,8 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
   numbers in `pose` blend, others switch when the key ends) and `from` / `until` (shown only between). Camera params take
   `keys: [{ at, dur, ease, pos, look, lens }]`; `follow` takes `offset: [x,y,z]` (world) and `aim: [x,y,z]` (from the subject).
 - lights (`rig:`): `night.phone night.flashlight night.practical night.moon night.exterior day.exterior day.interior school.fluorescent sunset neon laundromat night.blackout dusk.ash`
+  (`day.exterior` and `sunset` take `params.shadow`: the half-size of the sun's shadow area, default 22; 40-60 for wide
+  shots full of background life, so far figures still cast shadows. `day.exterior` takes `params.key`: the sun's offset.)
   (`night.exterior`: the storybook night outdoors: a star sky that turns with the camera, cool moonlight as the key, a blue
   fill so faces read, horizon-coloured fog, warm point lights at the set's lit practicals and at carried lights such as
   handLantern; params intensity, key [x,y,z], side, fill, warm, stars, haze, flare. Village kits at night light 70% of
@@ -258,7 +263,7 @@ failed, anything else = crash.
 
 Registries:
 - voice fx: `cfg.voices.fx` names (wall, phone, device, + whisper/pitch where a format allows them)
-- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain wind.ash scanner.chirp siren.far radio.static egg.crack egg.hatch crowd.laugh crowd.cheer crowd.gasp wing.flap bell.big sparkle chomp sneeze fire.catch fire.roar horn`
+- SFX library ids (`sfx[].id`): dotted families, e.g. `hit.light hit.heavy hit.thud hit.slam step.wood step.tile step.grass step.concrete jump land boing bwomp slide.whistle record.scratch pop squeak womp ui.ding ui.notify ui.tap ui.buzz ui.cha-ching ui.error whoosh.short whoosh.long swish heartbeat sting.horror sting.comedy sting.sad sting.hype riser door.knock door.creak door.slam door.latch lights.on room.tone hvac fridge.hum crowd.murmur birds rain wind.ash scanner.chirp siren.far radio.static egg.crack egg.hatch crowd.laugh crowd.cheer crowd.gasp wing.flap bell.big sparkle chomp sneeze fire.catch fire.roar horn rumble cups.rattle goat.bleat chicken.cluck dog.bark flock.takeoff wood.crack`
 - music moods (`music[].mood`): `dread goofy sad hype chill suspense`, or a format mood from `cfg.music.moods` (its `bed` is one of these; its `level` and `stop: dead|freeze` are the defaults)
 - recorded beds (`file:<name>`, as a mood or a format mood's `bed`): `engine/audio/beds/<name>.json` + its audio file, played at their own speed and pitch, looped seamlessly (`loopStart`/`loopEnd`); `story-bg` is the creator's background track
 - demos of every mood and SFX id: engine/samples/audio/ (README says what plays when)

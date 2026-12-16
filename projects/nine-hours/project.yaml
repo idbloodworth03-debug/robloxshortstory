@@ -11,8 +11,15 @@ cast:                                                 # project-local characters
   mayor:      { character: mayor,      role: other }
   astronomer: { character: astronomer, role: other }  # the man from the observatory
   biscuit:    { character: biscuit,    role: creature } # the family goat
+  farmer:     { character: farmer,     role: other }  # the goat farmer at the barn (Part 1)
+  patch:      { character: patch,      role: creature } # the farm dog that barks at the sky (Part 1)
+  goatA:      { character: farmgoat,   role: creature } # farm goats (the barn, the hay cart; the mountain in Part 2)
+  goatB:      { character: farmgoat,   role: creature }
+  goatC:      { character: farmgoat,   role: creature }
 
 overrides:
+  length:
+    seconds: [40, 95]                                 # approved by the creator for this series: each part runs about 44-51 s (PARTS.md)
   overlays:
     text:
       label: 'IN THIS TOWN...'

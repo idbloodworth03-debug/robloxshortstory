@@ -1,4 +1,4 @@
-# Nine Hours: the two-part split (for approval)
+# Nine Hours: the two-part split (approved, with the 40 s minimum)
 
 The approved v2 script (`v01/SCRIPT_DRAFT.md`, L01–L33) is told in two parts, like the earlier multi-part series.
 Every approved line is used word for word. Only the three joins below are new, and they are marked **NEW**.
@@ -38,6 +38,9 @@ video was too long, so I recommend lowering this series' minimum to 40 s. That i
 
 The other option is to add two or three more "strange sign" lines to Part 1, for even more build-up, to reach 55 s.
 That would change the approved script, so I would write them and show you first.
+
+**Approved:** the creator chose the 40 s minimum ("Approve 40s minimum"). Measured by the `audio` stage, Part 1 runs
+**44.27 s** (23 beats).
 
 The format also asks for 22–40 beats. To meet that, I'll split the longer two-sentence lines into two beats each
 (for example, L02 becomes "It started at noon, with a new star." and then "In daylight."). The words stay the same.

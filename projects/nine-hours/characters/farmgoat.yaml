@@ -1,0 +1,9 @@
+# Nine Hours: a farm goat (silent; several shots use more than one, as goatA/goatB/goatC). Not Biscuit: white, no collar.
+id: farmgoat
+name: Farm goat
+lock: >-
+  A glossy toy goat: a white coat with a cream belly, short grey horns, a little white beard, grey hooves, no collar.
+special: critter
+params: { kind: goat, color: '#f4f0e8', color2: '#e8dcc8', color3: '#7a7068', scale: 0.8 }
+decals: []
+voice: null

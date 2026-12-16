@@ -4,7 +4,8 @@
 //                rays (4), lit (0..1), twinkle (0.12). Pose keys: lit, r (grows the whole star).
 //   meteor       a lumpy glossy rock with glowing cracks, a fiery halo and a tail. params: r (4), heat (0..1, the cracks),
 //                glow (halo strength, 1), tail (0..1+, length x r*7), dir ([x, y, z] the way it travels: the tail points
-//                the other way), spin (turns per minute, 2), color, fire ('#ff8a2a'), seed. Pose keys: heat, glow, tail.
+//                the other way), spin (turns per minute, 2), color, fire ('#ff8a2a'), seed, fog (false: the rock ignores the
+//                scene fog like the halo and tail, so it reads far off; true to let it fade). Pose keys: heat, glow, tail.
 //   birdFlock    a flock of small dark birds circling a point, wings flapping; at `leaveAt` (shot seconds) they all
 //                leave at once (each within 0.4 s) toward `dir` (degrees, 0 = +z), climbing, and are gone ~5 s later.
 //                params: n (14), r (9, circle radius), color ('#3a3430'), size (1), speed (12), rise (0.35), seed.
@@ -25,6 +26,16 @@
 //   cart         a two-wheeled wooden hand cart with its shafts down on the ground. params: color, wheel, load (hay |
 //                crates | sacks | none), hay ('#e6c45a'), wheelOff (false: true = the right wheel off and flat on the
 //                ground, the bed tipped onto that side), eaten (0..1, pose key: the hay load goes down).
+//   barn         a red plank barn with a big open doorway toward +z, white X-braced door leaves, a pitched roof, straw
+//                and hay inside. params: w (11), d (13), h (5.5, the eaves), wall, trim, roof, open (0..1 the door
+//                leaves; pose key), hay (true). userData.door = [0, 0, d/2] (the doorway's middle at the ground).
+//   bucket       a small wooden well bucket with an iron band, a rope handle and water in it; `steam` (0..1, pose key)
+//                sends a few soft wisps up from the water (animated). params: color, water, steam.
+//   cupShelf     a plank board with two shelves of cups, bowls and standing plates (a bakery or kitchen wall);
+//                `shake` (0..1, pose key) makes every piece chatter and hop (animated). params: cups (6), wood, shake.
+//                Its back is at z 0, it faces +z; the top shelf is at y 2.3, the bottom at y 1.0.
+//   rope         a sagging rope between two world points (place it at [0, 0], facing 0). params: from [x, y, z],
+//                to [x, y, z], sag (0.4), r (0.05), color.
 // Every prop is blank: no text, no logos, no symbols. Animated props use userData.tick(t) (shot seconds).
 import * as THREE from 'three';
 import { plastic, matte, metal, glow, rbox, cyl, canvasTexture, mulberry32, shadowed } from '../render/materials.js';
@@ -104,7 +115,7 @@ export const IMPACT = {
     return g;
   },
 
-  meteor({ r = 4, heat = 0.7, glow: gk = 1, tail = 1, dir = [0.55, -0.35, 0.75], spin = 2, color = '#4a423c', fire = '#ff8a2a', seed = 5 } = {}) {
+  meteor({ r = 4, heat = 0.7, glow: gk = 1, tail = 1, dir = [0.55, -0.35, 0.75], spin = 2, color = '#4a423c', fire = '#ff8a2a', seed = 5, fog = false } = {}) {
     const g = G(), rnd = mulberry32(seed);
     const geo = new THREE.IcosahedronGeometry(1, 5), p = geo.attributes.position, v = new THREE.Vector3();
     const lobes = Array.from({ length: 8 }, () => [new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(), (rnd() - 0.35) * 0.3]);
@@ -114,7 +125,7 @@ export const IMPACT = {
       v.multiplyScalar(r * k); p.setXYZ(i, v.x, v.y, v.z);
     }
     geo.computeVertexNormals();
-    const rockM = new THREE.MeshPhysicalMaterial({ color, roughness: 0.62, clearcoat: 0.35, clearcoatRoughness: 0.4, emissive: new THREE.Color(fire), emissiveMap: crackTex(seed), emissiveIntensity: heat * 3 });
+    const rockM = new THREE.MeshPhysicalMaterial({ color, roughness: 0.62, clearcoat: 0.35, clearcoatRoughness: 0.4, emissive: new THREE.Color(fire), emissiveMap: crackTex(seed), emissiveIntensity: heat * 3, fog });  // a sky object: unfogged by default, or it fades to the sky colour far off
     const rock = shadowed(new THREE.Mesh(geo, rockM)); g.add(rock);
     const haloM = new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(fire), transparent: true, opacity: 0.8 * gk, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
     const halo = new THREE.Sprite(haloM); halo.scale.setScalar(r * 5.5); g.add(halo);
@@ -321,5 +332,96 @@ export const IMPACT = {
     g.userData.pose = ({ eaten: e = eaten } = {}) => { const k = Math.max(0, Math.min(1, e)); loadG.scale.set(1, Math.max(0.05, 1 - 0.85 * k), 1); loadG.visible = k < 0.99; };
     g.userData.pose({});
     return g;
+  },
+
+  barn({ w = 11, d = 13, h = 5.5, wall = '#9c3b2e', trim = '#f2ead8', roof = '#5a4a3e', open = 1, hay = true } = {}) {
+    const g = G(), wm = plastic(wall, { roughness: 0.7 }), tm = plastic(trim, { roughness: 0.6 }), rm = plastic(roof, { roughness: 0.75 });
+    const inner = matte('#3a2a20', 0.95), straw = plastic('#d8b866', { roughness: 0.9 }), T = 0.4, dw = 5.6, dh = 4.6;
+    put(g, shadowed(rbox(w, h, T, wm, 0.05)), 0, h / 2, -d / 2 + T / 2);                       // back
+    for (const sd of [-1, 1]) put(g, shadowed(rbox(T, h, d, wm, 0.05)), sd * (w / 2 - T / 2), h / 2, 0);   // sides
+    const side = (w - dw) / 2;
+    for (const sd of [-1, 1]) put(g, shadowed(rbox(side, h, T, wm, 0.05)), sd * (dw / 2 + side / 2), h / 2, d / 2 - T / 2);
+    put(g, shadowed(rbox(dw, h - dh, T, wm, 0.05)), 0, dh + (h - dh) / 2, d / 2 - T / 2);         // over the doorway
+    put(g, rbox(w - 2 * T, 0.05, d - 2 * T, straw, 0.02), 0, 0.04, 0);                         // the straw floor
+    put(g, rbox(w - 2 * T - 0.1, h - 0.2, 0.05, inner, 0.01), 0, h / 2, -d / 2 + T + 0.05);     // a dark inside back
+    for (const sd of [-1, 1]) put(g, rbox(0.05, h - 0.2, d - 2 * T - 0.2, inner, 0.01), sd * (w / 2 - T - 0.05), h / 2, 0);
+    const peak = w * 0.42, gab = new THREE.Shape(); gab.moveTo(-w / 2, 0); gab.lineTo(w / 2, 0); gab.lineTo(0, peak); gab.closePath();
+    for (const z of [d / 2 - T, -d / 2]) { const m = shadowed(new THREE.Mesh(new THREE.ExtrudeGeometry(gab, { depth: T, bevelEnabled: false }), wm)); m.position.set(0, h, z); g.add(m); }
+    const slope = Math.hypot(w / 2 + 0.6, peak), ang = Math.atan2(peak, w / 2 + 0.6);
+    for (const sd of [-1, 1]) { const r = shadowed(rbox(slope + 0.3, 0.3, d + 1.2, rm, 0.06)); r.position.set(sd * (w / 4 + 0.15), h + peak / 2 - 0.05, 0); r.rotation.z = -sd * ang; g.add(r); }
+    put(g, rbox(dw + 0.5, 0.3, 0.2, tm, 0.04), 0, dh + 0.15, d / 2 + 0.02);                      // the trim round the doorway
+    for (const sd of [-1, 1]) put(g, rbox(0.3, dh, 0.2, tm, 0.04), sd * (dw / 2 + 0.15), dh / 2, d / 2 + 0.02);
+    const leaves = [-1, 1].map((sd) => {                                                       // two leaves hinged at the doorway's sides
+      const pv = G(); pv.position.set(sd * dw / 2, 0, d / 2 + 0.12); g.add(pv);
+      const lf = G(); lf.position.x = -sd * dw / 4; pv.add(lf);
+      lf.add(shadowed(rbox(dw / 2 - 0.05, dh - 0.1, 0.16, wm, 0.03))).position.y = dh / 2;
+      for (const y of [0.25, dh - 0.35]) put(lf, rbox(dw / 2 - 0.1, 0.22, 0.2, tm, 0.03), 0, y, 0);
+      const diag = Math.hypot(dw / 2 - 0.3, dh - 0.8), a = Math.atan2(dh - 0.8, dw / 2 - 0.3);
+      for (const s2 of [-1, 1]) { const x = put(lf, rbox(diag, 0.2, 0.2, tm, 0.03), 0, dh / 2, 0.01); x.rotation.z = s2 * a; }
+      return [pv, sd];
+    });
+    if (hay) for (const [x, z, s] of [[-3.2, -4.2, 1.5], [-1.6, -4.8, 1.2], [3.0, -4.0, 1.3], [2.2, -2.6, 0.9]]) {
+      const l = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), plastic('#e6c45a', { roughness: 0.85 })); l.scale.set(s * 1.2, s * 0.8, s); l.position.set(x, s * 0.55, z); g.add(shadowed(l)); }
+    g.userData.door = [0, 0, d / 2];
+    g.userData.pose = ({ open: o = open } = {}) => { const k = Math.max(0, Math.min(1, o)); for (const [pv, sd] of leaves) pv.rotation.y = sd * k * 1.75; };
+    g.userData.pose({});
+    return g;
+  },
+
+  bucket({ color = '#8a5a34', water = '#5a9ac8', steam = 0 } = {}) {
+    const g = G(), wd = plastic(color, { roughness: 0.65 }), iron = metal('#6a6a6a', { roughness: 0.5 });
+    put(g, shadowed(cyl(0.42, 0.34, 0.7, wd, 18)), 0, 0.35, 0);
+    for (const y of [0.15, 0.58]) put(g, cyl(0.44 - y * 0.12, 0.43 - y * 0.12, 0.06, iron, 18), 0, y, 0);
+    put(g, cyl(0.38, 0.38, 0.02, plastic(water, { roughness: 0.05, clearcoat: 1 }), 18), 0, 0.62, 0);
+    const hd = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.025, 6, 20, Math.PI), matte('#d9c39a', 0.9)); hd.position.y = 0.7; g.add(hd);
+    const wisps = [], wm = (i) => new THREE.SpriteMaterial({ map: haloTex(), color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+    for (let i = 0; i < 6; i++) { const sp = new THREE.Sprite(wm(i)); g.add(sp); wisps.push(sp); }
+    let S = steam;
+    g.userData.pose = ({ steam: st = steam } = {}) => { S = Math.max(0, Math.min(1, st)); };
+    g.userData.tick = (t) => wisps.forEach((sp, i) => {
+      const ph = (t * 0.55 + i / wisps.length) % 1, sw = Math.sin(t * 1.7 + i * 2.3) * 0.12 * ph;
+      sp.position.set(sw + (i % 2 ? 0.08 : -0.08), 0.66 + ph * 1.5, Math.cos(t * 1.3 + i) * 0.08 * ph);
+      sp.scale.setScalar(0.35 + ph * 0.9); sp.material.opacity = S * 0.42 * Math.sin(Math.PI * ph); sp.visible = S > 0.01;
+    });
+    g.userData.tick(0);
+    return g;
+  },
+
+  cupShelf({ cups = 6, wood = '#8a5a34', shake = 0 } = {}) {
+    const g = G(), wm = plastic(wood, { roughness: 0.65 }), rnd = mulberry32(17);
+    put(g, rbox(4.4, 3.2, 0.14, plastic('#6e4628', { roughness: 0.7 }), 0.03), 0, 1.7, 0.07);  // the back board
+    for (const y of [1.0, 2.3]) { put(g, shadowed(rbox(4.4, 0.12, 0.8, wm, 0.03)), 0, y - 0.06, 0.5);
+      for (const sd of [-1, 1]) { const b = put(g, rbox(0.1, 0.5, 0.1, wm, 0.02), sd * 1.9, y - 0.35, 0.3); b.rotation.x = 0.7; } }
+    const COLS = ['#f2ead8', '#5a86b8', '#c8643a', '#e8d27a', '#7aa86a', '#f2ead8', '#b05a6a', '#5a86b8'];
+    const items = [];
+    for (let i = 0; i < cups; i++) {
+      const top = i % 2 === 0, row = top ? 2.3 : 1.0, x = -1.7 + (Math.floor(i / 2) + (top ? 0 : 0.5)) * (3.4 / Math.max(1, Math.ceil(cups / 2) - 0.5)) ;
+      const c = G(), m = plastic(COLS[i % COLS.length], { roughness: 0.25, clearcoat: 0.6 });
+      put(c, shadowed(cyl(0.24, 0.19, 0.44, m, 16)), 0, 0.22, 0);
+      put(c, cyl(0.2, 0.2, 0.02, matte('#3a2618', 0.6), 14), 0, 0.43, 0);
+      const hd = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 6, 12), m); hd.position.set(0.27, 0.24, 0); c.add(hd);
+      c.position.set(x, row, 0.55); c.rotation.y = (rnd() - 0.5) * 1.2; g.add(c);
+      items.push({ o: c, base: c.position.clone(), ry: c.rotation.y, ph: rnd() * 6.28 });
+    }
+    for (const [x, y, col] of [[-1.2, 2.3, '#f2ead8'], [0.9, 2.3, '#5a86b8'], [-0.2, 1.0, '#c8643a']]) {     // plates standing at the back
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 24), plastic(col, { roughness: 0.25, clearcoat: 0.6 }));
+      p.rotation.x = Math.PI / 2 - 0.25; p.position.set(x, y + 0.42, 0.28); g.add(shadowed(p)); items.push({ o: p, base: p.position.clone(), rx: p.rotation.x, ph: rnd() * 6.28, plate: true });
+    }
+    let K = shake;
+    g.userData.pose = ({ shake: sh = shake } = {}) => { K = Math.max(0, Math.min(1, sh)); };
+    g.userData.tick = (t) => { for (const it of items) {
+      const a = it.ph, j = K * (0.5 + 0.5 * Math.sin(t * 3.1 + a));
+      it.o.position.set(it.base.x + j * 0.035 * Math.sin(t * 37 + a), it.base.y + j * 0.03 * Math.max(0, Math.sin(t * 29 + 2 * a)), it.base.z + j * 0.015 * Math.sin(t * 23 + a));
+      if (it.plate) it.o.rotation.set(it.rx + j * 0.06 * Math.sin(t * 31 + a), 0, j * 0.05 * Math.sin(t * 27 + a));
+      else it.o.rotation.set(j * 0.06 * Math.sin(t * 33 + a), it.ry, j * 0.09 * Math.sin(t * 41 + a));
+    } };
+    g.userData.tick(0);
+    return g;
+  },
+
+  rope({ from = [0, 1, 0], to = [0, 1, 4], sag = 0.4, r = 0.05, color = '#c8a878' } = {}) {
+    const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to), mid = a.clone().lerp(b, 0.5); mid.y -= sag;
+    const geo = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 24, r, 6, false);
+    const g = G(); g.add(shadowed(new THREE.Mesh(geo, matte(color, 0.9)))); return g;
   },
 };

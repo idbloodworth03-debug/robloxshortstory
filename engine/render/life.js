@@ -25,7 +25,7 @@
 //   cues: [{ at, do: look|run|walk|stop|scatter, target, who: people|animals|all, spread: 1.5 }]
 //       look: everyone turns their head to the target (a point or 'prop:<id>');  run / walk: everyone heads for the
 //       target (each to a spot around it, within spread);  stop: everyone stands where they are;  scatter: animals
-//       bolt away from the target.  A cue holds from `at` to the end of the shot.
+//       bolt away from the target.  A cue holds from `at` (seconds or an anchor) to the end of the shot.
 // Background life never speaks and never stands where a cast member starts. Its figures are not in the QA tracks.
 import * as THREE from 'three';
 import { buildFigure } from '../figures/figure.js';

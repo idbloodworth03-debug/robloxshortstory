@@ -1,0 +1,10 @@
+# Nine Hours: Patch, the farm dog (silent). Barks at the sky at noon.
+id: patch
+name: Patch
+lock: >-
+  A small glossy toy dog: a white coat with one big brown patch over an eye and brown floppy ears, a stubby tail,
+  a black nose.
+special: critter
+params: { kind: puppy, color: '#f4efe6', color2: '#ffffff', color3: '#8a5a34', scale: 0.85 }
+decals: []
+voice: null
