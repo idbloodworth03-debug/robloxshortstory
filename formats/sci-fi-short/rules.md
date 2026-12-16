@@ -45,6 +45,18 @@ Precedence:
    - Nobody floats, sinks into a floor or passes through a prop (the `grounded` QA check and the contact sheet).
    - Spaces have believable scale: a huge thing is shot so it looks huge, an inside is as big as its outside.
    - No paid services, no cloud TTS, no AI images or video. Say what will be installed before installing it.
+7. **Zoom out; the world is alive behind them** (December 2026: "zoom out a little more you are too zoomed in on the
+   character there needs to be background development and things happening in the background. People moving
+   around, animals, things like that"):
+   - Default to medium-wides and wides (vertical fov 58-80 deg): a character fills at most about a third of the frame
+     height. Mediums only for a beat that needs the face; close-ups only for a reveal or the twist, and never two in
+     a row.
+   - Every outdoor shot (and every crowded indoor one) has background life: townsfolk walking, carrying, chatting,
+     working, and animals (chickens, goats, a dog, a cat, birds overhead), moving the whole shot, kept off the main
+     action's line and out of the caption band. Background life never steals the eye from the line's subject: smaller,
+     slower and dimmer than the action.
+   - Where the story allows, the background tells the story too (the traffic jam, the crowd looking up, the
+     animals running before the people do).
 
 ## THE FORMULA (what every video feels like)
 
@@ -224,6 +236,8 @@ Precedence:
   story says.
 - **The clue:** inserts of the hero's hands (writing a letter, lifting a lantern) cut on each flash.
 - **Crowds:** quick groups (3–5 figures) doing one thing together: looking up, running to cellars, carrying lanterns.
+- **Framing (direction 7):** medium-wides and wides by default, the subject at most a third of the frame height, the
+  set and its background life always readable behind them.
 - **The climax:** a low wide that holds the ship, the town and the hero in one frame at the peak.
 - **The twist:** a slow push on the visitor, then the hero's face, then the freeze.
 
