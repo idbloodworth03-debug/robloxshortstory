@@ -1348,7 +1348,7 @@ def wood_crack(rng, p):
 IDS = list(REGISTRY)
 # Swells build up to their peak: `at` is where they start (or, with `align: peak` in video.yaml, where they peak);
 # the mixer's first-audible-sample check (E2) skips them.
-SWELLS = ('whoosh.short', 'whoosh.long', 'swish', 'riser')
+SWELLS = ('whoosh.short', 'whoosh.long', 'swish', 'riser', 'rumble', 'cups.rattle')  # sounds that build in on purpose (no onset check)
 
 
 def make(sid, seed=0, params=None, cache_dir=None):
