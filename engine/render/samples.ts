@@ -9,21 +9,22 @@ import { ROOT, readYaml, ensureDir, deepMerge } from '../lib/util.ts';
 import { loadCore, loadFormat, findCharacter } from '../lib/project.ts';
 import { Worker } from './session.ts';
 import { pickCfg } from './jobs.ts';
+import { run } from '../lib/proc.ts';
 
 const OUT = ensureDir(path.join(ROOT, 'engine', 'samples', '3d'));
 const VISUAL_DROP = new Set(['voice', '_file', 'lock', 'name', 'notes']);
 const char = (id: string) => Object.fromEntries(Object.entries(readYaml(path.join(ROOT, 'characters', `${id}.yaml`))).filter(([k]) => !VISUAL_DROP.has(k)));
 
-type J = { id: string; set: any; light: any; camera: any; cast?: Record<string, { c: string; at?: number[]; spot?: string; facing?: any; decal?: string; emotion?: string; overrides?: any; still?: boolean }>;
-  actions?: any[]; props?: any[]; post?: any; w?: number; h?: number; t0?: number; frames?: number; fps?: number; quality?: 'draft' | 'full' };
+type J = { id: string; set: any; light: any; camera: any; cast?: Record<string, { c: string; at?: number[]; spot?: string; facing?: any; decal?: string; emotion?: string; overrides?: any; still?: boolean; floor?: any; groundFrom?: number }>;
+  actions?: any[]; props?: any[]; post?: any; life?: any; w?: number; h?: number; t0?: number; frames?: number; fps?: number; quality?: 'draft' | 'full' };
 
 function job(cfg: any, o: J): any {
   const w = o.w ?? 540, h = o.h ?? 960;
   const cast: any = {};
-  for (const [k, v] of Object.entries(o.cast ?? {})) cast[k] = { spec: char(v.c), entry: { at: v.at ?? [0, 0], spot: v.spot, facing: v.facing ?? 'camera', decal: v.decal, emotion: v.emotion, overrides: v.overrides, still: v.still } };
+  for (const [k, v] of Object.entries(o.cast ?? {})) cast[k] = { spec: char(v.c), entry: { at: v.at ?? [0, 0], spot: v.spot, facing: v.facing ?? 'camera', decal: v.decal, emotion: v.emotion, overrides: v.overrides, still: v.still, floor: v.floor, groundFrom: v.groundFrom } };
   return { id: o.id, quality: o.quality ?? 'draft', fps: o.fps ?? 30, frames: o.frames ?? 1, t0: o.t0 ?? 0, f0: 0, dur: (o.frames ?? 1) / (o.fps ?? 30), w, h,
     exportSize: [w, h], scale: 1, image: 'jpeg', jpegQuality: 0.92, cfg: pickCfg(cfg), set: o.set, light: o.light, camera: o.camera, cast,
-    actions: o.actions ?? [], props: o.props ?? [], post: o.post ?? {} };
+    actions: o.actions ?? [], props: o.props ?? [], post: o.post ?? {}, life: o.life ?? null };
 }
 
 let stats = { stills: 0, seconds: 0 };
@@ -33,7 +34,8 @@ async function shoot(w: Worker, j: any, times: number[] = [0]): Promise<string[]
   const t0 = Date.now();
   // one load per job at the real frame rate (motion reads fps: run cadence, blink frames); frame i = round(t * fps)
   const fps = j.fps ?? 30;
-  await w.load({ ...j, t0: 0, frames: Math.round(Math.max(...times) * fps) + 1 });
+  const info: any = await w.load({ ...j, t0: 0, frames: Math.round(Math.max(...times) * fps) + 1 });
+  for (const m of info?.warnings ?? []) console.log(`  ${j.id}: ${m}`);
   for (const t of times) out.push((await w.frame(Math.round(t * fps))).data);
   stats.stills += times.length; stats.seconds += (Date.now() - t0) / 1000;
   return out;
@@ -195,11 +197,13 @@ async function seriesSheets(w: Worker, cfg: any, project: string) {
   const spec = (k: string, id?: string) => Object.fromEntries(Object.entries(findCharacter(project, id ?? py.cast[k].character)).filter(([x]) => !VISUAL_DROP.has(x)));
   const out = ensureDir(path.join(pdir, 'preview'));
   const mk = (o: any) => ({ ...job(cfg, { ...o, cast: {} }), cast: Object.fromEntries(Object.entries(o.cast ?? {}).map(([k, v]: any) =>
-    [k, { spec: spec(v.character ? '' : k, v.character), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal, floor: v.floor, emotion: v.emotion, still: v.still } }])) });
+    [k, { spec: spec(v.character ? '' : k, v.character), entry: { at: v.at ?? [0, 0], facing: v.facing ?? 'camera', decal: v.decal, floor: v.floor, groundFrom: v.groundFrom, emotion: v.emotion, still: v.still } }])) });
   const camOf = (c: any, on: string) => ({ preset: 'wide', on, params: { pos: c.pos, look: c.look, lens: c.lens } });
   const gap = L.gap ?? 4.3, cast: any = {}; // lineup.gap: spacing between line-up spots (small creatures stand closer)
   keys.forEach((k, i) => { cast[k] = { at: [(i - (keys.length - 1) / 2) * gap, L.z ?? 0.5] }; });
   const cam = L.camera ?? { pos: [0, 5.2, 7 + keys.length * 4], look: [0, 4.2, 0], lens: 44 };
+  const only = (process.env.VIEWS ?? '').split(',').filter(Boolean); // VIEWS=a,b: only those views (and no line-up)
+  if (!only.length) {
   const j = mk({ id: 'lineup', w: 1600, h: 1000, quality: 'full', set: L.set ?? { kit: 'park', night: false }, light: L.light ?? { rig: 'day.exterior' },
     camera: camOf(cam, keys[0]), cast, post: { dof: false, grade: L.grade ?? 'neutral' } });
   const [img] = await shoot(w, j);
@@ -207,12 +211,24 @@ async function seriesSheets(w: Worker, cfg: any, project: string) {
   const jpg = await w.sheet({ cells: [{ src: img, label: [`projects/${project}/characters`, `${names} (left to right)`] }], cols: 1, cellW: 1600, cellH: 1000, labelH: 56,
     title: `${py.name ?? project}: cast line-up (${(L.light ?? {}).rig ?? 'day.exterior'}, ${(L.set ?? {}).kit ?? 'park'}) - local three.js render`, quality: 0.88 });
   fs.writeFileSync(path.join(out, 'lineup.jpg'), jpg); console.log(`wrote projects/${project}/preview/lineup.jpg`);
+  }
   for (const v of L.views ?? []) {
+    if (only.length && !only.includes(v.name)) continue;
     const vc = v.cast ?? {}, on = Object.keys(vc)[0] ?? keys[0];
     // a view may set w/h (default 1080x1920), actions (sit, ride, point...) and props (eggs, nests...); a cast entry may name `character:` (a second copy)
-    const vj = mk({ id: v.name, w: v.w ?? 1080, h: v.h ?? 1920, quality: 'full', set: v.set, light: v.light, camera: camOf(v.camera, on), cast: vc, actions: v.actions, props: v.props, post: { grade: v.grade ?? L.grade ?? 'neutral', dof: v.dof ?? true } });
-    const [vi] = await shoot(w, vj);
+    const vj = mk({ id: v.name, w: v.w ?? 1080, h: v.h ?? 1920, quality: 'full', set: v.set, light: v.light, camera: camOf(v.camera, on), cast: vc, actions: v.actions, props: v.props, life: v.life, post: { grade: v.grade ?? L.grade ?? 'neutral', dof: v.dof ?? true } });
+    const [vi] = await shoot(w, vj, [v.t ?? 0]); // a view may show a moment later than 0 (t: seconds), e.g. walkers mid-stride
     fs.writeFileSync(path.join(out, `${v.name}.jpg`), Buffer.from(vi, 'base64')); console.log(`wrote projects/${project}/preview/${v.name}.jpg`);
+    const clip = Number(process.env.CLIP ?? v.clip ?? 0); // CLIP=seconds: also a short draft MP4 of the view (540x960, 15 fps) to see it move
+    if (clip > 0) {
+      const fps = 15, n = Math.round(clip * fps), cj = { ...vj, w: 540, h: 960, quality: 'draft', fps };
+      const frames = await shoot(w, cj, Array.from({ length: n }, (_, i) => i / fps));
+      const tmp = ensureDir(path.join(ROOT, 'out', 'build', project, 'clips', v.name));
+      frames.forEach((f, i) => fs.writeFileSync(path.join(tmp, `f${String(i).padStart(4, '0')}.jpg`), Buffer.from(f, 'base64')));
+      const mp4 = path.join(out, `${v.name}.mp4`);
+      await run('ffmpeg', ['-loglevel', 'error', '-y', '-framerate', String(fps), '-i', path.join(tmp, 'f%04d.jpg'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '22', mp4]);
+      console.log(`wrote projects/${project}/preview/${v.name}.mp4 (${clip} s draft)`);
+    }
   }
 }
 

@@ -429,6 +429,30 @@ function addAccessories(rig, list, { HR, eyeY, eyeAng }, D, F) {
         const card = rbox(0.42, 0.55, 0.04, plastic(a.card ?? '#f4f4f0', { roughness: 0.4 }), 0.03); card.position.set(0, -0.2, D.torD / 2 + 0.04); rig.torso.add(card);
         break;
       }
+      case 'chain': { // a chain of office: a U of round links over the shoulders and down the chest, a big medallion (color = metal)
+        const m = metal(a.color ?? '#d8b04a'), n = a.links ?? 13, top = D.torH / 2 - 0.02, dip = a.dip ?? 0.95;
+        for (let i = 0; i < n; i++) {
+          const u = i / (n - 1), x = (u * 2 - 1) * (D.torW / 2 - 0.2), yy = top - dip * Math.sin(Math.PI * u);
+          const k = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 14), m)); k.rotation.x = Math.PI / 2;
+          k.position.set(x, yy, D.torD / 2 + 0.04); rig.torso.add(k);
+        }
+        for (const s of [-1, 1]) for (let j = 1; j <= 2; j++) { // over the shoulder tops, toward the back
+          const k = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 14), m));
+          k.position.set(s * (D.torW / 2 - 0.2), top + 0.02, D.torD / 2 - j * 0.32); rig.torso.add(k);
+        }
+        const md = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 28), m)); md.rotation.x = Math.PI / 2;
+        md.position.set(0, top - dip - 0.24, D.torD / 2 + 0.06); rig.torso.add(md);
+        if (a.gem) { const g = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), plastic(a.gem, { roughness: 0.2, clearcoat: 1 }))); g.position.set(0, top - dip - 0.24, D.torD / 2 + 0.12); g.scale.z = 0.6; rig.torso.add(g); }
+        break;
+      }
+      case 'whistle': { // a whistle on a cord round the neck (color = the cord; metal = the whistle)
+        const cord = rbox(0.05, 0.85, 0.04, plastic(c), 0.02);
+        for (const s of [-1, 1]) { const k = cord.clone(); k.position.set(s * 0.24, D.torH / 2 - 0.38, D.torD / 2 + 0.03); k.rotation.z = s * -0.3; rig.torso.add(k); }
+        const wm = metal(a.metal ?? '#c8ccd4');
+        const w = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.36, 16), wm)); w.rotation.z = Math.PI / 2; w.position.set(0.06, D.torH / 2 - 0.86, D.torD / 2 + 0.1); rig.torso.add(w);
+        const bell = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), wm)); bell.position.set(0.2, D.torH / 2 - 0.9, D.torD / 2 + 0.1); rig.torso.add(bell);
+        break;
+      }
     }
   }
 }

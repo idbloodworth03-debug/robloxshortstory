@@ -4,7 +4,7 @@
 // back legs) so every motion works on it: walk/run (a trot), jump, look, turn, emote. rig.face is null (no printed
 // decal); rig.blink(k) closes the bead eyes. Glossy toy plastic, rounded shapes, bead eyes; never a real species'
 // branded design, never a catalog creature.
-//   critter: { kind: puppy|kitten|bunny|fox|owl|duckling|piglet|toad|lamb|snail, color, color2, color3, scale }
+//   critter: { kind: puppy|kitten|bunny|fox|owl|duckling|piglet|toad|lamb|snail|goat|chicken, color, color2, color3, scale }
 //   blob:    { color, belly, sprout, cheek, scale, leaves (2|3) }    a knee-high lumpy blob: mismatched googly eyes, one tooth, a sprout
 //   beast:   { kind: dragon|griffin, color, color2, accent, wing, scale, wings (0 folded .. 1 open), saddle, blanket,
 //              eyes: 'googly'|'bead', tooth, crest }   about twice a figure's height; rig.saddle is the seat for a rider
@@ -57,6 +57,8 @@ const CRITTERS = {
   toad: { color: '#7a9a4a', color2: '#d8d8a0', color3: '#5a7a34', legLen: 0.35, body: [1.7, 0.8, 1.5], head: null, toad: true },
   lamb: { color: '#f6f4ee', color2: '#3a3634', color3: '#f2b8c0', legLen: 0.7, body: [1.4, 1.2, 1.8], head: [0.95, 1.0, 1.0], ears: 'side', tail: 'puff', fluffy: true, darkFace: true },
   snail: { color: '#c8b49a', color2: '#3fb3a8', color3: '#f4ead2', legLen: 0.12, body: [1.1, 0.7, 2.2], head: null, snail: true }, // color = the soft body, color2 = the shell, color3 = its spiral
+  goat: { color: '#f2ece0', color2: '#e2d6c2', color3: '#8a7a68', legLen: 0.95, body: [1.25, 1.15, 1.95], head: [0.85, 1.0, 1.15], ears: 'side', tail: 'stub', horns: '#b8ab98', beard: true, nose: '#3a3030' }, // color3 = hooves
+  chicken: { color: '#f6f2ea', color2: '#ffffff', color3: '#f2a23a', legLen: 0.45, bird: true, body: [1.15, 1.15, 1.35], head: [0.78, 0.85, 0.82], beak: 'peck', wings: true, comb: '#e2403a', tail: 'fan' }, // color3 = beak and feet
 };
 
 export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, collar = null, bow = null } = {}) {
@@ -65,8 +67,10 @@ export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, 
   const L = K.legLen, [bw, bh, bl] = K.body;
   const body = G(); body.name = 'BODY'; body.position.y = L + bh / 2; root.add(body);
   const legMat = K.socks ? toy(K.color3) : toy(K.darkFace ? K.color2 : K.color);
+  const hoofMat = K.horns ? toy(K.color3) : null; // goats: dark hooves at the bottom of each leg
   const leg = (x, z, front) => { const p = G(); p.position.set(x, front ? -bh / 2 + 0.05 : L, z);
     const lh = L + 0.05; put(p, rbox(K.bird ? 0.16 : 0.36, lh, K.bird ? 0.16 : 0.4, K.bird ? toy(K.color3) : legMat, K.bird ? 0.05 : 0.14), 0, -lh / 2, 0);
+    if (hoofMat) put(p, rbox(0.38, 0.2, 0.42, hoofMat, 0.06), 0, -lh + 0.1, 0);
     if (K.bird) put(p, rbox(0.5, 0.1, 0.55, toy(K.color3), 0.04), 0, -lh + 0.05, 0.12);
     return p; };
   const eyes = [];
@@ -114,6 +118,12 @@ export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, 
     if (K.tongue) put(head, rbox(0.22, 0.08, 0.26, toy('#f07a8a'), 0.04), 0.05, hh * 0.04, fz + 0.32);
     if (K.beak === 'hook') { const b = put(head, cone(0.16, 0.42, K.color3), 0, hh * 0.32, fz + 0.06); b.rotation.x = Math.PI + 0.5; }
     if (K.beak === 'bill') put(head, rbox(0.62, 0.18, 0.5, toy(K.color3), 0.08), 0, hh * 0.3, fz + 0.16);
+    if (K.beak === 'peck') { const b = put(head, cone(0.13, 0.32, K.color3, 4), 0, hh * 0.36, fz + 0.12); b.rotation.x = Math.PI / 2; }
+    if (K.comb) { for (const [x, y, r] of [[0, 0.08, 0.15], [0, 0.2, 0.13], [0, 0.0, 0.12]]) put(head, ball(r, K.comb, 0.6, 1, 1), x, hh * 0.92 + y * 0.6, -0.15 + y);
+      put(head, ball(0.1, K.comb, 0.6, 1.4, 0.8), 0, hh * 0.12, fz + 0.02); } // the comb on top, the wattle under the beak
+    if (K.horns) for (const s of [-1, 1]) { const h = put(head, new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.08, 8, 14, Math.PI * 0.75), toy(K.horns)), s * hw * 0.22, hh + 0.02, -0.12);
+      h.rotation.set(0, Math.PI / 2, Math.PI * 0.1); shadowed(h); }
+    if (K.beard) put(head, cone(0.14, 0.4, K.color2, 8), 0, -0.02, fz - 0.05).rotation.x = Math.PI;
     const ey = K.bird ? hh * 0.58 : K.muzzle || K.snout ? hh * 0.62 : hh * 0.55, ex = hw * (K.bird ? 0.22 : 0.24), er = K.bird && K.eyeRing ? 0.17 : 0.13;
     for (const s of [-1, 1]) { if (K.eyeRing) put(head, ball(0.27, K.color2, 1, 1, 0.4), s * ex, ey, fz - 0.02); if (K.eyeRing) put(head, ball(0.21, K.eyeRing, 1, 1, 0.4), s * ex, ey, fz + 0.03);
       const e = eye(er); put(head, e, s * ex, ey, fz + (K.eyeRing ? 0.06 : -0.02)); eyes.push(e); }
@@ -144,6 +154,7 @@ export function makeCritter({ kind = 'puppy', color, color2, color3, scale = 1, 
     if (K.tail === 'long') for (let i = 0; i < 7; i++) put(body, ball(0.16 - i * 0.008, K.color), 0, bh * 0.1 + Math.sin(i * 0.35) * 1.1, tz - 0.1 - Math.cos(i * 0.35) * 0.4 * (i > 0 ? 1 : 0) - i * 0.12);
     if (K.tail === 'puff') put(body, ball(0.32, K.color2 === '#3a3634' ? K.color : K.color2), 0, bh * 0.1, tz);
     if (K.tail === 'bushy') { const t = put(body, ball(1, K.color, 0.42, 0.42, 0.9), 0, bh * 0.05, tz - 0.6); t.rotation.x = 0.5; put(t, ball(1, K.color2, 0.8, 0.8, 0.35), 0, 0, -0.85); }
+    if (K.tail === 'fan') for (let i = -1; i <= 1; i++) { const f = put(body, ball(1, K.color, 0.12, 0.5, 0.3), i * 0.18, bh * 0.25, tz - 0.05); f.rotation.x = -0.5; f.rotation.z = i * 0.35; }
     if (K.tail === 'curl') { const t = put(body, new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.05, 6, 12, Math.PI * 1.6), toy(K.color)), 0, bh * 0.2, tz - 0.08); t.rotation.y = Math.PI / 2; shadowed(t); }
     if (collar) put(head, new THREE.Mesh(new THREE.TorusGeometry(hw * 0.42, 0.07, 8, 24), toy(collar)), 0, 0.05, 0).rotation.x = Math.PI / 2;
     if (bow) { for (const s of [-1, 1]) { const b = put(head, cone(0.2, 0.34, bow, 4), s * 0.18, hh + 0.05, -0.1); b.rotation.z = s * Math.PI / 2; } put(head, ball(0.1, bow), 0, hh + 0.05, -0.1); }

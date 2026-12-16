@@ -53,6 +53,8 @@ accessories:                  # side: R (default, the character's right) or L
   - { type: scarf, color: '#...', side: R }
   - { type: lanyard, color: '#d84a3a', card: '#f4f4f0' }       # a blank card
   - { type: goggles, color: '#...', lens: '#c87a3a', strap: '#2a2622', lift: 0.36 }   # pushed up on the forehead (lift above the eyes)
+  - { type: chain, color: '#d8b04a', links: 13, dip: 0.95, gem: '#c8402a' }   # a chain of office: links over the shoulders, a medallion
+  - { type: whistle, color: '#5a3a22', metal: '#c8ccd4' }   # a whistle on a cord round the neck
 decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]   # the allowed expressions (a locked set);
                               # missing or empty = all eight; asking for one not listed shows `default`
 special: late-guest           # optional: a non-standard figure from engine/figures/specials.js (then `params:`)

@@ -1,0 +1,20 @@
+# Nine Hours: Teo's little sister (silent). She counts the goats in the mine. Schema: characters/README.md
+id: pip
+name: Pip
+lock: >-
+  A seven-year-old girl as a blocky toy figure, small. Warm tan skin. Black hair in two pigtails. Face decal: round eyes
+  with a catchlight, arched brows, a wide smile, blush. A teal dress with a cream laced bodice and sash, red shoes.
+build: { height: 0.8, width: 0.9 }
+skin: '#c8925f'
+face:
+  eyes: { shape: round, size: 1.1, spacing: 0.09, y: 0.46, catchlight: true }
+  brows: { style: arched, gap: 0.2, len: 0.065, thickness: 0.024 }
+  mouth: { style: smile, width: 0.06, y: 0.74 }
+  extras: [blush]
+hair: { style: pigtails, color: '#221610' }
+torso: { color: '#2f8a86', material: fabric, print: { type: dress, color: '#f6eedc', sash: '#f6eedc' } }
+arms: { sleeves: short }
+legs: { type: skirt, color: '#2f8a86', skirtLength: 1.4 }
+feet: { type: shoes, color: '#c83a2e' }
+decals: [default, blink, happy, sad, scared, shocked]
+voice: null

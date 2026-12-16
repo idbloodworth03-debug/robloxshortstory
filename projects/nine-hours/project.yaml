@@ -1,0 +1,91 @@
+# Nine Hours: a sci-fi-short story in two parts (a meteor, nine hours, one bridge, an old silver mine). The bible is
+# bible.md; each part is projects/nine-hours/<video-id>/video.yaml. Only the narrator (Teo) speaks; everyone else is
+# silent on screen. Every outdoor shot has background life (`life:` on the shot: townsfolk and animals).
+name: Nine Hours
+format: sci-fi-short
+
+cast:                                                 # project-local characters (projects/nine-hours/characters/)
+  teo:        { character: teo,        role: hero }   # the narrator: Kokoro am_adam at about 1.3x (the only voice)
+  pip:        { character: pip,        role: kind }   # his little sister
+  gran:       { character: gran,       role: elder }  # forty years in the silver mine; the whistle
+  mayor:      { character: mayor,      role: other }
+  astronomer: { character: astronomer, role: other }  # the man from the observatory
+  biscuit:    { character: biscuit,    role: creature } # the family goat
+
+overrides:
+  overlays:
+    text:
+      label: 'IN THIS TOWN...'
+
+lineup:                                               # the NEW SERIES sheets: node engine/render/samples.ts series nine-hours
+  keys: [teo, pip, gran, mayor, astronomer, biscuit]
+  set: { kit: village.square, night: false, params: { stage: false, market: true } }
+  light: { rig: day.exterior }
+  grade: daylight
+  z: 10
+  gap: 3.2
+  camera: { pos: [0, 4.4, 34], look: [0, 3.6, 10], lens: 34 }   # lens = vertical field of view in degrees
+  views:
+    # 1. Noon in the square (wide): the new star in daylight over the mountain and its observatory, the market busy
+    #    (townsfolk walking, carrying, chatting; chickens, goats, dogs), birds circling. Teo and Pip small, looking up.
+    - name: set-square-noon
+      set: { kit: village.square, night: false, params: { stage: false, market: true, bunting: false, mountain: { at: [-20, -195], r: 115 } } }
+      light: { rig: day.exterior }
+      camera: { pos: [12, 8, 28], look: [-6, 14, -40], lens: 66 }
+      t: 1.4
+      cast:
+        teo: { at: [2.6, 6.5], facing: 195 }
+        pip: { at: [0.8, 7.4], facing: 185 }
+      actions:
+        - { who: teo, do: look, target: 'prop:star', at: 0, dur: 0.01 }
+        - { who: pip, do: point, target: 'prop:star', at: 0, rise: 0.01, dur: 9 }
+      props:
+        - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 10 } }
+        - { kind: birdFlock, id: birds, at: [8, -22], y: 26, params: { n: 12, r: 10, size: 0.7 } }
+      life: { people: 18, chickens: 7, goats: 3, dogs: 2, seed: 3 }
+    # 2. The mountain path: the astronomer running down from the observatory toward the town (L08), seen from above
+    #    the north side of the square; goats and chickens on the grass, a few townsfolk.
+    - name: set-mountain
+      set: { kit: village.square, night: false, params: { stage: false, market: true, mountain: { at: [-20, -195], r: 115 } } }
+      light: { rig: day.exterior }
+      camera: { pos: [-2, 18, -36], look: [-18, 30, -190], lens: 60 }
+      t: 1.0
+      cast:
+        astronomer: { at: [-19, -84], facing: 10 }
+      actions:
+        - { who: astronomer, do: run, to: [-14, -40], at: 0 }
+      props:
+        - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 7 } }
+      life: { people: 8, chickens: 5, goats: 4, near: 14, far: 90, seed: 8 }
+    # 3. The observatory on the flat top at noon: the astronomer at his door looking up, the telescope out of the slit
+    #    toward the new star.
+    - name: set-observatory
+      set: { kit: village.square, night: false, params: { stage: false, market: false, mountain: { at: [-20, -195], r: 115, aim: [169, 32] } } }
+      light: { rig: day.exterior }
+      camera: { pos: [6, 108, -158], look: [-18, 98, -196], lens: 62 }
+      cast:
+        astronomer: { at: [-13, -187], facing: 40, floor: ground, groundFrom: 100, decal: scared }
+      actions:
+      props:
+        - { kind: newStar, id: star, at: [0, -300], y: 165, params: { r: 10 } }
+    # 4. Five o'clock at the bridge (the jam): the river, the one stone bridge, a cart stuck on it with a wheel off, the
+    #    next cart's hay going to the goats, the whole town queued back through the gate; the mountain behind the town.
+    - name: set-bridge
+      set: { kit: village.gate, night: false, params: { open: 1, river: { z: -28, w: 12 }, mountain: { at: [10, 210], r: 115 } } }
+      light: { rig: day.exterior }
+      camera: { pos: [8, 17, -64], look: [0, 3, -14], lens: 58 }
+      t: 1.2
+      cast:
+        teo: { at: [6.5, -12.5], facing: 200 }
+      props:
+        - { kind: cart, id: cart1, at: [0.2, -27.6], y: 2.66, facing: 172, params: { load: crates, wheelOff: true } }
+        - { kind: cart, id: cart2, at: [-0.4, -11.5], facing: 176, params: { load: hay, eaten: 0.35 } }
+        - { kind: cart, id: cart3, at: [0.8, 0.5], facing: 182, params: { load: sacks, color: '#7a4e2e' } }
+      life:
+        step: 3.6
+        seed: 5
+        crowds:
+          - { kind: queue, from: [0, 7], to: [0, -18], n: 30, width: 5.2, goats: 4, chickens: 3 }
+          - { kind: queue, from: [0, -21], to: [0, -34], n: 4, width: 2.0 }
+        goats: 2
+        dogs: 1

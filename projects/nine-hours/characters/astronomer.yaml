@@ -1,0 +1,22 @@
+# Nine Hours: the man from the observatory on the mountain (silent). He brings the news. Schema: characters/README.md
+id: astronomer
+name: The Astronomer
+lock: >-
+  A tall, thin older man as a blocky toy figure. Light skin. Grey side-parted hair. Face decal: dot eyes behind round
+  silver glasses, worried brows, a small line mouth. A night-blue robe to the floor with a silver neck and hem and a
+  silver belt, brown shoes.
+build: { height: 1.08, width: 0.9 }
+skin: '#e8bf98'
+face:
+  eyes: { shape: dot, size: 1.0, spacing: 0.086, y: 0.46 }
+  brows: { style: worried, gap: 0.2, len: 0.075, thickness: 0.026 }
+  mouth: { style: line, width: 0.045, y: 0.76 }
+hair: { style: side-part, color: '#9a9894' }
+torso: { color: '#283c6e', material: fabric, print: { type: tunic, neck: '#d8dce4', lace: '#d8dce4', belt: '#c8ccd4' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#283c6e', skirtLength: 1.9, hem: '#d8dce4' }
+feet: { type: shoes, color: '#5a3a22' }
+accessories:
+  - { type: glasses, color: '#a8acb4', shape: round }
+decals: [default, blink, scared, shocked]
+voice: null

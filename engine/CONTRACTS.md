@@ -97,6 +97,12 @@ shots:
       - { kind: takeoutBox, id: food, attach: brody.handL }   # rides <cast>.handR|handL|head|body without posing the arm;
         # + offset [x,y,z] (in the part's frame), rot [deg x,y,z], scale. A prop with a grip (takeoutBox) hangs from it.
       - { kind: sandal, id: lost, at: [-1, -7], facing: 30, y: 0, params: { color: '#2fb35a', tipped: true } }
+    life:                     # background life (outdoor sets; indoor: true for a room): silent townsfolk + animals
+      people: 14              # placed in the open ground the camera sees, off the cast and the lens lines, on the real
+      chickens: 6             # ground (never under a roof, never in water); + goats dogs cats lambs piglets ducks, near,
+      goats: 2                # far, castClear, spread, area, avoid, kids, seed, step, slope (full list: render/life.js)
+      crowds: [ { kind: queue, from: [0, 7], to: [0, -18], n: 30, width: 5 }, { kind: gather, at: [0, -4], n: 20 } ]
+      cues: [ { at: L04, do: look, target: 'prop:flock' }, { at: L10, do: run, target: [0, -4] } ]
     post: { grade: night, dof: auto, bloom: auto, motionBlur: auto, exposure: 1.25 }
     fx:                       # edit effects applied in the export stage (2D)
       - { do: punch, at: 'L03@door', scale: 1.15, frames: 4 }
@@ -209,8 +215,21 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - sci-fi props (sets/props-scifi.js): skyMoon (`r color halo glow lit craters seed`; faces the lens, ignores fog: place it
   200-320 out and high; key `lit` 1 -> 0.15 -> 1 for a blink), handLantern (`on color k lit`; a light source under
   night.exterior; `attach: <cast>.handR`).
+- impact props (sets/props-impact.js): newStar (`r color rays twinkle`; key `lit`, `r`; faces the lens), meteor (`r heat
+  glow tail dir spin color fire seed`; keys `heat glow tail`: a lumpy rock with lit cracks, a halo and a tail), birdFlock
+  (`n r color size speed rise leaveAt dir seed`: circling birds that all fly off at `leaveAt` seconds), observatory (`r h wall
+  dome trim door slit scope lit aim: [az, el]`), mountain (`r h top color rock snow path pathColor haze hazeColor seed`: a
+  big green mountain with a zigzag path toward +z, matte and fog-free with its own baked haze), river (`len w color bank
+  bankW`; marked water: nothing stands in it), stoneBridge (`len w rise span color cap wall`), cart (`color wheel load:
+  hay|crates|sacks|none wheelOff`; key `eaten`).
+- a prop may set `userData.tick(t)` (t = shot seconds); the runtime calls it every frame (twinkle, spin, flocks). Groups
+  marked `userData.dynamic = true` stay out of the static set merge (keeps vertex colours and moving parts).
+- `village.square` / `village.gate` params.mountain: true | { at: [x, z], r, h, top, snow, lit, aim } (the observatory
+  mountain; anchors mountain_top, observatory, path_foot); `village.gate` params.river: true | { z (-28), w (12) } (river
+  + stone bridge on the road; anchors bridge, bridge_near, bridge_far).
 - critters (`special: critter`, params.kind): the existing kinds plus `snail` (eye stalks, a spiral shell; colors
-  color/color2 shell/color3 spiral). Hair styles add `pigtails`.
+  color/color2 shell/color3 spiral), `goat` (horns, beard, hooves) and `chicken` (comb, wattle, fan tail). Hair styles
+  add `pigtails`. Accessories add `chain` (chain of office) and `whistle` (characters/README.md).
 - shot props take `keys: [{ at, dur, ease, pos, y, rot, facing, scale, show, arc, spin, pose: {...} }]` (applied in order;
   numbers in `pose` blend, others switch when the key ends) and `from` / `until` (shown only between). Camera params take
   `keys: [{ at, dur, ease, pos, look, lens }]`; `follow` takes `offset: [x,y,z]` (world) and `aim: [x,y,z]` (from the subject).
@@ -226,7 +245,9 @@ Registries (names used in video.yaml; each module exports a `REGISTRY` object ke
 - shots (`preset:`): `xcu cu mcu medium two-shot ots wide insert low-pov overhead follow walk-with orbit freeze`
 - post grades (`grade:`): `neutral night dread goofy sad hype chill suspense sunset neon ash`
 - NEW SERIES sheets: `node engine/render/samples.ts series <project>` renders the cast line-up and the set views from
-  project.yaml's `cast` and `lineup:` block into projects/<p>/preview/ (see seriesSheets in engine/render/samples.ts)
+  project.yaml's `cast` and `lineup:` block into projects/<p>/preview/ (see seriesSheets in engine/render/samples.ts).
+  A view takes `t` (the moment to show, seconds), `life:`, and cast `floor` / `groundFrom`. `VIEWS=a,b` renders only
+  those views (no line-up); `CLIP=6` also writes a 6 s draft MP4 of each view (540x960, 15 fps) to check motion.
 
 ## The Python side
 

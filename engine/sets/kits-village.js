@@ -2,13 +2,18 @@
 //   village.square  the cobbled plaza: a ring of timber-frame cottages, the well, market stalls, a wooden stage,
 //                   bunting and flags, lantern posts; hills, a castle on a hill and the old watchtower behind
 //   village.gate    the palisade and the village gate across z 0; the cobbled street and cottages inside (+z); the
-//                   dirt road out into the green hills outside (-z); the castle hill behind the village
+//                   dirt road out into the green hills outside (-z); the castle hill behind the village. river: true |
+//                   { z (-28), w (12) } runs a river across the road with one stone bridge on it (anchors bridge,
+//                   bridge_near, bridge_far); mountain: true | { at, r, h, ... } puts the observatory mountain behind
+//                   the village instead of the castle
 //   village.tower   the Great Tower on a broad hill (door toward +z), the climbers' flagpoles, chutes to hay, a path
 //                   down; the town far below on the low land (y -hill). Params: hill (30), towerH (110), open (door
 //                   0..1), beacon (0..1), clouds, flags: [{ color, raise, mark }], poleH, poleMark (a gold record ring on
 //                   every pole, 0..1 up it)
 //   (village.square also takes statue: true, the founders' statue, and greatTower: true, the Great Tower on its
-//   hill in the backdrop instead of the old watchtower, with beacon 0..1)
+//   hill in the backdrop instead of the old watchtower, with beacon 0..1; or mountain: true | { at: [x, z], r, h, top,
+//   snow, lit }, a big mountain over the town with the observatory on its flat top and a path down toward the town,
+//   instead of the castle and the watchtower; anchors mountain_top, observatory, path_foot)
 //   village.meadow  the wilds outside town: rolling hills, a big old tree, a pond, rocks and flowers, a little camp
 //                   (tent, campfire, log), a straw training post; the watchtower on its hill; the village far off
 // Params (all optional): seed, stage (square, default true), market (default true), well (default true),
@@ -55,8 +60,19 @@ function cottageAt(ctx, x, z, facingDeg, k, extra = {}) {
   walls.push(c);
   return c;
 }
-function backdrop(ctx, { castle = [60, -215], tower = [-75, -170], great = null, hills = true, clouds = true, far = 1 } = {}) {
+/** The mountain over the town: the observatory on its flat top, a zigzag path down the face that looks toward `facing`
+ *  (0 = +z). Anchors: mountain_top, observatory (by its door), path_foot (where the path meets the valley). */
+function mountainAt(ctx, [mx, mz], facing = 0) {
+  const { g, place, anchors } = ctx, M = { r: 125, h: 92, top: 11, ...(ctx.mountainParams ?? {}) };
+  const f = (facing * Math.PI) / 180, fx = Math.sin(f), fz = Math.cos(f);
+  place(g, 'mountain', M, [mx, mz], facing, -0.3, 'mountain');
+  place(g, 'observatory', { lit: M.lit ?? 0, aim: M.aim ?? [0, 38] }, [mx, mz], facing, M.h - 0.3, 'observatory');
+  anchors.mountain_top = [mx, M.h, mz]; anchors.observatory = [mx + fx * 8.5, M.h - 0.3, mz + fz * 8.5];
+  anchors.path_foot = [mx + fx * M.r * 0.95, 0, mz + fz * M.r * 0.95];
+}
+function backdrop(ctx, { castle = [60, -215], tower = [-75, -170], great = null, mountain = null, hills = true, clouds = true, far = 1 } = {}) {
   const { g, place, rnd, anchors } = ctx;
+  if (mountain) mountainAt(ctx, mountain, 0);
   if (hills) {
     const H = [[-160, -230, 90, 30, '#8cc866'], [-40, -250, 110, 34, '#7cbd58'], [100, -245, 100, 28, '#93cf6c'], [210, -200, 80, 24, '#86c460'],
       [-230, -150, 70, 20, '#90cb6a'], [200, -120, 60, 16, '#7fbf5c'], [-120, -190, 60, 18, '#9ad070']];
@@ -111,6 +127,7 @@ export function villageScene(g, S, P, ctx) {
     for (let i = 0; i < 10; i++) { const a = rnd() * Math.PI * 2, r = 19 + rnd() * 5; place(g, 'flowers', { n: 10, r: 1.6, seed: i + 3 }, [Math.cos(a) * r, Math.sin(a) * r - 4], 0); }
     if (P.statue) { place(g, 'founderStatue', {}, [9.5, -10.5], -28, 0, 'statue'); anchors.statue = [8.2, 0, -7.6]; }
     if (P.greatTower) { C.greatParams = { lit: P.beacon ?? 0, clouds: 0.72 }; backdrop(C, { tower: null, great: [28, -190], castle: [-100, -225], clouds: P.clouds ?? !night }); }
+    else if (P.mountain) { C.mountainParams = typeof P.mountain === 'object' ? P.mountain : {}; backdrop(C, { castle: null, tower: null, mountain: C.mountainParams.at ?? [-30, -250], clouds: P.clouds ?? !night }); }
     else backdrop(C, { clouds: P.clouds ?? !night }); // daytime puffs off at night (they read as white blobs on the star sky)
     Object.assign(anchors, { center: [0, 0, -2], plaza: [0, 0, -4], road_east: [26, 0, -4], spot_l: [-3.5, 0, -2], spot_r: [3.5, 0, -2] });
   } else if (area === 'gate') {
@@ -125,6 +142,14 @@ export function villageScene(g, S, P, ctx) {
       if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
     roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); roadGeo.setIndex(idx); roadGeo.computeVertexNormals();
     const rd = new THREE.Mesh(roadGeo, dirt()); rd.receiveShadow = true; g.add(rd);
+    const RV = P.river ? { z: -28, w: 12, ...(typeof P.river === 'object' ? P.river : {}) } : null;
+    const wet = (z, pad = 3) => !!RV && Math.abs(z - RV.z) < RV.w / 2 + pad;
+    if (RV) { // the river across the road out, one stone bridge on the road
+      const bx = curve.getPointAt(Math.min(1, Math.max(0, -RV.z / 150))).x, BL = RV.w + 12;
+      place(g, 'river', { len: 420, w: RV.w }, [0, RV.z], 90, 0, 'river');
+      const br = place(g, 'stoneBridge', { len: BL, w: 6.5, span: RV.w + 0.5, rise: 2.6 }, [bx, RV.z], 0, 0, 'bridge');
+      anchors.bridge = [bx, br.userData.crown[1], RV.z]; anchors.bridge_near = [bx, 0, RV.z + BL / 2 + 2]; anchors.bridge_far = [bx, 0, RV.z - BL / 2 - 2];
+    }
     let k = Number(P.seed ?? 20);
     if (P.houses !== false) {
       for (const z of [13, 29, 45]) { cottageAt(C, -14 - rnd() * 2, z, 90, k++); cottageAt(C, 14 + rnd() * 2, z + 6, -90, k++); }
@@ -133,13 +158,15 @@ export function villageScene(g, S, P, ctx) {
       place(g, 'bunting', { len: 22, sag: 1.6, colors: BUNT }, [0, 18], 0, 11.5);
     }
     for (let i = 0; i < 26; i++) { const x = (rnd() - 0.5) * 140, z = -14 - rnd() * 110; if (Math.abs(x - curve.getPointAt(Math.min(1, (-z) / 150)).x) < 9) continue;
+      if (wet(z, 4)) { rnd(); rnd(); rnd(); continue; } // keep the seeded layout: the same draws as a placed tree
       place(g, rnd() < 0.35 ? 'pine' : 'tree', { scale: 0.9 + rnd() * 0.7, seed: i, leaf: ['#4f9a45', '#5aa64a', '#6ab055'][i % 3] }, [x, z], rnd() * 360); }
-    for (let i = 0; i < 14; i++) place(g, 'flowers', { n: 12, r: 2.2, seed: i + 30 }, [(rnd() - 0.5) * 80, -8 - rnd() * 60], 0);
-    for (let i = 0; i < 6; i++) place(g, 'rock', { scale: 0.8 + rnd() * 0.9, color: '#a8a39a' }, [(rnd() - 0.5) * 70, -12 - rnd() * 50], rnd() * 360);
+    for (let i = 0; i < 14; i++) { const x = (rnd() - 0.5) * 80, z = -8 - rnd() * 60; if (!wet(z)) place(g, 'flowers', { n: 12, r: 2.2, seed: i + 30 }, [x, z], 0); }
+    for (let i = 0; i < 6; i++) { const sc = 0.8 + rnd() * 0.9, x = (rnd() - 0.5) * 70, z = -12 - rnd() * 50, f = rnd() * 360; if (!wet(z)) place(g, 'rock', { scale: sc, color: '#a8a39a' }, [x, z], f); }
     // hills both ways: the wilds outside (-z) and, behind the village (+z), the castle on its hill
     for (const [x, z, r, h, c] of [[-90, -170, 80, 26, '#8cc866'], [40, -190, 90, 30, '#7cbd58'], [140, -140, 70, 22, '#93cf6c'], [-160, -90, 60, 18, '#86c460']]) place(g, 'hill', { r, h, color: c }, [x, z], 0, -0.5);
     for (const [x, z, r, h, c] of [[-100, 170, 80, 24, '#8cc866'], [110, 190, 90, 26, '#93cf6c']]) place(g, 'hill', { r, h, color: c }, [x, z], 0, -0.5);
-    place(g, 'hill', { r: 62, h: 26, color: '#86c460' }, [20, 200], 0, -0.5); place(g, 'castle', {}, [20, 196], 10, 24.5); anchors.castle = [20, 40, 200];
+    if (P.mountain) { C.mountainParams = typeof P.mountain === 'object' ? P.mountain : {}; mountainAt(C, C.mountainParams.at ?? [10, 255], 180); }
+    else { place(g, 'hill', { r: 62, h: 26, color: '#86c460' }, [20, 200], 0, -0.5); place(g, 'castle', {}, [20, 196], 10, 24.5); anchors.castle = [20, 40, 200]; }
     place(g, 'hill', { r: 36, h: 14, color: '#8ccc66' }, [-70, -130], 0, -0.5); place(g, 'watchtower', {}, [-70, -130], 0, 13.2); anchors.tower = [-70, 13.2, -130];
     for (let i = 0; i < 12; i++) (P.clouds ?? !night ? place : skip)(g, 'cloud', { scale: 1.6 + rnd() * 1.6, seed: i + 1 }, [-220 + i * 40 + (rnd() - 0.5) * 30, (i % 2 ? -1 : 1) * (190 + rnd() * 60)], rnd() * 360, 55 + rnd() * 35);
     Object.assign(anchors, { gate: [0, 0, 0], inside: [0, 0, 8], outside: [0, 0, -8], road_out: [0, 0, -30], crowd: [0, 0, 14], center: [0, 0, 6], spot_l: [-3.5, 0, 8], spot_r: [3.5, 0, 8] });

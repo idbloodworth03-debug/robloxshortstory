@@ -1,0 +1,10 @@
+# Nine Hours: Biscuit, the family's goat (silent). Goes missing at eight; Teo carries him in under one arm.
+id: biscuit
+name: Biscuit
+lock: >-
+  A small glossy toy goat: a caramel-brown coat with a cream face and belly, short pale horns, a little cream beard,
+  dark hooves, a red collar.
+special: critter
+params: { kind: goat, color: '#b07a44', color2: '#f2e6d0', color3: '#4a3a2e', scale: 0.62, collar: '#c8302a' }
+decals: []
+voice: null

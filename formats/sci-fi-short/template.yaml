@@ -136,6 +136,8 @@ shots:
       hero: { at: [0, -6], facing: 180 }
     props:
       - { kind: skyMoon, id: moon1, at: [-60, -260], y: 120, params: { r: 16 } }
+    # Direction 7: every outdoor shot has background life (townsfolk and animals moving; engine/render/life.js).
+    life: { people: 14, chickens: 5, goats: 2, dogs: 1, seed: 1 }
   # The impossible thing: a second sky prop, keyed bigger shot by shot (never smaller).
   - id: S02
     beats: [B02]

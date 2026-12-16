@@ -68,7 +68,7 @@ export function shotJob(ctx: Ctx, shot: any, quality: 'draft' | 'full'): any {
     scale: quality === 'draft' ? 1 : cfg.render?.internalScale ?? 1,
     image: 'jpeg', jpegQuality: cfg.render?.frame?.quality ?? 0.95,
     cfg: pickCfg(cfg), set, light, camera: shot.camera ?? { preset: 'medium' }, cast,
-    actions: shot.actions ?? [], props: shot.props ?? [], post: shot.post ?? {},
+    actions: shot.actions ?? [], props: shot.props ?? [], post: shot.post ?? {}, life: shot.life ?? null,
   };
 }
 

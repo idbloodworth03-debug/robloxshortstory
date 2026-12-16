@@ -1,0 +1,20 @@
+# Nine Hours: the narrator (the only voice). A boy of about twelve. Schema: characters/README.md
+id: teo
+name: Teo
+lock: >-
+  A twelve-year-old boy as a blocky toy figure. Warm tan skin. Short curly black hair. Face decal: round dark eyes with
+  a catchlight, flat brows, a small line mouth. A rust-orange belted tunic with a cream laced neck and a dark brown belt,
+  slate-blue trousers, brown boots.
+build: { height: 0.92, width: 0.95 }
+skin: '#c8925f'
+face:
+  eyes: { shape: round, size: 1.05, spacing: 0.088, y: 0.46, catchlight: true }
+  brows: { style: flat, gap: 0.2, len: 0.075, thickness: 0.026 }
+  mouth: { style: line, width: 0.05, y: 0.75 }
+hair: { style: curly, color: '#221610' }
+torso: { color: '#c8642e', material: fabric, print: { type: tunic, neck: '#f0e2c4', lace: '#6a3418', belt: '#3f2a1c' } }
+arms: { sleeves: long, color: '#c8642e', cuffs: '#a84e22' }
+legs: { type: pants, color: '#3f4a62' }
+feet: { type: boots, color: '#5a3a24' }
+decals: [default, blink, happy, sad, angry, scared, deadpan, shocked]
+voice: { kokoro: am_adam, speed: 1.2, tempo: 1.14, pan: 0 }   # the narrator: Kokoro am_adam at about 1.3x (the creator's pick)

@@ -1,0 +1,22 @@
+# Nine Hours: the Mayor (silent). She rings the bell and owns the piano. Schema: characters/README.md
+id: mayor
+name: The Mayor
+lock: >-
+  A tall woman as a blocky toy figure. Rosy light skin. Auburn hair in a bun. Face decal: dot eyes, high arched brows,
+  a small proud line mouth. A deep wine-red robe to the floor with a gold neck and hem, a gold chain of office with a
+  red-stone medallion, black shoes.
+build: { height: 1.06, width: 1.02 }
+skin: '#ecc4a4'
+face:
+  eyes: { shape: dot, size: 1.05, spacing: 0.086, y: 0.45 }
+  brows: { style: arched, gap: 0.2, len: 0.08, thickness: 0.028, lift: 0.012 }
+  mouth: { style: line, width: 0.045, y: 0.76 }
+hair: { style: bun, color: '#8a3a1e' }
+torso: { color: '#7a1f32', material: fabric, print: { type: tunic, neck: '#e8c45a', lace: '#e8c45a', belt: '#e8c45a' } }
+arms: { sleeves: long }
+legs: { type: skirt, color: '#7a1f32', skirtLength: 1.9, hem: '#e8c45a' }
+feet: { type: shoes, color: '#1e1c1c' }
+accessories:
+  - { type: chain, color: '#e0b84e', gem: '#c8302a' }
+decals: [default, blink, shocked, scared, happy]
+voice: null

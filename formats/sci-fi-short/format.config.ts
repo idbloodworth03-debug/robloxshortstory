@@ -152,6 +152,8 @@ const format = {
     grades: {
       moonlit: { lift: [0.006, 0.012, 0.03], gamma: [1.0, 1.01, 1.04], gain: [1.03, 1.0, 1.0], sat: 1.1, contrast: 1.06, grain: 0, vignette: 0.32 },
       glow: { lift: [0.01, 0.012, 0.022], gamma: [1.02, 1.02, 1.03], gain: [1.05, 1.02, 1.0], sat: 1.14, contrast: 1.04, grain: 0, vignette: 0.26 },
+      daylight: { lift: [0.01, 0.01, 0.008], gamma: [1.02, 1.02, 1.01], gain: [1.03, 1.02, 1.0], sat: 1.12, contrast: 1.03, grain: 0, vignette: 0.22 },   // a story that starts by day (Nine Hours)
+      firesky: { lift: [0.016, 0.008, 0.004], gamma: [1.0, 1.0, 1.02], gain: [1.1, 0.99, 0.9], sat: 1.16, contrast: 1.07, grain: 0, vignette: 0.34 },   // the sky on fire: the climax of an impact story
     },
     grain: 0,
     freeze: {
@@ -177,6 +179,8 @@ const format = {
     default: 'night.exterior',
     night: { rig: 'night.exterior', grade: 'moonlit' },
     glow: { rig: 'night.exterior', grade: 'glow' },    // the climax and the twist: the ship's light on everything
+    day: { rig: 'day.exterior', grade: 'daylight' },   // a story that starts by day; the core 'sunset' grade for late afternoon
+    firesky: { rig: 'night.exterior', grade: 'firesky' },
     neverHorror: true,
   },
 

@@ -15,6 +15,7 @@ import { buildRig } from '../lights/rigs.js';
 import { makeCamera, dofFor } from '../shots/presets.js';
 import { makePost } from '../post/composer.js';
 import { gradeFor } from '../post/grades.js';
+import { buildLife } from './life.js';
 
 const D2R = Math.PI / 180;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -276,6 +277,36 @@ function build(job) {
   camPos0 = cam(0).pos.clone();
   memo.clear(); // states computed before camPos0 existed faced the default direction
 
+  // ---- background life (a shot's `life:`): silent townsfolk and animals placed in view, off the cast's spots and paths
+  let life = null;
+  if (job.life && (set.outdoor || job.life.indoor)) {
+    const c0 = cam(0), keepOut = [], starts = [];
+    for (const k of castKeys) { // where each cast member starts and every place it walks to
+      const b = baseXZ(k), e = job.cast[k].entry ?? {};
+      const p0 = typeof e.spot === 'string' && set.anchors[e.spot] ? { x: set.anchors[e.spot][0], z: set.anchors[e.spot][2] } : b;
+      keepOut.push(p0); starts.push(p0);
+      for (const a of actions) if (a.who === k && (a.do === 'walk' || a.do === 'run') && a.to) { const q = point(a.to, a.at ?? 0, 'ground'); if (q) keepOut.push({ x: q.x, z: q.z }); }
+    }
+    const subject = starts.length ? { x: starts.reduce((a, p) => a + p.x, 0) / starts.length, z: starts.reduce((a, p) => a + p.z, 0) / starts.length } : { x: c0.look.x, z: c0.look.z };
+    const avoid = [...(job.life.avoid ?? [])]; // and never inside a shot prop standing on the ground (a cart, a stall, a crate)
+    const bx = new THREE.Box3();
+    for (const pr of Object.values(props)) {
+      if (pr.who || pr.g.parent !== scene || pr.g.userData.billboard) continue;
+      bx.setFromObject(pr.g); if (bx.isEmpty() || bx.min.y > 3.5) continue;
+      const hx = (bx.max.x - bx.min.x) / 2, hz = (bx.max.z - bx.min.z) / 2, cx = (bx.min.x + bx.max.x) / 2, cz = (bx.min.z + bx.max.z) / 2;
+      const rS = Math.min(hx, hz), long = Math.max(hx, hz) - rS, n = Math.max(1, Math.ceil((2 * long) / Math.max(0.5, rS)) + 1);
+      for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) * 2 - 1 : 0; // a row of circles along a long prop (a cart and its shafts)
+        avoid.push([cx + (hx > hz ? u * long : 0), cz + (hz >= hx ? u * long : 0), rS + 0.7]); }
+    }
+    life = buildLife({ ...job.life, avoid }, { scene, set, cfg, env, dur: job.dur, point,
+      camera: { pos: c0.pos, look: c0.look, fov: c0.fov, aspect }, cast: keepOut, subject, subjects: starts, solidHit });
+    const crowds = job.life.crowds ?? [];
+    const askP = (job.life.people ?? 0) + crowds.reduce((n, c) => n + (c.n ?? 12), 0);
+    const askA = ['chickens', 'goats', 'dogs', 'cats', 'lambs', 'piglets', 'ducks'].reduce((n, k) => n + (job.life[k] ?? 0), 0) + crowds.reduce((n, c) => n + (c.goats ?? 0) + (c.chickens ?? 0), 0);
+    if (job.life.warn !== false && (life.count.people < askP || life.count.animals < askA))
+      warnings.push(`life: placed ${life.count.people} of ${askP} people and ${life.count.animals} of ${askA} animals (no more open ground in view)`);
+  }
+
   // ---- light rig
   const lightSpec = job.light ?? { rig: set.night ? 'night.practical' : 'day.interior' };
   const lp = { ...(lightSpec.params ?? {}) };
@@ -355,7 +386,9 @@ function build(job) {
     const o = keepInside(cam(t));
     const te = o.freezeAt ?? t;
     for (const k of applyOrder) actors[k].apply(te);
+    if (life) life.apply(te);
     for (const pr of Object.values(props)) if (pr.animate) pr.animate(te);
+    for (const pr of Object.values(props)) if (pr.g.userData.tick) pr.g.userData.tick(te); // props that move on their own (birds, a twinkle)
     camera.position.copy(o.pos); camera.up.copy(o.up ?? V(0, 1, 0)); camera.fov = o.fov; camera.aspect = aspect;
     camera.lookAt(o.look); if (o.roll) camera.rotateZ(o.roll);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);

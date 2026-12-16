@@ -1,0 +1,22 @@
+# Nine Hours: Teo's gran, forty years a silver miner (silent). Her whistle saves him. Schema: characters/README.md
+id: gran
+name: Gran
+lock: >-
+  A short, sturdy old woman as a blocky toy figure. Deep tan skin. Short white hair. Face decal: small dot eyes, flat
+  brows, a firm smile. A brown leather miner's tunic with a cream neck and a black belt, dark trousers, heavy black
+  boots, a tin whistle on a brown cord round her neck.
+build: { height: 0.88, width: 1.06 }
+skin: '#b07a50'
+face:
+  eyes: { shape: dot, size: 1.0, spacing: 0.086, y: 0.46 }
+  brows: { style: flat, gap: 0.21, len: 0.07, thickness: 0.03 }
+  mouth: { style: smile, width: 0.05, y: 0.75 }
+hair: { style: short, color: '#ecebe4' }
+torso: { color: '#7a5434', material: fabric, print: { type: tunic, neck: '#e8dcc0', lace: '#3a2618', belt: '#22201e' } }
+arms: { sleeves: long, color: '#7a5434', cuffs: '#5a3c24' }
+legs: { type: pants, color: '#4a4038' }
+feet: { type: boots, color: '#22201e' }
+accessories:
+  - { type: whistle, color: '#6a4228', metal: '#c8ccd4' }
+decals: [default, blink, happy, shocked, scared]
+voice: null
