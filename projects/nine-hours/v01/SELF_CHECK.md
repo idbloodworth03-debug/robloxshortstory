@@ -2,10 +2,10 @@
 
 **File:** `final/nine-hours-v01.mp4`.
 - 44.267 s, 1080x1920, 30 fps, 1328 frames.
-- Video: H.264 High, yuv420p, 2,076 kb/s.
+- Video: H.264 High, yuv420p, 2,040 kb/s.
 - Audio: AAC LC, 48 kHz stereo, asked at 320 kb/s. The file averages 319.3 kb/s. QA's per-second count gives
   120–344 kb/s (the limit is 352).
-- 13,304,733 bytes (13.3 MB), md5 `9d5daf798c6a9a4087a04da4994b3dd2`.
+- 13,105,213 bytes (13.1 MB), md5 `1594c2e0268242b491e345ac02cf596b` (re-rendered after the bridge fix, item 12).
 
 **Sources:**
 - **Picture:** local three.js 3D animation and a local edit, not AI video.
@@ -14,7 +14,7 @@
 - **Music:** your own uploaded track (`mood: story`) under the whole video, unchanged in speed and kept low.
 - **Sound effects and ambience:** synthesized locally, not AI.
 
-**Checks:** `npm run -s video -- nine-hours v01 qa` gives **33 pass, 0 fail** of 33 (`final/qa-report.md`).
+**Checks:** `npm run -s video -- nine-hours v01 qa` gives **33 pass, 0 fail** of 33 (`final/qa-report.md`), re-run on the re-rendered final.
 - The rough cut you approved failed 6 checks: sfx-sync, beat-length, label, peak, layout and grounded (grounded
   was skipped because the probe hadn't been run).
 - Fixing the peak then broke 2 more checks for one run each: encode and sii.
@@ -104,7 +104,9 @@
   - The astronomer: night-blue robe, grey hair, round glasses.
   - Farmer Odd: straw hat, moss-green tunic. Patch: white with a brown eye patch. Biscuit: tan goat, red collar.
 - No default-avatar colours, logos or readable text appear in the 3D world.
-- `grounded` passes: 32/32 shots probed every 3 frames, 0 unexplained floats, 0 sinks past the limit.
+- `grounded` passes: 32/32 shots probed every 3 frames, now for the cast and every background figure (654
+  figure-shots of background life, 40 of cast). 0 floats; 0 sinks past the limit. 45 short dips remain, all
+  background walkers on flat ground (item 12).
 
 ## Five confirmations
 
@@ -189,3 +191,36 @@
     - Light rigs: `shadow` and `key` options on `day.exterior` and `sunset`.
     - Sounds: rumble, cups.rattle, goat.bleat, chicken.cluck, dog.bark, flock.takeoff, wood.crack.
     - Rumble and cups.rattle are on the mix's list of sounds that swell in on purpose, so its onset check skips them.
+    - Footing for background life, and a ground probe that covers it (item 12).
+12. **People walking through the bridge (your note on the final; fixed and re-rendered).**
+    - What was wrong, measured with the probe once it covered background life:
+      - S20–S23: the front of the queue stood on or inside the bridge's side walls for whole shots (0.3–0.48
+        units into the stone).
+      - S19a, S21b, S23: feet inside carts.
+      - S18: walkers cut straight across the river bank and the water to reach the bridge.
+      - S17: townspeople floated 0.9 on the floor of a cottage the camera had hidden.
+    - Why QA missed it: the probe only measured the named cast. Background figures weren't checked.
+    - What changed in the engine (`engine/render/life.js`, `engine/render/runtime.js`), for every set:
+      - A background figure is only placed where it has room to stand. That means solid ground under both feet, no
+        water, no step up or down, and no wall or prop within 1.25 units.
+      - Walks are checked every 0.25 units, looking 0.8 ahead. A walk stops short before a step taller than 0.35,
+        water, a wall or a prop.
+      - A walk that must cross water uses a crossing the set names (`bridge_near` / `bridge_far`). Walkers line
+        up at the near end and walk over.
+      - Everyone follows the floor height as they walk, so people go up and over the bridge's hump.
+      - Ground props such as carts count as obstacles.
+      - Cottages the camera hides are hidden before anyone is placed.
+      - Placement checks the ground against a tiled copy of the set, so the extra checks don't slow the render.
+      - The probe now measures every background figure (`life:<key>`) and names the surface under the worst foot.
+    - Side effects, so you know before you watch:
+      - Crowd spots are seeded, so most background people stand in different places than in the cut you approved.
+        The cast, camera, timing, audio and captions are unchanged.
+      - A few crowd members had no safe spot and are left out. Placed of asked: S19a 43/44, S19b 29/32, S20 39/44,
+        S21b 12/14, S22a 43/44, S23 40/44. S17, S18, S21a and S22b are full.
+    - ⚠️ Left alone: 45 dips of 0.26–0.42 lasting 1–3 frames (one or two probe samples), all background walkers on
+      flat ground (41 in S13b's crowd rush, 4 in S01, S02 and S04). They come from the walk's stride: the leg
+      swings and the step drops a little, which is the same motion the cast uses. QA allows 0.5 for 0.4 s, so they
+      pass. I didn't change the walk, because that is shared engine code.
+    - Before and after, same frame numbers: `final/qa-fixes/bridge-before-after.jpg` (S20, S21a, S22a) and
+      `bridge-before-after-2.jpg` (S17, S18, S19a, S23). The thumbnail was re-rendered too (9/9), with only its
+      background crowd moved.

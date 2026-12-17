@@ -281,6 +281,8 @@ function build(job) {
   let life = null;
   if (job.life && (set.outdoor || job.life.indoor)) {
     const c0 = cam(0), keepOut = [], starts = [];
+    camera.position.copy(c0.pos); camera.updateMatrixWorld(true); set.update?.(0, camera); // hide what the lens hides first (a cottage
+    // the camera stands behind), so nobody is placed on a floor that is not drawn
     for (const k of castKeys) { // where each cast member starts and every place it walks to
       const b = baseXZ(k), e = job.cast[k].entry ?? {};
       const p0 = typeof e.spot === 'string' && set.anchors[e.spot] ? { x: set.anchors[e.spot][0], z: set.anchors[e.spot][2] } : b;
@@ -289,17 +291,18 @@ function build(job) {
     }
     const subject = starts.length ? { x: starts.reduce((a, p) => a + p.x, 0) / starts.length, z: starts.reduce((a, p) => a + p.z, 0) / starts.length } : { x: c0.look.x, z: c0.look.z };
     const avoid = [...(job.life.avoid ?? [])]; // and never inside a shot prop standing on the ground (a cart, a stall, a crate)
-    const bx = new THREE.Box3();
+    const bx = new THREE.Box3(), obstacles = []; // obstacles: the same props, for the life layer's foot and path checks
     for (const pr of Object.values(props)) {
       if (pr.who || pr.g.parent !== scene || pr.g.userData.billboard) continue;
       bx.setFromObject(pr.g); if (bx.isEmpty() || bx.min.y > 3.5) continue;
+      obstacles.push(pr.g);
       const hx = (bx.max.x - bx.min.x) / 2, hz = (bx.max.z - bx.min.z) / 2, cx = (bx.min.x + bx.max.x) / 2, cz = (bx.min.z + bx.max.z) / 2;
       const rS = Math.min(hx, hz), long = Math.max(hx, hz) - rS, n = Math.max(1, Math.ceil((2 * long) / Math.max(0.5, rS)) + 1);
       for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) * 2 - 1 : 0; // a row of circles along a long prop (a cart and its shafts)
         avoid.push([cx + (hx > hz ? u * long : 0), cz + (hz >= hx ? u * long : 0), rS + 0.7]); }
     }
     life = buildLife({ ...job.life, avoid }, { scene, set, cfg, env, dur: job.dur, point,
-      camera: { pos: c0.pos, look: c0.look, fov: c0.fov, aspect }, cast: keepOut, subject, subjects: starts, solidHit });
+      camera: { pos: c0.pos, look: c0.look, fov: c0.fov, aspect }, cast: keepOut, subject, subjects: starts, solidHit, obstacles });
     const crowds = job.life.crowds ?? [];
     const askP = (job.life.people ?? 0) + crowds.reduce((n, c) => n + (c.n ?? 12), 0);
     const askA = ['chickens', 'goats', 'dogs', 'cats', 'lambs', 'piglets', 'ducks'].reduce((n, k) => n + (job.life[k] ?? 0), 0) + crowds.reduce((n, c) => n + (c.goats ?? 0) + (c.chickens ?? 0), 0);
@@ -429,11 +432,13 @@ function build(job) {
     if (Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) return null;
     return [Math.round(((_v.x + 1) / 2) * EW * 10) / 10, Math.round(((1 - _v.y) / 2) * EH * 10) / 10];
   }
-  // ---- ground contact (QA "grounded", engine/probe.ts): per cast member, the gap in world units between the lowest
+  // ---- ground contact (QA "grounded", engine/probe.ts): per cast member and per background-life figure (keyed
+  // life:<key>), the gap in world units between the lowest
   // point of its legs and the first visible, solid surface straight below (the set and free props; never another figure). Five
   // rays per leg (centre and four corners of its footprint); the smallest gap wins, so a foot half over a step edge
   // still stands. > 0 floats, < 0 sinks; 999 = nothing below at all; null = hidden. `air` names why a member is off
-  // the ground on purpose at that moment (fly, jump, ride, or a shot cast entry's / action's `air: true`).
+  // the ground on purpose at that moment (fly, jump, ride, or a shot cast entry's / action's `air: true`). `on` names
+  // the surface under the lowest foot (the nearest named parent: SET_<kit>, PROP_<kind>, river...), to say what it sank into.
   const _rc = new THREE.Raycaster(), _gb = new THREE.Box3(), _down = V(0, -1, 0), _o = V();
   const airSpans = {};
   for (const a of actions) {
@@ -454,11 +459,12 @@ function build(job) {
   function ground(t) {
     scene.updateMatrixWorld(true); // a probe never renders, so nothing else has placed the moved parts yet
     const out = {}, targets = [set.group, ...Object.values(props).filter((p) => p.g.parent === scene && p.g.visible).map((p) => p.g)]; // not other figures: riders are exempt anyway
-    for (const k of castKeys) {
-      const f = figs[k];
+    const who = castKeys.map((k) => [k, figs[k], actors[k].rig]); // the cast, then the background life as life:<key>
+    for (const L of life?.probe ?? []) who.push([`life:${L.key}`, L.fig, L.fig.userData?.rig ?? {}]);
+    for (const [k, f, r] of who) {
       if (!f.visible) { out[k] = null; continue; }
-      const r = actors[k].rig, legs = [r.legR, r.legL].filter(Boolean);
-      let best = Infinity;
+      const legs = [r.legR, r.legL].filter(Boolean);
+      let best = Infinity, on = null;
       for (const part of legs.length ? legs : [f]) {
         _gb.setFromObject(part);
         if (_gb.isEmpty()) continue;
@@ -467,11 +473,12 @@ function build(job) {
         for (const [dx, dz] of [[0, 0], [hx, hz], [-hx, hz], [hx, -hz], [-hx, -hz]]) {
           _rc.set(_o.set(cx + dx, y + 0.6, cz + dz), _down); _rc.far = 400; _rc.camera = camera;
           const h = _rc.intersectObjects(targets, true).find((x) => solidHit(x, f));
-          if (h) best = Math.min(best, y - h.point.y);
+          if (h && y - h.point.y < best) { best = y - h.point.y; on = h.object; }
         }
       }
       const why = (airSpans[k] ?? []).find(([a, b]) => t >= a && t < b)?.[2] ?? null;
-      out[k] = { gap: best === Infinity ? 999 : Math.round(best * 100) / 100, air: why };
+      let nm = null; for (let o = on; o && !nm; o = o.parent) nm = o.name || null; // the named surface under the lowest foot
+      out[k] = { gap: best === Infinity ? 999 : Math.round(best * 100) / 100, air: why, on: nm };
     }
     return out;
   }
@@ -501,7 +508,8 @@ function build(job) {
   /** The frame's pose, tracks and ground contact without drawing it (engine/probe.ts). */
   function probeAt(t) {
     setTime(t);
-    const pos = Object.fromEntries(castKeys.map((k) => [k, figs[k].getWorldPosition(V()).toArray().map((v) => Math.round(v * 100) / 100)]));
+    const pos = Object.fromEntries([...castKeys.map((k) => [k, figs[k]]), ...(life?.probe ?? []).map((L) => [`life:${L.key}`, L.fig])]
+      .map(([k, f]) => [k, f.getWorldPosition(V()).toArray().map((v) => Math.round(v * 100) / 100)]));
     return { t, tracks: tracks(), ground: ground(t), pos };
   }
   return { job, frameAt, probeAt, info };

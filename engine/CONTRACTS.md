@@ -280,7 +280,7 @@ Registries:
 | mix | voices + SFX + music + ambience, ducking, silences, master | audio, cues | mix/ |
 | export | join clips, 2D edit fx (punch, shake, freeze), overlays, captions, encode with the mix (Part G) | clips, mix | edit/, final/ |
 | qa | core checks + the format's build-fail rules, report | everything | qa/, final/qa-report.md |
-| probe (`npm run probe`) | not a stage: poses every shot (each 3rd frame) without drawing and measures each cast member's gap to the solid surface below; floats with no fly/jump/ride/air reason and sinks are listed. Run it after the last shot change, before qa (`grounded` fails on a stale report). `--only` merges into the report | timeline | probe/ground.json |
+| probe (`npm run probe`) | not a stage: poses every shot (each 3rd frame) without drawing and measures each cast member's and each background-life figure's (`life:<key>`) gap to the solid surface below, and names the surface (`on`); floats with no fly/jump/ride/air reason and sinks are listed. Run it after the last shot change, before qa (`grounded` fails on a stale report). `--only` merges into the report | timeline | probe/ground.json |
 | thumb | a 3D still from `thumb:` + hook text, badge, ring + feed-size previews | thumb | thumb/ |
 
 Caching: TTS lines, SFX, music beds and shot clips are cached in `cache/<kind>/<hash>.*` where the hash covers

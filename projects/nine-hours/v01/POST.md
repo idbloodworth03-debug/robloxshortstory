@@ -3,7 +3,7 @@
 **File:** `final/nine-hours-v01.mp4`, the master export:
 - 1080x1920, 30 fps, H.264 with AAC 48 kHz stereo
 - 1328 frames = 44.267 s
-- 13,304,733 bytes, md5 `9d5daf798c6a9a4087a04da4994b3dd2`
+- 13,105,213 bytes, md5 `1594c2e0268242b491e345ac02cf596b`
 
 The runtime is inside this series' 40–95 s range (you approved the 40 s minimum). Upload this same file to TikTok and
 YouTube. Never upload a TikTok download anywhere, because it carries a watermark.
@@ -18,7 +18,7 @@ count up.
 
 ## 0. Gate: don't post until these are true
 
-- [ ] **The file is the QA'd master:** 13,304,733 bytes, md5 `9d5daf798c6a9a4087a04da4994b3dd2`. The QA report is
+- [ ] **The file is the QA'd master:** 13,105,213 bytes, md5 `1594c2e0268242b491e345ac02cf596b`. The QA report is
   `final/qa-report.md` (33/33) and the self-check is `SELF_CHECK.md`.
   - Read the self-check's "Items I could not fix, or left as judgement calls" before posting, above all item 3
     (Teo and Pip are no longer in S14).

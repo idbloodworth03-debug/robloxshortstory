@@ -49,11 +49,11 @@ async function main(): Promise<number> {
       const idx: number[] = [];
       for (let i = 0; i < job.frames; i += step) idx.push(i);
       if (idx[idx.length - 1] !== job.frames - 1) idx.push(job.frames - 1);
-      const per: Record<string, { f: number; gap: number | null; air: string | null; pos?: number[] }[]> = {};
+      const per: Record<string, { f: number; gap: number | null; air: string | null; on?: string | null; pos?: number[] }[]> = {};
       for (let i = 0; i < idx.length; i += 40) {
         const r = await w.probe(idx.slice(i, i + 40));
         r.forEach((p: any, j: number) => {
-          for (const [k, g] of Object.entries<any>(p.ground)) (per[k] ??= []).push({ f: idx[i + j], gap: g?.gap ?? null, air: g?.air ?? null, pos: p.pos?.[k] });
+          for (const [k, g] of Object.entries<any>(p.ground)) (per[k] ??= []).push({ f: idx[i + j], gap: g?.gap ?? null, air: g?.air ?? null, on: g?.on ?? null, pos: p.pos?.[k] });
         });
       }
       // runs of frames off the ground (or in it), merged across the step
@@ -64,14 +64,14 @@ async function main(): Promise<number> {
           const kind = p.gap === null ? null : p.gap > tol ? 'floats' : p.gap < -tol ? 'sinks' : null;
           if (kind && cur && cur.kind === kind && cur.air === p.air) { cur.f1 = p.f; cur.worst = kind === 'floats' ? Math.max(cur.worst, p.gap!) : Math.min(cur.worst, p.gap!); continue; }
           if (cur) runs.push(cur);
-          cur = kind ? { who: k, kind, air: p.air, f0: p.f, f1: p.f, worst: p.gap } : null;
+          cur = kind ? { who: k, kind, air: p.air, f0: p.f, f1: p.f, worst: p.gap, on: p.on ?? null } : null;
         }
         if (cur) runs.push(cur);
       }
       report.shots[shot.id] = { frames: job.frames, set: shot.set, hash: jobHash(job, ctx.cfg), runs, gaps: per }; // hash = the clip's render-cache key (qa: stale probe)
       const real = runs.filter((r) => !r.air);
       bad += real.length;
-      const txt = (r: any) => `${r.who} ${r.kind} ${r.worst === 999 ? '(nothing below)' : `${Math.abs(r.worst).toFixed(2)}`} f${r.f0}-${r.f1}${r.air ? ` [${r.air}]` : ''}`;
+      const txt = (r: any) => `${r.who} ${r.kind} ${r.worst === 999 ? '(nothing below)' : `${Math.abs(r.worst).toFixed(2)}`} f${r.f0}-${r.f1}${r.air ? ` [${r.air}]` : ''}${r.on ? ` (${r.on})` : ''}`;
       console.log(`  ${shot.id.padEnd(6)} ${String(shot.set ?? '').padEnd(10)} ${runs.length ? runs.map(txt).join('; ') : 'grounded'}`);
     }
   } finally { await w.close(); }
